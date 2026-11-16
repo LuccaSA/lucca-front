@@ -801,6 +801,31 @@ describe(`${LuSimpleSelectInputComponent.name} bottom sheet`, () => {
 			// Assert
 			expect(list.scrollTop).toBe(94);
 		});
+
+		it('should re-scroll the highlighted option once the sheet has finished shrinking, the list being shorter than when the keyboard settled', () => {
+			// Arrange
+			const viewport = { height: 800, offsetTop: 0, addEventListener: () => {}, removeEventListener: () => {} };
+			vi.stubGlobal('visualViewport', viewport);
+			vi.stubGlobal('innerHeight', 800);
+			const fixture = createHost(FormFieldHostComponent, true);
+			selectOf(fixture).writeValue(options[1]);
+			fixture.detectChanges();
+
+			selectOf(fixture).openPanel();
+			const highlighted = document.querySelector('.is-highlighted') as HTMLElement;
+			const list = highlighted.parentElement as HTMLElement;
+			list.style.overflowY = 'auto';
+			vi.spyOn(list, 'getBoundingClientRect').mockReturnValue({ top: 0, bottom: 300 } as DOMRect);
+			vi.spyOn(highlighted, 'getBoundingClientRect').mockReturnValue({ top: 350, bottom: 390 } as DOMRect);
+
+			// Act
+			const transitionEnd = new Event('transitionend', { bubbles: true });
+			Object.assign(transitionEnd, { propertyName: 'max-height' });
+			highlighted.dispatchEvent(transitionEnd);
+
+			// Assert
+			expect(list.scrollTop).toBe(90);
+		});
 	});
 	describe('pagination', () => {
 		function createPaginatedSelect(belowExtraSmallBreakpoint: boolean): { fixture: ComponentFixture<PaginatedHostComponent>; select: LuSimpleSelectInputComponent<Entity> } {
