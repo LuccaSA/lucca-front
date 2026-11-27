@@ -1,6 +1,6 @@
 import { Change, InsertChange, NoopChange, RemoveChange } from '@schematics/angular/utility/change';
 import { getEOL } from '@schematics/angular/utility/eol';
-import { forEachChild, isArrayLiteralExpression, isCallExpression, isDecorator, isIdentifier, isImportDeclaration, isNamedImports, isObjectLiteralExpression, isPropertyAssignment, isStringLiteralLike, NamedImports, SourceFile } from 'typescript';
+import { forEachChild, isArrayLiteralExpression, isCallExpression, isDecorator, isIdentifier, isImportDeclaration, isNamedImports, isObjectLiteralExpression, isPropertyAssignment, isStringLiteralLike, NamedImports, SourceFile, SyntaxKind } from 'typescript';
 import { createVisitor } from './angular-template';
 import  { TmplAstBoundEvent,TmplAstElement } from '@angular/compiler';
 import { currentSchematicContext } from './lf-schematic-context';
@@ -170,58 +170,48 @@ export function insertTSImportIfNeeded(sourceFile: SourceFile, fileToEdit: strin
 	return new InsertChange(fileToEdit, insertPos, toInsert);
 }
 
-export function insertAngularImportIfNeeded(sourceFile: SourceFile, fileToEdit: string, symbolName: string): Change {
-	if (extractComponentImports(sourceFile).includes(symbolName)) {
-		return new NoopChange();
-	}
-	let insertPos = 0;
-	let needsComma = true;
-	let insertContent = symbolName;
+/**
+ * Adds the symbol to the `imports` of every standalone component of the file that does not import it yet.
+ * A non-standalone component cannot import it: its NgModule has to, so it is reported instead.
+ */
+export function insertAngularImportIfNeeded(sourceFile: SourceFile, fileToEdit: string, symbolName: string): Change[] {
+	const changes: Change[] = [];
 	forEachChild(
 		sourceFile,
 		createVisitor(isDecorator, (decorator) => {
-			if (!isCallExpression(decorator.expression)) {
-				return;
-			}
-			if (!isIdentifier(decorator.expression.expression)) {
-				return;
-			}
-
-			if (decorator.expression.expression.escapedText !== 'Component') {
+			if (!isCallExpression(decorator.expression) || !isIdentifier(decorator.expression.expression) || decorator.expression.expression.escapedText !== 'Component') {
 				return;
 			}
 			const argument = decorator.expression.arguments[0];
 			if (!argument || !isObjectLiteralExpression(argument)) {
 				return;
 			}
-			const importsProperties = argument.properties
-				.filter(isPropertyAssignment)
-				.filter((prop) => isIdentifier(prop.name) && prop.name.text === 'imports')
-			const imports = importsProperties
-				.map((prop) => prop.initializer)
-				.find(isArrayLiteralExpression);
-			if (imports?.elements) {
-				if (imports.elements.length > 0) {
-					insertPos = imports.elements[imports.elements.length - 1].getEnd() || 0;
-				} else {
-					insertPos = imports.elements.pos;
-					needsComma = false;
-				}
-			} else {
-				// There is no imports at all, add them !
-				const allParams = argument.properties
-					.filter(isPropertyAssignment)
-				insertPos = allParams[allParams.length - 1].pos;
-				needsComma = false;
-				insertContent = `
-	imports: [${insertContent}],`;
+			const properties = argument.properties.filter(isPropertyAssignment);
+			const property = (name: string) => properties.find((prop) => isIdentifier(prop.name) && prop.name.text === name);
+			if (property('standalone')?.initializer.kind === SyntaxKind.FalseKeyword) {
+				currentSchematicContext.warn(`${fileToEdit}: ${symbolName} has to be imported by the NgModule declaring this non-standalone component.`);
+				return;
+			}
+			const imports = property('imports')?.initializer;
+			if (imports && !isArrayLiteralExpression(imports)) {
+				currentSchematicContext.warn(`${fileToEdit}: ${symbolName} has to be added by hand to the imports of this component.`);
+				return;
+			}
+			if (imports?.elements.some((element) => isIdentifier(element) && element.text === symbolName)) {
+				return;
+			}
+			if (imports?.elements.length) {
+				changes.push(new InsertChange(fileToEdit, imports.elements[imports.elements.length - 1].getEnd(), `, ${symbolName}`));
+			} else if (imports) {
+				changes.push(new InsertChange(fileToEdit, imports.elements.pos, symbolName));
+			} else if (properties.length) {
+				// There is no imports at all, add them!
+				changes.push(new InsertChange(fileToEdit, properties[properties.length - 1].pos, `
+	imports: [${symbolName}],`));
 			}
 		})
 	);
-	if (insertPos > 0) {
-		return new InsertChange(fileToEdit, insertPos, needsComma ? `, ${insertContent}` : insertContent);
-	}
-	return new NoopChange();
+	return changes;
 }
 
 export function removeAngularImport(sourceFile: SourceFile, fileToEdit: string, symbolName: string): Change {

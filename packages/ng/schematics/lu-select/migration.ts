@@ -170,7 +170,7 @@ function updateImports(sourceFile: SourceFile, selects: SelectContext[], path: s
 	const imports = new Set(selects.filter((s) => !s.rejection).flatMap((select) => select.requiredImports || []));
 	imports.forEach((importToAdd) => {
 		if (importSource[importToAdd]) {
-			applyToUpdateRecorder(update, [insertTSImportIfNeeded(sourceFile, path, importToAdd, importSource[importToAdd]), insertAngularImportIfNeeded(sourceFile, path, importToAdd)]);
+			applyToUpdateRecorder(update, [insertTSImportIfNeeded(sourceFile, path, importToAdd, importSource[importToAdd]), ...insertAngularImportIfNeeded(sourceFile, path, importToAdd)]);
 		} else {
 			console.error(`Can't add import for ${importToAdd} because source is unknown`);
 		}

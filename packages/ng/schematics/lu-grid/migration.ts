@@ -28,13 +28,13 @@ export function migrateComponent(sourceFile: SourceFile, path: string, tree: Tre
 	if (htmlGrids.length > 0) {
 		changesToApply.push(
 			insertTSImportIfNeeded(sourceFile, path, 'GridComponent', '@lucca-front/ng/grid'),
-			insertAngularImportIfNeeded(sourceFile, path, 'GridComponent'),
+			...insertAngularImportIfNeeded(sourceFile, path, 'GridComponent'),
 		);
 	}
 	if (htmlGridColumns.length > 0) {
 		changesToApply.push(
 			insertTSImportIfNeeded(sourceFile, path, 'GridColumnComponent', '@lucca-front/ng/grid'),
-			insertAngularImportIfNeeded(sourceFile, path, 'GridColumnComponent'),
+			...insertAngularImportIfNeeded(sourceFile, path, 'GridColumnComponent'),
 		);
 	}
 	applyToUpdateRecorder(tsUpdate, changesToApply);
