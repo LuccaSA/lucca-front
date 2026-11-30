@@ -42,12 +42,11 @@ describe('insertAngularImportIfNeeded', () => {
 		expect(apply(`@Component({ selector: 'a', imports: [Added] })\nclass A {}`, 'Added')).toBe(`@Component({ selector: 'a', imports: [Added] })\nclass A {}`);
 	});
 
-	it('should add the symbol to every standalone component of the file that does not import it yet', () => {
-		const content = `@Component({ selector: 'a', imports: [Other] })\nclass A {}\n@Component({ selector: 'b', imports: [Added] })\nclass B {}\n@Component({ selector: 'c', imports: [] })\nclass C {}`;
+	it('should report a file with several components instead of guessing which one uses the symbol', () => {
+		const content = `@Component({ selector: 'a', imports: [Other] })\nclass A {}\n@Component({ selector: 'b', imports: [] })\nclass B {}`;
 
-		expect(apply(content, 'Added')).toBe(
-			`@Component({ selector: 'a', imports: [Other, Added] })\nclass A {}\n@Component({ selector: 'b', imports: [Added] })\nclass B {}\n@Component({ selector: 'c', imports: [Added] })\nclass C {}`,
-		);
+		expect(apply(content, 'Added')).toBe(content);
+		expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('several components'));
 	});
 
 	it.each([
