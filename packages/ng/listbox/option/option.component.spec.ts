@@ -50,6 +50,27 @@ describe(OptionComponent.name, () => {
 
 		expect(host.hasAttribute('aria-checked')).toBe(false);
 	});
+
+	it('should label a group by its title with the given groupId', () => {
+		fixture.componentRef.setInput('group', true);
+		fixture.componentRef.setInput('elementId', 'select-group-0');
+		fixture.componentRef.setInput('groupId', 'select-group-label-0');
+		fixture.detectChanges();
+
+		expect(host.getAttribute('aria-labelledby')).toBe('select-group-label-0');
+		expect(host.querySelector('.listboxOption-content-label')!.id).toBe('select-group-label-0');
+	});
+
+	it('should not let a group label itself when groupId equals elementId', () => {
+		fixture.componentRef.setInput('group', true);
+		fixture.componentRef.setInput('elementId', 'select-group-0');
+		fixture.componentRef.setInput('groupId', 'select-group-0');
+		fixture.detectChanges();
+
+		const labelId = host.getAttribute('aria-labelledby');
+		expect(labelId).not.toBe(host.id);
+		expect(host.querySelector('.listboxOption-content-label')!.id).toBe(labelId);
+	});
 });
 
 describe(`${OptionComponent.name} (group label)`, () => {
