@@ -23,20 +23,12 @@ export function migrateComponent(sourceFile: SourceFile, path: string, tree: Tre
 	htmlGrids.forEach((grid) => migrateGridNode(grid, templateUpdate));
 	htmlGridColumns.forEach((col) => migrateGridColumnNode(col, templateUpdate));
 
-	const changesToApply: Change[] = [];
-
-	if (htmlGrids.length > 0) {
-		changesToApply.push(
-			insertTSImportIfNeeded(sourceFile, path, 'GridComponent', '@lucca-front/ng/grid'),
-			...insertAngularImportIfNeeded(sourceFile, path, 'GridComponent'),
-		);
-	}
-	if (htmlGridColumns.length > 0) {
-		changesToApply.push(
-			insertTSImportIfNeeded(sourceFile, path, 'GridColumnComponent', '@lucca-front/ng/grid'),
-			...insertAngularImportIfNeeded(sourceFile, path, 'GridColumnComponent'),
-		);
-	}
+	const symbols = [...(htmlGrids.length > 0 ? ['GridComponent'] : []), ...(htmlGridColumns.length > 0 ? ['GridColumnComponent'] : [])];
+	const changesToApply: Change[] = [
+		...symbols.map((symbol) => insertTSImportIfNeeded(sourceFile, path, symbol, '@lucca-front/ng/grid')),
+		// A single call for every symbol: separate calls would insert them at the same position.
+		...insertAngularImportIfNeeded(sourceFile, path, symbols),
+	];
 	applyToUpdateRecorder(tsUpdate, changesToApply);
 
 	tree.commitUpdate(tsUpdate);

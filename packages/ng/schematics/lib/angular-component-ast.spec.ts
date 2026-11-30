@@ -3,7 +3,7 @@ import { createSourceFile, ScriptTarget } from 'typescript';
 import { insertAngularImportIfNeeded } from './angular-component-ast';
 import { extractNgTemplates } from './angular-template';
 
-function apply(content: string, symbolName: string): string {
+function apply(content: string, symbolName: string | string[]): string {
 	const sourceFile = createSourceFile('test.component.ts', content, ScriptTarget.ESNext, true);
 	return (insertAngularImportIfNeeded(sourceFile, 'test.component.ts', symbolName) as InsertChange[])
 		.sort((a, b) => b.pos - a.pos)
@@ -48,6 +48,14 @@ describe('insertAngularImportIfNeeded', () => {
 		expect(apply(content, 'Added')).toBe(
 			`@Component({ selector: 'a', imports: [Other, Added] })\nclass A {}\n@Component({ selector: 'b', imports: [Added] })\nclass B {}\n@Component({ selector: 'c', imports: [Added] })\nclass C {}`,
 		);
+	});
+
+	it.each([
+		['empty imports', `@Component({ selector: 'a', imports: [] })\nclass A {}`, `@Component({ selector: 'a', imports: [Added, Other] })\nclass A {}`],
+		['existing imports', `@Component({ selector: 'a', imports: [Added] })\nclass A {}`, `@Component({ selector: 'a', imports: [Added, Other] })\nclass A {}`],
+		['no imports', `@Component({ selector: 'a' })\nclass A {}`, `@Component({\n\timports: [Added, Other], selector: 'a' })\nclass A {}`],
+	])('should add several symbols in a single insertion, with %s', (_, content, expected) => {
+		expect(apply(content, ['Added', 'Other'])).toBe(expected);
 	});
 
 	it('should report a non-standalone component instead of adding imports to it', () => {

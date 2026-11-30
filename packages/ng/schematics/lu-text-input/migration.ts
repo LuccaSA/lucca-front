@@ -70,9 +70,8 @@ export function migrateComponent(sourceFile: SourceFile, path: string, tree: Tre
 			// Add import if needed
 			applyToUpdateRecorder(tsUpdate, [
 				insertTSImportIfNeeded(sourceFile, path, 'FormFieldComponent', '@lucca-front/ng/form-field'),
-				...insertAngularImportIfNeeded(sourceFile, path, 'FormFieldComponent'),
 				insertTSImportIfNeeded(sourceFile, path, 'TextInputComponent', '@lucca-front/ng/forms'),
-				...insertAngularImportIfNeeded(sourceFile, path, 'TextInputComponent')
+				...insertAngularImportIfNeeded(sourceFile, path, ['FormFieldComponent', 'TextInputComponent']),
 			]);
 			tree.commitUpdate(tsUpdate);
 			if (!isInlineTemplate) {
