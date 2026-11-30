@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
+import { isNotNil } from '@lucca-front/ng/core';
 import { LuCoreSelectTotalCountDirective } from '@lucca-front/ng/core-select';
 import { LuOptionComparer } from '@lucca-front/ng/option';
 import { LuMultiSelection } from '../../select.model';
@@ -356,6 +357,40 @@ describe(LuMultiSelectWithSelectAllDirective.name, () => {
 			TestBed.flushEffects();
 			// Assert
 			expect(select.panelHeaderTpl()).toBeUndefined();
+		});
+
+		it('should expose the select all header as the option the active descendant points at', async () => {
+			// Arrange
+			setup();
+			TestBed.tick();
+			// Act
+			select.openPanel();
+			await vi.waitUntil(() => isNotNil(select.panelRef));
+			fixture.detectChanges();
+			// Assert
+			const activeDescendantId = fixture.nativeElement.querySelector('[aria-activedescendant]')?.getAttribute('aria-activedescendant');
+			const activeDescendant = document.getElementById(activeDescendantId);
+			expect(activeDescendant).toHaveClass('multiSelectAllDisplayer');
+			expect(activeDescendant).toHaveAttribute('role', 'option');
+		});
+
+		it('should give the select all header an id of its own in each select', async () => {
+			// Arrange
+			setup();
+			const otherFixture = TestBed.createComponent(WithSelectAllHostComponent);
+			otherFixture.detectChanges();
+			const otherSelect = otherFixture.debugElement.query(By.directive(LuMultiSelectInputComponent)).componentInstance as LuMultiSelectInputComponent<Entity>;
+			TestBed.tick();
+			// Act
+			select.openPanel();
+			otherSelect.openPanel();
+			await vi.waitUntil(() => isNotNil(select.panelRef) && isNotNil(otherSelect.panelRef));
+			fixture.detectChanges();
+			otherFixture.detectChanges();
+			// Assert
+			const ids = [...document.querySelectorAll('.multiSelectAllDisplayer')].map(({ id }) => id);
+			expect(ids).toHaveLength(2);
+			expect(new Set(ids).size).toBe(2);
 		});
 	});
 
