@@ -18,6 +18,8 @@ En mode élément, l'entrée est l'élément à déprécier, et ce que le consom
 
 Il manque l'action à faire ? La demander avant d'écrire quoi que ce soit : c'est le texte que liront les consommateurs, dans le lint, l'IDE et `life-cycle.md`.
 
+Une version de suppression est donnée : l'écrire en `versionDeleted` (`'23.0.0'`) dans chaque entrée `.mjs` de l'élément. Stylelint l'affiche dans son message (« until … (LF 23.0.0) »), et la doc ne bascule l'entrée dans `life-cycle-deleted.md` qu'une fois cette version publiée. Le format JSDoc strict ne porte pas de version de suppression : pour un élément qui n'est décrit que par lui, ajouter une entrée `.mjs` avec `name`, `versionDeleted` et `urls.prisme` égale à l'URL du `@see` (la doc fusionne les deux sur cette URL), sans `objectPattern`.
+
 ## Mode PR
 
 1. **Qui est l'auteur ?** Comparer `gh pr view <n> --json author` à `gh api user --jq .login`.
@@ -40,9 +42,11 @@ Il manque l'action à faire ? La demander avant d'écrire quoi que ce soit : c'e
 
 | Branche cible | `versionDeprecated` |
 | --- | --- |
-| `master` | patch suivant le dernier tag : `git describe --tags --abbrev=0 origin/master` → `v22.1.2` donne `22.1.3` |
+| `master` | patch suivant le dernier tag stable : `git describe --tags --abbrev=0 --match 'v*' --exclude '*-*' origin/master` → `v22.1.2` donne `22.1.3` |
 | `release/X.Y` | `X.Y.0` |
-| `vX.Y-lts` | patch suivant le dernier tag de cette branche |
+| `vX.Y-lts` | patch suivant le dernier tag stable de cette branche, même commande sur `origin/vX.Y-lts` |
+
+Rafraîchir les tags avant (`git fetch --tags origin`). Le filtre `--exclude '*-*'` écarte les tags de prérelease (`v22.1.0-rc.4`), mergés dans `master` eux aussi.
 
 Annoncer la version retenue dans le rapport : l'auteur la corrige si la PR vise une autre release.
 
