@@ -8,7 +8,7 @@ import { SoftwareIconWrapperComponent } from './software-icon-wrapper.component'
 	template: `
 		<lu-software-icon-wrapper max="5" data-testid="wrapper">
 			@for (icon of icons; track icon) {
-				<span *SoftwareIconWrapperItem>{{ icon }}</span>
+				<span *luSoftwareIconWrapperItem>{{ icon }}</span>
 			}
 		</lu-software-icon-wrapper>
 	`,
@@ -23,7 +23,7 @@ class LoopTestComponent {
 	template: `
 		<lu-software-icon-wrapper max="5" data-testid="wrapper">
 			@for (icon of icons; track icon) {
-				<span *luSoftwareIconWrapperItem>{{ icon }}</span>
+				<span *SoftwareIconWrapperItem>{{ icon }}</span>
 			}
 		</lu-software-icon-wrapper>
 	`,
@@ -43,7 +43,7 @@ describe(SoftwareIconWrapperComponent.name, () => {
 		});
 	});
 
-	describe('items declared with the deprecated luSoftwareIconWrapperItem selector', () => {
+	describe('items declared with the deprecated SoftwareIconWrapperItem selector', () => {
 		it('should still be rendered and counted', async () => {
 			const { container } = await render(DeprecatedSelectorTestComponent);
 
@@ -55,7 +55,7 @@ describe(SoftwareIconWrapperComponent.name, () => {
 	// software-icon-wrapper has no Polish translation yet (see translations.ts), so we exercise the
 	// plural-resolution mechanism itself via an `[intl]` override rather than the real (untranslated) copy.
 	describe('plural resolution of the "see more" label (via intl override)', () => {
-		const iconsTemplate = (count: number): string => Array.from({ length: count }, (_, i) => `<ng-template SoftwareIconWrapperItem>Icon ${i + 1}</ng-template>`).join('\n');
+		const iconsTemplate = (count: number): string => Array.from({ length: count }, (_, i) => `<ng-template luSoftwareIconWrapperItem>Icon ${i + 1}</ng-template>`).join('\n');
 
 		const intl = { seeMore: { few: '{{count}} few-form', many: '{{count}} many-form', other: '{{count}} other-form' } };
 

@@ -1,10 +1,9 @@
 import { Directive, inject, TemplateRef } from '@angular/core';
 
 @Directive({
-	// `luSoftwareIconWrapperItem` is deprecated, to be removed in 23.0: the 22.0 documentation showed it, though no
-	// directive matched it and only the former any-template query rendered it.
+	// `SoftwareIconWrapperItem` is deprecated since 22.1.3 and goes in 23.0, in favour of `luSoftwareIconWrapperItem`.
 	// eslint-disable-next-line @angular-eslint/directive-selector
-	selector: '[SoftwareIconWrapperItem],[luSoftwareIconWrapperItem]',
+	selector: '[luSoftwareIconWrapperItem],[SoftwareIconWrapperItem]',
 	standalone: true,
 })
 export class SoftwareIconWrapperItemDirective {
