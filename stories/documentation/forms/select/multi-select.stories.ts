@@ -266,7 +266,7 @@ export const WithMultiDisplayer = generateStory({
 	(clueChange)="clue = $event"
 >
 	<ng-container *luMultiDisplayer="let values; select: selectRef">
-		<lu-multi-select-counter-displayer [selected]="values" label="légumes sélectionnés" />
+		<lu-multi-select-counter-displayer [selected]="values" [labelFn]="legumesPluralFn" />
 	</ng-container>
 </lu-multi-select>`,
 	neededImports: {

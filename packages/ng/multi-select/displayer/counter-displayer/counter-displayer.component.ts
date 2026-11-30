@@ -1,18 +1,16 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, input, OnInit, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, OnInit, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { ChipComponent } from '@lucca-front/ng/chip';
-import { isNotNil, syncInputSignal } from '@lucca-front/ng/core';
+import { getIntlPluralLabel, isNotNil, LOCALE_PLURAL_RULES, LuPluralForms, syncInputSignal } from '@lucca-front/ng/core';
 import { ILuOptionContext, LU_OPTION_CONTEXT, ɵLuOptionOutletDirective } from '@lucca-front/ng/core-select';
-import { LuTooltipModule } from '@lucca-front/ng/tooltip';
 import { BehaviorSubject } from 'rxjs';
 import { LuMultiSelectInputComponent } from '../../input';
 import { LuMultiSelectDisplayerInputDirective } from '../displayer-input.directive';
 
 @Component({
 	selector: 'lu-multi-select-counter-displayer',
-	imports: [AsyncPipe, LuTooltipModule, ChipComponent, ɵLuOptionOutletDirective, FormsModule, LuMultiSelectDisplayerInputDirective],
+	imports: [AsyncPipe, ChipComponent, ɵLuOptionOutletDirective, LuMultiSelectDisplayerInputDirective],
 	template: `
 		<div class="multipleSelect-displayer mod-filter" [class.is-filled]="((selectedOptions$ | async)?.length ?? 0) > 0">
 			@if (select.bottomSheetMode()) {
@@ -28,7 +26,7 @@ import { LuMultiSelectDisplayerInputDirective } from '../displayer-input.directi
 						</lu-chip>
 					}
 					@if ((selectedOptions?.length ?? 0) > 1) {
-						<lu-chip class="multipleSelect-displayer-chip" unkillable withEllipsis>{{ selectedOptions?.length }} {{ label() }}</lu-chip>
+						<lu-chip class="multipleSelect-displayer-chip" unkillable withEllipsis>{{ counterLabel() }}</lu-chip>
 					}
 				</div>
 			}
@@ -40,6 +38,7 @@ import { LuMultiSelectDisplayerInputDirective } from '../displayer-input.directi
 export class LuMultiSelectCounterDisplayerComponent<T> implements OnInit {
 	readonly select = inject<LuMultiSelectInputComponent<T>>(LuMultiSelectInputComponent);
 	readonly context = inject<ILuOptionContext<T[]>>(LU_OPTION_CONTEXT);
+	private readonly pluralRules = inject(LOCALE_PLURAL_RULES);
 
 	protected destroyRef = inject(DestroyRef);
 
@@ -53,7 +52,25 @@ export class LuMultiSelectCounterDisplayerComponent<T> implements OnInit {
 
 	readonly selected = input<T[]>([]);
 
-	readonly label = input.required<string>();
+	/**
+	 * @deprecated use labelFn
+	 */
+	readonly label = input<string>();
+
+	/**
+	 * Label of the counter, built from the number of selected options. Return `LuPluralForms` to let the locale pick the plural form.
+	 */
+	readonly labelFn = input<(count: number) => string | LuPluralForms>();
+
+	readonly counterLabel = computed(() => {
+		const labelFn = this.labelFn();
+		const count = this.selected().length;
+		if (labelFn) {
+			const result = labelFn(count);
+			return typeof result === 'string' ? result : getIntlPluralLabel(this.pluralRules, result, count);
+		}
+		return `${count} ${this.label()}`;
+	});
 
 	constructor() {
 		syncInputSignal(this.selected, (options) => {
