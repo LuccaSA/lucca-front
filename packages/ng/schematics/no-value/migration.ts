@@ -1,7 +1,7 @@
 import { Tree, UpdateRecorder } from '@angular-devkit/schematics';
 import type { TmplAstElement } from '@angular/compiler';
 import { applyToUpdateRecorder } from '@schematics/angular/utility/change';
-import { forEachChild, isCallExpression, isDecorator, isIdentifier, isObjectLiteralExpression, isPropertyAssignment, Node, SourceFile, SyntaxKind } from 'typescript';
+import { forEachChild, isArrayLiteralExpression, isCallExpression, isDecorator, isIdentifier, isObjectLiteralExpression, isPropertyAssignment, Node, SourceFile, SyntaxKind } from 'typescript';
 import { AngularTemplate, currentSchematicContext, extractNgTemplatesIncludingHtml, HtmlAst, insertAngularImportIfNeeded, insertTSImportIfNeeded, TemplateNode } from '../lib';
 
 // Only cells of Lucca Front tables are migrated: hand-made tables may use a dash for something else.
@@ -37,8 +37,11 @@ interface Replacement {
 
 export function migrateComponent(sourceFile: SourceFile, path: string, tree: Tree): string {
 	const replacementsByFile = new Map<string, Replacement[]>();
+	const templates = extractNgTemplatesIncludingHtml(sourceFile, tree, path);
+	// A template shared with a component migrated before (same `templateUrl`) already holds `<lu-no-value />`: this component needs the import too.
+	const usesNoValue = templates.some((template) => /<lu-no-value\b/.test(template.content));
 
-	extractNgTemplatesIncludingHtml(sourceFile, tree, path).forEach((template) => {
+	templates.forEach((template) => {
 		const replacements = findReplacements(template, sourceFile);
 		if (replacements.length) {
 			replacementsByFile.set(template.filePath, [...(replacementsByFile.get(template.filePath) ?? []), ...replacements]);
@@ -46,13 +49,15 @@ export function migrateComponent(sourceFile: SourceFile, path: string, tree: Tre
 	});
 
 	if (replacementsByFile.size && !canAddImport(sourceFile)) {
-		// The import can only be added to a single standalone component: report the cells instead of breaking compilation.
+		// The import can only be added to a single standalone component with an `imports` array: report the cells instead of breaking compilation.
 		replacementsByFile.forEach((replacements, filePath) =>
 			replacements.forEach(({ line }) =>
-				currentSchematicContext.warn(`[no-value] ${filePath}:${line} — dash in a cell of a non-standalone component, or of a file with several components: replace it by hand with ${NO_VALUE} and import NoValueComponent.`),
+				currentSchematicContext.warn(
+					`[no-value] ${filePath}:${line} — dash in a cell of a non-standalone component, of a file with several components, or of a component whose imports are not an array: replace it by hand with ${NO_VALUE} and import NoValueComponent.`,
+				),
 			),
 		);
-	} else if (replacementsByFile.size) {
+	} else if (replacementsByFile.size || (usesNoValue && canAddImport(sourceFile))) {
 		const tsUpdate = tree.beginUpdate(path);
 		replacementsByFile.forEach((replacements, filePath) => {
 			const update = filePath === path ? tsUpdate : tree.beginUpdate(filePath);
@@ -72,7 +77,8 @@ export function migrateComponent(sourceFile: SourceFile, path: string, tree: Tre
 }
 
 /**
- * Whether the file holds a single component, standalone: the only case where its `imports` can be updated safely.
+ * Whether the file holds a single component, standalone, with no `imports` or an array literal (not a shared constant):
+ * the only case where its `imports` can be updated safely.
  */
 function canAddImport(sourceFile: SourceFile): boolean {
 	const components: Node[] = [];
@@ -87,8 +93,10 @@ function canAddImport(sourceFile: SourceFile): boolean {
 		return false;
 	}
 	const [argument] = (components[0] as { arguments?: Node[] }).arguments ?? [];
-	const standalone = argument && isObjectLiteralExpression(argument) ? argument.properties.filter(isPropertyAssignment).find((prop) => isIdentifier(prop.name) && prop.name.text === 'standalone') : undefined;
-	return standalone?.initializer.kind !== SyntaxKind.FalseKeyword;
+	const properties = argument && isObjectLiteralExpression(argument) ? argument.properties.filter(isPropertyAssignment) : [];
+	const property = (name: string) => properties.find((prop) => isIdentifier(prop.name) && prop.name.text === name);
+	const imports = property('imports');
+	return property('standalone')?.initializer.kind !== SyntaxKind.FalseKeyword && (!imports || isArrayLiteralExpression(imports.initializer));
 }
 
 function replace(update: UpdateRecorder, replacements: Replacement[]): void {
