@@ -350,7 +350,10 @@ export const handlers = [
 
 	http.get(
 		'/lucca-api/legal-entities',
-		v5Collection('legal-entities', mockLegalEntities, (items) => items),
+		v5Collection('legal-entities', mockLegalEntities, (items, params) => {
+			const search = params.get('search')?.toLowerCase();
+			return items.filter((entity) => !search || entity.legalName.toLowerCase().includes(search));
+		}),
 	),
 
 	http.get(

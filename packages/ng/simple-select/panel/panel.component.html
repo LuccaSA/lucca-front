@@ -56,7 +56,12 @@
 </ng-template>
 
 <ng-template #panelContent>
-	<lu-listbox [tree]="!!treeGenerator" [state]="listboxState()" [statusMsg]="listboxStatusMsg()">
+	<lu-listbox
+		[tree]="!!treeGenerator"
+		[collapsable]="!!treeGenerator?.collapsable"
+		[state]="listboxState()"
+		[statusMsg]="listboxStatusMsg()"
+	>
 		<!-- The header is projected inside the listbox because it can contain selectable elements
 		that are referenced by aria-activedescendant -->
 		<ng-container ngProjectAs="[listbox-header]">
@@ -91,6 +96,7 @@
 						[optionComparer]="optionComparer()"
 						[selectedOptions]="selectedOptions()"
 						[optionIndex]="index"
+						[collapsable]="!!treeGenerator.collapsable"
 						(toggleOne)="panelRef.emitValue($event)"
 						simpleMode
 					/>

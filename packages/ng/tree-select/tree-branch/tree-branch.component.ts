@@ -144,7 +144,18 @@ export class TreeBranchComponent<T> {
 			this.reportExpanded(true);
 			return;
 		}
-		this.#highlight(this.childBranches()[0]?.rootOptionRef());
+		this.#highlight(this.#firstReachableChild());
+	}
+
+	/**
+	 * The first child the highlight may land on. A disabled or hidden row is skipped the same way
+	 * the key manager skips it when moving down, so ArrowRight never activates a row the arrow keys
+	 * themselves cannot reach — and on which Enter would otherwise still act.
+	 */
+	#firstReachableChild(): ɵCoreSelectPanelElement<T> | undefined {
+		return this.childBranches()
+			.map((child) => child.rootOptionRef())
+			.find((option) => option && !option.disabled && !option.isHidden());
 	}
 
 	/** Tree pattern: folds an unfolded row, or moves from a row to its parent. */
@@ -225,11 +236,32 @@ export class TreeBranchComponent<T> {
 			this.coveredUnselect.emit(node);
 			return;
 		}
-		const optionComparer = this.optionComparer();
 		this.parentSelectionSwapped.emit({
-			select: this.flattenTree(this.branch(), true).filter((option) => !optionComparer(option, node)),
+			select: this.#replacementsExcluding(this.branch(), node),
 			unselect: [this.branch().node],
 		});
+	}
+
+	/**
+	 * The rules taking the place of the broken one: at each level on the way down to the unchecked
+	 * row, the siblings it leaves behind. A subtree the unchecked row is not in becomes a rule of
+	 * its own, standing for what it holds the way the broken one did; the one holding it is opened
+	 * up in turn, so no replacement ends up covering the row the user just unchecked.
+	 */
+	#replacementsExcluding(branch: TreeNode<T>, node: T): T[] {
+		const optionComparer = this.optionComparer();
+		const replacements: T[] = [];
+		for (const child of branch.children ?? []) {
+			if (optionComparer(child.node, node)) {
+				continue;
+			}
+			if (this.flattenTree(child, true).some((option) => optionComparer(option, node))) {
+				replacements.push(...this.#replacementsExcluding(child, node));
+			} else {
+				replacements.push(child.node);
+			}
+		}
+		return replacements;
 	}
 
 	selectOnlyChildren(branchData: TreeNode<T>): void {

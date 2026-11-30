@@ -3,7 +3,7 @@ import { Directive, OnInit, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { TreeGenerator, TreeNode, applySearchDelimiter, luAccumulatePages } from '@lucca-front/ng/core-select';
 import { ALuCoreSelectApiDirective } from '@lucca-front/ng/core-select/api';
-import { BehaviorSubject, Observable, map, takeUntil } from 'rxjs';
+import { BehaviorSubject, Observable, finalize, forkJoin, map, of, takeUntil, tap } from 'rxjs';
 import { LuLegalUnitEstablishmentDisplayerComponent } from './legal-unit-establishment-displayer.component';
 import {
 	LuEstablishmentOption,
@@ -72,6 +72,12 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 {
 	protected httpClient = inject(HttpClient);
 
+	/**
+	 * Bigger pages than the select's default: a search walks two collections at once and a legal
+	 * unit its establishments to the end, so fewer, fuller pages cost less than the round-trips.
+	 */
+	protected override pageSize = 50;
+
 	readonly legalUnitsUrl = input<string>('/lucca-api/legal-entities');
 	readonly establishmentsUrl = input<string>('/lucca-api/business-establishments');
 	readonly searchDelimiter = input<string>(' ');
@@ -104,6 +110,16 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 	/** What the current clue matched, per legal unit. A search shows these alone. */
 	readonly #matchedChildren = new Map<string, LuEstablishmentOption[]>();
 
+	/** Legal units whose establishments are on their way: unfolding one again must not ask twice. */
+	readonly #loadingLegalUnitIds = new Set<string>();
+
+	/**
+	 * Legal units the current clue matched by their own name. They are in the list for themselves,
+	 * not for a subset of what they hold, so they show every establishment they have rather than
+	 * the matched ones — of which they may have none.
+	 */
+	readonly #nameMatchedLegalUnitIds = new Set<string>();
+
 	/**
 	 * Which legal units are unfolded. Held here rather than in the branches, which die with the
 	 * panel: this is what makes an unfolded row still unfolded the next time the panel opens, and
@@ -115,11 +131,12 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 	#expandedBeforeSearch: Set<string> | null = null;
 
 	/**
-	 * Cursor opening each page of the list, learned from the page before it. Pages are asked for
+	 * Cursor opening each page of a collection, learned from the page before it. Pages are asked for
 	 * strictly in order and never two at a time, so remembering them by index is enough to walk a
-	 * cursor-paginated collection through an accumulator that only counts.
+	 * cursor-paginated collection through an accumulator that only counts. Kept per collection: a
+	 * search walks both of them at once, and they run out at pages of their own.
 	 */
-	readonly #cursorByPage = new Map<number, string>();
+	readonly #cursorsByPage = new Map<string, Map<number, string>>();
 
 	protected readonly clue = toSignal(this.clue$);
 
@@ -171,7 +188,8 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 		super.clearLastPageByClue();
 		const clue = this.clue() ?? '';
 		this.#matchedChildren.clear();
-		this.#cursorByPage.clear();
+		this.#nameMatchedLegalUnitIds.clear();
+		this.#cursorsByPage.clear();
 
 		if (clue && this.#expandedBeforeSearch === null) {
 			// Entering a search: what the user had unfolded is put aside, to be given back after
@@ -185,9 +203,24 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 		this.#publishChildren();
 	}
 
-	/** A search shows only what it matched; outside one, everything a legal unit holds. */
+	/**
+	 * A search shows only the establishments it matched; outside one, everything a legal unit holds.
+	 * A legal unit the clue matched by name is the exception: it is listed for itself, so it shows
+	 * everything it holds too, as soon as unfolding it has loaded them.
+	 */
 	#publishChildren(): void {
-		this.#renderedChildren$.next(new Map(this.clue() ? this.#matchedChildren : this.#allChildren));
+		if (!this.clue()) {
+			this.#renderedChildren$.next(new Map(this.#allChildren));
+			return;
+		}
+		const rendered = new Map(this.#matchedChildren);
+		for (const legalUnitId of this.#nameMatchedLegalUnitIds) {
+			const allChildren = this.#allChildren.get(legalUnitId);
+			if (allChildren) {
+				rendered.set(legalUnitId, allChildren);
+			}
+		}
+		this.#renderedChildren$.next(rendered);
 	}
 
 	/**
@@ -203,12 +236,36 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 	}
 
 	/**
-	 * Without a clue the list is the legal units. With one it is built from the establishments
-	 * instead: only their collection can be searched, so a legal unit shows up when it holds a match
-	 * and stays out otherwise — which is also what the guideline asks for.
+	 * Without a clue the list is the legal units. With one it is searched on both levels at once:
+	 * the legal units whose own name matches, and those holding an establishment that does.
 	 */
 	#loadListPage(params: Record<string, string | number | boolean> | null, page: number): Observable<Page<LuLegalUnitOption>> {
 		return this.clue() ? this.#searchLegalUnits(params, page) : this.#fetchLegalUnits(params, page);
+	}
+
+	/**
+	 * Neither collection can answer for the other, so each is walked on its own and their pages are
+	 * merged. A legal unit reached both ways shows up once, and the page is the last one only when
+	 * both collections have run out — the one still holding rows keeps the list going alone.
+	 */
+	#searchLegalUnits(params: Record<string, string | number | boolean> | null, page: number): Observable<Page<LuLegalUnitOption>> {
+		return forkJoin([this.#searchLegalUnitsByName(params, page), this.#searchLegalUnitsByEstablishment(params, page)]).pipe(
+			map(([byName, byEstablishment]) => {
+				const byId = new Map<string, LuLegalUnitOption>();
+				for (const legalUnit of [...byName.items, ...byEstablishment.items]) {
+					if (!byId.has(legalUnit.id)) {
+						byId.set(legalUnit.id, legalUnit);
+					}
+				}
+				this.#publishChildren();
+				return { items: [...byId.values()], nextCursor: byName.nextCursor ?? byEstablishment.nextCursor };
+			}),
+		);
+	}
+
+	/** The legal units whose own name the clue matched, taken from their own collection. */
+	#searchLegalUnitsByName(params: Record<string, string | number | boolean> | null, page: number): Observable<Page<LuLegalUnitOption>> {
+		return this.#fetchLegalUnits(params, page).pipe(tap(({ items }) => items.forEach((legalUnit) => this.#nameMatchedLegalUnitIds.add(legalUnit.id))));
 	}
 
 	#fetchLegalUnits(params: Record<string, string | number | boolean> | null, page: number): Observable<Page<LuLegalUnitOption>> {
@@ -226,7 +283,7 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 	 * join the two collections have. Matches are recorded on the way, so the rows are already in
 	 * place when the branch unfolds.
 	 */
-	#searchLegalUnits(params: Record<string, string | number | boolean> | null, page: number): Observable<Page<LuLegalUnitOption>> {
+	#searchLegalUnitsByEstablishment(params: Record<string, string | number | boolean> | null, page: number): Observable<Page<LuLegalUnitOption>> {
 		return this.#fetchCollection<ApiEstablishment>(this.establishmentsUrl(), { ...params, include: 'embedded,links' }, page).pipe(
 			map((body) => {
 				const legalEntities = (body.embedded?.['legal-entity'] ?? {}) as Record<string, ApiLegalEntity | undefined>;
@@ -241,7 +298,6 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 					this.#recordMatch(establishment);
 				}
 
-				this.#publishChildren();
 				return { items: [...byId.values()], nextCursor: body.links?.next?.cursor ?? null };
 			}),
 		);
@@ -249,20 +305,49 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 
 	#recordMatch(establishment: ApiEstablishment): void {
 		const legalUnitId = establishment.legalEntity.id;
-		// Unfolded so the match is visible. A row folded by hand afterwards leaves this set and
-		// stays folded, until the next clue brings it back.
-		this.#expandedLegalUnitIds.add(legalUnitId);
+		const matched = this.#matchedChildren.get(legalUnitId);
+		// Unfolded on its first match of this search, so the match is visible. A row folded by hand
+		// afterwards leaves this set and stays folded: the later pages of the same clue must not put
+		// it back, only the next clue does.
+		if (!matched) {
+			this.#expandedLegalUnitIds.add(legalUnitId);
+		}
 		const option = luEstablishmentOption({ id: establishment.id, name: establishment.name, legalUnitId });
-		this.#matchedChildren.set(legalUnitId, [...(this.#matchedChildren.get(legalUnitId) ?? []), option]);
+		this.#matchedChildren.set(legalUnitId, [...(matched ?? []), option]);
 	}
 
 	/**
 	 * Splices the establishments of every unfolded legal unit right after it. Done here rather than in
 	 * the branch because the accumulated option list is a single array indexed by page, and the
 	 * hierarchy is only a view over it: children held in a branch would never reach it.
+	 *
+	 * Options are deduplicated on the way: a search lists the legal units its matches belong to, so a
+	 * legal unit whose establishments matched on two pages is accumulated twice — once a duplicate
+	 * row with the same tracking key, once its children spliced in twice.
 	 */
 	protected override transformOptions(options: readonly LuLegalUnitEstablishmentOption[]): Observable<readonly LuLegalUnitEstablishmentOption[]> {
-		return this.#renderedChildren$.pipe(map((children) => options.flatMap((option) => (option.kind === 'legalUnit' ? [option, ...(children.get(option.id) ?? [])] : [option]))));
+		return this.#renderedChildren$.pipe(
+			map((children) => {
+				const seen = new Set<unknown>();
+				const result: LuLegalUnitEstablishmentOption[] = [];
+				const push = (option: LuLegalUnitEstablishmentOption): boolean => {
+					const key = this.optionKey(option);
+					if (seen.has(key)) {
+						return false;
+					}
+					seen.add(key);
+					result.push(option);
+					return true;
+				};
+				for (const option of options) {
+					if (!push(option) || option.kind !== 'legalUnit') {
+						continue;
+					}
+					(children.get(option.id) ?? []).forEach(push);
+				}
+				return result;
+			}),
+		);
 	}
 
 	generateTrees(items: LuLegalUnitEstablishmentOption[]): TreeNode<LuLegalUnitEstablishmentOption>[] {
@@ -306,14 +391,23 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 		}
 
 		// Fetched once per legal unit: folding a row back keeps its establishments, so unfolding it
-		// again costs nothing.
-		if (!expanded || this.#allChildren.has(option.id)) {
+		// again costs nothing, and one already on its way is waited for rather than asked for again.
+		if (!expanded || this.#allChildren.has(option.id) || this.#loadingLegalUnitIds.has(option.id)) {
 			this.#publishChildren();
 			return;
 		}
 
+		this.#loadingLegalUnitIds.add(option.id);
+		// Published before the fetch so the row reads as unfolded straight away: the tree is rebuilt
+		// from the options, so a state only published on answer leaves the row folded meanwhile — and
+		// every further unfold key press would ask for the same establishments again.
+		this.#publishChildren();
+
 		this.#fetchEstablishmentsOf(option.id)
-			.pipe(takeUntil(this.destroy$))
+			.pipe(
+				takeUntil(this.destroy$),
+				finalize(() => this.#loadingLegalUnitIds.delete(option.id)),
+			)
 			.subscribe((establishments) => {
 				this.#allChildren.set(option.id, establishments);
 				this.#publishChildren();
@@ -345,7 +439,15 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 	 * without it, and every next one with the cursor the page before handed back.
 	 */
 	#fetchCollection<T>(url: string, params: Record<string, string | number | boolean> | null, page: number, cursor?: string | null): Observable<ApiCollection<T>> {
-		const pageCursor = cursor === undefined ? (page === 0 ? null : (this.#cursorByPage.get(page) ?? null)) : cursor;
+		const cursors = this.#cursorsByPage.get(url) ?? new Map<number, string>();
+		this.#cursorsByPage.set(url, cursors);
+		// No cursor recorded for this page means the collection ran out before it. The page was asked
+		// for by the other collection of a search, which still has rows: answering empty leaves the
+		// list to it, where asking without a cursor would serve the first page all over again.
+		if (cursor === undefined && page > 0 && !cursors.has(page)) {
+			return of({});
+		}
+		const pageCursor = cursor === undefined ? (page === 0 ? null : (cursors.get(page) ?? null)) : cursor;
 		return this.httpClient
 			.get<ApiCollection<T>>(url, {
 				headers: { 'Api-Version': API_VERSION },
@@ -360,7 +462,7 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 				map((body) => {
 					const next = body?.links?.next?.cursor;
 					if (cursor === undefined && next) {
-						this.#cursorByPage.set(page + 1, next);
+						cursors.set(page + 1, next);
 					}
 					return body ?? {};
 				}),

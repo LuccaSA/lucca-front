@@ -64,13 +64,23 @@ export class CoreSelectKeyManager<T> {
 		this.#cdkKeyManager?.setActiveItem(index);
 	}
 
+	/**
+	 * Moves the highlight onto a row the caller picked. Setting an item active by index is explicit
+	 * activation, which the CDK lets through whatever the skip predicate says, so the rows that
+	 * predicate rejects are refused here too: a hidden or disabled row must never become the active
+	 * descendant the combobox points at, nor the row Enter acts on.
+	 */
 	setActiveItemByElement(item: CoreSelectPanelElement<T>): void {
+		if (item.disabled || item.isHidden()) {
+			return;
+		}
 		const index = this.#queryList().indexOf(item);
 		if (index !== -1) {
 			this.#cdkKeyManager?.setActiveItem(index);
 		}
 	}
 
+	/** Highlights the row holding this option, leaving the current highlight alone if it is unreachable. */
 	highlightOption(option: T): void {
 		if (!this.#options) {
 			return;
@@ -84,7 +94,7 @@ export class CoreSelectKeyManager<T> {
 				map((options) =>
 					options.findIndex((el) => {
 						const elOption = el.option();
-						return isNotNil(elOption) && optionComparer(elOption, option);
+						return isNotNil(elOption) && !el.disabled && !el.isHidden() && optionComparer(elOption, option);
 					}),
 				),
 				filter((index) => index !== -1),

@@ -2,7 +2,7 @@ import { OverlayContainer } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component, getDebugNode } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
-import { ɵCoreSelectPanelElement } from '@lucca-front/ng/core-select';
+import { LuDisabledOptionDirective, LuOptionDirective, ɵCoreSelectPanelElement } from '@lucca-front/ng/core-select';
 import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 import { LuMultiSelectInputComponent } from '../input/select-input.component';
 
@@ -425,5 +425,117 @@ describe('LuMultiSelectPanelComponent (tree mode)', () => {
 		fixture.detectChanges();
 
 		expect(fixture.componentInstance.value).toEqual([radish]);
+	}));
+});
+
+describe('LuMultiSelectPanelComponent (tree mode, three levels)', () => {
+	// "Europe" (1) → "France" (2) → "Paris" (3), "Lyon" (4)
+	const europe: TreeNodeEntity = { id: 1, name: 'Europe', parentId: null };
+	const france: TreeNodeEntity = { id: 2, name: 'France', parentId: 1 };
+	const paris: TreeNodeEntity = { id: 3, name: 'Paris', parentId: 2 };
+	const lyon: TreeNodeEntity = { id: 4, name: 'Lyon', parentId: 2 };
+	const tree = [europe, france, paris, lyon];
+
+	@Component({
+		template: `<lu-multi-select [treeSelect]="groupingFn" parentStandsForChildren [options]="options" [optionKey]="optionKey" [(ngModel)]="value" />`,
+		imports: [LuMultiSelectInputComponent, TreeSelectDirective, FormsModule],
+		changeDetection: ChangeDetectionStrategy.OnPush,
+	})
+	class HostComponent {
+		readonly options = tree;
+		readonly optionKey = (node: TreeNodeEntity) => node.id;
+		readonly groupingFn = (node: TreeNodeEntity): TreeNodeEntity | null => tree.find((candidate) => candidate.id === node.parentId) ?? null;
+		value: TreeNodeEntity[] = [];
+	}
+
+	let fixture: ComponentFixture<HostComponent>;
+	let overlayContainerElement: HTMLElement;
+
+	function clickRow(index: number): void {
+		overlayContainerElement.querySelectorAll<HTMLElement>('lu-select-option')[index].click();
+		fixture.detectChanges();
+		tick();
+		fixture.detectChanges();
+	}
+
+	beforeEach(fakeAsync(() => {
+		TestBed.configureTestingModule({ imports: [HostComponent] });
+		fixture = TestBed.createComponent(HostComponent);
+		overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
+		fixture.detectChanges();
+		(fixture.debugElement.children[0].componentInstance as LuMultiSelectInputComponent<TreeNodeEntity>).openPanel();
+		fixture.detectChanges();
+		tick(20);
+		fixture.detectChanges();
+	}));
+
+	it('should leave the unchecked row covered by nothing when the broken rule had levels below it', fakeAsync(() => {
+		clickRow(0);
+		expect(fixture.componentInstance.value).toEqual([europe]);
+
+		// Paris was covered by the Europe rule. France cannot replace it: it stands for Paris too, so
+		// it would cover the very row just unchecked — only Lyon is left standing.
+		clickRow(2);
+
+		expect(fixture.componentInstance.value).toEqual([lyon]);
+	}));
+});
+
+describe('LuMultiSelectPanelComponent (tree mode, disabled rows)', () => {
+	// "Red" (1) → "Tomato" (2, disabled), "Radish" (3)
+	const red: TreeNodeEntity = { id: 1, name: 'Red', parentId: null };
+	const tomato: TreeNodeEntity = { id: 2, name: 'Tomato', parentId: 1 };
+	const radish: TreeNodeEntity = { id: 3, name: 'Radish', parentId: 1 };
+	const tree = [red, tomato, radish];
+
+	@Component({
+		template: `
+			<lu-multi-select #ref [treeSelect]="groupingFn" collapsable [options]="options" [optionKey]="optionKey" [(ngModel)]="value">
+				<ng-template luOption [luOptionSelect]="ref" let-node>
+					<span [luDisabledOption]="node.id === 2">{{ node.name }}</span>
+				</ng-template>
+			</lu-multi-select>
+		`,
+		imports: [LuMultiSelectInputComponent, TreeSelectDirective, LuOptionDirective, LuDisabledOptionDirective, FormsModule],
+		changeDetection: ChangeDetectionStrategy.OnPush,
+	})
+	class HostComponent {
+		readonly options = tree;
+		readonly optionKey = (node: TreeNodeEntity) => node.id;
+		readonly groupingFn = (node: TreeNodeEntity): TreeNodeEntity | null => tree.find((candidate) => candidate.id === node.parentId) ?? null;
+		value: TreeNodeEntity[] = [];
+	}
+
+	let fixture: ComponentFixture<HostComponent>;
+	let overlayContainerElement: HTMLElement;
+
+	function pressArrowRight(): void {
+		const host = fixture.debugElement.children[0].nativeElement as HTMLElement;
+		host.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', keyCode: 39, bubbles: true, cancelable: true }));
+		fixture.detectChanges();
+		tick();
+		fixture.detectChanges();
+	}
+
+	beforeEach(fakeAsync(() => {
+		TestBed.configureTestingModule({ imports: [HostComponent] });
+		fixture = TestBed.createComponent(HostComponent);
+		overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
+		fixture.detectChanges();
+		(fixture.debugElement.children[0].componentInstance as LuMultiSelectInputComponent<TreeNodeEntity>).openPanel();
+		fixture.detectChanges();
+		tick(20);
+		fixture.detectChanges();
+	}));
+
+	it('should pass over a disabled first child when ArrowRight goes down into a branch', fakeAsync(() => {
+		pressArrowRight();
+		pressArrowRight();
+
+		const input = fixture.debugElement.children[0].nativeElement.querySelector('input') as HTMLInputElement;
+		const active = document.getElementById(input.getAttribute('aria-activedescendant') ?? '');
+		// Tomato is disabled: the arrow keys never stop on it, and neither does the move into the branch
+		expect(active?.textContent?.trim()).toBe('Radish');
+		expect(overlayContainerElement.querySelectorAll<HTMLElement>('lu-select-option')[1].classList).not.toContain('is-highlighted');
 	}));
 });

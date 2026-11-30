@@ -151,12 +151,16 @@ describe(LuCoreSelectLegalUnitEstablishmentDirective.name, () => {
 		httpTestingController.expectNone((candidate) => candidate.url === establishmentsUrl);
 	}));
 
-	/** A search only queries the establishments: their collection is the sole one that takes a clue. */
-	function search(clue: string, matched: ReturnType<typeof establishment>[], embedded: Record<string, unknown> = {}): void {
+	/**
+	 * A search queries both collections: the establishments the clue matched, and the legal units
+	 * whose own name it matched. Clearing the clue simply lists the legal units again.
+	 */
+	function search(clue: string, matched: ReturnType<typeof establishment>[], embedded: Record<string, unknown> = {}, nameMatched: ReturnType<typeof legalEntity>[] = []): void {
 		host.multiSelect().clueChanged(clue);
 		fixture.detectChanges();
 		tick(300);
 		fixture.detectChanges();
+		const legalUnits = clue ? nameMatched : [legalEntity('le-1', 'Lucca SAS'), legalEntity('le-2', 'Lucca Software GMBH')];
 		httpTestingController
 			.match((request) => request.url === establishmentsUrl)
 			.filter((request) => !request.cancelled)
@@ -164,7 +168,7 @@ describe(LuCoreSelectLegalUnitEstablishmentDirective.name, () => {
 		httpTestingController
 			.match((request) => request.url === legalEntitiesUrl)
 			.filter((request) => !request.cancelled)
-			.forEach((request) => request.flush(collection([legalEntity('le-1', 'Lucca SAS'), legalEntity('le-2', 'Lucca Software GMBH')])));
+			.forEach((request) => request.flush(collection(legalUnits)));
 		tick();
 		fixture.detectChanges();
 	}
@@ -178,6 +182,86 @@ describe(LuCoreSelectLegalUnitEstablishmentDirective.name, () => {
 		// The legal unit does not match the clue itself, yet it has to show up to hold the match
 		expect(optionKeys()).toEqual(['legalUnit:le-1', 'establishment:be-10']);
 		expect(expandedIds()).toEqual(['le-1']);
+	}));
+
+	it('should list a legal unit whose own name the clue matched, with no match to unfold', fakeAsync(() => {
+		openPanel();
+		flushLegalEntities();
+
+		search('lucca software', [], {}, [legalEntity('le-2', 'Lucca Software GMBH')]);
+
+		// Matched for itself, so nothing forces it open: it holds no match, only establishments
+		expect(optionKeys()).toEqual(['legalUnit:le-2']);
+		expect(expandedIds()).toEqual([]);
+	}));
+
+	it('should list a legal unit reached by both halves of the search only once', fakeAsync(() => {
+		openPanel();
+		flushLegalEntities();
+
+		search('lucca', [establishment('be-10', 'Lucca Brest', 'le-1')], { 'legal-entity': { 'le-1': legalEntity('le-1', 'Lucca SAS') } }, [legalEntity('le-1', 'Lucca SAS')]);
+
+		expect(optionKeys()).toEqual(['legalUnit:le-1', 'establishment:be-10']);
+	}));
+
+	it('should show every establishment of a legal unit matched by name, not only the matched ones', fakeAsync(() => {
+		openPanel();
+		flushLegalEntities();
+		search('lucca sas', [], {}, [legalEntity('le-1', 'Lucca SAS')]);
+
+		expandLegalUnit('le-1', 'Lucca SAS');
+		httpTestingController
+			.expectOne((candidate) => candidate.url === establishmentsUrl)
+			.flush(collection([establishment('be-10', 'Lucca Brest', 'le-1'), establishment('be-11', 'Lucca Nantes', 'le-1')]));
+		tick();
+		fixture.detectChanges();
+
+		expect(optionKeys()).toEqual(['legalUnit:le-1', 'establishment:be-10', 'establishment:be-11']);
+	}));
+
+	it('should ask both collections for pages of 50', fakeAsync(() => {
+		openPanel();
+
+		const request = httpTestingController.expectOne((candidate) => candidate.url === legalEntitiesUrl);
+		expect(request.request.params.get('limit')).toBe('50');
+		request.flush(collection([]));
+		tick();
+	}));
+
+	it('should list a legal unit matched on two search pages once, children and all', fakeAsync(() => {
+		openPanel();
+		flushLegalEntities();
+
+		host.multiSelect().clueChanged('lucca');
+		fixture.detectChanges();
+		tick(300);
+		fixture.detectChanges();
+		// Page 0: one match, with another page behind it on the establishments alone
+		httpTestingController
+			.match((request) => request.url === establishmentsUrl)
+			.filter((request) => !request.cancelled)
+			.forEach((request) => request.flush(collection([establishment('be-10', 'Lucca Brest', 'le-1')], 'est-2', { 'legal-entity': { 'le-1': legalEntity('le-1', 'Lucca SAS') } })));
+		httpTestingController
+			.match((request) => request.url === legalEntitiesUrl)
+			.filter((request) => !request.cancelled)
+			.forEach((request) => request.flush(collection([])));
+		tick();
+		fixture.detectChanges();
+
+		host.multiSelect().nextPage$.next();
+		tick();
+		fixture.detectChanges();
+
+		// The legal units ran out at page 0: asking them again without a cursor would serve page 0 over
+		httpTestingController.expectNone((request) => request.url === legalEntitiesUrl);
+		httpTestingController
+			.expectOne((request) => request.url === establishmentsUrl && request.params.get('page') === 'est-2')
+			.flush(collection([establishment('be-11', 'Lucca Nantes', 'le-1')], null, { 'legal-entity': { 'le-1': legalEntity('le-1', 'Lucca SAS') } }));
+		tick();
+		fixture.detectChanges();
+
+		// One row for the legal unit, however many of its establishments the clue reached
+		expect(optionKeys()).toEqual(['legalUnit:le-1', 'establishment:be-10', 'establishment:be-11']);
 	}));
 
 	it('should leave a legal unit folded by hand during a search folded', fakeAsync(() => {
@@ -207,6 +291,22 @@ describe(LuCoreSelectLegalUnitEstablishmentDirective.name, () => {
 
 		// What the search did to the unfolding goes with it
 		expect(expandedIds()).toEqual(['le-2']);
+	}));
+
+	it('should ask for the establishments of a legal unit once while they are on their way', fakeAsync(() => {
+		openPanel();
+		flushLegalEntities();
+
+		expandLegalUnit('le-1', 'Lucca SAS');
+		// Unfolded again before the first answer: the row reads as unfolded already, and the second
+		// ask would walk the very same pages
+		expandLegalUnit('le-1', 'Lucca SAS');
+
+		httpTestingController.expectOne((candidate) => candidate.url === establishmentsUrl).flush(collection([establishment('be-10', 'Lucca Brest', 'le-1')]));
+		tick();
+		fixture.detectChanges();
+
+		expect(optionKeys()).toEqual(['legalUnit:le-1', 'establishment:be-10', 'legalUnit:le-2']);
 	}));
 
 	it('should keep a legal unit unfolded when the panel is closed and opened again', fakeAsync(() => {

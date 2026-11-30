@@ -22,7 +22,7 @@ Status: accepted
 
 **Decision** — Two calls, combined on the client. The legal-units call drives the top level, page by page as the list scrolls, and unfolding a legal unit fetches its establishments.
 
-**Consequences** — The establishments of a legal unit are merged back into the accumulated option list rather than held in its row: the list a select accumulates is flat, and the hierarchy is only a view built over it. A legal unit is fetched once, however many times it is unfolded. Search needs a third query mode: it hits the establishments collection globally, then unfolds the legal units the matches belong to.
+**Consequences** — The establishments of a legal unit are merged back into the accumulated option list rather than held in its row: the list a select accumulates is flat, and the hierarchy is only a view built over it. A legal unit is fetched once, however many times it is unfolded. Search needs a third query mode, which hits both collections at once (see 2026-11-24).
 
 **Rejected options** — Holding each legal unit's establishments in its own row would have to make the tree generator reactive, which the select reads once when its panel opens. Asking the back end for a combined or tree-shaped route was not retained for this cycle.
 
@@ -87,3 +87,27 @@ Status: accepted
 **Consequences** — A component or a wrapper added inside a tree later has to follow the same rule, or the whole tree degrades again in Safari. The loading message keeps its text for screen readers: `presentation` only drops the semantics of a `span`, which has none.
 
 **Sources** — [Tree View pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) (WAI-ARIA APG).
+
+## 2026-11-24 — A search queries both collections, in pages of 50
+
+Status: accepted
+
+**Context** — Searching the establishments alone leaves a legal unit out of the list whenever the clue matches its own name and none of its establishments: typing the name of a legal unit found nothing, which is the first thing anyone types in this field.
+
+**Decision** — With a clue, both collections are searched: the legal units whose own name matches, and the establishments whose name does, whose legal units come along to hold them. The two lists are merged, a legal unit reached both ways showing up once. Pages hold 50 rows rather than the select's default 20.
+
+**Consequences** — Each collection is walked with a cursor of its own, so a page is the last one only when both have run out — the one still holding rows keeps the list going alone, the other answering empty rather than serving its first page again. A legal unit matched by its name is listed for itself: unfolding it shows every establishment it holds, where one reached through a match shows the matched ones alone, and nothing unfolds it on its own since it may hold no match at all. Options are deduplicated when the children are spliced in, since the same legal unit can be reached from several pages of the same search. Fifty rows a page means fewer round-trips for the two searches and for the establishments of a legal unit, which are walked to the end.
+
+**Rejected options** — Filtering the legal units client-side over the pages already loaded only finds what the list happened to have reached. Asking the back end for a route searching both levels at once was not retained for this cycle, the same way the combined route was.
+
+## 2026-11-24 — A rule is broken into the rows the branch shows, and nothing more
+
+Status: accepted
+
+**Context** — A branch knows the children it displays: those loaded, and, during a search, those the clue matched. Two moments ask for more than that. Breaking a rule — the legal unit leaves, its establishments take its place — can only give back the establishments it has in hand: a rule covering Paris and Marseille, broken while a search shows Paris alone, gives back nothing and Marseille is dropped. Selecting a legal unit as a rule absorbs the establishments already picked under it the same way, so one preselected under a branch never unfolded stays in the value next to the rule that covers it.
+
+**Decision** — Left as is. The branch acts on what it shows, and the complete membership of a rule is not resolved behind the user's back.
+
+**Consequences** — Breaking a rule from a search is lossy as soon as the clue hides part of what the rule covered, and a rule can be published alongside an establishment it already covers, which reappears on its own when the rule is removed. Both are limits of a tree whose branches are loaded on demand, not of the swap itself: the complete membership is only knowable by asking the API for every establishment of the legal unit at the moment the selection changes.
+
+**Revisit if** — The swap is worth making asynchronous: `TreeNode` would carry the rule's complete membership, filled by a generator that fetches it for the legal units a search surfaces as selected, and the branch would read it instead of its displayed children.

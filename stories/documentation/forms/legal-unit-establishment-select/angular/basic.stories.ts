@@ -55,6 +55,6 @@ export const Basic = {
 	args: {
 		label: 'Unités légales et établissements',
 		clearable: true,
-		selection: null,
+		selection: { legalUnits: [], establishments: [] },
 	},
 };
