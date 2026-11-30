@@ -80,11 +80,14 @@
 					</span>
 					@if (someGroupOptionEnabled()(group.options)) {
 						@let groupCtx = group.options | luOptionsGroupContext: selectedOptions : optionComparer();
+						@let groupActionId = selectId + "-group-" + groupIndex + "-action";
 						<div
 							group-action
 							class="link"
+							role="option"
 							luCoreSelectPanelElement
-							[elementId]="selectId + '-group-' + group.key + '-action'"
+							[elementId]="groupActionId"
+							[attr.id]="groupActionId"
 							(selected)="toggleOptions(groupCtx.notSelectedOptions, group.options, group.key)"
 							[disabled]="groupLoadingKeys().has(group.key)"
 							(click)="toggleOptions(groupCtx.notSelectedOptions, group.options, group.key)"
