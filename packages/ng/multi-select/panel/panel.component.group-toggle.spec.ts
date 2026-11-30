@@ -91,6 +91,16 @@ describe('LuMultiSelectPanelComponent (group toggle via getGroupOptions)', () =>
 		expect(overlayContainerElement.querySelectorAll('[group-action]').length).toBe(1);
 	}));
 
+	it('exposes the group action as the option the active descendant points at', fakeAsync(() => {
+		openPanel();
+
+		const activeDescendantId = fixture.nativeElement.querySelector('[aria-activedescendant]')?.getAttribute('aria-activedescendant');
+
+		expect(activeDescendantId).toBeTruthy();
+		expect(document.getElementById(activeDescendantId)).toBe(groupAction());
+		expect(groupAction()).toHaveAttribute('role', 'option');
+	}));
+
 	it('selects the full group returned by getGroupOptions, including options not yet rendered', fakeAsync(() => {
 		host.value = [];
 		openPanel();
