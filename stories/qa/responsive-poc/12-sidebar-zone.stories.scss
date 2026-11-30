@@ -1,0 +1,15 @@
+@use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
+
+// What an application writes, scoped to this story
+@include segmentedControl.responsive('container', $scope: '.pocSidebarZoneStory');
+
+// Sidebar of lu-main-layout: the zone needs a width that doesn’t come from its content
+.pocSidebarZoneStory .mainLayout {
+	--components-mainLayout-sidebar-inlineSize: 20rem;
+}
+
+.pocSidebarZoneStory-sidebar {
+	border-inline-end: 1px solid var(--palettes-neutral-300);
+	container: zone / inline-size;
+	min-block-size: 100%;
+}

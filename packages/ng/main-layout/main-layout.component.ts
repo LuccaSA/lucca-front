@@ -23,6 +23,7 @@ function bubblesCountAttribute(value: unknown): 1 | 2 | 3 | null {
 		id: 'main-content',
 		tabindex: '-1',
 		'[class]': 'hostClass()',
+		'[class.mod-contentZone]': 'contentZone()',
 	},
 	providers: [
 		{
@@ -47,6 +48,11 @@ export class MainLayoutComponent {
 	 * Sticks footer on the screen
 	 */
 	readonly footerSticky = input(false, { transform: luBooleanAttribute });
+
+	/**
+	 * Declares the content as the zone followed by the components switched to container queries
+	 */
+	readonly contentZone = input(false, { transform: luBooleanAttribute });
 
 	readonly bubblesStartEnd = input<1 | 2 | 3 | null>(null, { transform: bubblesCountAttribute });
 	readonly bubblesEndStart = input<1 | 2 | 3 | null>(null, { transform: bubblesCountAttribute });

@@ -33,8 +33,10 @@
 			@include withAction;
 		}
 
-		@include media.max('XXS') {
-			@include narrow;
+		:where(&) {
+			@include media.max('XXS') {
+				@include narrow;
+			}
 		}
 	}
 }

@@ -18,8 +18,12 @@
 			@include narrow;
 		}
 
-		// default mod
-		&:not([class*='mod-narrow']),
+		:where(&:not([class*='mod-narrow'])) {
+			@include media.max('XXS') {
+				@include narrow;
+			}
+		}
+
 		&.mod-narrowAtMediaMaxXXS {
 			@include media.max('XXS') {
 				@include narrow;
@@ -44,8 +48,10 @@
 			}
 		}
 
-		@include media.min('S') {
-			@include wide;
+		:where(&) {
+			@include media.min('S') {
+				@include wide;
+			}
 		}
 
 		.dialog &,

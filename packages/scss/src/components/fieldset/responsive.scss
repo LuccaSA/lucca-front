@@ -1,0 +1,41 @@
+@use 'sass:list';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods' as *;
+
+@mixin responsive($at: 'container', $containerName: 'zone', $breakpoint: 'XXS', $inverted: false, $scope: null) {
+	$selector: '.fieldset';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .fieldset';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .fieldset';
+	}
+
+	$narrowSide: not $inverted;
+
+	@if list.length($breakpoint) == 2 {
+		$narrowSide: $inverted;
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	@layer mods {
+		#{$selector} {
+			@if $at == none {
+				@include notNarrow;
+			} @else {
+				@include media.query($breakpoint, $inverted: $narrowSide, $at: $at, $name: $name) {
+					@include narrow;
+				}
+
+				@include media.query($breakpoint, $inverted: not $narrowSide, $at: $at, $name: $name) {
+					@include notNarrow;
+				}
+			}
+		}
+	}
+}

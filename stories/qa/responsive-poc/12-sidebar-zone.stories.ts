@@ -1,0 +1,90 @@
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { Meta, StoryObj } from '@storybook/angular-vite';
+import { PocMeasuresDirective } from './poc-measures.directive';
+import { PocSegmentedComponent } from './poc-segmented.component';
+import { PocShellComponent } from './poc-shell.component';
+
+const layoutCode = `<lu-main-layout class="myLayout" contentZone>
+	<div mainLayoutSidebar class="myLayout-sidebar">
+		<lu-segmented-control>…</lu-segmented-control>
+	</div>
+	…
+</lu-main-layout>`;
+
+const cssCode = `// The sidebar of lu-main-layout is as wide as its content by default: give it a width first
+.myLayout {
+	--components-mainLayout-sidebar-inlineSize: 20rem;
+}
+
+.myLayout-sidebar {
+	container: zone / inline-size;
+}`;
+
+const sassCode = `// styles.scss — same call as in step 2
+@use '@lucca-front/scss/src/main';
+@use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
+
+@include segmentedControl.responsive('container');`;
+
+// POC — not meant to be merged as is.
+@Component({
+	selector: 'poc-sidebar-zone-story',
+	styleUrl: './12-sidebar-zone.stories.scss',
+	encapsulation: ViewEncapsulation.None,
+	imports: [PocShellComponent, PocSegmentedComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	hostDirectives: [PocMeasuresDirective],
+	host: { class: 'pocSidebarZoneStory', 'data-poc-zone': '', 'data-poc-viewport': '' },
+	template: `
+		<poc-shell>
+			<div mainLayoutSidebar class="pocSidebarZoneStory-sidebar">
+				<p class="pocLabel">Sidebar de 320px, déclarée comme zone</p>
+				<poc-segmented />
+			</div>
+			<p class="pocLabel">Contenu de lu-main-layout</p>
+		</poc-shell>
+
+		<div class="pocDoc">
+			<p>
+				Même besoin qu’à <a href="./?path=/story/qa-responsive-poc-4-poser-sa-propre-zone--story" target="_top">l’étape 4, « Poser sa propre zone »</a>, dans la sidebar de lu-main-layout. Précaution
+				en plus : par défaut, la sidebar prend la largeur de son contenu, ce qu’une zone ne permet pas. L’application lui donne d’abord une largeur.
+			</p>
+			<p>À observer : la sidebar fait 320px, sous le palier XXS (480px) : son segmented control passe à la verticale, quelle que soit la largeur de l’écran ou du contenu.</p>
+			<p>Le même mécanisme sur un composant plus chargé : <a href="./?path=/story/qa-responsive-poc-13-footer-deux-états--story" target="_top">l’étape 13, « Footer : deux états »</a>.</p>
+
+			<h2 class="pocDoc-title">Layout</h2>
+			<pre class="pocDoc-code">{{ layoutCode }}</pre>
+			<pre class="pocDoc-code">{{ cssCode }}</pre>
+
+			<h2 class="pocDoc-title">Sass</h2>
+			<pre class="pocDoc-code">{{ sassCode }}</pre>
+			<p>Rien de propre à ce cas : c’est le même appel qu’à l’étape 2.</p>
+
+			<details class="pocDoc-details">
+				<summary class="pocDoc-title">Mécanisme</summary>
+				<ul>
+					<li>
+						<code>container-type: inline-size</code> ignore la largeur des enfants. La sidebar a par défaut <code>inline-size: auto</code> : sans largeur explicite, elle s’effondre à 0 dès qu’elle
+						devient une zone.
+					</li>
+					<li>La largeur passe par la variable du composant, <code>--components-mainLayout-sidebar-inlineSize</code>, posée sur lu-main-layout.</li>
+				</ul>
+			</details>
+		</div>
+	`,
+})
+class PocSidebarZoneStory {
+	readonly layoutCode = layoutCode;
+	readonly cssCode = cssCode;
+	readonly sassCode = sassCode;
+}
+
+export default {
+	title: 'QA/Responsive POC/12. Zone dans la sidebar',
+	component: PocSidebarZoneStory,
+	tags: ['!autodocs'],
+} as Meta;
+
+export const Story: StoryObj<PocSidebarZoneStory> = {
+	name: '12. Zone dans la sidebar',
+};

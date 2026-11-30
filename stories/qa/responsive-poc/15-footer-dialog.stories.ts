@@ -1,0 +1,94 @@
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { ButtonComponent } from '@lucca-front/ng/button';
+import { FooterComponent } from '@lucca-front/ng/footer';
+import { IconComponent } from '@lucca-front/ng/icon';
+import { Meta, StoryObj } from '@storybook/angular-vite';
+import { PocMeasuresDirective } from './poc-measures.directive';
+import { PocShellComponent } from './poc-shell.component';
+
+const sassCode = `// styles.scss
+@use '@lucca-front/scss/src/main';
+@use '@lucca-front/scss/src/components/footer/exports' as footer;
+
+// .myApp holds the whole application, overlays included
+@include footer.responsive('media', $scope: '.myApp');`;
+
+const outputCode = `/* the call: the scope doesn’t count */
+@media (min-width: 50em) {
+	:where(.myApp) .footer { --components-footer-paddingInline: var(--pr-t-spacings-400); } /* (0,1,0) */
+}
+/* the context of the dialog */
+.dialog .footer { --components-footer-paddingInline: var(--pr-t-spacings-300); }          /* (0,2,0) → wins */`;
+
+// POC — not meant to be merged as is.
+@Component({
+	selector: 'poc-footer-dialog-story',
+	styleUrl: './15-footer-dialog.stories.scss',
+	encapsulation: ViewEncapsulation.None,
+	imports: [PocShellComponent, FooterComponent, ButtonComponent, IconComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	hostDirectives: [PocMeasuresDirective],
+	host: { class: 'pocFooterDialogStory', 'data-poc-viewport': '' },
+	template: `
+		<div class="pocFooterDialogStory-app">
+			<poc-shell />
+			<div class="dialog" role="dialog" aria-labelledby="pocFooterDialogTitle">
+				<div class="dialog-inside">
+					<header class="dialog-inside-header">
+						<button type="button" luButton="ghost" class="dialog-inside-header-button">
+							<lu-icon icon="signClose" alt="Fermer" />
+						</button>
+						<div class="dialog-inside-header-container">
+							<h2 class="dialog-inside-header-container-title" id="pocFooterDialogTitle">Modifier la période</h2>
+						</div>
+					</header>
+					<div class="dialog-inside-content">
+						<p>Les absences déjà validées sur cette période ne sont pas modifiées.</p>
+						<p>Les collaborateurs concernés reçoivent une notification avec les nouvelles dates.</p>
+					</div>
+					<lu-footer class="dialog-inside-footer">
+						<button type="button" luButton>Valider</button>
+						<button type="button" luButton="outlined">Annuler</button>
+					</lu-footer>
+				</div>
+			</div>
+		</div>
+
+		<div class="pocDoc">
+			<p>
+				Une dialog s’ouvre en overlay, au-dessus de tout, hors de toute zone. Un appel en &#64;container ne l’atteint donc pas. Elle n’est concernée que par un appel qui la vise : en &#64;media, ou
+				avec une portée assez large pour contenir les overlays, comme une classe sur la racine de l’application. Même là, elle garde ses propres marges : la mixin ne prend jamais le pas sur un
+				contexte.
+			</p>
+			<p>À observer : à partir de S (800px d’écran), l’appel poserait les marges larges (32px), et le footer de la dialog garde pourtant ses marges de 24px.</p>
+
+			<h2 class="pocDoc-title">Sass</h2>
+			<pre class="pocDoc-code">{{ sassCode }}</pre>
+
+			<details class="pocDoc-details">
+				<summary class="pocDoc-title">Mécanisme</summary>
+				<pre class="pocDoc-code">{{ outputCode }}</pre>
+				<ul>
+					<li>La portée est passée dans <code>:where()</code> : l’appel garde la spécificité de <code>.footer</code>, et le contexte de la dialog, plus spécifique, l’emporte.</li>
+					<li>
+						Avec un sélecteur simple, <code>.myApp .footer</code> pèserait autant que <code>.dialog .footer</code> : l’ordre des feuilles de style déciderait, et la dialog pourrait perdre ses marges.
+					</li>
+				</ul>
+			</details>
+		</div>
+	`,
+})
+class PocFooterDialogStory {
+	readonly sassCode = sassCode;
+	readonly outputCode = outputCode;
+}
+
+export default {
+	title: 'QA/Responsive POC/15. Footer dans une dialog',
+	component: PocFooterDialogStory,
+	tags: ['!autodocs'],
+} as Meta;
+
+export const Story: StoryObj<PocFooterDialogStory> = {
+	name: '15. Footer dans une dialog',
+};

@@ -36,3 +36,9 @@
 	--components-mainLayout-bubblesEndStartBlockSize: 174px;
 	--components-mainLayout-bubblesStartEndSvgInsetInlineEnd: -1.5rem;
 }
+
+@mixin contentZone {
+	.mainLayout-content {
+		container: zone / inline-size;
+	}
+}

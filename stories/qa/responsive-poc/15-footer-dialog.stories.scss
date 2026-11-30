@@ -1,0 +1,12 @@
+@use '@lucca-front/scss/src/components/footer/exports' as footer;
+
+// What an application writes: a call whose scope holds the whole application, overlays included
+@include footer.responsive('media', $scope: '.pocFooterDialogStory');
+
+// The dialog is fixed to the viewport: in this story, it opens over the simulated application only,
+// and over the measure lines, like any overlay
+.pocFooterDialogStory-app {
+	contain: layout;
+	position: relative;
+	z-index: 2;
+}

@@ -18,8 +18,10 @@
 			@include vertical;
 		}
 
-		@include media.max('XXS') {
-			@include vertical;
+		:where(&) {
+			@include media.max('XXS') {
+				@include vertical;
+			}
 		}
 	}
 }

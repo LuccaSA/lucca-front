@@ -34,6 +34,7 @@ import { MainLayoutBlockComponent, MainLayoutComponent } from '@lucca-front/ng/m
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `headerSticky` | `headerSticky` | `boolean` | `false` | — | `luBooleanAttribute` | Conserve le header visible en haut du layout. |
 | `footerSticky` | `footerSticky` | `boolean` | `false` | — | `luBooleanAttribute` | Conserve le footer visible en bas du layout. |
+| `contentZone` | `contentZone` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `bubblesStartEnd` | `bubblesStartEnd` | `1 \| 2 \| 3 \| null` | `null` | — | `bubblesCountAttribute` | Affiche des bulles décoratives dans le coin supérieur gauche. |
 | `bubblesEndStart` | `bubblesEndStart` | `1 \| 2 \| 3 \| null` | `null` | — | `bubblesCountAttribute` | Affiche des bulles décoratives dans le coin inférieur droit. |
 | `illustrationStartEnd` | `illustrationStartEnd` | `MainLayoutIllustrationStartEnd \| null` | `null` | — | — | Affiche une illustration dans le coin supérieur gauche. |

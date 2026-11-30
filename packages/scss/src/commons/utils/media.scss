@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use 'sass:string';
 @use 'sass:map';
 @use 'sass:math';
@@ -13,10 +14,24 @@
 
 // les requêtes simples et multiples
 
-@mixin query($breakpoint, $property: 'width', $max: false, $at: 'media', $name: '') {
+// $breakpoint : un palier (à partir de ce palier), ou une plage de deux paliers ('XS', 'S').
+// $inverted vise le complément : sous le palier, ou hors de la plage.
+@mixin query($breakpoint, $property: 'width', $inverted: false, $at: 'media', $name: '') {
+	@if list.length($breakpoint) == 2 {
+		@include range(list.nth($breakpoint, 1), list.nth($breakpoint, 2), $property, $inverted, $at, $name) {
+			@content;
+		}
+	} @else {
+		@include single($breakpoint, $property, $inverted, $at, $name) {
+			@content;
+		}
+	}
+}
+
+@mixin single($breakpoint, $property, $inverted, $at, $name) {
 	$reversed: '';
 
-	@if $max {
+	@if $inverted {
 		$reversed: 'not all and';
 
 		@if $at == 'container' {
@@ -28,41 +43,59 @@
 		$breakpoint: pxToEm(map.get(config.$breakpoints, $breakpoint));
 	}
 
+	$condition: '(min-#{$property}: #{$breakpoint})';
+
+	@if $reversed != '' {
+		$condition: '#{$reversed} #{$condition}';
+	}
+
 	// stylelint-disable-next-line scss/at-rule-no-unknown
-	@#{$at} #{$name} #{$reversed} (min-#{$property}: #{$breakpoint}) {
+	@#{$at} #{$name} #{$condition} {
 		@content;
 	}
 }
 
-@mixin queries($breakpoint1, $breakpoint2, $property: 'width', $at: 'media', $name: '') {
-	$reversed: 'not all and';
-
-	@if $at == 'container' {
-		$reversed: 'not';
+@mixin range($start, $end, $property, $inverted, $at, $name) {
+	@if map.get(config.$breakpoints, $start) {
+		$start: pxToEm(map.get(config.$breakpoints, $start));
 	}
 
-	@if map.get(config.$breakpoints, $breakpoint1) {
-		$breakpoint1: pxToEm(map.get(config.$breakpoints, $breakpoint1));
+	@if map.get(config.$breakpoints, $end) {
+		$end: pxToEm(map.get(config.$breakpoints, $end));
 	}
 
-	@if map.get(config.$breakpoints, $breakpoint2) {
-		$breakpoint2: pxToEm(map.get(config.$breakpoints, $breakpoint2));
+	// si le second palier est plus petit que le premier, on les inverse
+	@if $end < $start {
+		$tmp: $end;
+		$end: $start;
+		$start: $tmp;
 	}
 
-	// si le breakpoint2 est plus petit que le breakpoint1, on les inverse
-	@if ($breakpoint2 < $breakpoint1) {
-		$breakpointTmp: $breakpoint2;
-		$breakpoint2: $breakpoint1;
-		$breakpoint1: $breakpointTmp;
-	}
-
-	// stylelint-disable scss/at-rule-no-unknown
-	@#{$at} #{$name} (min-#{$property}: #{$breakpoint1}) {
-		@#{$at} #{$name} #{$reversed} (min-#{$property}: #{$breakpoint2}) {
+	@if not $inverted {
+		// dans la plage : au-dessus du premier palier et sous le second
+		@include single($start, $property, false, $at, $name) {
+			@include single($end, $property, true, $at, $name) {
+				@content;
+			}
+		}
+	} @else if $at == 'container' {
+		// hors de la plage, en une requête : `or` (une liste à virgule n’est pas sûre en @container)
+		// stylelint-disable-next-line scss/at-rule-no-unknown
+		@#{$at} #{$name} (not (min-#{$property}: #{$start})) or (min-#{$property}: #{$end}) {
+			@content;
+		}
+	} @else {
+		// hors de la plage, en une requête : liste à virgule (ou)
+		@media not all and (min-#{$property}: #{$start}), (min-#{$property}: #{$end}) {
 			@content;
 		}
 	}
-	// stylelint-enable
+}
+
+@mixin queries($breakpoint1, $breakpoint2, $property: 'width', $at: 'media', $name: '') {
+	@include query(($breakpoint1, $breakpoint2), $property: $property, $at: $at, $name: $name) {
+		@content;
+	}
 }
 
 // les raccourcis vers les requêtes pour min/max/between
@@ -74,13 +107,13 @@
 }
 
 @mixin max($breakpoint, $property: 'width', $at: 'media') {
-	@include query($breakpoint, $property: $property, $max: true, $at: $at) {
+	@include query($breakpoint, $property: $property, $inverted: true, $at: $at) {
 		@content;
 	}
 }
 
 @mixin between($breakpoint1, $breakpoint2, $property: 'width', $at: 'media') {
-	@include queries($breakpoint1, $breakpoint2, $property: $property, $at: $at) {
+	@include query(($breakpoint1, $breakpoint2), $property: $property, $at: $at) {
 		@content;
 	}
 }
@@ -94,13 +127,13 @@
 }
 
 @mixin maxWidth($breakpoint, $at: 'media') {
-	@include query($breakpoint, $max: true, $at: $at) {
+	@include query($breakpoint, $inverted: true, $at: $at) {
 		@content;
 	}
 }
 
 @mixin betweenWidths($breakpoint1, $breakpoint2, $at: 'media') {
-	@include queries($breakpoint1, $breakpoint2, $at: $at) {
+	@include query(($breakpoint1, $breakpoint2), $at: $at) {
 		@content;
 	}
 }
@@ -114,13 +147,13 @@
 }
 
 @mixin maxHeight($breakpoint, $at: 'media') {
-	@include query($breakpoint, $max: true, $property: 'height', $at: $at) {
+	@include query($breakpoint, $inverted: true, $property: 'height', $at: $at) {
 		@content;
 	}
 }
 
 @mixin betweenHeights($breakpoint1, $breakpoint2, $at: 'media') {
-	@include queries($breakpoint1, $breakpoint2, $property: 'height', $at: $at) {
+	@include query(($breakpoint1, $breakpoint2), $property: 'height', $at: $at) {
 		@content;
 	}
 }

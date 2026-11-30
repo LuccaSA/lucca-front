@@ -1,0 +1,272 @@
+@use '@lucca-front/scss/src/commons/utils/a11y';
+
+// Simulated application shell, with the dimensions of the Figma mockups:
+// rail (48px) | solution navigation (240px expanded, 40px collapsed, or none) + content | push panel
+.pocShell {
+	block-size: 40rem;
+	display: flex;
+
+	// Sticks to the edges of the Storybook canvas, whose padding is 1rem
+	margin-block-start: -1rem;
+	margin-inline: -1rem;
+	overflow: clip;
+}
+
+.pocShell-banner {
+	align-items: center;
+	background-color: var(--palettes-neutral-200);
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	gap: var(--pr-t-spacings-100);
+	inline-size: 3rem;
+	overflow: hidden;
+	padding-block-start: var(--pr-t-spacings-100);
+}
+
+.pocShell-main {
+	display: flex;
+	flex-grow: 1;
+	min-inline-size: 0;
+}
+
+.pocShell-navSide {
+	--pocShell-navSide-inlineSize: 15rem;
+
+	background-color: var(--palettes-neutral-100);
+	flex-shrink: 0;
+	inline-size: var(--pocShell-navSide-inlineSize);
+	overflow: hidden;
+	padding: var(--pr-t-spacings-100) var(--pr-t-spacings-50) var(--pr-t-spacings-25);
+
+	// Showing, hiding, expanding and collapsing are animated
+	@media (prefers-reduced-motion: no-preference) {
+		transition: inline-size var(--commons-animations-durations-standard) ease-out;
+
+		@starting-style {
+			inline-size: 0;
+		}
+	}
+
+	&.is-collapsed {
+		--pocShell-navSide-inlineSize: 2.5rem;
+	}
+
+	// Set by Angular’s animate.leave until the transition ends
+	&.is-leaving {
+		inline-size: 0;
+		pointer-events: none;
+	}
+}
+
+.pocShell-content {
+	flex-grow: 1;
+	min-inline-size: 0;
+}
+
+// Push panel on the right, resizable by the user: its width is always explicit, so its content can be a zone
+.pocPanel {
+	--pocPanel-handle-inlineSize: 0.25rem;
+
+	background-color: var(--pr-t-elevation-surface-raised);
+	border-inline-start: 1px solid var(--palettes-neutral-200);
+	display: flex;
+	flex-shrink: 0;
+	inline-size: var(--pocPanel-inlineSize);
+	position: relative;
+
+	// Opening and closing: the panel grows from / shrinks to 0 and pushes the content, which slides at its final width
+	@media (prefers-reduced-motion: no-preference) {
+		--pocPanel-transitionDuration: var(--commons-animations-durations-standard);
+
+		transition: inline-size var(--pocPanel-transitionDuration) ease-out;
+
+		@starting-style {
+			inline-size: 0;
+		}
+	}
+
+	&.is-resizing {
+		--pocPanel-transitionDuration: 0s;
+	}
+
+	// Set by Angular’s animate.leave until the transition ends
+	&.is-leaving {
+		inline-size: 0;
+		pointer-events: none;
+	}
+}
+
+.pocPanel-handle {
+	cursor: col-resize;
+	inline-size: var(--pocPanel-handle-inlineSize);
+	inset-block: 0;
+
+	// Centred on the 1px start border
+	inset-inline-start: calc((var(--pocPanel-handle-inlineSize) + 1px) / -2);
+	position: absolute;
+	touch-action: none;
+
+	&:focus-visible {
+		@include a11y.focusVisible($borderRadius: var(--pr-t-border-radius-default));
+	}
+}
+
+.pocPanel-content {
+	flex-shrink: 0;
+	inline-size: calc(var(--pocPanel-inlineSize) - 1px);
+	overflow: auto;
+	padding-inline-start: var(--pocPanel-handle-inlineSize);
+}
+
+// Explanation displayed under each story
+.pocDoc {
+	display: flex;
+	flex-direction: column;
+	font: var(--pr-t-font-body-M);
+	gap: var(--pr-t-spacings-100);
+	margin-block-start: var(--pr-t-spacings-300);
+	max-inline-size: 60rem;
+}
+
+.pocDoc-title {
+	font: var(--pr-t-font-heading-3);
+	margin-block: var(--pr-t-spacings-200) 0;
+}
+
+.pocDoc-details {
+	display: flex;
+	flex-direction: column;
+	gap: var(--pr-t-spacings-100);
+}
+
+.pocDoc-code {
+	background-color: var(--palettes-neutral-50);
+	border: 1px solid var(--palettes-neutral-200);
+	border-radius: var(--pr-t-border-radius-default);
+	font: var(--pr-t-font-body-S);
+	font-family: monospace;
+	margin: 0;
+	overflow: auto;
+	padding: var(--pr-t-spacings-100);
+	white-space: pre;
+}
+
+.pocLabel {
+	font: var(--pr-t-font-body-S);
+	margin-block: var(--pr-t-spacings-200) var(--pr-t-spacings-50);
+	padding-inline: var(--pr-t-spacings-100);
+}
+
+.pocSegmented {
+	display: block;
+	padding-inline: var(--pr-t-spacings-100);
+}
+
+// Indicators displayed in real time: width states of a component, width of each zone and of the viewport
+.pocStates {
+	display: block;
+	padding-block-start: var(--pr-t-spacings-300);
+	position: relative;
+}
+
+.pocMeasures-tag,
+.pocStates-tag {
+	background-color: var(--palettes-neutral-800);
+	border-radius: var(--pr-t-border-radius-default);
+	color: var(--palettes-neutral-0);
+	font: var(--pr-t-font-body-XS);
+	padding: 0 var(--pr-t-spacings-50);
+	pointer-events: none;
+	white-space: nowrap;
+	z-index: 1;
+
+	&:empty {
+		display: none;
+	}
+}
+
+.pocStates-tag {
+	inset-block-start: var(--pr-t-spacings-50);
+	inset-inline-end: var(--pr-t-spacings-100);
+	position: absolute;
+}
+
+.pocMeasures-zone {
+	position: relative;
+}
+
+.pocMeasures-zoneTag {
+	background-color: var(--palettes-product-700);
+	inset-block-end: var(--pr-t-spacings-100);
+	inset-inline-end: var(--pr-t-spacings-100);
+	position: absolute;
+}
+
+.pocMeasures-viewport {
+	background-color: var(--palettes-neutral-600);
+	display: block;
+	inline-size: fit-content;
+	margin-block-start: var(--pr-t-spacings-200);
+}
+
+// Breakpoint lines: the component switches when the edge of the zone, or of the viewport, crosses them
+.pocMeasures-lines {
+	inset-block: 0;
+	overflow: clip;
+	pointer-events: none;
+	position: absolute;
+	z-index: 1;
+}
+
+.pocMeasures-zoneLines {
+	--pocMeasures-line-color: var(--palettes-product-700);
+
+	// One row above the zone width (same font, so 1lh is its height), so that they never overlap
+	--pocMeasures-lineLabel-insetBlockEnd: calc(var(--pr-t-spacings-100) + 1lh + var(--pr-t-spacings-50));
+}
+
+// Holds the lines, positioned by the directive
+.pocMeasures-host {
+	display: block;
+	position: relative;
+}
+
+// Media queries in em use the initial font size, whatever the font size of the page
+.pocMeasures-viewportLines {
+	--pocMeasures-line-color: var(--palettes-neutral-600);
+	--pocMeasures-lineLabel-insetBlockEnd: 0;
+
+	font-size: initial;
+
+	// From the edges of the Storybook canvas, whose padding is 1rem
+	inset-block: -1rem auto;
+	inset-inline: -1rem;
+}
+
+.pocMeasures-line {
+	border-inline-start: 1px dashed var(--pocMeasures-line-color);
+	inset-block: 0;
+	inset-inline-start: var(--pocMeasures-line-insetInlineStart);
+	position: absolute;
+
+	// Set by the directive when the line is beyond the viewport
+	&.is-outside {
+		display: none;
+	}
+}
+
+.pocMeasures-lineLabel {
+	background-color: var(--pocMeasures-line-color);
+	border-radius: var(--pr-t-border-radius-default);
+	color: var(--palettes-neutral-0);
+	font: var(--pr-t-font-body-XS);
+
+	// Before the line, so that it is not clipped when the line is close to the end of the viewport.
+	// At the bottom, level with the width of the zone or of the viewport
+	inset-block-end: var(--pocMeasures-lineLabel-insetBlockEnd);
+	inset-inline-end: var(--pr-t-spacings-25);
+	padding: 0 var(--pr-t-spacings-50);
+	position: absolute;
+	white-space: nowrap;
+}

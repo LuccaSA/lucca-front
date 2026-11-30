@@ -39,7 +39,7 @@ import { FooterComponent } from '@lucca-front/ng/footer';
 | `containerMax` | `containerMax` | `FooterContainerMax \| null` | — | — | — | Définit la largeur maximale du container. |
 | `forceNarrow` | `forceNarrow` | `boolean` | `false` | — | `luBooleanAttribute` | Force le mode narrow (responsive) du footer. |
 | `dialog` | `dialog` | `boolean` | `false` | — | `luBooleanAttribute` | Adapte le footer à son utilisation dans une dialog. |
-| `narrowAtMediaMax` | `narrowAtMediaMax` | `'XXS' \| 'XS' \| 'S' \| 'M'` | `'XXS'` | — | — | Définit le breakpoint pour lequel le mode narrow (responsive) est appliqué. |
+| `narrowAtMediaMax` | `narrowAtMediaMax` | `FooterNarrowAtMediaMax \| null` | `null` | — | — | Définit le breakpoint pour lequel le mode narrow (responsive) est appliqué. |
 
 ## Related files
 

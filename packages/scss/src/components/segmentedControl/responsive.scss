@@ -1,0 +1,41 @@
+@use 'sass:list';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods' as *;
+
+@mixin responsive($at: 'container', $containerName: 'zone', $breakpoint: 'XXS', $inverted: false, $scope: null) {
+	$selector: '.segmentedControl';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .segmentedControl';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .segmentedControl';
+	}
+
+	$verticalSide: not $inverted;
+
+	@if list.length($breakpoint) == 2 {
+		$verticalSide: $inverted;
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	@layer mods {
+		#{$selector} {
+			@if $at == none {
+				@include notVertical;
+			} @else {
+				@include media.query($breakpoint, $inverted: $verticalSide, $at: $at, $name: $name) {
+					@include vertical;
+				}
+
+				@include media.query($breakpoint, $inverted: not $verticalSide, $at: $at, $name: $name) {
+					@include notVertical;
+				}
+			}
+		}
+	}
+}

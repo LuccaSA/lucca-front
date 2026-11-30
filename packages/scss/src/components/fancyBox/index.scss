@@ -8,8 +8,10 @@
 	}
 
 	@layer mods {
-		@include media.max('XS') {
-			@include narrow;
+		:where(&) {
+			@include media.max('XS') {
+				@include narrow;
+			}
 		}
 
 		&.mod-S {
