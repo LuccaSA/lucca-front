@@ -64,11 +64,13 @@ function compactName(name) {
 	return name.replace(/-/g, '').toLowerCase();
 }
 
-/** Changed shipped files → the components whose CHANGELOG.md documents them (the nearest one up the tree). */
-export function changedComponents(changedFiles, changelogDirs) {
+/** Changed shipped files → their CHANGELOG.md; a SCSS component without a same-named one → those of the stylesheets importing it. */
+export function changedComponents(changedFiles, changelogDirs, scssImporters = {}) {
 	const withChangelog = new Set();
 	const withoutChangelog = new Set();
+	const nearestChangelog = (file) => changelogDirs.filter((dir) => file.startsWith(`${dir}/`)).sort((a, b) => b.length - a.length)[0];
 	const byCompactName = (name) => changelogDirs.filter((dir) => compactName(dir.split('/').at(-1)) === compactName(name));
+	const byImport = (name) => [...new Set((scssImporters[name] ?? []).map(nearestChangelog).filter(Boolean))];
 	for (const file of changedFiles.filter((f) => !NOT_SHIPPED.test(f))) {
 		const scss = /^packages\/scss\/src\/components\/([^/]+)\//.exec(file);
 		const angular = /^packages\/(ng|prisme)\/([^/]+)\//.exec(file);
@@ -77,12 +79,13 @@ export function changedComponents(changedFiles, changelogDirs) {
 		if (scss) {
 			name = scss[0].slice(0, -1);
 			owners = byCompactName(scss[1]);
+			if (!owners.length) owners = byImport(scss[1]);
 		} else if (file.startsWith('packages/icons/')) {
 			name = 'packages/icons';
 			owners = byCompactName('icon');
 		} else if (angular) {
 			name = angular[0].slice(0, -1);
-			const nearest = changelogDirs.filter((dir) => file.startsWith(`${dir}/`)).sort((a, b) => b.length - a.length)[0];
+			const nearest = nearestChangelog(file);
 			owners = nearest ? [nearest] : [];
 		}
 		if (!name) continue;
@@ -118,6 +121,38 @@ const succeeds = (...args) => {
 	}
 };
 const gh = (...args) => JSON.parse(execFileSync('gh', args, { encoding: 'utf-8' }) || 'null');
+
+/** `<ref>:packages/ng/user/tile/user-tile.component.scss:1:@use '@lucca-front/scss/src/components/userTile'` → `{ userTile: [file] }`. */
+export function parseScssImports(grepLines) {
+	const importers = {};
+	for (const line of grepLines) {
+		const match = /^[^:]+:([^:]+):\d+:.*@lucca-front\/scss\/src\/components\/([A-Za-z0-9]+)['"]/.exec(line);
+		if (match) (importers[match[2]] ??= []).push(match[1]);
+	}
+	return importers;
+}
+
+function scssImporters(source) {
+	try {
+		return parseScssImports(
+			lines(
+				git(
+					'grep',
+					'-n',
+					'-E',
+					'@lucca-front/scss/src/components/[A-Za-z0-9]+[\'"]',
+					source,
+					'--',
+					'packages/ng/*.scss',
+					'packages/prisme/*.scss',
+				),
+			),
+		);
+	} catch (err) {
+		if (err.status === 1) return {};
+		throw err;
+	}
+}
 
 function sourceBranch(release) {
 	if (release.type !== 'patch') {
@@ -163,6 +198,7 @@ export function releaseContext(input, { fetch = true } = {}) {
 	const components = changedComponents(
 		lines(git('diff', '--name-only', `${prevTag}..${source}`, '--', ...COMPONENT_SOURCES)),
 		changelogDirs,
+		scssImporters(source),
 	);
 
 	const syncTargets =

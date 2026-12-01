@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changedComponents, parseRelease, previousStableTag, prevTagMismatch, syncCandidates } from './context.mjs';
+import { changedComponents, parseRelease, parseScssImports, previousStableTag, prevTagMismatch, syncCandidates } from './context.mjs';
 
 const TAGS = ['v21.4.4', 'v22.0.0', 'v22.0.5', 'v22.1.0', 'v22.1.1', 'v22.1.3', 'v22.2.0-rc.1'];
 
@@ -87,6 +87,22 @@ describe('changedComponents', () => {
 
 		expect(components).toEqual({ withChangelog: [], withoutChangelog: ['packages/scss/src/components/boxDisclosure'] });
 	});
+
+	it.each`
+		scssComponent      | importer                                                            | owner
+		${'userTile'}      | ${'packages/ng/user/tile/user-tile.component.scss'}                 | ${'packages/ng/user/tile'}
+		${'checkboxField'} | ${'packages/ng/forms/checkbox-input/checkbox-input.component.scss'} | ${'packages/ng/forms/checkbox-input'}
+	`(
+		'should attribute $scssComponent to $owner when no changelog shares its name but $importer uses it',
+		({ scssComponent, importer, owner }) => {
+			const changedFiles = [`packages/scss/src/components/${scssComponent}/index.scss`];
+			const scssImporters = parseScssImports([`origin/master:${importer}:1:@use '@lucca-front/scss/src/components/${scssComponent}';`]);
+
+			const components = changedComponents(changedFiles, [...changelogDirs, owner], scssImporters);
+
+			expect(components).toEqual({ withChangelog: [owner], withoutChangelog: [] });
+		},
+	);
 });
 
 describe('syncCandidates', () => {
