@@ -247,7 +247,7 @@ export const SignalForms: StoryObj = {
 		docs: {
 			description: {
 				story:
-					'Pilotage par signal forms : `lu-date-range-input` implémente `FormValueControl<DateRange | null>` et se branche sur un champ via la directive `[formField]`. La validation (`validDateRange`…) est déclarée dans le schema du `form()`.',
+					'Pilotage par signal forms : `lu-date-range-input` implémente `FormValueControl<DateRange | null>` et se branche sur un champ via la directive `[formField]`. Une borne saisie qui n’est pas une date est vidée et remonte une parse error de kind `date` sur le champ, sans validator à déclarer. Les autres validations (`validDateRange` pour les dates invalides écrites par le code…) sont déclarées dans le schema du `form()`.',
 			},
 		},
 	},

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
 import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
@@ -64,6 +65,16 @@ class FilterPillHostComponent {
 })
 class FormControlHostComponent {
 	formControl = new FormControl<DateRange | null>(null);
+}
+
+@Component({
+	template: `<lu-date-range-input [formField]="rangeForm" />`,
+	imports: [FormField, DateRangeInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class SignalFormsHostComponent {
+	readonly range = signal<DateRange | null>({ start: new Date(2025, 5, 18), end: new Date(2025, 5, 20) });
+	readonly rangeForm = form(this.range);
 }
 
 const defaultRange: DateRange = { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) };
@@ -293,6 +304,59 @@ describe('DateRangeInputComponent', () => {
 			start: new Date(2025, 5, 20),
 			end: new Date(2025, 5, 25),
 			scope: 'day',
+		});
+	});
+
+	describe('unparsable text', () => {
+		function createSignalFormsHost(): ComponentFixture<SignalFormsHostComponent> {
+			TestBed.configureTestingModule({
+				imports: [SignalFormsHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const fixture = TestBed.createComponent(SignalFormsHostComponent);
+			fixture.detectChanges();
+			return fixture;
+		}
+
+		it('should clear the bound and report a date parse error to the signal forms field', () => {
+			const fixture = createSignalFormsHost();
+			const { range, rangeForm } = fixture.componentInstance;
+
+			typeInElement('not a date', getInput(fixture, 'start'), fixture);
+
+			expect(range()).toEqual({ start: undefined, end: new Date(2025, 5, 20), scope: 'day' });
+			expect(rangeForm().errors()).toEqual([expect.objectContaining({ kind: 'date' })]);
+		});
+
+		it('should clear the parse error once a date is typed', () => {
+			const fixture = createSignalFormsHost();
+			const { range, rangeForm } = fixture.componentInstance;
+
+			typeInElement('not a date', getInput(fixture, 'start'), fixture);
+			typeInElement('15/06/2025', getInput(fixture, 'start'), fixture);
+
+			expect(range()).toEqual({ start: new Date(2025, 5, 15), end: new Date(2025, 5, 20), scope: 'day' });
+			expect(rangeForm().errors()).toEqual([]);
+		});
+
+		it('should report a date error to a reactive form control', () => {
+			const formControl = new FormControl<DateRange | null>({ start: new Date(2025, 5, 18), end: new Date(2025, 5, 20) });
+			const fixture = createFormControlHost(formControl);
+
+			typeInElement('not a date', getInput(fixture, 'end'), fixture);
+
+			expect(formControl.value).toEqual({ start: new Date(2025, 5, 18), end: undefined, scope: 'day' });
+			expect(formControl.hasError('date')).toBe(true);
+		});
+
+		it('should ignore text that is not a date in a filter pill', () => {
+			const fixture = createFilterPillHost({ start: new Date(2025, 5, 18), end: new Date(2025, 5, 20) });
+			// The pill renders the input in its popover, outside of the fixture
+			const startInput = document.querySelector('.mod-start > input') as HTMLInputElement;
+
+			typeInElement('not a date', startInput, fixture);
+
+			expect(fixture.componentInstance.value()).toEqual({ start: new Date(2025, 5, 18), end: new Date(2025, 5, 20) });
 		});
 	});
 

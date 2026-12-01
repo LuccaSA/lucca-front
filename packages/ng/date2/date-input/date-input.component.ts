@@ -17,7 +17,7 @@ import {
 	viewChild,
 	ViewEncapsulation,
 } from '@angular/core';
-import type { FormValueControl } from '@angular/forms/signals';
+import { transformedValue, type FormValueControl } from '@angular/forms/signals';
 import { LuccaIcon } from '@lucca-front/icons';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { isNotNil, luBooleanAttribute, LuClass, ɵeffectWithDeps } from '@lucca-front/ng/core';
@@ -66,6 +66,15 @@ export class DateInputComponent extends AbstractDateComponent implements FormVal
 	weekParsingRegexp = /(\d{1,2})\D*(\d{4})?/;
 
 	readonly value = model<Date | null>(null);
+
+	/**
+	 * Clears the value when the typed text isn't a date, and reports it as a `date` parse error to the form control
+	 * (`[formField]`, `ngModel` or `formControl`). Only parses: the input displays `displayValue`.
+	 */
+	readonly #typedText = transformedValue(this.value, {
+		parse: (text: string) => (this.#isUnparsable(text) ? { value: null, error: { kind: 'date' } } : {}),
+		format: () => '',
+	});
 
 	#luClass = inject(LuClass);
 
@@ -229,6 +238,7 @@ export class DateInputComponent extends AbstractDateComponent implements FormVal
 			if (inputValue === 'ɵ') {
 				return;
 			}
+			untracked(() => this.#typedText.set(inputValue));
 			if (inputValue.length > 0) {
 				const parsed: Date | null = this.parseValue(inputValue);
 				if (parsed instanceof Date && parsed.getFullYear() > 999) {
@@ -250,6 +260,12 @@ export class DateInputComponent extends AbstractDateComponent implements FormVal
 
 			if (untracked(this.initialValue) === undefined) {
 				this.initialValue.set(normalized);
+			}
+
+			// The value matches the selected date: the component wrote it, or there is nothing to update
+			const selectedDate = untracked(this.selectedDate);
+			if (this.#safeCompareDate(normalized, this.isValidDate(selectedDate) ? selectedDate : null)) {
+				return;
 			}
 
 			if (isNotNil(normalized)) {
@@ -317,6 +333,11 @@ export class DateInputComponent extends AbstractDateComponent implements FormVal
 				return null;
 			}
 		}
+	}
+
+	// Filter pills ignore text that isn't a date, and keep their value
+	#isUnparsable(text: string): boolean {
+		return !this.isFilterPill && text.length > 0 && !this.isValidDate(this.parseValue(text));
 	}
 
 	// The value is a Date in every mode, but two dates are "the same value" only if they belong

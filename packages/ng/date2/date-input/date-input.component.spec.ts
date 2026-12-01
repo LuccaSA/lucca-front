@@ -3,6 +3,7 @@ import localeFr from '@angular/common/locales/fr';
 import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { addDays } from 'date-fns';
@@ -76,6 +77,25 @@ class DefaultValueHostComponent {
 	readonly defaultValue = new Date('2024-01-01T00:00:00.000Z');
 	readonly min = signal<Date | null>(null);
 	readonly formControl = new FormControl<Date | null>(new Date('2024-01-01T00:00:00.000Z'));
+}
+
+@Component({
+	template: `<lu-date-input [formField]="dateForm" />`,
+	imports: [FormField, DateInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class SignalFormsHostComponent {
+	readonly date = signal<Date | null>(new Date(2024, 2, 15));
+	readonly dateForm = form(this.date);
+}
+
+@Component({
+	template: `<lu-date-input [(value)]="value" clearBehavior="reset" />`,
+	imports: [DateInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class ResetBehaviorHostComponent {
+	value: Date | null = new Date(2024, 2, 15);
 }
 
 describe('DateInputComponent', () => {
@@ -564,6 +584,90 @@ describe('DateInputComponent', () => {
 
 			expect(dateInput.selectedDate()).toBeNull();
 			expect(dateInput.isFilterPillDefault()).toBe(false);
+		});
+	});
+
+	describe('unparsable text', () => {
+		function getInput<T>(host: ComponentFixture<T>): HTMLInputElement {
+			return (host.nativeElement as HTMLElement).querySelector('[data-testid="lu-date-input"]') as HTMLInputElement;
+		}
+
+		function type<T>(host: ComponentFixture<T>, value: string): void {
+			const input = getInput(host);
+			input.value = value;
+			input.dispatchEvent(new Event('input'));
+			host.detectChanges();
+		}
+
+		function createSignalFormsHost(): ComponentFixture<SignalFormsHostComponent> {
+			TestBed.configureTestingModule({
+				imports: [SignalFormsHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const host = TestBed.createComponent(SignalFormsHostComponent);
+			host.detectChanges();
+			return host;
+		}
+
+		it('should clear the value and report a date parse error to the signal forms field', () => {
+			const host = createSignalFormsHost();
+			const { date, dateForm } = host.componentInstance;
+
+			type(host, 'not a date');
+
+			expect(date()).toBeNull();
+			expect(dateForm().errors()).toEqual([expect.objectContaining({ kind: 'date' })]);
+		});
+
+		it('should clear the parse error once a date is typed', () => {
+			const host = createSignalFormsHost();
+			const { date, dateForm } = host.componentInstance;
+
+			type(host, 'not a date');
+			type(host, '20/03/2024');
+
+			expect(date()).toEqual(new Date(2024, 2, 20));
+			expect(dateForm().errors()).toEqual([]);
+		});
+
+		it('should clear the parse error once the text is erased', () => {
+			const host = createSignalFormsHost();
+			const { date, dateForm } = host.componentInstance;
+
+			type(host, 'not a date');
+			type(host, '');
+
+			expect(date()).toBeNull();
+			expect(dateForm().errors()).toEqual([]);
+		});
+
+		it('should report a date error to a reactive form control', () => {
+			TestBed.configureTestingModule({
+				imports: [FormControlHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const host = TestBed.createComponent(FormControlHostComponent);
+			host.componentInstance.formControl = new FormControl<Date | null>(new Date(2024, 2, 15));
+			host.detectChanges();
+
+			type(host, 'not a date');
+
+			expect(host.componentInstance.formControl.value).toBeNull();
+			expect(host.componentInstance.formControl.hasError('date')).toBe(true);
+		});
+
+		it('should keep the typed text when the clear behavior restores the initial value', () => {
+			TestBed.configureTestingModule({
+				imports: [ResetBehaviorHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const host = TestBed.createComponent(ResetBehaviorHostComponent);
+			host.detectChanges();
+
+			type(host, 'not a date');
+
+			expect(host.componentInstance.value).toBeNull();
+			expect(getInput(host).value).toBe('not a date');
 		});
 	});
 });

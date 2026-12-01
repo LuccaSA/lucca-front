@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, LOCALE_ID, signal } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
-import { CALENDAR_MODE, DATE2_CLEAR_BEHAVIOR, DateInputComponent, validDate } from '@lucca-front/ng/date2';
+import { CALENDAR_MODE, DATE2_CLEAR_BEHAVIOR, DateInputComponent } from '@lucca-front/ng/date2';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
@@ -119,7 +119,7 @@ export const Basic: StoryObj<DateInputComponent & FormFieldComponent & { selecte
 	imports: [DateInputComponent, FormFieldComponent, FormField, StoryModelDisplayComponent, JsonPipe],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	template: `
-		<lu-form-field label="Date de début" inlineMessage="Requis">
+		<lu-form-field label="Date de début" inlineMessage="Requis" [errorInlineMessage]="errorInlineMessage()">
 			<lu-date-input [formField]="form.start" autocomplete="off" />
 		</lu-form-field>
 		<pr-story-model-display>{{ form().value() | json }}</pr-story-model-display>
@@ -129,7 +129,10 @@ class DateInputSignalFormsStory {
 	readonly model = signal<{ start: Date | null }>({ start: null });
 	readonly form = form(this.model, (p) => {
 		required(p.start);
-		validDate(p.start);
+	});
+	readonly errorInlineMessage = computed(() => {
+		const errors = this.form.start().errors();
+		return errors.some((error) => error.kind === 'date') ? 'Saisissez une date valide' : 'Requis';
 	});
 }
 
@@ -138,7 +141,7 @@ export const SignalForms: StoryObj = {
 		docs: {
 			description: {
 				story:
-					'Pilotage par signal forms : `lu-date-input` implémente `FormValueControl<Date | null>` et se branche sur un champ via la directive `[formField]`. Une saisie non parsable produit une date invalide : déclarez `validDate` (importé de `@lucca-front/ng/date2`) dans le schema du `form()`, en plus de `required`.',
+					'Pilotage par signal forms : `lu-date-input` implémente `FormValueControl<Date | null>` et se branche sur un champ via la directive `[formField]`. Une saisie qui n’est pas une date vide la valeur et remonte une parse error de kind `date` sur le champ, sans validator à déclarer. `validDate` (importé de `@lucca-front/ng/date2`) ne sert qu’aux dates invalides écrites par le code.',
 			},
 		},
 	},

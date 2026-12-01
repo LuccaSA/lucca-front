@@ -22,7 +22,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import type { FormValueControl } from '@angular/forms/signals';
+import { transformedValue, type FormValueControl } from '@angular/forms/signals';
 import { LuccaIcon } from '@lucca-front/icons';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { isNotNil, luBooleanAttribute, LuClass, PortalContent, PortalDirective, ɵeffectWithDeps } from '@lucca-front/ng/core';
@@ -42,6 +42,13 @@ import { compareCalendarPeriods, getDateRangeAnchor, isFocusWithinField, startOf
 import { CalendarShortcut } from './calendar-shortcut';
 
 let nextId = 0;
+
+// The range typed in the text inputs
+interface TypedRange {
+	range: OpenDateRange | null;
+	// Whether the edited input holds text that isn't a date
+	unparsable: boolean;
+}
 
 @Component({
 	selector: 'lu-date-range-input',
@@ -96,6 +103,16 @@ export class DateRangeInputComponent extends AbstractDateComponent implements Om
 	readonly endUserTextInput = signal('ɵ');
 
 	readonly value = model<DateRange | null>(null);
+
+	/**
+	 * Writes the range typed in the text inputs, and reports a bound that isn't a date as a `date` parse error to the form
+	 * control (`[formField]`, `ngModel` or `formControl`). Only parses: the inputs display `startLabel` and `endLabel`.
+	 */
+	readonly #typedRange = transformedValue(this.value, {
+		// The range can be open on one side, but the public type still requires a start date
+		parse: ({ range, unparsable }: TypedRange) => (unparsable ? { value: range as DateRange | null, error: { kind: 'date' } } : { value: range as DateRange | null }),
+		format: (range): TypedRange => ({ range, unparsable: false }),
+	});
 
 	readonly initialValue = signal<OpenDateRange | null | undefined>(undefined);
 	readonly selectedRange = signal<OpenDateRange | null>(null);
@@ -558,6 +575,7 @@ export class DateRangeInputComponent extends AbstractDateComponent implements Om
 				break;
 		}
 		let currentRange: OpenDateRange = this.selectedRange() || {};
+		let unparsable = false;
 		if (inputValue?.length > 0) {
 			const parsed = parse(inputValue, this.dateFormatWithMode(), startOfDay(new Date()));
 			if (parsed.getFullYear() > 999) {
@@ -574,6 +592,14 @@ export class DateRangeInputComponent extends AbstractDateComponent implements Om
 					scope: this.mode(),
 					[rangeProperty]: parsed,
 				};
+			} else if (!this.isFilterPill) {
+				// Not a date: the bound is cleared and a parse error reported. Filter pills ignore it, and keep their value
+				unparsable = true;
+				currentRange = {
+					...currentRange,
+					scope: this.mode(),
+					[rangeProperty]: undefined,
+				};
 			}
 		} else if (inputValue !== null) {
 			currentRange = {
@@ -587,7 +613,7 @@ export class DateRangeInputComponent extends AbstractDateComponent implements Om
 		} else {
 			this.selectedRange.set(currentRange);
 		}
-		this.#emitRange(this.selectedRange());
+		this.#typedRange.set({ range: this.selectedRange(), unparsable });
 	}
 
 	#emitRange(range: OpenDateRange | null): void {

@@ -143,9 +143,9 @@ import { IconComponent } from '@lucca-front/ng/icon';
 
 ```js
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, LOCALE_ID, signal } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
-import { CALENDAR_MODE, DATE2_CLEAR_BEHAVIOR, DateInputComponent, validDate } from '@lucca-front/ng/date2';
+import { CALENDAR_MODE, DATE2_CLEAR_BEHAVIOR, DateInputComponent } from '@lucca-front/ng/date2';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 ```
 
