@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- Icons, checkmarks and other generated content no longer disappear in browsers without alternative text support for generated content (Safari before 17.4, Firefox before 128).
+
 ### 22.1.0
 
 #### Added

@@ -1173,6 +1173,12 @@ export default [
 			* \`.lu-picker-content-option-group\` : sans remplacement, utiliser les groupes de \`lu-simple-select\` / \`lu-multi-select\`
 		`,
 	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5770.
+		name: 'Software icon wrapper item',
+		versionDeprecated: '22.1.3',
+		actions: `Remplacer la directive \`*SoftwareIconWrapperItem\` par \`*luSoftwareIconWrapperItem\`, la classe \`SoftwareIconWrapperItemDirective\` reste la même.`,
+	},
 
 	// Deprecated components, including their children (`.textfield-input`…)
 	// Keep them after the entries targeting their children, so those messages win.

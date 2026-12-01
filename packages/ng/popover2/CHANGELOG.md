@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- The close button is shown on touch screens.
+
 ### 22.1.0
 
 #### Added

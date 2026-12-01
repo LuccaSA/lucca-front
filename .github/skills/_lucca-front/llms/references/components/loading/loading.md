@@ -39,7 +39,7 @@ import { LoadingComponent } from '@lucca-front/ng/loading';
 | `size` | `size` | `LoadingSize \| null` | `null` | — | — | Modifie la taille du loading. La taille L applique également automatiquement le mode block. |
 | `invert` | `invert` | `boolean` | `false` | — | `luBooleanAttribute` | Modifie les couleurs du loading pour un usage sur fond foncé. |
 | `block` | `block` | `boolean` | `false` | — | `luBooleanAttribute` | Centre le loading dans son conteneur pour une utilisation en pleine page, dialog, section, etc. |
-| `hiddenLabel` | `hiddenLabel` | `unknown` | `null` | — | `luNullableBooleanAttribute` | Masque le label en le conservant dans le DOM pour les lecteurs d’écran. |
+| `hiddenLabel` | `hiddenLabel` | `unknown` | `null` | — | `luNullableBooleanAttribute` | Masque le label en le conservant dans le DOM pour les lecteurs d’écrans. Non défini, le texte par défaut est masqué et l… |
 | `template` | `template` | `DisplayMode \| null` | `null` | — | — | Applique une mise en forme adaptée à certains contextes (pleine page, dialog, etc.). |
 
 ### Injection tokens
@@ -56,7 +56,7 @@ import { LoadingComponent } from '@lucca-front/ng/loading';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

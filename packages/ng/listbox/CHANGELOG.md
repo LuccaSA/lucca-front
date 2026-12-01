@@ -1,3 +1,10 @@
+### 22.1.3
+
+#### Fixed
+
+- A group with the same `groupId` and `elementId` no longer names itself after its whole content.
+- The group action is left out of the group label.
+
 ### 22.1.2
 
 #### Changed

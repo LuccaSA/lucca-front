@@ -37,7 +37,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
-| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ. |
+| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ (appliquée à `lu-form-field` et à `lu-time-range-picker`). |
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `max` | `max` | ``${string}P${string}`` | — | — | — | — |
 | `unit` | `unit` | `'hoursMinutes' \| 'days'` | `'hoursMinutes'` | — | — | — |
@@ -67,7 +67,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
-| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ. |
+| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ (appliquée à `lu-form-field` et à `lu-time-range-picker`). |
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `max` | `max` | ``${string}:${string}:${string}`` | `MAX_TIME` | — | — | — |
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les boutons d’incrémentation. |
@@ -103,7 +103,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les boutons d’incrémentation. |
 | `forceMeridiemDisplay` | `forceMeridiemDisplay` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ. |
+| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ (appliquée à `lu-form-field` et à `lu-time-range-picker`). |
 | `max` | `max` | ``${string}:${string}:${string}`` | `MAX_TIME` | — | — | — |
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
 
@@ -123,7 +123,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

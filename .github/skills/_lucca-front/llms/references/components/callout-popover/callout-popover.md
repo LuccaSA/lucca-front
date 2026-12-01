@@ -32,7 +32,7 @@ import { CalloutPopoverComponent } from '@lucca-front/ng/callout';
 | `closeDelay` | `closeDelay` | `number` | `500` | — | `luNumberAttribute` | — |
 | `buttonLabel` | `buttonLabel` | `string \| number` | — | — | — | Label du bouton. |
 | `buttonAlt` | `buttonAlt` | `string` | `''` | — | — | Information restituée par le bouton. |
-| `headingHiddenIfSingleItem` | `headingHiddenIfSingleItem` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `headingHiddenIfSingleItem` | `headingHiddenIfSingleItem` | `boolean` | `false` | — | `luBooleanAttribute` | Masque le titre si le popover ne contient qu’un élément. |
 | `popoverTrigger` | `popoverTrigger` | `'click' \| 'click+hover' \| 'hover+focus'` | `'click+hover'` | — | — | — |
 | `palette` | `palette` | `Palette` | `'none'` | — | — | — |
 | `size` | `size` | `'M' \| 'S' \| 'XS'` | — | — | — | — |
@@ -61,7 +61,7 @@ import { CalloutPopoverComponent } from '@lucca-front/ng/callout';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
@@ -71,6 +71,12 @@ import { CalloutPopoverComponent } from '@lucca-front/ng/callout';
 ~ `popoverDisabled` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Fixed
+
+- `lu-callout-popover`: the button label uses the text color instead of the browser default, which showed it in blue on iOS.
 
 #### 22.0.0
 
