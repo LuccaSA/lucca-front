@@ -69,7 +69,8 @@ export class LuMultiSelectCounterDisplayerComponent<T> implements OnInit {
 			const result = labelFn(count);
 			return typeof result === 'string' ? result : getIntlPluralLabel(this.pluralRules, result, count);
 		}
-		return `${count} ${this.label()}`;
+		const label = this.label();
+		return label ? `${count} ${label}` : `${count}`;
 	});
 
 	constructor() {
