@@ -23,7 +23,6 @@ Component selector : `lu-page-header`
 ```js
 import { JsonPipe } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
 import { provideRouter } from '@angular/router';
 import { BreadcrumbsComponent, BreadcrumbsLinkDirective } from '@lucca-front/ng/breadcrumbs';
 import { ButtonComponent } from '@lucca-front/ng/button';

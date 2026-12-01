@@ -17,7 +17,6 @@
 ### Picker basic
 
 ```js
-import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
@@ -31,7 +30,7 @@ import { BASE_PICKER_SIZE, luTimePickerTranslations, TimePickerComponent } from 
 		required
 		step="PT1M"
 		max="23:59:59"
-		[(ngModel)]="example"
+		[(value)]="example"
 		(timeChange)="onTimeChange($event)"
 	/>
 	<ng-template #labelID>
@@ -45,7 +44,6 @@ import { BASE_PICKER_SIZE, luTimePickerTranslations, TimePickerComponent } from 
 ### Picker duration
 
 ```js
-import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
@@ -59,7 +57,7 @@ import { BASE_PICKER_SIZE, DURATION_PICKER_UNIT, DurationPickerComponent, luDura
 		required
 		step="PT1M"
 		max="PT99H"
-		[(ngModel)]="example"
+		[(value)]="example"
 		(durationChange)="onDurationChange($event)"
 	/>
 </lu-form-field>
@@ -75,7 +73,7 @@ import { BASE_PICKER_SIZE, DURATION_PICKER_UNIT, DurationPickerComponent, luDura
 		unit="days"
 		step="P0.5D"
 		max="P99D"
-		[(ngModel)]="example"
+		[(value)]="example"
 		(durationChange)="onDurationChange($event)"
 	/>
 </lu-form-field>
@@ -87,18 +85,23 @@ import { BASE_PICKER_SIZE, DURATION_PICKER_UNIT, DurationPickerComponent, luDura
 
 ```js
 import { JsonPipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
-import { luTimeRangePickerTranslations, TimePickerComponent, TimeRangePickerComponent } from '@lucca-front/ng/time';
+import { endTimeBeforeStartTime, luTimeRangePickerTranslations, TimePickerComponent, TimeRangePickerComponent, TimeRangePickerRange, validTimeRange } from '@lucca-front/ng/time';
 ```
 
 ```html
 <lu-form-field label="Period">
-	<lu-time-range-picker step="PT1M" max="23:59:59" [(ngModel)]="example" />
+	<lu-time-range-picker step="PT1M" max="23:59:59" [(value)]="example" />
 </lu-form-field>
 
 <pr-story-model-display>{{ example | json }}</pr-story-model-display>
+```
+
+```html
+<time-range-picker-signal-forms-story />
 ```
 
 ## HTML/CSS

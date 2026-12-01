@@ -89,8 +89,8 @@ describe('LuMultiSelectPanelComponent (listbox rendering)', () => {
 
 	it('should unselect a selected option when it is clicked', fakeAsync(() => {
 		const onChange = vi.fn();
-		component.writeValue([options[0], options[1]]);
-		component.registerOnChange(onChange);
+		component.value.set([options[0], options[1]]);
+		component.value.subscribe(onChange);
 		openPanel();
 
 		const hosts = overlayContainerElement.querySelectorAll<HTMLElement>('lu-select-option');

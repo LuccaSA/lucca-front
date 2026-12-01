@@ -12,6 +12,24 @@ import { SwitchInputComponent } from '@lucca-front/ng/forms';
 
 **Selector:** `lu-switch-input`
 
+#### Inputs
+
+| Property | Binding name | Type | Default | Required | Transform | Description |
+|----------|-------------|------|---------|----------|-----------|-------------|
+| `disabled` | `disabled` | `boolean` | `false` | — | `booleanAttribute` | — |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `checked` | `unknown` | — | — |
+
 ## Related files
 
 - 📝 [Code & implementation](./switchfield.component.md)

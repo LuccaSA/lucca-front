@@ -75,7 +75,7 @@
 			<td>
 				<div class="demo-QAtable-list">
 					<lu-filter-pill label="Légume">
-						<lu-simple-select [ngModel]="'Artichaut'" [defaultValue]="'Artichaut'" [disabled]="disabled()" [options]="legumes" />
+						<lu-simple-select [value]="'Artichaut'" [defaultValue]="'Artichaut'" [disabled]="disabled()" [options]="legumes" />
 					</lu-filter-pill>
 				</div>
 			</td>
@@ -166,7 +166,7 @@
 				<div class="demo-QAtable-list">
 					<lu-filter-pill label="Légumes">
 						<lu-multi-select
-							[ngModel]="['Artichaut', 'Asperge']"
+							[value]="['Artichaut', 'Asperge']"
 							[defaultValue]="['Artichaut', 'Asperge']"
 							[disabled]="disabled()"
 							[filterPillLabelPluralFn]="legumesPluralFn"
@@ -448,7 +448,7 @@
 			<td>
 				<div class="demo-QAtable-list">
 					<lu-filter-pill label="Date de plantation">
-						<lu-date-input [ngModel]="selectedDate" [defaultValue]="selectedDate" [disabled]="disabled()" />
+						<lu-date-input [value]="selectedDate" [defaultValue]="selectedDate" [disabled]="disabled()" />
 					</lu-filter-pill>
 				</div>
 			</td>
@@ -479,7 +479,7 @@
 			<td>
 				<div class="demo-QAtable-list">
 					<lu-filter-pill label="Période de récolte">
-						<lu-date-range-input [ngModel]="selectedDateRange" [defaultValue]="selectedDateRange" [disabled]="disabled()" />
+						<lu-date-range-input [value]="selectedDateRange" [defaultValue]="selectedDateRange" [disabled]="disabled()" />
 					</lu-filter-pill>
 				</div>
 			</td>

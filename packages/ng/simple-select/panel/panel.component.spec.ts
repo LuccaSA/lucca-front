@@ -174,8 +174,8 @@ describe('LuSelectPanelComponent (listbox rendering)', () => {
 
 	it('should emit only the clicked node in tree mode and mark it as the selected tree item', fakeAsync(() => {
 		const onChange = vi.fn();
-		component.registerOnChange(onChange);
-		component.writeValue(options[1]);
+		component.value.set(options[1]);
+		component.value.subscribe(onChange);
 		component.treeGenerator = {
 			generateTrees: (items) => [{ node: items[0], children: [{ node: items[1] }, { node: items[2] }] }],
 		};
@@ -200,7 +200,7 @@ describe('LuSelectPanelComponent (listbox rendering)', () => {
 		}
 
 		it('should highlight the selected option on open', fakeAsync(() => {
-			component.writeValue(options[2]);
+			component.value.set(options[2]);
 			openPanel();
 			tick();
 			fixture.detectChanges();
@@ -209,7 +209,7 @@ describe('LuSelectPanelComponent (listbox rendering)', () => {
 		}));
 
 		it('should not highlight the selected option when the panel is opened with a clue', fakeAsync(() => {
-			component.writeValue(options[2]);
+			component.value.set(options[2]);
 			fixture.componentRef.setInput('options', options);
 			fixture.detectChanges();
 

@@ -181,7 +181,7 @@ describe('LuMultiSelectInputComponent', () => {
 
 		it('should not offer to clear the default value', () => {
 			// Act
-			fixture.componentInstance.writeValue([options[0], options[1]]);
+			fixture.componentInstance.value.set([options[0], options[1]]);
 
 			// Assert
 			expect(fixture.componentInstance.isFilterPillDefault()).toBe(true);
@@ -190,7 +190,7 @@ describe('LuMultiSelectInputComponent', () => {
 
 		it('should not consider duplicates of a default option as the default value', () => {
 			// Act
-			fixture.componentInstance.writeValue([options[0], options[0]]);
+			fixture.componentInstance.value.set([options[0], options[0]]);
 
 			// Assert
 			expect(fixture.componentInstance.isFilterPillDefault()).toBe(false);
@@ -200,8 +200,8 @@ describe('LuMultiSelectInputComponent', () => {
 		it('should restore the default value when clearing', () => {
 			// Arrange
 			const onChange = vi.fn();
-			fixture.componentInstance.registerOnChange(onChange);
-			fixture.componentInstance.writeValue([options[0], options[2]]);
+			fixture.componentInstance.value.set([options[0], options[2]]);
+			fixture.componentInstance.value.subscribe(onChange);
 
 			// Act
 			clearer()?.click();

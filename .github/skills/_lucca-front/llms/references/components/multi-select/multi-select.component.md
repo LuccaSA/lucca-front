@@ -30,7 +30,7 @@ import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
 ```html
 <lu-form-field>
 	<lu-multi-select
-		[(ngModel)]="model.example"
+		[(value)]="model.example"
 		[options]="legumes | filterLegumes: clue"
 		(clueChange)="clue = $event"
 		placeholder="Placeholder"
@@ -42,4 +42,8 @@ import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
 	/>
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>
+```
+
+```html
+<multi-select-signal-forms-story />
 ```

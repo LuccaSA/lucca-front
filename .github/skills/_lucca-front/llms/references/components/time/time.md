@@ -22,7 +22,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 ## Basic Usage
 
 ```html
-<lu-form-field [label]="labelID" [rolePresentationLabel]="true"> <lu-time-picker label="Label" required step="PT1M" max="23:59:59" [(ngModel)]="example" (timeChange)="onTimeChange($event)" /> <ng-template #labelID> <span aria-hidden="true">Label</span> </ng-template>
+<lu-form-field [label]="labelID" [rolePresentationLabel]="true"> <lu-time-picker label="Label" required step="PT1M" max="23:59:59" [(value)]="example" (timeChange)="onTimeChange($event)" /> <ng-template #labelID> <span aria-hidden="true">Label</span> </ng-template>
 </lu-form-field> <pr-story-model-display>{{ example }}</pr-story-model-display>
 ```
 
@@ -37,6 +37,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `booleanAttribute` | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ. |
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `max` | `max` | ``${string}P${string}`` | — | — | — | — |
@@ -49,14 +50,14 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
 | `durationChange` | `durationChange` | `DurationChangeEvent` | — |
 
 #### Models (two-way binding)
 
 | Property | Type | Required | Notes |
 |----------|------|----------|-------|
-| `disabled` | `unknown` | — | — |
-| `value` | `ISO8601Duration` | — | — |
+| `value` | `ISO8601Duration \| null` | — | — |
 
 ### TimePickerComponent (component)
 
@@ -67,9 +68,10 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `booleanAttribute` | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ. |
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `max` | `max` | ``${string}:${string}:${string}`` | `MAX_TIME` | — | — | — |
+| `max` | `max` | `ISO8601Time \| undefined` | `MAX_TIME` | — | — | — |
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les boutons d’incrémentation. |
 | `forceMeridiemDisplay` | `forceMeridiemDisplay` | `unknown` | `null` | — | `luNullableBooleanAttribute` | — |
 | `label` | `label` | `string` | — | — | — | Modifie le label de l’input. |
@@ -78,18 +80,17 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
 | `timeChange` | `timeChange` | `TimeChangeEvent` | — |
 | `prevPicker` | `prevPicker` | `void` | — |
 | `nextPicker` | `nextPicker` | `void` | — |
 | `nonDigitKeyPressed` | `nonDigitKeyPressed` | `void` | — |
-| `touched` | `touched` | `void` | — |
 
 #### Models (two-way binding)
 
 | Property | Type | Required | Notes |
 |----------|------|----------|-------|
-| `disabled` | `unknown` | — | — |
-| `value` | `ISO8601Time` | — | — |
+| `value` | `ISO8601Time \| null` | — | — |
 
 ### TimeRangePickerComponent (component)
 
@@ -104,8 +105,20 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 | `forceMeridiemDisplay` | `forceMeridiemDisplay` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ. |
-| `max` | `max` | ``${string}:${string}:${string}`` | `MAX_TIME` | — | — | — |
+| `max` | `max` | `ISO8601Time \| undefined` | `MAX_TIME` | — | — | — |
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `TimeRangePickerRange \| null` | — | — |
 
 ### Injection tokens
 

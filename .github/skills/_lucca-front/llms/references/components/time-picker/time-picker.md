@@ -28,9 +28,10 @@ import { TimePickerComponent } from '@lucca-front/ng/time';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `booleanAttribute` | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | — |
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `max` | `max` | ``${string}:${string}:${string}`` | `MAX_TIME` | — | — | — |
+| `max` | `max` | `ISO8601Time \| undefined` | `MAX_TIME` | — | — | — |
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `forceMeridiemDisplay` | `forceMeridiemDisplay` | `unknown` | `null` | — | `luNullableBooleanAttribute` | — |
 | `label` | `label` | `string` | — | — | — | — |
@@ -39,18 +40,17 @@ import { TimePickerComponent } from '@lucca-front/ng/time';
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
 | `timeChange` | `timeChange` | `TimeChangeEvent` | — |
 | `prevPicker` | `prevPicker` | `void` | — |
 | `nextPicker` | `nextPicker` | `void` | — |
 | `nonDigitKeyPressed` | `nonDigitKeyPressed` | `void` | — |
-| `touched` | `touched` | `void` | — |
 
 #### Models (two-way binding)
 
 | Property | Type | Required | Notes |
 |----------|------|----------|-------|
-| `disabled` | `unknown` | — | — |
-| `value` | `ISO8601Time` | — | — |
+| `value` | `ISO8601Time \| null` | — | — |
 
 ### Injection tokens
 

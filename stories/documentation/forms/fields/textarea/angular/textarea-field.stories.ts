@@ -123,7 +123,7 @@ export const Basic: StoryObj<TextareaInputComponent & { disabled: boolean; requi
 			)}>
 	<lu-textarea-input
 	${generateInputs(inputArgs, argTypes)}
-		[(value)]="example" />
+		[(value)]="model.example" />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {

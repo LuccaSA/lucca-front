@@ -266,7 +266,7 @@ describe('LuSimpleSelectInputComponent', () => {
 
 		it('should not offer to clear the default value', () => {
 			// Act
-			fixture.componentInstance.writeValue(options[0]);
+			fixture.componentInstance.value.set(options[0]);
 			fixture.detectChanges();
 
 			// Assert
@@ -277,8 +277,8 @@ describe('LuSimpleSelectInputComponent', () => {
 		it('should restore the default value when clearing', () => {
 			// Arrange
 			const onChange = vi.fn();
-			fixture.componentInstance.registerOnChange(onChange);
-			fixture.componentInstance.writeValue(options[1]);
+			fixture.componentInstance.value.set(options[1]);
+			fixture.componentInstance.value.subscribe(onChange);
 			fixture.detectChanges();
 
 			// Act

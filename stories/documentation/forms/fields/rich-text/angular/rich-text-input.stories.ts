@@ -17,7 +17,7 @@ export default {
 	title: 'Documentation/Forms/Fields/RichTextInput/Angular',
 	decorators: [
 		moduleMetadata({
-			imports: [RichTextInputToolbarComponent, FormFieldComponent, ReactiveBrowserAnimationsModule, StoryModelDisplayComponent, DividerComponent, ButtonComponent],
+			imports: [RichTextInputToolbarComponent, FormFieldComponent, BrowserAnimationsModule, StoryModelDisplayComponent, DividerComponent, ButtonComponent],
 		}),
 		applicationConfig({
 			providers: [{ provide: LOCALE_ID, useValue: 'fr' }, provideRouter([])],

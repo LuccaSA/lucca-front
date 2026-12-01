@@ -30,6 +30,8 @@ import { TextInputComponent } from '@lucca-front/ng/forms';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `required` | `required` | `boolean` | `false` | — | `luBooleanAttribute` | Marque le champ comme obligatoire. |
 | `mask` | `mask` | `string \| null` | `null` | — | — | — |
 | `placeholder` | `placeholder` | `string` | `''` | — | — | — |
 | `autocomplete` | `autocomplete` | `AutoFill` | `'off'` | — | — | — |
@@ -48,7 +50,14 @@ import { TextInputComponent } from '@lucca-front/ng/forms';
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
 | `blur` | `blur` | `FocusEvent` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `string` | — | — |
 
 ### Injection tokens
 

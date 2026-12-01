@@ -101,7 +101,7 @@
 			<td>InlineMessage<br />(luFormFieldInlineMessage)</td>
 			<td>
 				<lu-form-field extraDescribedBy="extra-message" label="Label">
-					<lu-text-input autocomplete="" searchIcon="searchMagnifyingGlass" type="text" placeholder="Placeholder" [(ngModel)]="example" />
+					<lu-text-input autocomplete="" searchIcon="searchMagnifyingGlass" type="text" placeholder="Placeholder" [(value)]="example" />
 					<span luFormFieldInlineMessage>Helper text with <strong>rich content</strong></span>
 				</lu-form-field>
 			</td>
@@ -110,7 +110,7 @@
 			<td>ErrorInlineMessage<br />(luFormFieldErrorInlineMessage)</td>
 			<td>
 				<lu-form-field invalid extraDescribedBy="extra-message" label="Label">
-					<lu-text-input autocomplete="" searchIcon="searchMagnifyingGlass" type="text" placeholder="Placeholder" [(ngModel)]="example" />
+					<lu-text-input autocomplete="" searchIcon="searchMagnifyingGlass" type="text" placeholder="Placeholder" [(value)]="example" />
 					<span luFormFieldInlineMessage>Helper text with <strong>rich content</strong></span>
 					<span luFormFieldErrorInlineMessage>Error helper text with <strong>rich content</strong></span>
 				</lu-form-field>

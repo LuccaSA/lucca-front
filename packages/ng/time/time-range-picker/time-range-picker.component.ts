@@ -69,17 +69,17 @@ export class TimeRangePickerComponent implements Omit<FormValueControl<TimeRange
 		}
 	}
 
-	onStartChange(start: ISO8601Time): void {
+	onStartChange(start: ISO8601Time | null): void {
 		this.value.set({
-			start,
+			start: start ?? undefined,
 			end: this.value()?.end,
 		});
 	}
 
-	onEndChange(end: ISO8601Time): void {
+	onEndChange(end: ISO8601Time | null): void {
 		this.value.set({
 			start: this.value()?.start,
-			end,
+			end: end ?? undefined,
 		});
 	}
 

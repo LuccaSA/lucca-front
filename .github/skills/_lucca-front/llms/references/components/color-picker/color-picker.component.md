@@ -13,7 +13,6 @@ Les couleurs disponibles dans le color picker sont à renseigner dans `colors` v
 ### Input field
 
 ```js
-import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { LuOptionDirective } from '@lucca-front/ng/core-select';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
@@ -23,7 +22,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 
 ```html
 <lu-form-field>
-	<lu-color-input [(ngModel)]="model.example" [colors]="colors" clearable />
+	<lu-color-input [(value)]="model.example" [colors]="colors" clearable />
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>
 ```

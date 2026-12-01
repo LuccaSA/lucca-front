@@ -13,7 +13,7 @@ import { CountryCode } from './types';
 interface PrefixEntry {
 	country: CountryCode;
 	prefix: CountryCallingCode;
-	name: string;
+	name: string | undefined;
 }
 
 type ParsePhoneNumberResult = {
@@ -145,7 +145,7 @@ export class PhoneNumberInputComponent implements FormValueControl<string> {
 				: '',
 	});
 
-	readonly prefixEntry = computed(() => this.#prefixEntries().find((p) => p.country === this.countryCode()));
+	readonly prefixEntry = computed(() => this.#prefixEntries().find((p) => p.country === this.countryCode()) ?? null);
 
 	protected getPrefixKey = (prefix: PrefixEntry) => prefix?.country;
 

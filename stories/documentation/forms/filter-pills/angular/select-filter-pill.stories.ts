@@ -78,7 +78,7 @@ export const DefaultValue: StoryObj<FilterPillComponent> = {
 				user: defaultUser,
 			},
 			template: `<lu-filter-pill label="Légume" name="legume">
-	<lu-simple-select [(ngModel)]="example" [defaultValue]="defaultLegume" [options]="legumes | filterLegumes:clue" (clueChange)="clue = $event" />
+	<lu-simple-select [(value)]="example" [defaultValue]="defaultLegume" [options]="legumes | filterLegumes:clue" (clueChange)="clue = $event" />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ example | json }}</pr-story-model-display>
@@ -86,7 +86,7 @@ export const DefaultValue: StoryObj<FilterPillComponent> = {
 <hr class="divider pr-u-marginBlock400" />
 
 <lu-filter-pill label="Légumes" name="legumes">
-	<lu-multi-select [(ngModel)]="examples" [defaultValue]="defaultLegumes" [options]="legumes | filterLegumes:clue" (clueChange)="clue = $event" [filterPillLabelPluralFn]="legumesPluralFn" />
+	<lu-multi-select [(value)]="examples" [defaultValue]="defaultLegumes" [options]="legumes | filterLegumes:clue" (clueChange)="clue = $event" [filterPillLabelPluralFn]="legumesPluralFn" />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ examples | json }}</pr-story-model-display>
@@ -94,7 +94,7 @@ export const DefaultValue: StoryObj<FilterPillComponent> = {
 <hr class="divider pr-u-marginBlock400" />
 
 <lu-filter-pill label="Utilisateur" name="user">
-	<lu-simple-select [(ngModel)]="user" [defaultValue]="defaultUser" users />
+	<lu-simple-select [(value)]="user" [defaultValue]="defaultUser" users />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ user | json }}</pr-story-model-display>

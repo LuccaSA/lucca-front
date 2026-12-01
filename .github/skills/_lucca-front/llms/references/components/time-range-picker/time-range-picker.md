@@ -21,8 +21,20 @@ import { TimeRangePickerComponent } from '@lucca-front/ng/time';
 | `forceMeridiemDisplay` | `forceMeridiemDisplay` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | — |
-| `max` | `max` | ``${string}:${string}:${string}`` | `MAX_TIME` | — | — | — |
+| `max` | `max` | `ISO8601Time \| undefined` | `MAX_TIME` | — | — | — |
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `TimeRangePickerRange \| null` | — | — |
 
 ### Injection tokens
 

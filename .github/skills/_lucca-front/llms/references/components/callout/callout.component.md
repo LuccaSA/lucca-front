@@ -63,7 +63,6 @@ import { IconComponent } from '@lucca-front/ng/icon';
 ### Ai suggestion
 
 ```js
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { CalloutActionsComponent, CalloutComponent, CalloutFeedbackItemComponent, CalloutFeedbackListComponent, luCalloutTranslations } from '@lucca-front/ng/callout';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
@@ -74,7 +73,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 ```html
 <div class="suggestion">
 	<lu-form-field label="Intitulé" class="suggestion-form-field">
-		<lu-text-input required type="text" [(ngModel)]="example" />
+		<lu-text-input required type="text" [(value)]="example" />
 	</lu-form-field>
 	<lu-callout AI icon="weatherStars" iconAlt="Assistant IA" class="suggestion-callout">
 		<div class="suggestion-callout-text">

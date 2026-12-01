@@ -9,9 +9,10 @@ Component selector : `lu-date-range-input`
 ### Range input
 
 ```js
-import { LOCALE_ID } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { CALENDAR_MODE, CalendarShortcut, DATE2_CLEAR_BEHAVIOR, DATE_FORMAT_CONST, DateRange, DateRangeInputComponent, luDate2Translations, PremadeShortcuts } from '@lucca-front/ng/date2';
+import { JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
+import { CALENDAR_MODE, CalendarShortcut, DATE2_CLEAR_BEHAVIOR, DATE_FORMAT_CONST, DateRange, DateRangeInputComponent, luDate2Translations, PremadeShortcuts, validDateRange } from '@lucca-front/ng/date2';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 ```
 
@@ -35,7 +36,7 @@ shortcuts: [
 ```html
 <lu-form-field label="Date range input example" inlineMessage="Inline message example">
 	<lu-date-range-input
-		[(ngModel)]="selected"
+		[(value)]="selected"
 		[min]="min"
 		[max]="max"
 		[focusedDate]="focusedDate"
@@ -51,7 +52,7 @@ shortcuts: [
 ```html
 <lu-form-field label="Date range input example" inlineMessage="Inline message example">
 	<lu-date-range-input
-		[(ngModel)]="selected"
+		[(value)]="selected"
 		[min]="min"
 		[max]="max"
 		[shortcuts]="shortcuts"
@@ -61,4 +62,8 @@ shortcuts: [
 </lu-form-field>
 
 <pr-story-model-display>{{ selected | json }}</pr-story-model-display>
+```
+
+```html
+<date-range-input-signal-forms-story />
 ```

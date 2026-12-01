@@ -21,7 +21,6 @@ Component selector : `lu-switch-input`
 ### Field
 
 ```js
-import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FORM_FIELD_SIZE, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { SwitchInputComponent } from '@lucca-front/ng/forms';
@@ -30,7 +29,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 
 ```html
 <lu-form-field>
-	<lu-switch-input [(ngModel)]="model.example" />
+	<lu-switch-input [(checked)]="model.example" />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>
 ```

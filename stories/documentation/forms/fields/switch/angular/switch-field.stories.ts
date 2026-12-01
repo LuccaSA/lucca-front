@@ -86,7 +86,7 @@ export const Basic: StoryObj<SwitchInputComponent & FormFieldComponent & { requi
 				},
 				argTypes,
 			)}>
-	<lu-switch-input [(checked)]="example"${generateInputs(inputArgs, argTypes)} />
+	<lu-switch-input [(checked)]="model.example"${generateInputs(inputArgs, argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {

@@ -22,7 +22,7 @@ import { MULTI_SELECT_WITH_SELECT_ALL_CONTEXT } from './select-all.models';
 			@if (displayerCount() !== null) {
 				<div class="multipleSelect-displayer-filter">
 					@if (displayedSingleOption(); as singleOption) {
-						<lu-chip withEllipsis (kill)="unselectOption(singleOption, $event)" class="multipleSelect-displayer-chip" [unkillable]="disabled() ?? false">
+						<lu-chip withEllipsis (kill)="unselectOption(singleOption, $event)" class="multipleSelect-displayer-chip" [unkillable]="disabled()">
 							<ng-template *luOptionOutlet="select.displayerTpl(); value: singleOption" />
 						</lu-chip>
 					} @else {

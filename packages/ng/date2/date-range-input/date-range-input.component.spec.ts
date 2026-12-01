@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
@@ -57,6 +57,15 @@ class FilterPillHostComponent {
 	readonly value = signal<DateRange | null>(null);
 }
 
+@Component({
+	template: `<lu-date-range-input [formControl]="formControl" />`,
+	imports: [ReactiveFormsModule, DateRangeInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class FormControlHostComponent {
+	formControl = new FormControl<DateRange | null>(null);
+}
+
 const defaultRange: DateRange = { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) };
 
 @Component({
@@ -94,6 +103,19 @@ describe('DateRangeInputComponent', () => {
 		fixture.componentInstance.min = min;
 		fixture.componentInstance.max = max;
 		fixture.componentInstance.placeholder = placeholder;
+		fixture.detectChanges();
+
+		return fixture;
+	}
+
+	function createFormControlHost(formControl: FormControl<DateRange | null>): ComponentFixture<FormControlHostComponent> {
+		TestBed.configureTestingModule({
+			imports: [FormControlHostComponent],
+			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+		});
+
+		const fixture = TestBed.createComponent(FormControlHostComponent);
+		fixture.componentInstance.formControl = formControl;
 		fixture.detectChanges();
 
 		return fixture;

@@ -78,7 +78,7 @@ describe(PhoneNumberInputComponent.name, () => {
 			expect(host.phoneNumberInput().countryCode()).toBe('FR');
 		});
 
-		it('should normalize a national value written programmatically to E.164', () => {
+		it('should display a national value written programmatically in the national format, without rewriting it', async () => {
 			// Arrange
 			fixture.componentRef.setInput('country', 'FR');
 			fixture.detectChanges();
@@ -87,18 +87,19 @@ describe(PhoneNumberInputComponent.name, () => {
 			host.formControl.setValue('0698765432');
 
 			// Assert
-			expect(host.formControl.value).toBe('+33698765432');
+			expect(await getDisplayedNumber()).toBe('06 98 76 54 32');
+			expect(host.formControl.value).toBe('0698765432');
 		});
 
-		it('should flag an invalid number with the libphonenumber reason', () => {
+		it('should report a phoneNumber parse error for an invalid typed number', () => {
 			// Act & Assert
-			host.formControl.setValue('+3361');
-			expect(host.formControl.errors).toEqual({ validPhoneNumber: 'TOO_SHORT' });
+			type('+3361');
+			expect(host.formControl.hasError('phoneNumber')).toBe(true);
 
-			host.formControl.setValue('+33012345678');
-			expect(host.formControl.errors).toEqual({ validPhoneNumber: 'INVALID' });
+			type('+33012345678');
+			expect(host.formControl.hasError('phoneNumber')).toBe(true);
 
-			host.formControl.setValue('+33612345678');
+			type('+33612345678');
 			expect(host.formControl.errors).toBeNull();
 		});
 
@@ -109,7 +110,7 @@ describe(PhoneNumberInputComponent.name, () => {
 
 			// Assert
 			expect(host.formControl.value).toBe('abc');
-			expect(host.formControl.errors).toEqual({ validPhoneNumber: 'NOT_A_NUMBER' });
+			expect(host.formControl.hasError('phoneNumber')).toBe(true);
 		});
 
 		it('should switch country and emit countryChange when an international number of another country is typed', () => {

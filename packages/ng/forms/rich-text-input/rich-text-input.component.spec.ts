@@ -103,7 +103,7 @@ describe(RichTextInputComponent.name, () => {
 			const standalone = TestBed.createComponent(RichTextInputComponent);
 
 			// Act
-			standalone.componentInstance.writeValue('Pending value');
+			standalone.componentInstance.value.set('Pending value');
 			standalone.detectChanges();
 
 			// Assert

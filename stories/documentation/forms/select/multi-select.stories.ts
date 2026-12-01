@@ -487,7 +487,7 @@ export const EstablishmentCustomUrl = generateStory({
 	template: `<lu-multi-select
 	establishments
 	url="/custom/api/establishments"
-	[(ngModel)]="selectedEstablishments"
+	[(value)]="selectedEstablishments"
 />
 <pr-story-model-display>{{ selectedEstablishments | json }}</pr-story-model-display>`,
 	neededImports: {

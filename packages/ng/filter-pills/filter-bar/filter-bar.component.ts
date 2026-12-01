@@ -161,7 +161,7 @@ export class FilterBarComponent {
 		});
 	}
 
-	protected displayOptionalPills(pills: FilterPillComponent[]): void {
-		this.optionalPills().forEach((pill) => pill.displayed.set(pills.includes(pill)));
+	protected displayOptionalPills(pills: FilterPillComponent[] | null): void {
+		this.optionalPills().forEach((pill) => pill.displayed.set(!!pills?.includes(pill)));
 	}
 }

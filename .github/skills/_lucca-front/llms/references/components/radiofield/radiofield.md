@@ -27,11 +27,25 @@ import { RadioGroupInputComponent, RadioComponent } from '@lucca-front/ng/forms'
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive l’option. |
+| `name` | `name` | `string` | ``radio-group-${nextId++}`` | — | — | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille des boutons radio. |
 | `framed` | `framed` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche chaque option dans un cadre (input framed). |
 | `framedCenter` | `framedCenter` | `boolean` | `false` | — | `luBooleanAttribute` | Centre le contenu des cadres. |
 | `framedSize` | `framedSize` | `RadioGroupInputFramedSize \| null` | `null` | — | — | Modifie la taille des cadres. |
 | `arrow` | `arrow` | `'neutral' \| 'default'` | — | — | — | Ajoute une flèche sous chaque option, pour la relier à un contenu affiché en dessous. |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `T \| null` | — | — |
 
 ### RadioComponent (component)
 
