@@ -7,11 +7,11 @@ import { PocShellComponent } from './poc-shell.component';
 const pageCode = `// my-page.component.scss — a page component with the default encapsulation of Angular
 @use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
 
-@include segmentedControl.responsive('container', $breakpoint: 'S', $scope: ':host');`;
+@include segmentedControl.responsive('container', $verticalMax: 'S', $scope: ':host');`;
 
 const outputCode = `/* :host becomes the attribute of the page, ::ng-deep reaches its children */
 @layer mods {
-	@container zone not (min-width: 50em) {
+	@container zone not (min-width: 50rem) {
 		:where([_nghost-xyz]) .segmentedControl { … } /* (0,1,0) */
 	}
 	…

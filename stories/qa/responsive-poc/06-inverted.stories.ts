@@ -9,13 +9,13 @@ const sassCode = `// styles.scss
 @use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
 
 // Vertical above 480px of zone instead of below
-@include segmentedControl.responsive('container', $inverted: true);`;
+@include segmentedControl.responsive('container', $verticalInverted: true);`;
 
 const outputCode = `@layer mods {
-	@container zone (min-width: 30em) {     /* zone ≥ XXS: vertical */
+	@container zone (min-width: 30rem) {     /* zone ≥ XXS: vertical */
 		.segmentedControl { --components-segmentedControl-direction: column; … }
 	}
-	@container zone not (min-width: 30em) { /* zone < XXS: back to the base values */
+	@container zone not (min-width: 30rem) { /* zone < XXS: back to the base values */
 		.segmentedControl { --components-segmentedControl-direction: revert-layer; … }
 	}
 }`;
@@ -37,11 +37,8 @@ const outputCode = `@layer mods {
 
 		<div class="pocDoc">
 			<p>
-				L’état s’applique au-dessus du palier au lieu d’en dessous. Sur un segmented control, c’est surtout une démonstration ; le footer s’en sert pour ses marges larges (<a
-					href="./?path=/story/qa-responsive-poc-13-footer-deux-états--story"
-					target="_top"
-					>étape 13</a
-				>).
+				L’état s’applique au-dessus du palier au lieu d’en dessous : <code>$verticalMax</code> garde sa valeur par défaut (XXS), <code>$verticalInverted</code> la retourne. Sur un segmented control,
+				c’est surtout une démonstration ; le footer s’en sert pour ses marges larges (<a href="./?path=/story/qa-responsive-poc-13-footer-deux-états--story" target="_top">étape 13</a>).
 			</p>
 			<p>
 				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px), il passe à la verticale. Sur un écran de moins de 480px, il reste horizontal, alors que le

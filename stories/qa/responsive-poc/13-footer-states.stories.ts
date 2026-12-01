@@ -14,18 +14,18 @@ const sassCode = `// styles.scss
 
 const outputCode = `@layer mods {
 	/* narrow: in column below XXS */
-	@container zone not (min-width: 30em) {
+	@container zone not (min-width: 30rem) {
 		.footer:not([class*=mod-narrow]) { --components-footer-direction: column; … }
 	}
-	@container zone (min-width: 30em) {
+	@container zone (min-width: 30rem) {
 		.footer:not([class*=mod-narrow]) { --components-footer-direction: revert-layer; … }
 	}
 
 	/* wide: wide margins from S */
-	@container zone (min-width: 50em) {
+	@container zone (min-width: 50rem) {
 		.footer { --components-footer-paddingInline: var(--pr-t-spacings-400); }
 	}
-	@container zone not (min-width: 50em) {
+	@container zone not (min-width: 50rem) {
 		.footer { --components-footer-paddingInline: revert-layer; }
 	}
 }`;
@@ -67,15 +67,15 @@ const outputCode = `@layer mods {
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>
 			<p>
-				Chaque état a son palier et son inversion : <code>$narrowBreakpoint</code>, <code>$narrowInverted</code>, <code>$wideBreakpoint</code>, <code>$wideInverted</code>. Les autres paramètres sont
-				ceux du segmented control.
+				Chaque état a ses paramètres, préfixés par son nom : <code>$narrowMin</code>, <code>$narrowMax</code> (XXS par défaut), <code>$narrowInverted</code>, et <code>$wideMin</code> (S par défaut),
+				<code>$wideMax</code>, <code>$wideInverted</code>. Les autres paramètres sont ceux du segmented control.
 			</p>
 
 			<details class="pocDoc-details">
 				<summary class="pocDoc-title">Mécanisme</summary>
 				<pre class="pocDoc-code">{{ outputCode }}</pre>
 				<ul>
-					<li>Les deux états sont indépendants : ils touchent des variables différentes, et chacun a son palier, son inversion et son retour à la base.</li>
+					<li>Les deux états sont indépendants : ils touchent des variables différentes, et chacun a ses paliers, son inversion et son retour à la base.</li>
 					<li>Avec des paliers qui se croisent, ou une inversion, les deux états peuvent s’appliquer en même temps : en colonne avec des marges larges.</li>
 				</ul>
 			</details>

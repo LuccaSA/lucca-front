@@ -9,15 +9,15 @@ const sassCode = `// styles.scss
 @use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
 
 // Vertical between XS and S only
-@include segmentedControl.responsive('container', $breakpoint: ('XS', 'S'));`;
+@include segmentedControl.responsive('container', $verticalMin: 'XS', $verticalMax: 'S');`;
 
 const outputCode = `@layer mods {
-	@container zone (min-width: 40em) {                           /* XS ≤ zone < S: vertical */
-		@container zone not (min-width: 50em) {
+	@container zone (min-width: 40rem) {                            /* XS ≤ zone < S: vertical */
+		@container zone not (min-width: 50rem) {
 			.segmentedControl { --components-segmentedControl-direction: column; … }
 		}
 	}
-	@container zone (not (min-width: 40em)) or (min-width: 50em) { /* outside: back to the base values */
+	@container zone (not (min-width: 40rem)) or (min-width: 50rem) { /* outside: back to the base values */
 		.segmentedControl { --components-segmentedControl-direction: revert-layer; … }
 	}
 }`;
@@ -38,7 +38,7 @@ const outputCode = `@layer mods {
 		</poc-shell>
 
 		<div class="pocDoc">
-			<p>Au lieu d’un palier, <code>$breakpoint</code> accepte une plage de deux paliers : l’état s’applique dans la plage, et nulle part ailleurs.</p>
+			<p>Avec <code>$verticalMin</code> et <code>$verticalMax</code> renseignés tous les deux, l’état s’applique entre les deux paliers, et nulle part ailleurs.</p>
 			<p>
 				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px, entre XS et S), il passe à la verticale. Sur un écran de 1300px (contenu d’environ 610px,
 				sous XS), il repasse à l’horizontale, et sur un écran de 1024px (contenu d’environ 340px) aussi : la plage remplace le palier XXS. En repliant la navigation et en fermant le panneau, le
@@ -48,7 +48,7 @@ const outputCode = `@layer mods {
 
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>
-			<p>Avec <code>$inverted: true</code>, l’état s’applique aux extrémités : sous XS et au-dessus de S.</p>
+			<p>Avec <code>$verticalInverted: true</code>, l’état s’applique aux extrémités : sous XS et à partir de S.</p>
 
 			<details class="pocDoc-details">
 				<summary class="pocDoc-title">Mécanisme</summary>
@@ -58,7 +58,7 @@ const outputCode = `@layer mods {
 						Comme pour un palier, l’état est complet : l’état d’un côté, le retour à la base de l’autre. Dans la plage, deux requêtes imbriquées ; hors de la plage, une seule requête avec
 						<code>or</code>.
 					</li>
-					<li>C’est <code>media.query</code> qui reconnaît la paire : la mixin du composant ne change pas, et le footer accepte aussi une plage pour chacun de ses paliers.</li>
+					<li>Le footer accepte aussi une plage pour chacun de ses états : <code>$narrowMin</code> et <code>$narrowMax</code>, <code>$wideMin</code> et <code>$wideMax</code>.</li>
 				</ul>
 			</details>
 		</div>

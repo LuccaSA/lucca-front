@@ -12,7 +12,7 @@ const sassCode = `// styles.scss
 @include segmentedControl.responsive('container');
 
 // Then the ones inside an area, written after the global call
-@include segmentedControl.responsive('container', $breakpoint: 'S', $scope: '.myArea');`;
+@include segmentedControl.responsive('container', $verticalMax: 'S', $scope: '.myArea');`;
 
 const outputCode = `/* global call */
 .segmentedControl { … }                               /* (0,1,0) */

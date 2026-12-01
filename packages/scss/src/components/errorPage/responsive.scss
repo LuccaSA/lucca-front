@@ -1,34 +1,36 @@
-@use 'sass:list';
 @use '@lucca-front/scss/src/commons/utils/media';
 @use 'mods' as *;
+
+// stylelint-disable scss/dollar-variable-pattern -- Private to the module
+$-compactMaxDefault: 'S';
+$-narrowMaxDefault: 'XXS';
+// stylelint-enable scss/dollar-variable-pattern
 
 @mixin responsive(
 	$at: 'container',
 	$containerName: 'zone',
-	$compactBreakpoint: 'S',
+	$compactMin: null,
+	$compactMax: null,
 	$compactInverted: false,
-	$narrowBreakpoint: 'XXS',
+	$narrowMin: null,
+	$narrowMax: null,
 	$narrowInverted: false,
 	$scope: null
 ) {
+	@if not $compactMin and not $compactMax {
+		$compactMax: $-compactMaxDefault;
+	}
+
+	@if not $narrowMin and not $narrowMax {
+		$narrowMax: $-narrowMaxDefault;
+	}
+
 	$selector: '.errorPage';
 
 	@if $scope == ':host' {
 		$selector: ':where(:host) ::ng-deep .errorPage';
 	} @else if $scope {
 		$selector: ':where(#{$scope}) .errorPage';
-	}
-
-	$compactSide: not $compactInverted;
-
-	@if list.length($compactBreakpoint) == 2 {
-		$compactSide: $compactInverted;
-	}
-
-	$narrowSide: not $narrowInverted;
-
-	@if list.length($narrowBreakpoint) == 2 {
-		$narrowSide: $narrowInverted;
 	}
 
 	$name: '';
@@ -43,19 +45,19 @@
 				@include notCompact;
 				@include notNarrow;
 			} @else {
-				@include media.query($compactBreakpoint, $inverted: $compactSide, $at: $at, $name: $name) {
+				@include media.query(($compactMin, $compactMax), $inverted: $compactInverted, $at: $at, $name: $name) {
 					@include compact;
 				}
 
-				@include media.query($compactBreakpoint, $inverted: not $compactSide, $at: $at, $name: $name) {
+				@include media.query(($compactMin, $compactMax), $inverted: not $compactInverted, $at: $at, $name: $name) {
 					@include notCompact;
 				}
 
-				@include media.query($narrowBreakpoint, $inverted: $narrowSide, $at: $at, $name: $name) {
+				@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
 					@include narrow;
 				}
 
-				@include media.query($narrowBreakpoint, $inverted: not $narrowSide, $at: $at, $name: $name) {
+				@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
 					@include notNarrow;
 				}
 			}

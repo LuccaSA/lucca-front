@@ -15,13 +15,13 @@ const sassCode = `// styles.scss
 @include segmentedControl.responsive('container');`;
 
 const outputCode = `@layer mods {
-	@container zone not (min-width: 30em) { /* zone < XXS */
+	@container zone not (min-width: 30rem) { /* zone < XXS */
 		.segmentedControl {
 			--components-segmentedControl-direction: column;
 			--components-segmentedControl-width: auto;
 		}
 	}
-	@container zone (min-width: 30em) {     /* zone ≥ XXS */
+	@container zone (min-width: 30rem) {     /* zone ≥ XXS */
 		.segmentedControl {
 			--components-segmentedControl-direction: revert-layer;
 			--components-segmentedControl-width: revert-layer;

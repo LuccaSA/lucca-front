@@ -9,13 +9,13 @@ const sassCode = `// styles.scss
 @use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
 
 // Vertical below 800px of zone instead of 480px
-@include segmentedControl.responsive('container', $breakpoint: 'S');`;
+@include segmentedControl.responsive('container', $verticalMax: 'S');`;
 
 const outputCode = `@layer mods {
-	@container zone not (min-width: 50em) { /* zone < S: vertical */
+	@container zone not (min-width: 50rem) { /* zone < S: vertical */
 		.segmentedControl { --components-segmentedControl-direction: column; … }
 	}
-	@container zone (min-width: 50em) {     /* zone ≥ S: back to the base values */
+	@container zone (min-width: 50rem) {     /* zone ≥ S: back to the base values */
 		.segmentedControl { --components-segmentedControl-direction: revert-layer; … }
 	}
 }`;

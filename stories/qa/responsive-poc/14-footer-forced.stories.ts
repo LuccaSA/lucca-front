@@ -16,10 +16,10 @@ const sassCode = `// styles.scss
 @include footer.responsive('container');`;
 
 const outputCode = `@layer mods {
-	@container zone not (min-width: 30em) {
+	@container zone not (min-width: 30rem) {
 		.footer:not([class*=mod-narrow]) { … } /* the footers with a forced class are left out */
 	}
-	@container zone (min-width: 30em) {
+	@container zone (min-width: 30rem) {
 		.footer:not([class*=mod-narrow]) { … }
 	}
 	…

@@ -1,28 +1,36 @@
-@use 'sass:list';
 @use '@lucca-front/scss/src/commons/utils/media';
 @use 'mods' as *;
+
+// stylelint-disable scss/dollar-variable-pattern -- Private to the module
+$-narrowMaxDefault: 'XXS';
+$-wideMinDefault: 'S';
+// stylelint-enable scss/dollar-variable-pattern
 
 @mixin responsive(
 	$at: 'container',
 	$containerName: 'zone',
-	$narrowBreakpoint: 'XXS',
+	$narrowMin: null,
+	$narrowMax: null,
 	$narrowInverted: false,
-	$wideBreakpoint: 'S',
+	$wideMin: null,
+	$wideMax: null,
 	$wideInverted: false,
 	$scope: null
 ) {
+	@if not $narrowMin and not $narrowMax {
+		$narrowMax: $-narrowMaxDefault;
+	}
+
+	@if not $wideMin and not $wideMax {
+		$wideMin: $-wideMinDefault;
+	}
+
 	$selector: '.footer';
 
 	@if $scope == ':host' {
 		$selector: ':where(:host) ::ng-deep .footer';
 	} @else if $scope {
 		$selector: ':where(#{$scope}) .footer';
-	}
-
-	$narrowSide: not $narrowInverted;
-
-	@if list.length($narrowBreakpoint) == 2 {
-		$narrowSide: $narrowInverted;
 	}
 
 	$name: '';
@@ -41,20 +49,20 @@
 				@include notWide;
 			} @else {
 				&:not([class*='mod-narrow']) {
-					@include media.query($narrowBreakpoint, $inverted: $narrowSide, $at: $at, $name: $name) {
+					@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
 						@include narrow;
 					}
 
-					@include media.query($narrowBreakpoint, $inverted: not $narrowSide, $at: $at, $name: $name) {
+					@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
 						@include notNarrow;
 					}
 				}
 
-				@include media.query($wideBreakpoint, $inverted: $wideInverted, $at: $at, $name: $name) {
+				@include media.query(($wideMin, $wideMax), $inverted: $wideInverted, $at: $at, $name: $name) {
 					@include wide;
 				}
 
-				@include media.query($wideBreakpoint, $inverted: not $wideInverted, $at: $at, $name: $name) {
+				@include media.query(($wideMin, $wideMax), $inverted: not $wideInverted, $at: $at, $name: $name) {
 					@include notWide;
 				}
 			}

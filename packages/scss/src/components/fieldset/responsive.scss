@@ -1,20 +1,21 @@
-@use 'sass:list';
 @use '@lucca-front/scss/src/commons/utils/media';
 @use 'mods' as *;
 
-@mixin responsive($at: 'container', $containerName: 'zone', $breakpoint: 'XXS', $inverted: false, $scope: null) {
+// stylelint-disable scss/dollar-variable-pattern -- Private to the module
+$-narrowMaxDefault: 'XXS';
+// stylelint-enable scss/dollar-variable-pattern
+
+@mixin responsive($at: 'container', $containerName: 'zone', $narrowMin: null, $narrowMax: null, $narrowInverted: false, $scope: null) {
+	@if not $narrowMin and not $narrowMax {
+		$narrowMax: $-narrowMaxDefault;
+	}
+
 	$selector: '.fieldset';
 
 	@if $scope == ':host' {
 		$selector: ':where(:host) ::ng-deep .fieldset';
 	} @else if $scope {
 		$selector: ':where(#{$scope}) .fieldset';
-	}
-
-	$narrowSide: not $inverted;
-
-	@if list.length($breakpoint) == 2 {
-		$narrowSide: $inverted;
 	}
 
 	$name: '';
@@ -28,11 +29,11 @@
 			@if $at == none {
 				@include notNarrow;
 			} @else {
-				@include media.query($breakpoint, $inverted: $narrowSide, $at: $at, $name: $name) {
+				@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
 					@include narrow;
 				}
 
-				@include media.query($breakpoint, $inverted: not $narrowSide, $at: $at, $name: $name) {
+				@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
 					@include notNarrow;
 				}
 			}

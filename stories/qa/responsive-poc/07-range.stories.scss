@@ -1,4 +1,4 @@
 @use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
 
 // What an application writes, scoped to this story
-@include segmentedControl.responsive('container', $breakpoint: ('XS', 'S'), $scope: '.pocRangeStory');
+@include segmentedControl.responsive('container', $verticalMin: 'XS', $verticalMax: 'S', $scope: '.pocRangeStory');

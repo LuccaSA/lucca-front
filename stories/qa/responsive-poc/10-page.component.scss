@@ -1,4 +1,4 @@
 @use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
 
 // What an application writes in the stylesheet of an encapsulated page component
-@include segmentedControl.responsive('container', $breakpoint: 'S', $scope: ':host');
+@include segmentedControl.responsive('container', $verticalMax: 'S', $scope: ':host');

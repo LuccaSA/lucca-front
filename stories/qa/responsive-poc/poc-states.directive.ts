@@ -5,8 +5,8 @@ const BREAKPOINTS: Record<string, string> = { XXS: '30em', XS: '40em', S: '50em'
 
 /**
  * POC — not meant to be merged as is.
- * Displays over the first segmented control or footer inside the host the width states that apply, in real time,
- * read from the rendered styles: `vertical`, `narrow`, `wide`, with their origin: a class, or a breakpoint in @media or @container,
+ * Displays over the first segmented control, footer or section inside the host the width states that apply, in real time,
+ * read from the rendered styles: `vertical`, `narrow`, `wide`, the `XS` and `S` bands of a section, with their origin: a class, or a breakpoint in @media or @container,
  * found by looking for the stylesheet rules that set the state and match right now.
  */
 @Directive({
@@ -20,7 +20,7 @@ export class PocStatesDirective {
 		const destroyRef = inject(DestroyRef);
 
 		afterNextRender(() => {
-			const component = this.#host.querySelector<HTMLElement>('.segmentedControl, .footer');
+			const component = this.#host.querySelector<HTMLElement>('.segmentedControl, .footer, .section');
 			if (!component) {
 				return;
 			}
@@ -44,17 +44,27 @@ export class PocStatesDirective {
 
 	#describe(component: HTMLElement): string {
 		const style = getComputedStyle(component);
+		const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
 		const states: string[] = [];
 
 		if (component.classList.contains('segmentedControl')) {
 			if (style.flexDirection === 'column') {
 				states.push(`vertical (${component.classList.contains('mod-vertical') ? 'classe' : this.#origin(component, '--components-segmentedControl-direction')})`);
 			}
+		} else if (component.classList.contains('section')) {
+			const bands: [string, string][] = [
+				['XS', '--pr-t-spacings-200'],
+				['S', '--pr-t-spacings-400'],
+			];
+			const band = bands.find(([, token]) => parseFloat(style.getPropertyValue(token)) * rootFontSize === parseFloat(style.paddingInlineStart));
+			if (band) {
+				states.push(`${band[0]} (${this.#origin(component, '--components-section-paddingInline')})`);
+			}
 		} else {
 			if (style.flexDirection === 'column') {
 				states.push(`narrow (${this.#forcedNarrow(component) ? 'classe' : this.#origin(component, '--components-footer-direction')})`);
 			}
-			const wide = parseFloat(style.getPropertyValue('--pr-t-spacings-400')) * parseFloat(getComputedStyle(document.documentElement).fontSize);
+			const wide = parseFloat(style.getPropertyValue('--pr-t-spacings-400')) * rootFontSize;
 			if (parseFloat(style.paddingInlineStart) === wide) {
 				states.push(`wide (${this.#origin(component, '--components-footer-paddingInline')})`);
 			}
@@ -112,7 +122,7 @@ export class PocStatesDirective {
 		const width = zone.getBoundingClientRect().width;
 		const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
 		return rule.containerQuery.split(/\s+or\s+/).some((part) => {
-			const query = part.replace(/^\((not .*)\)$/, '$1').match(/^(not\s+)?\(min-width:\s*([\d.]+)em\)$/);
+			const query = part.replace(/^\((not .*)\)$/, '$1').match(/^(not\s+)?\(min-width:\s*([\d.]+)r?em\)$/);
 			if (!query) {
 				return false;
 			}

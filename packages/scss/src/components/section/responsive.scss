@@ -1,7 +1,7 @@
 @use '@lucca-front/scss/src/commons/utils/media';
 @use 'mods' as *;
 
-@mixin responsive($at: 'container', $containerName: 'zone', $sBreakpoint: 'S', $xsBreakpoint: 'XS', $scope: null) {
+@mixin responsive($at: 'container', $containerName: 'zone', $narrowMax: 'XS', $compactMax: 'S', $scope: null) {
 	$selector: '.section';
 
 	@if $scope == ':host' {
@@ -21,15 +21,15 @@
 			@if $at == none {
 				@include notS;
 			} @else {
-				@include media.query($xsBreakpoint, $inverted: true, $at: $at, $name: $name) {
+				@include media.query((null, $narrowMax), $at: $at, $name: $name) {
 					@include XS;
 				}
 
-				@include media.query(($xsBreakpoint, $sBreakpoint), $at: $at, $name: $name) {
+				@include media.query(($narrowMax, $compactMax), $at: $at, $name: $name) {
 					@include S;
 				}
 
-				@include media.query($sBreakpoint, $at: $at, $name: $name) {
+				@include media.query(($compactMax, null), $at: $at, $name: $name) {
 					@include notS;
 				}
 			}

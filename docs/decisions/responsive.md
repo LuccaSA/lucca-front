@@ -36,7 +36,7 @@ Status: accepted
 
 **Decision** — `lu-main-layout` declares its content as `container: zone / inline-size` when the application asks for it, with the `contentZone` input (the `mod-contentZone` class in HTML). An application with its own layout declares the same name on the element that holds its content.
 
-**Consequences** — The name `zone` is a public contract. An application switches to container queries in two steps: it declares the zone, then calls the mixin of each component. Declaring the zone also gives a container to the container queries without a name of the page, such as the `pr-u-displayNoneAtContainer*` utilities: the ones with no closer container start to follow the content. A component in an overlay or outside any zone keeps the default behaviour.
+**Consequences** — The name `zone` is a public contract. An application switches to container queries in two steps: it declares the zone, then calls the mixin of each component. Declaring the zone also gives a container to the container queries without a name of the page, such as the `pr-u-displayNoneAtContainer*` utilities: the ones with no closer container start to follow the content. A component in an overlay or outside any zone keeps the default behaviour. The zone only measures its width: queries on the height would need `container-type: size`, so a zone with an explicit height.
 
 **Rejected options** — Two other ways to declare the zone:
 
@@ -61,34 +61,27 @@ Status: accepted
 
 **Revisit if** — `@scope` is supported by all the browsers Angular supports.
 
-## 2026-11-27 — One breakpoint or one range per state, written with `media.query`
+## 2026-11-27 — A minimum and a maximum per state, written with `media.query`
 
 Status: accepted
 
-**Context** — An application may need to move the breakpoint of a state, limit it to a range, invert it, or switch between `@media` and `@container`, and the mixin must stay readable by the team.
+**Context** — An application may need to move the breakpoint of a state, turn it the other way, limit it to a range, or switch between `@media` and `@container`, and the mixin must stay readable by the team.
 
-**Decision** — Each state takes a breakpoint and an inversion (`$narrowBreakpoint`, `$narrowInverted`…; `$breakpoint` and `$inverted` for a component with a single state). The breakpoint is a named breakpoint or a value, or a pair of them for a range (`('XS', 'S')`): the state then applies inside the range, and `$inverted` moves it to both ends.
+**Decision** — Each state takes a minimum, a maximum and an inversion, prefixed by the name of the state, even when the component has a single one (`$narrowMin`, `$narrowMax`, `$narrowInverted`). The minimum and the maximum are a named breakpoint, a value or `null`. The state applies from the minimum and below the maximum: one of them gives a side, both give a range. The default breakpoint of a state applies only when neither side is set, so setting one side never keeps the default of the other. The inversion moves the state to the other side, or to both ends of the range. The names tell which state is set and the direction of its breakpoint, without knowing the component.
 
-`media.query` and `container.query` follow the same rule: a breakpoint targets from that breakpoint up, a pair targets the range, and `$inverted` targets the complement. The mixin of a component writes each state with two of them: the state on one side, the base values on the other.
+`media.query` and `container.query` take the pair: `(null, 'XS')` below XS, `('S', null)` from S, `('XS', 'S')` the range, and `$inverted` the complement. A pair in the wrong order is a compilation error, where `between` keeps putting its breakpoints in order. A single breakpoint still targets from that breakpoint up. The mixin of a component writes each state with two of them: the state, and the base values on the complement. Each condition is a `min-width` or its negation, so the two never overlap or leave a gap, even on the pixel of the breakpoint.
+
+Named breakpoints are written in `em` in `@media` and in `rem` in `@container`: in a container query, `em` would follow the font size of the zone, `rem` follows the one of the page. Both keep a component narrow earlier when the user enlarges the text; explicit values keep their unit.
+
+The name of a state tells what the component does (`vertical`, `narrow`, `compact`, `wide`), never a width: the width only comes from its breakpoints, chosen for each component. `narrow` is below XXS on one component and below XS on another; within a component that has both, `narrow` is narrower than `compact`.
 
 `$at` is always the first parameter and is passed without its name (`responsive('container')`), like the breakpoint of `media.max('XXS')`. The other parameters are named, and written only to change their default value.
 
-**Consequences** — The mixin of a component reads from top to bottom, with no shared helper beyond `media.query`, and a range needs no code in the component. `$inverted` replaces `$max` in `media.query` and `container.query`: a breaking change for a direct call with `$max`. `between` stays the readable way to target a range.
+**Consequences** — The mixin of a component reads from top to bottom, with no shared helper beyond `media.query`, and a range needs no code in the component. The defaults are set at the top of the mixin rather than in its signature, and a single state can’t be turned off on its own: `none` turns off all of them. `$inverted` replaces `$max` in `media.query` and `container.query`: a breaking change for a direct call with `$max`. `between` stays the readable way to target a range.
 
-**Rejected options** — Other ways to write a range:
+**Rejected options** — Other ways to set the breakpoints of a state:
 
-- A second parameter (`$breakpoint2`, `$between`): one more parameter per state, where the breakpoint can carry the range.
+- A breakpoint and an inversion per state (`$narrowBreakpoint`, `$narrowInverted`): the direction of the breakpoint depends on the state, `narrow` below and `wide` above, and the call doesn’t show it.
+- `$min` and `$max` without the name of the state for a component with a single state: the call doesn’t show which state it sets.
 - A rule written by the application after the call, with the exported state mixins: it asks the application to know the layer and the specificity to use.
 - A shared engine that generates the states and their complement from maps of declarations: shorter components, but too hard to read and maintain for the team.
-
-## 2026-11-27 — Height and remaining components set aside
-
-Status: deferred
-
-**Context** — The first version covers the components whose width states are, or can easily be, CSS variables: footer, section, segmentedControl, emptyState, fieldset, highlightSection, fancyBox, dateRangeField.
-
-**Decision** — filterBar, pageHeader, indexTable, errorPage, mainLayout and approbationInbox come later, as do queries on the height: in a zone, they require `container-type: size`, so a zone with an explicit height.
-
-**Consequences** — Adding a component or a parameter to a mixin is not a breaking change; removing one is.
-
-**Revisit if** — An application needs one of these components to follow its zone, or a height-based behaviour.

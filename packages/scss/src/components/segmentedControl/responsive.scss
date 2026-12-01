@@ -1,20 +1,28 @@
-@use 'sass:list';
 @use '@lucca-front/scss/src/commons/utils/media';
 @use 'mods' as *;
 
-@mixin responsive($at: 'container', $containerName: 'zone', $breakpoint: 'XXS', $inverted: false, $scope: null) {
+// stylelint-disable scss/dollar-variable-pattern -- Private to the module
+$-verticalMaxDefault: 'XXS';
+// stylelint-enable scss/dollar-variable-pattern
+
+@mixin responsive(
+	$at: 'container',
+	$containerName: 'zone',
+	$verticalMin: null,
+	$verticalMax: null,
+	$verticalInverted: false,
+	$scope: null
+) {
+	@if not $verticalMin and not $verticalMax {
+		$verticalMax: $-verticalMaxDefault;
+	}
+
 	$selector: '.segmentedControl';
 
 	@if $scope == ':host' {
 		$selector: ':where(:host) ::ng-deep .segmentedControl';
 	} @else if $scope {
 		$selector: ':where(#{$scope}) .segmentedControl';
-	}
-
-	$verticalSide: not $inverted;
-
-	@if list.length($breakpoint) == 2 {
-		$verticalSide: $inverted;
 	}
 
 	$name: '';
@@ -28,11 +36,11 @@
 			@if $at == none {
 				@include notVertical;
 			} @else {
-				@include media.query($breakpoint, $inverted: $verticalSide, $at: $at, $name: $name) {
+				@include media.query(($verticalMin, $verticalMax), $inverted: $verticalInverted, $at: $at, $name: $name) {
 					@include vertical;
 				}
 
-				@include media.query($breakpoint, $inverted: not $verticalSide, $at: $at, $name: $name) {
+				@include media.query(($verticalMin, $verticalMax), $inverted: not $verticalInverted, $at: $at, $name: $name) {
 					@include notVertical;
 				}
 			}

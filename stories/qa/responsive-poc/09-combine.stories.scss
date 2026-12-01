@@ -2,4 +2,4 @@
 
 // What an application writes: a global call, then a targeted one
 @include segmentedControl.responsive('container', $scope: '.pocCombineStory');
-@include segmentedControl.responsive('container', $breakpoint: 'S', $scope: '.pocCombineStory-target');
+@include segmentedControl.responsive('container', $verticalMax: 'S', $scope: '.pocCombineStory-target');

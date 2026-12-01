@@ -2,11 +2,57 @@
 @use 'sass:string';
 @use 'sass:map';
 @use 'sass:math';
+@use 'sass:meta';
 
 @use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/function';
 
 @function pxToEm($value) {
 	@return math.div($value, 16px) * 1em;
+}
+
+// A named breakpoint in em for @media, in rem for @container:
+// in a container query, em would follow the font size of the zone, rem follows the one of the page
+@function pxToUnit($value, $at) {
+	@if $at == 'container' {
+		@return function.pxToRem($value);
+	}
+
+	@return pxToEm($value);
+}
+
+// A named breakpoint converted with pxToUnit, any other value kept as is
+@function value($breakpoint, $at) {
+	@if map.get(config.$breakpoints, $breakpoint) {
+		@return pxToUnit(map.get(config.$breakpoints, $breakpoint), $at);
+	}
+
+	@return $breakpoint;
+}
+
+// A breakpoint back in px to compare it, with 16px per rem or em; null for other units
+@function unitToPx($breakpoint) {
+	@if map.get(config.$breakpoints, $breakpoint) {
+		@return map.get(config.$breakpoints, $breakpoint);
+	}
+
+	@if meta.type-of($breakpoint) != 'number' {
+		@return null;
+	}
+
+	@if math.unit($breakpoint) == 'px' {
+		@return $breakpoint;
+	}
+
+	@if math.unit($breakpoint) == 'rem' {
+		@return math.div($breakpoint, 1rem) * 16px;
+	}
+
+	@if math.unit($breakpoint) == 'em' {
+		@return math.div($breakpoint, 1em) * 16px;
+	}
+
+	@return null;
 }
 
 // Range queries have been supported since Safari 16.4. They can therefore be used in theory.
@@ -15,11 +61,39 @@
 // les requêtes simples et multiples
 
 // $breakpoint : un palier (à partir de ce palier), ou une plage de deux paliers ('XS', 'S').
+// Dans une plage, null laisse un côté ouvert : (null, 'XS') sous XS, ('S', null) à partir de S, (null, null) jamais (une bande vidée de section).
+// Une plage à l’envers est une erreur ; between et queries, eux, remettent leurs paliers dans l’ordre.
 // $inverted vise le complément : sous le palier, ou hors de la plage.
 @mixin query($breakpoint, $property: 'width', $inverted: false, $at: 'media', $name: '') {
 	@if list.length($breakpoint) == 2 {
-		@include range(list.nth($breakpoint, 1), list.nth($breakpoint, 2), $property, $inverted, $at, $name) {
-			@content;
+		$start: list.nth($breakpoint, 1);
+		$end: list.nth($breakpoint, 2);
+
+		@if not $start and not $end {
+			@if $inverted {
+				@content;
+			}
+		} @else if not $end {
+			@include single($start, $property, $inverted, $at, $name) {
+				@content;
+			}
+		} @else if not $start {
+			@include single($end, $property, not $inverted, $at, $name) {
+				@content;
+			}
+		} @else {
+			// stylelint-disable function-name-case -- Sass function, named like pxToUnit
+			$startPx: unitToPx($start);
+			$endPx: unitToPx($end);
+			// stylelint-enable function-name-case
+
+			@if $startPx and $endPx and $endPx <= $startPx {
+				@error 'The minimum (#{$start}) must be below the maximum (#{$end}).';
+			}
+
+			@include range($start, $end, $property, $inverted, $at, $name) {
+				@content;
+			}
 		}
 	} @else {
 		@include single($breakpoint, $property, $inverted, $at, $name) {
@@ -39,9 +113,7 @@
 		}
 	}
 
-	@if map.get(config.$breakpoints, $breakpoint) {
-		$breakpoint: pxToEm(map.get(config.$breakpoints, $breakpoint));
-	}
+	$breakpoint: value($breakpoint, $at);
 
 	$condition: '(min-#{$property}: #{$breakpoint})';
 
@@ -56,16 +128,11 @@
 }
 
 @mixin range($start, $end, $property, $inverted, $at, $name) {
-	@if map.get(config.$breakpoints, $start) {
-		$start: pxToEm(map.get(config.$breakpoints, $start));
-	}
+	$start: value($start, $at);
+	$end: value($end, $at);
 
-	@if map.get(config.$breakpoints, $end) {
-		$end: pxToEm(map.get(config.$breakpoints, $end));
-	}
-
-	// si le second palier est plus petit que le premier, on les inverse
-	@if $end < $start {
+	// si le second palier est plus petit que le premier, on les inverse (quand leurs unités se comparent)
+	@if math.compatible($start, $end) and $end < $start {
 		$tmp: $end;
 		$end: $start;
 		$start: $tmp;
@@ -93,7 +160,7 @@
 }
 
 @mixin queries($breakpoint1, $breakpoint2, $property: 'width', $at: 'media', $name: '') {
-	@include query(($breakpoint1, $breakpoint2), $property: $property, $at: $at, $name: $name) {
+	@include range($breakpoint1, $breakpoint2, $property, false, $at, $name) {
 		@content;
 	}
 }
@@ -113,7 +180,7 @@
 }
 
 @mixin between($breakpoint1, $breakpoint2, $property: 'width', $at: 'media') {
-	@include query(($breakpoint1, $breakpoint2), $property: $property, $at: $at) {
+	@include range($breakpoint1, $breakpoint2, $property, false, $at, '') {
 		@content;
 	}
 }
@@ -133,7 +200,7 @@
 }
 
 @mixin betweenWidths($breakpoint1, $breakpoint2, $at: 'media') {
-	@include query(($breakpoint1, $breakpoint2), $at: $at) {
+	@include range($breakpoint1, $breakpoint2, 'width', false, $at, '') {
 		@content;
 	}
 }
@@ -153,7 +220,7 @@
 }
 
 @mixin betweenHeights($breakpoint1, $breakpoint2, $at: 'media') {
-	@include query(($breakpoint1, $breakpoint2), $property: 'height', $at: $at) {
+	@include range($breakpoint1, $breakpoint2, 'height', false, $at, '') {
 		@content;
 	}
 }

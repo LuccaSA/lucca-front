@@ -11,7 +11,7 @@
 }
 
 @mixin queries($breakpoint1, $breakpoint2, $property: 'width', $name: '') {
-	@include media.query(($breakpoint1, $breakpoint2), $property: $property, $at: 'container', $name: $name) {
+	@include media.range($breakpoint1, $breakpoint2, $property, false, 'container', $name) {
 		@content;
 	}
 }
@@ -31,7 +31,7 @@
 }
 
 @mixin between($breakpoint1, $breakpoint2, $property: 'width', $name: '') {
-	@include media.query(($breakpoint1, $breakpoint2), $property: $property, $at: 'container', $name: $name) {
+	@include media.range($breakpoint1, $breakpoint2, $property, false, 'container', $name) {
 		@content;
 	}
 }
@@ -51,7 +51,7 @@
 }
 
 @mixin betweenWidths($breakpoint1, $breakpoint2, $name: '') {
-	@include media.query(($breakpoint1, $breakpoint2), $at: 'container', $name: $name) {
+	@include media.range($breakpoint1, $breakpoint2, 'width', false, 'container', $name) {
 		@content;
 	}
 }
@@ -71,7 +71,7 @@
 }
 
 @mixin betweenHeights($breakpoint1, $breakpoint2, $name: '') {
-	@include media.query(($breakpoint1, $breakpoint2), $property: 'height', $at: 'container', $name: $name) {
+	@include media.range($breakpoint1, $breakpoint2, 'height', false, 'container', $name) {
 		@content;
 	}
 }
