@@ -33,6 +33,7 @@
  *                        committed manifest, so later runs keep it until the tag catches up.
  *   --last-tag <vM.m.p>  With --ref: the last published tag the skill documents. Kept in the committed
  *                        manifest, so a new tag changes nothing until a release PR moves it.
+ *   --release <X.Y.Z>    With --ref: the release PR's --minor (X.Y for a `.0`) and --last-tag (the ref's last tag).
  *   --ref <git ref>      Read the code and stories from this ref (HEAD, or a tree from `git write-tree`)
  *                        instead of the minor's tag. The skill keeps the name, links and changelogs of
  *                        the last published tag the ref contains, and builds its Storybook index locally.
@@ -88,7 +89,7 @@ import { snapshotSkill, writeReviewChangelog } from './generators/version-diff-w
 import { auditStoryExamples, clearOutputViolations, reportOutputViolations } from './generators/output-guard';
 import { ensureZhReleaseIds } from './zh-release-guard';
 import { PreflightAbort, ensureReleasesExist, isNewMinor, refuseMinorForThisBranch, refuseOfflineRunOnNewMinor, refusePartialRunOnNewMinor } from './preflight';
-import { MinorResolution, followsCode, getTechnicalMinor, parseVersion, resolveMinorVersion, resolveSourceVersion } from './version-config';
+import { MinorResolution, followsCode, getTechnicalMinor, parseVersion, releaseDeclaration, resolveMinorVersion, resolveSourceVersion } from './version-config';
 import { collectAllDocumentation } from './collectors/documentation';
 import { collectDeprecated } from './collectors/deprecated';
 import { collectSchematics } from './collectors/schematics';
@@ -135,6 +136,7 @@ const flags = {
 	ref: getFlag('ref'),
 	minor: getFlag('minor'),
 	lastTag: getFlag('last-tag'),
+	release: getFlag('release'),
 	// ZeroHeight release-ID guard: supply IDs / assert "latest" non-interactively (CI).
 	zhIds: Object.fromEntries(
 		getFlags('zh-id')
@@ -364,8 +366,12 @@ async function main(): Promise<void> {
 		console.error(`❌ --last-tag ${flags.lastTag} : attendu un tag publié « vM.m.p » (ex : v22.1.3).`);
 		process.exit(1);
 	}
-	if ((flags.minor || flags.lastTag) && !flags.ref) {
-		console.error('❌ --minor et --last-tag décrivent une branche qui suit le code : ils exigent --ref.');
+	if ((flags.minor || flags.lastTag || flags.release) && !flags.ref) {
+		console.error('❌ --minor, --last-tag et --release décrivent une branche qui suit le code : ils exigent --ref.');
+		process.exit(1);
+	}
+	if (flags.release && (flags.minor || flags.lastTag)) {
+		console.error('❌ --release déduit --minor et --last-tag : ne pas les passer en plus.');
 		process.exit(1);
 	}
 	if (flags.ref) {
@@ -374,6 +380,11 @@ async function main(): Promise<void> {
 		preparedMinor = flags.minor ?? manifest?.minor ?? null;
 		pinnedTag = flags.lastTag ?? manifest?.lastTag ?? null;
 		try {
+			if (flags.release) {
+				const declaration = releaseDeclaration(flags.release, resolveSourceVersion(flags.ref).version.tag);
+				preparedMinor = declaration.minor ?? manifest?.minor ?? null;
+				pinnedTag = declaration.lastTag;
+			}
 			resolved = resolveSourceVersion(flags.ref, preparedMinor, pinnedTag);
 		} catch (err: any) {
 			console.error(`❌ ${err.message}`);

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { documentedMinor, resolveSourceVersion } from './version-config';
+import { documentedMinor, releaseDeclaration, resolveSourceVersion } from './version-config';
 
 const TAGS = ['v22.0.0', 'v22.1.0', 'v22.1.1', 'v22.2.0-rc.1'];
 
@@ -55,5 +55,30 @@ describe('resolveSourceVersion', () => {
 		const ref = 'f00d';
 
 		expect(() => resolveSourceVersion(ref, null, 'v22.3.0')).toThrow(/v22\.3\.0/);
+	});
+});
+
+describe('releaseDeclaration', () => {
+	it.each`
+		release     | lastReachableTag | minor     | lastTag
+		${'22.2.0'} | ${'v22.1.3'}     | ${'22.2'} | ${'v22.1.3'}
+		${'23.0.0'} | ${'v22.9.1'}     | ${'23.0'} | ${'v22.9.1'}
+		${'22.1.4'} | ${'v22.1.3'}     | ${null}   | ${'v22.1.3'}
+	`('should declare minor $minor and pin $lastTag when releasing $release after $lastReachableTag', ({ release, lastReachableTag, minor, lastTag }) => {
+		const declaration = releaseDeclaration(release, lastReachableTag);
+
+		expect(declaration).toEqual({ minor, lastTag });
+	});
+
+	it('should refuse a release the branch already contains', () => {
+		const release = '22.1.3';
+
+		expect(() => releaseDeclaration(release, 'v22.1.3')).toThrow(/déjà sortie/);
+	});
+
+	it('should refuse a release that is not X.Y.Z', () => {
+		const release = '22.2';
+
+		expect(() => releaseDeclaration(release, 'v22.1.3')).toThrow(/X\.Y\.Z/);
 	});
 });

@@ -188,6 +188,18 @@ export function documentedMinor(taggedMinor: string, preparedMinor: string | nul
 	return isNewer ? preparedMinor : taggedMinor;
 }
 
+/** The release PR of `X.Y.Z` declares its minor (only for a `.0`) and pins the changelogs to the last tag its branch contains. */
+export function releaseDeclaration(release: string, lastReachableTag: string): { minor: string | null; lastTag: string } {
+	const parsed = /^\d+\.\d+\.\d+$/.test(release) ? parseVersion(release) : null;
+	if (!parsed) {
+		throw new Error(`--release ${release} : attendu une version « X.Y.Z » (ex : 22.2.0, 22.1.4).`);
+	}
+	if (compareTags(lastReachableTag, `v${release}`) >= 0) {
+		throw new Error(`--release ${release} : la branche contient déjà ${lastReachableTag}, cette version est déjà sortie.`);
+	}
+	return { minor: parsed.patch === 0 ? `${parsed.major}.${parsed.minor}` : null, lastTag: lastReachableTag };
+}
+
 /**
  * Resolves a git ref that is not a release (`HEAD`, or the tree `git write-tree` builds from the
  * index) to the minor of the last published tag it documents. The code and stories are read from the
