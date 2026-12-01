@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- The progress bar gradient gets its translucent white back.
+
 ### 21.3.0
 
 #### Added

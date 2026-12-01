@@ -764,8 +764,6 @@ Vous pouvez stopper le float en utilisant un utilitaire clear :
 
 ```css
 .pr-u-clear
-.pr-u-clearRight
-.pr-u-clearLeft
 .pr-u-clearInlineStart
 .pr-u-clearInlineEnd
 ```

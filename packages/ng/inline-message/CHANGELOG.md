@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- The state icon no longer disappears in browsers without alternative text support for generated content.
+
 ### 19.3.0
 
 #### Added
