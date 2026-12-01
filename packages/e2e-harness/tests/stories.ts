@@ -43,6 +43,12 @@ export const DATE_INPUT_STORY = 'documentation-forms-date2-dateinput--basic';
 /** A date input starting empty, whose calendar opens on its years rather than its days. */
 export const DATE_INPUT_FROM_YEAR_STORY = 'documentation-forms-date2-dateinput--start-from-year';
 
+/** A date range input inside a form field, in `fr-FR`, starting on today with no end. */
+export const DATE_RANGE_INPUT_STORY = 'documentation-forms-date2-daterangeinput--basic';
+
+/** The same, offering three shortcuts next to its calendars. */
+export const DATE_RANGE_INPUT_SHORTCUTS_STORY = 'documentation-forms-date2-daterangeinput--with-shortcuts';
+
 /** Every story above, compiled once by the global setup. */
 export const ALL_STORIES = [
 	SIMPLE_SELECT_FIELD_STORY,
@@ -58,4 +64,6 @@ export const ALL_STORIES = [
 	TREE_SIMPLE_SELECT_STORY,
 	DATE_INPUT_STORY,
 	DATE_INPUT_FROM_YEAR_STORY,
+	DATE_RANGE_INPUT_STORY,
+	DATE_RANGE_INPUT_SHORTCUTS_STORY,
 ];

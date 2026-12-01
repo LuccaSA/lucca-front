@@ -80,10 +80,9 @@ export class LuDateInputHarness extends LuHarness {
 		if (!(await this.isOpen())) {
 			return;
 		}
-		const panel = await this.#panel();
 		// Escape goes to the topmost overlay wherever the focus is, and the calendar takes the focus.
 		await this.page.keyboard.press('Escape');
-		await panel.waitFor({ state: 'detached' });
+		await this.#waitForClosed();
 	}
 
 	/** The calendar, opened if it is not already. */
@@ -100,9 +99,8 @@ export class LuDateInputHarness extends LuHarness {
 	 * Throws when the calendar refuses that day, through `min`, `max` or `getCellInfo`.
 	 */
 	async selectDate(date: LuCalendarDate): Promise<void> {
-		const panel = await this.#panel();
 		await (await this.calendar()).pickDate(date);
-		await panel.waitFor({ state: 'detached' });
+		await this.#waitForClosed();
 	}
 
 	/**
@@ -135,6 +133,14 @@ export class LuDateInputHarness extends LuHarness {
 
 	#field(): Locator {
 		return this.host.getByRole('combobox');
+	}
+
+	/**
+	 * Waits for the field to stop announcing the calendar, which is what `isOpen` reads: the panel
+	 * leaves the page a moment before the field catches up.
+	 */
+	async #waitForClosed(): Promise<void> {
+		await this.#field().and(this.page.locator('[aria-expanded="false"]')).waitFor();
 	}
 
 	/** The panel the calendar opens in, at the end of the document, which the field controls. */

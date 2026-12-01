@@ -19,7 +19,7 @@ await establishment.selectOption('Lucca Paris');
 await expect.poll(() => establishment.selectedLabel()).toBe('Lucca Paris');
 ```
 
-This is an MVP: it covers the two selects and the date input, and nothing else yet. [What is not covered](#what-the-mvp-does-not-cover)
+This is an MVP: it covers the two selects and the two date inputs, and nothing else yet. [What is not covered](#what-the-mvp-does-not-cover)
 says what is missing and how to ask for it.
 
 ---
@@ -89,6 +89,7 @@ Each harness has its own entrypoint, so a test only pulls in what it drives:
 
 ```ts
 import { LuDateInputHarness } from '@lucca-front/e2e-harness/date-input';
+import { LuDateRangeInputHarness } from '@lucca-front/e2e-harness/date-range-input';
 import { LuMultiSelectHarness } from '@lucca-front/e2e-harness/multi-select';
 import { LuSimpleSelectHarness } from '@lucca-front/e2e-harness/simple-select';
 
@@ -272,21 +273,62 @@ included, which is how the input's validation is tested.
 
 Only the `day` mode is covered: an input given `mode="week"`, `"month"` or `"year"` is not.
 
+### `LuDateRangeInputHarness` — `lu-date-range-input`
+
+A period, from a start day to an end day: typed in its two fields, picked from its calendars, or
+taken from one of its shortcuts.
+
+```ts
+const leave = LuDateRangeInputHarness.byLabel(page, 'Période');
+
+await leave.selectRange('2026-07-14', '2026-08-02'); // through the calendars, whatever the locale
+await leave.typeRange('14/07/2026', '02/08/2026'); // through the fields, in the format they display
+await leave.selectShortcut('Last month');
+
+await expect.poll(() => leave.startValue()).toBe('01/11/2026');
+```
+
+| Member                    | What it does                                                      |
+| ------------------------- | ----------------------------------------------------------------- |
+| `selectRange(start, end)` | picks both days in the calendars, waiting for them to close       |
+| `typeRange(start, end)`   | types both dates in their fields, then leaves them                |
+| `startValue()`            | the text the start field displays, `null` when empty              |
+| `endValue()`              | the text the end field displays, `null` when empty                |
+| `hasValue()`              | whether either field displays anything                            |
+| `shortcutLabels()`        | the label of every shortcut offered, in display order             |
+| `selectShortcut(label)`   | takes a shortcut by its label, waiting for the calendars to close |
+| `isDateDisabled(date)`    | whether the calendar refuses a day                                |
+| `open()` / `close()`      | drives the calendars, doing nothing when already in that state    |
+| `isOpen()`                | whether the calendars are open                                    |
+| `isDisabled()`            | whether the input refuses interaction                             |
+| `clear()` / `canClear()`  | empties both dates, and whether a clear button is offered         |
+| `calendar()`              | opens the calendars and returns the harness of the first one      |
+
+`byLabel` finds the input through the group its two fields form, which the form field's label
+names. A period can be open on one side, so each bound is read on its own. Only the `day` mode is
+covered, as for the date input.
+
 ### `LuCalendarHarness` — `dateInput.calendar()`
 
-| Member                 | What it does                                           |
-| ---------------------- | ------------------------------------------------------ |
-| `pickDate(date)`       | turns the calendar to the day's month and clicks it    |
-| `isDateDisabled(date)` | whether it refuses the day, or the whole month or year |
-| `isDateSelected(date)` | whether the day is the one it holds                    |
+| Member                 | What it does                                                    |
+| ---------------------- | --------------------------------------------------------------- |
+| `pickDate(date)`       | turns the calendar to the day's month and clicks it             |
+| `isDateDisabled(date)` | whether it refuses the day, or the whole month or year          |
+| `isDateSelected(date)` | whether the day is part of what it holds: the date, or a period |
 
 Each of them turns the calendar to the day's month, and `pickDate` throws on a refused day rather
 than clicking a cell that does nothing.
 
-A calendar cell only exposes its number — `5`, not `5 December 2026` — so a day is reached by
-position, as a user does: the year by its number, the month by its place in the year, the day by
-its number among that month's days. Nothing in it depends on the language the calendar is
-displayed in.
+A calendar cell only exposes its number — `5`, not `5 December 2026` — and the month shown is only
+named in the language of the application. A day is therefore reached by position, as a user does,
+and nothing in it depends on that language:
+
+- a calendar that lets its view change zooms out to the years, takes the year by its number, the
+  month by its place in the year, then the day by its number among that month's days;
+- a range input's calendars don't, so they are paged month by month. The year is read in the
+  heading, where it is written in digits, and the month is told by the first February met — the only
+  month shorter than 30 days — or by the year changing on the way. A day far from the month shown
+  costs a click per month.
 
 ## Rows that are not options
 
@@ -358,9 +400,9 @@ refactor. Prefer asking for a harness method.
 
 ## What the MVP does not cover
 
-Today the package ships `LuSimpleSelectHarness`, `LuMultiSelectHarness` and `LuDateInputHarness`.
-Everything else — date range inputs, dialogs, filter pills, tables, popovers — still needs your own
-selectors.
+Today the package ships `LuSimpleSelectHarness`, `LuMultiSelectHarness`, `LuDateInputHarness` and
+`LuDateRangeInputHarness`. Everything else — dialogs, filter pills, tables, popovers — still needs
+your own selectors.
 
 Known gaps on the selects themselves: keyboard navigation is readable (`highlightedOptionLabel`)
 but not driveable, grouped options are not modelled, and the API-backed directives

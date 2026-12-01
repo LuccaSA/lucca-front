@@ -1,5 +1,6 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 import * as DateInputStories from '../../forms/date2/date-input.stories';
+import * as DateRangeInputStories from '../../forms/date2/date-range-input.stories';
 import * as MultiSelectStories from '../../forms/select/multi-select.stories';
 import * as SimpleSelectStories from '../../forms/select/simple-select.stories';
 
@@ -26,7 +27,7 @@ await establishment.selectOption('Lucca Paris');
 await expect.poll(() => establishment.selectedLabel()).toBe('Lucca Paris');
 ```
 
-This page documents the MVP: the two selects and the date input. **What the MVP does not cover**, at the
+This page documents the MVP: the two selects and the two date inputs. **What the MVP does not cover**, at the
 bottom, lists what is still missing and how to ask for it.
 
 ## Install
@@ -231,6 +232,31 @@ The value is read as the text the field displays, not as a `Date`: turning it ba
 needs your application's locale, which the test has no business knowing better than the input.
 Only the `day` mode is covered for now.
 
+## Date range input
+
+<Canvas of={DateRangeInputStories.WithShortcuts} sourceState="none" />
+
+A period is taken the same two ways, plus the shortcuts the input offers. Each bound is read on its
+own, since a period can be open on one side:
+
+```ts
+import { LuDateRangeInputHarness } from '@lucca-front/e2e-harness/date-range-input';
+
+const leave = LuDateRangeInputHarness.byLabel(page, 'Période');
+
+await leave.selectRange('2026-07-14', '2026-08-02');
+await leave.typeRange('14/07/2026', '02/08/2026');
+await leave.selectShortcut('Last month');
+
+await expect.poll(() => leave.startValue()).toBe('01/11/2026');
+expect(await leave.endValue()).toBe('30/11/2026');
+```
+
+The calendars of a range input can't zoom out to the years, so `selectRange` pages them month by
+month. It still works whatever the locale: it reads the year in the heading, where it is written in
+digits, and tells the month by the first February it meets or the year changing on the way. A day
+far from the month shown costs a click per month.
+
 ## Waiting, and what to assert on
 
 A harness method returns a value, not a locator, so Playwright's auto-retrying `expect(locator)`
@@ -262,9 +288,9 @@ refactor. Prefer asking for a harness method.
 
 ## What the MVP does not cover
 
-Today the package ships `LuSimpleSelectHarness`, `LuMultiSelectHarness` and `LuDateInputHarness`
-only. Everything else — date range inputs, dialogs, filter pills, tables, popovers — still needs
-your own selectors.
+Today the package ships `LuSimpleSelectHarness`, `LuMultiSelectHarness`, `LuDateInputHarness` and
+`LuDateRangeInputHarness` only. Everything else — dialogs, filter pills, tables, popovers — still
+needs your own selectors.
 
 Which component comes next is driven by what products ask for: open an issue on
 [lucca-front](https://github.com/LuccaSA/lucca-front/issues) describing the test you are trying to

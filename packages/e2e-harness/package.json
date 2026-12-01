@@ -45,6 +45,16 @@
         "default": "./cjs/date-input/index.js"
       }
     },
+    "./date-range-input": {
+      "import": {
+        "types": "./esm/date-range-input/index.d.ts",
+        "default": "./esm/date-range-input/index.js"
+      },
+      "require": {
+        "types": "./cjs/date-range-input/index.d.ts",
+        "default": "./cjs/date-range-input/index.js"
+      }
+    },
     "./multi-select": {
       "import": {
         "types": "./esm/multi-select/index.d.ts",
