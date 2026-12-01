@@ -136,10 +136,15 @@ quarter)
 volumes)
 	[ $# -eq 1 ] || die "usage: volumes <range>"
 	r=$1
-	echo "issues_opened=$(count "is:issue type:Bug created:$r")"
-	echo "issues_closed=$(count "is:issue type:Bug closed:$r")"
-	echo "issues_still_open=$(count "is:issue type:Bug is:open created:$r")"
-	echo "issues_backlog_now=$(count "is:issue type:Bug is:open")"
+	# Each count in its own assignment: a failed substitution inside echo or $(( )) would not stop set -e
+	opened=$(count "is:issue type:Bug created:$r")
+	closed=$(count "is:issue type:Bug closed:$r")
+	still_open=$(count "is:issue type:Bug is:open created:$r")
+	backlog=$(count "is:issue type:Bug is:open")
+	echo "issues_opened=$opened"
+	echo "issues_closed=$closed"
+	echo "issues_still_open=$still_open"
+	echo "issues_backlog_now=$backlog"
 	for kind in created merged; do
 		if [ "$kind" = merged ]; then q="is:merged merged:$r"; s=merged; else q="created:$r"; s=all; fi
 		raw=$(count "is:pr $q label:\"$FIX\""); ic=$(icons "${q#is:merged }" "$s"); nb=$(nonbug "${q#is:merged }" "$s")
@@ -154,9 +159,14 @@ criticality)
 		n=$(count "is:issue type:Bug created:$r label:\"$p\""); printf 'issues  %-20s %s\n' "$p" "$n"; sum=$((sum + n))
 	done
 	printf 'issues  %-20s %s\n' "Non trié" "$((total - sum))"
-	prs=$(( $(count "is:pr is:merged label:\"$FIX\" merged:$r") - $(icons "merged:$r" merged) - $(nonbug "merged:$r" merged) ))
+	raw=$(count "is:pr is:merged label:\"$FIX\" merged:$r")
+	ic=$(icons "merged:$r" merged)
+	nb=$(nonbug "merged:$r" merged)
+	prs=$((raw - ic - nb))
 	with=0
-	for p in "${PRIORITIES[@]}"; do with=$((with + $(count "is:pr is:merged label:\"$FIX\" merged:$r label:\"$p\""))); done
+	for p in "${PRIORITIES[@]}"; do
+		n=$(count "is:pr is:merged label:\"$FIX\" merged:$r label:\"$p\""); with=$((with + n))
+	done
 	echo "merged FIX PRs (net): $prs  with a priority: $with  without: $((prs - with))"
 	echo "criticality known on $total of $((total + prs)) fixes"
 	;;

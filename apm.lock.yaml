@@ -36,7 +36,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:965e5eb304ac0c3f459694fec853d610e8b7a34cbd0cd1dc370e57ff0b14f98b
+  content_hash: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
 - kind: project-relative
   target: claude
   value: .claude/skills/audit-pr
@@ -477,7 +477,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:965e5eb304ac0c3f459694fec853d610e8b7a34cbd0cd1dc370e57ff0b14f98b
+  content_hash: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
 - kind: project-relative
   target: copilot
   value: .agents/skills/audit-pr
@@ -1004,7 +1004,7 @@ local_deployed_files:
 - .github/instructions/scss.instructions.md
 local_deployed_file_hashes:
   .agents/skills/analyze-bug-report/SKILL.md: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
-  .agents/skills/analyze-bug-report/scripts/bug-report.sh: sha256:965e5eb304ac0c3f459694fec853d610e8b7a34cbd0cd1dc370e57ff0b14f98b
+  .agents/skills/analyze-bug-report/scripts/bug-report.sh: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
   .agents/skills/audit-pr/SKILL.md: sha256:3dc1084a667ec4589c61df3c49443f7046210ea733c3bba23538548eb5b5a5e4
   .agents/skills/bump-qa/SKILL.md: sha256:c74b4284c6f6053536f16d487ee664777910823df9ff1372b6ec7afa03b030ce
   .agents/skills/bump-qa/scripts/bump-qa.mjs: sha256:8cabb5a03e1576005a959e6ac0a38477a67d586a8dae04fd130513156425ff1e
@@ -1040,7 +1040,7 @@ local_deployed_file_hashes:
   .agents/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
   .claude/rules/scss.md: sha256:b69b0fa1cd3ecd28dbd5c0b54313c925e6c4e15b097d0481d1d065e287d58eb9
   .claude/skills/analyze-bug-report/SKILL.md: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
-  .claude/skills/analyze-bug-report/scripts/bug-report.sh: sha256:965e5eb304ac0c3f459694fec853d610e8b7a34cbd0cd1dc370e57ff0b14f98b
+  .claude/skills/analyze-bug-report/scripts/bug-report.sh: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
   .claude/skills/audit-pr/SKILL.md: sha256:3dc1084a667ec4589c61df3c49443f7046210ea733c3bba23538548eb5b5a5e4
   .claude/skills/bump-qa/SKILL.md: sha256:c74b4284c6f6053536f16d487ee664777910823df9ff1372b6ec7afa03b030ce
   .claude/skills/bump-qa/scripts/bump-qa.mjs: sha256:8cabb5a03e1576005a959e6ac0a38477a67d586a8dae04fd130513156425ff1e
