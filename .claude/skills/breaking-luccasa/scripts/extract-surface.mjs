@@ -106,7 +106,8 @@ function cssSurface(rev, scssFiles) {
 
 if (changed.some((p) => isLib(p) && p.endsWith('.scss'))) {
 	const scssSpec = ['packages/scss/src', 'packages/ng', 'packages/prisme'];
-	const scssOf = (rev) => listFiles(rev, ...scssSpec).filter((p) => p.endsWith('.scss'));
+	// highlight-prisme.scss lists every component class for a diagnostic outline: a class kept there is not a class whose styles still exist.
+	const scssOf = (rev) => listFiles(rev, ...scssSpec).filter((p) => p.endsWith('.scss') && !p.endsWith('/highlight-prisme.scss'));
 	const before = cssSurface(mergeBase, scssOf(mergeBase));
 	const after = cssSurface(head, scssOf(head));
 	const addedClasses = [...after.classes.keys()].filter((c) => !before.classes.has(c));
@@ -315,7 +316,8 @@ function balanced(text, start, open, close) {
 	let depth = 0;
 	for (let i = start; i < text.length; i++) {
 		if (text[i] === open) depth++;
-		else if (text[i] === close && --depth === 0) return text.slice(start + 1, i);
+		// The `>` of an arrow (`(o: T) => string`) does not close a generic.
+		else if (text[i] === close && !(close === '>' && text[i - 1] === '=') && --depth === 0) return text.slice(start + 1, i);
 	}
 	return text.slice(start + 1);
 }
@@ -358,13 +360,16 @@ function angularSurface(content) {
 	return out;
 }
 
-// First searchable token of each selector part: `lu-button` or the attribute name of `[luButton]`.
-const selectorTokens = (selector) =>
-	selector
-		.split(',')
-		.map((s) => s.trim())
-		.map((s) => /^[a-zA-Z][\w-]*/.exec(s)?.[0] ?? /\[([\w-]+)/.exec(s)?.[1])
-		.filter(Boolean);
+// Most specific searchable token of each selector part: the attribute of `button[luButton]` or `[luTooltip]`, else the element `lu-tag`.
+const selectorTokens = (selector) => [
+	...new Set(
+		selector
+			.split(',')
+			.map((s) => s.trim())
+			.map((s) => /\[([\w-]+)/.exec(s)?.[1] ?? /^[a-zA-Z][\w-]*/.exec(s)?.[0])
+			.filter(Boolean),
+	),
+];
 
 const tsFiles = changed.filter((p) => isLib(p) && p.endsWith('.ts'));
 const baseTs = readFiles(mergeBase, tsFiles);
@@ -384,9 +389,16 @@ for (const file of tsFiles) {
 			add('selector-changed', b.selector, `now "${a.selector}"`, file, lost.length ? lost : tokens);
 		}
 		const addedNames = [...a.members.keys()].filter((n) => !b.members.has(n));
+		// A required member added breaks every usage that does not bind it: those are found by the selector alone.
+		for (const name of addedNames) {
+			const n = a.members.get(name);
+			if (n.required) add(`${n.kind}-added`, `${b.selector} ${name}`, 'new required member', file, tokens);
+		}
 		for (const [name, m] of b.members) {
 			const n = a.members.get(name);
-			const query = tokens.map((t) => `"${t}" "${name}"`);
+			// A model is also bound through its `<name>Change` output.
+			const names = m.kind === 'model' ? [name, `${name}Change`] : [name];
+			const query = tokens.flatMap((t) => names.map((nm) => `"${t}" "${nm}"`));
 			if (!n) {
 				const hint = addedNames.length ? `added in the same component: ${addedNames.join(', ')}` : '';
 				add(`${m.kind}-removed`, `${b.selector} ${name}`, hint, file, query);
@@ -398,7 +410,9 @@ for (const file of tsFiles) {
 			if (m.default !== n.default) diffs.push(`default: ${m.default || '(none)'} → ${n.default || '(none)'}`);
 			if (m.transform !== n.transform) diffs.push(`transform: ${m.transform || '(none)'} → ${n.transform || '(none)'}`);
 			if (m.kind !== n.kind) diffs.push(`kind: ${m.kind} → ${n.kind}`);
-			if (diffs.length) add(`${m.kind}-changed`, `${b.selector} ${name}`, diffs.join(' | '), file, query);
+			// A new default or a member now required affects the usages that do not bind it: search the selector alone too.
+			const unbound = (!m.required && n.required) || m.default !== n.default;
+			if (diffs.length) add(`${m.kind}-changed`, `${b.selector} ${name}`, diffs.join(' | '), file, unbound ? [...query, ...tokens] : query);
 		}
 	}
 }

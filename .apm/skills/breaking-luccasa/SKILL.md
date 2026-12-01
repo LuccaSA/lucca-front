@@ -41,6 +41,7 @@ Le script compare l'arbre de la base (merge-base) à celui de la PR et sort un s
 | `dom-changed`                                      | Template : `<ng-content>` déplacé ou entouré, élément ou classe ajouté / retiré                             |
 | `input-removed`, `output-removed`, `model-removed` | Membre public disparu (`detail` signale un nom ajouté en même temps : probable renommage)                   |
 | `input-changed`, `model-changed`, `output-changed` | Devenu obligatoire, type, valeur par défaut ou `transform` changé                                           |
+| `input-added`, `model-added`                       | Membre obligatoire ajouté à un composant existant                                                           |
 | `selector-removed`, `selector-changed`             | Sélecteur de composant ou de directive retiré ou modifié                                                    |
 
 S'il ne sort aucun signal : verdict 🟢 direct, sans recherche, en rappelant ce que le script ne couvre pas (voir « Limites »).
@@ -70,7 +71,9 @@ Classer chaque fichier en **cassé**, **à risque** ou **sans impact**, avec la 
 **Input, output, model ou sélecteur**
 
 - Vérifier que le membre est bien posé sur l'élément du composant : la recherche renvoie aussi des fichiers où le composant et le nom apparaissent sans lien.
-- Supprimé, renommé, devenu obligatoire et non fourni, sélecteur qui ne correspond plus → cassé (erreur de compilation ou composant non rendu).
+- Supprimé, renommé, devenu obligatoire ou ajouté obligatoire et non fourni, sélecteur qui ne correspond plus → cassé (erreur de compilation ou composant non rendu).
+- Pour un membre devenu ou ajouté obligatoire, ou dont la valeur par défaut change, les usages touchés sont ceux qui **ne le posent pas** : ils sont cherchés par le sélecteur seul (`lu-tag`), ce qui rend souvent la recherche incomplète.
+- Un `model()` se lie aussi par son output `<nom>Change` : il est cherché sous les deux noms.
 - `transform` retiré (`booleanAttribute`…) et attribut posé sans valeur (`<lu-x disabled>`) → cassé.
 - Type changé et valeur passée incompatible → cassé ; compatible → sans impact.
 - Valeur par défaut changée et input non fourni → à risque : le comportement change sans erreur.
@@ -118,4 +121,5 @@ Omettre les rubriques vides. Lier chaque fichier par son URL GitHub (`url` dans 
 
 - La recherche de code GitHub ne voit que les branches par défaut des dépôts indexés, et ignore les fichiers de plus de 384 Ko.
 - Non couverts par l'extraction : templates inline (`template:` dans le `.ts`), inputs à décorateur `@Input()`, exports TypeScript (types, tokens, fonctions), `id` du DOM, changements non commités de la branche locale.
+- Non couverts non plus : les membres hérités d'une classe sans sélecteur (`AbstractDateComponent`…), dont le changement ne produit aucun signal, et la mise en page modifiée dans un mixin ou par une variable `--components-*` (seules les déclarations posées directement sur une classe sont comparées).
 - Rien n'est vérifié visuellement dans les applications : un risque de mise en page reste à confirmer à l'œil.
