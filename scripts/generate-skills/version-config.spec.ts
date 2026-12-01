@@ -41,4 +41,19 @@ describe('resolveSourceVersion', () => {
 		expect(resolution.minorKey).toBe('22.1');
 		expect(resolution.patchTags).toEqual(['v22.1.0', 'v22.1.1']);
 	});
+
+	it('should keep the pinned tag when a newer tag is published', () => {
+		const ref = 'f00d';
+
+		const resolution = resolveSourceVersion(ref, null, 'v22.1.0');
+
+		expect(resolution.version.tag).toBe('v22.1.0');
+		expect(resolution.patchTags).toEqual(['v22.1.0']);
+	});
+
+	it('should refuse a pinned tag the ref does not contain', () => {
+		const ref = 'f00d';
+
+		expect(() => resolveSourceVersion(ref, null, 'v22.3.0')).toThrow(/v22\.3\.0/);
+	});
 });
