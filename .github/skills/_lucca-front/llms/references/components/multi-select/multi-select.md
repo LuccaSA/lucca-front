@@ -38,7 +38,7 @@ import { LuMultiSelectContentDisplayerComponent, LuMultiSelectCounterDisplayerCo
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `selected` | `selected` | `T[]` | `[]` | — | — | — |
-| `label` | `label` | `string` | — | ✅ | — | Modifie le label du champ. |
+| `label` | `label` | `string` | — | ✅ | — | — |
 
 ### LuMultiSelectDefaultDisplayerComponent (component)
 
@@ -130,6 +130,12 @@ import { LuMultiSelectContentDisplayerComponent, LuMultiSelectCounterDisplayerCo
   ~ `filterPillLabelPluralFn` : (count: number) => string → (count: number) => string | LuPluralForms, défaut undefined → ∅
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Fixed
+
+- Bottom sheet without search no longer shows an empty space above the options.
 
 #### 22.1.0
 

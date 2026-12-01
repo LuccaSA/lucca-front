@@ -30,6 +30,10 @@ demo/ng
 documentation.json
 storybook-static
 
+# scenarios app: Playwright outputs
+apps/scenarios/test-results
+apps/scenarios/playwright-report
+
 # copied from .github/skills by `npm run docs:llms`
 .storybook/public/llms.txt
 .storybook/public/llms/
@@ -58,3 +62,8 @@ scripts/generate-skills/generate-skills-config.json
 /coverage/
 
 *storybook.log
+
+# APM: package cache, rebuilt by `apm install` from apm.yml + apm.lock.yaml.
+apm_modules/
+# APM: vendor-neutral copy of deployed skills, nothing reads it here.
+.agents/

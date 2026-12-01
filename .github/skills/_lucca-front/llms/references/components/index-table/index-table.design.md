@@ -13,7 +13,8 @@
   - Comportement
     - Interactions
     - Pagination
-    - Empty state
+    - EmptyState
+    - Erreurs et alertes
     - Débordement
     - Sélection en masse
     - Actions
@@ -86,11 +87,45 @@ Si des filtres sont appliqués sur le contenu du tableau, ils restent appliqués
 
 Dans un tableau avec des lignes sélectionnables, si des lignes sont sélectionnées, la sélection est conservée lorsque l’utilisateur navigue entre les pages.
 
-### **Empty state**
+### **EmptyState**
 
 Si un tableau est vide, il faut utiliser le composant EmptyStateSection. Il indique à l’utilisateur qu’aucune donnée n’existe. S’il est possible de créer une ressource, un bouton doit permettre à l’utilisateur de le faire directement à la suite du message.
 
 Dans le cas où l’utilisateur filtre le tableau, le composant EmptyStateSection doit être utilisé à l’intérieur du tableau. Cela permet de garder le contexte, avec notamment l’affichage des entêtes de colonne.
+
+### **Erreurs et alertes**
+
+Une ligne du tableau peut contenir des erreurs ou des alertes. Elles sont affichées sous la forme d’un CalloutPopover de taille `XS`, dans une colonne dédiée. Il indique le nombre de messages, et son Popover en détaille le contenu. La colonne d’alerte se place toujours juste après le nom de la ressource.
+
+#### Colonne d'alerte
+
+L'utilisateur identifie d'abord la ressource, puis voit si elle contient une erreur ou une alerte. Le nom de la ressource reste donc en 1re colonne, et la colonne d'alerte vient juste après.
+
+Cette colonne de largeur fixe n'a **pas de libellé dans l’en-tête**. Elle s'affiche en permanence, même vide, pour éviter le saut visuel entre plusieurs vues d’un même tableau.
+
+- **Do** : Plaçons la colonne d'alerte juste après le nom de la ressource.
+- **Don't** : Ne plaçons pas la colonne d'alerte avant le nom de la ressource.
+
+#### Erreur ou alerte
+
+Nous affichons un CalloutPopover `critical` pour une erreur bloquante, que l'utilisateur doit corriger pour poursuivre.
+
+Nous affichons un CalloutPopover `warning` pour une alerte, qui ne bloque pas l'utilisateur s'il souhaite poursuivre.
+
+#### Priorité
+
+Quand une erreur bloquante coexiste avec une alerte, le CalloutPopover `critical` s'affiche seul. Nous listons dans ce cas uniquement les erreurs bloquantes.
+
+Les signaux d’erreur et d’alertes reflètent la dernière vérification des données. Selon l'écran, elle a lieu dès la correction ou quand l'utilisateur relance l'analyse.
+
+Lorsque des corrections sont effectuées et que le tableau est mis à jour : 
+
+* le nombre d’erreur ou d’alerte affiché se met à jour,
+* après la dernière erreur bloquante, le CalloutPopover `warning` remplace celui en `critical` si besoin,
+* une fois toutes les erreurs ou alertes traitées, la cellule redevient vide.
+
+- **Do** : Affichons uniquement le CalloutPopover critical tant qu'une erreur bloquante subsiste.
+- **Don't** : N'affichons pas deux CalloutPopover côte à côte sur une même ligne.
 
 ### **Débordement**
 

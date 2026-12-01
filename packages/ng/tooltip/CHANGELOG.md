@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- No longer throws in browsers that do not support `checkVisibility`.
+
 ### 22.1.1
 
 #### Fixed
