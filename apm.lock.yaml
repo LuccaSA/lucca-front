@@ -165,6 +165,51 @@ deployments:
   content_hash: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
 - kind: project-relative
   target: claude
+  value: .claude/skills/generate-migration-skill
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/generate-migration-skill/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9877c62b43789f1687482922227dce67835d077ce2ed86a1de8213d07e34d892
+- kind: project-relative
+  target: claude
+  value: .claude/skills/generate-migration-skill/references/template.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f4b758e1a4863d4d3e98f714093277648e7b528bf757e22c38ea8fcf6b1b1899
+- kind: project-relative
+  target: claude
+  value: .claude/skills/generate-migration-skill/scripts/dry-run.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a9d31127003b02cb3f485369c76f7ca80afe30685a0f25de11cc9c245b0dd120
+- kind: project-relative
+  target: claude
+  value: .claude/skills/generate-migration-skill/scripts/list-version-prs.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
+- kind: project-relative
+  target: claude
   value: .claude/skills/generate-story
   runtime: null
   scope: project
@@ -615,6 +660,51 @@ deployments:
   content_hash: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
 - kind: project-relative
   target: copilot
+  value: .agents/skills/generate-migration-skill
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/generate-migration-skill/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9877c62b43789f1687482922227dce67835d077ce2ed86a1de8213d07e34d892
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/generate-migration-skill/references/template.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f4b758e1a4863d4d3e98f714093277648e7b528bf757e22c38ea8fcf6b1b1899
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/generate-migration-skill/scripts/dry-run.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a9d31127003b02cb3f485369c76f7ca80afe30685a0f25de11cc9c245b0dd120
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/generate-migration-skill/scripts/list-version-prs.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
+- kind: project-relative
+  target: copilot
   value: .agents/skills/generate-story
   runtime: null
   scope: project
@@ -937,6 +1027,11 @@ local_deployed_files:
 - .agents/skills/draft-component-api/SKILL.md
 - .agents/skills/generate-e2e-test
 - .agents/skills/generate-e2e-test/SKILL.md
+- .agents/skills/generate-migration-skill
+- .agents/skills/generate-migration-skill/SKILL.md
+- .agents/skills/generate-migration-skill/references/template.md
+- .agents/skills/generate-migration-skill/scripts/dry-run.mjs
+- .agents/skills/generate-migration-skill/scripts/list-version-prs.mjs
 - .agents/skills/generate-story
 - .agents/skills/generate-story-qa
 - .agents/skills/generate-story-qa/SKILL.md
@@ -988,6 +1083,11 @@ local_deployed_files:
 - .claude/skills/draft-component-api/SKILL.md
 - .claude/skills/generate-e2e-test
 - .claude/skills/generate-e2e-test/SKILL.md
+- .claude/skills/generate-migration-skill
+- .claude/skills/generate-migration-skill/SKILL.md
+- .claude/skills/generate-migration-skill/references/template.md
+- .claude/skills/generate-migration-skill/scripts/dry-run.mjs
+- .claude/skills/generate-migration-skill/scripts/list-version-prs.mjs
 - .claude/skills/generate-story
 - .claude/skills/generate-story-qa
 - .claude/skills/generate-story-qa/SKILL.md
@@ -1033,6 +1133,10 @@ local_deployed_file_hashes:
   .agents/skills/deprecate/SKILL.md: sha256:4a82d084779c4461721bc29a6a37bbcbef3bbd2159993babf1aac59c69c64f8f
   .agents/skills/draft-component-api/SKILL.md: sha256:a205c55290f8240eb15597ca7ce0654da3d3cdad74d2e34b125ff918545495fb
   .agents/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
+  .agents/skills/generate-migration-skill/SKILL.md: sha256:9877c62b43789f1687482922227dce67835d077ce2ed86a1de8213d07e34d892
+  .agents/skills/generate-migration-skill/references/template.md: sha256:f4b758e1a4863d4d3e98f714093277648e7b528bf757e22c38ea8fcf6b1b1899
+  .agents/skills/generate-migration-skill/scripts/dry-run.mjs: sha256:a9d31127003b02cb3f485369c76f7ca80afe30685a0f25de11cc9c245b0dd120
+  .agents/skills/generate-migration-skill/scripts/list-version-prs.mjs: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
   .agents/skills/generate-story-qa/SKILL.md: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
   .agents/skills/generate-story/SKILL.md: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
   .agents/skills/generate-test/SKILL.md: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
@@ -1069,6 +1173,10 @@ local_deployed_file_hashes:
   .claude/skills/deprecate/SKILL.md: sha256:4a82d084779c4461721bc29a6a37bbcbef3bbd2159993babf1aac59c69c64f8f
   .claude/skills/draft-component-api/SKILL.md: sha256:a205c55290f8240eb15597ca7ce0654da3d3cdad74d2e34b125ff918545495fb
   .claude/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
+  .claude/skills/generate-migration-skill/SKILL.md: sha256:9877c62b43789f1687482922227dce67835d077ce2ed86a1de8213d07e34d892
+  .claude/skills/generate-migration-skill/references/template.md: sha256:f4b758e1a4863d4d3e98f714093277648e7b528bf757e22c38ea8fcf6b1b1899
+  .claude/skills/generate-migration-skill/scripts/dry-run.mjs: sha256:a9d31127003b02cb3f485369c76f7ca80afe30685a0f25de11cc9c245b0dd120
+  .claude/skills/generate-migration-skill/scripts/list-version-prs.mjs: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
   .claude/skills/generate-story-qa/SKILL.md: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
   .claude/skills/generate-story/SKILL.md: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
   .claude/skills/generate-test/SKILL.md: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
