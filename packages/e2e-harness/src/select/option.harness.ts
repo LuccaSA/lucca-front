@@ -13,7 +13,7 @@ const SELECTED_OPTION_SELECTOR = '[role="option"][aria-selected="true"], [role="
  * labels of its parent/children shortcuts next to its value, so reading the whole element picks
  * both up. Nothing accessible isolates the value, hence the class name.
  */
-const VALUE_SELECTOR = ':scope > .listboxOption-content > .listboxOption-content-value';
+const VALUE_SELECTOR = ':scope > .listboxOption-content > .listboxOption-content-label > .listboxOption-content-value';
 
 /**
  * The option's own row.
@@ -27,8 +27,8 @@ const ROW_SELECTOR = ':scope > .listboxOption-content';
 const CHILDREN_SELECTOR = ':scope > [role="group"] > lu-tree-branch > lu-select-option > [role="treeitem"]';
 
 /** The two shortcuts a tree option with children offers, each labelled by hidden translated text. */
-const ONLY_PARENT_SELECTOR = ':scope > .listboxOption-content .optionItem-icon.parentOnly';
-const ONLY_CHILDREN_SELECTOR = ':scope > .listboxOption-content .optionItem-icon.childrenOnly';
+const ONLY_PARENT_SELECTOR = ':scope > .listboxOption-content .listboxOption-content-treeActions-action.mod-parent';
+const ONLY_CHILDREN_SELECTOR = ':scope > .listboxOption-content .listboxOption-content-treeActions-action.mod-children';
 
 /**
  * Reads the label of an option element.
