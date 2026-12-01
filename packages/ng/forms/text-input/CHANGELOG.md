@@ -1,3 +1,20 @@
+### 22.1.3
+
+#### Fixed
+
+- The password toggle no longer looks like a native button in apps without global button CSS.
+- With ngx-mask 22.2.5, now accepted as a peer dependency, a masked input stays pristine and emits `valueChanges` once when its value is set from code.
+
+### 22.1.0
+
+#### Added
+
+- `width` input to size the input itself, using the form field width scale, including the new `10` value.
+
+#### Changed
+
+- `inputElementRef()` is now typed as non-nullable; calling it before the view is rendered throws instead of returning `undefined`.
+
 ### 22.0.6
 
 #### Fixed

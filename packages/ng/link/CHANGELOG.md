@@ -1,8 +1,15 @@
-### Unreleased
+### 22.1.1
+
+#### Fixed
+
+- `luLink` no longer loses its `href` after a navigation when it uses `href` or `external`.
+- A `luLink` that becomes `external` after rendering now opens in a new tab instead of navigating in the app.
+
+### 22.1.0
 
 #### Added
 
-- `neutral` renders the link with the default text color instead of the link color.
+- `neutral` input (`mod-neutral`) to render the link with the default text color instead of the link color.
 
 ### 21.4.1
 

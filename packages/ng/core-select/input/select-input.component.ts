@@ -61,6 +61,13 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 	protected abstract intl: Signal<LuCoreSelectLabel>;
 
 	protected filterPillHost = inject(FILTER_PILL_HOST_COMPONENT, { optional: true });
+
+	/**
+	 * Whether the search input displays the clue through a binding. If so, the key that opens the panel
+	 * becomes the clue synchronously, and the browser must not insert it a second time.
+	 */
+	protected readonly inputBoundToClue: boolean = false;
+
 	protected afterCloseFn?: () => void;
 	protected updatePositionFn?: () => void;
 
@@ -93,7 +100,7 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 
 	public readonly highlightedOption = output<TOption>();
 
-	// Below the `S` breakpoint the trigger is a `<button>` rather than the text input, so this is only
+	// Below the `XS` breakpoint the trigger is a `<button>` rather than the text input, so this is only
 	// ever focused, never read as an input.
 	private readonly inputElementRef = viewChild<ElementRef<HTMLElement>>('inputElement');
 
@@ -143,13 +150,13 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 	// TODO Might be temporary, check after merging signalize PR
 	readonly panelOpenSignal = toSignal(this.isPanelOpen$);
 
-	private readonly belowSmallBreakpoint = injectMediaMinBreakpoint('S', true);
+	private readonly belowExtraSmallBreakpoint = injectMediaMinBreakpoint('XS', true);
 
 	/** Feature flag turning the whole responsive dialog system on; off unless the app provides it. */
 	private readonly responsiveDialog = inject(SELECT_RESPONSIVE_DIALOG);
 
 	/**
-	 * Below the `S` breakpoint (800px) the panel opens as a dialog in `sheet` mode that embeds its own
+	 * Below the `XS` breakpoint (640px) the panel opens as a dialog in `sheet` mode that embeds its own
 	 * search input, instead of a popover anchored to the field — mirroring how filter pills move the input
 	 * inside their overlay. Filter pills already provide their own overlay, so they keep their behavior.
 	 *
@@ -157,7 +164,7 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 	 * the sheet template of the panels, the displayers — reads it, so a `false` {@link SELECT_RESPONSIVE_DIALOG}
 	 * leaves the select exactly as it was at every viewport size.
 	 */
-	readonly bottomSheetMode = computed(() => this.responsiveDialog && (this.belowSmallBreakpoint() ?? false) && !this.filterPillMode);
+	readonly bottomSheetMode = computed(() => this.responsiveDialog && (this.belowExtraSmallBreakpoint() ?? false) && !this.filterPillMode);
 
 	/**
 	 * Whether the currently open panel is a sheet, snapshotted when it opens rather than tracking
@@ -246,6 +253,18 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 	public readonly valueSignal = signal<TValue | null>(null);
 	readonly isFilterPillEmpty = computed(() => this.valueSignal() === null);
 	readonly isFilterPillClearable = computed(() => this.isClearable());
+	// Overridden by the selects supporting `defaultValue`; concrete so that external subclasses keep compiling
+	readonly isFilterPillDefault: Signal<boolean> = signal(false);
+
+	/**
+	 * Value restored by the clear button, which only shows once the value differs from it.
+	 * It isn't applied on init: initialize the form control with the same value.
+	 * Clearing writes it as is in the form, so it must have the same shape as the form value: with an API select
+	 * (`users`, `departments`, `apiV3`…), the whole option returned by the API, not only its id, or the pill displays it wrong.
+	 * It isn't checked against the options, and matches the selected option through `optionComparer`.
+	 * It isn't supported by a multi-select with `withSelectAll`, which keeps clearing to an empty selection.
+	 */
+	readonly defaultValue = input<NoInfer<TValue> | null>(null);
 
 	public get value(): TValue | null {
 		return this._value;
@@ -432,6 +451,9 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 				if (this.isPanelOpen) {
 					this.panelRef?.handleKeyManagerEvent($event);
 				} else if ($event.key?.length === 1) {
+					if (this.inputBoundToClue) {
+						$event.preventDefault();
+					}
 					this.openPanel($event.key);
 				}
 				break;
@@ -465,7 +487,7 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 		if (event) {
 			event.stopPropagation();
 		}
-		this.updateValue(null, true);
+		this.updateValue(this.defaultValue(), true);
 		this.inputElementRef()?.nativeElement.focus();
 	}
 

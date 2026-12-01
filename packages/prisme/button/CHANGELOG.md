@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- Hover styles only apply on devices that support hover, so a tapped button no longer stays in its hover state.
+
 ### 22.0.6
 
 #### Fixed
@@ -51,7 +57,7 @@
 
 - `delete` input — use `critical` instead.
 - `.button.mod-text` class — use `luButton="ghost"`.
-- `.button.mod-deleted` class — use the `critical` input.
+- `.button.mod-delete` class — use the `critical` input.
 - `.button.loading` class — use `state="loading"`.
 
 ### 20.1.0

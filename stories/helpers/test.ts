@@ -1,6 +1,6 @@
 import { UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
 import { addons } from 'storybook/preview-api';
-import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fireEvent, screen, userEvent, waitFor, within } from 'storybook/test';
 
 export async function sleep(ms: number) {
 	await new Promise((resolve) => setTimeout(resolve, ms));
@@ -35,9 +35,10 @@ export async function expectNgModelDisplay(canvas: HTMLElement, expectedValue: s
 
 /**
  * The vitest browser environment doesn't load the global component styles (packages/ng/styles),
- * so select panels have no max-height nor opening animation there. This re-creates the production
- * constraints (copied from packages/ng/styles/components/_picker.scss and
- * packages/scss/src/commons/utils/keyframe.scss) so scroll-related assertions are meaningful.
+ * so options have no row height there, and the panel's opening animation (from
+ * packages/ng/core-select/panel/panel-layout/panel-layout.component.scss) is too short to be relied on.
+ * This stretches the animation and restores a realistic option height so scroll-related assertions
+ * are meaningful.
  */
 export function ensurePickerPanelStyles(): void {
 	if (document.getElementById('test-picker-panel-styles')) {
@@ -49,14 +50,11 @@ export function ensurePickerPanelStyles(): void {
 		/* Hold at scale(0) for the first half: production's scaleIn starts at scale(0) for a frame,
 		   widening that window makes the "scroll during opening animation" regression deterministic */
 		@keyframes testScaleIn { 0% { transform: scale(0); } 50% { transform: scale(0); } 100% { transform: scale(1); } }
-		.lu-picker-content {
-			max-block-size: 20rem;
-			overflow-y: auto;
-			display: block;
+		.lu-select-panel-layout-content {
 			animation: testScaleIn 300ms cubic-bezier(0.25, 0.8, 0.25, 1);
 		}
 		/* Realistic option row height (production ~2.75rem), so long lists actually overflow */
-		.lu-picker-content [role='option'] {
+		.lu-select-panel-layout-content [role='option'] {
 			display: block;
 			min-block-size: 2.75rem;
 		}
@@ -115,6 +113,20 @@ export async function findPanelOptions(): Promise<HTMLElement[]> {
  */
 export function isSelectAllOption(option: HTMLElement): boolean {
 	return option.id.includes('select-all') || option.classList.contains('multiSelectAllDisplayer');
+}
+
+const arrowKeyCodes = { ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 } as const;
+
+/**
+ * Presses an arrow key on the focused element with the `keyCode` a browser sends. user-event leaves
+ * it to 0, and the CDK key managers that move the highlight in select panels or menus only read `keyCode`.
+ */
+export async function pressArrowKey(key: keyof typeof arrowKeyCodes): Promise<void> {
+	const target = document.activeElement ?? document.body;
+	const init = { key, code: key, keyCode: arrowKeyCodes[key], bubbles: true, cancelable: true };
+	await fireEvent.keyDown(target, init);
+	await fireEvent.keyUp(target, init);
+	await waitForAngular();
 }
 
 export async function clearInputs(inputs: HTMLElement[]) {

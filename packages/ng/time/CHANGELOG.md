@@ -1,3 +1,27 @@
+### 22.2.0
+
+#### Added
+
+- `lu-duration-picker`: new `unit` input. In `days` unit, the picker renders a single decimal field suffixed with the day unit, emits its value as a number of days (`P0.5D`), steps by `step` (`P1D`, `P0.5D`, `P0.25D`, `P0.125D` or `P0.1D`) and clamps the value between 0 and `max`.
+
+#### Changed
+
+- `lu-duration-picker`: `max` now defaults to `P99D` in `days` unit, `PT99H` in `hoursMinutes` unit as before.
+- `lu-duration-picker`: the `part` of a `durationChange` event whose source is `control` can now be `days`.
+
+### 22.1.3
+
+#### Fixed
+
+- `lu-time-picker` with AM/PM no longer logs the NG01354 warning inside a reactive form.
+- AM/PM labels no longer disappear in browsers without alternative text support for generated content.
+
+### 22.1.2
+
+#### Fixed
+
+- `lu-time-picker`: hours are displayed with two digits (`03:12`) in locales that pad them, such as French.
+
 ### 21.3.1
 
 #### Changed

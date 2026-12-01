@@ -31,10 +31,10 @@ import { LuIsOptionSelectedPipe } from './option-selected.pipe';
 @Component({
 	selector: 'lu-select-panel',
 	templateUrl: './panel.component.html',
-	styleUrl: './panel.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: 'selectPanel',
+		'[class.mod-noSearch]': '!searchable',
 		'[class.colorPanel]': 'colorPanel()',
 		'[class.is-pointerNavigation]': 'pointerNavigation()',
 	},

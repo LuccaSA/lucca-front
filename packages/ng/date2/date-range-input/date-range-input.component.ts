@@ -22,10 +22,11 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, ControlValueAccessor, FormsModule, NG_VALIDATORS, NG_VALUE_ACCESSOR, NgControl, NgModel, ValidationErrors, Validator } from '@angular/forms';
 import { LuccaIcon } from '@lucca-front/icons';
+import { ButtonComponent } from '@lucca-front/ng/button';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { isNil, isNotNil, luBooleanAttribute, LuClass, PortalContent, PortalDirective, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillDisplayerDirective, FilterPillInputComponent } from '@lucca-front/ng/filter-pills/core';
-import { FORM_FIELD_INSTANCE, InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { FORM_FIELD_INSTANCE, InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { addMonths, addYears, endOfDecade, endOfMonth, endOfYear, isAfter, isBefore, isSameDay, parse, startOfDay, startOfDecade, startOfMonth, startOfYear, subMonths, subYears } from 'date-fns';
@@ -36,7 +37,7 @@ import { Calendar2Component } from '../calendar2/calendar2.component';
 import { CellStatus } from '../calendar2/cell-status';
 import { DateRange, DateRangeInput } from '../calendar2/date-range';
 import { OpenDateRange } from '../calendar2/open-date-range';
-import { compareCalendarPeriods, getDateRangeAnchor, startOfPeriod, transformDateRangeInputToDateRange, transformDateRangeToDateRangeInput } from '../utils';
+import { compareCalendarPeriods, getDateRangeAnchor, isFocusWithinField, startOfPeriod, transformDateRangeInputToDateRange, transformDateRangeToDateRangeInput } from '../utils';
 import { CalendarShortcut } from './calendar-shortcut';
 
 let nextId = 0;
@@ -45,6 +46,7 @@ let nextId = 0;
 	selector: 'lu-date-range-input',
 	imports: [
 		PopoverDirective,
+		ButtonComponent,
 		Calendar2Component,
 		IconComponent,
 		InputDirective,
@@ -53,6 +55,7 @@ let nextId = 0;
 		NgTemplateOutlet,
 		FilterPillDisplayerDirective,
 		ClearComponent,
+		ɵPresentationNoValueComponent,
 		ɵPresentationDisplayDefaultDirective,
 		FormsModule,
 	],
@@ -86,6 +89,7 @@ let nextId = 0;
 export class DateRangeInputComponent extends AbstractDateComponent implements OnInit, ControlValueAccessor, Validator, FilterPillInputComponent {
 	public parentInput = inject(FILTER_PILL_INPUT_COMPONENT, { optional: true, skipSelf: true });
 	#injector = inject(Injector);
+	#elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 	#ngControl: NgControl; // Initialized in ngOnInit
 	#luClass = inject(LuClass);
 
@@ -115,6 +119,13 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 
 	readonly widthAuto = input(false, { transform: luBooleanAttribute });
 
+	/**
+	 * Range restored by the clear button, which only shows once the range differs from it.
+	 * It isn't applied on init: the form control is expected to be initialized with it.
+	 * It isn't validated either: its dates must be valid and between `min` and `max`, a warning being logged in dev mode otherwise.
+	 */
+	readonly defaultValue = input(null, { transform: (value: DateRange | DateRangeInput | null) => transformDateRangeInputToDateRange(value) });
+
 	readonly label: Signal<PortalContent | undefined> = signal('');
 
 	popoverPositions: ConnectionPositionPair[] = [
@@ -131,6 +142,8 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 	];
 
 	readonly inputFocused = signal(false);
+
+	readonly panelOpen = signal(false);
 
 	readonly editedField = signal<-1 | 0 | 1>(-1);
 
@@ -213,9 +226,11 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 		return '';
 	});
 
-	readonly previousButton = viewChild<ElementRef<Element>>('previousButtonRef');
+	readonly previousButton = viewChild<unknown, ElementRef<Element>>('previousButtonRef', { read: ElementRef });
 
-	readonly nextButton = viewChild<ElementRef<Element>>('nextButtonRef');
+	readonly nextButton = viewChild<unknown, ElementRef<Element>>('nextButtonRef', { read: ElementRef });
+
+	readonly calendarDialog = viewChild<ElementRef<HTMLElement>>('calendarDialog');
 
 	// Which calendar is currently being focused in, used for tabbable date logic
 	readonly focusedCalendarIndex = signal(0);
@@ -229,6 +244,11 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 	}
 
 	readonly isFilterPillEmpty = computed(() => this.selectedRange() === null);
+	readonly isFilterPillDefault = computed(() => {
+		const defaultValue = this.defaultValue();
+		const selectedRange = this.selectedRange();
+		return isNotNil(defaultValue) && isNotNil(selectedRange) && defaultValue.start?.getTime() === selectedRange.start?.getTime() && defaultValue.end?.getTime() === selectedRange.end?.getTime();
+	});
 
 	/**
 	 * The field of the missing bound when a single date is selected, null otherwise.
@@ -258,6 +278,12 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 
 	constructor() {
 		super();
+
+		effect(() => {
+			const defaultValue = this.defaultValue();
+			this.warnOnUnselectableDefaultDate('Date Range Input', defaultValue?.start);
+			this.warnOnUnselectableDefaultDate('Date Range Input', defaultValue?.end);
+		});
 
 		if (this.#formFieldRef) {
 			this.#formFieldRef.rolePresentationLabel.set(true);
@@ -329,21 +355,37 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 	}
 
 	popoverClosed(): void {
+		this.panelOpen.set(false);
 		this.panelClosed.emit();
 		if (this.editedField() === 1) {
 			this.endTextInputRef()?.nativeElement.focus();
 		} else if (this.editedField() === 0) {
 			this.startTextInputRef()?.nativeElement.focus();
 		}
+		// Closing the calendar ends the interaction with it, even though the focus is given back to an input.
+		// Deferred, as picking a date closes the calendar before the value is emitted
+		afterNextRender(() => this.onTouched?.(), { injector: this.#injector });
 	}
 
-	inputBlur(): void {
-		this.onTouched?.();
+	inputBlur(event: FocusEvent): void {
 		this.inputFocused.set(false);
 		this.startUserTextInput.set('ɵ');
 		this.endUserTextInput.set('ɵ');
 		this.highlightedField.set(-1);
 		this.fixOrderIfNeeded();
+		this.markAsTouchedIfFocusLeft(event);
+	}
+
+	/**
+	 * The control is touched once the focus leaves both inputs and the calendar.
+	 * When the newly focused element is unknown (e.g. Safari does not focus clicked buttons) and the calendar is open,
+	 * the calendar closing takes over.
+	 */
+	markAsTouchedIfFocusLeft(event: FocusEvent): void {
+		const focusedElement = event.relatedTarget;
+		if (focusedElement instanceof Node ? !isFocusWithinField(focusedElement, this.#elementRef.nativeElement, this.calendarDialog()?.nativeElement) : !this.panelOpen()) {
+			this.onTouched?.();
+		}
 	}
 
 	fixOrderIfNeeded(): void {
@@ -492,7 +534,7 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 	}
 
 	clear() {
-		const newValue = this.clearBehavior() === 'reset' ? (this.initialValue() ?? null) : null;
+		const newValue = this.defaultValue() ?? (this.clearBehavior() === 'reset' ? (this.initialValue() ?? null) : null);
 		this.selectedRange.set(newValue);
 		this.#onChange?.(this.selectedRange());
 		this.onTouched?.();
@@ -556,7 +598,7 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 		}
 		let currentRange: OpenDateRange = this.selectedRange() || {};
 		if (inputValue?.length > 0) {
-			const parsed = parse(inputValue, this.dateFormat, startOfDay(new Date()));
+			const parsed = parse(inputValue, this.dateFormatWithMode(), startOfDay(new Date()));
 			if (parsed.getFullYear() > 999) {
 				currentRange = {
 					...currentRange,

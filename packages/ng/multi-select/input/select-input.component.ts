@@ -24,7 +24,7 @@ import { getIntlPluralLabel, intlInputOptions, LOCALE_PLURAL_RULES, luBooleanAtt
 import { ALuSelectInputComponent, LU_CORE_SELECT_TRANSLATIONS, LuOptionContext, provideLuSelectLabelsAndIds, ɵLuOptionOutletDirective } from '@lucca-front/ng/core-select';
 import { provideLuDialog } from '@lucca-front/ng/dialog';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillDisplayerDirective, FilterPillLabelDirective } from '@lucca-front/ng/filter-pills/core';
-import { ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { LuTooltipModule } from '@lucca-front/ng/tooltip';
 import { IconComponent } from '@lucca/prisme/icon';
 import { Subject } from 'rxjs';
@@ -47,6 +47,7 @@ import { LuMultiSelectPanelRef } from './panel.model';
 		FilterPillLabelDirective,
 		ClearComponent,
 		CommonModule,
+		ɵPresentationNoValueComponent,
 		ɵPresentationDisplayDefaultDirective,
 		IconComponent,
 	],
@@ -62,7 +63,7 @@ import { LuMultiSelectPanelRef } from './panel.model';
 		},
 		provideLuSelectLabelsAndIds(),
 		LuMultiSelectPanelRefFactory,
-		// Below the `S` breakpoint the panel opens as a dialog in `sheet` mode.
+		// Below the `XS` breakpoint the panel opens as a dialog in `sheet` mode.
 		provideLuDialog(),
 		{
 			provide: FILTER_PILL_INPUT_COMPONENT,
@@ -123,6 +124,25 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 		const valueSignal = this.valueSignal();
 		return !valueSignal || valueSignal.length === 0;
 	});
+
+	// Not readonly: `withSelectAll` replaces it, the default value not being supported in that mode
+	override isFilterPillDefault: Signal<boolean> = computed(() => {
+		const defaultValue = this.defaultValue();
+		const value = this.valueSignal();
+		if (!defaultValue || !value || defaultValue.length !== value.length) {
+			return false;
+		}
+		const comparer = this.optionComparer();
+		// Each default option matches a single selected one, so duplicates are counted
+		const unmatchedDefaults = [...defaultValue];
+		return value.every((option) => {
+			const index = unmatchedDefaults.findIndex((defaultOption) => comparer(option, defaultOption));
+			return index !== -1 && unmatchedDefaults.splice(index, 1).length > 0;
+		});
+	});
+
+	// Not readonly: `withSelectAll` replaces it, the default value not being supported in that mode
+	getClearedValue: () => T[] = () => this.defaultValue() ?? [];
 
 	// eslint-disable-next-line @angular-eslint/prefer-signals
 	public valueLength = computed(() => this.valueSignal()?.length ?? 0);
@@ -215,10 +235,11 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 
 	override clearValue(event?: Event): void {
 		event?.stopPropagation();
-		this.onChange?.([]);
-		this.value = [];
+		const value = this.getClearedValue();
+		this.onChange?.(value);
+		this.value = value;
 		this.focusInput$.next({ keepClue: true });
-		this.panelRef?.updateSelectedOptions([]);
+		this.panelRef?.updateSelectedOptions(value);
 	}
 
 	override ngOnDestroy() {

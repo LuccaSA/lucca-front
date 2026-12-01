@@ -1,5 +1,5 @@
 # Skills LF générées
-.github/skills/lucca-front/** linguist-generated
+.github/skills/_lucca-front/** linguist-generated
 scripts/generate-skills/baselines/** linguist-generated
 
 # Traductions récupérées depuis Lokalise (npm run i18n:update)
@@ -9,3 +9,8 @@ packages/ng/**/translations.ts linguist-generated
 packages/prisme/icon/icons.ts linguist-generated
 packages/icons/src/commons/config.scss linguist-generated
 stories/documentation/icons-list.ts linguist-generated
+
+# Déployés par `apm install` depuis .apm/ : ne pas éditer à la main.
+.claude/rules/** linguist-generated
+.claude/skills/** linguist-generated
+.github/instructions/** linguist-generated

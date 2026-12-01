@@ -60,15 +60,6 @@
 	lu-simple-select-default-option.pr-u-ellipsis {
 		white-space: normal !important;
 	}
-
-	.lu-picker-content {
-		animation: none;
-		box-shadow: none;
-		border-radius: 0;
-		background-color: transparent;
-		padding: var(--pr-t-spacings-50);
-		margin: var(--pr-t-spacings-75) calc(var(--pr-t-spacings-100) * -1) calc(var(--pr-t-spacings-100) * -1);
-	}
 }
 
 @mixin select {
@@ -84,4 +75,8 @@
 	--components-dialog-inside-header-content-paddingBlockStart: var(--pr-t-spacings-100);
 	--components-dialog-insideContent-paddingInline: var(--pr-t-spacings-50);
 	--components-dialog-insideContent-paddingBlock: var(--pr-t-spacings-50);
+}
+
+@mixin selectNoSearch {
+	--components-dialog-inside-header-content-paddingBlockStart: 0px;
 }

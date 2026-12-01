@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
@@ -10,9 +10,11 @@ import { OpenDateRange } from '../calendar2/open-date-range';
 import { getLocalizedDateFormat } from '../date-format';
 import { DateRangeInputComponent } from './date-range-input.component';
 import localeFr from '@angular/common/locales/fr';
+import localeDe from '@angular/common/locales/de';
 import { registerLocaleData } from '@angular/common';
 
 registerLocaleData(localeFr, 'fr-FR');
+registerLocaleData(localeDe, 'de');
 
 @Component({
 	template: `<lu-date-range-input [(ngModel)]="selected" (ngModelChange)="ngModelChangeCallback($event)" />`,
@@ -37,12 +39,42 @@ class FormControlHostComponent {
 }
 
 @Component({
+	template: `<lu-date-range-input mode="month" [formControl]="formControl" />`,
+	imports: [ReactiveFormsModule, DateRangeInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class MonthFormControlHostComponent {
+	formControl = new FormControl<DateRange | null>(null);
+}
+
+@Component({
 	template: `<lu-filter-pill label="Période"><lu-date-range-input [formControl]="formControl" /></lu-filter-pill>`,
 	imports: [ReactiveFormsModule, DateRangeInputComponent, FilterPillComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class FilterPillHostComponent {
 	formControl = new FormControl<DateRange | null>(null);
+}
+
+const defaultRange: DateRange = { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) };
+
+@Component({
+	template: `<lu-filter-pill label="Période"><lu-date-range-input [formControl]="formControl" [defaultValue]="defaultValue" /></lu-filter-pill>`,
+	imports: [ReactiveFormsModule, DateRangeInputComponent, FilterPillComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class DefaultValueFilterPillHostComponent {
+	readonly defaultValue = { ...defaultRange };
+	readonly formControl = new FormControl<DateRange | null>({ ...defaultRange });
+}
+
+@Component({
+	template: `<form [formGroup]="form"><lu-date-range-input formControlName="range" /></form>`,
+	imports: [ReactiveFormsModule, DateRangeInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class FormGroupHostComponent {
+	form = new FormGroup({ range: new FormControl<DateRange | null>(null) });
 }
 
 describe('DateRangeInputComponent', () => {
@@ -238,6 +270,30 @@ describe('DateRangeInputComponent', () => {
 			scope: 'day',
 		});
 	});
+
+	for (const { locale, start, end } of [
+		{ locale: 'fr-FR', start: '06/2025', end: '09/2025' },
+		{ locale: 'de', start: '6/2025', end: '9/2025' },
+	]) {
+		it(`should emit the month range when the user types months with a keyboard in month mode in ${locale}`, () => {
+			TestBed.configureTestingModule({
+				imports: [MonthFormControlHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: locale }],
+			});
+
+			const fixture = TestBed.createComponent(MonthFormControlHostComponent);
+			fixture.detectChanges();
+
+			typeInElement(start, getInput(fixture, 'start'), fixture);
+			typeInElement(end, getInput(fixture, 'end'), fixture);
+
+			expect(fixture.componentInstance.formControl.value).toEqual({
+				start: new Date('2025-06-01T00:00:00.000Z'),
+				end: new Date('2025-09-01T00:00:00.000Z'),
+				scope: 'month',
+			});
+		});
+	}
 
 	it('should emit value when the user enters only the end date with a keyboard', () => {
 		// Arrange
@@ -542,6 +598,125 @@ describe('DateRangeInputComponent', () => {
 		});
 	});
 
+	describe('touched state', () => {
+		// The calendar is rendered in the overlay container, outside of the fixture
+		function getDayButton(): HTMLButtonElement {
+			return document.querySelector('.calendar-table-body-row-cell-action:not([aria-disabled])') as HTMLButtonElement;
+		}
+
+		it('should mark the control as touched when the focus leaves the inputs', () => {
+			// Arrange
+			const formControl = new FormControl<DateRange | null>(null, Validators.required);
+			const fixture = createFormControlHost(formControl);
+			const startInput = getInput(fixture, 'start');
+
+			// Act
+			startInput.focus();
+			startInput.blur();
+			fixture.detectChanges();
+
+			// Assert
+			expect(formControl.touched).toBe(true);
+		});
+
+		it('should not mark the control as touched when the focus moves from the start input to the end input', () => {
+			// Arrange
+			const formControl = new FormControl<DateRange | null>(null, Validators.required);
+			const fixture = createFormControlHost(formControl);
+
+			// Act
+			getInput(fixture, 'start').focus();
+			getInput(fixture, 'end').focus();
+			fixture.detectChanges();
+
+			// Assert
+			expect(formControl.touched).toBe(false);
+		});
+
+		it('should not mark the control as touched when the focus moves from the input to the calendar', () => {
+			// Arrange
+			const formControl = new FormControl<DateRange | null>(null, Validators.required);
+			const fixture = createFormControlHost(formControl);
+			const startInput = getInput(fixture, 'start');
+			startInput.focus();
+			startInput.click();
+			fixture.detectChanges();
+
+			// Act
+			getDayButton().focus();
+			fixture.detectChanges();
+
+			// Assert
+			expect(formControl.touched).toBe(false);
+		});
+
+		describe('while the calendar is open', () => {
+			let outsideField: HTMLInputElement;
+
+			beforeEach(() => {
+				outsideField = document.createElement('input');
+				document.body.appendChild(outsideField);
+			});
+
+			afterEach(() => outsideField.remove());
+
+			function openCalendar(fixture: ComponentFixture<unknown>): HTMLInputElement {
+				const startInput = getInput(fixture, 'start');
+				startInput.focus();
+				startInput.click();
+				fixture.detectChanges();
+				return startInput;
+			}
+
+			it('should mark the control as touched when the focus leaves the inputs with the keyboard', () => {
+				// Arrange
+				const formControl = new FormControl<DateRange | null>(null, Validators.required);
+				const fixture = createFormControlHost(formControl);
+				const startInput = openCalendar(fixture);
+
+				// Act
+				startInput.dispatchEvent(new FocusEvent('blur', { relatedTarget: outsideField }));
+				fixture.detectChanges();
+
+				// Assert
+				expect(formControl.touched).toBe(true);
+			});
+
+			it('should not mark the control as touched when the newly focused element is unknown', () => {
+				// Arrange
+				const formControl = new FormControl<DateRange | null>(null, Validators.required);
+				const fixture = createFormControlHost(formControl);
+				const startInput = openCalendar(fixture);
+
+				// Act
+				// Safari does not focus clicked buttons, so clicking a day blurs the input without related target
+				startInput.dispatchEvent(new FocusEvent('blur', { relatedTarget: null }));
+				fixture.detectChanges();
+
+				// Assert
+				expect(formControl.touched).toBe(false);
+			});
+
+			it('should mark the control as touched when the calendar closes, even though the focus is given back to an input', () => {
+				// Arrange
+				const formControl = new FormControl<DateRange | null>(null, Validators.required);
+				const fixture = createFormControlHost(formControl);
+				const startInput = openCalendar(fixture);
+				// An outside click on an element that does not take the focus blurs the input without related target
+				startInput.dispatchEvent(new FocusEvent('blur', { relatedTarget: null }));
+				fixture.detectChanges();
+
+				// Act
+				fixture.debugElement.query(By.directive(PopoverDirective)).injector.get(PopoverDirective).close();
+				fixture.detectChanges();
+
+				// Assert
+				expect(startInput).toBe(document.activeElement);
+				expect(formControl.touched).toBe(true);
+			});
+		});
+	});
+
 	describe('opening a filter pill with a single date selected', () => {
 		// The pill popover is rendered in the overlay container, outside of the fixture
 		function getPillInput(field: 'start' | 'end'): HTMLInputElement {
@@ -608,6 +783,65 @@ describe('DateRangeInputComponent', () => {
 			const fixture = createFilterPillHost({ end: new Date(2025, 5, 20) });
 
 			expect(getPillValue(fixture)).toBe('jusqu’au 20/06/2025');
+		});
+	});
+
+	describe('defaultValue in a filter pill', () => {
+		function createDefaultValueHost(): { fixture: ComponentFixture<DefaultValueFilterPillHostComponent>; pill: FilterPillComponent; pillButton: HTMLElement } {
+			TestBed.configureTestingModule({
+				imports: [DefaultValueFilterPillHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const fixture = TestBed.createComponent(DefaultValueFilterPillHostComponent);
+			fixture.detectChanges();
+			return {
+				fixture,
+				pill: fixture.debugElement.query(By.directive(FilterPillComponent)).componentInstance as FilterPillComponent,
+				pillButton: (fixture.nativeElement as HTMLElement).querySelector('.filterPill') as HTMLElement,
+			};
+		}
+
+		it('should display the pill as neutral while it holds its default value', () => {
+			const { fixture, pillButton } = createDefaultValueHost();
+
+			expect(pillButton.classList).toContain('is-default');
+			expect((fixture.nativeElement as HTMLElement).querySelector('lu-clear')).toBeNull();
+		});
+
+		it('should restore the default value when clearing the pill', () => {
+			const { fixture, pill, pillButton } = createDefaultValueHost();
+			fixture.componentInstance.formControl.setValue({ start: new Date(2025, 5, 1), end: new Date(2025, 5, 30) });
+			fixture.detectChanges();
+
+			expect(pillButton.classList).not.toContain('is-default');
+
+			pill.clear();
+			fixture.detectChanges();
+
+			expect(fixture.componentInstance.formControl.value).toEqual(defaultRange);
+			expect(pillButton.classList).toContain('is-default');
+		});
+	});
+
+	describe('inside a form group', () => {
+		afterEach(() => {
+			vi.restoreAllMocks();
+		});
+
+		it('should not warn about its inner inputs registering with the parent form', () => {
+			// Arrange
+			const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+			TestBed.configureTestingModule({
+				imports: [FormGroupHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+
+			// Act
+			const fixture = TestBed.createComponent(FormGroupHostComponent);
+			fixture.detectChanges();
+
+			// Assert
+			expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('NG01354'));
 		});
 	});
 });

@@ -1,3 +1,15 @@
+### 22.1.3
+
+#### Fixed
+
+- Ordered list numbers no longer disappear in browsers without alternative text support for generated content.
+
+### 22.1.1
+
+#### Added
+
+- `S` value for the `size` input (`.listing.mod-S`) for smaller text, numbers and icons. Nested listings follow the size of their parent.
+
 ### 22.0.0
 
 #### Removed

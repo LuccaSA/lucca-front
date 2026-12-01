@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { intlInputOptions, luBooleanAttribute, luNullableNumberAttribute, luOptionalNumberAttribute } from '@lucca-front/ng/core';
-import { FormFieldWidth, InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { FormFieldWidth, InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { NumberFormat, NumberFormatCurrencyDisplay, NumberFormatDirective, NumberFormatOptions, NumberFormatStyle, NumberFormatUnit, NumberFormatUnitDisplay } from '@lucca-front/ng/number-format';
 import { startWith } from 'rxjs/operators';
 import { FormFieldIdDirective } from '../form-field-id.directive';
@@ -15,7 +15,7 @@ import { LU_NUMBERFORMATFIELD_TRANSLATIONS } from './number-format-input.transla
 
 @Component({
 	selector: 'lu-number-format-input',
-	imports: [InputDirective, ReactiveFormsModule, FormFieldIdDirective, NumberFormatDirective, NgTemplateOutlet, ClearComponent, ɵPresentationDisplayDefaultDirective],
+	imports: [InputDirective, ReactiveFormsModule, FormFieldIdDirective, NumberFormatDirective, NgTemplateOutlet, ClearComponent, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent],
 	templateUrl: './number-format-input.component.html',
 	hostDirectives: [NoopValueAccessorDirective],
 	encapsulation: ViewEncapsulation.None,
@@ -50,6 +50,16 @@ export class NumberFormatInputComponent implements AfterViewInit {
 	readonly min = input(undefined, { transform: luOptionalNumberAttribute });
 
 	readonly max = input(undefined, { transform: luOptionalNumberAttribute });
+
+	/**
+	 * Minimum fraction digits, overriding the default of the format style (and of the currency)
+	 */
+	readonly minimumFractionDigits = input(undefined, { transform: luOptionalNumberAttribute });
+
+	/**
+	 * Maximum fraction digits, displayed and kept while typing, overriding the default of the format style (and of the currency)
+	 */
+	readonly maximumFractionDigits = input(undefined, { transform: luOptionalNumberAttribute });
 
 	readonly placeholder = input<string>('');
 
@@ -107,6 +117,8 @@ export class NumberFormatInputComponent implements AfterViewInit {
 				currencyDisplay: this.currencyDisplay(),
 				unit: this.unit(),
 				unitDisplay: this.unitDisplay(),
+				minimumFractionDigits: this.minimumFractionDigits(),
+				maximumFractionDigits: this.maximumFractionDigits(),
 			}) satisfies NumberFormatOptions,
 	);
 

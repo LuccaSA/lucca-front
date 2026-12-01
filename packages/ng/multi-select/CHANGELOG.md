@@ -1,3 +1,29 @@
+### 22.1.3
+
+#### Fixed
+
+- Option groups are named after their title again, instead of their whole content.
+- The "select all" group action is left out of the group label and announced as an option of its own.
+- Screen readers announce the "select all" header when it is the active option.
+- The value id no longer shares its prefix with `lu-simple-select`.
+
+### 22.1.2
+
+#### Fixed
+
+- Bottom sheet without search no longer shows an empty space above the options.
+
+### 22.1.0
+
+#### Added
+
+- Opt-in bottom sheet below the `S` breakpoint (800px), enabled with `{ provide: SELECT_RESPONSIVE_DIALOG, useValue: true }` (`@lucca-front/ng/core-select`): the trigger becomes a button and the panel opens as a dialog titled with the field label, with its own search input. In the bottom sheet, the "select all" link of groups and the tree parent/children buttons are always visible. Selects inside a filter pill keep their behavior.
+- `width` input to size the select itself, using the form field width scale, including the new `10` value.
+
+#### Fixed
+
+- Border of an invalid select keeps its critical color on hover.
+
 ### 22.0.6
 
 #### Fixed

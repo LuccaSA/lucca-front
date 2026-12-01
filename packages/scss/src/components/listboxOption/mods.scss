@@ -1,6 +1,6 @@
 @mixin nested($level: 1) {
 	--components-listboxOptionWrapper-level: #{$level};
-	--components-listboxOptionWrapper-childrenPaddingInlineStart: calc(var(--pr-t-spacings-100) + var(--pr-t-spacings-100) * var(--components-listboxOptionWrapper-level));
+	--components-listboxOptionWrapper-childrenPaddingInlineStart: calc(var(--pr-t-spacings-100) + var(--pr-t-spacings-150) * var(--components-listboxOptionWrapper-level));
 }
 
 @mixin nestedWrapper {
@@ -25,6 +25,10 @@
 		--components-listboxOption-content-flexWrap: wrap;
 		--components-listboxOption-content-justifyContent: space-between;
 		--components-listboxOption-content-insetBlockStart: 0;
+
+		// WebKit names a group after its whole content when its aria-labelledby target is `display: contents`.
+		// https://bugs.webkit.org/show_bug.cgi?id=333307
+		--components-listboxOption-content-label-display: flex;
 		--components-listboxOption-content-boxShadow:
 			calc(var(--pr-t-spacings-100) * -1) 0 0 0 var(--pr-t-elevation-surface-raised),
 			var(--pr-t-spacings-100) 0 0 0 var(--pr-t-elevation-surface-raised),
@@ -61,4 +65,12 @@
 		--components-listboxOption-content-backgroundColor: transparent;
 		--components-listboxOption-content-checkboxField-display: none;
 	}
+}
+
+@mixin treeActionParent {
+	--components-listboxOption-content-treeActions-action-icon-colorChildren: color-mix(in srgb, var(--palettes-neutral-800) 20%, transparent);
+}
+
+@mixin treeActionChildren {
+	--components-listboxOption-content-treeActions-action-icon-colorParent: color-mix(in srgb, var(--palettes-neutral-800) 20%, transparent);
 }

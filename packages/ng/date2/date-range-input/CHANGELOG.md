@@ -1,3 +1,26 @@
+### 22.1.3
+
+#### Fixed
+
+- Inner inputs no longer log the NG01354 warning inside a reactive form.
+
+### 22.1.1
+
+#### Fixed
+
+- An empty required field no longer briefly shows as invalid when a date is picked in the calendar: it is marked as touched only once the focus leaves both the inputs and the calendar.
+- The end date can be chosen with the Space key again, instead of both bounds receiving the same date.
+
+### 22.1.0
+
+#### Added
+
+- Ranges with only a start or an end date are now supported: picking a date while the end field is focused fills the end bound, and such a range no longer makes the control invalid. As a filter pill, a partial range reads "from …" or "until …".
+
+#### Changed
+
+- `calendarMode` is no longer nullable: it defaults to `mode` and follows it when `mode` changes.
+
 ### 22.0.0
 
 #### Fixed

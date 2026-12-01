@@ -21,7 +21,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
-          node-version: 24.15.0
+          node-version: 24.22.2
           cache: npm
 
       - name: Install dependencies
@@ -44,3 +44,7 @@ jobs:
               && npm run test-storybook -- --shard=2/3 \
               && npm run test-storybook -- --shard=3/3 \
               && npm run test:e2e-harness"
+
+      # Journeys of the scenarios app, run against its production build (see apps/scenarios/playwright.config.ts)
+      - name: Run scenarios journeys
+        run: npm run test-scenarios

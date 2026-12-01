@@ -19,6 +19,7 @@ import {
 } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, NgControl, NgModel, Validator } from '@angular/forms';
 import { LuccaIcon } from '@lucca-front/icons';
+import { ButtonComponent } from '@lucca-front/ng/button';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { isNil, isNotNil, luBooleanAttribute, LuClass, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillDisplayerDirective, FilterPillInputComponent } from '@lucca-front/ng/filter-pills/core';
@@ -31,7 +32,7 @@ import { CalendarMode } from '../calendar2/calendar-mode';
 import { Calendar2Component } from '../calendar2/calendar2.component';
 import { CellStatus } from '../calendar2/cell-status';
 import { humanizeDate } from '../date-format';
-import { comparePeriods, startOfPeriod, transformDateInputToDate, transformDateToDateISO } from '../utils';
+import { comparePeriods, isFocusWithinField, startOfPeriod, transformDateInputToDate, transformDateToDateISO } from '../utils';
 
 export type DateInputValidatorErrorType = {
 	min: true;
@@ -41,7 +42,7 @@ export type DateInputValidatorErrorType = {
 
 @Component({
 	selector: 'lu-date-input',
-	imports: [PopoverDirective, Calendar2Component, IconComponent, InputDirective, NgTemplateOutlet, FilterPillDisplayerDirective, ClearComponent, PresentationDisplayDirective],
+	imports: [PopoverDirective, ButtonComponent, Calendar2Component, IconComponent, InputDirective, NgTemplateOutlet, FilterPillDisplayerDirective, ClearComponent, PresentationDisplayDirective],
 	templateUrl: './date-input.component.html',
 	styleUrl: './date-input.component.scss',
 	host: {
@@ -72,6 +73,7 @@ export type DateInputValidatorErrorType = {
 export class DateInputComponent extends AbstractDateComponent implements OnInit, ControlValueAccessor, Validator, FilterPillInputComponent {
 	public parentInput = inject(FILTER_PILL_INPUT_COMPONENT, { optional: true, skipSelf: true });
 	#injector = inject(Injector);
+	#elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 	ngControl: NgControl; // Initialized in ngOnInit
 	weekParsingRegexp = /(\d{1,2})\D*(\d{4})?/;
 
@@ -89,6 +91,13 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	readonly widthAuto = input(false, { transform: luBooleanAttribute });
 
 	readonly humanized = input(false, { transform: luBooleanAttribute });
+
+	/**
+	 * Value restored by the clear button, which only shows once the value differs from it.
+	 * It isn't applied on init: the form control is expected to be initialized with it.
+	 * It isn't validated either: it must be a valid date between `min` and `max`, a warning being logged in dev mode otherwise.
+	 */
+	readonly defaultValue = input(null, { transform: transformDateInputToDate });
 
 	readonly filterPillDisabled = signal(false);
 
@@ -176,9 +185,11 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		};
 	};
 
-	readonly previousButton = viewChild<ElementRef<Element>>('previousButtonRef');
+	readonly previousButton = viewChild<unknown, ElementRef<Element>>('previousButtonRef', { read: ElementRef });
 
-	readonly nextButton = viewChild<ElementRef<Element>>('nextButtonRef');
+	readonly nextButton = viewChild<unknown, ElementRef<Element>>('nextButtonRef', { read: ElementRef });
+
+	readonly calendarDialog = viewChild<ElementRef<HTMLElement>>('calendarDialog');
 
 	isFilterPill = false;
 
@@ -188,6 +199,15 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 
 	readonly isFilterPillEmpty = computed(() => !this.selectedDate());
 	readonly isFilterPillClearable = computed(() => this.clearable() ?? this.#defaultFilterPillClearable() ?? this.#defaultClearable);
+	readonly isFilterPillDefault = computed(() => {
+		const defaultValue = this.#normalizedDefaultValue();
+		const selectedDate = this.selectedDate();
+		return isNotNil(defaultValue) && isNotNil(selectedDate) && defaultValue.getTime() === selectedDate.getTime();
+	});
+	readonly #normalizedDefaultValue = computed(() => {
+		const defaultValue = this.defaultValue();
+		return isNotNil(defaultValue) ? this.#normalizeDate(defaultValue) : null;
+	});
 	#defaultClearable = false;
 	readonly #defaultFilterPillClearable = signal<boolean | null>(null);
 
@@ -199,6 +219,8 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 
 	constructor() {
 		super();
+
+		effect(() => this.warnOnUnselectableDefaultDate('Date Input', this.defaultValue()));
 
 		effect(() => {
 			const nativeElement = this.inputRef()?.nativeElement;
@@ -420,16 +442,20 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	}
 
 	reset(): Date | null {
-		const newValue = this.clearBehavior() === 'reset' ? (this.initialValue() ?? null) : null;
-		this.dateFromWriteValue.set(newValue);
-		this.selectedDate.set(newValue);
-		return newValue;
+		return this.#setSelectedDate(this.clearBehavior() === 'reset' ? (this.initialValue() ?? null) : null);
 	}
 
 	clear() {
-		const newValue = this.reset();
+		const defaultValue = this.#normalizedDefaultValue();
+		const newValue = isNotNil(defaultValue) ? this.#setSelectedDate(defaultValue) : this.reset();
 		this.#onChange?.(newValue);
 		this.onTouched?.();
+	}
+
+	#setSelectedDate(date: Date | null): Date | null {
+		this.dateFromWriteValue.set(date);
+		this.selectedDate.set(date);
+		return date;
 	}
 
 	currentDateChangeFromCalendar(date: Date): void {
@@ -449,9 +475,28 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		this.filterPillPopoverCloseFn?.();
 	}
 
-	inputBlurred(): void {
-		this.onTouched?.();
+	inputBlurred(event: FocusEvent): void {
 		this.inputFocused.set(false);
 		this.userTextInput.set('ɵ');
+		this.markAsTouchedIfFocusLeft(event);
+	}
+
+	popoverClosed(): void {
+		this.panelOpen.set(false);
+		this.panelClosed.emit();
+		// Closing the calendar ends the interaction with it. Deferred, as picking a date closes the calendar before the value is emitted
+		afterNextRender(() => this.onTouched?.(), { injector: this.#injector });
+	}
+
+	/**
+	 * The control is touched once the focus leaves both the input and the calendar.
+	 * When the newly focused element is unknown (e.g. Safari does not focus clicked buttons) and the calendar is open,
+	 * the calendar closing takes over.
+	 */
+	markAsTouchedIfFocusLeft(event: FocusEvent): void {
+		const focusedElement = event.relatedTarget;
+		if (focusedElement instanceof Node ? !isFocusWithinField(focusedElement, this.#elementRef.nativeElement, this.calendarDialog()?.nativeElement) : !this.panelOpen()) {
+			this.onTouched?.();
+		}
 	}
 }

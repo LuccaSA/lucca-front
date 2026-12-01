@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, contentChild, Directive, forwardRef, inject, input, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, contentChild, Directive, forwardRef, HostAttributeToken, inject, input, ViewEncapsulation } from '@angular/core';
 import { luBooleanAttribute } from '@lucca-front/ng/core';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { LISTBOX_INSTANCE, OPTION_INSTANCE } from '../tokens';
@@ -31,6 +31,7 @@ export class Treeitem {}
 		'[class.is-disabled]': 'disabled()',
 		'[class.mod-add]': 'add()',
 		'[class.mod-select]': 'select()',
+		'[class.mod-checkbox]': 'checkbox()',
 	},
 	imports: [IconComponent],
 	providers: [{ provide: OPTION_INSTANCE, useExisting: forwardRef(() => OptionComponent) }],
@@ -58,6 +59,7 @@ export class OptionComponent {
 	/**
 	 * Overrides the generated id used to label the group, so consumers can provide
 	 * a deterministic id (e.g. derived from a select id and a group key).
+	 * Ignored when it equals `elementId`, which would make the group label itself.
 	 */
 	readonly groupId = input<string | null>(null);
 
@@ -65,12 +67,23 @@ export class OptionComponent {
 
 	readonly selectAll = input<'string' | null>();
 
+	/**
+	 * Displays a checkbox in the option, even outside a multiple listbox.
+	 */
+	readonly checkbox = input(false, { transform: luBooleanAttribute });
+
 	readonly multiple = computed(() => this.#listboxRef?.multiple() ?? false);
 	readonly tree = computed(() => this.#listboxRef?.tree() ?? false);
-	readonly empty = computed(() => this.#listboxRef?.state() === 'empty');
+	// Only the status option the listbox renders itself (`<lu-listbox-option empty>`) stands for the empty state:
+	// options projected in the listbox header stay visible and keep their own id while there are no results.
+	readonly #isStatusOption = inject(new HostAttributeToken('empty'), { optional: true }) !== null;
+	readonly empty = computed(() => this.#isStatusOption && this.#listboxRef?.state() === 'empty');
 	readonly id = computed(() => this.#listboxRef?.listboxId ?? null);
 
-	readonly groupLabelId = computed(() => this.groupId() ?? this.#defaultGroupId);
+	readonly groupLabelId = computed(() => {
+		const groupId = this.groupId();
+		return groupId !== null && groupId !== this.elementId() ? groupId : this.#defaultGroupId;
+	});
 
 	readonly #defaultGroupId = `group${nextId++}`;
 

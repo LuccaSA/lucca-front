@@ -1,3 +1,15 @@
+### 22.1.3
+
+#### Fixed
+
+- No longer throws in browsers that do not support `checkVisibility`.
+
+### 22.1.1
+
+#### Fixed
+
+- The tooltip now closes when its trigger is hidden or removed while it is displayed, and no longer opens for a hidden trigger.
+
 ### 22.0.6
 
 #### Fixed

@@ -10,7 +10,7 @@
 			luInput
 			class="textField-input-value"
 			(input)="userTextInput.set(date.value)"
-			(blur)="inputBlurred()"
+			(blur)="inputBlurred($event)"
 			(focus)="inputFocused.set(true)"
 			aria-haspopup="dialog"
 			[attr.aria-expanded]="popoverRef.opened()"
@@ -27,10 +27,15 @@
 		/>
 
 		<div class="textField-input-affix">
-			@if (clearable() && !disabled() && (clearBehavior() === "clear" ? date.value !== "" : selectedDate() !== initialValue())) {
+			@if (
+				clearable() &&
+				!disabled() &&
+				!isFilterPillDefault() &&
+				(clearBehavior() === "clear" ? date.value !== "" : selectedDate() !== initialValue())
+			) {
 				<lu-clear class="textField-input-affix-clear" (onClear)="clear(); date.focus()">{{ intl().clear }}</lu-clear>
 			}
-			@if (isFilterPill && !isFilterPillEmpty()) {
+			@if (isFilterPill && !isFilterPillEmpty() && !isFilterPillDefault()) {
 				<lu-clear class="textField-input-affix-clear" (onClear)="clear(); date.focus()">{{ intl().clear }}</lu-clear>
 			}
 			<button
@@ -41,11 +46,12 @@
 				[luPopoverDisabled]="isFilterPill"
 				#popoverRef="luPopover2"
 				[customPositions]="popoverPositions"
-				(luPopoverClosed)="panelOpen.set(false); panelClosed.emit()"
+				(luPopoverClosed)="popoverClosed()"
 				(luPopoverOpened)="panelOpen.set(true); panelOpened.emit()"
 				tabindex="-1"
 				type="button"
-				class="button mod-onlyIcon mod-ghost textField-input-affix-toggle"
+				luButton="ghost"
+				class="textField-input-affix-toggle"
 				aria-hidden="true"
 			>
 				<lu-icon [icon]="'calendarDate'" [alt]="intl().pickDate" />
@@ -61,14 +67,14 @@
 <div *luFilterPillDisplayer>{{ displayValue() }}</div>
 
 <ng-template #calendar>
-	<div class="calendarWrapper" role="dialog" aria-modal="true" [attr.aria-label]="intl().pickDate">
+	<div class="calendarWrapper" role="dialog" aria-modal="true" [attr.aria-label]="intl().pickDate" #calendarDialog>
 		<div class="calendarWrapper-navigation pr-u-left0">
-			<button class="calendarWrapper-navigation-button button" type="button" (click)="prev(calendarMode())" #previousButtonRef>
+			<button luButton class="calendarWrapper-navigation-button" type="button" (click)="prev(calendarMode())" #previousButtonRef>
 				<span aria-hidden="true" class="lucca-icon icon-arrowChevronLeft"></span><span class="pr-u-mask">{{ intl().previous }}</span>
 			</button>
 		</div>
 		<div class="calendarWrapper-navigation pr-u-right0">
-			<button class="calendarWrapper-navigation-button button" type="button" (click)="next(calendarMode())" #nextButtonRef>
+			<button luButton class="calendarWrapper-navigation-button" type="button" (click)="next(calendarMode())" #nextButtonRef>
 				<span aria-hidden="true" class="lucca-icon icon-arrowChevronRight"></span><span class="pr-u-mask"> {{ intl().next }}</span>
 			</button>
 		</div>
