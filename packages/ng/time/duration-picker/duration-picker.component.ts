@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, forwardRef, input, model, output, signal, viewChild, ViewEncapsulation } from '@angular/core';
-import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { intlInputOptions, isNil, isNotNil, luBooleanAttribute } from '@lucca-front/ng/core';
+import { ChangeDetectionStrategy, Component, computed, input, model, output, signal, viewChild, ViewEncapsulation } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
+import { intlInputOptions, isNil, isNotNil, luBooleanAttribute, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { BasePickerComponent } from '../core/base-picker.component';
 import { ISO8601Duration } from '../core/date-primitives';
 import {
@@ -30,18 +30,11 @@ import { LU_DURATION_PICKER_TRANSLATIONS } from './duration-picker.translate';
 	styleUrl: './duration-picker.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
-	providers: [
-		{
-			provide: NG_VALUE_ACCESSOR,
-			useExisting: forwardRef(() => DurationPickerComponent),
-			multi: true,
-		},
-	],
 })
-export class DurationPickerComponent extends BasePickerComponent {
+export class DurationPickerComponent extends BasePickerComponent implements FormValueControl<ISO8601Duration | null> {
 	readonly intl = input(...intlInputOptions(LU_DURATION_PICKER_TRANSLATIONS));
 
-	readonly value = model<ISO8601Duration>('PT0S');
+	readonly value = model<ISO8601Duration | null>('PT0S');
 
 	/**
 	 * Defines a maximum value. Defaults to `PT99H` in `hoursMinutes` unit, to `P99D` in `days` unit.
@@ -67,22 +60,24 @@ export class DurationPickerComponent extends BasePickerComponent {
 
 	/**
 	 * Owned by the picker rather than by each part: the parts live in a conditional view, so they are
-	 * not resolved yet when `writeValue` runs.
+	 * not resolved yet when the first value is set.
 	 */
 	protected readonly isValueSet = signal(false);
 
 	protected readonly isDaysUnit = computed(() => this.unit() === 'days');
 
+	readonly #duration = computed(() => this.value() ?? (this.isDaysUnit() ? 'P0D' : 'PT0S'));
+
 	protected readonly resolvedMax = computed(() => this.max() ?? (this.isDaysUnit() ? DEFAULT_MAX_DAYS : DEFAULT_MAX_HOURS_MINUTES));
 
-	protected readonly hours = computed(() => getHoursPartFromDuration(this.value()));
-	protected readonly minutes = computed(() => getMinutesPartFromDuration(this.value()));
+	protected readonly hours = computed(() => getHoursPartFromDuration(this.#duration()));
+	protected readonly minutes = computed(() => getMinutesPartFromDuration(this.#duration()));
 
 	/**
 	 * The `days` unit computes everything in milli-days (1/1000 of a day), so that every supported
 	 * step stays an integer and the value is free of float drift.
 	 */
-	protected readonly milliDays = computed(() => isoDurationToMilliDays(this.value()));
+	protected readonly milliDays = computed(() => isoDurationToMilliDays(this.#duration()));
 	protected readonly days = computed(() => this.milliDays() / MILLI_DAYS_IN_DAY);
 	protected readonly maxInMilliDays = computed(() => isoDurationToMilliDays(this.resolvedMax()));
 	protected readonly stepInMilliDays = computed(() => {
@@ -131,15 +126,13 @@ export class DurationPickerComponent extends BasePickerComponent {
 
 	protected hoursDecimalConf = DEFAULT_TIME_DECIMAL_PIPE_FORMAT;
 
-	writeValue(value: ISO8601Duration): void {
-		this.value.set(value || (this.isDaysUnit() ? 'P0D' : 'PT0S'));
-		if (value) {
-			this.isValueSet.set(true);
-		}
-	}
-
-	setDisabledState?(isDisabled: boolean): void {
-		this.disabled.set(isDisabled);
+	constructor() {
+		super();
+		ɵeffectWithDeps([this.value], (value) => {
+			if (isNotNil(value) && value !== 'PT0S' && value !== 'P0D') {
+				this.isValueSet.set(true);
+			}
+		});
 	}
 
 	protected hoursInputHandler(value: number | '––'): void {
@@ -207,7 +200,6 @@ export class DurationPickerComponent extends BasePickerComponent {
 					value,
 				});
 				this.value.set(value);
-				this.onChange?.(value);
 			}
 		}
 	}
@@ -263,7 +255,6 @@ export class DurationPickerComponent extends BasePickerComponent {
 		this.isValueSet.set(true);
 
 		this.value.set(result);
-		this.onChange?.(result);
 		this.durationChange.emit({
 			...origin,
 			previousValue,
@@ -289,7 +280,6 @@ export class DurationPickerComponent extends BasePickerComponent {
 		const result = createDurationFromHoursAndMinutes(Math.floor(seconds / 3600), Math.floor((seconds % 3600) / 60));
 
 		this.value.set(result);
-		this.onChange?.(result);
 		this.durationChange.emit({
 			...protoEvent,
 			value: result,
@@ -327,7 +317,6 @@ export class DurationPickerComponent extends BasePickerComponent {
 	}
 
 	protected focusDays(): void {
-		this.onTouched?.();
 		this.daysPart()?.focus();
 	}
 

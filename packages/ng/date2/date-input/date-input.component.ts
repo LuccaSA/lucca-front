@@ -11,16 +11,16 @@ import {
 	inject,
 	Injector,
 	input,
-	OnInit,
+	model,
 	signal,
 	untracked,
 	viewChild,
 	ViewEncapsulation,
 } from '@angular/core';
-import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, NgControl, NgModel, Validator } from '@angular/forms';
+import type { FormValueControl } from '@angular/forms/signals';
 import { LuccaIcon } from '@lucca-front/icons';
 import { ClearComponent } from '@lucca-front/ng/clear';
-import { isNil, isNotNil, luBooleanAttribute, LuClass, ɵeffectWithDeps } from '@lucca-front/ng/core';
+import { isNotNil, luBooleanAttribute, LuClass, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillDisplayerDirective, FilterPillInputComponent } from '@lucca-front/ng/filter-pills/core';
 import { InputDirective, PresentationDisplayDirective } from '@lucca-front/ng/form-field';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -31,7 +31,7 @@ import { CalendarMode } from '../calendar2/calendar-mode';
 import { Calendar2Component } from '../calendar2/calendar2.component';
 import { CellStatus } from '../calendar2/cell-status';
 import { humanizeDate } from '../date-format';
-import { comparePeriods, isFocusWithinField, startOfPeriod, transformDateInputToDate, transformDateToDateISO } from '../utils';
+import { comparePeriods, isFocusWithinField, startOfPeriod, transformDateInputToDate } from '../utils';
 
 export type DateInputValidatorErrorType = {
 	min: true;
@@ -53,31 +53,19 @@ export type DateInputValidatorErrorType = {
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	providers: [
 		{
-			provide: NG_VALUE_ACCESSOR,
-			useExisting: forwardRef(() => DateInputComponent),
-			multi: true,
-		},
-		{
-			provide: NG_VALIDATORS,
-			useExisting: forwardRef(() => DateInputComponent),
-			multi: true,
-		},
-		{
 			provide: FILTER_PILL_INPUT_COMPONENT,
 			useExisting: forwardRef(() => DateInputComponent),
 		},
 		LuClass,
 	],
 })
-export class DateInputComponent extends AbstractDateComponent implements OnInit, ControlValueAccessor, Validator, FilterPillInputComponent {
+export class DateInputComponent extends AbstractDateComponent implements FormValueControl<Date | null>, FilterPillInputComponent {
 	public parentInput = inject(FILTER_PILL_INPUT_COMPONENT, { optional: true, skipSelf: true });
 	#injector = inject(Injector);
 	#elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-	ngControl: NgControl; // Initialized in ngOnInit
 	weekParsingRegexp = /(\d{1,2})\D*(\d{4})?/;
 
-	// CVA stuff
-	#onChange?: (value: Date | null) => void;
+	readonly value = model<Date | null>(null);
 
 	#luClass = inject(LuClass);
 
@@ -93,12 +81,12 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 
 	/**
 	 * Value restored by the clear button, which only shows once the value differs from it.
-	 * It isn't applied on init: the form control is expected to be initialized with it.
+	 * It isn't applied on init: the bound value is expected to be initialized with it.
 	 * It isn't validated either: it must be a valid date between `min` and `max`, a warning being logged in dev mode otherwise.
 	 */
 	readonly defaultValue = input(null, { transform: transformDateInputToDate });
 
-	readonly filterPillDisabled = signal(false);
+	readonly filterPillDisabled = computed(() => this.disabled());
 
 	popoverPositions: ConnectionPositionPair[] = [
 		new ConnectionPositionPair({ originX: 'start', originY: 'bottom' }, { overlayX: 'start', overlayY: 'top' }, -8, 0),
@@ -257,9 +245,27 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		});
 
 		effect(() => {
-			if (!this.#safeCompareDate(untracked(this.dateFromWriteValue), this.selectedDate())) {
-				this.#onChange?.(this.selectedDate());
-				this.dateFromWriteValue.set(this.selectedDate());
+			const date = this.value();
+			const normalized = isNotNil(date) ? this.#normalizeDate(date) : null;
+
+			if (untracked(this.initialValue) === undefined) {
+				this.initialValue.set(normalized);
+			}
+
+			if (isNotNil(normalized)) {
+				this.dateFromWriteValue.set(normalized);
+				this.selectedDate.set(normalized);
+				this.currentDate.set(normalized);
+			} else {
+				this.reset();
+			}
+		});
+
+		effect(() => {
+			const selectedDate = this.selectedDate();
+			if (!this.#safeCompareDate(untracked(this.dateFromWriteValue), selectedDate)) {
+				this.value.set(selectedDate && this.isValidDate(selectedDate) ? selectedDate : null);
+				this.dateFromWriteValue.set(selectedDate);
 			}
 		});
 
@@ -311,10 +317,6 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 				return null;
 			}
 		}
-	}
-
-	ngOnInit() {
-		this.ngControl = this.#injector.get(NgControl);
 	}
 
 	// The value is a Date in every mode, but two dates are "the same value" only if they belong
@@ -378,68 +380,6 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		}
 	}
 
-	validate(control: AbstractControl<Date | string | null>): Partial<DateInputValidatorErrorType> | null {
-		// null is not an error but means we'll skip everything else, we'll let the presence of a
-		// Validators.required (or not) decide if it's an error.
-		if (isNil(control.value)) {
-			return null;
-		}
-		const date = transformDateInputToDate(control.value);
-		// try to parse the display value cause formControl.value is undefined if date is not parsable
-		try {
-			parse(this.formattedValue(), this.dateFormatWithMode(), startOfDay(new Date()));
-		} catch {
-			/* not a correct date */
-			return { date: true };
-		}
-		// Check date validity
-		if (!this.isValidDate(date)) {
-			return { date: true };
-		}
-		// Check min and max
-		if (this.min() && !this.isAfterMin(date, this.mode())) {
-			return { min: true };
-		} else if (this.max() && !this.isBeforeMax(date, this.mode())) {
-			return { max: true };
-		}
-		// Everything is valid
-		return null;
-	}
-
-	writeValue(date: Date | string | null): void {
-		if (this.ngControl instanceof NgModel && isNil(this.#onChange)) {
-			// avoid phantom call for ngModel
-			// https://github.com/angular/angular/issues/14988#issuecomment-1310420293
-			return;
-		}
-
-		const _date = transformDateInputToDate(date);
-		const normalized = isNotNil(_date) ? this.#normalizeDate(_date) : null;
-
-		if (this.initialValue() === undefined) {
-			this.initialValue.set(normalized);
-		}
-
-		if (isNotNil(date) && isNotNil(normalized)) {
-			this.dateFromWriteValue.set(normalized);
-			this.selectedDate.set(normalized);
-			this.currentDate.set(normalized);
-		} else {
-			this.reset();
-		}
-	}
-
-	registerOnChange(fn: (value: Date | string | null) => void): void {
-		this.#onChange = (date: Date | null) => {
-			fn(date && this.inDateISOFormat() && this.isValidDate(date) ? transformDateToDateISO(date) : date);
-		};
-	}
-
-	override setDisabledState(isDisabled: boolean) {
-		this.filterPillDisabled.set(isDisabled);
-		super.setDisabledState?.(isDisabled);
-	}
-
 	reset(): Date | null {
 		return this.#setSelectedDate(this.clearBehavior() === 'reset' ? (this.initialValue() ?? null) : null);
 	}
@@ -447,8 +387,8 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	clear() {
 		const defaultValue = this.#normalizedDefaultValue();
 		const newValue = isNotNil(defaultValue) ? this.#setSelectedDate(defaultValue) : this.reset();
-		this.#onChange?.(newValue);
-		this.onTouched?.();
+		this.value.set(newValue);
+		this.touch.emit();
 	}
 
 	#setSelectedDate(date: Date | null): Date | null {
@@ -484,7 +424,7 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		this.panelOpen.set(false);
 		this.panelClosed.emit();
 		// Closing the calendar ends the interaction with it. Deferred, as picking a date closes the calendar before the value is emitted
-		afterNextRender(() => this.onTouched?.(), { injector: this.#injector });
+		afterNextRender(() => this.touch.emit(), { injector: this.#injector });
 	}
 
 	/**
@@ -495,7 +435,7 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	markAsTouchedIfFocusLeft(event: FocusEvent): void {
 		const focusedElement = event.relatedTarget;
 		if (focusedElement instanceof Node ? !isFocusWithinField(focusedElement, this.#elementRef.nativeElement, this.calendarDialog()?.nativeElement) : !this.panelOpen()) {
-			this.onTouched?.();
+			this.touch.emit();
 		}
 	}
 }

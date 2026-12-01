@@ -1,4 +1,3 @@
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FORM_FIELD_SIZE, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TextareaInputComponent } from '@lucca-front/ng/forms';
@@ -11,7 +10,7 @@ export default {
 	title: 'Documentation/Forms/Fields/TextAreaField/Angular',
 	decorators: [
 		moduleMetadata({
-			imports: [TextareaInputComponent, FormFieldComponent, FormsModule, ReactiveFormsModule, BrowserAnimationsModule, StoryModelDisplayComponent],
+			imports: [TextareaInputComponent, FormFieldComponent, BrowserAnimationsModule, StoryModelDisplayComponent],
 		}),
 	],
 	argTypes: {
@@ -124,11 +123,11 @@ export const Basic: StoryObj<TextareaInputComponent & { disabled: boolean; requi
 			)}>
 	<lu-textarea-input
 	${generateInputs(inputArgs, argTypes)}
-		[(ngModel)]="model.example" />
+		[(value)]="example" />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {
-				imports: [TextareaInputComponent, FormFieldComponent, FormsModule, BrowserAnimationsModule],
+				imports: [TextareaInputComponent, FormFieldComponent, BrowserAnimationsModule],
 			},
 		};
 	},
