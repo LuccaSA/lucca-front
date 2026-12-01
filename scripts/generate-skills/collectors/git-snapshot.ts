@@ -157,13 +157,26 @@ function extractInto(dir: string, tag: string, pathspec: string): void {
 		git(['-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=tar', '-o', tarball, tag, '--', pathspec]);
 		// Relative path: Git Bash's GNU tar reads `C:\…` as a remote host.
 		execFileSync('tar', ['-xf', `../${path.basename(tarball)}`], { cwd: partial, stdio: ['pipe', 'pipe', 'pipe'] });
-		fs.renameSync(partial, dir);
+		renameWithRetry(partial, dir);
 	} catch (err) {
 		// Another run renamed the same snapshot into place first.
 		if (!fs.existsSync(dir)) throw err;
 	} finally {
 		fs.rmSync(tarball, { force: true });
 		fs.rmSync(partial, { recursive: true, force: true });
+	}
+}
+
+/** Windows briefly locks freshly written files (antivirus scan), which makes the rename fail with EPERM. */
+function renameWithRetry(from: string, to: string, attempts = 10): void {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			fs.renameSync(from, to);
+			return;
+		} catch (err: any) {
+			if (attempt >= attempts || !['EPERM', 'EACCES', 'EBUSY'].includes(err.code)) throw err;
+			Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100 * attempt);
+		}
 	}
 }
 
