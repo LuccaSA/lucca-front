@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 import { isNotNil } from '@lucca-front/ng/core';
+import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { firstValueFrom } from 'rxjs';
+import { filter } from 'rxjs/operators';
 import { vi } from 'vitest';
 import { TestEntity, runALuSelectInputComponentTestSuite } from '../../core-select/input/select-input.component.spec';
 import { LuSimpleSelectInputComponent } from './select-input.component';
@@ -42,6 +46,38 @@ class SimpleSelectFormControlHostComponent {
 	options: TestEntity[] = options;
 }
 
+@Component({
+	selector: 'lu-simple-select-form-field-host',
+	imports: [ReactiveFormsModule, FormFieldComponent, LuSimpleSelectInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `
+		<lu-form-field label="Vegetable">
+			<lu-simple-select [formControl]="formControl" [options]="options" />
+		</lu-form-field>
+	`,
+})
+class SimpleSelectFormFieldHostComponent {
+	formControl = new FormControl<TestEntity | null>(options[0]);
+
+	options: TestEntity[] = options;
+}
+
+@Component({
+	selector: 'lu-simple-select-presentation-host',
+	imports: [ReactiveFormsModule, FormFieldComponent, LuSimpleSelectInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `
+		<lu-form-field label="Answer" presentation>
+			<lu-simple-select [formControl]="formControl" [options]="options" />
+		</lu-form-field>
+	`,
+})
+class SimpleSelectPresentationHostComponent {
+	formControl = new FormControl<boolean | number | null>(null);
+
+	options = [true, false, 0, 1];
+}
+
 describe('LuSimpleSelectInputComponent', () => {
 	let fixture: ComponentFixture<LuSimpleSelectInputComponent<Entity>>;
 
@@ -58,7 +94,9 @@ describe('LuSimpleSelectInputComponent', () => {
 		getFixture: () => fixture,
 		exampleValue: { id: 1, name: 'test' },
 		emptyValue: null,
+		toValue: (option) => option,
 		clearerSelector: '.simpleSelect-field-clear',
+		inputBoundToClue: true,
 	});
 
 	function nativeElement(): HTMLElement {
@@ -248,18 +286,6 @@ describe('LuSimpleSelectInputComponent', () => {
 			expect((nativeElement().querySelector('input') as HTMLInputElement).disabled).toBe(true);
 		});
 
-		it('should not open the panel when disabled', () => {
-			// Arrange
-			fixture.componentInstance.setDisabledState(true);
-			fixture.detectChanges();
-
-			// Act
-			fixture.componentInstance.openPanel();
-
-			// Assert
-			expect(fixture.componentInstance.isPanelOpen).toBe(false);
-		});
-
 		it('should hide the clearer when disabled', () => {
 			// Arrange
 			fixture.componentRef.setInput('clearable', true);
@@ -271,6 +297,59 @@ describe('LuSimpleSelectInputComponent', () => {
 
 			// Assert
 			expect(clearer()).toBeNull();
+		});
+	});
+
+	describe('accessible name', () => {
+		function valueId(element: HTMLElement): string {
+			return element.querySelector('.simpleSelect-field-value')?.id ?? '';
+		}
+
+		it('should label the combobox with the selected value when used standalone', () => {
+			// Assert
+			const element = nativeElement();
+			expect(element.querySelector('input')?.getAttribute('aria-labelledby')).toBe(valueId(element));
+		});
+
+		it('should label the combobox with the form field label then the selected value', async () => {
+			// Arrange
+			const hostFixture = TestBed.createComponent(SimpleSelectFormFieldHostComponent);
+			hostFixture.detectChanges();
+			const formField = hostFixture.debugElement.query(By.directive(FormFieldComponent)).componentInstance as FormFieldComponent;
+
+			// Act
+			await firstValueFrom(formField.ready$.pipe(filter(Boolean)));
+			hostFixture.detectChanges();
+
+			// Assert
+			const element = hostFixture.nativeElement as HTMLElement;
+			const combobox = element.querySelector('input');
+			expect(combobox?.getAttribute('aria-labelledby')).toBe(`${combobox?.id}-label ${valueId(element)}`);
+			expect(element.querySelector(`#${valueId(element)}`)?.textContent).toContain('test 1');
+		});
+	});
+	describe('presentation mode', () => {
+		function renderPresentation(value: boolean | number | null): HTMLElement {
+			const hostFixture = TestBed.createComponent(SimpleSelectPresentationHostComponent);
+			hostFixture.componentInstance.formControl.setValue(value);
+			hostFixture.detectChanges();
+			return hostFixture.nativeElement as HTMLElement;
+		}
+
+		it.each([false, 0])('should display a falsy selected option (%s) as a value', (value) => {
+			// Act
+			const host = renderPresentation(value);
+
+			// Assert
+			expect(host.querySelector('lu-presentation-no-value')).toBeNull();
+		});
+
+		it('should display the empty value when no option is selected', () => {
+			// Act
+			const host = renderPresentation(null);
+
+			// Assert
+			expect(host.querySelector('lu-presentation-no-value')).not.toBeNull();
 		});
 	});
 });

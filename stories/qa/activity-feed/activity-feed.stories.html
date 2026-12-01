@@ -16,7 +16,7 @@
 					<ol class="activityFeed">
 						<li class="activityFeed-step">
 							<div class="activityFeed-step-avatar avatar mod-placeholder" translate="no">
-								<img alt="" class="avatar-picture" src="https://cdn.lucca.fr/lucca-front/avatars/finn.png" loading="lazy" />
+								<img alt="" class="avatar-picture" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" loading="lazy" />
 							</div>
 							<div class="activityFeed-step-description">
 								<p class="activityFeed-step-description-content">Finn Mertens a transmis la facture au service comptabilité.</p>
@@ -27,7 +27,7 @@
 						</li>
 						<li class="activityFeed-step">
 							<div class="activityFeed-step-avatar avatar mod-placeholder" translate="no">
-								<img alt="" class="avatar-picture" src="https://cdn.lucca.fr/lucca-front/avatars/finn.png" loading="lazy" />
+								<img alt="" class="avatar-picture" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" loading="lazy" />
 							</div>
 							<div class="activityFeed-step-description">
 								<p class="activityFeed-step-description-content">Finn Mertens a transmis la facture au service comptabilité.</p>
@@ -38,7 +38,7 @@
 						</li>
 						<li class="activityFeed-step">
 							<div class="activityFeed-step-avatar avatar mod-placeholder" translate="no">
-								<img alt="" class="avatar-picture" src="https://cdn.lucca.fr/lucca-front/avatars/finn.png" loading="lazy" />
+								<img alt="" class="avatar-picture" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" loading="lazy" />
 							</div>
 							<div class="activityFeed-step-description">
 								<p class="activityFeed-step-description-content">Finn Mertens a transmis la facture au service comptabilité.</p>
@@ -67,7 +67,7 @@
 					<ol class="activityFeed">
 						<li class="activityFeed-step">
 							<div class="activityFeed-step-avatar avatar mod-placeholder" translate="no">
-								<img alt="" class="avatar-picture" src="https://cdn.lucca.fr/lucca-front/avatars/finn.png" loading="lazy" />
+								<img alt="" class="avatar-picture" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" loading="lazy" />
 							</div>
 							<div class="activityFeed-step-description">
 								<p class="activityFeed-step-description-content">Finn Mertens a modifié une demande.</p>
@@ -98,7 +98,7 @@
 						</li>
 						<li class="activityFeed-step">
 							<div class="activityFeed-step-avatar avatar mod-placeholder" translate="no">
-								<img alt="" class="avatar-picture" src="https://cdn.lucca.fr/lucca-front/avatars/finn.png" loading="lazy" />
+								<img alt="" class="avatar-picture" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" loading="lazy" />
 							</div>
 							<div class="activityFeed-step-description">
 								<p class="activityFeed-step-description-content">Finn Mertens a modifié le budget.</p>
@@ -108,6 +108,14 @@
 								<div class="activityFeed-content">
 									<ul class="activityFeed-content-update">
 										<li class="activityFeed-content-update-item">
+											<div class="activityFeed-content-update-item-object">Lorem ipsum dolor sit amet :</div>
+											<div class="activityFeed-content-update-item-before">Consectetur adipisicing elit</div>
+											<span class="activityFeed-content-update-item-icon lucca-icon icon-arrowRight mod-XS" aria-hidden="true"></span>
+											<span class="pr-u-mask">a été remplacé par</span>
+											<div class="activityFeed-content-update-item-after">Veritatis ullam porro harum reprehenderit</div>
+										</li>
+										<li class="activityFeed-content-update-item">
+											<div class="activityFeed-content-update-item-object">Montant :</div>
 											<div class="activityFeed-content-update-item-before">1000 €</div>
 											<span class="activityFeed-content-update-item-icon lucca-icon icon-arrowRight mod-XS" aria-hidden="true"></span>
 											<span class="pr-u-mask">a été remplacé par</span>
@@ -134,6 +142,10 @@
 						</lu-activity-feed-step>
 						<lu-activity-feed-step [user]="user" [date]="date" label="Finn Mertens a modifié le budget.">
 							<lu-activity-feed-update>
+								<lu-activity-feed-update-item label="Lorem ipsum dolor sit amet">
+									<ng-container activityFeedUpdateBefore>Consectetur adipisicing elit</ng-container>
+									<ng-container activityFeedUpdateAfter>Veritatis ullam porro harum reprehenderit</ng-container>
+								</lu-activity-feed-update-item>
 								<lu-activity-feed-update-item label="Montant">
 									<ng-container activityFeedUpdateBefore>1000 €</ng-container>
 									<ng-container activityFeedUpdateAfter>800 €</ng-container>
@@ -151,7 +163,7 @@
 					<ol class="activityFeed">
 						<li class="activityFeed-step">
 							<div class="activityFeed-step-avatar avatar mod-placeholder" translate="no">
-								<img alt="" class="avatar-picture" src="https://cdn.lucca.fr/lucca-front/avatars/finn.png" loading="lazy" />
+								<img alt="" class="avatar-picture" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" loading="lazy" />
 							</div>
 							<div class="activityFeed-step-description">
 								<p class="activityFeed-step-description-content">Finn Mertens a modifié un statut.</p>
@@ -199,7 +211,7 @@
 						</li>
 						<li class="activityFeed-step mod-pending">
 							<div class="activityFeed-step-avatar avatar mod-placeholder" translate="no">
-								<img alt="" class="avatar-picture" src="https://cdn.lucca.fr/lucca-front/avatars/finn.png" loading="lazy" />
+								<img alt="" class="avatar-picture" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" loading="lazy" />
 							</div>
 							<div class="activityFeed-step-description">
 								<p class="activityFeed-step-description-content">En attente d'approbation par Daniel Hernandez.</p>
@@ -228,6 +240,41 @@
 						/>
 						<lu-activity-feed-step status="pending" [user]="user" label="En attente d'approbation par Daniel Hernandez. " />
 						<lu-activity-feed-step [user]="user" [date]="date" label="Étape de traitement en erreur." status="critical" />
+					</lu-activity-feed>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Icon</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<ol class="activityFeed">
+						<li class="activityFeed-step">
+							<div class="activityFeed-step-state mod-icon"><span class="lucca-icon icon-signInfo" aria-hidden="true"></span></div>
+							<div class="activityFeed-step-description">
+								<p class="activityFeed-step-description-content">Étape avec une icône.</p>
+								<time datetime="2025-07-15 08:56" class="activityFeed-step-description-time"
+									><abbr>Mar.</abbr> 15 juillet 2025 à 08:56</time
+								>
+							</div>
+						</li>
+						<li class="activityFeed-step">
+							<div class="activityFeed-step-state mod-icon"><span class="lucca-icon icon-timeHourglass" aria-hidden="true"></span></div>
+							<div class="activityFeed-step-description">
+								<p class="activityFeed-step-description-content">Étape avec une autre icône.</p>
+								<time datetime="2025-07-15 08:56" class="activityFeed-step-description-time"
+									><abbr>Mar.</abbr> 15 juillet 2025 à 08:56</time
+								>
+							</div>
+						</li>
+					</ol>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-activity-feed>
+						<lu-activity-feed-step [date]="date" label="Étape avec une icône." icon="signInfo" />
+						<lu-activity-feed-step [date]="date" label="Étape avec une autre icône." icon="timeHourglass" />
 					</lu-activity-feed>
 				</div>
 			</td>

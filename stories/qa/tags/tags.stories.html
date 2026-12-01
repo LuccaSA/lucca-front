@@ -63,7 +63,6 @@
 						<span class="tag mod-AI">
 							<span class="lucca-icon icon-heart" aria-hidden="true"></span> <span class="tag-content">Text</span>
 						</span>
-
 						<span class="tag mod-L palette-product">
 							<span class="lucca-icon icon-heart" aria-hidden="true"></span> <span class="tag-content">Text</span>
 						</span>
@@ -90,6 +89,64 @@
 					<lu-tag label="Text" palette="neutal" icon="heart" size="L" />
 					<lu-tag label="Text" AI icon="heart" size="L" />
 				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Icon only</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<span class="tag mod-S">
+						<span class="lucca-icon icon-heart" aria-hidden="true"></span>
+					</span>
+					<span class="tag">
+						<span class="lucca-icon icon-heart" aria-hidden="true"></span>
+					</span>
+					<span class="tag mod-L">
+						<span class="lucca-icon icon-heart" aria-hidden="true"></span>
+					</span>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-tag icon="heart" size="S" />
+					<lu-tag icon="heart" size="M" />
+					<lu-tag icon="heart" size="L" />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Hidden label</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<span class="tag mod-S">
+						<span class="lucca-icon icon-heart" aria-hidden="true"></span>
+						<span class="tag-content pr-u-mask">Text</span>
+					</span>
+					<span class="tag">
+						<span class="lucca-icon icon-heart" aria-hidden="true"></span>
+						<span class="tag-content pr-u-mask">Text</span>
+					</span>
+					<span class="tag mod-L">
+						<span class="lucca-icon icon-heart" aria-hidden="true"></span>
+						<span class="tag-content pr-u-mask">Text</span>
+					</span>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-tag icon="heart" label="Text" hiddenLabel size="S" />
+					<lu-tag icon="heart" label="Text" hiddenLabel size="M" />
+					<lu-tag icon="heart" label="Text" hiddenLabel size="L" />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Empty</td>
+			<td>
+				<span class="tag"></span>
+			</td>
+			<td>
+				<lu-tag />
 			</td>
 		</tr>
 		<tr>
@@ -150,6 +207,34 @@
 					<lu-tag label="Text" size="S" />
 					<lu-tag label="Text" size="M" />
 					<lu-tag label="Text" size="L" />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Ellipsis</td>
+			<td>
+				<div style="inline-size: 6rem">
+					<span class="tag"><span class="tag-content pr-u-ellipsis">Long text that overflows</span></span>
+				</div>
+			</td>
+			<td>
+				<div style="inline-size: 6rem">
+					<lu-tag label="Long text that overflows" withEllipsis />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Ellipsis next to a shrinking sibling</td>
+			<td>
+				<div class="pr-u-displayFlex pr-u-gap100" style="inline-size: 10rem">
+					<span class="pr-u-ellipsis">Long text that overflows</span>
+					<span class="tag"><span class="tag-content pr-u-ellipsis">Short</span></span>
+				</div>
+			</td>
+			<td>
+				<div class="pr-u-displayFlex pr-u-gap100" style="inline-size: 10rem">
+					<span class="pr-u-ellipsis">Long text that overflows</span>
+					<lu-tag label="Short" withEllipsis />
 				</div>
 			</td>
 		</tr>

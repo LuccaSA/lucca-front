@@ -1,5 +1,5 @@
 import { delay, http, HttpResponse } from 'msw';
-import { applyFilter, applyV3Fields, applyV3Paging, applyV4Paging, applyV4Sorting, genericHandler, handleFieldsRoot } from './helpers';
+import { applyFilter, applyV3Fields, applyV3Paging, applyV4Paging, applyV4Sorting, genericHandler, handleFieldsRoot, isVitestBrowser } from './helpers';
 import {
 	mockAxisSectionsV3,
 	mockDepartmentsTree,
@@ -42,7 +42,19 @@ const usersSearchHandler = genericHandler(
 	},
 );
 
+const PLACEHOLDER_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1"></svg>';
+
+/**
+ * Illustrations, flags and decorative bubbles are fetched from an external CDN. Letting those
+ * requests reach the network makes the Storybook test run depend on the CI container's outbound
+ * connectivity, adds hundreds of round-trips to the critical path, and turns a single CDN hiccup
+ * into a failed run, so tests get an empty placeholder instead. Only under Vitest: the dev
+ * Storybook must keep showing the real illustrations.
+ */
+const cdnHandlers = isVitestBrowser() ? [http.get('https://cdn.lucca.fr/*', () => new HttpResponse(PLACEHOLDER_SVG, { headers: { 'Content-Type': 'image/svg+xml' } }))] : [];
+
 export const handlers = [
+	...cdnHandlers,
 	http.get(
 		'/organization/structure/api/legal-units',
 		genericHandler(
@@ -88,6 +100,28 @@ export const handlers = [
 				// Then sorting
 				sort: (items, { sort }) => applyV4Sorting(items, sort),
 				// Then paging/limiting
+				page: applyV4Paging,
+				limit: (items, { limit }) => items.slice(0, limit),
+			},
+			handleFieldsRoot(mockEstablishments.length),
+		),
+	),
+
+	// A consumer endpoint that ignores `legalUnitId`, as custom `url` inputs may do
+	http.get(
+		'/custom/api/establishments',
+		genericHandler(
+			mockEstablishments,
+			{
+				page: (p) => parseInt(p),
+				limit: (l) => parseInt(l),
+				search: (s) => s.toLowerCase(),
+				sort: (s) => s,
+				'fields.root': (f) => f,
+			},
+			{
+				search: applyFilter((e, { search }) => e.name.toLowerCase().includes(search)),
+				sort: (items, { sort }) => applyV4Sorting(items, sort),
 				page: applyV4Paging,
 				limit: (items, { limit }) => items.slice(0, limit),
 			},
@@ -249,8 +283,12 @@ export const handlers = [
 	),
 
 	http.get('/api/v3/users/search', usersSearchHandler),
-	http.get('/work-locations/api/employee-profile-card/:id', async () => {
+	http.get('/work-locations/api/employee-profile-card/:id', async ({ params }) => {
 		await delay(300);
+		// Simulates a user the current user has no access to
+		if (params['id'] === '404') {
+			return new HttpResponse(null, { status: 404 });
+		}
 		return HttpResponse.json(mockUserPopover);
 	}),
 

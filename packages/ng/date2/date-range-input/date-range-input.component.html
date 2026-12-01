@@ -19,18 +19,20 @@
 					luInputStandalone
 					class="textField-input-value dateRangeField-fieldset-input-value"
 					[ngModel]="startLabel()"
+					[ngModelOptions]="{ standalone: true }"
 					(input)="textInputChange(start.value, 'start')"
-					(blur)="inputBlur()"
+					(blur)="inputBlur($event)"
 					(focus)="inputFocused.set(true); editedField.set(0); highlightedField.set(0)"
 					aria-haspopup="dialog"
 					[attr.aria-expanded]="popoverRef.opened()"
 					[attr.aria-controls]="popoverRef.ariaControls"
 					role="combobox"
 					(click)="editedField.set(0); openPopover(popoverRef, 'start')"
+					[attr.cdkFocusInitial]="isFilterPill && missingBoundField() === 0 ? '' : null"
 					(keydown.arrowDown)="arrowDown(popoverRef, 'start')"
 					(keydown.escape)="popoverRef.close()"
 					[disabled]="disabled()"
-					[attr.placeholder]="dateFormatLocalized()"
+					[attr.placeholder]="placeholder() || dateFormatLocalized()"
 					[attr.autocomplete]="autocomplete()"
 				/>
 			</div>
@@ -45,18 +47,20 @@
 					luInputStandalone
 					class="textField-input-value dateRangeField-fieldset-input-value"
 					[ngModel]="endLabel()"
+					[ngModelOptions]="{ standalone: true }"
 					(input)="textInputChange(end.value, 'end')"
-					(blur)="inputBlur()"
+					(blur)="inputBlur($event)"
 					(focus)="inputFocused.set(true); editedField.set(1); highlightedField.set(1)"
 					aria-haspopup="dialog"
 					[attr.aria-expanded]="popoverRef.opened()"
 					[attr.aria-controls]="popoverRef.ariaControls"
 					role="combobox"
 					(click)="editedField.set(1); openPopover(popoverRef, 'end')"
+					[attr.cdkFocusInitial]="isFilterPill && missingBoundField() === 1 ? '' : null"
 					(keydown.arrowDown)="arrowDown(popoverRef, 'end')"
 					(keydown.escape)="popoverRef.close()"
 					[disabled]="disabled()"
-					[attr.placeholder]="dateFormatLocalized()"
+					[attr.placeholder]="placeholder() || dateFormatLocalized()"
 					[attr.autocomplete]="autocomplete()"
 				/>
 			</div>
@@ -75,10 +79,11 @@
 					#popoverRef="luPopover2"
 					[customPositions]="popoverPositions"
 					(luPopoverClosed)="popoverClosed()"
-					(luPopoverOpened)="panelOpened.emit()"
+					(luPopoverOpened)="panelOpen.set(true); panelOpened.emit()"
 					tabindex="-1"
 					type="button"
-					class="button mod-onlyIcon mod-ghost textField-input-affix-toggle"
+					luButton="ghost"
+					class="textField-input-affix-toggle"
 					(click)="editedField.set(0)"
 					aria-hidden="true"
 				>
@@ -90,7 +95,7 @@
 </fieldset>
 
 <ng-template #calendar>
-	<div class="calendarShortcutsOptional" role="dialog" aria-modal="true" [attr.aria-label]="intl().pickDate">
+	<div class="calendarShortcutsOptional" role="dialog" aria-modal="true" [attr.aria-label]="intl().pickDate" #calendarDialog>
 		@if ((shortcuts()?.length ?? 0) > 0) {
 			<ul
 				class="calendarShortcuts"
@@ -100,7 +105,7 @@
 			>
 				@for (shortcut of shortcuts(); track $index) {
 					<li class="calendarShortcutsButton-item">
-						<button type="button" class="calendarShortcutsButton-item-button button" (click)="selectShortcut(shortcut, popoverRef)">
+						<button type="button" luButton class="calendarShortcutsButton-item-button" (click)="selectShortcut(shortcut, popoverRef)">
 							{{ shortcut.label }}
 						</button>
 					</li>
@@ -109,12 +114,12 @@
 		}
 		<div class="calendarWrapper">
 			<div class="calendarWrapper-navigation pr-u-left0">
-				<button class="calendarWrapper-navigation-button button" type="button" (click)="prev(mode())" #previousButtonRef>
+				<button luButton class="calendarWrapper-navigation-button" type="button" (click)="prev(mode())" #previousButtonRef>
 					<span aria-hidden="true" class="lucca-icon icon-arrowChevronLeft"></span><span class="pr-u-mask">{{ intl().previous }}</span>
 				</button>
 			</div>
 			<div class="calendarWrapper-navigation pr-u-right0">
-				<button class="calendarWrapper-navigation-button button" type="button" (click)="next(mode())" #nextButtonRef>
+				<button luButton class="calendarWrapper-navigation-button" type="button" (click)="next(mode())" #nextButtonRef>
 					<span aria-hidden="true" class="lucca-icon icon-arrowChevronRight"></span><span class="pr-u-mask"> {{ intl().next }}</span>
 				</button>
 			</div>
@@ -166,10 +171,16 @@
 
 <ng-container *luFilterPillDisplayer="let empty = isEmpty">
 	@if (!empty) {
-		<span class="pr-u-mask">{{ intl().from }}</span>
-		{{ startLabel() }}
-		<lu-icon [icon]="'arrowRight'" size="XS" [alt]="intl().to" />
-		{{ endLabel() }}
+		@if (startLabel() && endLabel()) {
+			<span class="pr-u-mask">{{ intl().from }}</span>
+			{{ startLabel() }}
+			<lu-icon [icon]="'arrowRight'" size="XS" [alt]="intl().to" />
+			{{ endLabel() }}
+		} @else if (startLabel()) {
+			{{ intl().fromDate }} {{ startLabel() }}
+		} @else if (endLabel()) {
+			{{ intl().untilDate }} {{ endLabel() }}
+		}
 	}
 </ng-container>
 
@@ -178,12 +189,12 @@
 	@if (startLabel()) {
 		{{ startLabel() }}
 	} @else {
-		<span aria-hidden="true" data-content-before="–"></span>
+		<lu-presentation-no-value />
 	}
 	{{ intl().to }}
 	@if (endLabel()) {
 		{{ endLabel() }}
 	} @else {
-		<span aria-hidden="true" data-content-before="–"></span>
+		<lu-presentation-no-value />
 	}
 </ng-container>

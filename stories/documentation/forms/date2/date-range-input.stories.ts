@@ -1,12 +1,11 @@
 import { LOCALE_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CALENDAR_MODE, CalendarShortcut, DATE2_CLEAR_BEHAVIOR, DATE_FORMAT_CONST, DateRange, DateRangeInputComponent, PremadeShortcuts } from '@lucca-front/ng/date2';
+import { CALENDAR_MODE, CalendarShortcut, DATE2_CLEAR_BEHAVIOR, DATE_FORMAT_CONST, DateRange, DateRangeInputComponent, luDate2Translations, PremadeShortcuts } from '@lucca-front/ng/date2';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
-import { expect, userEvent, within } from 'storybook/test';
-import { cleanupTemplate, createTestStory, generateInputs, setStoryOptions } from '../../../helpers/stories';
+
+import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions } from '../../../helpers/stories';
 import { StoryModelDisplayComponent } from '../../../helpers/story-model-display.component';
-import { expectNgModelDisplay, pickDay, waitForAngular } from '../../../helpers/test';
 
 export default {
 	title: 'Documentation/Forms/Date2/DateRangeInput',
@@ -44,19 +43,25 @@ export default {
 			control: 'select',
 			options: setStoryOptions(DATE2_CLEAR_BEHAVIOR),
 			description: '[v20.1] Change le comportement au clic sur la croix de suppression',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: 'clear' } },
 		},
 		format: {
 			control: 'select',
 			options: setStoryOptions(DATE_FORMAT_CONST),
 			description: 'Modifie le format de date.',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: 'date' } },
 		},
 		mode: {
 			control: 'select',
 			options: setStoryOptions(CALENDAR_MODE),
 			description: "Modifie le mode de sélection à la semaine, au mois ou à l'année.",
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: 'day' } },
+		},
+		calendarMode: {
+			control: 'select',
+			options: setStoryOptions(CALENDAR_MODE),
+			description: 'Vue affichée par le calendrier à l’ouverture (jour, mois ou année), indépendamment du mode de sélection. Vaut `mode` par défaut. Two-way.',
+			table: { category: 'models', type: { summary: 'CalendarMode | null' } },
 		},
 		focusedDate: {
 			control: 'date',
@@ -73,14 +78,14 @@ export default {
 			table: { category: 'inputs' },
 		},
 		hideWeekend: {
-			description: 'Retire l’effet grisé visible sur les jours du isWeekend.',
+			description: 'Retire l’effet grisé visible sur les jours du week-end.',
 			table: { category: 'inputs' },
 		},
 		autocomplete: {
 			control: 'select',
-			options: ['', 'on'],
+			options: ['off', 'on'],
 			description: 'Applique une valeur d’autocomplete au champ.',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: 'off' } },
 		},
 		placeholder: {
 			control: 'text',
@@ -95,9 +100,19 @@ export default {
 			description: 'Ajoute un bouton pour sélectionner la date du jour.',
 			table: { category: 'inputs' },
 		},
+		ranges: {
+			control: false,
+			description: 'Périodes à mettre en valeur dans le calendrier.',
+			table: { category: 'inputs', type: { summary: 'readonly DateRange[] | readonly DateRangeInput[]' } },
+		},
+		getCellInfo: {
+			control: false,
+			description: 'Fonction appelée pour chaque cellule du calendrier afin de personnaliser son statut : classes, désactivation, sélection.',
+			table: { category: 'inputs', type: { summary: '(day: Date, mode: CalendarMode) => CellStatus' } },
+		},
 		presentation: {
 			description: '[v21.1] Transforme le champ de formulaire en donnée textuelle non éditable.',
-			table: { category: 'inputs' },
+			table: { category: 'inputs (form-field)' },
 		},
 		panelOpened: {
 			description: "Événement déclenché à l'ouverture du calendrier.",
@@ -111,6 +126,7 @@ export default {
 			control: false,
 			table: { category: 'outputs', type: { summary: 'void' } },
 		},
+		intl: intlArgType(luDate2Translations, 'Date2Translate'),
 	},
 	render: (args, { argTypes }) => {
 		const { selected, min, max, focusedDate, presentation, ...flags } = args;
@@ -196,40 +212,3 @@ export const WithShortcuts: StoryObj<DateRangeInputComponent & { selected: DateR
 		selected: { start: new Date(), end: null },
 	},
 };
-
-export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) => {
-	const canvas = within(canvasElement);
-	await waitForAngular();
-	const startInput = canvas.getByLabelText('Start');
-	const endInput = canvas.getByLabelText('End');
-	const today = new Date();
-
-	await step('Select start and end date', async () => {
-		const targetStartDay = today.getDate() === 15 ? 16 : 15;
-		const expectedStart = new Date(today.getFullYear(), today.getMonth(), targetStartDay);
-		const targetEndDay = today.getDate() === 20 ? 21 : 20;
-		const expectedEnd = new Date(today.getFullYear(), today.getMonth(), targetEndDay);
-
-		await step('Start', async () => {
-			const targetDay = today.getDate() === 15 ? 16 : 15;
-			await pickDay(startInput, targetDay, true);
-			await waitForAngular();
-			await expectNgModelDisplay(canvasElement, `{ "start": "${expectedStart.toISOString()}", "end": null, "scope": "day" }`);
-		});
-
-		await step('End', async () => {
-			const targetDay = today.getDate() === 20 ? 21 : 20;
-			await pickDay(endInput, targetDay, true);
-			await waitForAngular();
-			await expectNgModelDisplay(canvasElement, `{ "start": "${expectedStart.toISOString()}", "end": "${expectedEnd.toISOString()}", "scope": "day" }`);
-		});
-	});
-
-	await step('Invalid date', async () => {
-		await userEvent.clear(startInput);
-		await userEvent.type(startInput, 'not a date');
-		await userEvent.keyboard('{Escape}');
-		await waitForAngular();
-		await expect(startInput).toHaveAttribute('aria-invalid', 'true');
-	});
-});

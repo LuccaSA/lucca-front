@@ -28,8 +28,10 @@ export class LuCoreSelectDepartmentsDirective<T extends ILuDepartment = ILuDepar
 	readonly url = input<string>('/organization/structure/api/departments/tree');
 	readonly countUrl = input<string>('/organization/structure/api/departments');
 	readonly filters = input<Record<string, string | number | boolean> | null>(null);
+	/** @deprecated use `uniqueOperationIds` instead */
 	readonly operationIds = input<readonly number[] | null>(null);
 	readonly uniqueOperationIds = input<readonly number[] | null>(null);
+	/** @deprecated use `uniqueOperationIds` instead */
 	readonly appInstanceId = input(null, { transform: luNullableNumberAttribute });
 	readonly searchDelimiter = input<string>(' ');
 
@@ -85,7 +87,7 @@ export class LuCoreSelectDepartmentsDirective<T extends ILuDepartment = ILuDepar
 	});
 	protected override readonly params$: Observable<Record<string, string | number | boolean>> = toObservable(this.paramsSignal);
 
-	public readonly totalCount$ = toObservable(computed(() => ({ url: this.countUrl(), filters: this.filters() }))).pipe(
+	public override readonly totalCount$ = toObservable(computed(() => ({ url: this.countUrl(), filters: this.filters() }))).pipe(
 		debounceTime(250),
 		switchMap(({ url, filters }) =>
 			this.httpClient.get<{ count: number }>(url, {

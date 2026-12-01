@@ -24,6 +24,7 @@ import {
 	ViewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { isNil } from '@lucca-front/ng/core';
 import { ALuPickerPanel } from '@lucca-front/ng/picker';
 import { luTransformPopover } from '@lucca-front/ng/popover';
 import { merge, of } from 'rxjs';
@@ -33,7 +34,8 @@ import { ALuOptionPicker, ILuOptionPickerPanel, LuOptionComparer } from './optio
 
 /* eslint-disable @angular-eslint/prefer-signals */
 /**
- * @deprecated
+ * @deprecated since 20.2.0; use LuSimpleSelectInputComponent or LuMultiSelectInputComponent.
+ * @see https://prisme.lucca.io/94310e217/p/717b6d-select-deprecated
  */
 @Directive()
 export abstract class ALuOptionPickerComponent<T, O extends import('../item/option-item.model').ILuOptionItem<T> = import('../item/option-item.model').ILuOptionItem<T>>
@@ -293,6 +295,11 @@ export abstract class ALuOptionPickerComponent<T, O extends import('../item/opti
 		// remove `is-selected` class from all other options
 		options.forEach((option) => (option.selected = false));
 
+		if (isNil(this._value)) {
+			// nothing is selected anymore, and the comparer only accepts actual values
+			return;
+		}
+
 		// add `is-selected` to all selected indexes
 		const selectedIndexes: number[] = [];
 		if (!this.multiple) {
@@ -344,7 +351,9 @@ export abstract class ALuOptionPickerComponent<T, O extends import('../item/opti
 
 /**
  * basic option picker panel
- * @deprecated
+ *
+ * @deprecated since 20.2.0; use LuSimpleSelectInputComponent or LuMultiSelectInputComponent.
+ * @see https://prisme.lucca.io/94310e217/p/717b6d-select-deprecated
  */
 @Component({
 	selector: 'lu-option-picker',

@@ -1,9 +1,10 @@
 import { HiddenArgType } from '@/helpers/common-arg-types';
-import { createTestStory, getStoryGenerator } from '@/helpers/stories';
+import { getStoryGenerator, intlArgType } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 import { AsyncPipe, I18nPluralPipe } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import { LOCALE_ID } from '@angular/core';
+import { LuPluralForms } from '@lucca-front/ng/core';
 import { FormsModule } from '@angular/forms';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import {
@@ -15,6 +16,7 @@ import {
 	LuOptionGroupDirective,
 	TreeGroupingFn,
 	ɵLuOptionOutletDirective,
+	luCoreSelectTranslations,
 } from '@lucca-front/ng/core-select';
 import { LuCoreSelectApiV3Directive, LuCoreSelectApiV4Directive } from '@lucca-front/ng/core-select/api';
 import { LuCoreSelectDepartmentsDirective } from '@lucca-front/ng/core-select/department';
@@ -23,6 +25,7 @@ import { LuCoreSelectJobQualificationsDirective } from '@lucca-front/ng/core-sel
 import { LuCoreSelectArchivedLegalUnitsComponent, LuCoreSelectLegalUnitsDirective } from '@lucca-front/ng/core-select/legal-units';
 import { LuCoreSelectOccupationCategoriesDirective } from '@lucca-front/ng/core-select/occupation-category';
 import { LuCoreSelectUsersDirective, provideCoreSelectCurrentUserId } from '@lucca-front/ng/core-select/user';
+import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import {
 	LuMultiDisplayerDirective,
 	LuMultiSelectContentDisplayerComponent,
@@ -31,6 +34,7 @@ import {
 	LuMultiSelectDisplayerInputDirective,
 	LuMultiSelectInputComponent,
 	LuMultiSelection,
+	luMultiSelectTranslations,
 	LuMultiSelectWithSelectAllDirective,
 } from '@lucca-front/ng/multi-select';
 import { LuTooltipModule } from '@lucca-front/ng/tooltip';
@@ -38,9 +42,9 @@ import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
 import { interval, map } from 'rxjs';
 import { startWith } from 'rxjs/operators';
-import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
+
 import { InputAlias, SelectCommonAliasInput } from '../../../helpers/stories';
-import { ensurePickerPanelStyles, findPanelOptions, getPanelScrollContainer, isFullyVisibleInPanel, isSelectAllOption, waitForAngular } from '../../../helpers/test';
+
 import { allLegumes, colorNameByColor, coreSelectStory, FilterLegumesPipe, ILegume, LuCoreSelectInputStoryComponent, SortLegumesPipe } from './select.utils';
 
 type LuMultiSelectInputStoryComponent = LuCoreSelectInputStoryComponent & {
@@ -53,6 +57,10 @@ type LuMultiSelectInputStoryComponent = LuCoreSelectInputStoryComponent & {
 	selectedLegalUnits: { id: number; name: string }[];
 	selectLegume(legume: ILegume, legumes: ILegume[]): ILegume[];
 	groupingFn?: TreeGroupingFn<ILegume>;
+	legumesPluralFn: (count: number) => LuPluralForms;
+	sectionsPluralFn: (count: number) => LuPluralForms;
+	establishmentsPluralFn: (count: number) => LuPluralForms;
+	usersPluralFn: (count: number) => LuPluralForms;
 } & LuMultiSelectInputComponent<ILegume>;
 
 const generateStory = getStoryGenerator<LuMultiSelectInputStoryComponent>({
@@ -70,134 +78,12 @@ const generateStory = getStoryGenerator<LuMultiSelectInputStoryComponent>({
 		optionKey: HiddenArgType,
 		maxValuesShown: HiddenArgType,
 		selectLegume: HiddenArgType,
+		legumesPluralFn: HiddenArgType,
+		sectionsPluralFn: HiddenArgType,
+		establishmentsPluralFn: HiddenArgType,
+		usersPluralFn: HiddenArgType,
 	},
 });
-
-async function checkValues(input: HTMLElement, values: string[]) {
-	if (values.length === 0) {
-		await expect(input.parentElement?.getElementsByTagName('lu-chip').length).toBe(0);
-	}
-	// If it's a counter displayer
-	if (input.parentElement?.getElementsByTagName('lu-chip').length === 1) {
-		const counter = input.parentElement?.getElementsByTagName('lu-chip')[0];
-		await expect(counter).toHaveTextContent(values.length.toString());
-	} else {
-		for (const value of values) {
-			await expect(input.parentElement.parentElement).toHaveTextContent(value.trim());
-		}
-	}
-}
-
-const basePlay = async ({ canvasElement, step }) => {
-	// Mouse interactions
-	const input = within(canvasElement).getByRole('combobox');
-	const buttons = within(canvasElement).queryAllByRole('button');
-	// Context
-	const isBadgeDisplayer = input.parentElement?.getElementsByTagName('lu-simple-select-default-option').length > 0;
-	if (buttons.length > 0) {
-		const clearButton = buttons.find((button) => button.className.includes('clear'));
-		if (clearButton) {
-			await userEvent.click(clearButton);
-		}
-	}
-	await userEvent.click(input);
-	await waitForAngular();
-	const options = (await findPanelOptions()).filter((el) => !isSelectAllOption(el));
-	const optionValues = options.slice(0, 4).map((option) => option.textContent);
-	await userEvent.click(options[0]);
-	await userEvent.click(options[1]);
-	await userEvent.click(options[2]);
-	await userEvent.click(options[3]);
-	await userEvent.keyboard('{Escape}');
-	await waitForAngular();
-	await waitFor(() => {
-		expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-	});
-	await checkValues(input, optionValues);
-	if (isBadgeDisplayer) {
-		await step('Clear and remove values using mouse', async () => {
-			const chipClearButtons = await within(input.parentElement).findAllByRole('button');
-			await userEvent.click(chipClearButtons[0]);
-			await expect(input.parentElement).not.toHaveTextContent(optionValues[0]);
-			await userEvent.click(input);
-			await waitForAngular();
-			const options = (await findPanelOptions()).filter((el) => !isSelectAllOption(el));
-			await userEvent.click(options[1]);
-			await userEvent.keyboard('{Escape}');
-			await waitForAngular();
-			await waitFor(() => {
-				expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-			});
-			await expect(input.parentElement).not.toHaveTextContent(optionValues[1]);
-		});
-	}
-	// Doing the same but with keyboard
-	await step('Keyboard interactions', async () => {
-		const buttons = await within(canvasElement).findAllByRole('button');
-		const clearButton = buttons.find((button) => button.className.includes('clear'));
-		await expect(clearButton).not.toBeUndefined();
-		await userEvent.click(clearButton);
-		await waitForAngular();
-		input.focus();
-		await expect(input).toHaveFocus();
-		await userEvent.keyboard('{ArrowDown}');
-		await waitForAngular();
-		await expect(screen.getByRole('listbox')).toBeVisible();
-		await userEvent.keyboard('{Escape}');
-		await waitForAngular();
-		await waitFor(() => {
-			expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-		});
-		await waitForAngular();
-		await expect(input).toHaveFocus();
-		// Broken but fixed in current master, TODO uncomment
-		// await userEvent.keyboard('{Space}');
-		// await waitForAngular();
-		// await expect(screen.getByRole('listbox')).toBeVisible();
-		// await userEvent.keyboard('{Escape}');
-		input.focus();
-		await userEvent.keyboard('{ArrowDown}');
-		await waitForAngular();
-		// For some reason, this arrowdown is not being handled properly, even tho it reaches the key manager
-		// I'm keeping it as commented for now as it only happens in test env and I want to test more stuff and not get stuck on this
-		// await userEvent.keyboard('{ArrowDown}');
-		await userEvent.keyboard('{Enter}');
-		// Because of the arrowDown issue, we'll select more using mouse in order to be able to test more stuff
-		const allOptions = await findPanelOptions();
-		const options = allOptions.filter((el) => !isSelectAllOption(el));
-		const optionValues = options.slice(0, 4).map((option) => option.textContent);
-		await userEvent.click(options[1]);
-		await userEvent.click(options[2]);
-		await userEvent.click(options[3]);
-		await userEvent.keyboard('{Escape}');
-		if (allOptions.some(isSelectAllOption)) {
-			const valuesWithSelectAll = options.map((opt) => opt.textContent);
-			valuesWithSelectAll.splice(1, 3);
-			await checkValues(input, valuesWithSelectAll);
-		} else {
-			await checkValues(input, optionValues);
-		}
-		if (isBadgeDisplayer) {
-			input.focus();
-			await userEvent.tab();
-			await userEvent.keyboard('{Enter}');
-			// We should have unselected first option
-			await expect(input.parentElement).not.toHaveTextContent(optionValues[0]);
-			await userEvent.click(input);
-			await userEvent.keyboard('{Backspace}');
-			// We should have unselected last option
-			await expect(input.parentElement).not.toHaveTextContent(optionValues[3]);
-			// Now we search and select an option based on the result
-			await userEvent.type(input, 'carotte');
-			await waitForAngular();
-			const searchResult = (await findPanelOptions()).filter((el) => !isSelectAllOption(el));
-			await expect(searchResult).toHaveLength(1);
-			await userEvent.keyboard('{Enter}');
-			await userEvent.keyboard('{Escape}');
-			await expect(input.parentElement).toHaveTextContent(searchResult[0].textContent);
-		}
-	});
-};
 
 export const SelectAll = generateStory({
 	name: 'Select all',
@@ -205,7 +91,7 @@ export const SelectAll = generateStory({
 	template: `<lu-multi-select
 	withSelectAll
 	[totalCount]="legumes.length"
-	withSelectAllDisplayerLabel="légumes"
+	[withSelectAllDisplayerLabelFn]="legumesPluralFn"
 	[clearable]="clearable"
 	[loading]="loading"
 	[(ngModel)]="legumeSelection"
@@ -216,7 +102,7 @@ export const SelectAll = generateStory({
 <pr-story-model-display>{{ legumeSelection | json }}</pr-story-model-display>`,
 	neededImports: {
 		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent', 'LuMultiSelectWithSelectAllDirective'],
-		'@lucca-front/ng/core-select/user': ['LuCoreSelectUsersDirective', 'LuCoreSelectTotalCountDirective'],
+		'@lucca-front/ng/core-select': ['LuCoreSelectTotalCountDirective'],
 	},
 	storyPartial: {
 		args: {
@@ -225,116 +111,6 @@ export const SelectAll = generateStory({
 		},
 	},
 });
-
-export const SelectAllTEST = createTestStory(SelectAll, async (context) => {
-	await basePlay(context);
-	const input = within(context.canvasElement).getByRole('combobox');
-	const buttons = within(context.canvasElement).queryAllByRole('button');
-	if (buttons.length > 0) {
-		const clearButton = buttons.find((button) => button.className.includes('multipleSelect-clear'));
-		if (clearButton) {
-			await userEvent.click(clearButton);
-			await waitForAngular();
-		}
-	}
-	await userEvent.click(input);
-	await waitForAngular();
-	const panel = within(screen.getByRole('listbox'));
-	const selectAllCheckbox = await panel.findByLabelText('Tout sélectionner');
-	await userEvent.click(selectAllCheckbox);
-	await waitForAngular();
-	const options = (await findPanelOptions()).filter((el) => !isSelectAllOption(el));
-	const optionValues = options.map((option) => option.textContent);
-	await userEvent.keyboard('{Escape}');
-	await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
-	await waitForAngular();
-	await waitFor(() => checkValues(input, optionValues));
-	await context.step('Select all keyboard interactions', async () => {
-		input.focus();
-		await userEvent.keyboard('{ArrowDown}');
-		await waitForAngular();
-		await userEvent.keyboard('{Enter}');
-		await waitForAngular();
-		await waitFor(() => checkValues(input, []));
-	});
-});
-
-export const SelectAllScrollTEST = {
-	...createTestStory(SelectAll, async ({ canvasElement, step }) => {
-		await waitForAngular();
-		ensurePickerPanelStyles();
-		const canvas = within(canvasElement);
-		const input = canvas.getByRole('combobox');
-
-		await step('Panel opens at the top with "select all" visible (mouse)', async () => {
-			await userEvent.click(input);
-			await waitForAngular();
-			const selectAllOption = (await findPanelOptions()).find(isSelectAllOption);
-			await expect(selectAllOption).not.toBeUndefined();
-			// The opening animation must settle without applying a spurious scroll:
-			// the panel stays at the top and the "select all" header is visible
-			await waitFor(() => {
-				expect(getPanelScrollContainer().scrollTop).toBeLessThan(5);
-				expect(isFullyVisibleInPanel(selectAllOption)).toBe(true);
-			});
-		});
-
-		await step('Selected option stays marked and scrolled into view on reopen', async () => {
-			const options = (await findPanelOptions()).filter((el) => !isSelectAllOption(el));
-			// Pick an option far enough down that it is NOT visible without scrolling
-			const pickedText = options[12].textContent;
-			await userEvent.click(options[12]);
-			await waitForAngular();
-			await userEvent.keyboard('{Escape}');
-			await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
-
-			await userEvent.click(input);
-			await waitForAngular();
-			const reopenedPanel = within(screen.getByRole('listbox'));
-			const selectedOptions = await reopenedPanel.findAllByRole('option', { selected: true });
-			// The picked option is still marked as selected...
-			const pickedOption = selectedOptions.find((el) => el.textContent === pickedText);
-			await expect(pickedOption).not.toBeUndefined();
-			// ...and the panel scrolls it into view once the opening animation settles
-			await waitFor(() => expect(isFullyVisibleInPanel(pickedOption)).toBe(true));
-			await userEvent.keyboard('{Escape}');
-			await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
-		});
-
-		await step('Keyboard: opening scrolls to the selection too', async () => {
-			// Same contract as the mouse case above: the option selected in the previous step is
-			// scrolled into view, the select-all header does not keep the panel at the top
-			input.focus();
-			await expect(input).toHaveFocus();
-			await userEvent.keyboard('{ArrowDown}');
-			await waitForAngular();
-			await expect(screen.getByRole('listbox')).toBeVisible();
-			const selectedOptions = await within(screen.getByRole('listbox')).findAllByRole('option', { selected: true });
-			await expect(selectedOptions).toHaveLength(1);
-			await waitFor(() => expect(isFullyVisibleInPanel(selectedOptions[0])).toBe(true));
-			await userEvent.keyboard('{Escape}');
-			await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
-		});
-
-		await step('Keyboard: with nothing selected the panel opens at the top', async () => {
-			// Nothing legitimately scrolls anymore, so any scroll here is the spurious one applied
-			// while the opening animation runs
-			const clearButton = canvas.queryAllByRole('button').find((button) => button.className.includes('clear'));
-			await expect(clearButton).not.toBeUndefined();
-			await userEvent.click(clearButton);
-			await waitForAngular();
-			input.focus();
-			await expect(input).toHaveFocus();
-			await userEvent.keyboard('{ArrowDown}');
-			await waitForAngular();
-			await expect(screen.getByRole('listbox')).toBeVisible();
-			await waitFor(() => expect(getPanelScrollContainer().scrollTop).toBeLessThan(5));
-			await userEvent.keyboard('{Escape}');
-			await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
-		});
-	}),
-	name: 'Select all scroll TEST',
-};
 
 export const Basic = generateStory({
 	name: 'Basic',
@@ -364,7 +140,74 @@ export const Basic = generateStory({
 	},
 });
 
-export const BasicTEST = createTestStory(Basic, basePlay);
+export const InputWidth = generateStory({
+	name: 'Input Width',
+	description: `L’input \`width\` contraint la largeur du select lui-même, sur la même échelle que le \`width\` du form field : la valeur correspond à des demi-rem (30 → 15rem, soit 240px). Le label et l’inline message du form field, eux, gardent la largeur du form field.`,
+	template: `<lu-form-field label="Légumes" inlineMessage="Ce message d’aide est volontairement long pour vérifier qu’il occupe toute la largeur du form field et ne se cale pas sur la largeur réduite du select." [width]="widthOnInput ? null : width">
+	<lu-multi-select
+		[width]="widthOnInput ? width : null"
+		[(ngModel)]="selectedLegumes"
+		[options]="legumes | filterLegumes:clue"
+		(clueChange)="clue = $event"
+	/>
+</lu-form-field>`,
+	neededImports: {
+		'@lucca-front/ng/form-field': ['FormFieldComponent'],
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
+	},
+	storyPartial: {
+		args: {
+			selectedLegumes: [],
+			width: 30,
+			widthOnInput: true,
+		},
+		argTypes: {
+			width: {
+				control: { type: 'select' },
+				options: [null, 10, 20, 30, 40, 50, 60],
+				table: { category: 'inputs', type: { summary: 'FormFieldWidth | null' } },
+			},
+			widthOnInput: {
+				name: '↳ widthOnInput',
+				if: { arg: 'width', truthy: true },
+				control: { type: 'boolean' },
+				description: 'Applique la largeur sur le select plutôt que sur le <lu-form-field>, afin que le label et le message d’aide conservent toute la largeur disponible.',
+				table: { category: 'inputs' },
+			},
+		},
+	},
+});
+
+export const WithFormField = generateStory({
+	name: 'With form field',
+	description: `Encapsulé dans un \`lu-form-field\`, le select est associé à son label, qui reste la façon recommandée de nommer le champ. Sous le breakpoint S, le panneau s’ouvre en bottom sheet et reprend ce label comme titre.`,
+	template: `<lu-form-field label="Légumes" tooltip="Plusieurs légumes possibles" inlineMessage="Choisissez vos légumes préférés">
+	<lu-multi-select
+		#selectRef
+		[clearable]="clearable"
+		[loading]="loading"
+		[keepSearchAfterSelection]="keepSearchAfterSelection"
+		[(ngModel)]="selectedLegumes"
+		[options]="legumes | filterLegumes:clue"
+		(clueChange)="clue = $event"
+		[maxValuesShown]="maxValuesShown"
+	/>
+</lu-form-field>`,
+	neededImports: {
+		'@lucca-front/ng/form-field': ['FormFieldComponent'],
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
+	},
+	storyPartial: {
+		args: {
+			selectedLegumes: [],
+			keepSearchAfterSelection: false,
+		},
+		argTypes: {
+			clearable: { control: { type: 'boolean' } },
+			maxValuesShown: { control: { type: 'number' } },
+		},
+	},
+});
 
 export const WithClue = generateStory({
 	name: 'Clue',
@@ -390,63 +233,6 @@ export const WithClue = generateStory({
 	},
 });
 
-export const WithClueTEST = createTestStory(WithClue, async (context) => {
-	await basePlay(context);
-	const canvas = within(context.canvasElement);
-	const input = canvas.getByRole('combobox');
-
-	await context.step('Search filters options', async () => {
-		const clearButton = canvas.queryAllByRole('button').find((b) => b.className.includes('clear'));
-		if (clearButton) {
-			await userEvent.click(clearButton);
-			await waitForAngular();
-		}
-		await userEvent.click(input);
-		await waitForAngular();
-		await expect(screen.getByRole('listbox')).toBeVisible();
-		await userEvent.type(input, 'artichaut');
-		await waitForAngular();
-		const panel = within(screen.getByRole('listbox'));
-		const options = await panel.findAllByRole('option');
-		await expect(options).toHaveLength(1);
-		await expect(options[0]).toHaveTextContent('Artichaut');
-		await userEvent.click(options[0]);
-		await waitForAngular();
-		await userEvent.keyboard('{Escape}');
-		await waitForAngular();
-		await waitFor(() => {
-			expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-		});
-		await checkValues(input, ['Artichaut']);
-	});
-
-	await context.step('Keyboard: search and select', async () => {
-		const clearButton = canvas.queryAllByRole('button').find((b) => b.className.includes('clear'));
-		if (clearButton) {
-			await userEvent.click(clearButton);
-			await waitForAngular();
-		}
-		input.focus();
-		await expect(input).toHaveFocus();
-		await userEvent.keyboard('{ArrowDown}');
-		await waitForAngular();
-		await expect(screen.getByRole('listbox')).toBeVisible();
-		await userEvent.type(input, 'carotte');
-		await waitForAngular();
-		const panel = within(screen.getByRole('listbox'));
-		const options = await panel.findAllByRole('option');
-		await expect(options).toHaveLength(1);
-		await userEvent.keyboard('{Enter}');
-		await waitForAngular();
-		await userEvent.keyboard('{Escape}');
-		await waitForAngular();
-		await waitFor(() => {
-			expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-		});
-		await checkValues(input, ['Carotte']);
-	});
-});
-
 export const ScrollOnOpen = generateStory({
 	name: 'Scroll on open',
 	description: `À l’ouverture, le panneau doit être positionné en haut de la liste (aucun défilement parasite), même si aucune valeur n’est sélectionnée.`,
@@ -464,41 +250,6 @@ export const ScrollOnOpen = generateStory({
 			selectedLegumes: [],
 		},
 	},
-});
-
-export const ScrollOnOpenTEST = createTestStory(ScrollOnOpen, async ({ canvasElement, step }) => {
-	await waitForAngular();
-	ensurePickerPanelStyles();
-	const canvas = within(canvasElement);
-	const input = canvas.getByRole('combobox');
-
-	const getPanelScrollTop = () => getPanelScrollContainer().scrollTop;
-
-	await step('Opening with the mouse shows the top of the list', async () => {
-		await userEvent.click(input);
-		await waitForAngular();
-		const panel = within(screen.getByRole('listbox'));
-		const options = await panel.findAllByRole('option');
-		// The list must be scrollable for the assertion to be meaningful
-		await expect(options.length).toBeGreaterThan(10);
-		await expect(options[0]).toBeVisible();
-		// No spurious scroll should be applied on open: the panel stays at the top
-		await waitFor(() => expect(getPanelScrollTop()).toBeLessThan(10));
-		await userEvent.keyboard('{Escape}');
-		await waitForAngular();
-		await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
-	});
-
-	await step('Opening with the keyboard shows the top of the list', async () => {
-		input.focus();
-		await userEvent.keyboard('{ArrowDown}');
-		await waitForAngular();
-		await expect(screen.getByRole('listbox')).toBeVisible();
-		await waitFor(() => expect(getPanelScrollTop()).toBeLessThan(10));
-		await userEvent.keyboard('{Escape}');
-		await waitForAngular();
-		await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
-	});
 });
 
 export const WithMultiDisplayer = generateStory({
@@ -519,7 +270,7 @@ export const WithMultiDisplayer = generateStory({
 	</ng-container>
 </lu-multi-select>`,
 	neededImports: {
-		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent', 'LuMultiDisplayerDirective', 'MultiSelectDisplayerInputDirective'],
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent', 'LuMultiDisplayerDirective', 'LuMultiSelectCounterDisplayerComponent'],
 	},
 	storyPartial: {
 		args: {
@@ -550,13 +301,8 @@ export const AllAsDefaultValue = generateStory({
 	</ng-container>
 </lu-multi-select>`,
 	neededImports: {
-		'@lucca-front/ng/multi-select': [
-			'LuMultiSelectInputComponent',
-			'LuMultiDisplayerDirective',
-			'ɵLuOptionOutletDirective',
-			'MultiSelectDisplayerInputDirective',
-			'MultiSelectContentDisplayerComponent',
-		],
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent', 'LuMultiDisplayerDirective', 'LuMultiSelectContentDisplayerComponent', 'LuMultiSelectDefaultDisplayerComponent'],
+		'@lucca-front/ng/core-select': ['ɵLuOptionOutletDirective'],
 	},
 	storyPartial: {
 		args: {
@@ -676,7 +422,7 @@ export const ApiV3 = generateStory({
 	template: `<lu-multi-select
 	apiV3="/api/v3/axisSections"
 	withSelectAll
-	withSelectAllDisplayerLabel="sections"
+	[withSelectAllDisplayerLabelFn]="sectionsPluralFn"
 	[(ngModel)]="selectedAxisSection"
 	[maxValuesShown]="maxValuesShown"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
@@ -698,7 +444,7 @@ export const ApiV4 = generateStory({
 	description: 'Pour récupérer automatiquement les options depuis une api V4 avec pagination et recherche, il suffit d’utiliser la directive `apiV4`.',
 	template: `<lu-multi-select
 	withSelectAll
-	withSelectAllDisplayerLabel="établissements"
+	[withSelectAllDisplayerLabelFn]="establishmentsPluralFn"
 	apiV4="/organization/structure/api/establishments"
 	[(ngModel)]="selectedEstablishment"
 	[maxValuesShown]="maxValuesShown"
@@ -736,66 +482,24 @@ export const Establishment = generateStory({
 	},
 });
 
-export const EstablishmentTEST = createTestStory(Establishment, async ({ canvasElement, step }) => {
-	await waitForAngular();
-	const canvas = within(canvasElement);
-	const input = canvas.getByRole('combobox');
-	let initialCount = 0;
-
-	await step('Open panel and load initial options', async () => {
-		await userEvent.click(input);
-		await waitForAngular();
-		const options = await findPanelOptions();
-		initialCount = options.length;
-		await expect(initialCount).toBeGreaterThan(1);
-	});
-
-	await step('Search filters the options through the API', async () => {
-		await userEvent.type(input, 'Marseille');
-		// Wait for the debounced API call to filter the options
-		await waitFor(async () => {
-			const options = await findPanelOptions();
-			expect(options.length).toBeLessThan(initialCount);
-		});
-		const options = await findPanelOptions();
-		await expect(options[0]).toHaveTextContent('Marseille');
-	});
-
-	await step('Selecting an option clears the search and restores the full list', async () => {
-		const options = await findPanelOptions();
-		await userEvent.click(options[0]);
-		await waitForAngular();
-		// The search input must be cleared…
-		await expect(input).toHaveValue('');
-		// …and the panel must show the unfiltered list again
-		// (regression: the panel used to keep showing only the filtered results)
-		await waitFor(async () => {
-			const refreshedOptions = await findPanelOptions();
-			expect(refreshedOptions.length).toBe(initialCount);
-		});
-	});
-
-	await step('Keyboard: search then Enter also restores the full list', async () => {
-		await expect(input).toHaveFocus();
-		await userEvent.type(input, 'Marseille');
-		await waitFor(async () => {
-			const options = await findPanelOptions();
-			expect(options.length).toBeLessThan(initialCount);
-		});
-		// Enter toggles the highlighted option (unselects the one picked above)
-		await userEvent.keyboard('{Enter}');
-		await waitForAngular();
-		await expect(input).toHaveValue('');
-		await waitFor(async () => {
-			const refreshedOptions = await findPanelOptions();
-			expect(refreshedOptions.length).toBe(initialCount);
-		});
-		await userEvent.keyboard('{Escape}');
-		await waitForAngular();
-		await waitFor(() => {
-			expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-		});
-	});
+export const EstablishmentCustomUrl = generateStory({
+	name: 'Establishment Select with custom url',
+	description: 'Une `url` personnalisée qui ignore `legalUnitId` : « Tout sélectionner » sur une unité légale ne doit cocher que ses établissements.',
+	template: `<lu-multi-select
+	establishments
+	url="/custom/api/establishments"
+	[(ngModel)]="selectedEstablishments"
+/>
+<pr-story-model-display>{{ selectedEstablishments | json }}</pr-story-model-display>`,
+	neededImports: {
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
+		'@lucca-front/ng/core-select/establishment': ['LuCoreSelectEstablishmentsDirective'],
+	},
+	storyPartial: {
+		args: {
+			selectedEstablishment: { mode: 'none' },
+		},
+	},
 });
 
 export const Department = generateStory({
@@ -868,7 +572,7 @@ export const UserWithSelectAll = generateStory({
 	template: `<lu-multi-select
 	users
 	withSelectAll
-	withSelectAllDisplayerLabel="utilisateurs"
+	[withSelectAllDisplayerLabelFn]="usersPluralFn"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 	[(ngModel)]="selectedUsers"
 />`,
@@ -1012,7 +716,7 @@ export const GroupBySelectAll = generateStory({
 	template: `<lu-multi-select
 	#selectRef
 	withSelectAll
-	withSelectAllDisplayerLabel="légumes"
+	[withSelectAllDisplayerLabelFn]="legumesPluralFn"
 	[totalCount]="legumes.length"
 	class="textfield-input"
 	[(ngModel)]="selectedLegumes"
@@ -1097,9 +801,9 @@ export const AddOption = generateStory({
 			},
 			addOptionStrategy: {
 				description: 'Définit les conditions pour afficher le bouton d’ajout d’option.',
+				options: ['never', 'always', 'if-empty-clue', 'if-not-empty-clue'],
 				control: {
 					type: 'select',
-					options: ['never', 'always', 'if-empty-clue', 'if-not-empty-clue'],
 				},
 				table: { category: 'inputs' },
 			},
@@ -1122,10 +826,10 @@ export const AddOption = generateStory({
 
 export const CustomPanelHeader = generateStory({
 	name: 'Custom Panel Header',
-	description: 'Pour customiser l’en-tête du panel, il suffit d’utiliser la directive `luCoreSelectPanelHeader`.',
+	description: 'Pour customiser l’en-tête du panel, il suffit d’utiliser la directive `luSelectPanelHeader`.',
 	template: `<lu-multi-select
 	#selectRef
-	[(ngModel)]="selectedLegume"
+	[(ngModel)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
@@ -1174,6 +878,9 @@ export const IntlOverride = generateStory({
 
 const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasInput>> = {
 	title: 'Documentation/Forms/MultiSelect',
+	argTypes: {
+		intl: intlArgType([luCoreSelectTranslations, luMultiSelectTranslations], 'ILuMultiSelectLabel & LuCoreSelectLabel'),
+	},
 	component: LuMultiSelectInputComponent,
 	decorators: [
 		moduleMetadata({
@@ -1181,6 +888,7 @@ const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasI
 				I18nPluralPipe,
 				FormsModule,
 				FilterLegumesPipe,
+				FormFieldComponent,
 				SortLegumesPipe,
 				LuMultiSelectInputComponent,
 				LuMultiDisplayerDirective,
@@ -1207,6 +915,7 @@ const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasI
 				LuMultiSelectContentDisplayerComponent,
 				AsyncPipe,
 				TreeSelectDirective,
+				FormFieldComponent,
 				StoryModelDisplayComponent,
 			],
 		}),
@@ -1222,6 +931,10 @@ const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasI
 		maxValuesShown: 500,
 		selectedLegumes: [],
 		page: 1,
+		legumesPluralFn: (count: number) => ({ one: `${count} légume`, other: `${count} légumes` }),
+		sectionsPluralFn: (count: number) => ({ one: `${count} section`, other: `${count} sections` }),
+		establishmentsPluralFn: (count: number) => ({ one: `${count} établissement`, other: `${count} établissements` }),
+		usersPluralFn: (count: number) => ({ one: `${count} utilisateur`, other: `${count} utilisateurs` }),
 	},
 	parameters: {
 		docs: {

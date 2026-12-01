@@ -106,7 +106,6 @@
 			font-weight: var(--components-filterPill-label-fontWeight);
 			overflow: hidden;
 			text-overflow: ellipsis;
-			outline: none;
 			text-align: center;
 			flex-shrink: 0;
 			max-inline-size: var(--components-filterPill-label-maxInlineSize);
@@ -170,10 +169,6 @@
 			cursor: var(--components-filterPill-label-cursor);
 			max-inline-size: 15rem;
 
-			&:focus-visible {
-				outline: none;
-			}
-
 			.lucca-icon {
 				color: var(--components-filterPill-arrowColor);
 			}
@@ -230,6 +225,8 @@
 			}
 
 			&::before {
+				@include a11y.content('\e97d');
+
 				font-weight: var(--pr-t-font-fontWeight-regular);
 				font-size: 1rem;
 				direction: ltr;
@@ -241,7 +238,6 @@
 				text-transform: none;
 				white-space: nowrap;
 				overflow-wrap: normal;
-				content: '\e97d' / '';
 			}
 		}
 

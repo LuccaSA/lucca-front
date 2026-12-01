@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, TemplateRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideAnimations } from '@angular/platform-browser/animations';
-import { defaultToastDuration, LuToastInput, LuToastsComponent, LuToastsService, LuToastType } from '@lucca-front/ng/toast';
+import { defaultToastDuration, LuToastInput, LuToastsComponent, LuToastsService, luToastTranslations, LuToastType } from '@lucca-front/ng/toast';
 import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
 import { Observable, ReplaySubject, Subject } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { intlArgType } from '@/helpers/stories';
 
 @Component({
 	selector: 'toasts-stories',
@@ -72,6 +73,19 @@ class ToastsStory implements OnInit, OnDestroy {
 
 export default {
 	title: 'Documentation/Overlays/Toasts',
+	argTypes: {
+		bottom: {
+			control: false,
+			description: 'Affiche les toasts en bas de l’écran plutôt qu’en haut.',
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
+		},
+		sources: {
+			control: false,
+			description: 'Flux de toasts à afficher, en complément de ceux ajoutés via `LuToastsService.addToast()`.',
+			table: { category: 'inputs', type: { summary: 'Observable<LuToastInput>[]' } },
+		},
+		intl: intlArgType(luToastTranslations, 'ILuToastLabel'),
+	},
 	component: ToastsStory,
 	decorators: [applicationConfig({ providers: [provideAnimations()] })],
 } as Meta;
@@ -97,6 +111,7 @@ class ToastsStory implements OnInit, OnDestroy {
   constructor(private toastsService: LuToastsService) {}
 
   public createToast(type: LuToastType, duration?: number | null): void {
+    const title = 'random-title';
     const message = 'random-message';
     this.toastsService.addToast({
     	type, /* LuToastType peut être : 'Info' | 'Error' | 'Success' | 'Warning' */
@@ -122,5 +137,5 @@ Basic.parameters = {
 			code,
 		},
 	},
-	controls: { include: [] },
+	controls: { include: ['bottom', 'sources', 'intl'] },
 };

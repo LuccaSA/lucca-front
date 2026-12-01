@@ -1,3 +1,19 @@
+### 22.1.3
+
+#### Fixed
+
+- Generated content after the truncated text no longer disappears in browsers without alternative text support for generated content.
+
+### 22.0.0
+
+#### Added
+
+- `plainText` input to display the line breaks of the content instead of collapsing them.
+
+#### Fixed
+
+- Read less label is now correctly quoted when built from a signal.
+
 ### 21.3.0
 
 #### Added

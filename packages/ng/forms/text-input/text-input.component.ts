@@ -2,9 +2,11 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, input, output, signal, viewChild, ViewEncapsulation } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { LuccaIcon } from '@lucca-front/icons';
+import { ButtonComponent } from '@lucca-front/ng/button';
 import { ClearComponent } from '@lucca-front/ng/clear';
-import { intlInputOptions, isNotNil, luBooleanAttribute, luNumberAttribute, PortalDirective } from '@lucca-front/ng/core';
-import { InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { intlInputOptions, isNotNil, luBooleanAttribute, luNullableNumberAttribute, luNumberAttribute, PortalDirective } from '@lucca-front/ng/core';
+import { FormFieldWidth, InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
+import { IconComponent } from '@lucca-front/ng/icon';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { FormFieldIdDirective } from '../form-field-id.directive';
 import { injectNgControl } from '../inject-ng-control';
@@ -16,7 +18,19 @@ type TextFieldType = 'text' | 'email' | 'password' | 'url';
 
 @Component({
 	selector: 'lu-text-input',
-	imports: [InputDirective, ReactiveFormsModule, FormFieldIdDirective, NgTemplateOutlet, NgxMaskDirective, ClearComponent, ɵPresentationDisplayDefaultDirective, PortalDirective],
+	imports: [
+		InputDirective,
+		ButtonComponent,
+		IconComponent,
+		ReactiveFormsModule,
+		FormFieldIdDirective,
+		NgTemplateOutlet,
+		NgxMaskDirective,
+		ClearComponent,
+		ɵPresentationNoValueComponent,
+		ɵPresentationDisplayDefaultDirective,
+		PortalDirective,
+	],
 	templateUrl: './text-input.component.html',
 	hostDirectives: [NoopValueAccessorDirective],
 	encapsulation: ViewEncapsulation.None,
@@ -27,7 +41,7 @@ export class TextInputComponent {
 	readonly intl = input(...intlInputOptions(LU_TEXTFIELD_TRANSLATIONS));
 	readonly ngControl = injectNgControl();
 
-	readonly inputElementRef = viewChild<ElementRef<HTMLInputElement>>('inputElement');
+	readonly inputElementRef = viewChild.required<ElementRef<HTMLInputElement>>('inputElement');
 
 	readonly mask = input<string | null>(null);
 
@@ -49,11 +63,16 @@ export class TextInputComponent {
 	readonly maxlength = input<number>(0, { transform: luNumberAttribute });
 
 	/**
-	 * Search icon to use for when `hasSearchIcon` is true, defaults to 'search'
+	 * Search icon to use for when `hasSearchIcon` is true, defaults to 'searchMagnifyingGlass'
 	 */
 	readonly searchIcon = input<LuccaIcon>('searchMagnifyingGlass');
 
 	readonly type = input<TextFieldType>('text');
+
+	/**
+	 * Width of the input itself, using the same scale as the form field width
+	 */
+	readonly width = input(null, { transform: luNullableNumberAttribute<FormFieldWidth> });
 
 	// eslint-disable-next-line @angular-eslint/no-output-native
 	readonly blur = output<FocusEvent>();
@@ -64,6 +83,8 @@ export class TextInputComponent {
 
 	protected readonly hasTogglePasswordVisibilityIcon = computed(() => this.type() === 'password');
 
+	protected readonly widthClass = computed(() => (this.width() ? `mod-width${this.width()}` : null));
+
 	protected hasValue(): boolean {
 		const value: unknown = this.ngControl.value;
 		return isNotNil(value) && value !== '';
@@ -71,7 +92,7 @@ export class TextInputComponent {
 
 	clearValue(): void {
 		this.ngControl.reset();
-		this.inputElementRef()?.nativeElement.focus();
+		this.inputElementRef().nativeElement.focus();
 	}
 
 	togglePasswordVisibility() {

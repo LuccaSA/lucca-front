@@ -1,3 +1,15 @@
+### 22.1.3
+
+#### Fixed
+
+- The state icon no longer disappears in browsers without alternative text support for generated content.
+
+### 19.3.0
+
+#### Added
+
+- `withTooltip` input to truncate the label and display it in a tooltip when it overflows.
+
 ### 18.2.4
 
 #### Fixed

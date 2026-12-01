@@ -1,3 +1,16 @@
+### 22.1.3
+
+#### Fixed
+
+- `lu-time-picker` with AM/PM no longer logs the NG01354 warning inside a reactive form.
+- AM/PM labels no longer disappear in browsers without alternative text support for generated content.
+
+### 22.1.2
+
+#### Fixed
+
+- `lu-time-picker`: hours are displayed with two digits (`03:12`) in locales that pad them, such as French.
+
 ### 21.3.1
 
 #### Changed

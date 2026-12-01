@@ -1,3 +1,22 @@
+### 22.1.3
+
+#### Added
+
+- `icon` input accepts the module id of a Lucca application (`timmi-absences` displays the `absences` icon).
+- `getSoftwareIconFromModuleId()` function, to convert a module id into an icon in TypeScript.
+
+### 22.1.2
+
+#### Added
+
+- `integrations` and `business-trips` values for the `icon` input.
+
+### 22.0.0
+
+#### Fixed
+
+- Component now renders a `span` instead of a `div`, so it can be nested inside a button without producing invalid markup.
+
 ### 21.3.1
 
 #### Added

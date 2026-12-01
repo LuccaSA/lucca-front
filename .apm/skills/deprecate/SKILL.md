@@ -1,0 +1,173 @@
+---
+name: deprecate
+description: Déprécie un élément de Lucca Front (classe ou mod CSS, variable CSS, mixin ou import SCSS, composant, directive, input / output / model, sélecteur Angular) et met à jour tous les fichiers concernés, jusqu'à docs/life-cycle.md. Prend un élément, ou une PR dont il repère les dépréciations incomplètes. À lancer quand l'utilisateur demande de déprécier un élément, de compléter les dépréciations d'une PR, ou invoque /deprecate.
+argument-hint: '[<élément> — <action à la place> [, suppression en <version>] | <PR>] (ex. .highlightSection — remplacé par Box ; #5770)'
+---
+
+# deprecate
+
+## Entrée et mode
+
+| Argument | Mode |
+| --- | --- |
+| Numéro (`#5770`, `5770`) ou URL de PR | **PR** : section « Mode PR », puis le mode élément pour chaque élément retenu |
+| Aucun argument | **PR**, sur la PR de la branche courante (`gh pr view`) ; sans PR, demander l'élément |
+| Tout le reste | **Élément** : étapes 1 à 6 |
+
+En mode élément, l'entrée est l'élément à déprécier, et ce que le consommateur doit faire à la place (un remplacement, ou « sans remplacement » et pourquoi). Facultatif : la version de suppression prévue.
+
+Il manque l'action à faire ? La demander avant d'écrire quoi que ce soit : c'est le texte que liront les consommateurs, dans le lint, l'IDE et `life-cycle.md`.
+
+Une version de suppression est donnée : l'écrire en `versionDeleted` (`'23.0.0'`) dans chaque entrée `.mjs` de l'élément. Stylelint l'affiche dans son message (« until … (LF 23.0.0) »), et la doc ne bascule l'entrée dans `life-cycle-deleted.md` qu'une fois cette version publiée. Le format JSDoc strict ne porte pas de version de suppression : pour un élément qui n'est décrit que par lui, ajouter une entrée `.mjs` avec `name`, `versionDeleted` et `urls.prisme` égale à l'URL du `@see` (la doc fusionne les deux sur cette URL), sans `objectPattern`.
+
+## Mode PR
+
+1. **Qui est l'auteur ?** Comparer `gh pr view <n> --json author` à `gh api user --jq .login`.
+   - Sa propre PR : les changements s'appliqueront sur la branche de la PR.
+   - La PR de quelqu'un d'autre : demander, avec la liste validée à l'étape 3 sous les yeux, entre
+     - **appliquer sur sa branche** : les commits arrivent dans la PR de l'auteur, à lui signaler ;
+     - **commenter la PR** : un commentaire de relecture qui liste, par élément, ce qui manque et les extraits à ajouter (entrée `.mjs`, JSDoc, lignes de story), montré avant d'être posté (`gh pr comment <n> --body-file …`). Rien n'est modifié.
+2. **Repérer les candidats** dans le diff (`gh pr diff <n>`) et la description de la PR :
+   - `@deprecated` ajoutés, sans entrée `.mjs` correspondante ou hors du format strict (voir « Côté Angular ») ;
+   - commentaires qui annoncent une dépréciation (`deprecated`, `to be removed in`, `déprécié`) sans marqueur ni entrée ;
+   - sélecteur, input ou classe renommés dont l'ancien nom reste accepté (alias, `selector: '[a],[b]'`, deux classes pour un même style) ;
+   - classes déplacées dans le bloc `// DEPRECATED COMPONENTS` de `highlight-prisme.scss`, ou entourées d'un `stylelint-disable selector-disallowed-list` ;
+   - entrées `.mjs` ajoutées : vérifier qu'elles sont complètes (version, action) et que `life-cycle.md` a suivi.
+3. **Faire valider la liste** avant toute écriture : pour chaque candidat, l'élément, ce qui manque, et l'action comprise (tirée de la description de la PR ou du commentaire, citée telle quelle). Ne jamais décider seul : un renommage peut être un breaking change assumé, pas une dépréciation. Rien de trouvé : le dire, et s'arrêter.
+4. **Appliquer** (ou rédiger le commentaire, selon le choix de l'étape 1) les étapes 1 à 6 à chaque élément retenu, avec la base de la PR pour la version. Pour appliquer, se placer sur la branche de la PR : si ce n'est pas la branche courante, demander avant `gh pr checkout <n>`, arbre de travail propre. Un seul rapport à la fin (étape 6, label compris).
+
+## 1. Version de dépréciation
+
+`versionDeprecated` se déduit de la branche où la dépréciation sera mergée : la base de la PR si la branche courante en a déjà une (`gh pr view --json baseRefName`), sinon la plus proche parmi `master`, `release/X.Y` et `vX.Y-lts` :
+
+| Branche cible | `versionDeprecated` |
+| --- | --- |
+| `master` | patch suivant le dernier tag stable : `git describe --tags --abbrev=0 --match 'v*' --exclude '*-*' origin/master` → `v22.1.2` donne `22.1.3` |
+| `release/X.Y` | `X.Y.0` |
+| `vX.Y-lts` | patch suivant le dernier tag stable de cette branche, même commande sur `origin/vX.Y-lts` |
+
+Rafraîchir les tags avant (`git fetch --tags origin`). Le filtre `--exclude '*-*'` écarte les tags de prérelease (`v22.1.0-rc.4`), mergés dans `master` eux aussi.
+
+Annoncer la version retenue dans le rapport : l'auteur la corrige si la PR vise une autre release.
+
+## 2. Qualifier l'élément
+
+Chercher l'élément dans `packages/` pour savoir ce qu'il est et ce qu'il expose. Un composant a souvent les deux faces : la classe CSS (`.highlightSection`) et le composant Angular (`<lu-highlight-section>`) ; les traiter ensemble, dans la même PR.
+
+## 3. Fichiers à mettre à jour
+
+### Classe ou mod CSS
+
+- Ajouter une entrée dans `packages/stylelint-config/LFDeprecatedSelectors.mjs`, en suivant les règles d'écriture des entrées (patterns, sections, ordre) de `.claude/skills/update-deprecated-doc/SKILL.md`, et les conventions de bornes en tête du fichier. Une mod ou un état se combine avec son composant (`.dataTable` + `.mod-hover`), jamais isolé.
+- Dans le SCSS du composant, chaque sélecteur déprécié qui reste déclaré doit passer `selector-disallowed-list` :
+  - composant entier : `// stylelint-disable selector-disallowed-list -- Selectors are all deprecated.` en tête de `index.scss` et de `component.scss` ;
+  - mod ou partie : commentaire `// .mod-x is deprecated` au-dessus, et un `stylelint-disable-next-line` si le lint le demande.
+
+### Jeu de classes
+
+Plusieurs classes dépréciées dans la même PR : **une seule entrée par version**, pas une par classe. Stylelint s'arrête à la première entrée qui correspond, et `life-cycle.md` affiche une ligne par entrée, avec ses classes en liste.
+
+- Classes de même forme (préfixe commun, suffixes listables) : **une regex qui énumère les valeurs**, `/\.u-text(XS|S|M)(?![\w-])/`. Le générateur de la doc déplie l'énumération en une liste de classes. Ne lister que les valeurs livrées par LF, jamais `\w+` ni `\d+`.
+- Classes de formes différentes : **un tableau de regex** dans `objectPattern`, chaque regex précédée d'un commentaire qui dit ce qu'elle couvre (voir l'entrée des points de rupture en minuscules).
+- Une seule action pour tout le jeu : une phrase. Des remplacements différents : une liste à puces dans `actions`, une puce par classe (`` * `.u-comma` => … ``).
+- Séparer en plusieurs entrées seulement si les versions diffèrent, ou si une classe du jeu doit passer avant une entrée existante (ordre de précédence).
+- Côté SCSS : un seul `stylelint-disable` / `stylelint-enable` autour du bloc des classes, pas un par sélecteur.
+
+### Côté Angular : comment la doc le voit
+
+`life-cycle.md` ne lit le code Angular que sous une forme stricte (voir `components.mjs` de `update-deprecated-doc`) :
+
+```ts
+/**
+ * @deprecated since 22.1.3; use NewComponent
+ * @see https://prisme.lucca.io/94310e217/p/<page Prisme de l'élément déprécié>
+ */
+```
+
+Variantes acceptées : `use A or B`, `use A with \`call()\``. Sans `@see` vers Prisme, ou sous une autre forme, le marqueur est ignoré : la ligne n'apparaît pas dans la doc.
+
+Deux cas, donc :
+
+- **Remplacé par un autre symbole, et l'élément a une page Prisme** : JSDoc au format strict ci-dessus. La doc en tire la ligne et son action (« Remplacer par `NewComponent`. »).
+- **Tout le reste** (sans remplacement, action à rédiger, input / output / model, alias de sélecteur, pas de page Prisme) :
+  - JSDoc libre `@deprecated <action>`, pour l'IDE des consommateurs ;
+  - et une entrée dans `LFDeprecatedSelectors.mjs` avec `name` (nom du composant tel qu'affiché dans Prisme), `versionDeprecated` et `actions`, **sans `objectPattern`** si l'élément n'a pas de face CSS. Stylelint ignore une entrée sans pattern ; la doc l'affiche dans *Composants*. La placer dans la section triée par version.
+  - Une entrée de même `name` existe déjà (face CSS du composant) : compléter son `actions` plutôt qu'en créer une seconde.
+
+### Composant entier
+
+En plus de la classe CSS :
+
+- Marqueur `@deprecated` sur la classe Angular du composant, et sur ses sous-composants et directives exportés, selon la section précédente.
+- `packages/scss/src/commons/utils/highlight-prisme.scss` : retirer la classe de la liste des composants Prisme et l'ajouter au bloc `// DEPRECATED COMPONENTS`.
+
+### Input, output, model, directive ou sélecteur Angular
+
+- Marqueur `@deprecated` sur l'`input()` / `output()` / `model()`, ou sur la classe de la directive, selon la section « Côté Angular ».
+- Sélecteur alternatif d'une directive ou d'un composant (`selector: '[a],[b]'`) : **pas de `@deprecated` sur la classe**, qui reste valable (l'IDE barrerait tous ses imports). Un commentaire de ligne au-dessus du sélecteur, qui nomme le sélecteur déprécié, sa version et son remplacement ; la doc passe par l'entrée `.mjs` sans `objectPattern` (voir #5770). Même règle pour tout élément dont seule une partie est dépréciée : le `@deprecated` ne va que sur ce qui disparaîtra.
+- Stories : voir « Stories » plus bas.
+- Un input déprécié qui pose une mod CSS : déprécier aussi la mod, dans la même entrée `.mjs` (voir #5505 : `.dataTable` + `.mod-hover` et l'input `hover`).
+
+### Variable CSS
+
+Entrée dans `packages/stylelint-config/LFDeprecatedProperties.mjs`, mêmes règles.
+
+### Mixin ou import SCSS
+
+Entrée dans `packages/stylelint-config/LFDeprecatedScss.mjs`, mêmes règles. Stylelint ne lit pas ce fichier : seule la doc s'en sert.
+
+### Stories
+
+La doc garde l'élément déprécié : il doit se voir, pas disparaître. Chercher toutes les stories qui l'utilisent (`grep -rn <élément> stories/`).
+
+**Documentation** (`stories/documentation/`) :
+
+- Input, output ou model : l'argType reste visible, dans sa catégorie (`inputs`…) et avec son control ; sa `description` commence par `[Deprecated] <action>.` (« Remplacé par <code>x</code>. », « Sans remplacement : … »). Jamais `table: { disable: true }`.
+- Valeur dépréciée d'un input : finir la `description` de l'argType par « La valeur <code>x</code> est dépréciée au profit de <code>y</code>. ».
+- Composant entier : `parameters.docs.description.component` commence par `⚠️ Déprécié : <action>.` ; la story reste.
+
+**QA** (`stories/qa/<composant>/`) :
+
+- Une ligne `<Variante> (Deprecated)` en dernière position du tableau concerné, avec l'usage déprécié dans la colonne HTML et dans la colonne Angular.
+- Les autres lignes du tableau passent à la forme recommandée.
+
+## 4. Documentation
+
+Lancer le skill `update-deprecated-doc` : il régénère `docs/life-cycle.md` depuis les sources mises à jour. Relire le diff de la doc ; une cellule fausse se corrige dans sa source, jamais dans le `.md`.
+
+Contrôler que **chaque élément déprécié a sa ligne, avec une action renseignée** (pas de `–` dans la colonne Actions). Une ligne absente côté Angular vient presque toujours d'un JSDoc hors format strict : appliquer le second cas de « Côté Angular ».
+
+## 5. Vérifier
+
+```bash
+npx stylelint <fichiers .scss touchés>
+npx eslint --quiet <fichiers .ts touchés>
+```
+
+Puis tester les patterns de l'entrée en Node, sans passer par un fichier : chaque sélecteur déprécié doit tomber sur **la nouvelle entrée** (Stylelint prend la première qui correspond : une entrée plus haute masquerait la sienne), et les sélecteurs voisins qui restent autorisés — classe de remplacement, préfixe proche (`.highlightSectionX`), même mod sur un autre composant — sur aucune.
+
+```bash
+node --input-type=module -e "
+const { default: list } = await import('./packages/stylelint-config/LFDeprecatedSelectors.mjs');
+const hit = (s) => list.findIndex((e) => [e.objectPattern].flat().some((p) => p && (p instanceof RegExp ? p.test(s) : p === s)));
+for (const s of process.argv.slice(1)) console.log(s, '→', hit(s) < 0 ? 'autorisé' : 'entrée ' + hit(s) + ' : ' + list[hit(s)].versionDeprecated + ' ' + (list[hit(s)].name ?? ''));
+" '.highlightSection' '.highlightSection-title' '.highlightSectionX' '.box'
+```
+
+Même test avec `LFDeprecatedProperties.mjs` pour une variable CSS. Un sélecteur sur une mauvaise entrée, ou un voisin attrapé : corriger le pattern ou la position de l'entrée avant d'aller plus loin.
+
+## 6. Rapport
+
+Court, en français :
+
+- l'élément, sa version de dépréciation et d'où elle vient ;
+- les fichiers touchés, groupés par étape ;
+- ce qui n'a pas été fait et pourquoi (pas de story de doc, élément sans face CSS…) ;
+- label `:skull: Deprecate` : si la branche a une PR (`gh pr view --json number,labels`) qui ne le porte pas, proposer de le poser (`gh pr edit <n> --add-label ":skull: Deprecate"`) et ne le faire qu'après accord ; sans PR, le rappeler pour son ouverture ;
+- ne pas mettre à jour les `CHANGELOG.md` de composants (faits à la release) ;
+- **à faire hors skill** :
+  - passer la page Prisme de l'élément en « déprécié » sur zeroheight (toute écriture zeroheight se fait avec l'accord explicite de l'utilisateur) ;
+  - ajouter l'élément au skill de migration de la prochaine version (`.github/skills/lucca-front-migrate-*`) ;
+  - évaluer si un schematic (`packages/ng/schematics/`) peut automatiser la migration ; s'il existe, renseigner `urls.schematics` dans l'entrée `.mjs`.
+
+Ne rien commiter.

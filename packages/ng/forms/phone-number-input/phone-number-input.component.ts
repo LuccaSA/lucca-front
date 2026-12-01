@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, forwardRef, inject, input, LOCALE_ID, output, signal, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, FormsModule, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
-import { luBooleanAttribute } from '@lucca-front/ng/core';
+import { CDN_URL, luBooleanAttribute } from '@lucca-front/ng/core';
 import { LuDisplayerDirective, LuOptionDirective } from '@lucca-front/ng/core-select';
-import { InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { type CountryCallingCode, formatIncompletePhoneNumber, getCountries, getCountryCallingCode, getExampleNumber, parsePhoneNumber } from 'libphonenumber-js';
 import examples from 'libphonenumber-js/mobile/examples';
@@ -43,7 +43,7 @@ function tryParsePhoneNumber(phoneNumber: string, countryCode?: CountryCode): Pa
 
 @Component({
 	selector: 'lu-phone-number-input',
-	imports: [LuSimpleSelectInputComponent, FormsModule, LuDisplayerDirective, LuOptionDirective, InputDirective, ɵPresentationDisplayDefaultDirective],
+	imports: [LuSimpleSelectInputComponent, FormsModule, LuDisplayerDirective, LuOptionDirective, InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent],
 	templateUrl: './phone-number-input.component.html',
 	styleUrl: './phone-number-input.component.scss',
 	encapsulation: ViewEncapsulation.None,
@@ -62,6 +62,8 @@ function tryParsePhoneNumber(phoneNumber: string, countryCode?: CountryCode): Pa
 	],
 })
 export class PhoneNumberInputComponent implements ControlValueAccessor, Validator {
+	protected readonly cdnUrl = CDN_URL;
+
 	#locale = inject(LOCALE_ID);
 
 	readonly label = input<string>();
@@ -185,18 +187,21 @@ export class PhoneNumberInputComponent implements ControlValueAccessor, Validato
 		const displayedNumber = this.displayedNumber();
 		const countryCode = this.countryCode();
 
-		if (displayedNumber) {
-			try {
-				const { country, number } = tryParsePhoneNumber(displayedNumber, countryCode);
-				if (country && country !== countryCode) {
-					this.countryCodeSelected.set(country);
-					this.countryChange.emit(country);
-				}
-				this.#onChange?.(number);
-				return;
-			} catch {
-				this.#onChange?.(displayedNumber);
+		if (!displayedNumber) {
+			// the field has been emptied, the control has to be emptied too
+			this.#onChange?.('');
+			return;
+		}
+
+		try {
+			const { country, number } = tryParsePhoneNumber(displayedNumber, countryCode);
+			if (country && country !== countryCode) {
+				this.countryCodeSelected.set(country);
+				this.countryChange.emit(country);
 			}
+			this.#onChange?.(number);
+		} catch {
+			this.#onChange?.(displayedNumber);
 		}
 	}
 

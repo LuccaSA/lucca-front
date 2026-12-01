@@ -8,6 +8,13 @@ export interface SelectDataSourceParams {
 }
 
 export interface SelectDataSource<TOption, TGroup = never> {
+	/**
+	 * Emits when the params behind `getOptions` changed, so the select resets and reloads from page 0
+	 * with the current clue — a panel header toggle, a filter bound to an input…
+	 *
+	 * It must not emit on clue changes: those are the select's own business, debounce included, and an
+	 * emission here would load the same page a second time.
+	 */
 	paramsChange?: Observable<unknown>;
 	/** Optional debounce in ms for clue-based re-queries (useful for API data sources) */
 	clueDebounceMs?: number;
@@ -52,10 +59,25 @@ export type LuOptionComparer<T> = (a: T, b: T) => boolean;
 
 export type CoreSelectAddOptionStrategy = 'never' | 'always' | 'if-empty-clue' | 'if-not-empty-clue';
 
+/**
+ * Feature flag gating the responsive dialog system as a whole: below the `XS` breakpoint the select
+ * trigger becomes a button and its panel opens as a bottom sheet instead of a popover anchored to the
+ * field.
+ *
+ * It defaults to `false`, so a consumer that provides nothing keeps the anchored popover at every
+ * viewport size. Turn it on application-wide with `{ provide: SELECT_RESPONSIVE_DIALOG, useValue: true }`.
+ */
+export const SELECT_RESPONSIVE_DIALOG = new InjectionToken<boolean>('SELECT_RESPONSIVE_DIALOG', { factory: () => false });
+
 export const SELECT_ID = new InjectionToken<number>('LuSelectPanelData');
 export const SELECT_LABEL = new InjectionToken<HTMLLabelElement | undefined>('LuSelectLabel');
 export const SELECT_LABEL_ID = new InjectionToken<string>('LuSelectLabelId');
 
+/**
+ * Contract behind {@link CORE_SELECT_API_TOTAL_COUNT_PROVIDER}: a directive fulfills it by declaring
+ * a `totalCount$`, which the select-all of `lu-multi-select` then reads through the token. Providing
+ * a count stays optional — see `ALuCoreSelectApiDirective.totalCount$`.
+ */
 export interface CoreSelectApiTotalCountProvider {
 	totalCount$: Observable<number>;
 }

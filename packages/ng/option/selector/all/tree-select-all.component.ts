@@ -7,7 +7,8 @@ import { ALuTreeOptionSelector, ILuTreeOptionSelector } from '../tree-option-sel
 import { LU_OPTION_SELECT_ALL_TRANSLATIONS } from './select-all.translate';
 
 /**
- * @deprecated
+ * @deprecated since 20.2.0; use LuSimpleSelectInputComponent or LuMultiSelectInputComponent.
+ * @see https://prisme.lucca.io/94310e217/p/717b6d-select-deprecated
  */
 @Component({
 	selector: 'lu-tree-option-select-all',
@@ -50,7 +51,7 @@ export class LuTreeOptionSelectAllComponent<T> extends ALuTreeOptionOperator<T> 
 	deselectAll() {
 		this.onSelectValue.next([]);
 	}
-	setValue(values: T | T[]): void {
+	setValue(values: T | T[] | undefined): void {
 		this._values = values as T[];
 	}
 

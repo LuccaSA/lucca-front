@@ -20,7 +20,11 @@ let nextID = 0;
 	template: `
 		<div class="multipleSelect-displayer">
 			<div class="multipleSelect-displayer-suffix">
-				<input [attr.aria-labelledby]="valueID" autocomplete="off" #inputElement (keydown.backspace)="inputBackspace()" (keydown.space)="inputSpace($event)" luMultiSelectDisplayerInput />
+				@if (select.bottomSheetMode()) {
+					<button type="button" [luInputLabelledBy]="valueID" #inputElement luMultiSelectDisplayerInput #trigger="luMultiSelectDisplayerInput">{{ trigger.placeholder }}</button>
+				} @else {
+					<input type="text" [luInputLabelledBy]="valueID" autocomplete="off" #inputElement (keydown.backspace)="inputBackspace()" (keydown.space)="inputSpace($event)" luMultiSelectDisplayerInput />
+				}
 				@if (select.filterPillMode) {
 					<lu-icon icon="searchMagnifyingGlass" class="multiSelect-field-icon mod-search" />
 				}
@@ -51,7 +55,7 @@ export class LuMultiSelectDefaultDisplayerComponent<T> implements OnInit {
 	readonly select = inject<LuMultiSelectInputComponent<T>>(LuMultiSelectInputComponent);
 	readonly intl = input(...intlInputOptions(LU_MULTI_SELECT_DISPLAYER_TRANSLATIONS));
 
-	valueID = `value-${++nextID}`;
+	valueID = `multi-select-value-${++nextID}`;
 
 	protected destroyRef = inject(DestroyRef);
 	readonly #injector = inject(Injector);

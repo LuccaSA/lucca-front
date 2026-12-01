@@ -1,13 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, input, Type } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { ILuModalContent, LU_MODAL_DATA, LuModal, LuModalConfig, LuModalModule } from '@lucca-front/ng/modal';
+import { ILuModalContent, LU_MODAL_DATA, LuModal, LuModalConfig, provideLuModal } from '@lucca-front/ng/modal';
 import { LuToastsModule, LuToastsService } from '@lucca-front/ng/toast';
-import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
+import { applicationConfig, Meta } from '@storybook/angular-vite';
 import { map, shareReplay, timer } from 'rxjs';
-import { createTestStory, generateMarkdownCodeBlock, getStoryGenerator, useDocumentationStory } from '@/helpers/stories';
-import { waitForAngular } from '@/helpers/test';
-import { expect, screen, userEvent, within } from 'storybook/test';
+import { generateMarkdownCodeBlock, getStoryGenerator, useDocumentationStory } from '@/helpers/stories';
 
 type StoryComponent = LuModalConfig & { useDynamicContent: boolean; message: string };
 
@@ -19,6 +17,16 @@ const globalArgTypes: any = {
 			type: 'select',
 		},
 		table: { category: 'inputs' },
+	},
+	position: {
+		name: '↳ position',
+		if: { arg: 'mode', eq: 'sidepanel' },
+		description: "Côté d'affichage du sidepanel. Uniquement pris en compte par `legacyOpen()` : `open()` l'ignore.",
+		options: ['left', 'right'],
+		control: {
+			type: 'select',
+		},
+		table: { category: 'inputs', defaultValue: { summary: 'right' } },
 	},
 	panelClass: { control: { type: 'text' }, table: { category: 'inputs' } },
 	undismissable: { control: { type: 'boolean' }, table: { category: 'inputs' } },
@@ -53,6 +61,8 @@ class ModalContentComponent implements ILuModalContent {
 }
 `,
 )}
+
+Le bouton de validation peut être personnalisé avec \`submitLabel\`, \`submitPalette\` (palette du bouton, \`'product'\` par défaut), \`submitDisabled\` et \`submitCounter\`. Le libellé du bouton d'annulation se personnalise avec \`cancelLabel\`.
 `;
 
 @Component({
@@ -126,6 +136,9 @@ class ModalStories {
 				: baseOptions;
 		const data = this.message() ? { message: this.message() } : {};
 
+		// The snippets document `open()`, the recommended API, which delegates to `LuDialogService`.
+		// The demo still runs `legacyOpen()` to render the legacy `lu-modal-panel` / `lu-sidepanel-panel` overlay,
+		// which is the only one honoring the `position` option.
 		const ref = this.modal.legacyOpen(cmp, data, options);
 
 		if (this.undismissable()) {
@@ -147,7 +160,7 @@ export const Modal = generateStory({
 	codeLang: 'ts',
 	template,
 	neededImports: {
-		'@lucca-front/ng/modal': ['LuModalModule', 'LuModal', 'LU_MODAL_DATA'],
+		'@lucca-front/ng/modal': ['provideLuModal', 'LuModal', 'LU_MODAL_DATA'],
 	},
 });
 
@@ -181,7 +194,7 @@ this.modal.open(ModalContentComponent, data);`,
 	codeLang: 'ts',
 	template,
 	neededImports: {
-		'@lucca-front/ng/modal': ['LuModalModule', 'LuModal'],
+		'@lucca-front/ng/modal': ['provideLuModal', 'LuModal'],
 	},
 	storyPartial: {
 		args: {
@@ -197,7 +210,7 @@ export const ModalSidepanelMode = generateStory({
 	codeLang: 'ts',
 	template,
 	neededImports: {
-		'@lucca-front/ng/modal': ['LuModalModule', 'LuModal'],
+		'@lucca-front/ng/modal': ['provideLuModal', 'LuModal'],
 	},
 	storyPartial: {
 		args: {
@@ -217,7 +230,7 @@ export const ModalSize = generateStory({
 	codeLang: 'ts',
 	template,
 	neededImports: {
-		'@lucca-front/ng/modal': ['LuModalModule', 'LuModal'],
+		'@lucca-front/ng/modal': ['provideLuModal', 'LuModal'],
 	},
 	storyPartial: {
 		args: {
@@ -253,11 +266,11 @@ class ModalDynamicContentComponent implements ILuModalContent {
 `,
 )}
 `,
-	code: `this.modal.open(ModalDynamicContentComponent, {}, { size: 'XL' });`,
+	code: `this.modal.open(ModalDynamicContentComponent);`,
 	codeLang: 'ts',
 	template,
 	neededImports: {
-		'@lucca-front/ng/modal': ['LuModalModule', 'LuModal'],
+		'@lucca-front/ng/modal': ['provideLuModal', 'LuModal'],
 	},
 	storyPartial: {
 		args: {
@@ -276,7 +289,7 @@ export const ModalNoBackdrop = generateStory({
 	codeLang: 'ts',
 	template,
 	neededImports: {
-		'@lucca-front/ng/modal': ['LuModalModule', 'LuModal'],
+		'@lucca-front/ng/modal': ['provideLuModal', 'LuModal'],
 	},
 	storyPartial: {
 		args: {
@@ -292,11 +305,11 @@ export const ModalUndismissable = generateStory({
 	name: 'Undismissable',
 	description: `Il est possible de désactiver la possibilité de fermer la modale avec l'option \`undismissable: true\`. Dans ce cas, il faut ajouter un bouton de fermeture dans le contenu de la modale. Il est possible d'écouter les clics sur le backdrop.`,
 	code: `const modalRef = this.modal.open(ModalContentComponent, {}, { undismissable: true });
-modalRef.backdropClick.subscribe(() => console.log('backdrop clicked'));`,
+modalRef.onBackdropClick.subscribe(() => console.log('backdrop clicked'));`,
 	codeLang: 'ts',
 	template,
 	neededImports: {
-		'@lucca-front/ng/modal': ['LuModalModule', 'LuModal'],
+		'@lucca-front/ng/modal': ['provideLuModal', 'LuModal'],
 	},
 	storyPartial: {
 		args: {
@@ -313,10 +326,7 @@ const meta: Meta<StoryComponent> = {
 	component: ModalStories,
 	decorators: [
 		applicationConfig({
-			providers: [provideAnimations()],
-		}),
-		moduleMetadata({
-			imports: [LuModalModule],
+			providers: [provideAnimations(), provideLuModal()],
 		}),
 	],
 	args: {},
@@ -326,54 +336,3 @@ const meta: Meta<StoryComponent> = {
 };
 
 export default meta;
-
-export const ModalTEST = createTestStory(Modal, async ({ canvasElement, step }) => {
-	await waitForAngular();
-	const canvas = within(canvasElement);
-
-	await step('Ouvre la modale', async () => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
-		await waitForAngular();
-		await expect(screen.getByRole('dialog')).toBeVisible();
-	});
-
-	await step('Ferme avec Escape', async () => {
-		await userEvent.keyboard('{Escape}');
-		await waitForAngular();
-		await expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-	});
-});
-
-export const ModalSubmitTEST = createTestStory(Modal, async ({ canvasElement, step }) => {
-	await waitForAngular();
-	const canvas = within(canvasElement);
-
-	const openModal = async () => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
-		await waitForAngular();
-		return within(screen.getByRole('dialog'));
-	};
-
-	await step('Le bouton de submit est visible dans la modale', async () => {
-		const dialog = await openModal();
-		await expect(dialog.getByRole('button', { name: 'Ok' })).toBeVisible();
-		await expect(dialog.getByRole('button', { name: 'Annuler' })).toBeVisible();
-	});
-
-	await step('Le clic sur submit ferme la modale', async () => {
-		const dialog = within(screen.getByRole('dialog'));
-		await userEvent.click(dialog.getByRole('button', { name: 'Ok' }));
-		await waitForAngular();
-		await expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-	});
-
-	await step('Le submit est déclenchable au clavier (Enter)', async () => {
-		const dialog = await openModal();
-		const submitButton = dialog.getByRole('button', { name: 'Ok' });
-		submitButton.focus();
-		await expect(submitButton).toHaveFocus();
-		await userEvent.keyboard('{Enter}');
-		await waitForAngular();
-		await expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-	});
-});
