@@ -116,9 +116,12 @@ const row = page.getByRole('row').filter({ hasText: 'Lucca Paris' });
 const owner = LuSimpleSelectHarness.byTestId(row, 'owner-select');
 ```
 
-Labels are matched the Playwright way — case-insensitive, whitespace-trimmed, as a substring —
+The label of a form field is matched the way `getByLabel` does — case-insensitive, as a substring —
 because several Lucca selects fold their current value into the accessible name of their control.
-A `RegExp` is accepted anywhere a label is, for the cases where a substring matches too much.
+
+Options and values are matched on their whole text, case-sensitive, surrounding whitespace ignored —
+the way `exact: true` does: `option('Paris')` never reaches `Paris Nord`. A `RegExp` is accepted
+anywhere a label is, and is tested as it is: `option(/^Paris/)` reaches both.
 
 `byTestId` wants the `data-testid` on the component element itself (`<lu-simple-select data-testid="…">`);
 it fails loudly when the attribute sits on a wrapper, which is what `from()` is for.

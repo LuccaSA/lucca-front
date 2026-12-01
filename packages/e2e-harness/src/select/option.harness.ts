@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { LuHarness } from '../core/harness.js';
-import type { LuHarnessText } from '../core/scope.js';
+import { exactText, matchesExactText, type LuHarnessText } from '../core/scope.js';
 
 /** Both roles an option takes, and the state that tells the ones holding the value. */
 const OPTION_SELECTOR = '[role="option"], [role="treeitem"]';
@@ -54,7 +54,7 @@ export async function readOptionLabel(option: Locator): Promise<string> {
  * children.
  */
 export function locateOptions(scope: Locator, label?: LuHarnessText): Locator {
-	const value = scope.page().locator(VALUE_SELECTOR, label === undefined ? {} : { hasText: label });
+	const value = scope.page().locator(VALUE_SELECTOR, label === undefined ? {} : { hasText: exactText(label) });
 	return scope.locator(OPTION_SELECTOR).filter({ has: value });
 }
 
@@ -69,14 +69,11 @@ export function locateSelectedOptions(scope: Locator): Locator {
 }
 
 /**
- * Whether a label is the one a harness was asked for, the way Playwright matches text: a string
- * is trimmed, lowercased and looked for anywhere in the label, a regular expression is tested.
+ * Whether an option label is the one a harness was asked for: a string on the whole label, a
+ * regular expression as it is — the same rule `locateOptions` finds options by.
  */
 export function matchesLabel(label: string, matcher: LuHarnessText): boolean {
-	if (typeof matcher === 'string') {
-		return label.toLowerCase().includes(matcher.trim().toLowerCase());
-	}
-	return matcher.test(label);
+	return matchesExactText(label, matcher);
 }
 
 /** The value of each of the given options, in display order. */

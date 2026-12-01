@@ -71,9 +71,10 @@ const dialog = page.getByRole('dialog');
 const country = LuSimpleSelectHarness.byLabel(dialog, 'Pays');
 ```
 
-Labels are matched the Playwright way — case-insensitive, trimmed, as a substring — because
-several of our selects fold their current value into the accessible name of their control. A
-`RegExp` works anywhere a label is expected.
+The label of a form field is matched as a substring, case-insensitive, because several of our
+selects fold their current value into the accessible name of their control. Options and values
+are matched on their whole text, case-sensitive: `option('Paris')` never reaches `Paris Nord`. A
+`RegExp` works anywhere a label is expected, and is tested as it is.
 
 ## Simple select
 

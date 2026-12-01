@@ -11,6 +11,9 @@ const HOST_SELECTOR = 'lu-simple-select';
  */
 const VALUE_SELECTOR = '.simpleSelect-field-value';
 
+/** The control of the field: an input in a dropdown, a button in bottom-sheet mode. */
+const CONTROL_SELECTOR = '.simpleSelect-field-input';
+
 const CLEAR_SELECTOR = '.simpleSelect-field-clear';
 
 /** A `lu-simple-select`: one value picked out of a panel of options. */
@@ -59,6 +62,10 @@ export class LuSimpleSelectHarness extends LuSelectHarness {
 		const panel = this.panel();
 		await panel.option(label).click();
 		await panel.waitForClosed();
+	}
+
+	protected override control(): Locator {
+		return this.host.locator(CONTROL_SELECTOR);
 	}
 
 	protected override clearButton(): Locator {

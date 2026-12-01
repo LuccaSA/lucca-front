@@ -123,6 +123,20 @@ test.describe('LuMultiSelectHarness', () => {
 		await expect.poll(() => select.selectedLabels()).toEqual(['Asperge']);
 	});
 
+	test('matches an option on its whole text, not on part of it', async ({ page }) => {
+		await openStory(page, MULTI_SELECT_FIELD_STORY);
+		const select = LuMultiSelectHarness.byLabel(page, 'Label');
+
+		await select.open();
+		const panel = select.panel();
+
+		// Four legumes start with `Chou`: none of them is `Chou`.
+		await expect(panel.option('Chou').locator).toHaveCount(0);
+		await expect(panel.option('chou fleur').locator).toHaveCount(0);
+		await expect(panel.option(' Chou fleur ').locator).toHaveCount(1);
+		await expect(panel.option(/^Chou/).locator).toHaveCount(4);
+	});
+
 	test('reports which options hold the current value', async ({ page }) => {
 		await openStory(page, MULTI_SELECT_DISABLED_OPTIONS_STORY);
 		const select = LuMultiSelectHarness.from(page.locator('lu-multi-select'));

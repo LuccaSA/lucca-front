@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import type { LuHarnessScope, LuHarnessText } from '../core/scope.js';
+import { exactText, type LuHarnessScope, type LuHarnessText } from '../core/scope.js';
 import { locateByLabel, locateByTestId } from '../select/locate.js';
 import { locateOptionValues, locateSelectedOptions, matchesLabel } from '../select/option.harness.js';
 import { LuSelectHarness } from '../select/select.harness.js';
@@ -21,6 +21,12 @@ const OVERFLOW_CHIP_SELECTOR = `${VALUE_CHIP_SELECTOR}:not(:has(${VALUE_CHIP_LAB
 
 /** The button each chip carries to drop its own value. */
 const CHIP_REMOVE_SELECTOR = '.chip-kill';
+
+/**
+ * The control of the displayer: an input in a dropdown, a button in bottom-sheet mode. Every
+ * displayer carries it, through `luMultiSelectDisplayerInput`.
+ */
+const CONTROL_SELECTOR = '.multipleSelect-displayer-search';
 
 const CLEAR_SELECTOR = '.multipleSelect-clear';
 
@@ -166,6 +172,10 @@ export class LuMultiSelectHarness extends LuSelectHarness {
 		await this.#selectAllCheckbox().click();
 	}
 
+	protected override control(): Locator {
+		return this.host.locator(CONTROL_SELECTOR);
+	}
+
 	protected override clearButton(): Locator {
 		return this.host.locator(CLEAR_SELECTOR);
 	}
@@ -197,6 +207,6 @@ export class LuMultiSelectHarness extends LuSelectHarness {
 	}
 
 	#valueChip(label: LuHarnessText): Locator {
-		return this.#valueChips().filter({ has: this.page.locator(VALUE_CHIP_LABEL_SELECTOR, { hasText: label }) });
+		return this.#valueChips().filter({ has: this.page.locator(VALUE_CHIP_LABEL_SELECTOR, { hasText: exactText(label) }) });
 	}
 }

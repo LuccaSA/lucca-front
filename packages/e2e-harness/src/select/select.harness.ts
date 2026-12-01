@@ -3,8 +3,8 @@ import { LuHarness } from '../core/harness.js';
 import { readOptionLabel } from './option.harness.js';
 import { LISTBOX_SELECTOR, LuSelectPanelHarness } from './panel.harness.js';
 
-/** The control a select is driven by, whichever displayer renders it. */
-const COMBOBOX_SELECTOR = '[role="combobox"]';
+/** The combobox of a bottom sheet, which takes over the search from the field it covers. */
+const SHEET_SEARCH_SELECTOR = '[role="combobox"]';
 
 /** The CDK overlay the panel is rendered in, at the end of the document. */
 const OVERLAY_PANE_SELECTOR = '.cdk-overlay-pane';
@@ -16,26 +16,35 @@ const OVERLAY_PANE_SELECTOR = '.cdk-overlay-pane';
 const ADD_OPTION_SELECTOR = '[id="picker-content-add"]';
 
 /**
- * What every Lucca select shares, whether it holds one value or several: a combobox to drive it
+ * What every Lucca select shares, whether it holds one value or several: a control to drive it
  * and a panel of options rendered in an overlay.
+ *
+ * Every method answers the same way in both of the modes a select can render in:
+ * - by default, the control is a combobox the user types the search into, and the panel opens
+ *   as a dropdown under it;
+ * - below the S breakpoint, given `SELECT_RESPONSIVE_DIALOG`, the control is a button that opens
+ *   the panel as a bottom sheet, which carries a combobox of its own for the search.
  */
 export abstract class LuSelectHarness extends LuHarness {
 	/** Whether the select refuses interaction. */
 	async isDisabled(): Promise<boolean> {
-		return this.combobox().isDisabled();
+		return this.control().isDisabled();
 	}
 
 	/** Whether the panel is currently open. */
 	async isOpen(): Promise<boolean> {
-		return (await this.combobox().getAttribute('aria-expanded')) === 'true';
+		return (await this.control().getAttribute('aria-expanded')) === 'true';
 	}
 
 	/**
 	 * Whether typing in the select filters its options. A select is searchable when its consumer
 	 * listens to `clueChange`, not through an input of its own.
+	 *
+	 * In bottom-sheet mode the search lives in the sheet, so this opens the panel to find out.
 	 */
 	async isSearchable(): Promise<boolean> {
-		return !(await this.combobox().evaluate((element: HTMLInputElement) => element.readOnly));
+		const input = await this.#searchInput({ open: true });
+		return !(await input.evaluate((element: HTMLInputElement) => element.readOnly));
 	}
 
 	/** Whether a clear button is offered right now, which needs the select both clearable and filled. */
@@ -64,7 +73,9 @@ export abstract class LuSelectHarness extends LuHarness {
 			return;
 		}
 		const panel = this.panel();
-		await this.combobox().press('Escape');
+		// Pressed where the focus is while the panel is open: the field itself, or the search of the
+		// sheet, whose focus trap would pull the focus back from the field anyway.
+		await (await this.#searchInput()).press('Escape');
 		await panel.waitForClosed();
 	}
 
@@ -86,8 +97,7 @@ export abstract class LuSelectHarness extends LuHarness {
 	 * assertion rather than assuming they are already there.
 	 */
 	async search(clue: string): Promise<void> {
-		await this.open();
-		await this.combobox().fill(clue);
+		await (await this.#searchInput({ open: true })).fill(clue);
 	}
 
 	/** Empties the select through its clear button. */
@@ -125,7 +135,7 @@ export abstract class LuSelectHarness extends LuHarness {
 	 * `Enter` would pick, and the one a screen reader announces.
 	 */
 	async highlightedOptionLabel(): Promise<string | null> {
-		const activeDescendant = await this.combobox().getAttribute('aria-activedescendant');
+		const activeDescendant = await (await this.#searchInput()).getAttribute('aria-activedescendant');
 		if (!activeDescendant) {
 			return null;
 		}
@@ -137,10 +147,35 @@ export abstract class LuSelectHarness extends LuHarness {
 		return this.panel().locator.locator(ADD_OPTION_SELECTOR);
 	}
 
-	/** The control driving the select, which the displayer of a multi select also carries. */
-	protected combobox(): Locator {
-		return this.host.locator(COMBOBOX_SELECTOR);
+	/**
+	 * Whether the select opens its panel as a bottom sheet, which its control announces by popping
+	 * up a dialog rather than a listbox.
+	 */
+	async #isBottomSheet(): Promise<boolean> {
+		return (await this.control().getAttribute('aria-haspopup')) === 'dialog';
 	}
+
+	/**
+	 * The combobox the search is typed into and the keyboard drives the options from: the control
+	 * itself, or in bottom-sheet mode the one the sheet carries — which only exists while the panel
+	 * is open, hence `open`.
+	 */
+	async #searchInput({ open = false } = {}): Promise<Locator> {
+		if (!(await this.#isBottomSheet())) {
+			return this.control();
+		}
+		if (open) {
+			await this.open();
+		}
+		return this.panel().locator.locator(SHEET_SEARCH_SELECTOR);
+	}
+
+	/**
+	 * The control driving the select: a combobox by default, a button in bottom-sheet mode. Its
+	 * role changes with the mode, so it can only be anchored structurally — `aria-expanded`,
+	 * `aria-haspopup` and `disabled` are carried in both.
+	 */
+	protected abstract control(): Locator;
 
 	/**
 	 * The clear button, which each select places in its own displayer. It carries a translated
