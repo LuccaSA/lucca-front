@@ -1,0 +1,59 @@
+@use 'sass:list';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods' as *;
+
+@mixin responsive(
+	$at: 'container',
+	$containerName: 'zone',
+	$narrowBreakpoint: 'XS',
+	$narrowInverted: false,
+	$wideBreakpoint: 'S',
+	$wideInverted: false,
+	$scope: null
+) {
+	$selector: '.pageHeader';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .pageHeader';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .pageHeader';
+	}
+
+	$narrowSide: not $narrowInverted;
+
+	@if list.length($narrowBreakpoint) == 2 {
+		$narrowSide: $narrowInverted;
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	@layer mods {
+		#{$selector} {
+			@if $at == none {
+				@include notNarrow;
+
+				@include notWide;
+			} @else {
+				@include media.query($narrowBreakpoint, $inverted: $narrowSide, $at: $at, $name: $name) {
+					@include narrow;
+				}
+
+				@include media.query($narrowBreakpoint, $inverted: not $narrowSide, $at: $at, $name: $name) {
+					@include notNarrow;
+				}
+
+				@include media.query($wideBreakpoint, $inverted: $wideInverted, $at: $at, $name: $name) {
+					@include wide;
+				}
+
+				@include media.query($wideBreakpoint, $inverted: not $wideInverted, $at: $at, $name: $name) {
+					@include notWide;
+				}
+			}
+		}
+	}
+}

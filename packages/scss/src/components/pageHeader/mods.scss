@@ -39,6 +39,20 @@
 	--components-pageHeader-padding: var(--pr-t-spacings-300) var(--pr-t-spacings-400);
 }
 
+@mixin notWide {
+	--components-pageHeader-padding: revert-layer;
+}
+
+@mixin narrow {
+	--components-pageHeader-content-actions-button-flex: 1;
+	--components-pageHeader-content-actions-search-flexBasis: 100%;
+}
+
+@mixin notNarrow {
+	--components-pageHeader-content-actions-button-flex: revert-layer;
+	--components-pageHeader-content-actions-search-flexBasis: revert-layer;
+}
+
 @mixin withBackButton {
 	.pageHeader-content-title-back {
 		.button {

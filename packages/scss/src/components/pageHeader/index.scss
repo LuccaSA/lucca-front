@@ -28,8 +28,14 @@
 			}
 		}
 
-		@include media.min('S') {
-			@include wide;
+		:where(&) {
+			@include media.max('XS') {
+				@include narrow;
+			}
+
+			@include media.min('S') {
+				@include wide;
+			}
 		}
 
 		&:has(.pageHeader-containerOptional) {

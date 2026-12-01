@@ -12,12 +12,14 @@
 			@include neutral;
 		}
 
-		@include media.max('S') {
-			@include S;
-		}
+		:where(&) {
+			@include media.max('S') {
+				@include S;
+			}
 
-		@include media.max('XS') {
-			@include XS;
+			@include media.max('XS') {
+				@include XS;
+			}
 		}
 	}
 }

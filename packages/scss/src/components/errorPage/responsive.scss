@@ -1,0 +1,64 @@
+@use 'sass:list';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods' as *;
+
+@mixin responsive(
+	$at: 'container',
+	$containerName: 'zone',
+	$compactBreakpoint: 'S',
+	$compactInverted: false,
+	$narrowBreakpoint: 'XXS',
+	$narrowInverted: false,
+	$scope: null
+) {
+	$selector: '.errorPage';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .errorPage';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .errorPage';
+	}
+
+	$compactSide: not $compactInverted;
+
+	@if list.length($compactBreakpoint) == 2 {
+		$compactSide: $compactInverted;
+	}
+
+	$narrowSide: not $narrowInverted;
+
+	@if list.length($narrowBreakpoint) == 2 {
+		$narrowSide: $narrowInverted;
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	@layer mods {
+		#{$selector} {
+			@if $at == none {
+				@include notCompact;
+				@include notNarrow;
+			} @else {
+				@include media.query($compactBreakpoint, $inverted: $compactSide, $at: $at, $name: $name) {
+					@include compact;
+				}
+
+				@include media.query($compactBreakpoint, $inverted: not $compactSide, $at: $at, $name: $name) {
+					@include notCompact;
+				}
+
+				@include media.query($narrowBreakpoint, $inverted: $narrowSide, $at: $at, $name: $name) {
+					@include narrow;
+				}
+
+				@include media.query($narrowBreakpoint, $inverted: not $narrowSide, $at: $at, $name: $name) {
+					@include notNarrow;
+				}
+			}
+		}
+	}
+}

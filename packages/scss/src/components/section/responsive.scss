@@ -1,0 +1,38 @@
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods' as *;
+
+@mixin responsive($at: 'container', $containerName: 'zone', $sBreakpoint: 'S', $xsBreakpoint: 'XS', $scope: null) {
+	$selector: '.section';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .section';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .section';
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	@layer mods {
+		#{$selector} {
+			@if $at == none {
+				@include notS;
+			} @else {
+				@include media.query($xsBreakpoint, $inverted: true, $at: $at, $name: $name) {
+					@include XS;
+				}
+
+				@include media.query(($xsBreakpoint, $sBreakpoint), $at: $at, $name: $name) {
+					@include S;
+				}
+
+				@include media.query($sBreakpoint, $at: $at, $name: $name) {
+					@include notS;
+				}
+			}
+		}
+	}
+}

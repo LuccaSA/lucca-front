@@ -8,12 +8,14 @@
 	}
 
 	@layer mods {
-		@include media.max('S') {
-			@include compact;
-		}
+		:where(&) {
+			@include media.max('S') {
+				@include compact;
+			}
 
-		@include media.max('XXS') {
-			@include narrow;
+			@include media.max('XXS') {
+				@include narrow;
+			}
 		}
 
 		:is(.appLayout, .dialog) & {
