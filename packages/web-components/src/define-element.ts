@@ -1,9 +1,8 @@
 import { ComponentRef, createEnvironmentInjector, EnvironmentInjector, InjectOptions, ProviderToken, reflectComponentType, Type } from '@angular/core';
 import { createCustomElement } from '@angular/elements';
-import { NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
-import { ElementControl } from './element-control';
+import { ElementControl, FormValueControlComponent } from './element-control';
 import { closestComponent, ELEMENT_COMPONENT, ELEMENT_PAGE_CONTENT, ElementComponent, ElementComponentHost, LOGICAL_PARENT } from './element-component';
 
 // Fields of Angular Elements' `NgElementImpl` and `ComponentNgElementStrategy` used below
@@ -81,13 +80,17 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 	const outputs = new Map((reflectComponentType(component)?.outputs ?? []).map(({ propName, templateName }) => [templateName, propName]));
 	const inputs = reflectComponentType(component)?.inputs ?? [];
 	const aliasedInputs = inputs.filter(({ propName, templateName }) => propName !== templateName);
-	const exposesValue = !inputs.some(({ templateName }) => templateName === 'value');
 	const NgElementClass = createCustomElement(component, { injector }) as unknown as typeof HTMLElement;
-	// The accessor Angular Elements defines for a component with its own `value` input (`lu-duration-picker`)
-	const ngValueAccessor = exposesValue ? undefined : Object.getOwnPropertyDescriptor(NgElementClass.prototype, 'value');
+	// Form components have a `value` model, which Angular Elements exposes as a `value` property
+	const isFormComponent = outputs.get('valueChange') === 'value';
+	if (isFormComponent) {
+		// Dispatched by `ElementControl`, even when the page listens before the element is defined
+		outputs.delete('valueChange');
+	}
+	const ngValueAccessor = Object.getOwnPropertyDescriptor(NgElementClass.prototype, 'value');
 
 	class PrismeElement extends NgElementClass implements ElementComponentHost, DetachedElement {
-		readonly #control = new ElementControl(this, exposesValue);
+		readonly #control = new ElementControl(this);
 
 		constructor() {
 			super();
@@ -99,10 +102,7 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			};
 			// Must be set before anything creates the Angular Elements strategy, which reads it once
 			(this as unknown as NgElementInternals).injector = createEnvironmentInjector(
-				[
-					{ provide: NgControl, useValue: this.#control },
-					{ provide: ELEMENT_PAGE_CONTENT, useFactory: () => this.#pageContent ?? [] },
-				],
+				[{ provide: ELEMENT_PAGE_CONTENT, useFactory: () => this.#pageContent ?? [] }],
 				// Only used for lookups, which is all an environment injector needs from its parent
 				parent as unknown as EnvironmentInjector,
 			);
@@ -116,11 +116,6 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 					delete element[templateName];
 					element[propName] = value;
 				}
-			}
-			if (exposesValue && Object.hasOwn(element, 'value')) {
-				const value = element['value'];
-				delete element['value'];
-				this.#control.setValue(value);
 			}
 		}
 
@@ -187,10 +182,10 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			internals.ngElementEventsSubscription = null;
 			this.#listenedOutputs.forEach((name) => this.#subscribeOutput(name));
 
-			const componentInjector = internals.ngElementStrategy.componentRef?.injector;
-			const accessors = componentInjector?.get(NG_VALUE_ACCESSOR, null);
-			if (accessors?.length) {
-				this.#control.connect(accessors[0], (this as unknown as ElementProperties)['value']);
+			const componentRef = internals.ngElementStrategy.componentRef;
+			const componentInjector = componentRef?.injector;
+			if (componentRef && isFormComponent) {
+				this.#control.connect(componentRef as ComponentRef<FormValueControlComponent>);
 				const formField = closestComponent(this, ({ instance }) => instance instanceof FormFieldComponent);
 				this.#control.linkFormField(formField && { element: formField.element, instance: formField.instance as FormFieldComponent });
 			}
@@ -204,7 +199,6 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 
 			const detachedChildren = this.#pageContent.filter((node) => !node.isConnected).flatMap((node) => connectDetachedElements(node, this));
 			// They outlive the template rendering them, not this component, as in Angular
-			const componentRef = internals.ngElementStrategy.componentRef;
 			if (detachedChildren.length && componentRef && !this.#destroyHooks.has(componentRef)) {
 				this.#destroyHooks.add(componentRef);
 				componentRef.onDestroy(() => detachedChildren.forEach((child) => child[DESTROY_DETACHED]()));
@@ -250,19 +244,24 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			return componentRef && { injector: componentRef.injector, instance: componentRef.instance };
 		}
 
+		/**
+		 * The `value` model of a form component is kept by `ElementControl` while the component does not exist
+		 */
 		get value(): unknown {
-			return ngValueAccessor ? (ngValueAccessor.get?.call(this) as unknown) : this.#control.control.value;
+			return isFormComponent ? this.#control.value : (ngValueAccessor?.get?.call(this) as unknown);
 		}
 
 		set value(value: unknown) {
-			if (ngValueAccessor) {
-				// The component's own `value` input, kept in sync with the control
-				ngValueAccessor.set?.call(this, value);
-				this.#control.syncOwnValue(value);
-			} else {
+			ngValueAccessor?.set?.call(this, value);
+			if (isFormComponent) {
 				this.#control.setValue(value);
 			}
 		}
+	}
+
+	if (!ngValueAccessor) {
+		// No `value` input: a plain property, as on any element
+		delete (PrismeElement.prototype as unknown as Partial<ElementProperties>)['value'];
 	}
 
 	for (const { propName, templateName } of aliasedInputs) {
