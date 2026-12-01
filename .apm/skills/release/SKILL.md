@@ -142,7 +142,7 @@ Un fix publié depuis `master` doit redescendre dans chaque branche `release/A.B
 
 ### Branches cibles
 
-Ce sont les entrées de `syncTargets` du contexte : chaque `release/A.B` d'une version supérieure à `X.Y`, pas encore sortie et qui ne contient pas déjà `master`, avec le nom de branche de sync (`branch`) et la sync déjà ouverte (`existingPr`). Si la liste est vide, le dire et aller au rapport final.
+Ce sont les entrées de `syncTargets` : chaque `release/A.B` d'une version supérieure à `X.Y`, pas encore sortie et qui ne contient pas déjà `master`, avec le nom de branche de sync (`branch`) et la sync déjà ouverte (`existingPr`). Le `syncTargets` de l'étape 0 est périmé dès que la PR de l'étape 2 est mergée dans `master` : une branche qui contenait `master` ne le contient plus. Une fois cette PR mergée, relancer `node scripts/release/context.mjs X.Y.Z` (il refait le `git fetch`) et lire le nouveau `syncTargets`. Si la liste est vide, le dire et aller au rapport final.
 
 ### Une PR par branche cible
 
