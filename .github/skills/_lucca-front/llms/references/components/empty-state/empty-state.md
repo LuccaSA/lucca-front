@@ -39,8 +39,8 @@ import { EmptyStatePageIllustration, EmptyStatePageComponent } from '@lucca-fron
 | `description` | `description` | `PortalContent` | — | — | — | Texte affiché sous le titre. Contenu riche : directive luEmptyStateDescription (l’input prévaut). |
 | `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | Définit le niveau sémantique du titre. |
 | `headingStyle` | `headingStyle` | `unknown` | `null` | — | `luNullableNumberAttribute` | Niveau du titre (style). |
-| `hx` | `hx` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead [Déprécié] Utiliser headingLevel. |
-| `hxStyle` | `hxStyle` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingStyle` instead [Déprécié] Utiliser headingStyle. |
+| `hx` | `hx` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead  |
+| `hxStyle` | `hxStyle` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingStyle` instead  |
 
 ## Related files
 
@@ -50,7 +50,7 @@ import { EmptyStatePageIllustration, EmptyStatePageComponent } from '@lucca-fron
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

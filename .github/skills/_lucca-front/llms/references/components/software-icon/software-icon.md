@@ -9,6 +9,7 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.1.3
   - 22.1.2
   - 22.0.0
   - Notes de release (ZeroHeight)
@@ -35,13 +36,7 @@ import { SoftwareIconComponent } from '@lucca-front/ng/software-icon';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `icon` | `icon` | `// Time and Activities
-	'absences' \| 'timesheet' \| 'office' \| 'projects' \| 'shifts' \| // Talent Management
-	'performance' \| 'engagement' \| 'training' \| 'recruitment' \| 'mood' \| // Employee Administration
-	'analytics' \| 'employee-administration' \| 'shared-documents' \| 'faces' \| // Spend Management
-	'business-expenses' \| 'invoices' \| 'payment-methods' \| 'accounting-assistant' \| 'certified-einvoicing-platform' \| 'business-trips' \| // Compensation and Benefits
-	'compensation' \| 'payslip' \| 'benefits' \| 'payroll-assistant' \| // Lucca
-	'cloud-control' \| 'ask-lucca' \| 'ask-salesforce' \| 'calendar' \| 'administration' \| 'client-center' \| 'sandbox' \| 'store' \| 'integrations' \| 'lucca'` | — | ✅ | — | Modifie l’icône produit. |
+| `icon` | `icon` | `SoftwareIcon \| SoftwareIconModuleId` | — | ✅ | — | Modifie l’icône produit. |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Marque le produit comme inactif. |
 | `withTooltip` | `withTooltip` | `boolean` | `false` | — | `luBooleanAttribute` | Ajoute une info-bulle qui reprend l’alternative textuelle de l’icône. (Ce paramètre est automatiquement activé quand l’i… |
 | `iconAlt` | `iconAlt` | `string` | `''` | — | — | Texte alternatif de l’illustration restitué par les lecteurs d’écran. |
@@ -61,7 +56,17 @@ import { SoftwareIconComponent } from '@lucca-front/ng/software-icon';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.1.3
+
+~ `icon` : // Time and Activities
+	'absences' | 'timesheet' | 'office' | 'projects' | 'shifts' | // Talent Management
+	'performance' | 'engagement' | 'training' | 'recruitment' | 'mood' | // Employee Administration
+	'analytics' | 'employee-administration' | 'shared-documents' | 'faces' | // Spend Management
+	'business-expenses' | 'invoices' | 'payment-methods' | 'accounting-assistant' | 'certified-einvoicing-platform' | 'business-trips' | // Compensation and Benefits
+	'compensation' | 'payslip' | 'benefits' | 'payroll-assistant' | // Lucca
+	'cloud-control' | 'ask-lucca' | 'ask-salesforce' | 'calendar' | 'administration' | 'client-center' | 'sandbox' | 'store' | 'integrations' | 'lucca' → SoftwareIcon | SoftwareIconModuleId
 
 ### 22.1.2
 
@@ -85,6 +90,12 @@ import { SoftwareIconComponent } from '@lucca-front/ng/software-icon';
 ~ `withTooltip` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Added
+
+- `integrations` and `business-trips` values for the `icon` input.
 
 #### 22.0.0
 

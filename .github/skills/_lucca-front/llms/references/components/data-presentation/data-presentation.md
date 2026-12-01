@@ -23,7 +23,7 @@ import { DataPresentationComponent } from '@lucca-front/ng/form-field';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `label` | `label` | `PortalContent` | — | ✅ | — | Libellé de la donnée. La valeur correspond au contenu projeté. [PortalContent] |
-| `noValue` | `noValue` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche un tiret lorsqu’aucune valeur n’est renseignée. |
+| `noValue` | `noValue` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche un tiret lorsqu’aucune valeur n’est renseignée, accompagné d’un texte masqué pour les lecteurs d’écran. |
 | `size` | `size` | `'S' \| null` | `null` | — | — | Taille du composant. |
 
 ### Injection tokens
@@ -41,7 +41,7 @@ import { DataPresentationComponent } from '@lucca-front/ng/form-field';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

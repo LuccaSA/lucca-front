@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- The text field keeps its style outside a `lu-form-field` (in a filter pill, for instance).
+
 ### 22.1.1
 
 #### Fixed

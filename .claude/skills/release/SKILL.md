@@ -1,6 +1,6 @@
 ---
 name: release
-description: 'Prépare la sortie d’une version Lucca Front (`/release 22.1`, `/release 22.0.6`) : changelog GitHub, CHANGELOG.md des composants, contenu ZeroHeight de la skill lucca-front, PR de sync vers les releases en cours pour un patch et, pour une mineure ou une majeure, PR release → master, utilitaire highlight-prisme et propositions de migrations.'
+description: 'Prépare la sortie d’une version Lucca Front (`/release 22.1`, `/release 22.0.6`) : changelog GitHub, CHANGELOG.md des composants, contenu ZeroHeight de la skill lucca-front, PR de sync vers les releases en cours pour un patch et, pour une mineure ou une majeure, PR release → master, utilitaire highlight-prisme, glossaire des inputs et propositions de migrations.'
 argument-hint: '<version> (ex. 22.1, 23.0, 22.0.6)'
 disable-model-invocation: true
 ---
@@ -276,7 +276,7 @@ Croiser avec les entrées `New component` et `💀 Deprecated` du changelog de l
 - **Composant déprécié** : le retirer de ses blocs et l'ajouter à `DEPRECATED COMPONENTS`.
 - **Composant supprimé** : le retirer partout, `DEPRECATED COMPONENTS` compris.
 
-Lancer `npx stylelint packages/scss/src/commons/utils/highlight-prisme.scss`. S'il n'y a rien à changer, le dire et passer à l'étape 5.
+Lancer `npx stylelint packages/scss/src/commons/utils/highlight-prisme.scss`. S'il n'y a rien à changer, le dire et passer à l'étape 4 bis.
 
 ### PR
 
@@ -288,6 +288,42 @@ Même déroulé que l'étape 2, sur une branche dédiée partant de `origin/rele
 
 ---
 
+## Étape 4 bis — Glossaire des inputs (mineure / majeure)
+
+Fichier : `docs/property-names.md`. Il doit être mis à jour dans la PR qui introduit un input, et cette étape sert de filet de rattrapage. C'est aussi le dernier moment où renommer un input ne coûte rien : ceux ajoutés pendant le cycle ne sont pas encore publiés. Après le tag, un renommage demande une dépréciation.
+
+### Détecter les inputs ajoutés depuis `PREV_TAG`
+
+```bash
+bash .claude/skills/release/scripts/new-inputs.sh <PREV_TAG> origin/release/X.Y
+```
+
+Le script liste `nom<TAB>fichier` pour chaque `input()` / `model()`, typé ou non, absent du même fichier à `PREV_TAG`. Un `@Input()` de même nom à `PREV_TAG` compte comme déjà présent : une conversion décorateur → signal garde le binding déjà publié, ce n'est pas un nouvel input. Le script ne lit pas les `alias:` : pour ceux-là, c'est l'alias qui fait foi, et un alias qui reprend un `@Input()` existant n'est pas nouveau. Un input simplement déplacé dans un autre fichier ressort comme nouveau : l'écarter. Écarter aussi `intl`, l'override de traductions commun à tous les composants.
+
+### Croiser avec le glossaire
+
+Pour chaque input :
+
+1. **Nom à éviter.** Le nom figure dans la colonne « Avoid » d'un concept et l'input porte bien ce concept (ex. `open` pour un état déplié → `expanded`). Proposer de le renommer avant le tag, sans rien renommer sans accord. Un nom de la colonne « Avoid » reste valable pour un autre concept (`level` sur `lu-priority-level`).
+2. **Concept partagé absent.** Le concept est transverse (même nom sur plusieurs composants, ou concept visiblement réutilisable) et le glossaire ne l'a pas : proposer une ligne avec le type, la description et les noms à éviter. Les inputs propres à un composant (`minimumFractionDigits`) restent hors du glossaire.
+3. **Même nom, autre contrat.** Le nom est dans le glossaire, mais avec un type différent (ex. `headingLevel` typé en string) : proposer d'aligner le type, ou d'ajouter l'écart à « Known deviations ».
+
+Revérifier ensuite chaque ligne de « Known deviations » sur `origin/release/X.Y`. Si le bon nom existe désormais sur le composant (l'ancien étant déprécié), l'écart est résolu : retirer le composant de la ligne, et retirer la ligne quand elle n'en cite plus aucun.
+
+### PR
+
+Montrer les propositions sous forme de tableau (input, composant, cas 1/2/3 ou écart résolu, proposition) et demander lesquelles appliquer. Les renommages touchent du code : chacun a sa propre PR `refactor(<scope>)` sur `release/X.Y`, à ouvrir seulement si l'utilisateur le demande.
+
+Les modifications du glossaire suivent le même déroulé que l'étape 2, sur une branche dédiée partant de `origin/release/X.Y` :
+
+- branche `docs/property-names-X.Y`
+- titre `docs: update the input names directory for X.Y`
+- base `release/X.Y`, milestone `X.Y`, labels `:book: Documentation changes` et `🤖 Produced by AI`.
+
+S'il n'y a rien à changer, le dire et passer à l'étape 5.
+
+---
+
 ## Étape 5 — Proposer les migrations (mineure / majeure)
 
 Analyse et proposition seulement : **ne rien implémenter sans accord explicite.**
@@ -295,14 +331,15 @@ Analyse et proposition seulement : **ne rien implémenter sans accord explicite.
 ### Recenser
 
 1. Les entrées `✅ Actions required to update`, `💥` et `💀 Deprecated` du changelog de l'étape 1. Ouvrir chaque PR concernée (`gh pr view <N> --json body,files`) pour connaître l'avant/après exact.
-2. Ce qui existe déjà : `packages/ng/schematics/collection.json`, la section `🤖 Schematics` du changelog, et pour une majeure le skill `lucca-front-migrate-<X-1 → X>` s'il a été amorcé (`.claude/skills/lucca-front-migrate-*`).
+2. Ce qui existe déjà : `packages/ng/schematics/collection.json`, la section `🤖 Schematics` du changelog, et pour une majeure le skill `lucca-front-migrate-<X-1 → X>` s'il a été amorcé (`.github/skills/lucca-front-migrate-*`).
+3. La table des schematics publiée sur zeroheight (`docs/schematics.md`) : `npm run schematics:doc -- --check` sur la branche de release. Le hook pre-commit la régénère à chaque modification de `collection.json` et après chaque nouveau tag, mais laisse passer un schematic sans `documentation`. Si `--check` en signale : rédiger pour chacun, dans `collection.json`, `"documentation": { "description": "…" }` en français, sur le modèle des descriptions existantes (à partir de sa `description` anglaise et de sa PR), ou `"documentation": false` s'il ne doit pas être publié, puis `npm run schematics:doc`. Cette mise à jour part avec la PR du contenu ZeroHeight de l'étape 2. Lister au rapport final les lignes « Prochaine version » : elles prendront le numéro de la version livrée au premier commit qui suit le tag, puis apparaîtront sur zeroheight (synchronisé depuis `master`).
 
 ### Classer chaque changement
 
 | Proposition | Quand |
 |---|---|
 | **Schematic** | Transformation mécanique et sans ambiguïté : renommage de classe, de variable CSS, de token, d'input ou de sélecteur, suppression d'un import, remplacement de valeur. Tout ce qu'un `replace` ou un parcours d'AST couvre sans connaître l'intention. S'inspirer des schematics existants (`palettes`, `tokens-*`, `deprecated-resolver`). |
-| **Section du skill de migration** | Changement contextuel : restructuration de template, choix entre plusieurs alternatives, nullabilité à gérer, comportement modifié, résiduel d'un schematic. Pour une majeure, c'est une référence de `lucca-front-migrate-X` (modèle : `lucca-front-migrate-22`, un fichier `references/<Sujet>.md` par refacto). |
+| **Section du skill de migration** | Changement contextuel : restructuration de template, choix entre plusieurs alternatives, nullabilité à gérer, comportement modifié, résiduel d'un schematic. Pour une majeure, c'est une référence de `lucca-front-migrate-X` (modèle : `lucca-front-migrate-22`, un fichier `references/<Sujet>.md` par refacto). Un nouveau `lucca-front-migrate-X` se crée sous `.github/skills/`, avec un `apm.yml` (`name`, `version`, `description`) et une ligne dans `.github/skills/README.md`, que le job CI `APM audit` exige. |
 | **Rien** | La ligne du changelog suffit (ex. montée de peer dependency), ou le changement est déjà couvert. |
 
 Une dépréciation d'une mineure n'appelle pas forcément de migration immédiate : proposer le schematic seulement s'il est simple, sinon noter qu'il faudra le prévoir avant la majeure qui supprimera l'API.
@@ -322,8 +359,8 @@ Une fois le choix fait, lancer le skill `generate-migration-skill` pour la versi
 Court, dans cet ordre :
 
 1. Le changelog GitHub en bloc markdown à copier-coller (étape 1), avec le compte de PRs et les PRs encore ouvertes.
-2. Les liens des PR ouvertes ou existantes : changelog des composants et contenu ZeroHeight, sync vers les releases en cours, release → master, highlight-prisme.
+2. Les liens des PR ouvertes ou existantes : changelog des composants et contenu ZeroHeight, sync vers les releases en cours, release → master, highlight-prisme, glossaire des inputs.
 3. Les écarts relevés : composants sans CHANGELOG.md, divergences changelog GitHub / CHANGELOG des composants, étapes sautées et pourquoi.
-4. Mineure / majeure : le tableau des migrations proposées, en attente de décision.
+4. Mineure / majeure : le tableau des migrations proposées et les renommages d'inputs proposés avant le tag (étape 4 bis), en attente de décision, puis les nouveaux schematics de la version (`docs/schematics.md`), ou l'échec de `schematics:doc -- --check`.
 5. Le rafraîchissement ZeroHeight de la skill : l'option utilisée (`--zh-latest` ou `--zh-id`), les pages modifiées, ou pourquoi il a été sauté. Le tag coupé après le merge de la PR est celui dont le package npm livre ce contenu.
 6. Mineure / majeure : la mineure déclarée pour la documentation LLM (`--minor X.Y`, étape 2), ou pourquoi elle ne l'a pas été. Sans elle, le package `.0` livre une documentation nommée d'après la mineure précédente (cf. `scripts/generate-skills/README.md`, « Une documentation qui suit le code »).
