@@ -31,6 +31,8 @@
  *                        without --ref)
  *   --minor <M.m>        With --ref: the minor the branch prepares, before its `.0` tag exists. Kept in the
  *                        committed manifest, so later runs keep it until the tag catches up.
+ *   --last-tag <vM.m.p>  With --ref: the last published tag the skill documents. Kept in the committed
+ *                        manifest, so a new tag changes nothing until a release PR moves it.
  *   --ref <git ref>      Read the code and stories from this ref (HEAD, or a tree from `git write-tree`)
  *                        instead of the minor's tag. The skill keeps the name, links and changelogs of
  *                        the last published tag the ref contains, and builds its Storybook index locally.
@@ -132,6 +134,7 @@ const flags = {
 	storybookIndex: getFlag('storybook-index'),
 	ref: getFlag('ref'),
 	minor: getFlag('minor'),
+	lastTag: getFlag('last-tag'),
 	// ZeroHeight release-ID guard: supply IDs / assert "latest" non-interactively (CI).
 	zhIds: Object.fromEntries(
 		getFlags('zh-id')
@@ -144,9 +147,11 @@ const flags = {
 
 /** With --ref: the minor the branch prepares (`--minor`, or the committed manifest's), if newer than its last tag. */
 let preparedMinor: string | null = null;
+/** With --ref: the last published tag the skill documents (`--last-tag`, or the committed manifest's). */
+let pinnedTag: string | null = null;
 
 function resolveTarget(minor: string): MinorResolution {
-	return flags.ref ? resolveSourceVersion(flags.ref, preparedMinor) : resolveMinorVersion(minor);
+	return flags.ref ? resolveSourceVersion(flags.ref, preparedMinor, pinnedTag) : resolveMinorVersion(minor);
 }
 
 /** Builds the Storybook index of a git tree into a temp file, removed when the run exits. */
@@ -355,15 +360,21 @@ async function main(): Promise<void> {
 		console.error(`❌ --minor ${flags.minor} : attendu une mineure « M.m » (ex : 22.2).`);
 		process.exit(1);
 	}
-	if (flags.minor && !flags.ref) {
-		console.error('❌ --minor déclare la mineure que prépare une branche qui suit le code : il exige --ref.');
+	if (flags.lastTag && !/^v\d+\.\d+\.\d+$/.test(flags.lastTag)) {
+		console.error(`❌ --last-tag ${flags.lastTag} : attendu un tag publié « vM.m.p » (ex : v22.1.3).`);
+		process.exit(1);
+	}
+	if ((flags.minor || flags.lastTag) && !flags.ref) {
+		console.error('❌ --minor et --last-tag décrivent une branche qui suit le code : ils exigent --ref.');
 		process.exit(1);
 	}
 	if (flags.ref) {
 		let resolved: MinorResolution;
-		preparedMinor = flags.minor ?? readSkillManifest(config.output.skillsDir)?.minor ?? null;
+		const manifest = readSkillManifest(config.output.skillsDir);
+		preparedMinor = flags.minor ?? manifest?.minor ?? null;
+		pinnedTag = flags.lastTag ?? manifest?.lastTag ?? null;
 		try {
-			resolved = resolveSourceVersion(flags.ref, preparedMinor);
+			resolved = resolveSourceVersion(flags.ref, preparedMinor, pinnedTag);
 		} catch (err: any) {
 			console.error(`❌ ${err.message}`);
 			process.exit(1);
