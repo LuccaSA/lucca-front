@@ -9,7 +9,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b69b0fa1cd3ecd28dbd5c0b54313c925e6c4e15b097d0481d1d065e287d58eb9
+  content_hash: sha256:b3b59662b0fdab97f1eb546c42a69518597d895229d346f283d6efc32b124f60
 - kind: project-relative
   target: claude
   value: .claude/skills/analyze-bug-report
@@ -378,7 +378,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:e8bba88c7078d78cc394f0ac68fd67341cc338588f220205eb5eacda043ddc28
+  content_hash: sha256:c2e6d5f8d1e1b63d8fab016d8d78d758988e1579aac0ec0aa59ab9979c8ba544
 - kind: project-relative
   target: claude
   value: .claude/skills/release/scripts/new-inputs.sh
@@ -423,7 +423,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:058ac806f85d1a20f09fd542c5c038c42de5258993f90d540e672526763461a0
+  content_hash: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
 - kind: project-relative
   target: claude
   value: .claude/skills/update-deprecated-doc/scripts/components.mjs
@@ -828,7 +828,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:e8bba88c7078d78cc394f0ac68fd67341cc338588f220205eb5eacda043ddc28
+  content_hash: sha256:c2e6d5f8d1e1b63d8fab016d8d78d758988e1579aac0ec0aa59ab9979c8ba544
 - kind: project-relative
   target: copilot
   value: .agents/skills/release/scripts/new-inputs.sh
@@ -873,7 +873,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:058ac806f85d1a20f09fd542c5c038c42de5258993f90d540e672526763461a0
+  content_hash: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
 - kind: project-relative
   target: copilot
   value: .agents/skills/update-deprecated-doc/scripts/components.mjs
@@ -918,7 +918,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f2e4f1daf0d679f5819229ed1d02fcb3bb32da3de23d16909fca6e4449e2e2a4
+  content_hash: sha256:030a593c4b186b65d6ad89b7ffd68c8ad6fde3e520049549090b7c3e4298a14d
 local_deployed_files:
 - .agents/skills/analyze-bug-report
 - .agents/skills/analyze-bug-report/SKILL.md
@@ -1050,15 +1050,15 @@ local_deployed_file_hashes:
   .agents/skills/recette-pr-fix/scripts/lib/storybook.mjs: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
   .agents/skills/recette-pr-fix/scripts/prove.mjs: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
   .agents/skills/recette-pr-fix/scripts/regression-check.mjs: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
-  .agents/skills/release/SKILL.md: sha256:e8bba88c7078d78cc394f0ac68fd67341cc338588f220205eb5eacda043ddc28
+  .agents/skills/release/SKILL.md: sha256:c2e6d5f8d1e1b63d8fab016d8d78d758988e1579aac0ec0aa59ab9979c8ba544
   .agents/skills/release/scripts/new-inputs.sh: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
   .agents/skills/update-components-changelog/SKILL.md: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
-  .agents/skills/update-deprecated-doc/SKILL.md: sha256:058ac806f85d1a20f09fd542c5c038c42de5258993f90d540e672526763461a0
+  .agents/skills/update-deprecated-doc/SKILL.md: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
   .agents/skills/update-deprecated-doc/scripts/components.mjs: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
   .agents/skills/update-deprecated-doc/scripts/generate.mjs: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
   .agents/skills/update-deprecated-doc/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
   .agents/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
-  .claude/rules/scss.md: sha256:b69b0fa1cd3ecd28dbd5c0b54313c925e6c4e15b097d0481d1d065e287d58eb9
+  .claude/rules/scss.md: sha256:b3b59662b0fdab97f1eb546c42a69518597d895229d346f283d6efc32b124f60
   .claude/skills/analyze-bug-report/SKILL.md: sha256:aa92745b7bd0571db80d452d566d8b7bad670eb7310c9db64e28aad279bd89e8
   .claude/skills/audit-pr/SKILL.md: sha256:3dc1084a667ec4589c61df3c49443f7046210ea733c3bba23538548eb5b5a5e4
   .claude/skills/bump-qa/SKILL.md: sha256:c74b4284c6f6053536f16d487ee664777910823df9ff1372b6ec7afa03b030ce
@@ -1086,12 +1086,12 @@ local_deployed_file_hashes:
   .claude/skills/recette-pr-fix/scripts/lib/storybook.mjs: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
   .claude/skills/recette-pr-fix/scripts/prove.mjs: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
   .claude/skills/recette-pr-fix/scripts/regression-check.mjs: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
-  .claude/skills/release/SKILL.md: sha256:e8bba88c7078d78cc394f0ac68fd67341cc338588f220205eb5eacda043ddc28
+  .claude/skills/release/SKILL.md: sha256:c2e6d5f8d1e1b63d8fab016d8d78d758988e1579aac0ec0aa59ab9979c8ba544
   .claude/skills/release/scripts/new-inputs.sh: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
   .claude/skills/update-components-changelog/SKILL.md: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
-  .claude/skills/update-deprecated-doc/SKILL.md: sha256:058ac806f85d1a20f09fd542c5c038c42de5258993f90d540e672526763461a0
+  .claude/skills/update-deprecated-doc/SKILL.md: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
   .claude/skills/update-deprecated-doc/scripts/components.mjs: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
   .claude/skills/update-deprecated-doc/scripts/generate.mjs: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
   .claude/skills/update-deprecated-doc/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
   .claude/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
-  .github/instructions/scss.instructions.md: sha256:f2e4f1daf0d679f5819229ed1d02fcb3bb32da3de23d16909fca6e4449e2e2a4
+  .github/instructions/scss.instructions.md: sha256:030a593c4b186b65d6ad89b7ffd68c8ad6fde3e520049549090b7c3e4298a14d
