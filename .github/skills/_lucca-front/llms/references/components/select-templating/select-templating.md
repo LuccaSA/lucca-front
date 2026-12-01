@@ -16,6 +16,7 @@
   - Services
 - Related files
 - Changelog
+  - 22.1.0
   - 22.0.0
 
 ## Import
@@ -123,7 +124,11 @@ import { LuCoreSelectTotalCountDirective, LuCoreSelectNoClueDirective, LuDisable
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.0.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.1.0
+
++ token `SELECT_RESPONSIVE_DIALOG` : boolean
 
 ### 22.0.0
 

@@ -47,7 +47,11 @@ import { PLGPushComponent } from '@lucca-front/ng/plg-push';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.0.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.0.5
+
++ token `LU_PLG_PUSH_TRANSLATIONS` : unknown
 
 ### 22.0.0
 

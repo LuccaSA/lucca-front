@@ -24,7 +24,7 @@ import { TableOfContentLinkDirective, TableOfContentComponent } from '@lucca-fro
 
 ## Changelog
 
-_Aucun changement d'API entre v21.4.4 et v22.0.2._
+_Aucun changement d'API entre v21.4.4 et v22.1.3._
 
 ### Notes de release (ZeroHeight)
 

@@ -4,14 +4,6 @@
 > Source : `packages/ng/schematics/collection.json`. Liste cumulative.
 > Guidance prose (étapes manuelles, contexte) : `./documentation/deprecated/deprecated.md`.
 
-## 🆕 Nouveaux codemods depuis v22.0.2
-
-À envisager en montant **vers** cette version :
-
-| Codemod | Commande | Effet |
-|---------|----------|-------|
-| file-upload | `ng generate @lucca-front/ng:file-upload` | Migrate file upload usages: size default, FileEntry rendering and fileEntryDisplayWrapper |
-
 ## Catalogue complet (cumulatif)
 
 | Codemod | Commande | Effet | Introduit |

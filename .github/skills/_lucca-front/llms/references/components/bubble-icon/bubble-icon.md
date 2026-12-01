@@ -1,5 +1,19 @@
 # bubble-icon
 
+**Sommaire**
+
+- Import
+- Basic Usage
+- API Reference
+  - BubbleIconComponent (component)
+  - Injection tokens
+- Type definitions
+- Related files
+- Changelog
+  - 22.1.0
+  - 22.0.0
+  - Notes de release (ZeroHeight)
+
 ## Import
 
 ```typescript
@@ -50,7 +64,12 @@ import { BubbleIconComponent } from '@lucca-front/ng/bubble-icon';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.0.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.1.0
+
+~ `bubbleDirection` : défaut 'random' → inject(LU_BUBBLE_ICON_DEFAULT_DIRECTION)
++ token `LU_BUBBLE_ICON_DEFAULT_DIRECTION` : BubbleIconDirection
 
 ### 22.0.0
 

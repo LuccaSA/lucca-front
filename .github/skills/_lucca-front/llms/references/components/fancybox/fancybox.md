@@ -1,5 +1,17 @@
 # fancybox
 
+**Sommaire**
+
+- Import
+- Basic Usage
+- API Reference
+  - FancyBoxComponent (component)
+- Related files
+- Changelog
+  - 22.1.0
+  - 22.0.0
+  - Notes de release (ZeroHeight)
+
 ## Import
 
 ```typescript
@@ -40,7 +52,18 @@ import { FancyBoxComponent } from '@lucca-front/ng/fancy-box';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.0.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.1.0
+
++ `foregroundStartEnd` : FancyBoxForegroundStartEnd | string | null
++ `foregroundEndStart` : FancyBoxForegroundEndStart | string | null
++ `backgroundEndStart` : FancyBoxBackgroundEndStart | string | null
++ `backgroundStartEnd` : FancyBoxBackgroundStartEnd | string | null
++ `palette` : string
+~ `foreground` : devient déprécié (use `foregroundStartEnd` instead)
+~ `backgroundLeft` : string → FancyBoxBackgroundEndStart | string | null, devient optionnel, défaut ∅ → null, devient déprécié (use `backgroundEndStart` instead)
+~ `backgroundRight` : string → FancyBoxBackgroundStartEnd | string | null, devient optionnel, défaut ∅ → null, devient déprécié (use `backgroundStartEnd` instead)
 
 ### 22.0.0
 

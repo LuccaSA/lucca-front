@@ -12,6 +12,9 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.1.1
+  - 22.1.0
+  - 22.0.5
   - 22.0.0
   - Notes de release (ZeroHeight)
 
@@ -80,7 +83,21 @@ import { ActivityFeedStepComponent, ActivityFeedUpdateItemComponent, ActivityFee
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.0.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.1.1
+
+`ActivityFeedStepComponent` :
+  + `avatarPlaceholder` : boolean
+
+### 22.1.0
+
+`ActivityFeedStepComponent` :
+  + `icon` : LuccaIcon | null
+
+### 22.0.5
+
++ token `LU_ACTIVITY_FEED_TRANSLATIONS` : unknown
 
 ### 22.0.0
 

@@ -17,6 +17,8 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.1.0
+  - 22.0.5
   - 22.0.0
   - Notes de release (ZeroHeight)
 
@@ -148,7 +150,19 @@ import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBod
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.0.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.1.0
+
+`IndexTableRowCellHeaderComponent` :
+  + `sort` : IndexTableSort | null
+  + (output) `sortChange` : IndexTableSort
+  - (model) `sort`
+
+### 22.0.5
+
+`IndexTableRowCellHeaderComponent` :
+  + `sortWithEllipsis` : boolean
 
 ### 22.0.0
 

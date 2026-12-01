@@ -46,7 +46,11 @@ import { MobilePushComponent } from '@lucca-front/ng/mobile-push';
 
 ## Changelog
 
-_Aucun changement d'API entre v21.4.4 et v22.0.2._
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.0.5
+
++ token `LU_MOBILE_PUSH_TRANSLATIONS` : unknown
 
 ### Notes de release (ZeroHeight)
 

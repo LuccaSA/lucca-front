@@ -54,7 +54,22 @@ import { ImpersonationComponent } from '@lucca-front/ng/impersonation';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.0.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.1.1
+
+~ `operationIds` : devient déprécié (use `uniqueOperationIds` instead)
+~ `appInstanceId` : devient déprécié (use `uniqueOperationIds` instead)
+
+### 22.1.0
+
++ `operationIds` : readonly number[] | null
++ `uniqueOperationIds` : readonly number[] | null
++ `appInstanceId` : unknown
+
+### 22.0.5
+
++ token `LU_IMPERSONATION_TRANSLATIONS` : unknown
 
 ### 22.0.0
 

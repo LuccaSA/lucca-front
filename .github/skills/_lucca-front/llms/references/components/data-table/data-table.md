@@ -15,6 +15,9 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.1.0
+  - 22.0.6
+  - 22.0.5
   - 22.0.1
   - 22.0.0
   - Notes de release (ZeroHeight)
@@ -153,7 +156,25 @@ import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCe
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.0.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.1.0
+
+`DataTableRowCellHeaderComponent` :
+  + `sort` : DataTableSort | null
+  + (output) `sortChange` : DataTableSort
+  - (model) `sort`
+
+### 22.0.6
+
+`DataTableComponent` :
+  ~ `hover` : devient déprécié (No replacement: rows without an action should not have a hover effect.)
+
+### 22.0.5
+
+`DataTableRowCellHeaderComponent` :
+  + `sortWithEllipsis` : boolean
++ token `LU_DATA_TABLE_TRANSLATIONS` : unknown
 
 ### 22.0.1
 

@@ -8,6 +8,8 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.1.0
+  - 22.0.5
   - 22.0.0
   - Notes de release (ZeroHeight)
 
@@ -70,7 +72,18 @@ import { DateInputComponent } from '@lucca-front/ng/date2';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.0.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+
+### 22.1.0
+
++ `calendarMode` : CalendarMode | null
++ `humanized` : boolean
++ (output) `calendarModeChange` : CalendarMode
+- (model) `calendarMode`
+
+### 22.0.5
+
++ token `LU_DATE2_TRANSLATIONS` : unknown
 
 ### 22.0.0
 
