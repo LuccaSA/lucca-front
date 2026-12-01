@@ -35,6 +35,16 @@
         "default": "./cjs/index.js"
       }
     },
+    "./date-input": {
+      "import": {
+        "types": "./esm/date-input/index.d.ts",
+        "default": "./esm/date-input/index.js"
+      },
+      "require": {
+        "types": "./cjs/date-input/index.d.ts",
+        "default": "./cjs/date-input/index.js"
+      }
+    },
     "./multi-select": {
       "import": {
         "types": "./esm/multi-select/index.d.ts",

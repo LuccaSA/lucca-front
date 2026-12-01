@@ -1,4 +1,5 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DateInputStories from '../../forms/date2/date-input.stories';
 import * as MultiSelectStories from '../../forms/select/multi-select.stories';
 import * as SimpleSelectStories from '../../forms/select/simple-select.stories';
 
@@ -25,7 +26,7 @@ await establishment.selectOption('Lucca Paris');
 await expect.poll(() => establishment.selectedLabel()).toBe('Lucca Paris');
 ```
 
-This page documents the MVP: two harnesses, both selects. **What the MVP does not cover**, at the
+This page documents the MVP: the two selects and the date input. **What the MVP does not cover**, at the
 bottom, lists what is still missing and how to ask for it.
 
 ## Install
@@ -201,6 +202,35 @@ A node renders its children inside its own element, so an option is always match
 clicked on its own row — `option('Carotte')` never resolves to one of its children, and
 `optionLabels()` lists each node's own label.
 
+## Date input
+
+<Canvas of={DateInputStories.Basic} sourceState="none" />
+
+A date input takes a day two ways, because they test different things: through the calendar, as a
+user clicking it, or through the field, as a user typing it.
+
+```ts
+import { LuDateInputHarness } from '@lucca-front/e2e-harness/date-input';
+
+const birthday = LuDateInputHarness.byLabel(page, 'Date de naissance');
+
+await birthday.selectDate('1990-07-14'); // or new Date(1990, 6, 14)
+await birthday.typeDate('14/07/1990'); // in the format the input displays
+
+await expect.poll(() => birthday.value()).toBe('14/07/1990');
+expect(await birthday.isDateDisabled('1890-01-01')).toBe(true);
+```
+
+`selectDate` works whatever the locale: a calendar cell only exposes its number, so the harness
+reaches a day by position — the year by its number, the month by its place in the year, the day by
+its number among that month's days. It throws on a day the calendar refuses, through `min`, `max`
+or `getCellInfo`. `typeDate` takes its text as it is, an unreadable one included, which is how the
+input's validation is tested.
+
+The value is read as the text the field displays, not as a `Date`: turning it back into a date
+needs your application's locale, which the test has no business knowing better than the input.
+Only the `day` mode is covered for now.
+
 ## Waiting, and what to assert on
 
 A harness method returns a value, not a locator, so Playwright's auto-retrying `expect(locator)`
@@ -232,8 +262,9 @@ refactor. Prefer asking for a harness method.
 
 ## What the MVP does not cover
 
-Today the package ships `LuSimpleSelectHarness` and `LuMultiSelectHarness` only. Everything else —
-date inputs, dialogs, filter pills, tables, popovers — still needs your own selectors.
+Today the package ships `LuSimpleSelectHarness`, `LuMultiSelectHarness` and `LuDateInputHarness`
+only. Everything else — date range inputs, dialogs, filter pills, tables, popovers — still needs
+your own selectors.
 
 Which component comes next is driven by what products ask for: open an issue on
 [lucca-front](https://github.com/LuccaSA/lucca-front/issues) describing the test you are trying to

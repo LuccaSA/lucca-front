@@ -19,7 +19,7 @@ await establishment.selectOption('Lucca Paris');
 await expect.poll(() => establishment.selectedLabel()).toBe('Lucca Paris');
 ```
 
-This is an MVP: it covers the two selects and nothing else yet. [What is not covered](#what-the-mvp-does-not-cover)
+This is an MVP: it covers the two selects and the date input, and nothing else yet. [What is not covered](#what-the-mvp-does-not-cover)
 says what is missing and how to ask for it.
 
 ---
@@ -88,6 +88,7 @@ test('picks an establishment', async ({ page }) => {
 Each harness has its own entrypoint, so a test only pulls in what it drives:
 
 ```ts
+import { LuDateInputHarness } from '@lucca-front/e2e-harness/date-input';
 import { LuMultiSelectHarness } from '@lucca-front/e2e-harness/multi-select';
 import { LuSimpleSelectHarness } from '@lucca-front/e2e-harness/simple-select';
 
@@ -230,6 +231,63 @@ Every state is read from the ARIA contract of the option, which is also what a s
 through: a harness that stops seeing an option's state is usually reporting a real accessibility
 regression.
 
+### `LuDateInputHarness` — `lu-date-input`
+
+One day, typed in the field or picked from the calendar it opens. Both ways are offered, because
+they test different things:
+
+```ts
+const birthday = LuDateInputHarness.byLabel(page, 'Date de naissance');
+
+// Through the calendar, as a user clicking it: works whatever the locale.
+await birthday.selectDate('1990-07-14'); // or new Date(1990, 6, 14)
+
+// Through the field, as a user typing it: in the format the input displays.
+await birthday.typeDate('14/07/1990');
+
+await expect.poll(() => birthday.value()).toBe('14/07/1990');
+```
+
+| Member                   | What it does                                                       |
+| ------------------------ | ------------------------------------------------------------------ |
+| `selectDate(date)`       | picks a day in the calendar, waiting for it to close               |
+| `typeDate(text)`         | types a date in the field, then leaves it                          |
+| `value()`                | the text the field displays, `null` when empty                     |
+| `hasValue()`             | whether the field displays anything                                |
+| `isDateDisabled(date)`   | whether the calendar refuses a day, through `min`, `max` or a cell |
+| `open()` / `close()`     | drives the calendar, doing nothing when already in that state      |
+| `isOpen()`               | whether the calendar is open                                       |
+| `isDisabled()`           | whether the input refuses interaction                              |
+| `clear()` / `canClear()` | empties it through its clear button, and whether one is offered    |
+| `calendar()`             | opens the calendar and returns its harness, see below              |
+
+A day is a `Date`, read in the zone it was built in — `new Date(2026, 11, 25)` is Christmas wherever
+the test runs — or an ISO day, `'2026-12-25'`, read as written. Its time is ignored.
+
+The value is read as the text the field displays, not as a `Date`: turning that text back into a
+date needs the format of your application's locale, which the test has no business knowing better
+than the input. A `humanized` input displays `Aujourd’hui` rather than digits while it is not
+focused, and that is what `value()` reads. `typeDate` takes its text as it is, an unreadable one
+included, which is how the input's validation is tested.
+
+Only the `day` mode is covered: an input given `mode="week"`, `"month"` or `"year"` is not.
+
+### `LuCalendarHarness` — `dateInput.calendar()`
+
+| Member                 | What it does                                           |
+| ---------------------- | ------------------------------------------------------ |
+| `pickDate(date)`       | turns the calendar to the day's month and clicks it    |
+| `isDateDisabled(date)` | whether it refuses the day, or the whole month or year |
+| `isDateSelected(date)` | whether the day is the one it holds                    |
+
+Each of them turns the calendar to the day's month, and `pickDate` throws on a refused day rather
+than clicking a cell that does nothing.
+
+A calendar cell only exposes its number — `5`, not `5 December 2026` — so a day is reached by
+position, as a user does: the year by its number, the month by its place in the year, the day by
+its number among that month's days. Nothing in it depends on the language the calendar is
+displayed in.
+
 ## Rows that are not options
 
 A panel can offer two rows that look like options and are not: the one that makes an option out of
@@ -300,8 +358,9 @@ refactor. Prefer asking for a harness method.
 
 ## What the MVP does not cover
 
-Today the package ships `LuSimpleSelectHarness` and `LuMultiSelectHarness`. Everything else — date
-inputs, dialogs, filter pills, tables, popovers — still needs your own selectors.
+Today the package ships `LuSimpleSelectHarness`, `LuMultiSelectHarness` and `LuDateInputHarness`.
+Everything else — date range inputs, dialogs, filter pills, tables, popovers — still needs your own
+selectors.
 
 Known gaps on the selects themselves: keyboard navigation is readable (`highlightedOptionLabel`)
 but not driveable, grouped options are not modelled, and the API-backed directives

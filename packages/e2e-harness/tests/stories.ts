@@ -37,6 +37,12 @@ export const TREE_MULTI_SELECT_STORY = 'documentation-forms-multiselect--tree';
 /** The same tree, held by a simple select: one value, and no parent/children shortcut. */
 export const TREE_SIMPLE_SELECT_STORY = 'documentation-forms-simpleselect--tree';
 
+/** A date input inside a form field, in `fr-FR`, whose value and bounds are bound to story args. */
+export const DATE_INPUT_STORY = 'documentation-forms-date2-dateinput--basic';
+
+/** A date input starting empty, whose calendar opens on its years rather than its days. */
+export const DATE_INPUT_FROM_YEAR_STORY = 'documentation-forms-date2-dateinput--start-from-year';
+
 /** Every story above, compiled once by the global setup. */
 export const ALL_STORIES = [
 	SIMPLE_SELECT_FIELD_STORY,
@@ -50,4 +56,6 @@ export const ALL_STORIES = [
 	MULTI_SELECT_SELECT_ALL_STORY,
 	TREE_MULTI_SELECT_STORY,
 	TREE_SIMPLE_SELECT_STORY,
+	DATE_INPUT_STORY,
+	DATE_INPUT_FROM_YEAR_STORY,
 ];
