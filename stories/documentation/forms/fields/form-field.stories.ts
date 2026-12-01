@@ -5,7 +5,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { useStoryModel, generateInputs, setStoryOptions, intlArgType } from '../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/Form Field',
 	component: FormFieldComponent,
 	decorators: [
@@ -144,12 +144,12 @@ export default {
 		},
 		intl: intlArgType(luFormFieldTranslations, 'LuFormFieldTranslations'),
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { required, ...fieldArgs } = args;
 		const model = useStoryModel('');
 		return {
 			props: { model },
-			template: `<lu-form-field ${generateInputs(fieldArgs, argTypes)}>
+			template: `<lu-form-field ${generateInputs(fieldArgs, meta.argTypes)}>
 	<div class="textField">
 		<div class="textField-input">
 			<textarea
@@ -166,6 +166,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
 	args: {

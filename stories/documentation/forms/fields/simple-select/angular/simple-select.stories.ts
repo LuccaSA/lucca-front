@@ -11,7 +11,7 @@ import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { HiddenArgType } from '../../../../../helpers/common-arg-types';
 import { generateInputs, InputAlias, intlArgType, SelectCommonAliasInput, setStoryOptions, useStoryModel } from '../../../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/Simple Select/Angular',
 	decorators: [
 		moduleMetadata({
@@ -162,6 +162,8 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<
 	InputAlias<
 		LuSimpleSelectInputComponent<ILegume> &
@@ -172,7 +174,7 @@ export const Basic: StoryObj<
 		SelectCommonAliasInput
 	>
 > = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, ...inputArgs } = args;
 		const model = useStoryModel<ILegume>(allLegumes[0]);
 		return {
@@ -188,9 +190,9 @@ export const Basic: StoryObj<
 					width,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-simple-select ${generateInputs(inputArgs, argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()"
+	<lu-simple-select ${generateInputs(inputArgs, meta.argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()"
 		(highlightedOption)="highlightedOption($event)" (nextPage)="nextPage()" (addOption)="addOption($event)"
 		[options]="legumes | filterLegumes:clue"
 		(clueChange)="clue = $event; clueChange($event)"

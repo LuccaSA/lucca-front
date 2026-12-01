@@ -10,7 +10,7 @@ import { StoryModelDisplayComponent } from '@/helpers/story-model-display.compon
 // `TimeChangeEvent` is not exported by `@lucca-front/ng/time`.
 type TimeChangeEvent = Parameters<TimePickerComponent['timeChange']['emit']>[0];
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Time/Angular/Basic',
 	decorators: [
 		moduleMetadata({
@@ -114,8 +114,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<TimePickerComponent & FormFieldComponent & { required: boolean; presentation: boolean }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, forceMeridiemDisplay, presentation, timeChange, ...inputArgs } = args;
 		const meridiemArg = forceMeridiemDisplay === true || forceMeridiemDisplay === false ? ` [forceMeridiemDisplay]="${forceMeridiemDisplay}"` : '';
 		return {
@@ -123,8 +125,8 @@ export const Basic: StoryObj<TimePickerComponent & FormFieldComponent & { requir
 				onTimeChange: (event: TimeChangeEvent) => timeChange?.(event),
 			},
 			template: `
-<lu-form-field [label]="labelID" [rolePresentationLabel]="true"${generateInputs({ hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, presentation }, argTypes)}>
-	<lu-time-picker label="${label}"${generateInputs(inputArgs, argTypes)}${meridiemArg} [(ngModel)]="example" (timeChange)="onTimeChange($event)" />
+<lu-form-field [label]="labelID" [rolePresentationLabel]="true"${generateInputs({ hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, presentation }, meta.argTypes)}>
+	<lu-time-picker label="${label}"${generateInputs(inputArgs, meta.argTypes)}${meridiemArg} [(ngModel)]="example" (timeChange)="onTimeChange($event)" />
 	<ng-template #labelID>
 		<span aria-hidden="true">${label}</span>
 	</ng-template>

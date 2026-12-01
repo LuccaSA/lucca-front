@@ -9,7 +9,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 import { HiddenArgType } from '../../../helpers/common-arg-types';
 import { cleanupTemplate, generateInputs, intlArgType } from '../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Overlays/Popover2/Angular',
 	component: PopoverDirective,
 	decorators: [
@@ -101,6 +101,8 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 // Args must be keyed on the template aliases, not on the `…Input` property names, for `generateInputs` to bind them.
 export type PopoverStoryArgs = Omit<PopoverDirective, 'luPopoverDisabledInput' | 'luPopoverNoCloseButtonInput'> & {
 	luPopoverDisabled: boolean;
@@ -108,7 +110,7 @@ export type PopoverStoryArgs = Omit<PopoverDirective, 'luPopoverDisabledInput' |
 };
 
 export const Basic: StoryObj<PopoverStoryArgs> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const action = args.luPopoverTrigger === 'click' ? 'Cliquez-moi' : 'Cliquez ou survolez-moi';
 		let openDelay = '';
 		if (args.luPopoverTrigger !== 'click') {
@@ -117,7 +119,7 @@ export const Basic: StoryObj<PopoverStoryArgs> = {
 		return {
 			props: args,
 			template: `<div class="demo">
-	<button luButton [luPopover2]="contentRef" ${generateInputs(args, argTypes)} (luPopoverOpened)="luPopoverOpened()" (luPopoverClosed)="luPopoverClosed()">${action}${openDelay} !</button>
+	<button luButton [luPopover2]="contentRef" ${generateInputs(args, meta.argTypes)} (luPopoverOpened)="luPopoverOpened()" (luPopoverClosed)="luPopoverClosed()">${action}${openDelay} !</button>
 	<ng-template #contentRef>
 		<div class="popover-contentOptional">
 			<h3>Title</h3>
@@ -168,7 +170,7 @@ export const Basic: StoryObj<PopoverStoryArgs> = {
 	},
 };
 export const CustomPosition: StoryObj<PopoverStoryArgs> = {
-	render: (_args, { argTypes }) => {
+	render: (_args) => {
 		const { luPopoverPosition, ...args } = _args;
 		const action = args.luPopoverTrigger === 'click' ? 'Cliquez-moi' : 'Cliquez ou survolez-moi';
 		let openDelay = '';
@@ -222,7 +224,7 @@ export const CustomPosition: StoryObj<PopoverStoryArgs> = {
 	<br>
 	<br>
 
-	<button luButton [luPopover2]="contentRef" [customPositions]="examplePosition" ${generateInputs(args, argTypes)} (luPopoverOpened)="luPopoverOpened()" (luPopoverClosed)="luPopoverClosed()">${action}${openDelay} !</button>
+	<button luButton [luPopover2]="contentRef" [customPositions]="examplePosition" ${generateInputs(args, meta.argTypes)} (luPopoverOpened)="luPopoverOpened()" (luPopoverClosed)="luPopoverClosed()">${action}${openDelay} !</button>
 	<ng-template #contentRef>
 		<div class="popover-contentOptional">
 			<div class="verticalNavigation mod-iconless">

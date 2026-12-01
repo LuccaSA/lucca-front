@@ -3,7 +3,7 @@ import { BreadcrumbsComponent, BreadcrumbsLinkDirective, luBreadcrumbsTranslatio
 import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
 import { generateInputs, intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Navigation/Breadcrumbs/Angular/Basic',
 	argTypes: {
 		disableCompact: {
@@ -20,11 +20,11 @@ export default {
 			providers: [provideRouter([{ path: 'iframe.html', redirectTo: '', pathMatch: 'full' }])],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { ...otherArgs } = args;
 
 		return {
-			template: `<lu-breadcrumbs ${generateInputs(otherArgs, argTypes)}>
+			template: `<lu-breadcrumbs ${generateInputs(otherArgs, meta.argTypes)}>
 	<a *luBreadcrumbsLink routerLink="/">You</a>
 	<a *luBreadcrumbsLink href="#2">are</a>
 	<a *luBreadcrumbsLink aria-current="page">here</a>
@@ -32,6 +32,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

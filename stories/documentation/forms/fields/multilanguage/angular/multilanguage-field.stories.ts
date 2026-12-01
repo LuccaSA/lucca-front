@@ -9,7 +9,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { useState } from 'storybook/preview-api';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/MultilanguageField/Angular',
 	decorators: [
 		moduleMetadata({
@@ -125,6 +125,8 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<
 	MultilanguageInputComponent &
 		FormFieldComponent & {
@@ -132,7 +134,7 @@ export const Basic: StoryObj<
 			required: boolean;
 		}
 > = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, disabled, displayLocale, translateWithAI, ...inputArgs } = args;
 		// Same lifetime as useStoryModel: kept across control changes, rebuilt when the story is remounted.
 		const [formControl] = useState(
@@ -177,9 +179,9 @@ export const Basic: StoryObj<
 					width,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-multilanguage-input [formControl]="formControl"${generateInputs({ ...inputArgs, displayLocale: inputArgs.hasNoInvariant ? displayLocale : null }, argTypes)} (translateWithAI)="onTranslateWithAI($event)" />
+	<lu-multilanguage-input [formControl]="formControl"${generateInputs({ ...inputArgs, displayLocale: inputArgs.hasNoInvariant ? displayLocale : null }, meta.argTypes)} (translateWithAI)="onTranslateWithAI($event)" />
 </lu-form-field>
 <pr-story-model-display>{{ formControl.value | json }}</pr-story-model-display>`),
 		};

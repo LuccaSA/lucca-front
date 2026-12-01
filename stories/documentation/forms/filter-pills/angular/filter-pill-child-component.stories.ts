@@ -38,7 +38,7 @@ class MyChildComponent {
 	multiple = input<boolean>(false);
 }
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/FiltersPills/FilterPills/Child Select',
 	argTypes: {
 		intl: intlArgType(luFilterPillsTranslations, 'LuFilterPillsLabel'),
@@ -61,7 +61,7 @@ export default {
 			],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			props: {
 				simpleSelect: null,
@@ -77,6 +77,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<FilterPillComponent> = {
 	args: {},

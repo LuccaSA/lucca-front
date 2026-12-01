@@ -7,7 +7,7 @@ import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fieldset/Angular/Basic',
 	argTypes: {
 		horizontal: {
@@ -93,7 +93,7 @@ export default {
 			imports: [FieldsetComponent, GridComponent, GridColumnComponent, FormFieldComponent, TextInputComponent, FormsModule, ButtonComponent, FormComponent],
 		}),
 	],
-	render: ({ expanded, expandedChange, size, helper, action, withAction, presentation, horizontal, maxWidth, ...args }, { argTypes }) => {
+	render: ({ expanded, expandedChange, size, helper, action, withAction, presentation, horizontal, maxWidth, ...args }) => {
 		const expandedParam = args['expandable'] ? ` [(expanded)]="expanded" (expandedChange)="onExpandedChange($event)"` : ``;
 		const helperParam = helper ? ` helper="${helper}"` : ``;
 		const sizeParam = size ? ` size="S"` : ``;
@@ -113,15 +113,15 @@ export default {
 				onExpandedChange: (value: boolean) => expandedChange?.(value),
 			},
 			template: `<form luForm${maxWidthParam}>
-	<lu-fieldset${horizontalParam}${helperParam}${expandedParam}${sizeParam}${actionParam}${generateInputs(args, argTypes)}>
+	<lu-fieldset${horizontalParam}${helperParam}${expandedParam}${sizeParam}${actionParam}${generateInputs(args, meta.argTypes)}>
 		<lu-grid mode="form">
 			<lu-grid-column colspan="2">
-				<lu-form-field label="Label"${generateInputs({ presentation }, argTypes)}>
+				<lu-form-field label="Label"${generateInputs({ presentation }, meta.argTypes)}>
 					<lu-text-input type="text" ngModel [ngModelOptions]="{ standalone: true }" />
 				</lu-form-field>
 			</lu-grid-column>
 			<lu-grid-column colspan="2">
-				<lu-form-field label="Label"${generateInputs({ presentation }, argTypes)}>
+				<lu-form-field label="Label"${generateInputs({ presentation }, meta.argTypes)}>
 					<lu-text-input type="text" ngModel [ngModelOptions]="{ standalone: true }" />
 				</lu-form-field>
 			</lu-grid-column>
@@ -131,6 +131,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<FieldsetComponent & { content: string; withAction: boolean; presentation: boolean; maxWidth: boolean }> = {
 	args: {

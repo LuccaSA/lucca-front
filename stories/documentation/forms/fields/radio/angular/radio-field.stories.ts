@@ -8,7 +8,7 @@ import { cleanupTemplate, useStoryModel, generateInputs, setStoryOptions } from 
 
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/RadioField/Angular',
 	decorators: [
 		moduleMetadata({
@@ -125,8 +125,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<RadioGroupInputComponent & FormFieldComponent & { required: boolean; presentation: boolean }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, inline, presentation, ...inputArgs } = args;
 		const model = useStoryModel(1);
 		return {
@@ -141,9 +143,9 @@ export const Basic: StoryObj<RadioGroupInputComponent & FormFieldComponent & { r
 					inline,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-radio-group-input${generateInputs(inputArgs, argTypes)} [(ngModel)]="model.example">
+	<lu-radio-group-input${generateInputs(inputArgs, meta.argTypes)} [(ngModel)]="model.example">
 		<lu-radio [value]="1" inlineMessage="Option text">Option A</lu-radio>
 		<lu-radio [value]="2" inlineMessage="Option text">Option B</lu-radio>
 		<ng-template #template><strong>Option</strong> text</ng-template>

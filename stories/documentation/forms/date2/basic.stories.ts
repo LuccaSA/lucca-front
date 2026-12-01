@@ -4,7 +4,7 @@ import { CALENDAR_MODE, Calendar2Component, luDate2Translations } from '@lucca-f
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Date2/Calendar',
 	decorators: [
 		moduleMetadata({
@@ -107,16 +107,18 @@ export default {
 		},
 		intl: intlArgType(luDate2Translations, 'Date2Translate'),
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			props: {
 				...args,
 				currentMonth: new Date(),
 			},
-			template: `<lu-calendar2 [date]="currentMonth"${generateInputs(args, argTypes)} (dateClicked)="dateClicked($event)" (nextPage)="nextPage()" (previousPage)="previousPage()" />`,
+			template: `<lu-calendar2 [date]="currentMonth"${generateInputs(args, meta.argTypes)} (dateClicked)="dateClicked($event)" (nextPage)="nextPage()" (previousPage)="previousPage()" />`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<Calendar2Component> = {
 	args: {

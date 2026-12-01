@@ -3,7 +3,7 @@ import { luMobilePushTranslations, MobilePushComponent } from '@lucca-front/ng/m
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Feedback/Mobile Push/Angular/Basic',
 	component: MobilePushComponent,
 	decorators: [
@@ -16,7 +16,7 @@ export default {
 			props: {
 				...args,
 			},
-			template: `<lu-mobile-push ${generateInputs(args, context.argTypes)} (appStoreLinkClicked)="appStoreLinkClicked($event)" (googlePlayLinkClicked)="googlePlayLinkClicked($event)">
+			template: `<lu-mobile-push ${generateInputs(args, meta.argTypes)} (appStoreLinkClicked)="appStoreLinkClicked($event)" (googlePlayLinkClicked)="googlePlayLinkClicked($event)">
 	Posez une absence depuis n’importe où avec l’application Lucca.
 </lu-mobile-push>`,
 		};
@@ -37,6 +37,8 @@ export default {
 		intl: intlArgType(luMobilePushTranslations, 'MobilePushTranslate'),
 	},
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<MobilePushComponent> = {
 	args: {},
