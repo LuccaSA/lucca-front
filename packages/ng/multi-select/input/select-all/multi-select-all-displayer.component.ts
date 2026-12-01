@@ -1,5 +1,4 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { ChipComponent } from '@lucca-front/ng/chip';
 import { intlInputOptions } from '@lucca-front/ng/core';
 import { ɵLuOptionOutletDirective } from '@lucca-front/ng/core-select';
@@ -23,7 +22,7 @@ import { MULTI_SELECT_WITH_SELECT_ALL_CONTEXT } from './select-all.models';
 			@if (displayerCount() !== null) {
 				<div class="multipleSelect-displayer-filter">
 					@if (displayedSingleOption(); as singleOption) {
-						<lu-chip withEllipsis (kill)="unselectOption(singleOption, $event)" class="multipleSelect-displayer-chip" [unkillable]="disabled() ?? false">
+						<lu-chip withEllipsis (kill)="unselectOption(singleOption, $event)" class="multipleSelect-displayer-chip" [unkillable]="disabled()">
 							<ng-template *luOptionOutlet="select.displayerTpl(); value: singleOption" />
 						</lu-chip>
 					} @else {
@@ -52,7 +51,7 @@ export class LuMultiSelectAllDisplayerComponent<TValue> {
 	readonly displayedSingleOption = this.select.singleOptionForDisplay;
 
 	readonly intl = input(...intlInputOptions(LU_MULTI_SELECT_DISPLAYER_TRANSLATIONS));
-	readonly disabled = toSignal(this.select.disabled$);
+	readonly disabled = this.select.disabled;
 
 	readonly inputElementRef = viewChild.required<LuMultiSelectDisplayerInputDirective<TValue>, ElementRef<HTMLInputElement>>(LuMultiSelectDisplayerInputDirective, { read: ElementRef });
 	readonly #injector = inject(Injector);
@@ -60,7 +59,7 @@ export class LuMultiSelectAllDisplayerComponent<TValue> {
 	unselectOption(option: TValue, $event: Event): void {
 		$event.stopPropagation();
 		$event.preventDefault();
-		this.select.updateValue(this.isIncludeMode() ? (this.select.value?.filter((o) => o !== option) ?? []) : [...(this.select.value ?? []), option], true);
+		this.select.updateValue(this.isIncludeMode() ? this.select.selectedOptions().filter((o) => o !== option) : [...this.select.selectedOptions(), option], true);
 		afterNextRender(
 			() => {
 				this.select.panelRef?.updatePosition();

@@ -78,8 +78,11 @@ describe(MultilanguageInputComponent.name, () => {
 		});
 
 		it('should throw when the value has no invariant translation', () => {
-			// Act & Assert
-			expect(() => host.formControl.setValue([{ cultureCode: 'fr-FR', value: 'Bonjour' }])).toThrow('Please provide an invariant translation in translation array');
+			// Act
+			host.formControl.setValue([{ cultureCode: 'fr-FR', value: 'Bonjour' }]);
+
+			// Assert: the value reaches the component on change detection
+			expect(() => fixture.detectChanges()).toThrow('Please provide an invariant translation in translation array');
 		});
 
 		it('should list every culture but the invariant in the panel', () => {
@@ -93,6 +96,7 @@ describe(MultilanguageInputComponent.name, () => {
 				{ cultureCode: 'invariant', value: 'Hello' },
 				{ cultureCode: 'en-US', value: 'Hello from the US' },
 			]);
+			fixture.detectChanges();
 
 			// Assert
 			expect(host.multilanguageInput().presentationValue()).toBe('Hello from the US');
@@ -102,6 +106,7 @@ describe(MultilanguageInputComponent.name, () => {
 				{ cultureCode: 'invariant', value: 'Hello' },
 				{ cultureCode: 'fr-FR', value: 'Bonjour' },
 			]);
+			fixture.detectChanges();
 
 			// Assert
 			expect(host.multilanguageInput().presentationValue()).toBe('Hello');

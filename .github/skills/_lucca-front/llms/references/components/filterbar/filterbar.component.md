@@ -53,13 +53,13 @@ import { FilterBarComponent } from '@lucca-front/ng/filter-pills';
 ```html
 <lu-filter-bar [segmentedControlTabs]="tabs">
 	<lu-filter-pill label="Établissement" name="establishment">
-		<lu-simple-select [ngModel]="null" apiV4="/organization/structure/api/establishments" />
+		<lu-simple-select [value]="null" apiV4="/organization/structure/api/establishments" />
 	</lu-filter-pill>
 	<lu-filter-pill label="Départements" name="departments">
-		<lu-multi-select [ngModel]="[]" departments [filterPillLabelPluralFn]="departmentsPluralFn" />
+		<lu-multi-select [value]="[]" departments [filterPillLabelPluralFn]="departmentsPluralFn" />
 	</lu-filter-pill>
 	<lu-form-field label="Rechercher" hiddenLabel>
-		<lu-text-input [ngModel]="null" [ngModelOptions]="{ standalone: true }" hasSearchIcon hasClearer />
+		<lu-text-input [value]="null" hasSearchIcon hasClearer />
 	</lu-form-field>
 </lu-filter-bar>
 <lu-segmented-control-tabs #tabs ariaLabel="Affichage">
@@ -77,7 +77,6 @@ import { FilterBarComponent } from '@lucca-front/ng/filter-pills';
 ```js
 import { provideHttpClient } from '@angular/common/http';
 import { LOCALE_ID } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { LuCoreSelectApiV4Directive } from '@lucca-front/ng/core-select/api';
 import { LuCoreSelectDepartmentsDirective } from '@lucca-front/ng/core-select/department';
@@ -99,20 +98,20 @@ import { IconComponent } from '@lucca/prisme/icon';
 ```html
 <lu-filter-bar>
 	<lu-filter-pill label="Inclure les collaborateurs partis" name="includeFormerEmployees">
-		<lu-checkbox-input [ngModel]="false" />
+		<lu-checkbox-input [checked]="false" />
 	</lu-filter-pill>
 	<lu-filter-pill label="Établissement" name="establishment">
-		<lu-simple-select [ngModel]="null" apiV4="/organization/structure/api/establishments" />
+		<lu-simple-select [value]="null" apiV4="/organization/structure/api/establishments" />
 	</lu-filter-pill>
 	<lu-filter-pill label="Départements" name="departments">
-		<lu-multi-select [ngModel]="[]" departments [filterPillLabelPluralFn]="departmentsPluralFn" />
+		<lu-multi-select [value]="[]" departments [filterPillLabelPluralFn]="departmentsPluralFn" />
 	</lu-filter-pill>
 	<lu-filter-pill label="Date de début" name="startingDate">
-		<lu-date-input [(ngModel)]="example1" />
+		<lu-date-input [(value)]="example1" />
 	</lu-filter-pill>
 
 	<lu-form-field label="Test" hiddenLabel>
-		<lu-text-input [ngModel]="example2" [ngModelOptions]="{ standalone: true }" hasSearchIcon hasClearer />
+		<lu-text-input [value]="example2" hasSearchIcon hasClearer />
 	</lu-form-field>
 </lu-filter-bar>
 ```

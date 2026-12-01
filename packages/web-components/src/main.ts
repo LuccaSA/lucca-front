@@ -17,7 +17,7 @@ import { EmptyStatePageComponent, EmptyStateSectionComponent } from '@lucca-fron
 import { FileEntryComponent, MultiFileUploadComponent, SingleFileUploadComponent } from '@lucca-front/ng/file-upload';
 import { FilterBarComponent, FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
-import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
+import { ColorInputComponent, MultilanguageInputComponent } from '@lucca-front/ng/forms';
 import { PhoneNumberInputComponent } from '@lucca-front/ng/forms/phone-number-input';
 import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
 import { ListboxComponent, OptionComponent } from '@lucca-front/ng/listbox';
@@ -28,7 +28,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent } from '@lucca-front/ng/time';
 import { LuToastsComponent } from '@lucca-front/ng/toast';
 import { defineElement } from './define-element';
-import { ColorInputElementComponent, RichTextInputElementComponent } from './ng-model-wrappers';
+import { RichTextInputElementComponent } from './rich-text-input-element';
 import { createDialogApi, DialogHeaderElementComponent } from './dialog';
 import { createToastsApi } from './toasts';
 import { imagesInterceptor, resolveImages } from './images';
@@ -41,7 +41,7 @@ import { impersonationInterceptor, ImpersonationElementComponent } from './imper
  */
 const ELEMENTS: Record<string, { tagName: string; component: Type<unknown> }> = {
 	// Forms
-	ColorInput: { tagName: 'lu-color-input', component: ColorInputElementComponent },
+	ColorInput: { tagName: 'lu-color-input', component: ColorInputComponent },
 	DateInput: { tagName: 'lu-date-input', component: DateInputComponent },
 	DateRangeInput: { tagName: 'lu-date-range-input', component: DateRangeInputComponent },
 	DurationPicker: { tagName: 'lu-duration-picker', component: DurationPickerComponent },

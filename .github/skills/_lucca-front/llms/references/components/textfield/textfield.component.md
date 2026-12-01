@@ -34,9 +34,9 @@ Component selector : `lu-text-input`
 [Live documentation](https://jsdaddy.github.io/ngx-mask/#1)
 
 ```js
-import { AsyncPipe } from '@angular/common';
-import { LOCALE_ID } from '@angular/core';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { AsyncPipe, JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
+import { form, FormField, maxLength, required } from '@angular/forms/signals';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { luTextfieldTranslations, TextInputComponent } from '@lucca-front/ng/forms';
@@ -45,7 +45,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 
 ```html
 <lu-form-field>
-	<lu-text-input placeholder="Placeholder" [(ngModel)]="model.example" (blur)="onBlur($event)"></lu-text-input>
+	<lu-text-input placeholder="Placeholder" [(value)]="model.example" (blur)="onBlur($event)"></lu-text-input>
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>
 ```
@@ -55,7 +55,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 	<lu-text-input
 		mask="SS00 AAAA 0000 0000 0000 9999 9999 9999 99"
 		placeholder="Placeholder"
-		[(ngModel)]="model.example"
+		[(value)]="model.example"
 		(blur)="onBlur($event)"
 	></lu-text-input>
 </lu-form-field>
@@ -68,7 +68,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 		hasClearer
 		placeholder="Placeholder"
 		type="password"
-		[(ngModel)]="model.example"
+		[(value)]="model.example"
 		(blur)="onBlur($event)"
 	></lu-text-input>
 </lu-form-field>
@@ -81,7 +81,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 		placeholder="Placeholder"
 		[prefix]="prefix"
 		[suffix]="suffix"
-		[(ngModel)]="model.example"
+		[(value)]="model.example"
 		(blur)="onBlur($event)"
 	></lu-text-input>
 </lu-form-field>
@@ -90,7 +90,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 
 ```html
 <lu-form-field>
-	<lu-text-input [(ngModel)]="model.example" (blur)="onBlur($event)" />
+	<lu-text-input [(value)]="model.example" (blur)="onBlur($event)" />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>
 ```

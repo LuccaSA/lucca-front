@@ -35,7 +35,7 @@ npm run build:web-components   # → dist/web-components/bundle.{js,css}
 ```
 
 - Tag and input names are the Angular ones. String inputs can be attributes (`placeholder`), objects and arrays must be properties (`options`).
-- Form components expose `value` and a `valueChange` event, replacing `ngModel`. In a `lu-form-field`, the `required` attribute shows the required mark, and the field turns invalid once touched while empty, unless the page sets `invalid` on the field itself.
+- Form components expose `value` and a `valueChange` event, replacing `ngModel`, and the `disabled` attribute disables them. In a `lu-form-field`, the `required` attribute shows the required mark, and the field turns invalid once touched while empty, unless the page sets `invalid` on the field itself.
 - Angular outputs are dispatched as `CustomEvent`s with the same name, once listened with `addEventListener`. As in a template, some components change when an output is listened: `clueChange` makes a select searchable, `deleteFile` shows the delete button of a file entry.
 - Elements render once the page is parsed, so properties set by page scripts are there from the first render.
 - Nested elements work as in a template (`lu-grid-column` in `lu-grid`, an input in `lu-filter-pill`), and classes set by the page (`pr-u-*`…) are kept.
@@ -120,6 +120,6 @@ On every stable tag (`vX.Y.Z`), [deploy.yml](../../.github/workflows/deploy.yml)
 ## Limitations
 
 - Relies on Angular internals (`injector`, `ngElementStrategy`, `ngElementEventsSubscription`, `__ngContext__`, see [src/define-element.ts](src/define-element.ts)): check them on each Angular major.
-- No `disabled` state on form components yet, and `required` is the only validation.
+- `required` is the only validation.
 - `lu-filter-bar` does not see `optional` pills, which it finds with a content query: they are not supported.
 - Not exposed: the deprecated modal.

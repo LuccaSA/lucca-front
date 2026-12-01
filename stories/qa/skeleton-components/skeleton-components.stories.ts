@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import {
 	DataTableBodyComponent,
 	DataTableComponent,
@@ -65,7 +64,6 @@ import { CDN_URL } from '@lucca-front/ng/core';
 		FormFieldComponent,
 		TextInputComponent,
 		TextareaInputComponent,
-		FormsModule,
 		IndexTableActionComponent,
 		IndexTableActionFileComponent,
 		IndexTableBodyComponent,

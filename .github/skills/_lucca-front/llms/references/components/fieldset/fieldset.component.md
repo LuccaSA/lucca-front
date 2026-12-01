@@ -11,7 +11,6 @@ Component selector : `lu-fieldset`
 ### Basic
 
 ```js
-import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { FormComponent } from '@lucca-front/ng/form';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
@@ -25,12 +24,12 @@ import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
 		<lu-grid mode="form">
 			<lu-grid-column colspan="2">
 				<lu-form-field label="Label">
-					<lu-text-input type="text" ngModel [ngModelOptions]="{ standalone: true }" />
+					<lu-text-input type="text" />
 				</lu-form-field>
 			</lu-grid-column>
 			<lu-grid-column colspan="2">
 				<lu-form-field label="Label">
-					<lu-text-input type="text" ngModel [ngModelOptions]="{ standalone: true }" />
+					<lu-text-input type="text" />
 				</lu-form-field>
 			</lu-grid-column>
 		</lu-grid>

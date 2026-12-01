@@ -84,7 +84,6 @@ Enfin, il est possible de spécifier des `ranges` via l'input du même nom. Chaq
 
 ```js
 import { LOCALE_ID } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { CALENDAR_MODE, DATE2_CLEAR_BEHAVIOR, DATE_FORMAT_CONST, DateInputComponent, luDate2Translations } from '@lucca-front/ng/date2';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -93,7 +92,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 ```html
 <lu-form-field label="Date input example" inlineMessage="Inline message example">
 	<lu-date-input
-		[(ngModel)]="selected"
+		[(value)]="selected"
 		[min]="min"
 		[max]="max"
 		[focusedDate]="focusedDate"
@@ -109,7 +108,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 ```html
 <lu-form-field label="Date input example" inlineMessage="Inline message example">
 	<lu-date-input
-		[(ngModel)]="selected"
+		[(value)]="selected"
 		[min]="min"
 		[max]="max"
 		[focusedDate]="focusedDate"
@@ -126,7 +125,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 ```html
 <lu-form-field label="Date input example" inlineMessage="Inline message example">
 	<lu-date-input
-		[(ngModel)]="selected"
+		[(value)]="selected"
 		[min]="min"
 		[max]="max"
 		[focusedDate]="focusedDate"
@@ -143,15 +142,20 @@ import { IconComponent } from '@lucca-front/ng/icon';
 ### Input field
 
 ```js
-import { LOCALE_ID } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, LOCALE_ID, signal } from '@angular/core';
+import { form, FormField, required } from '@angular/forms/signals';
 import { CALENDAR_MODE, DATE2_CLEAR_BEHAVIOR, DateInputComponent } from '@lucca-front/ng/date2';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 ```
 
 ```html
 <lu-form-field>
-	<lu-date-input [(ngModel)]="selected" [min]="min" [max]="max" autocomplete="off" />
+	<lu-date-input [(value)]="selected" [min]="min" [max]="max" autocomplete="off" />
 </lu-form-field>
 <pr-story-model-display>{{ selected }}</pr-story-model-display>
+```
+
+```html
+<date-input-signal-forms-story />
 ```

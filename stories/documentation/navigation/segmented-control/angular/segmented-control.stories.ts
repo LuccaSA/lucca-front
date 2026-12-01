@@ -1,4 +1,3 @@
-import { FormsModule } from '@angular/forms';
 import { SegmentedControlComponent, SegmentedControlFilterComponent, SegmentedControlFilterLabelDirective } from '@lucca-front/ng/segmented-control';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
@@ -15,7 +14,7 @@ interface segmentedControlBasicStory {
 export default {
 	decorators: [
 		moduleMetadata({
-			imports: [SegmentedControlComponent, SegmentedControlFilterComponent, SegmentedControlFilterLabelDirective, FormsModule, StoryModelDisplayComponent],
+			imports: [SegmentedControlComponent, SegmentedControlFilterComponent, SegmentedControlFilterLabelDirective, StoryModelDisplayComponent],
 		}),
 	],
 	argTypes: {
@@ -74,7 +73,7 @@ function getTemplate(args: segmentedControlBasicStory): string {
 	</lu-segmented-control-filter>`
 		: `<lu-segmented-control-filter label="Lorem" value="0"${numericBadge} />`;
 
-	return `<lu-segmented-control${size}${vertical}${ariaLabel} [(ngModel)]="sample">
+	return `<lu-segmented-control${size}${vertical}${ariaLabel} [(value)]="sample">
 	${firstFilter}
 	<lu-segmented-control-filter label="Ipsum" value="1" />
 	<lu-segmented-control-filter label="Dolor sit amet" value="2" />

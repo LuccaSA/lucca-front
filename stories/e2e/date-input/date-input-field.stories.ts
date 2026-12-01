@@ -1,7 +1,7 @@
 import { expect, screen, userEvent, within } from 'storybook/test';
 import { createTestStory } from '@/helpers/stories';
 import { expectNgModelDisplay, pickDay, waitForAngular } from '@/helpers/test';
-import meta, { Basic } from '@/stories/forms/fields/date/date-input-field.stories';
+import meta, { Basic, SignalForms } from '@/stories/forms/fields/date/date-input-field.stories';
 
 export default {
 	...meta,
@@ -34,15 +34,6 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, args, co
 	await waitForAngular();
 	await expectNgModelDisplay(canvasElement, new Date(today.getFullYear(), today.getMonth(), targetDay).toString());
 
-	await context.step('Invalid date', async () => {
-		await userEvent.clear(input);
-		await userEvent.type(input, 'not a date');
-		await userEvent.keyboard('{Escape}');
-		await expectNgModelDisplay(canvasElement, 'Invalid Date');
-		await expect(input).toHaveAttribute('aria-invalid', 'true');
-	});
-	await waitForAngular();
-
 	await context.step('Select today after another date', async () => {
 		await userEvent.clear(input);
 		// We pick 15 because it should show only once
@@ -56,4 +47,31 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, args, co
 		await expectNgModelDisplay(canvasElement, new Date(today.getFullYear(), today.getMonth(), targetDay).toString());
 	});
 	await waitForAngular();
+});
+
+export const SignalFormsTEST = createTestStory(SignalForms, async ({ canvasElement, step }) => {
+	const canvas = within(canvasElement);
+	await waitForAngular();
+	const input = canvas.getByTestId('lu-date-input');
+	const today = new Date();
+	// We pick 15 because it should show only once
+	// Fallback if we're the 15th, pick 16
+	const targetDay = today.getDate() === 15 ? 16 : 15;
+
+	await step('Valid date', async () => {
+		await pickDay(input, targetDay);
+		await expectNgModelDisplay(canvasElement, new Date(today.getFullYear(), today.getMonth(), targetDay).toISOString());
+	});
+
+	await step('Invalid date', async () => {
+		await userEvent.clear(input);
+		await userEvent.type(input, 'not a date');
+		await userEvent.keyboard('{Escape}');
+		// Escape gives the focus back to the field, it is only flagged as invalid once the focus leaves it
+		await userEvent.click(document.body);
+		await waitForAngular();
+		await expectNgModelDisplay(canvasElement, '"start": null');
+		await expect(input).toHaveAttribute('aria-invalid', 'true');
+		await expect(canvas.getByText('Saisissez une date valide')).toBeVisible();
+	});
 });

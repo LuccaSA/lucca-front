@@ -29,6 +29,7 @@ import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive le champ. |
 | `placeholder` | `placeholder` | `string` | `''` | — | — | Modifie le placeholder au champ. |
 | `openOnFocus` | `openOnFocus` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `autocomplete` | `autocomplete` | `AutoFill` | `'off'` | — | — | — |
@@ -40,7 +41,14 @@ import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
 | `translateWithAI` | `translateWithAI` | `string` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `MultilanguageTranslation[]` | — | — |
 
 ### Injection tokens
 

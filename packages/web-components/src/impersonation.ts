@@ -50,7 +50,7 @@ export class ImpersonationElementComponent {
 	/**
 	 * Impersonated user, the connected user by default
 	 */
-	readonly selectedUser = model<ILuUser>();
+	readonly selectedUser = model<ILuUser | null>(null);
 
 	/**
 	 * Shows the toggle including former employees
@@ -66,7 +66,7 @@ export class ImpersonationElementComponent {
 		effect(() => {
 			users = this.users();
 			if (!this.selectedUser()) {
-				this.selectedUser.set(users.find(({ id }) => id === this.currentUserId()));
+				this.selectedUser.set(users.find(({ id }) => id === this.currentUserId()) ?? null);
 			}
 		});
 	}

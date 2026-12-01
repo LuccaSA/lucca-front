@@ -8,7 +8,6 @@
 
 ```js
 import { LOCALE_ID } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { DateInputComponent, DateRangeInputComponent } from '@lucca-front/ng/date2';
 import { FilterPillComponent, luFilterPillsTranslations } from '@lucca-front/ng/filter-pills';
 import { CheckboxInputComponent } from '@lucca-front/ng/forms';
@@ -16,7 +15,7 @@ import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 
 ```html
 <lu-filter-pill label="Date de début" name="startDate">
-	<lu-date-input [(ngModel)]="example" clearable />
+	<lu-date-input [(value)]="example" clearable />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ example }}</pr-story-model-display>
@@ -24,7 +23,7 @@ import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 <hr class="divider pr-u-marginBlock400" />
 
 <lu-filter-pill label="Période" name="periode">
-	<lu-date-range-input [(ngModel)]="examplePeriod" clearable />
+	<lu-date-range-input [(value)]="examplePeriod" clearable />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ examplePeriod | json }}</pr-story-model-display>
@@ -32,7 +31,7 @@ import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 
 ```html
 <lu-filter-pill label="Date de début" name="startDate">
-	<lu-date-input [(ngModel)]="example" [defaultValue]="defaultDate" />
+	<lu-date-input [(value)]="example" [defaultValue]="defaultDate" />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ example }}</pr-story-model-display>
@@ -40,7 +39,7 @@ import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 <hr class="divider pr-u-marginBlock400" />
 
 <lu-filter-pill label="Période" name="periode">
-	<lu-date-range-input [(ngModel)]="examplePeriod" [defaultValue]="defaultPeriod" />
+	<lu-date-range-input [(value)]="examplePeriod" [defaultValue]="defaultPeriod" />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ examplePeriod | json }}</pr-story-model-display>

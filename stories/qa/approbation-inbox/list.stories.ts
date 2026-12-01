@@ -1,6 +1,5 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import {
 	ApprobationInboxDetailComponent,
 	ApprobationInboxGroupComponent,
@@ -22,7 +21,6 @@ import { CDN_URL } from '@lucca-front/ng/core';
 	selector: 'approbation-inbox-list-stories',
 	templateUrl: './list.stories.html',
 	imports: [
-		FormsModule,
 		ApprobationInboxDetailComponent,
 		ApprobationInboxListComponent,
 		ApprobationInboxItemComponent,

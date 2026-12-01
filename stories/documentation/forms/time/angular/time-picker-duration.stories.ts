@@ -1,4 +1,3 @@
-import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
@@ -26,7 +25,7 @@ export default {
 	title: 'Documentation/Forms/Time/Angular/Duration',
 	decorators: [
 		moduleMetadata({
-			imports: [DurationPickerComponent, FormFieldComponent, FormsModule, BrowserAnimationsModule, StoryModelDisplayComponent],
+			imports: [DurationPickerComponent, FormFieldComponent, BrowserAnimationsModule, StoryModelDisplayComponent],
 		}),
 	],
 	argTypes: {
@@ -184,7 +183,7 @@ export const Basic: StoryObj<DurationStoryArgs> = {
 				},
 				argTypes,
 			)}>
-	<lu-duration-picker label="${label}"${generateInputs(inputArgs, inputArgTypes)} [(ngModel)]="example" (durationChange)="onDurationChange($event)" />
+	<lu-duration-picker label="${label}"${generateInputs(inputArgs, inputArgTypes)} [(value)]="example" (durationChange)="onDurationChange($event)" />
 </lu-form-field>
 
 <pr-story-model-display>{{ example }}</pr-story-model-display>`,

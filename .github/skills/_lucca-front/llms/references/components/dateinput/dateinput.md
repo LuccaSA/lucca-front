@@ -30,6 +30,7 @@ import { DateInputComponent } from '@lucca-front/ng/date2';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `format` | `format` | `(typeof DATE_FORMAT)[keyof typeof DATE_FORMAT]` | `DATE_FORMAT.DATE` | — | — | Modifie le format de date. |
 | `ranges` | `ranges` | `unknown` | `[]` | — | — | — |
 | `hideToday` | `hideToday` | `boolean` | `false` | — | `luBooleanAttribute` | Retire la mise en valeur de la date du jour. |
@@ -39,8 +40,8 @@ import { DateInputComponent } from '@lucca-front/ng/date2';
 | `hideWeekend` | `hideWeekend` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `mode` | `mode` | `'day' \| 'week' \| 'month' \| 'year'` | `'day'` | — | — | — |
 | `getCellInfo` | `getCellInfo` | `((day: Date, mode: CalendarMode) => CellStatus) \| null` | — | — | — | — |
-| `min` | `min` | `unknown` | `new Date('1/1/1000')` | — | `transformDateInputToDate` | Définit une date minimum de sélection. |
-| `max` | `max` | `unknown` | `null` | — | `transformDateInputToDate` | Définit une date maximum de sélection. |
+| `min` | `min` | `Date \| undefined, Date \| string \| null \| undefined` | `new Date('1/1/1000')` | — | — | Définit une date minimum de sélection. |
+| `max` | `max` | `Date \| undefined, Date \| string \| null \| undefined` | `undefined` | — | — | Définit une date maximum de sélection. |
 | `focusedDate` | `focusedDate` | `unknown` | `null` | — | `transformDateInputToDate` | — |
 | `calendarModeInput` | `calendarMode` | `CalendarMode \| null` | `null` | — | — | — |
 | `autocomplete` | `autocomplete` | `AutoFill` | `'off'` | — | — | — |
@@ -55,9 +56,16 @@ import { DateInputComponent } from '@lucca-front/ng/date2';
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
 | `calendarModeChange` | `calendarModeChange` | `CalendarMode` | — |
 | `panelOpened` | `panelOpened` | `void` | — |
 | `panelClosed` | `panelClosed` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `Date \| null` | — | — |
 
 ### Injection tokens
 

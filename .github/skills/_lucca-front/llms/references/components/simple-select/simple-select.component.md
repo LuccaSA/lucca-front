@@ -40,8 +40,12 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 		(addOption)="addOption($event)"
 		[options]="legumes | filterLegumes: clue"
 		(clueChange)="clue = $event; clueChange($event)"
-		[(ngModel)]="model.example"
+		[(value)]="model.example"
 	></lu-simple-select>
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>
+```
+
+```html
+<simple-select-signal-forms-story />
 ```

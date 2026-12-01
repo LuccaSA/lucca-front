@@ -79,7 +79,7 @@ import { ClearFormatComponent, HeadingsComponent, LinkComponent, ListStyleToolba
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `tags` | `tags` | `Tag[]` | — | ✅ | — | — |
+| `tags` | `tags` | `Tag[]` | — | ✅ | — | Liste des tags proposés par le plugin lu-rich-text-plugin-tag (clé, libellé, secondary, group). Requis. |
 
 ### TextStyleComponent (component)
 
@@ -115,10 +115,23 @@ import { ClearFormatComponent, HeadingsComponent, LinkComponent, ListStyleToolba
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive le champ. |
 | `placeholder` | `placeholder` | `string` | `''` | — | — | Applique un placeholder au champ. |
 | `disableSpellcheck` | `disableSpellcheck` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive le correcteur d’orthographe. |
 | `autoResize` | `autoResize` | `boolean` | `false` | — | `luBooleanAttribute` | Active / désactive l’autoresize du champ. |
 | `hideToolbar` | `hideToolbar` | `boolean` | `false` | — | `luBooleanAttribute` | Masque les options de mise en forme. |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `string \| null` | — | — |
 
 ### Injection tokens
 

@@ -1,7 +1,7 @@
 import { expect, screen, userEvent, within } from 'storybook/test';
 import { createTestStory } from '@/helpers/stories';
 import { expectNgModelDisplay, pickDay, repeatKeyboardUserEvent, waitForAngular } from '@/helpers/test';
-import meta, { Basic } from '@/stories/forms/date2/date-range-input.stories';
+import meta, { Basic, SignalForms } from '@/stories/forms/date2/date-range-input.stories';
 import { DateRange, DateRangeInputComponent } from '@lucca-front/ng/date2';
 import { StoryObj } from '@storybook/angular-vite';
 
@@ -38,9 +38,14 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 			await expectNgModelDisplay(canvasElement, `{ "start": "${expectedStart.toISOString()}", "end": "${expectedEnd.toISOString()}", "scope": "day" }`);
 		});
 	});
+});
+
+export const SignalFormsTEST = createTestStory(SignalForms, async ({ canvasElement, step }) => {
+	const canvas = within(canvasElement);
+	await waitForAngular();
+	const startInput = canvas.getByLabelText('Start');
 
 	await step('Invalid date', async () => {
-		await userEvent.clear(startInput);
 		await userEvent.type(startInput, 'not a date');
 		await userEvent.keyboard('{Escape}');
 		// Escape gives the focus back to the field, it is only flagged as invalid once the focus leaves it
