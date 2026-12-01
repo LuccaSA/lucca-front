@@ -1,4 +1,4 @@
-<div class="textField" [class.mod-valueAlignRight]="valueAlignRight()">
+<div class="textField" [class.mod-valueAlignRight]="valueAlignRight()" [class]="widthClass()">
 	<ng-template #addon let-addon="addon" let-type="type">
 		@if (addon.content) {
 			<span class="textField-{{ type }}" luFormFieldId="{{ type }}">
@@ -84,6 +84,6 @@
 			/>
 		}
 	} @else {
-		<span aria-hidden="true" data-content-before="–"></span>
+		<lu-presentation-no-value />
 	}
 </ng-container>

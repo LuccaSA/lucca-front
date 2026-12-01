@@ -1,8 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, Component, computed, ElementRef, forwardRef, inject, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, computed, ElementRef, forwardRef, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { PortalDirective } from '@lucca-front/ng/core';
+import { isNotNil, PortalDirective } from '@lucca-front/ng/core';
 import {
 	CoreSelectKeyManager,
 	CoreSelectPanelInstance,
@@ -12,11 +12,14 @@ import {
 	SELECT_PANEL_INSTANCE,
 	TreeDisplayPipe,
 	ɵCoreSelectPanelElement,
+	ɵfillScrollViewport,
 	ɵgetGroupTemplateLocation,
 	ɵinjectPointerNavigation,
 	ɵLuOptionComponent,
 	ɵLuOptionGroupPipe,
 } from '@lucca-front/ng/core-select';
+import { DialogComponent, DialogContentComponent, DialogHeaderComponent } from '@lucca-front/ng/dialog';
+import { IconComponent } from '@lucca-front/ng/icon';
 import { ListboxComponent, ListboxState, OptionComponent as ListboxOptionComponent } from '@lucca-front/ng/listbox';
 import { TreeBranchComponent } from '@lucca-front/ng/tree-select';
 import { EMPTY } from 'rxjs';
@@ -32,11 +35,15 @@ import { LuIsOptionSelectedPipe } from './option-selected.pipe';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: 'selectPanel',
+		'[class.mod-noSearch]': '!searchable',
 		'[class.colorPanel]': 'colorPanel()',
 		'[class.is-pointerNavigation]': 'pointerNavigation()',
 	},
 	imports: [
 		LuSelectPanelLayoutComponent,
+		DialogComponent,
+		DialogHeaderComponent,
+		DialogContentComponent,
 		FormsModule,
 		NgTemplateOutlet,
 		ɵLuOptionGroupPipe,
@@ -46,6 +53,7 @@ import { LuIsOptionSelectedPipe } from './option-selected.pipe';
 		ɵCoreSelectPanelElement,
 		ListboxComponent,
 		ListboxOptionComponent,
+		IconComponent,
 		TreeBranchComponent,
 		TreeDisplayPipe,
 	],
@@ -72,7 +80,9 @@ export class LuSelectPanelComponent<T> implements AfterViewInit, CoreSelectPanel
 	readonly optionKey = this.selectInput.optionKey;
 	colorPanel = this.selectInput.colorPicker;
 
-	initialValue: T | null = this.selectInput.value;
+	// `undefined` despite the select's own type when the control was written with no value,
+	// and the key manager forwards it to the public option comparer, which only accepts options
+	initialValue: T | null | undefined = this.selectInput.value;
 	readonly optionTpl = this.selectInput.optionTpl;
 
 	readonly options = signal<ɵCoreSelectPanelElement<T>[]>([]);
@@ -82,11 +92,12 @@ export class LuSelectPanelComponent<T> implements AfterViewInit, CoreSelectPanel
 
 	public readonly selected = computed(() => this.selectInput.valueSignal());
 
-	// Kept free of `null` so it doesn't widen `TreeBranchComponent`'s generic, which would in turn
-	// make its `toggleOne` output nullable and force a guard on `emitValue`.
+	// Kept free of nil so it doesn't widen `TreeBranchComponent`'s generic, which would in turn
+	// make its `toggleOne` output nullable and force a guard on `emitValue` — and so the public
+	// option comparer, which only accepts options, never receives an empty value.
 	protected readonly selectedOptions = computed(() => {
 		const selected = this.selected();
-		return selected === null ? [] : [selected];
+		return isNotNil(selected) ? [selected] : [];
 	});
 
 	readonly hasGrouping = computed(() => !!this.grouping());
@@ -103,6 +114,21 @@ export class LuSelectPanelComponent<T> implements AfterViewInit, CoreSelectPanel
 		}
 		return this.clue().length ? this.intl().emptyResults : this.intl().emptyOptions;
 	});
+
+	private readonly sheetViewport = viewChild<unknown, ElementRef<HTMLElement>>('sheetViewport', { read: ElementRef });
+
+	constructor() {
+		// Only the sheet needs the viewport filled by hand: it is sized to its own content, so a first
+		// page that doesn't reach its maximum height leaves nothing to scroll and `onScroll` — the only
+		// thing that asks for the next page — never fires. The popover panel caps its content at 20rem,
+		// which a page of options always overflows, so there it already works on its own.
+		ɵfillScrollViewport({
+			viewport: computed(() => this.sheetViewport()?.nativeElement),
+			optionCount: computed(() => this.dataSourceOptions().length),
+			loading: this.loading,
+			nextPage: () => this.panelRef.nextPage.emit(),
+		});
+	}
 
 	onScroll(evt: Event): void {
 		if (!(evt.target instanceof HTMLElement)) {
@@ -123,7 +149,7 @@ export class LuSelectPanelComponent<T> implements AfterViewInit, CoreSelectPanel
 			clueChange$: this.selectInput.searchable ? this.selectInput.clueChange$ : EMPTY,
 		});
 
-		if (this.initialValue !== null && !this.selectInput.clue) {
+		if (isNotNil(this.initialValue) && !this.selectInput.clue) {
 			this.keyManager.highlightOption(this.initialValue);
 		}
 	}

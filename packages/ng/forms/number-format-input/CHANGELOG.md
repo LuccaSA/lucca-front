@@ -1,3 +1,22 @@
+### 22.1.2
+
+#### Added
+
+- `minimumFractionDigits` and `maximumFractionDigits` inputs to override the default number of fraction digits, for instance a currency that `Intl` rounds to 0 digits.
+
+### 22.1.0
+
+#### Added
+
+- `width` input to size the input itself, using the form field width scale.
+
+### 22.0.6
+
+#### Fixed
+
+- Clearing an input bound with `[formField]` (signal forms) now resets its value instead of throwing `this.ngControl.reset is not a function`.
+- Form fields bound with `[formField]` (signal forms) are now marked dirty when the user changes the value.
+
 ### 21.1.3
 
 #### Fixed

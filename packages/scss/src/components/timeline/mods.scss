@@ -166,7 +166,8 @@
 			counter-increment: timeline;
 
 			&::before {
-				content: counter(timeline) / '';
+				@include a11y.content(counter(timeline));
+
 				font-size: var(--pr-t-font-body-XS-fontSize);
 				line-height: 1;
 			}
@@ -258,6 +259,7 @@
 	.timeline-step-title-icon {
 		&::before {
 			content: '';
+			// stylelint-disable-next-line declaration-property-value-disallowed-list -- Deprecated. Kept for consumer overrides.
 			color: var(--palettes-0, var(--palettes-text, var(--palettes-product-0)));
 			inline-size: 1rem;
 			block-size: 1rem;
@@ -403,6 +405,7 @@
 	.timeline-step-title {
 		&::before {
 			background-color: var(--palettes-700, var(--palettes-product-700));
+			// stylelint-disable-next-line declaration-property-value-disallowed-list -- Deprecated. Kept for consumer overrides.
 			color: var(--palettes-0, var(--palettes-text, var(--palettes-product-0)));
 		}
 	}

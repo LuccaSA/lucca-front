@@ -2,6 +2,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { EMPTY_STATE_HX, EMPTY_STATE_HX_STYLE, EmptyStatePageComponent } from '@lucca-front/ng/empty-state';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
+import { CDN_URL } from '@lucca-front/ng/core';
 
 export default {
 	title: 'Documentation/Feedback/Empty State/Angular/Page',
@@ -23,31 +24,36 @@ export default {
 				? ``
 				: `
 	hxStyle="${args['hxStyle']}"`;
+		const paramContentBackgroundColor =
+			!args['contentBackgroundColor'] || args['contentBackgroundColor'] === 'var(--pr-t-elevation-surface-default)'
+				? ``
+				: `
+	contentBackgroundColor="${args['contentBackgroundColor']}"`;
 		const paramIcon =
 			args['icon'] === ''
 				? ``
 				: `
-	icon="https://cdn.lucca.fr/lucca-front/assets/empty-states/message/${args['icon']}.svg"`;
+	icon="${CDN_URL}/lucca-front/assets/empty-states/message/${args['icon']}.svg"`;
 		const paramTopRightBackground =
 			args['topRightBackground'] === ''
 				? ``
 				: `
-	topRightBackground="https://cdn.lucca.fr/lucca-front/assets/empty-states/${args['topRightBackground']}.svg"`;
+	topRightBackground="${CDN_URL}/lucca-front/assets/empty-states/${args['topRightBackground']}.svg"`;
 		const paramTopRightForeground =
 			args['topRightForeground'] === ''
 				? ``
 				: `
-	topRightForeground="https://cdn.lucca.fr/lucca-front/assets/empty-states/${args['topRightForeground']}.svg"`;
+	topRightForeground="${CDN_URL}/lucca-front/assets/empty-states/${args['topRightForeground']}.svg"`;
 		const paramBottomLeftBackground =
 			args['bottomLeftBackground'] === ''
 				? ``
 				: `
-	bottomLeftBackground="https://cdn.lucca.fr/lucca-front/assets/empty-states/${args['bottomLeftBackground']}.svg"`;
+	bottomLeftBackground="${CDN_URL}/lucca-front/assets/empty-states/${args['bottomLeftBackground']}.svg"`;
 		const paramBottomLeftForeground =
 			args['bottomLeftForeground'] === ''
 				? ``
 				: `
-	bottomLeftForeground="https://cdn.lucca.fr/lucca-front/assets/empty-states/${args['bottomLeftForeground']}.svg"`;
+	bottomLeftForeground="${CDN_URL}/lucca-front/assets/empty-states/${args['bottomLeftForeground']}.svg"`;
 		return {
 			styles: [
 				`
@@ -61,7 +67,7 @@ export default {
 			template: `<lu-empty-state-page
 	heading="${heading}"
 	slotTop="${slotTop}"
-	description="${description}"${paramIcon}${paramTopRightBackground}${paramTopRightForeground}${paramBottomLeftBackground}${paramBottomLeftForeground}${paramHx}${paramHxStyle}
+	description="${description}"${paramIcon}${paramTopRightBackground}${paramTopRightForeground}${paramBottomLeftBackground}${paramBottomLeftForeground}${paramContentBackgroundColor}${paramHx}${paramHxStyle}
 >
 	<button luButton type="button" palette="product">Button</button>
 	<button luButton="outlined" type="button">Button</button>
@@ -173,7 +179,7 @@ export default {
 				type: 'text',
 			},
 			description: 'Modifie la couleur de fond du contenu (variable CSS, couleur hexadécimale, etc.).',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: 'var(--pr-t-elevation-surface-default)' } },
 		},
 		hx: {
 			control: {
@@ -182,7 +188,7 @@ export default {
 				max: EMPTY_STATE_HX.at(EMPTY_STATE_HX.length - 1),
 			},
 			description: 'Niveau de titre (sémantique).',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: '1' } },
 		},
 		hxStyle: {
 			control: {
@@ -191,7 +197,7 @@ export default {
 				max: EMPTY_STATE_HX_STYLE.at(EMPTY_STATE_HX_STYLE.length - 1),
 			},
 			description: '[v21.2] Niveau du titre (style).',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: '1' } },
 		},
 		heading: {
 			description: 'Titre du composant.',
@@ -203,6 +209,11 @@ export default {
 		},
 		slotTop: {
 			description: 'Ajout d’un slot au dessus du titre. [PortalContent]',
+			table: { category: 'inputs' },
+		},
+		illustration: {
+			control: false,
+			description: 'Ajoute une illustration à côté du contenu, généralement un `lu-empty-state-page-illustration` (voir la story Onboarding page). [PortalContent]',
 			table: { category: 'inputs' },
 		},
 	},

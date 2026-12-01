@@ -149,6 +149,36 @@ or
 npx ng update @lucca-front/ng@latest
 ```
 
+## AI agent skills
+
+Every version of `@lucca-front/ng` ships documentation written for AI agents (`node_modules/@lucca-front/ng/llms.txt` and `llms/`): component APIs and examples, deprecations, changelog, CSS tokens, design and writing guidelines — all matching the installed version.
+
+To make your agent (Claude Code, Copilot…) read it, install the `lucca-front` skill with [APM](https://microsoft.github.io/apm/). Add it to your project's `apm.yml`, **without a ref**:
+
+```yaml
+dependencies:
+  apm:
+    - LuccaSA/lucca-front/.github/skills/lucca-front
+```
+
+Then run:
+
+```
+apm install
+```
+
+The skill is deployed under `.claude/skills/lucca-front/`. It is a pointer to the documentation of the installed package, so there is nothing to change when you update Lucca Front.
+
+```yaml
+dependencies:
+  apm:
+    - LuccaSA/lucca-front/.github/skills/lucca-front#vX.Y.Z
+```
+
+> Already using `lucca-front-<M>-<m>` or `lucca-front-all`? Those folders no longer exist on `master`. If your installed package ships `llms.txt`, switch to the line above. Otherwise, pin your current path on `#v22.1.0` until you update. See [Migrating from the per-minor paths](scripts/generate-skills/README.md#depuis-les-anciens-chemins-par-mineure).
+
+Other skills (migrations, deprecated APIs…) are listed in [.github/skills/README.md](.github/skills/README.md).
+
 ## Storybook
 
 In order to work on Lucca Front, we use Storybook to display components.
@@ -159,36 +189,9 @@ In order to work on Lucca Front, we use Storybook to display components.
 
 ## Translations
 
-### How it works
+Translations are hosted by Lokalise and imported with `npm run i18n:update`. Components accept partial overrides through their `[intl]` input.
 
-Translations are hosted by Lokalise on `Lucca.Front` project and must be imported by launching the command at project root: `npm run i18n:update`.
-[Full translations documentation](https://www.notion.so/Lucca-Front-Traductions-Lokalise-173d278ab26e801b8462f90e1a93dd50)
-
-### Overrides
-
-Many Lucca Front components support translation overrides through the `[intl]` input. This allows you to customize specific translations without modifying the default translation files.
-
-Components use the `intlInputOptions()` function to create an `intl` input that:
-1. Automatically loads translations based on the current locale (`LOCALE_ID`)
-2. Accepts an object with partial translations to override specific keys
-3. Merges your custom translations with the default ones
-
-#### Example with Pagination Component
-
-**Override multiple keys**:
-```html
-<lu-pagination 
-  [from]="0" 
-  [to]="10" 
-  [itemsCount]="100" 
-  [intl]="{
-    results: 'Page {{from}}-{{to}} / {{itemsCount}}',
-    previous: 'Prev',
-    next: 'Next',
-    results: 'Showing {{from}} to {{to}} of {{itemsCount}} items'
-  }" 
-/>
-```
+See [docs/translations.md](docs/translations.md).
 
 ## Compatibility Table
 

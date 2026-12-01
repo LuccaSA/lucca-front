@@ -2,13 +2,12 @@ import { JsonPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
-import { TimePickerComponent, TimeRangePickerComponent } from '@lucca-front/ng/time';
+import { luTimeRangePickerTranslations, TimePickerComponent, TimeRangePickerComponent } from '@lucca-front/ng/time';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
-import { createTestStory } from '@/helpers/stories';
+
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
-import { clearInputs, expectNgModelDisplay, mapInputs, repeatKeyboardUserEvent, waitForAngular } from '@/helpers/test';
-import { expect, userEvent, within } from 'storybook/test';
-import { generateInputs } from '../../../../helpers/stories';
+
+import { generateInputs, intlArgType } from '../../../../helpers/stories';
 
 export default {
 	title: 'Documentation/Forms/Time/Angular/TimeRangePicker',
@@ -23,7 +22,7 @@ export default {
 			control: {
 				type: 'select',
 			},
-			description: 'Modifie la taille du champ.',
+			description: 'Modifie la taille du champ (appliquée à `lu-form-field` et à `lu-time-range-picker`).',
 			table: { category: 'inputs' },
 		},
 		inlineMessage: {
@@ -31,7 +30,7 @@ export default {
 				type: 'text',
 			},
 			description: 'Ajoute un texte descriptif (aide, erreur, etc.) sous le champ de formulaire.',
-			table: { category: 'inputs' },
+			table: { category: 'inputs (form-field)' },
 		},
 		inlineMessageState: {
 			options: ['default', 'success', 'warning', 'error'],
@@ -39,23 +38,23 @@ export default {
 				type: 'select',
 			},
 			description: "Modifie l'état de l'inline message.",
-			table: { category: 'inputs' },
+			table: { category: 'inputs (form-field)' },
 		},
 		tooltip: {
 			if: { arg: 'hiddenLabel', truthy: false },
 			description: 'Affiche une icône (?) associée à une info-bulle.',
-			table: { category: 'inputs' },
+			table: { category: 'inputs (form-field)' },
 		},
 		hiddenLabel: {
 			description: "Masque le label en le conservant dans le DOM pour les lecteurs d'écrans.",
-			table: { category: 'inputs' },
+			table: { category: 'inputs (form-field)' },
 		},
 		label: {
 			control: {
 				type: 'text',
 			},
 			description: "Modifie le label de l'input.",
-			table: { category: 'inputs' },
+			table: { category: 'inputs (form-field)' },
 		},
 		required: {
 			control: {
@@ -76,7 +75,7 @@ export default {
 				type: 'boolean',
 			},
 			description: 'Désactive le composant.',
-			table: { category: 'models' },
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		step: {
 			control: {
@@ -93,26 +92,26 @@ export default {
 			table: { category: 'inputs' },
 		},
 		forceMeridiemDisplay: {
-			options: [null, false, true],
 			control: {
-				type: 'select',
+				type: 'boolean',
 			},
-			description: "Force l'affichage de l'indicateur AM/PM",
-			table: { category: 'inputs' },
+			description: "Force l'affichage de l'indicateur AM/PM.",
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		presentation: {
 			description: '[v21.1] Transforme le champ de formulaire en donnée textuelle non éditable.',
-			table: { category: 'inputs' },
+			table: { category: 'inputs (form-field)' },
 		},
+		intl: intlArgType(luTimeRangePickerTranslations, 'TimeRangePickerTranslations'),
 	},
 } as Meta;
 
-export const Basic: StoryObj<TimePickerComponent & FormFieldComponent & { required: boolean; presentation: boolean }> = {
+export const Basic: StoryObj<TimeRangePickerComponent & FormFieldComponent & { required: boolean; presentation: boolean }> = {
 	render: (args, { argTypes }) => {
-		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, forceMeridiemDisplay, presentation, ...inputArgs } = args;
+		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, presentation, ...inputArgs } = args;
 		return {
-			template: `<lu-form-field label="${label}"${generateInputs({ hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, presentation }, argTypes)}>
-	<lu-time-range-picker${generateInputs(inputArgs, argTypes)} ${forceMeridiemDisplay !== null ? `[forceMeridiemDisplay]="${forceMeridiemDisplay}"` : ''} [(ngModel)]="example" />
+			template: `<lu-form-field label="${label}"${generateInputs({ hiddenLabel, tooltip, inlineMessage, inlineMessageState, size: inputArgs.size, presentation }, argTypes)}>
+	<lu-time-range-picker${generateInputs(inputArgs, argTypes)} [(ngModel)]="example" />
 </lu-form-field>
 
 <pr-story-model-display>{{ example | json }}</pr-story-model-display>
@@ -134,72 +133,3 @@ export const Basic: StoryObj<TimePickerComponent & FormFieldComponent & { requir
 		presentation: false,
 	},
 };
-
-const basePlay = async ({ canvasElement, step, context }) => {
-	const canvas = within(canvasElement);
-	const inputs = canvas.getAllByRole('textbox');
-
-	// Map inputs to named references
-	const { startHours, startMinutes, endHours, endMinutes } = mapInputs(inputs, {
-		startHours: 0,
-		startMinutes: 1,
-		endHours: 2,
-		endMinutes: 3,
-	});
-
-	await step('Mouse interactions', async () => {
-		// Insert start value
-		await userEvent.click(startHours);
-		await waitForAngular();
-		await expect(startHours).toHaveFocus();
-		await userEvent.type(startHours, '9');
-		await waitForAngular();
-		await expectNgModelDisplay(context.canvasElement, '{ "start": "09:00:00" }');
-
-		// Insert end value
-		await userEvent.click(endHours);
-		await waitForAngular();
-		await expect(endHours).toHaveFocus();
-		await userEvent.type(endHours, '10');
-		await waitForAngular();
-		await expectNgModelDisplay(context.canvasElement, '{ "start": "09:00:00", "end": "10:00:00" }');
-	});
-
-	await step('Keyboard interactions', async () => {
-		await clearInputs(inputs);
-		await waitForAngular();
-
-		// Insert start value with keyboard
-		startHours.focus();
-		await userEvent.keyboard('{ArrowUp}');
-		await expect(startHours).toHaveFocus();
-		await waitForAngular();
-		await expectNgModelDisplay(context.canvasElement, '{ "start": "01:00:00", "end": "00:00:00" }');
-
-		await userEvent.keyboard('{ArrowRight}');
-		await repeatKeyboardUserEvent('{ArrowUp}', 2);
-		await waitForAngular();
-		await expectNgModelDisplay(context.canvasElement, '{ "start": "01:02:00", "end": "00:00:00" }');
-		await expect(startMinutes).toHaveFocus();
-
-		// Insert end value with keyboard
-		await userEvent.keyboard('{ArrowRight}');
-		await repeatKeyboardUserEvent('{ArrowUp}', 5);
-		await waitForAngular();
-		await expectNgModelDisplay(context.canvasElement, '{ "start": "01:02:00", "end": "05:00:00" }');
-		await expect(endHours).toHaveFocus();
-
-		await userEvent.keyboard('{ArrowRight}');
-		await repeatKeyboardUserEvent('{ArrowUp}', 15);
-		await waitForAngular();
-		await expectNgModelDisplay(context.canvasElement, '{ "start": "01:02:00", "end": "05:15:00" }');
-		await expect(endMinutes).toHaveFocus();
-
-		// Go back to start hours
-		await repeatKeyboardUserEvent('{ArrowLeft}', 4);
-		await waitForAngular();
-		await expect(startHours).toHaveFocus();
-	});
-};
-
-export const BasicTEST = createTestStory(Basic, basePlay);

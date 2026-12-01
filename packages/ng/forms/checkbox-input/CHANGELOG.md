@@ -1,3 +1,27 @@
+### 22.1.3
+
+#### Fixed
+
+- The checkmark no longer disappears in browsers without alternative text support for generated content.
+
+### 22.0.6
+
+#### Fixed
+
+- Form fields bound with `[formField]` (signal forms) are now marked dirty when the user changes the value.
+
+### 21.4.1
+
+#### Fixed
+
+- Filter pill button now reflects programmatic changes of the control's value and disabled state, such as a form reset.
+
+### 21.3.0
+
+#### Changed
+
+- In filter pill mode, the checkbox is now rendered as a toggle button exposing `aria-pressed`, instead of a labelled checkbox.
+
 ### 21.1.0
 
 #### Added

@@ -2,6 +2,7 @@
 import storybook from 'eslint-plugin-storybook';
 
 import eslint from '@eslint/js';
+import globals from 'globals';
 import angular from 'angular-eslint';
 import localRules from './packages/eslint-plugin/index.ts';
 import prettier from 'eslint-plugin-prettier/recommended';
@@ -21,6 +22,10 @@ export default defineConfig(
 			// schematics && stories can be strictified
 			'packages/ng/schematics/**/*.ts',
 			'stories/**/*.ts',
+			// scenarios app: the host page is no Angular template, Playwright outputs are generated
+			'apps/scenarios/src/index.html',
+			'apps/scenarios/playwright-report/',
+			'apps/scenarios/test-results/',
 		],
 	},
 	{
@@ -164,6 +169,14 @@ export default defineConfig(
 			'@angular-eslint/template/prefer-control-flow': 'error',
 		},
 	},
+	// Scenarios app: a consuming application, its own selectors use the `app` prefix
+	{
+		files: ['apps/scenarios/**/*.ts'],
+		rules: {
+			'@angular-eslint/component-selector': ['error', { type: 'element', prefix: 'app', style: 'kebab-case' }],
+			'@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: 'app', style: 'camelCase' }],
+		},
+	},
 	// Storybook
 	{
 		files: ['stories/**/*.ts'],
@@ -190,6 +203,20 @@ export default defineConfig(
 			'@angular-eslint/template/prefer-self-closing-tags': 'off',
 			// TODO A lot of issues currently so a lot of rules are turned off. Would be nice to enable them but requires a lot of fixes
 			'@angular-eslint/template/button-has-type': 'off',
+		},
+	},
+	// Scripts: the llms-skill publisher is plain Node ESM, so the TypeScript blocks above
+	// never reach them — without this they ship unlinted.
+	{
+		files: ['scripts/llms-skill/**/*.mjs'],
+		extends: [eslint.configs.recommended],
+		languageOptions: {
+			ecmaVersion: 2023,
+			sourceType: 'module',
+			globals: globals.node,
+		},
+		rules: {
+			'no-console': 'off',
 		},
 	},
 	// Scripts: generate-skills is tooling code, downgrade strict rules to warn

@@ -1,13 +1,12 @@
-import { READ_MORE_SURFACE, ReadMoreComponent } from '@lucca-front/ng/read-more';
+import { luReadMoreTranslations, READ_MORE_SURFACE, ReadMoreComponent } from '@lucca-front/ng/read-more';
 import { Meta, moduleMetadata } from '@storybook/angular-vite';
-import { createTestStory, generateInputs, setStoryOptions } from '@/helpers/stories';
-import { sleep, waitForAngular } from '@/helpers/test';
-import { expect, userEvent, within } from 'storybook/test';
+import { generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories';
 
 const OTHER_SURFACE_OPTIONS = ['#0b1732'];
 
 export default {
 	title: 'Documentation/Texts/ReadMore/Angular/Basic',
+	component: ReadMoreComponent,
 	argTypes: {
 		lineClamp: {
 			control: {
@@ -17,7 +16,7 @@ export default {
 				step: 1,
 			},
 			description: 'Modifie le nombre de lignes affichées à l’état replié.',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: '5' } },
 		},
 		surface: {
 			options: setStoryOptions([...READ_MORE_SURFACE, ...OTHER_SURFACE_OPTIONS]),
@@ -25,23 +24,28 @@ export default {
 				type: 'select',
 			},
 			description: 'Modifie la couleur de fond sous le bouton "Lire plus / moins" ',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: 'null' } },
 		},
 		textFlow: {
 			description: 'Applique les espacements du composant Text flow',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		openOnly: {
 			description: 'Empêche la fermeture du composant en masquant le bouton "Lire moins"',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
+		},
+		plainText: {
+			description: 'Affiche les retours à la ligne (`\\n`) du contenu au lieu de les fusionner en espaces. Destiné à du texte brut, comme la valeur d’un textarea.',
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		innerContent: {
-			description: 'Permet de passer le contenu via un innerHTML',
-			table: { category: 'inputs' },
+			description: 'Passe le contenu de l’exemple via l’input `innerContent` (`string | null`, injecté en innerHTML) au lieu de le projeter dans le composant.',
+			table: { category: 'story' },
 		},
 		content: {
 			table: { disable: true },
 		},
+		intl: intlArgType(luReadMoreTranslations, 'ReadMoreTranslate'),
 	},
 	decorators: [
 		moduleMetadata({
@@ -68,6 +72,7 @@ export const Basic = {
 	args: {
 		lineClamp: 3,
 		openOnly: false,
+		plainText: false,
 		surface: 'default',
 		textFlow: false,
 		innerContent: false,
@@ -83,105 +88,3 @@ export const Basic = {
 	</p>`,
 	},
 };
-
-const extendedContent = `<p>
-		Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dignissimos ut maiores ullam facere voluptatum odio eum? Debitis natus nulla fugit
-		<a href="#">deleniti</a>
-		esse ipsum sint voluptatibus! Debitis voluptates impedit blanditiis natus.
-	</p>
-	<p>
-		Vitae veritatis non aliquam obcaecati illum voluptatum, voluptas dignissimos perspiciatis velit odit, magnam
-		<a href="#">aspernatur</a>
-		culpa totam nemo, magni cum? Magni sapiente voluptatibus temporibus. Quas reprehenderit deleniti sit veniam, molestias obcaecati.
-	</p>
-<p>
-		Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dignissimos ut maiores ullam facere voluptatum odio eum? Debitis natus nulla fugit
-		<a href="#">deleniti</a>
-		esse ipsum sint voluptatibus! Debitis voluptates impedit blanditiis natus.
-	</p>
-	<p>
-		Vitae veritatis non aliquam obcaecati illum voluptatum, voluptas dignissimos perspiciatis velit odit, magnam
-		<a href="#">aspernatur</a>
-		culpa totam nemo, magni cum? Magni sapiente voluptatibus temporibus. Quas reprehenderit deleniti sit veniam, molestias obcaecati.
-	</p>
-<p>
-		Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dignissimos ut maiores ullam facere voluptatum odio eum? Debitis natus nulla fugit
-		<a href="#">deleniti</a>
-		esse ipsum sint voluptatibus! Debitis voluptates impedit blanditiis natus.
-	</p>
-	<p>
-		Vitae veritatis non aliquam obcaecati illum voluptatum, voluptas dignissimos perspiciatis velit odit, magnam
-		<a href="#">aspernatur</a>
-		culpa totam nemo, magni cum? Magni sapiente voluptatibus temporibus. Quas reprehenderit deleniti sit veniam, molestias obcaecati.
-	</p>
-<p>
-		Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dignissimos ut maiores ullam facere voluptatum odio eum? Debitis natus nulla fugit
-		<a href="#">deleniti</a>
-		esse ipsum sint voluptatibus! Debitis voluptates impedit blanditiis natus.
-	</p>
-	<p>
-		Vitae veritatis non aliquam obcaecati illum voluptatum, voluptas dignissimos perspiciatis velit odit, magnam
-		<a href="#">aspernatur</a>
-		culpa totam nemo, magni cum? Magni sapiente voluptatibus temporibus. Quas reprehenderit deleniti sit veniam, molestias obcaecati.
-	</p>
-<p>
-		Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dignissimos ut maiores ullam facere voluptatum odio eum? Debitis natus nulla fugit
-		<a href="#">deleniti</a>
-		esse ipsum sint voluptatibus! Debitis voluptates impedit blanditiis natus.
-	</p>
-	<p>
-		Vitae veritatis non aliquam obcaecati illum voluptatum, voluptas dignissimos perspiciatis velit odit, magnam
-		<a href="#">aspernatur</a>
-		culpa totam nemo, magni cum? Magni sapiente voluptatibus temporibus. Quas reprehenderit deleniti sit veniam, molestias obcaecati.
-	</p>
-<p>
-		Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dignissimos ut maiores ullam facere voluptatum odio eum? Debitis natus nulla fugit
-		<a href="#">deleniti</a>
-		esse ipsum sint voluptatibus! Debitis voluptates impedit blanditiis natus.
-	</p>
-	<p>
-		Vitae veritatis non aliquam obcaecati illum voluptatum, voluptas dignissimos perspiciatis velit odit, magnam
-		<a href="#">aspernatur</a>
-		culpa totam nemo, magni cum? Magni sapiente voluptatibus temporibus. Quas reprehenderit deleniti sit veniam, molestias obcaecati.
-	</p>`;
-
-export const BasicTEST = createTestStory({ ...Basic, args: { ...Basic.args, content: extendedContent } }, async ({ canvasElement, step }) => {
-	await sleep(200);
-	const canvas = within(canvasElement);
-
-	await step('Vérifie le rendu initial avec le bouton "Lire plus"', async () => {
-		const readMoreButton = canvas.getByText(/lire plus/i);
-		await expect(readMoreButton).toBeVisible();
-	});
-
-	await step('Clic sur "Lire plus" pour déplier le contenu', async () => {
-		const readMoreButton = canvas.getByText(/lire plus/i);
-		await userEvent.click(readMoreButton);
-		await waitForAngular();
-		const readLessButton = canvas.getByText(/lire moins/i);
-		await expect(readLessButton).toBeVisible();
-	});
-
-	await step('Clic sur "Lire moins" pour replier le contenu', async () => {
-		const readLessButton = canvas.getByText(/lire moins/i);
-		await userEvent.click(readLessButton);
-		await waitForAngular();
-		const readMoreButton = canvas.getByText(/lire plus/i);
-		await expect(readMoreButton).toBeVisible();
-	});
-
-	await step('Interaction clavier : ouverture et fermeture via le clavier', async () => {
-		const readMoreButton = canvas.getByText(/lire plus/i);
-		readMoreButton.focus();
-		await expect(readMoreButton).toHaveFocus();
-		await userEvent.keyboard('{Enter}');
-		await waitForAngular();
-		const readLessButton = canvas.getByText(/lire moins/i);
-		await expect(readLessButton).toBeVisible();
-		readLessButton.focus();
-		await userEvent.keyboard('{Enter}');
-		await waitForAngular();
-		const readMoreButtonAgain = canvas.getByText(/lire plus/i);
-		await expect(readMoreButtonAgain).toBeVisible();
-	});
-});

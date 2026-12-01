@@ -53,6 +53,12 @@
 		flex-direction: column;
 		flex-grow: 1;
 
+		.dataTable {
+			// override required for Safari
+			block-size: auto;
+			flex-grow: 1;
+		}
+
 		&::before,
 		&::after {
 			content: '';
@@ -148,6 +154,12 @@
 				}
 			}
 		}
+	}
+
+	.dataTable-body-row.mod-group .dataTable-body-row-cell-expand {
+		position: sticky;
+		inset-inline-start: var(--components-dataTable-cell-padding-inline);
+		inline-size: fit-content;
 	}
 }
 

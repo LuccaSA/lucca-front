@@ -1,9 +1,7 @@
 import { IconComponent } from '@lucca-front/ng/icon';
-import { PLGPushComponent } from '@lucca-front/ng/plg-push';
+import { LuPlgPushTranslations, PLGPushComponent } from '@lucca-front/ng/plg-push';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
-import { createTestStory, generateInputs } from '@/helpers/stories';
-import { waitForAngular } from '@/helpers/test';
-import { expect, userEvent, within } from 'storybook/test';
+import { generateInputs, intlArgType } from '@/helpers/stories';
 
 export default {
 	title: 'Documentation/Feedback/PLG Push/Angular/Basic',
@@ -14,9 +12,10 @@ export default {
 		}),
 	],
 	render: (args, context) => {
-		const { description, linkLabel, linkURL, removed, ...inputs } = args;
+		const { removed, removedChange, ...inputs } = args;
 		return {
-			template: `<lu-plg-push ${generateInputs(inputs, context.argTypes)}${removed ? ' removed="true"' : ' '}>
+			props: { removed, removedChange },
+			template: `<lu-plg-push ${generateInputs(inputs, context.argTypes)} [(removed)]="removed" (removedChange)="removedChange($event)">
 	Bénéficiez de toutes les options liées au télétravail avec Timmi Office.
 	<a class="link mod-icon" href="#" target="_blank" rel="noopener noreferrer">
 		<span class="link-text">Demander un essai gratuit</span><!-- no text node here --><span class="link-icon"><lu-icon class="pr-u-displayContents" icon="arrowExternal" alt="Ouvrir dans une nouvelle fenêtre" /></span>
@@ -28,20 +27,36 @@ export default {
 		heading: {
 			type: 'string',
 			description: 'Ajoute un titre au composant.',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: '' } },
 		},
 		removable: {
 			control: {
 				type: 'boolean',
 			},
 			description: 'Rend le composant supprimable.',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
+		removed: {
+			control: {
+				type: 'boolean',
+			},
+			description: 'Masque le composant. Passe à `true` au clic sur le bouton de fermeture. Two-way.',
+			table: { category: 'models', type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+		},
+		removedChange: {
+			description: 'Événement déclenché lorsque `removed` change.',
+			action: 'removedChange',
+			control: false,
+			table: { category: 'outputs', type: { summary: 'boolean' } },
+		},
+		intl: intlArgType(LuPlgPushTranslations, 'LuPlgPushLabel'),
 	},
 } as Meta;
 
 export const Template: StoryObj<PLGPushComponent> = {
 	args: {
 		heading: ``,
+		removable: false,
+		removed: false,
 	},
 };

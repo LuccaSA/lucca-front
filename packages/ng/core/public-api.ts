@@ -1,3 +1,4 @@
+export * from './cdn';
 export * from './date/index';
 export * from './event/index';
 export * from './group/index';
@@ -5,8 +6,10 @@ export * from './id/index';
 export * from './misc';
 export * from './overlay/index';
 export * from './portal/index';
+export * from './random';
 export * from './route';
 export * from './signal';
+export * from './string';
 export * from './tools/class';
 export * from './transform/index';
 export * from './translate/index';

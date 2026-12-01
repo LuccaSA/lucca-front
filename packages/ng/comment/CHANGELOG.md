@@ -1,3 +1,19 @@
+### 22.1.3
+
+#### Fixed
+
+- The info separator no longer disappears in browsers without alternative text support for generated content.
+
+### 22.0.0
+
+#### Added
+
+- `plainText` input to preserve the line breaks of the comment content.
+
+#### Fixed
+
+- Separator before the date is no longer displayed when the author name is empty.
+
 ### 21.3.0
 
 #### Fixed

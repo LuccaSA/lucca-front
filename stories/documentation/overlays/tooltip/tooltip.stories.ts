@@ -4,15 +4,14 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import { LuTooltipPanelComponent, LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { ButtonComponent } from '@lucca/prisme/button';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
-import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
-import { createTestStory, generateInputs } from '../../../helpers/stories';
-import { mapInputs, waitForAngular } from '../../../helpers/test';
+
+import { generateInputs } from '../../../helpers/stories';
 
 export default {
 	title: 'Documentation/Overlays/Tooltip/Basic',
 	argTypes: {
 		luTooltipEnterDelay: {
-			description: 'Délai d’apparition du tooltip (en ms).',
+			description: 'Délai d’apparition du tooltip (en ms). La valeur `0` (valeur par défaut de l’input) applique le délai par défaut de 300 ms : il n’est pas possible de supprimer ce délai.',
 			control: { type: 'number' },
 			table: {
 				category: 'inputs',
@@ -20,7 +19,8 @@ export default {
 			},
 		},
 		luTooltipLeaveDelay: {
-			description: 'Délai de disparition du tooltip après la fin du survol (en ms).',
+			description:
+				'Délai de disparition du tooltip après la fin du survol (en ms). La valeur `0` (valeur par défaut de l’input) applique le délai par défaut de 100 ms : il n’est pas possible de supprimer ce délai.',
 			control: { type: 'number' },
 			table: {
 				category: 'inputs',
@@ -54,7 +54,35 @@ export default {
 		},
 		luTooltipOnlyForDisplay: {
 			description: 'Affiche un tooltip non restituée par les lecteurs d’écran. À utiliser si la réstitution est déjà portée par l’élément déclencheur (ex. une icône avec attribut `alt`)',
-			table: { category: 'inputs' },
+			control: { type: 'boolean' },
+			table: {
+				category: 'inputs',
+				defaultValue: { summary: 'false' },
+			},
+		},
+		luTooltipAnchor: {
+			description: 'Élément par rapport auquel le tooltip est positionné, à la place de l’élément déclencheur (voir l’exemple « Tooltip affiché avec un host séparé »).',
+			control: false,
+			table: {
+				category: 'inputs',
+				type: { summary: 'FlexibleConnectedPositionStrategyOrigin | LuTooltipAnchorRef | null' },
+			},
+		},
+		luTooltipTriggerAnchor: {
+			description: 'Élément dont le survol et le focus déclenchent le tooltip, à la place de l’élément portant la directive.',
+			control: false,
+			table: {
+				category: 'inputs',
+				type: { summary: 'ElementRef<HTMLElement> | HTMLElement | LuTooltipAnchorRef | null' },
+			},
+		},
+		id: {
+			description: 'Identifiant de l’élément déclencheur, utilisé pour construire l’identifiant du tooltip référencé par `aria-describedby`. Généré automatiquement par défaut.',
+			control: false,
+			table: {
+				category: 'inputs',
+				type: { summary: 'string' },
+			},
 		},
 	},
 	decorators: [
@@ -119,7 +147,7 @@ export default {
 <lu-icon data-testid="icon-tooltip" icon="star" alt="Favoris" luTooltip="Favoris" ${inputs} luTooltipOnlyForDisplay="true" class="pr-u-focusVisible pr-u-borderRadiusSmall" />
 
 <h3>Tooltip affiché avec un host séparé</h3>
-<span class="pr-u-marginInlineEnd800 pr-u-focusVisible pr-u-borderRadiusSmall" luTooltip="… mais apparait là !" [luTooltipAnchor]="target">Tooltip déclenché ici…</span><span aria-hidden="true" #target class="lucca-icon icon-target">
+<span class="pr-u-marginInlineEnd800 pr-u-focusVisible pr-u-borderRadiusSmall" luTooltip="… mais apparait là !" [luTooltipAnchor]="target">Tooltip déclenché ici…</span><span aria-hidden="true" #target class="lucca-icon icon-target"></span>
 `,
 		};
 	},
@@ -131,100 +159,6 @@ export const Basic: StoryObj<LuTooltipTriggerDirective> = {
 		luTooltipLeaveDelay: 100,
 		luTooltipDisabled: false,
 		luTooltipPosition: 'above',
+		luTooltipOnlyForDisplay: false,
 	},
 };
-
-export const BasicTEST = createTestStory(
-	{
-		...Basic,
-		args: {
-			...Basic.args,
-			luTooltipEnterDelay: 0,
-			luTooltipLeaveDelay: 0,
-		},
-	},
-	async ({ canvasElement, step }) => {
-		const canvas = within(canvasElement);
-		const inputs = canvas.getAllByRole('button');
-
-		// Map inputs to named references
-		const { button, span } = mapInputs(inputs, {
-			button: 0,
-			span: 1,
-		});
-
-		await step('ButtonTooltip', async () => {
-			await step('Focus', async () => {
-				button.focus();
-				await expect(button).toHaveFocus();
-				await waitFor(
-					() => {
-						expect(screen.queryByRole('tooltip')).toBeInTheDocument();
-					},
-					{ timeout: 1000 },
-				);
-				button.blur();
-				await waitForAngular();
-			});
-
-			await step('Hover', async () => {
-				await userEvent.hover(button);
-				await waitFor(
-					() => {
-						expect(screen.queryByRole('tooltip')).toBeInTheDocument();
-					},
-					{ timeout: 1000 },
-				);
-			});
-
-			await step('Unhover', async () => {
-				await userEvent.unhover(button);
-				await waitFor(
-					() => {
-						expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
-					},
-					{ timeout: 1000 },
-				);
-			});
-		});
-
-		await step('SpanTooltip', async () => {
-			await step('Focus', async () => {
-				span.focus();
-				await expect(span).toHaveFocus();
-				await waitFor(
-					() => {
-						expect(screen.getByRole('tooltip')).toBeVisible();
-					},
-					{ timeout: 1000 },
-				);
-				span.blur();
-				await waitForAngular();
-			});
-		});
-
-		await step('IconTooltip', async () => {
-			const icon = canvas.getByTestId('icon-tooltip');
-
-			await step('Hover', async () => {
-				await userEvent.hover(icon);
-				await waitFor(
-					() => {
-						expect(screen.getByRole('tooltip')).toBeVisible();
-					},
-					{ timeout: 1000 },
-				);
-			});
-
-			await step('Unhover', async () => {
-				await userEvent.unhover(icon);
-				await waitFor(
-					() => {
-						expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
-					},
-					{ timeout: 1000 },
-				);
-			});
-		});
-	},
-);

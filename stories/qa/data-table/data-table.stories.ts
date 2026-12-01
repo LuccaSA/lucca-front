@@ -1,5 +1,6 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { provideAnimations } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import {
@@ -19,8 +20,10 @@ import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 import { PaginationComponent } from '@lucca-front/ng/pagination';
 import { StatusBadgeComponent } from '@lucca-front/ng/status-badge';
 import { TagComponent } from '@lucca-front/ng/tag';
+import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { LuUserPictureComponent } from '@lucca-front/ng/user';
-import { Meta, StoryObj } from '@storybook/angular-vite';
+import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
+import { CDN_URL } from '@lucca-front/ng/core';
 
 @Component({
 	selector: 'data-table-stories',
@@ -46,6 +49,7 @@ import { Meta, StoryObj } from '@storybook/angular-vite';
 		CdkDropList,
 		CdkDrag,
 		EmptyStateSectionComponent,
+		LuTooltipTriggerDirective,
 	],
 	styles: [
 		`
@@ -61,6 +65,8 @@ import { Meta, StoryObj } from '@storybook/angular-vite';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class DataTableStory {
+	protected readonly cdnUrl = CDN_URL;
+
 	listItem: Array<{ id: number; header: string; cell: string }> = [
 		{ id: 1, header: 'Header 1', cell: 'cell 1' },
 		{ id: 2, header: 'Header 2', cell: 'cell 2' },
@@ -75,6 +81,11 @@ class DataTableStory {
 export default {
 	title: 'QA/DataTable',
 	component: DataTableStory,
+	decorators: [
+		applicationConfig({
+			providers: [provideAnimations()],
+		}),
+	],
 } as Meta;
 
 const template = () => ({});

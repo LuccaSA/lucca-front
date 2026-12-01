@@ -6,6 +6,7 @@
 @use '@lucca-front/scss/src/commons/utils/color';
 
 @mixin body {
+	// stylelint-disable-next-line declaration-property-value-disallowed-list -- Deprecated. Kept for consumer overrides.
 	background-color: var(--commons-background-base);
 	color: var(--pr-t-color-text);
 	font: var(--pr-t-font-body-M);
@@ -153,10 +154,12 @@
 		}
 
 		@each $productName, $productMap in config.$palettesAssets {
+			$productPalette: map.get(config.$palettesInterpolation, $productName);
+
 			.palette-#{$productName} {
-				--palettes-assets-primary-lighter: var(--palettes-#{$productName}-50);
-				--palettes-assets-primary-light: var(--palettes-#{$productName}-100);
-				--palettes-assets-primary-dark: var(--palettes-#{$productName}-200);
+				--palettes-assets-primary-lighter: var(--palettes-#{$productName}-50, #{map.get($productPalette, 50)});
+				--palettes-assets-primary-light: var(--palettes-#{$productName}-100, #{map.get($productPalette, 100)});
+				--palettes-assets-primary-dark: var(--palettes-#{$productName}-200, #{map.get($productPalette, 200)});
 
 				@each $level, $palette in $productMap {
 					@if $level == 'secondary' {
