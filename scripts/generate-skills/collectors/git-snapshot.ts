@@ -155,7 +155,8 @@ function extractInto(dir: string, tag: string, pathspec: string): void {
 		fs.mkdirSync(partial, { recursive: true });
 		// `git archive` applies `core.autocrlf` where `git show` does not: both must return the blob as committed.
 		git(['-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=tar', '-o', tarball, tag, '--', pathspec]);
-		execFileSync('tar', ['-xf', tarball, '-C', partial], { stdio: ['pipe', 'pipe', 'pipe'] });
+		// Relative path: Git Bash's GNU tar reads `C:\…` as a remote host.
+		execFileSync('tar', ['-xf', `../${path.basename(tarball)}`], { cwd: partial, stdio: ['pipe', 'pipe', 'pipe'] });
 		fs.renameSync(partial, dir);
 	} catch (err) {
 		// Another run renamed the same snapshot into place first.
