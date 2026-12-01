@@ -89,7 +89,7 @@ import { snapshotSkill, writeReviewChangelog } from './generators/version-diff-w
 import { auditStoryExamples, clearOutputViolations, reportOutputViolations } from './generators/output-guard';
 import { ensureZhReleaseIds } from './zh-release-guard';
 import { PreflightAbort, ensureReleasesExist, isNewMinor, refuseMinorForThisBranch, refuseOfflineRunOnNewMinor, refusePartialRunOnNewMinor } from './preflight';
-import { MinorResolution, followsCode, getTechnicalMinor, parseVersion, releaseDeclaration, resolveMinorVersion, resolveSourceVersion } from './version-config';
+import { MinorResolution, followsCode, getTechnicalMinor, lastReachableTag, parseVersion, releaseDeclaration, resolveMinorVersion, resolveSourceVersion } from './version-config';
 import { collectAllDocumentation } from './collectors/documentation';
 import { collectDeprecated } from './collectors/deprecated';
 import { collectSchematics } from './collectors/schematics';
@@ -381,7 +381,9 @@ async function main(): Promise<void> {
 		pinnedTag = flags.lastTag ?? manifest?.lastTag ?? null;
 		try {
 			if (flags.release) {
-				const declaration = releaseDeclaration(flags.release, resolveSourceVersion(flags.ref).version.tag);
+				const lastTag = lastReachableTag(flags.ref, { includeOwnTags: true });
+				if (!lastTag) throw new Error(`${flags.ref} ne contient aucun tag publié : impossible de nommer la skill.`);
+				const declaration = releaseDeclaration(flags.release, lastTag);
 				preparedMinor = declaration.minor ?? manifest?.minor ?? null;
 				pinnedTag = declaration.lastTag;
 			}

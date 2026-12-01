@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { documentedMinor, releaseDeclaration, resolveSourceVersion } from './version-config';
+import { documentedMinor, lastReachableTag, releaseDeclaration, resolveSourceVersion } from './version-config';
 
 const TAGS = ['v22.0.0', 'v22.1.0', 'v22.1.1', 'v22.2.0-rc.1'];
+const TAGGED_COMMIT = 'c0ffee';
 
 // cmd.exe keeps single quotes, so on Windows a shell-quoted `git tag -l 'v*'` matches no tag.
 vi.mock('child_process', () => ({
@@ -9,7 +10,8 @@ vi.mock('child_process', () => ({
 	execFileSync: vi.fn((file: string, args: string[]) => {
 		if (file !== 'git') throw new Error(`unexpected command ${file}`);
 		if (args[0] === 'rev-parse') return 'f00d\n';
-		if (args[0] === 'cat-file') return 'tree\n';
+		if (args[0] === 'cat-file') return args.at(-1) === TAGGED_COMMIT ? 'commit\n' : 'tree\n';
+		if (args[0] === 'tag' && args[1] === '--points-at') return args[2] === TAGGED_COMMIT ? 'v22.1.1\n' : '\n';
 		if (args[0] === 'tag') {
 			const pattern = new RegExp(`^${args.at(-1)!.replace(/\./g, '\\.').replace(/\*/g, '.*')}$`);
 			return TAGS.filter((tag) => pattern.test(tag)).join('\n') + '\n';
@@ -55,6 +57,24 @@ describe('resolveSourceVersion', () => {
 		const ref = 'f00d';
 
 		expect(() => resolveSourceVersion(ref, null, 'v22.3.0')).toThrow(/v22\.3\.0/);
+	});
+});
+
+describe('lastReachableTag', () => {
+	it('should keep the tag pointing at the commit when a release declaration includes its own tags', () => {
+		const ref = TAGGED_COMMIT;
+
+		const tag = lastReachableTag(ref, { includeOwnTags: true });
+
+		expect(tag).toBe('v22.1.1');
+	});
+
+	it('should skip the tag pointing at the commit when documentation regeneration excludes its own tags', () => {
+		const ref = TAGGED_COMMIT;
+
+		const resolution = resolveSourceVersion(ref);
+
+		expect(resolution.version.tag).toBe('v22.1.0');
 	});
 });
 
