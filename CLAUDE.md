@@ -19,7 +19,9 @@ npx vitest run packages/ng/button/button.spec.ts   # un seul fichier de test
 npx vitest run -t "nom du test"                     # un seul test par son nom
 npm run test:eslint-plugin   # tests du plugin ESLint local (workspace dédié)
 npm run test-storybook       # tests d'interaction Storybook (vitest --project=storybook)
-npm run lint                 # lint:es (eslint packages/) + lint:style (stylelint SCSS)
+npm run start:scenarios      # app de scénarios (port 4300) : les composants dans une vraie app Angular, avec le router
+npm run test-scenarios       # parcours Playwright sur l'app de scénarios (dialogs routés, historique, axe) ; lance l'app tout seul
+npm run lint                 # lint:es (eslint packages/ apps/) + lint:style (stylelint SCSS)
 npm run lint:fix             # les deux, avec --fix
 npm run build                # build:ng (prisme + ng via le builder `@angular/build:library`) puis build.js (scss, icons, schematics) → dist/
 npm run i18n:update          # récupère les traductions depuis Lokalise et prettifie les translations.ts

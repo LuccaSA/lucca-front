@@ -83,7 +83,7 @@ test('Planning a harvest', async ({ page }) => {
 				{
 					rule: 'aria-allowed-role',
 					selector: 'lu-form-field label[role="presentation"]',
-					reason: 'lu-form-field turns its label into a presentation one around a fieldset based input (date range), and a label allows no role',
+					reason: 'lu-date-range-input gives the form field label a presentation role, which a label does not allow (#5796)',
 				},
 			],
 		});
