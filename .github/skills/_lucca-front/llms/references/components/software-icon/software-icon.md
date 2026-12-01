@@ -80,6 +80,12 @@ import { SoftwareIconComponent } from '@lucca-front/ng/software-icon';
 
 ### Notes de release (ZeroHeight)
 
+#### 22.1.2
+
+##### Added
+
+- `integrations` and `business-trips` values for the `icon` input.
+
 #### 22.0.0
 
 ##### Fixed
