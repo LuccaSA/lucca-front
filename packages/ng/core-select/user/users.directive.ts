@@ -69,7 +69,7 @@ export class LuCoreSelectUsersDirective<T extends LuCoreSelectUser = LuCoreSelec
 	/** @deprecated use `uniqueOperationIds` instead */
 	readonly appInstanceId = input(null, { transform: luNullableNumberAttribute });
 	readonly enableFormerEmployees = input(false, { transform: luBooleanAttribute });
-	readonly displayMeOption = input(true, { transform: luBooleanAttribute });
+	readonly displayMeOption = input<boolean, boolean | `${boolean}` | ''>(true, { transform: luBooleanAttribute });
 	readonly customUserOptionTpl = model<TemplateRef<LuOptionContext<T>> | Type<unknown> | undefined>();
 
 	readonly includeFormerEmployees = signal(false);
