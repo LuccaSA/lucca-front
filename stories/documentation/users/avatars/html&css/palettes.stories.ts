@@ -49,7 +49,7 @@ Palettes.parameters = {
 	docs: {
 		description: {
 			story:
-				'Une classe `palette-*` sur `.avatar-picture` colore le fond et les initiales avec l’une des 16 palettes décoratives, même quand l’application ne charge pas la palette. Le composant Angular la choisit à partir du nom de l’utilisateur. **Déprécié** : une couleur de fond en style en ligne garde des initiales blanches, sans garantir leur contraste.',
+				'Une classe `palette-*` sur `.avatar-picture` colore le fond avec l’une des 16 palettes décoratives, même quand l’application ne charge pas la palette. Le composant Angular la choisit à partir du nom de l’utilisateur. **Déprécié** : une couleur de fond en style en ligne garde des initiales blanches, sans garantir leur contraste.',
 		},
 	},
 };

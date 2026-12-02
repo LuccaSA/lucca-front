@@ -91,12 +91,9 @@
 	}
 }
 
-// The fallback values keep the colors available when the app does not load the palette.
+// The fallback value keeps the color available when the app does not load the palette.
 @mixin palette($palette) {
-	$shades: map.get(config.$palettesInterpolation, $palette);
-
-	--components-avatar-picture-background: var(--palettes-#{$palette}-100, #{map.get($shades, 100)});
-	--components-avatar-picture-initials-color: var(--palettes-#{$palette}-800, #{map.get($shades, 800)});
+	--components-avatar-picture-background: var(--palettes-#{$palette}-100, #{map.get(config.$palettesInterpolation, $palette, 100)});
 }
 
 @mixin AI {
