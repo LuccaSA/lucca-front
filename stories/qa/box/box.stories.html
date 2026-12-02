@@ -92,7 +92,9 @@
 			</td>
 			<td>
 				<div class="demo-QAtable-list">
-					<lu-box theme="fancyDark" heading="Title" subheading="Subheading" bubbleIcon="fileCopy" style="inline-size: 100%">Custom content</lu-box>
+					<lu-box theme="fancyDark" heading="Title" subheading="Subheading" bubbleIcon="fileCopy" style="inline-size: 100%"
+						>Custom content</lu-box
+					>
 				</div>
 			</td>
 		</tr>
@@ -181,11 +183,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -218,11 +216,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -255,11 +249,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -292,11 +282,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -371,11 +357,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -499,6 +481,40 @@
 						>Jujubes toppin gvueoat cake cake lemon drops chupa chups sweet roll. Macaroon icing tootsie roll bonbon dragée carrot cake
 						sweet roll. Pie gingerbread jelly beans cotton candy tart lollipop bonbon candy. Bonbon chocolate gingerbread pastry.</lu-box
 					>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Flex layout set on the box by the app</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<!-- Reproduces an app stylesheet (.imports-box) that turns the box itself into a flex container -->
+					<div class="box" style="inline-size: 100%; display: flex; flex-direction: column; gap: var(--pr-t-spacings-150)">
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-box style="inline-size: 100%; display: flex; flex-direction: column; gap: var(--pr-t-spacings-150)">
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+					</lu-box>
 				</div>
 			</td>
 		</tr>

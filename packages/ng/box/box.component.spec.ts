@@ -33,6 +33,33 @@ describe(BoxComponent.name, () => {
 		expect(container.querySelector('.box-slot')).toHaveTextContent('Content');
 	});
 
+	it('should keep the content as direct children of the box without header nor ornaments', async () => {
+		const { container } = await render(`<lu-box><p>First</p><p>Second</p></lu-box>`, { imports: [BoxComponent] });
+
+		expect(container.querySelector('.box-slot')).toBeNull();
+		expect(container.querySelectorAll('lu-box > p')).toHaveLength(2);
+	});
+
+	it('should wrap the content in the slot when the box has a header', async () => {
+		const { container } = await render(`<lu-box heading="Title"><p>First</p><p>Second</p></lu-box>`, { imports: [BoxComponent] });
+
+		expect(container.querySelectorAll('lu-box > .box-slot > p')).toHaveLength(2);
+	});
+
+	it('should keep the content when the header is added or removed', async () => {
+		const { container, rerender } = await render(`<lu-box [heading]="heading"><p>Content</p></lu-box>`, {
+			imports: [BoxComponent],
+			componentProperties: { heading: undefined as string | undefined },
+		});
+
+		await rerender({ componentProperties: { heading: 'Title' } });
+		expect(container.querySelector('lu-box > .box-slot > p')).toHaveTextContent('Content');
+
+		await rerender({ componentProperties: { heading: undefined } });
+		expect(container.querySelector('.box-slot')).toBeNull();
+		expect(container.querySelector('lu-box > p')).toHaveTextContent('Content');
+	});
+
 	it('should display ornaments on fancy themes only', async () => {
 		const { container, rerender } = await render(BoxComponent, {
 			inputs: { theme: 'fancyLight', bubble: 1, illustration: 'calendar' },

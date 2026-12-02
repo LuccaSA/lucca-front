@@ -5,26 +5,32 @@
 		</button>
 	</div>
 }
-@if (heading(); as heading) {
-	<div class="box-header">
-		@if (bubbleIcon(); as bubbleIcon) {
-			<lu-bubble-icon [icon]="bubbleIcon" />
-		} @else {
-			<ng-content select="[boxHeaderStartSlot]" />
-		}
-		<div class="box-header-text">
-			<div class="box-header-text-heading" role="heading" [attr.aria-level]="headingLevel()">
-				<ng-container *luPortal="heading" />
-			</div>
-			@if (subheading(); as subheading) {
-				<p class="box-header-text-subheading"><ng-container *luPortal="subheading" /></p>
+<ng-template #content><ng-content /></ng-template>
+@if (hasLayout()) {
+	@if (heading(); as heading) {
+		<div class="box-header">
+			@if (bubbleIcon(); as bubbleIcon) {
+				<lu-bubble-icon [icon]="bubbleIcon" />
+			} @else {
+				<ng-content select="[boxHeaderStartSlot]" />
 			}
+			<div class="box-header-text">
+				<div class="box-header-text-heading" role="heading" [attr.aria-level]="headingLevel()">
+					<ng-container *luPortal="heading" />
+				</div>
+				@if (subheading(); as subheading) {
+					<p class="box-header-text-subheading"><ng-container *luPortal="subheading" /></p>
+				}
+			</div>
 		</div>
-	</div>
-}
-<div class="box-slot"><ng-content /></div>
-@if (isFancy() && (bubble() || illustration())) {
-	<div class="box-illustrations">
-		<lu-ornament [bubble]="bubble()" [illustration]="illustration()" />
-	</div>
+	}
+	<div class="box-slot"><ng-container *ngTemplateOutlet="content" /></div>
+	@if (hasOrnaments()) {
+		<div class="box-illustrations">
+			<lu-ornament [bubble]="bubble()" [illustration]="illustration()" />
+		</div>
+	}
+} @else {
+	<!-- Without header nor ornaments, the content stays a direct child of the box, as before the header was introduced -->
+	<ng-container *ngTemplateOutlet="content" />
 }
