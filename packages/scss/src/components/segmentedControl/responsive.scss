@@ -1,9 +1,7 @@
 @use '@lucca-front/scss/src/commons/utils/media';
 @use 'mods' as *;
 
-// stylelint-disable scss/dollar-variable-pattern -- Private to the module
-$-verticalMaxDefault: 'XXS';
-// stylelint-enable scss/dollar-variable-pattern
+$_verticalMaxDefault: 'XXS';
 
 @mixin responsive(
 	$at: 'container',
@@ -14,7 +12,7 @@ $-verticalMaxDefault: 'XXS';
 	$scope: null
 ) {
 	@if not $verticalMin and not $verticalMax {
-		$verticalMax: $-verticalMaxDefault;
+		$verticalMax: $_verticalMaxDefault;
 	}
 
 	$selector: '.segmentedControl';

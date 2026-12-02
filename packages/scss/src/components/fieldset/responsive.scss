@@ -1,13 +1,11 @@
 @use '@lucca-front/scss/src/commons/utils/media';
 @use 'mods' as *;
 
-// stylelint-disable scss/dollar-variable-pattern -- Private to the module
-$-narrowMaxDefault: 'XXS';
-// stylelint-enable scss/dollar-variable-pattern
+$_narrowMaxDefault: 'XXS';
 
 @mixin responsive($at: 'container', $containerName: 'zone', $narrowMin: null, $narrowMax: null, $narrowInverted: false, $scope: null) {
 	@if not $narrowMin and not $narrowMax {
-		$narrowMax: $-narrowMaxDefault;
+		$narrowMax: $_narrowMaxDefault;
 	}
 
 	$selector: '.fieldset';
