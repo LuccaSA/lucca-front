@@ -210,7 +210,7 @@ Notes composant :
 
 Avant d'écrire, passer par le tri (§« Composants et directives : évaluer avant d'écrire »).
 
-Comme un composant : un host applique la directive, on pilote via inputs (`setInput`) et on vérifie l'effet sur le DOM ou le host. Modèle : `packages/ng/core/portal/portal.directive.spec.ts`.
+Comme un composant : un host applique la directive, on pilote via inputs (`setInput`) et on vérifie l'effet sur le DOM ou le host. Modèle : `packages/prisme/core/portal/portal.directive.spec.ts`.
 
 ---
 
