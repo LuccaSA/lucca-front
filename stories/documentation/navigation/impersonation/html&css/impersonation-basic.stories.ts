@@ -15,7 +15,7 @@ function getTemplate(args: ImpersonationBasicStory): string {
 	<button type="button" class="impersonation-trigger${active}" aria-expanded="false" aria-controls="popover-content-0">
 		<span class="pr-u-mask">Switch profile:</span>
 		<div class="avatar mod-softRounded mod-S">
-			<div class="avatar-picture" style="background-color: rgb(92, 214, 200)">
+			<div class="avatar-picture palette-lavender">
 				<span translate="no" class="avatar-picture-initials">DP</span>
 			</div>
 		</div>

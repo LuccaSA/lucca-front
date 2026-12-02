@@ -15,7 +15,7 @@ function getTemplate(args: ApprobationInboxListItemStory): string {
 				<div class="approbationInbox-list-content-items-item-content-info">
 					<div class="approbationInbox-list-content-items-item-content-info-visual">
 						<div class="avatar mod-M">
-							<div class="avatar-picture" style="background-color: rgb(214, 92, 92)">
+							<div class="avatar-picture palette-watermelon">
 								<span translate="no" class="avatar-picture-initials">VV</span>
 							</div>
 						</div>

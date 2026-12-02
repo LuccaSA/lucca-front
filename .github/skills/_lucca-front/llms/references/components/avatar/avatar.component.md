@@ -293,7 +293,7 @@ Classe CSS : `.avatar`
 	<img alt="" class="avatar-picture" loading="lazy" src="https://cdn.lucca.fr/lucca-front/avatars/finn.png" />
 </span>
 <span class="avatar" translate="no">
-	<span class="avatar-picture" style="background-color: rgb(202, 92, 214)">
+	<span class="avatar-picture palette-dragonfruit">
 		<span class="avatar-picture-initials">FM</span>
 	</span>
 </span>
