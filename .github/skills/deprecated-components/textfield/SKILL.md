@@ -1,316 +1,291 @@
 ---
 name: textfield
-description: 'Migre le Deprecated Textfield vers le Textfield Angular moderne de Lucca Front, avec stratégie anti-régression.'
+description: 'Migre l’ancien textfield de Lucca Front (`.textfield`, `.textfield-label`, `.textfield-messages`…) vers `lu-form-field` + `lu-text-input`, `lu-inline-message` ou les classes `.form-field` / `.formLabel`. Ne remplace que les cas dont le rendu reste identique ou dont l’écart est validé ; tout le reste est laissé tel quel et listé dans un rapport. Use when migrating deprecated `.textfield` usages, when someone says « migrer les textfields », « textfield déprécié », or when a lucca-front-migrate-22-x skill finds `.textfield` left in a project.'
 ---
 
 # textfield
 
-Ce skill migre les anciens textfields (markup CSS legacy) vers les composants Angular modernes Lucca Front, en minimisant les regressions.
+Ce skill remplace l’ancien textfield (markup CSS `.textfield`) par les composants actuels de Lucca Front :
 
-Le composant cible Angular est :
-- `FormFieldComponent` depuis `@lucca-front/ng/form-field`
-- `TextInputComponent` depuis `@lucca-front/ng/forms`
-- `NumberInputComponent` depuis `@lucca-front/ng/forms` (pour les champs numeriques)
+- `lu-form-field` (`@lucca-front/ng/form-field`) — le libellé, la largeur, la taille, les messages ;
+- `lu-text-input` (`@lucca-front/ng/forms`) — le champ texte ;
+- `lu-inline-message` (`@lucca-front/ng/inline-message`) — un message sous un champ ;
+- les classes HTML `.form-field` et `.formLabel` — quand le contrôle n’est pas un composant Lucca Front.
 
----
+## Principe
 
-## Objectif
+Chaque usage est classé dans l’une de trois catégories :
 
-1. Detecter les textfields legacy dans les templates Angular (`.html` et templates inline TS).
-2. Migrer automatiquement uniquement les cas simples.
-3. Isoler les cas complexes necessitant une intervention humaine.
-4. Verifier la non-regression fonctionnelle (binding, validation, accessibilite, UX).
+| Catégorie | Traitement |
+|---|---|
+| **Exact** — même rendu | Remplacé. |
+| **Proche, migré** — un petit écart visuel connu et accepté | Remplacé. |
+| **Ignoré** — pas d’équivalent, ou l’interface changerait | **Laissé tel quel**, et listé dans le rapport avec sa raison. |
 
----
-
-## Principes directeurs
-
-- Ne pas utiliser de schematic pour cette migration.
-- Migrer fichier par fichier avec un controle fin.
-- Ne jamais migrer automatiquement un cas ambigu ou complexe.
-- Si un cas est complexe : ne pas modifier le code, annoter et classer en manuel.
+Un usage n’est remplacé que si **tous** ses éléments (wrapper, mods, contrôle, suffixe, libellé, messages) tombent dans les deux premières catégories. Un seul élément ignoré suffit à ignorer tout le champ.
 
 ---
 
-## Etape 1 - Detection des usages deprecies
+## Règles
 
-Chercher en priorite les patterns suivants :
+- **Ne jamais casser l’interface.** Dans le doute, ignorer. Un champ ignoré n’est pas un échec : il reste fonctionnel et figure dans le rapport.
+- **Ne jamais toucher à la logique du formulaire** : noms de contrôles, validateurs, `FormGroup`, `ngModel`, observables, conditions d’affichage.
+- **Ne jamais ajouter de validateur.** En particulier, ne pas ajouter `required` pour faire apparaître un astérisque : l’attribut branche une vraie validation.
+- **Pas de commentaire dans le code** pour les cas ignorés : ils vont dans le rapport.
+- Pas de refacto d’opportunité : on migre les textfields, rien d’autre.
 
-### Pattern legacy principal
+---
+
+## Étape 1 — Inventaire
+
+Chercher dans les templates Angular (`.html` et `template:` inline) :
+
+- les wrappers `.textfield` (sur `<label>` ou `<div>`), y compris `[class.textfield]` ;
+- les fragments utilisés hors d’un wrapper : `.textfield-label`, `.textfield-messages` ;
+- les surcharges SCSS / CSS qui ciblent `.textfield` (sélecteurs `.textfield`, `.textfield-*`, `:host-context(.textfield)`) ;
+- les tests qui ciblent ces classes (`By.css('.textfield…')`, `querySelector`, sélecteurs e2e).
+
+Donner au dev un ordre de grandeur (nombre de fichiers, nombre de wrappers) avant de modifier quoi que ce soit.
+
+## Étape 2 — Classer chaque wrapper `.textfield`
+
+Selon ce qu’il contient :
+
+| Contenu du wrapper | Cible | Section |
+|---|---|---|
+| un `<input class="textfield-input">` de type `text`, `email`, `password` ou `url` (ou sans `type`) | `lu-form-field` + `lu-text-input` | 3.A |
+| un `lu-simple-select`, `lu-multi-select` ou `lu-date-input` | `lu-form-field` autour du composant | 3.B |
+| un composant maison (`app-*`…) ou un `<select>` natif | classes HTML `.form-field` + `.formLabel` | 3.C |
+| autre chose (`textarea`, `input[type=number]`, autre `type`, plusieurs contrôles) | — | ignoré |
+
+Puis vérifier les **cas ignorés** de l’Étape 4 : s’il y en a un, le champ entier est ignoré.
+
+## Étape 3 — Remplacer
+
+### 3.A — Champ texte → `lu-form-field` + `lu-text-input`
 
 ```html
-<label class="textfield ...">
-  <input class="textfield-input" ... />
-  <span class="textfield-label">...</span>
+<!-- avant -->
+<label class="textfield mod-long mod-S">
+	<input class="textfield-input" type="text" formControlName="name" placeholder="Nom" />
+	<span class="textfield-label">Nom</span>
+</label>
+
+<!-- après -->
+<lu-form-field label="Nom" width="40" size="S">
+	<lu-text-input formControlName="name" placeholder="Nom" />
+</lu-form-field>
+```
+
+Attributs à reporter **tels quels** sur `lu-text-input` : `formControlName`, `[formControl]`, `[(ngModel)]` / `(ngModelChange)`, `placeholder`, `type`, `autocomplete`, `maxlength`, `minlength`, `required`, `disabled`.
+
+Sans attribut `autocomplete` sur l’ancien input, ne rien ajouter : `lu-text-input` met `autocomplete="off"` par défaut, et la perte des suggestions du navigateur est un écart accepté.
+
+Le contrôle doit être relié à un formulaire (`formControlName`, `[formControl]` ou `ngModel`) : sans lui, `lu-text-input` ne fonctionne pas → ignoré.
+
+Appliquer ensuite les tables de correspondance (section 3.D).
+
+### 3.B — Wrapper autour d’un composant Lucca Front → `lu-form-field`
+
+```html
+<!-- avant -->
+<label class="textfield mod-standard">
+	<lu-simple-select formControlName="owner" [options]="owners" />
+	<span class="textfield-label">Responsable</span>
+</label>
+
+<!-- après -->
+<lu-form-field label="Responsable" width="30">
+	<lu-simple-select formControlName="owner" [options]="owners" />
+</lu-form-field>
+```
+
+Le composant interne ne change pas. Largeur, taille, libellé et messages suivent la section 3.D.
+
+### 3.C — Wrapper autour d’un composant maison ou d’un `<select>` natif → classes HTML
+
+`lu-form-field` lève une erreur s’il ne trouve pas de contrôle Lucca Front à l’intérieur : on passe donc par les classes HTML.
+
+Conditions, **toutes** obligatoires :
+
+- le wrapper n’a pas d’autre mod qu’une largeur ou `mod-block` (pas de `mod-S`, `mod-XS`, `is-error`, `mod-search`…) ;
+- aucune surcharge CSS ne cible `.textfield` dans le composant ni dans le composant maison ;
+- aucun test ne cible `.textfield` ou `.textfield-label` pour ce champ.
+
+**Garder la même balise** pour ne pas casser l’association implicite entre le libellé et le contrôle :
+
+```html
+<!-- avant -->
+<label class="textfield mod-long">
+	<app-currency-picker formControlName="currency" />
+	<span class="textfield-label">Devise</span>
+</label>
+
+<!-- après -->
+<label class="form-field mod-width40">
+	<span class="formLabel">Devise</span>
+	<app-currency-picker formControlName="currency" />
 </label>
 ```
 
-### Variantes frequentes
+- `<label class="textfield">` → `<label class="form-field">`, et le libellé devient un `<span class="formLabel">` (pas de `<label>` imbriqué).
+- `<div class="textfield">` → `<div class="form-field">`, et le libellé devient un `<span class="formLabel">`.
+- Le libellé passe **avant** le contrôle (l’ancien wrapper le remettait en premier en CSS).
+- Largeur : `mod-widthXX` sur `.form-field`, avec la même table qu’en 3.D.
+- Un `<select class="textfield-input">` **garde** sa classe `.textfield-input` : Prisme n’a pas de style pour un `<select>` natif. La migration est **partielle** et doit être signalée comme telle dans le rapport.
 
-- classes `textfield`, `textfield-input`, `textfield-label`, `textfield-messages`
-- wrapper `<label class="textfield ...">` avec `input` texte natif
-- wrapper `<label class="textfield ...">` avec `input[type="number"]`
-- usage de `formControlName`, `[formControl]`, `[(ngModel)]`, `placeholder`, `aria-required`
-- pattern 2 : container legacy `div.textfield` avec composant custom interne (ex: `app-i18n-input`, `app-form-input-*`) et messages `textfield-messages`
-- pattern 3 : variantes sans label visible (`mod-noLabel`) ou label masque (`.textfield-label.pr-u-mask`)
-- pattern 4 : pattern hybride legacy + nouveau (ex: `lu-form-field` avec `hiddenLabel` et `[label]="''"` + `label.textfield-label` externe)
+### 3.D — Tables de correspondance
 
-### Cas a exclure de la migration automatique
+#### Largeur
 
-- champs multiline (`textarea`)
-- wrappers `textfield` contenant un `select` (natif ou composant de selection, incluant `simple-select`, `lu-select`, `multi-select`)
-- wrappers `textfield` contenant un selecteur de date (ex: `lu-date-input`, `lu-date-range-input`, `input[type="date"]`, composants date custom)
-- wrappers contenant une logique supplementaire (control flow, contenu additionnel complexe)
+| Ancien | Largeur | `lu-form-field` | Classe HTML | Largeur cible |
+|---|---|---|---|---|
+| `mod-shorter` | 6rem | `width="10"` | `mod-width10` | 5rem |
+| `mod-short` | 9rem | `width="20"` | `mod-width20` | 10rem |
+| `mod-default`, `mod-standard` ou aucune classe | 13rem | `width="30"` | `mod-width30` | 15rem |
+| `mod-long` | 17rem | `width="40"` | `mod-width40` | 20rem |
+| `mod-longer` | 22rem | `width="50"` | `mod-width50` | 25rem |
+| `mod-longest` | 28rem | `width="60"` | `mod-width60` | 30rem |
+| `mod-block` | 100 % | pas de `width` | pas de `mod-width` | 100 % |
+| `mod-shortest` | 3rem | — | — | **ignoré** (pas de palier) |
 
----
+`mod-standard` n’existe pas dans le SCSS : le champ avait la largeur par défaut.
 
-## Etape 2 - Migration manuelle guidee
+#### Taille et classes sans effet
 
-Appliquer directement les regles de transformation ci-dessous, fichier par fichier, pour conserver un controle fin et eviter les regressions.
+| Ancien | Nouveau |
+|---|---|
+| `mod-S` | `size="S"` (`.form-field.mod-S` en HTML) |
+| `mod-XS` | `size="XS"` (`.form-field.mod-XS` en HTML) |
+| `mod-outlined`, `mod-white`, `palette-neutral` | supprimer : sans effet dans le SCSS actuel |
 
----
+#### Comportements (3.A uniquement)
 
-## Etape 3 - Regles de transformation Angular
+| Ancien | Nouveau |
+|---|---|
+| `mod-search` | `hasSearchIcon` |
+| `mod-clearable` + bouton `.textfield-clear` | `hasClearer`, et supprimer le bouton |
+| `mod-password` + bouton afficher / masquer | `type="password"`, et supprimer le bouton |
 
-### 3.1 Template cible de reference
+#### Suffixe (`.textfield-suffix`, `mod-withSuffix`) — 3.A uniquement
 
-Cas texte :
+| Contenu du suffixe | Nouveau |
+|---|---|
+| un texte ou une interpolation (`€`, `%`, `{{ currencySymbol }}`) | `[suffix]="{ content: X, ariaLabel: X }"`, avec le même texte dans les deux |
+| un seul `<lu-icon icon="…" alt="…">` | `[suffix]="{ icon: '…', ariaLabel: '…' }"`, avec l’`alt` en `ariaLabel` |
+| un seul `<lu-icon icon="…">` sans `alt` | `[suffix]="{ icon: '…', ariaLabel: ' ' }"` : l’icône reste décorative |
 
-```html
-<lu-form-field label="Mon label">
-  <lu-text-input [placeholder]="placeholder" formControlName="name" />
-</lu-form-field>
-```
+Retirer `mod-withSuffix` du wrapper.
 
-Cas numerique :
+#### Libellé
 
-```html
-<lu-form-field label="Montant">
-	<lu-number-input formControlName="amount" [min]="0" [step]="1" />
-</lu-form-field>
-```
+| Ancien | Nouveau |
+|---|---|
+| `.textfield-label` avec un texte ou une interpolation | `label="…"` ou `[label]="…"` |
+| `.textfield-label.pr-u-mask` | `label="…" hiddenLabel` |
+| `mod-noLabel`, ou pas de `.textfield-label` | `label=" " hiddenLabel` |
+| idem, mais l’input a un `aria-label` | `label="<texte de l’aria-label>" hiddenLabel`, et retirer l’`aria-label` |
 
-Preference : ne pas utiliser `ng-template` pour le label quand une chaine simple suffit.
-Utiliser `ng-template` uniquement pour un label riche (ex: icone, contenu structure, tooltip complexe).
+Pour `mod-noLabel` : le champ reste sans libellé accessible, comme avant. Ce n’est pas à la migration de l’inventer. Mais un `aria-label` existant doit devenir le `label` : `lu-form-field` pose un `aria-labelledby` qui le masquerait.
 
-### 3.2 Mapping minimal sans regression
+#### Astérisque (`is-required`, `aria-required`)
 
-- `input[type="text"]` legacy -> `lu-text-input`
-- `input[type="number"]` legacy -> `lu-number-input`
-- `span.textfield-label` -> `label` de `lu-form-field` (chaine directe en priorite)
-- si aucun label exploitable n'est disponible : utiliser `hiddenLabel` sur `lu-form-field` avec un label technique non vide
-- `placeholder` -> conserver tel quel sur le controle cible
-- `formControlName` -> conserver sur le controle cible
-- `[formControl]` -> conserver sur le controle cible
-- `[(ngModel)]` -> conserver sur le controle cible
-- `type` (`text`, `email`, `password`, `url`) -> conserver
-- `autocomplete` -> conserver
-- `disabled` -> conserver
-- pour les champs `type="number"`, conserver aussi `min`, `max`, `step` et les bindings associes (si `inputmode` est present et important, classer le cas en migration manuelle : `lu-number-input` ne l’expose pas)
-- en cas de classe legacy `mod-search`, utiliser `hasSearchIcon` sur `lu-text-input`
-- en cas de classe legacy `mod-compact`, ne pas migrer automatiquement le style ; proposer une migration optionnelle et prevenir explicitement que le rendu UI sera different si l'utilisateur accepte
-- lors du remplacement d'un wrapper legacy `textfield`, supprimer la classe `mod-block`,sans ajouter de classe utilitaire de remplacement
-- lors du remplacement d'un wrapper legacy `textfield`, supprimer la classe `mod-outlined`
-- lors du remplacement d'un wrapper legacy `textfield`, supprimer la classe `palette-neutral`
-- lors du remplacement d'un wrapper legacy `textfield`, supprimer la classe `mod-white`
+`lu-form-field` n’affiche l’astérisque que s’il trouve un validateur.
 
-#### 3.2.1 Correspondance width : Deprecated textfield -> `lu-form-field`
+| Ancien | Nouveau |
+|---|---|
+| attribut `required` sur l’input (avec `formControlName`, `[formControl]` ou `ngModel`) | garder `required` sur le contrôle ; retirer `is-required` |
+| `Validators.required` trouvé dans le TS **pour ce contrôle** | rien à ajouter ; retirer `is-required` |
+| aucun validateur trouvé (classe conditionnelle, `addValidators` à l’exécution, validation serveur…) | **ignoré** |
 
-Les largeurs legacy textfield sont definies en `rem`.
-Les largeurs `lu-form-field` sont discretes via `width` (`20`, `30`, `40`, `50`, `60`) et correspondent a :
-- `20` -> `10rem`
-- `30` -> `15rem`
-- `40` -> `20rem`
-- `50` -> `25rem`
-- `60` -> `30rem`
+En 3.C (classes HTML), l’astérisque s’écrit `<sup class="formLabel-required" aria-hidden="true">*</sup>` dans le `.formLabel`.
 
-Table de migration recommandee (valeur la plus proche visuellement) :
+#### Messages
 
-| Deprecated textfield | Largeur legacy | `lu-form-field` `width` | Largeur cible |
-| --- | --- | --- | --- |
-| `mod-shortest` | `3rem` | `20` | `10rem` |
-| `mod-shorter` | `6rem` | `20` | `10rem` |
-| `mod-short` | `9rem` | `20` | `10rem` |
-| `mod-standard` / `mod-default` | `13rem` | `30` | `15rem` |
-| `mod-long` | `17rem` | `30` | `15rem` |
-| `mod-longer` | `22rem` | `40` | `20rem` |
-| `mod-longest` | `28rem` | `60` | `30rem` |
+Avec `lu-form-field` (3.A, 3.B) :
 
-Regles pratiques :
-- supprimer les classes legacy de width (`mod-shortest`, `mod-shorter`, `mod-short`, `mod-standard`, `mod-default`, `mod-long`, `mod-longer`, `mod-longest`) apres migration
-- porter la largeur sur `lu-form-field` via l'input `width` (ex: `<lu-form-field width="30" ...>`)
+| Ancien | Nouveau |
+|---|---|
+| `.textfield-messages-helper` avec un texte, sans condition | `inlineMessage="…"` |
+| **une seule** `.textfield-messages-error` pour le champ, sous une condition C | `[invalid]="C"` + `errorInlineMessage="…"` |
+| `[class.is-error]="C"` sur le wrapper ou l’input, avec le message d’erreur sous la même condition C | `[invalid]="C"` (une seule fois) |
 
-Cas particulier `mod-compact` :
-- detecter la presence de `mod-compact` et ouvrir une decision explicite avec l'utilisateur
-- proposer 2 options :
-	- option A (recommandee anti-regression visuelle) : conserver le markup legacy pour ce champ et annoter en migration manuelle
-	- option B (migration acceptee) : migrer vers `lu-form-field` + controle LF en supprimant `mod-compact`
-- avant d'appliquer l'option B, afficher un avertissement clair : "Le rendu visuel sera different apres suppression de `mod-compact`"
+`[invalid]` remplace la règle automatique `invalid && touched` de `lu-form-field` : le message apparaît au même moment qu’avant, et la bordure rouge suit le message.
 
-#### 3.2.2 Cas des textfields de type number
+Dans un `.form-field` en classes HTML (3.C) : chaque message devient un `<lu-inline-message [label]="…" state="error" />` (`state` absent pour une aide). La condition `@if` reste inchangée. Supprimer un `<lu-icon icon="signError">` écrit à la main (sinon l’icône apparaît deux fois), et reporter un éventuel `id` sur `<lu-inline-message>`. En cas de `@for`, un `lu-inline-message` par message.
 
-Pour les champs numeriques, tenir compte des references Prisme suivantes :
-- https://prisme.lucca.io/94310e217/p/459eda-textfield/b/284b5f
-- https://prisme.lucca.io/94310e217/p/459eda-textfield/b/394429
+#### Fragments hors wrapper
 
-Regles de migration pour `type="number"` :
-- migrer vers `lu-number-input` (et non `lu-text-input`)
-- conserver les contraintes numeriques : `min`, `max`, `step`
-- conserver les bindings/attributs fonctionnels (`formControlName`, `[formControl]`, `[(ngModel)]`, `disabled`) — si `readonly` / `name` / `id` sont utilises, classer le cas en migration manuelle (non supportes nativement + `lu-form-field` regenere l’`id`)
-- conserver la logique de validation existante (messages, etat invalide, required)
-- en cas d'ambiguite fonctionnelle par rapport aux variantes Prisme ci-dessus, ne pas migrer automatiquement et classer le cas en manuel
+| Ancien | Nouveau |
+|---|---|
+| `.textfield-label` seul, comme libellé de formulaire | même balise, classe `.formLabel` ; `is-required` → `<sup class="formLabel-required" aria-hidden="true">*</sup>` |
+| `.textfield-messages` hors de tout `.form-field` | **ignoré** (l’espace au-dessus du message disparaîtrait) |
 
-#### 3.2.3 Cas des textfields de type textarea
+## Étape 4 — Cas ignorés
 
-Pour les champs multiline, tenir compte de la reference Prisme suivante :
-- https://prisme.lucca.io/94310e217/p/60990a-textarea/b/65eb4b
+Laisser le code tel quel et l’inscrire au rapport si l’un de ces points est présent :
 
-Regles de migration pour `textarea` :
-- ne jamais migrer un `textarea` vers `lu-text-input`
-- utiliser `lu-textarea-input` quand la migration est validee manuellement
-- conserver les attributs et bindings utiles (`formControlName`, `[formControl]`, `[(ngModel)]`, `placeholder`, `rows`, `maxlength`, `disabled`) — si `readonly` / `name` / `id` sont utilises, classer le cas en migration manuelle (non supportes nativement)
-- conserver la logique de validation existante (messages, etat invalide, required)
-- en cas d'ambiguite fonctionnelle (auto-resize, comportement specifique non couvert, prefix/suffix complexe), classer le cas en migration manuelle
+**Mods sans équivalent**
+- `mod-compact` (libellé à gauche du champ), `mod-material`, `mod-framed` ou `.form.mod-framed`, `mod-filter`, `mod-radio`, `mod-invert`, `mod-inline`
+- `mod-autocomplete` avec une liste `.textfield-options`
+- `mod-shortest`
+- `mod-multiline` / `textarea`
 
-### 3.3 Couverture des patterns dominants 2, 3, 4
+**États sans équivalent**
+- `is-warning`, `is-success`, `is-valid`, `is-loading`
+- astérisque sans validateur trouvé
 
-- pattern 2 (composant custom interne) :
-	- si le composant interne est un selecteur (`select`, `simple-select`, `lu-select`, `multi-select`) ou un selecteur de date, ne pas migrer et classer en manuel
-	- migrer le composant interne vers un controle Angular LF equivalent quand possible (`lu-text-input`, `lu-number-input`, `lu-textarea-input`)
-	- si non possible, conserver le composant interne mais remplacer le wrapper legacy `textfield` par `lu-form-field`
-	- en cas de classe legacy `mod-search`, ajouter `hasSearchIcon` sur le `lu-text-input` migre
-	- supprimer `mod-block` du wrapper legacy lors de la migration
-	- supprimer `mod-outlined` du wrapper legacy lors de la migration
-	- supprimer `palette-neutral` du wrapper legacy lors de la migration
-	- supprimer `mod-white` du wrapper legacy lors de la migration
-	- conserver strictement les bindings/evenements existants (`[(ngModel)]`, `formControlName`, `(ngModelChange)`, `(blur)`)
-- pattern 3 (noLabel / label masque) :
-	- si label masque (`.textfield-label.pr-u-mask`) existe, reutiliser son contenu comme `label` de `lu-form-field`
-	- si `mod-noLabel`, migrer vers `hiddenLabel` avec un label technique non vide
-- pattern 4 (hybride legacy + nouveau) :
-	- supprimer les doublons de label et ne garder qu'une seule source de verite : `label` de `lu-form-field`
-	- remplacer `[label]="''" hiddenLabel` + label externe par `label="..." hiddenLabel`
-	- retirer les `label.textfield-label` externes devenus redondants
+**Contrôle**
+- `input[type=number]`, ou un autre `type` que `text`, `email`, `password`, `url`
+- input sans `formControlName`, `[formControl]` ni `ngModel`
+- `readonly`, `name`, `id` (`lu-form-field` régénère l’`id`), `inputmode`
+- événements DOM sur l’input (`(blur)`, `(focus)`, `(keyup)`, `(input)`…), référence de template (`#input`) ou directive d’attribut maison sur l’input
+- plusieurs contrôles dans le même wrapper
 
-### 3.4 Imports TypeScript
+**Libellé**
+- libellé avec du HTML (icône, lien, tooltip) ou du control flow (`@if`…)
 
-Ajouter si necessaire :
+**Suffixe**
+- suffixe en ancienne police d’icônes (`lf-icon`, `icon-*`), souvent un `calendar` à côté d’un champ date
+- `mapGlobe` ou culture : c’est un champ multilingue (`lu-multilanguage-input`), pas un champ texte
+- suffixe interactif (`<a>`, `<button>`, `(click)`), avec un `tag`, un `@if` ou plusieurs éléments (sauf le bouton du mot de passe, couvert par `type="password"`)
+
+**Messages**
+- plusieurs `.textfield-messages-error` pour un même champ (un par type d’erreur, ou `@for`) avec `lu-form-field`
+- message porté par un composant maison (`app-…-error`, formly…)
+- aide et erreur affichées en même temps
+- `.textfield-messages-warning`, `-success`, `-valid`
+- `is-error` et message d’erreur sous des conditions différentes
+
+**Contexte**
+- `.textfield` dynamique (`[class.textfield]`, `[ngClass]`)
+- surcharge SCSS / CSS qui cible `.textfield` ou ses enfants pour ce champ
+- test qui cible `.textfield`, `.textfield-input` ou `.textfield-label` pour ce champ (sauf accord du dev pour mettre le test à jour)
+
+## Étape 5 — Imports
+
+Ajouter dans les `imports` du composant standalone (ou du `NgModule` qui le déclare) ce qui est utilisé :
 
 ```ts
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
-import { NumberInputComponent, TextInputComponent, TextareaInputComponent } from '@lucca-front/ng/forms';
+import { TextInputComponent } from '@lucca-front/ng/forms';
+import { InlineMessageComponent } from '@lucca-front/ng/inline-message';
 ```
 
-En standalone Angular, ajouter ces composants dans `imports` du composant.
+## Étape 6 — Vérification
 
-### 3.5 Cas sans label visible
+1. Build Angular du projet, puis lint.
+2. Tests unitaires des composants modifiés.
+3. Contrôle visuel des écrans touchés, en priorité :
+   - les largeurs (écart de 1 à 3rem attendu) ;
+   - les champs en erreur : le message et la bordure rouge apparaissent ensemble, au même moment qu’avant ;
+   - les suffixes ;
+   - les champs `hasClearer` / `type="password"` (le bouton du composant remplace l’ancien).
 
-Quand le textfield legacy n'a pas de label exploitable, la migration reste possible :
+## Rapport
 
-```html
-<lu-form-field label="Champ sans label visible" hiddenLabel>
-	<lu-text-input [placeholder]="placeholder" formControlName="name" />
-</lu-form-field>
-```
+Terminer par un rapport en trois sections :
 
-Regles pour ce cas :
-- ne jamais laisser `label` vide
-- utiliser un texte de label technique pertinent pour l'accessibilite
-- conserver le placeholder existant, mais ne pas s'en servir comme substitut de label
-- si un label masque existe deja (`pr-u-mask`), le reutiliser en priorite comme label technique
-
----
-
-## Etape 4 - Regles anti-regression
-
-Toujours respecter les contraintes suivantes :
-
-1. Ne jamais supprimer ou modifier la logique de formulaire existante (`FormControl`, `FormGroup`, validators, observables).
-2. Ne pas changer les noms de controles (`formControlName`) ni les modeles (`ngModel`).
-3. Conserver les attributs fonctionnels (`placeholder`, `type`, `autocomplete`, `disabled`, `readonly`, `name`, `id`).
-4. Ne pas migrer automatiquement les `textarea` vers `lu-text-input` ; utiliser `lu-textarea-input` uniquement en migration validee.
-5. Si le label visuel est absent, activer `hiddenLabel` et renseigner un label technique non vide.
-6. Conserver les messages d'erreur et d'aide :
-	- si possible mapper vers `inlineMessage` / `errorInlineMessage` de `lu-form-field`
-	- sinon laisser la structure existante et annoter le cas pour revue manuelle.
-7. Si prefix/suffix legacy est complexe (icone custom, DOM conditionnel), ne pas forcer le mapping automatique.
-8. Pour les composants custom internes (`app-i18n-input`, `app-form-input-*`), conserver la semantique de validation/evenements lors de la migration du wrapper.
-9. Pour les labels masques (`pr-u-mask`), conserver l'intention accessibilite en la transferant dans `label` + `hiddenLabel` si necessaire.
-10. Pour les patterns hybrides, supprimer les labels externes `textfield-label` apres migration pour eviter les divergences.
-11. Pour les champs legacy `mod-compact`, ne migrer vers le rendu moderne qu'apres validation explicite de l'utilisateur, avec avertissement sur le changement visuel.
-12. Pour tout wrapper `textfield` contenant un selecteur (`select`, `simple-select`) un selecteur de date ou un selecteur angular de type `lu-*`, ne faire aucune modification automatique.
-13. Pour tout cas complexe ou ambigu, ne pas transformer le markup : laisser le code tel quel et basculer en migration manuelle.
-
----
-
-## Etape 5 - Cas complexes a traiter manuellement
-
-Marquer comme manuel si l'un des points suivants est detecte :
-
-- plusieurs noeuds enfants non triviaux dans le wrapper textfield
-- presence de `@if`, `@for`, `@switch`, `@defer` au coeur du textfield legacy
-- transformation ambiguë des messages d'etat/validation
-- prefix/suffix iconographiques non standards
-- composant custom interne dont l'equivalent LF n'est pas clairement etabli
-- label resolu dynamiquement et non determinable statiquement
-- champ legacy avec `mod-compact` non valide explicitement par l'utilisateur
-- wrapper `textfield` contenant un `select` (natif ou composant de selection, incluant `simple-select`)
-- wrapper `textfield` contenant un selecteur de date
-- champ `type="number"` ambigu par rapport aux references Prisme `284b5f` et `394429`
-- champ `textarea` ambigu par rapport a la reference Prisme `65eb4b`
-
-Regle stricte pour ces cas :
-- ne pas migrer automatiquement
-- demander explicitement a l'utilisateur : "Ce cas est complexe ([raison courte]). Souhaitez-vous tenter la migration malgre tout, ou laisser ce code tel quel avec une annotation ?"
-- si l'utilisateur repond non (ou ne sait pas) : laisser le code intact et ajouter uniquement l'annotation ci-dessous
-- si l'utilisateur repond oui : tenter une migration au mieux en signalant clairement les points incertains, puis demander a l'utilisateur de verifier le resultat
-
-Annotation recommandee a ajouter a proximite du code :
-
-```html
-<!--
-  IA textfield
-  migration partielle : verification manuelle requise
--->
-```
-
----
-
-## Etape 6 - Validation obligatoire
-
-Apres migration, executer ces controles :
-
-1. Compilation TypeScript/Angular (`ng build` ou equivalent).
-2. Verification lint (`npm run lint` si disponible).
-3. Verification UX des formulaires impactes :
-	- saisie clavier
-	- focus
-	- affichage erreur/inline message
-	- clear/search/password visibility si utilises
-4. Verification specifique des champs numeriques :
-	- bornes `min`/`max`
-	- pas `step`
-	- comportement saisie/clavier
-5. Verification specifique des champs multiline (`textarea`) :
-	- comportement de saisie multi-ligne
-	- `rows`/`maxlength`/`readonly`
-	- affichage des messages d'erreur
-6. Verification reactive forms et template-driven forms sur les vues migrees.
-
----
-
-## Format de reporting attendu
-
-Produire un rapport en 3 sections :
-
-1. Migrations automatiques
-	- liste des fichiers modifies
-	- nombre de textfields migrés
-
-2. Migrations partielles
-	- fichiers impactes
-	- decisions prises pour eviter les regressions
-
-3. Migrations manuelles restantes
-	- fichier + raison du blocage
-	- action recommandee
+1. **Migrés** — fichier, nombre de champs, cible (`lu-text-input`, `lu-form-field` autour d’un composant, `lu-inline-message`, `.formLabel`).
+2. **Migrés partiellement** — wrappers passés en `.form-field` dont le contrôle garde `.textfield-input` (`<select>` natif) : fichier et ligne.
+3. **Ignorés** — fichier, ligne, raison (reprendre le libellé de l’Étape 4). Regrouper par raison quand elles sont nombreuses.
