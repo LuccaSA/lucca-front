@@ -4,6 +4,7 @@
     "lib": ["ES2022", "dom", "ESNext.Disposable"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "rewriteRelativeImportExtensions": true,
     "strict": true,
     "noImplicitOverride": true,
     "noImplicitReturns": true,

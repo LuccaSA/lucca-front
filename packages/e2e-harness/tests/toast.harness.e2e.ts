@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
-import { LuToastsHarness } from '../src/toast/index.js';
-import { openStory } from './story.js';
-import { TOASTS_QA_STORY, TOASTS_STORY } from './stories.js';
+import { LuToastsHarness } from '../src/toast/index.ts';
+import { openStory } from './story.ts';
+import { TOASTS_QA_STORY, TOASTS_STORY } from './stories.ts';
 
 /** The message shared by the first four toasts of the QA story. */
 const LONG_LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';

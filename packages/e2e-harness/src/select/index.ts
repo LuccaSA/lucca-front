@@ -1,3 +1,3 @@
-export { LuSelectOptionHarness } from './option.harness.js';
-export { LuSelectPanelHarness } from './panel.harness.js';
-export { LuSelectHarness } from './select.harness.js';
+export { LuSelectOptionHarness } from './option.harness.ts';
+export { LuSelectPanelHarness } from './panel.harness.ts';
+export { LuSelectHarness } from './select.harness.ts';

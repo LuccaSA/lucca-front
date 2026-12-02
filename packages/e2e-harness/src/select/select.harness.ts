@@ -1,7 +1,7 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import { readOptionLabel } from './option.harness.js';
-import { LISTBOX_SELECTOR, LuSelectPanelHarness } from './panel.harness.js';
+import { LuHarness } from '../core/harness.ts';
+import { readOptionLabel } from './option.harness.ts';
+import { LISTBOX_SELECTOR, LuSelectPanelHarness } from './panel.harness.ts';
 
 /** The combobox of a bottom sheet, which takes over the search from the field it covers. */
 const SHEET_SEARCH_SELECTOR = '[role="combobox"]';

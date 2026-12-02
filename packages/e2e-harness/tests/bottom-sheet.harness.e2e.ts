@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { LuMultiSelectHarness, LuSimpleSelectHarness } from '../src/index.js';
-import { MULTI_SELECT_FIELD_STORY, SIMPLE_SELECT_FIELD_STORY } from './stories.js';
-import { openStory } from './story.js';
+import { LuMultiSelectHarness, LuSimpleSelectHarness } from '../src/index.ts';
+import { MULTI_SELECT_FIELD_STORY, SIMPLE_SELECT_FIELD_STORY } from './stories.ts';
+import { openStory } from './story.ts';
 
 /**
  * Below the S breakpoint (800px) a select given `SELECT_RESPONSIVE_DIALOG` — which the Storybook

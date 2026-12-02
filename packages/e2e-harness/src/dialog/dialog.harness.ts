@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import { exactText, type LuHarnessScope, type LuHarnessText } from '../core/scope.js';
+import { LuHarness } from '../core/harness.ts';
+import { exactText, type LuHarnessScope, type LuHarnessText } from '../core/scope.ts';
 
 /**
  * The root of an open dialog: the CDK container, which carries the dialog's ARIA — its role

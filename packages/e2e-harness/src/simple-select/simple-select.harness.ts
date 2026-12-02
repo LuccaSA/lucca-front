@@ -1,7 +1,7 @@
 import type { Locator } from '@playwright/test';
-import type { LuHarnessScope, LuHarnessText } from '../core/scope.js';
-import { locateByLabel, locateByTestId } from '../select/locate.js';
-import { LuSelectHarness } from '../select/select.harness.js';
+import type { LuHarnessScope, LuHarnessText } from '../core/scope.ts';
+import { locateByLabel, locateByTestId } from '../select/locate.ts';
+import { LuSelectHarness } from '../select/select.harness.ts';
 
 const HOST_SELECTOR = 'lu-simple-select';
 

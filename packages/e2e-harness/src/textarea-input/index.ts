@@ -1,1 +1,1 @@
-export { LuTextareaInputHarness } from '../text-input/textarea-input.harness.js';
+export { LuTextareaInputHarness } from '../text-input/textarea-input.harness.ts';

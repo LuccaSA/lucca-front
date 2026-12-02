@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LuDialogHarness } from '../src/dialog/index.js';
-import { openStory } from './story.js';
-import { DIALOG_CAN_CLOSE_STORY, DIALOG_CONFIRMATION_STORY, DIALOG_MULTIPLE_NO_POPOVER_STORY, DIALOG_MULTIPLE_STORY, DIALOG_STORY, DIALOG_WITH_FORM_STORY, DIALOG_WITH_TABS_STORY } from './stories.js';
+import { LuDialogHarness } from '../src/dialog/index.ts';
+import { openStory } from './story.ts';
+import { DIALOG_CAN_CLOSE_STORY, DIALOG_CONFIRMATION_STORY, DIALOG_MULTIPLE_NO_POPOVER_STORY, DIALOG_MULTIPLE_STORY, DIALOG_STORY, DIALOG_WITH_FORM_STORY, DIALOG_WITH_TABS_STORY } from './stories.ts';
 
 const BASIC_TITLE = 'Template driven header';
 

@@ -1,1 +1,1 @@
-export { LuSimpleSelectHarness } from './simple-select.harness.js';
+export { LuSimpleSelectHarness } from './simple-select.harness.ts';

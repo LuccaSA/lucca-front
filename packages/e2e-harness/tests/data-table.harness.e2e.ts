@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
-import { LuDataTableHarness } from '../src/data-table/index.js';
-import { openStory, storyPath } from './story.js';
-import { DATA_TABLE_INJECT_STORY, DATA_TABLE_REORDER_STORY, DATA_TABLE_STORY } from './stories.js';
+import { LuDataTableHarness } from '../src/data-table/index.ts';
+import { openStory, storyPath } from './story.ts';
+import { DATA_TABLE_INJECT_STORY, DATA_TABLE_REORDER_STORY, DATA_TABLE_STORY } from './stories.ts';
 
 /** The only data table of the story: none of them gives it a test id. */
 function dataTable(page: Page): LuDataTableHarness {

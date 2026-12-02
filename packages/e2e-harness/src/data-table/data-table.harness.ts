@@ -1,11 +1,11 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import type { LuHarnessScope, LuHarnessText } from '../core/scope.js';
-import { locateByTestId } from '../select/locate.js';
-import { dataColumnCount, dataHeaders, dataValues, type LuDataTableColumn, type LuDataTableSnapshot, type LuDataTableSort, resolveColumn, snapshotRows, toRecord } from './columns.js';
-import { LuDataTableRowHarness } from './row.harness.js';
-import { SELECTION_CELL_SELECTOR, setSelected } from './selection.js';
-import { queryRows, ROW_STAMP_ATTRIBUTE, type RowQueryResult, toColumnQuery, toTextQuery } from './table-query.js';
+import { LuHarness } from '../core/harness.ts';
+import type { LuHarnessScope, LuHarnessText } from '../core/scope.ts';
+import { locateByTestId } from '../select/locate.ts';
+import { dataColumnCount, dataHeaders, dataValues, type LuDataTableColumn, type LuDataTableSnapshot, type LuDataTableSort, resolveColumn, snapshotRows, toRecord } from './columns.ts';
+import { LuDataTableRowHarness } from './row.harness.ts';
+import { SELECTION_CELL_SELECTOR, setSelected } from './selection.ts';
+import { queryRows, ROW_STAMP_ATTRIBUTE, type RowQueryResult, toColumnQuery, toTextQuery } from './table-query.ts';
 
 const HOST_SELECTOR = 'lu-data-table';
 

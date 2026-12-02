@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { LuFormFieldControl } from '../src/text-input/form-field-control.js';
-import { LuTextInputHarness } from '../src/text-input/index.js';
-import { LuTextareaInputHarness } from '../src/textarea-input/index.js';
-import { openStory } from './story.js';
-import { FORM_FIELD_STORY, TEXTAREA_INPUT_STORY, TEXT_INPUT_ADDONS_STORY, TEXT_INPUT_MASK_STORY, TEXT_INPUT_NO_MESSAGE_STORY, TEXT_INPUT_PASSWORD_STORY, TEXT_INPUT_STORY } from './stories.js';
+import { LuFormFieldControl } from '../src/text-input/form-field-control.ts';
+import { LuTextInputHarness } from '../src/text-input/index.ts';
+import { LuTextareaInputHarness } from '../src/textarea-input/index.ts';
+import { openStory } from './story.ts';
+import { FORM_FIELD_STORY, TEXTAREA_INPUT_STORY, TEXT_INPUT_ADDONS_STORY, TEXT_INPUT_MASK_STORY, TEXT_INPUT_NO_MESSAGE_STORY, TEXT_INPUT_PASSWORD_STORY, TEXT_INPUT_STORY } from './stories.ts';
 
 const LABEL = 'Label';
 

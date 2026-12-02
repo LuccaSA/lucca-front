@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { LuMultiSelectHarness, LuSimpleSelectHarness } from '../src/index.js';
-import { MULTI_SELECT_ADD_OPTION_STORY, MULTI_SELECT_FIELD_STORY, MULTI_SELECT_SELECT_ALL_STORY, SIMPLE_SELECT_ADD_OPTION_STORY } from './stories.js';
-import { openStory } from './story.js';
+import { LuMultiSelectHarness, LuSimpleSelectHarness } from '../src/index.ts';
+import { MULTI_SELECT_ADD_OPTION_STORY, MULTI_SELECT_FIELD_STORY, MULTI_SELECT_SELECT_ALL_STORY, SIMPLE_SELECT_ADD_OPTION_STORY } from './stories.ts';
+import { openStory } from './story.ts';
 
 /** A name no legume of the stories carries, so the search only leaves the add row behind. */
 const NEW_OPTION = 'Rutabaga';

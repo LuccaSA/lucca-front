@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import { LuFormFieldControl } from './form-field-control.js';
+import { LuHarness } from '../core/harness.ts';
+import { LuFormFieldControl } from './form-field-control.ts';
 
 /**
  * What the text inputs share: a value typed as free text in a native control, and the state of the

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { LuDateInputHarness } from '../src/date-input/index.js';
-import { DATE_INPUT_FROM_YEAR_STORY, DATE_INPUT_STORY } from './stories.js';
-import { openStory } from './story.js';
+import { LuDateInputHarness } from '../src/date-input/index.ts';
+import { DATE_INPUT_FROM_YEAR_STORY, DATE_INPUT_STORY } from './stories.ts';
+import { openStory } from './story.ts';
 
 const LABEL = 'Date input example';
 

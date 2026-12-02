@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
+import { LuHarness } from '../core/harness.ts';
 import {
 	describeToastFilter,
 	type LuToastFilter,
@@ -11,7 +11,7 @@ import {
 	TOAST_STAMP_ATTRIBUTE,
 	toToastQuery,
 	type ToastSnapshot,
-} from './toast-query.js';
+} from './toast-query.ts';
 
 /** Who a toast harness stands for: a toast it has already met, or the filter it will meet one by. */
 type ToastIdentity = { uid: string } | { filter: LuToastFilter };

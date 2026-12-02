@@ -1,12 +1,12 @@
 import type { Locator } from '@playwright/test';
-import { LuCalendarHarness } from '../calendar/calendar.harness.js';
-import type { LuCalendarDate } from '../calendar/calendar-date.js';
-import { LuHarness } from '../core/harness.js';
-import { queryRoot, type LuHarnessScope, type LuHarnessText } from '../core/scope.js';
-import { LuMultiSelectHarness } from '../multi-select/multi-select.harness.js';
-import { locateByTestId } from '../select/locate.js';
-import { LuSimpleSelectHarness } from '../simple-select/simple-select.harness.js';
-import { normalizeText, PILL_HOST_SELECTOR, PILL_LABEL_SELECTOR, stripColon } from './locate.js';
+import { LuCalendarHarness } from '../calendar/calendar.harness.ts';
+import type { LuCalendarDate } from '../calendar/calendar-date.ts';
+import { LuHarness } from '../core/harness.ts';
+import { queryRoot, type LuHarnessScope, type LuHarnessText } from '../core/scope.ts';
+import { LuMultiSelectHarness } from '../multi-select/multi-select.harness.ts';
+import { locateByTestId } from '../select/locate.ts';
+import { LuSimpleSelectHarness } from '../simple-select/simple-select.harness.ts';
+import { normalizeText, PILL_HOST_SELECTOR, PILL_LABEL_SELECTOR, stripColon } from './locate.ts';
 
 /**
  * The trigger of a pill that opens a popover, told apart by the popover state it announces from

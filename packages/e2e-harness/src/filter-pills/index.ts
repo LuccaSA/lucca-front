@@ -1,4 +1,4 @@
-export { LuCalendarHarness, type LuCalendarDate } from '../calendar/index.js';
-export { LuCheckboxFilterPillHarness } from './checkbox-filter-pill.harness.js';
-export { LuFilterBarHarness } from './filter-bar.harness.js';
-export { LuFilterPillHarness } from './filter-pill.harness.js';
+export { LuCalendarHarness, type LuCalendarDate } from '../calendar/index.ts';
+export { LuCheckboxFilterPillHarness } from './checkbox-filter-pill.harness.ts';
+export { LuFilterBarHarness } from './filter-bar.harness.ts';
+export { LuFilterPillHarness } from './filter-pill.harness.ts';

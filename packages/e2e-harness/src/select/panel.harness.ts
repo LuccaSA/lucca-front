@@ -1,7 +1,7 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import type { LuHarnessText } from '../core/scope.js';
-import { locateOptionValues, locateOptions, LuSelectOptionHarness } from './option.harness.js';
+import { LuHarness } from '../core/harness.ts';
+import type { LuHarnessText } from '../core/scope.ts';
+import { locateOptionValues, locateOptions, LuSelectOptionHarness } from './option.harness.ts';
 
 /** Both roles a Lucca select panel can take: `tree` once the select is fed a tree generator. */
 export const LISTBOX_SELECTOR = '[role="listbox"], [role="tree"]';

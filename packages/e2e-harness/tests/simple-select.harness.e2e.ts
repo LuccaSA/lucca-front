@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { LuSimpleSelectHarness } from '../src/index.js';
-import { SIMPLE_SELECT_BARE_STORY, SIMPLE_SELECT_DISABLED_OPTIONS_STORY, SIMPLE_SELECT_FIELD_STORY } from './stories.js';
-import { openStory } from './story.js';
+import { LuSimpleSelectHarness } from '../src/index.ts';
+import { SIMPLE_SELECT_BARE_STORY, SIMPLE_SELECT_DISABLED_OPTIONS_STORY, SIMPLE_SELECT_FIELD_STORY } from './stories.ts';
+import { openStory } from './story.ts';
 
 /** The story starts on the first legume and offers all of them. */
 const INITIAL_VALUE = 'Artichaut';

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LuDateRangeInputHarness } from '../src/date-range-input/index.js';
-import { DATE_RANGE_INPUT_SHORTCUTS_STORY, DATE_RANGE_INPUT_STORY } from './stories.js';
-import { openStory, type StoryArgs } from './story.js';
+import { LuDateRangeInputHarness } from '../src/date-range-input/index.ts';
+import { DATE_RANGE_INPUT_SHORTCUTS_STORY, DATE_RANGE_INPUT_STORY } from './stories.ts';
+import { openStory, type StoryArgs } from './story.ts';
 
 const LABEL = 'Date range input example';
 

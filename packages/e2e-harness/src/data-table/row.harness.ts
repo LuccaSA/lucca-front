@@ -1,7 +1,7 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import { dataHeaders, dataValues, type LuDataTableColumn, type LuDataTableSnapshot, resolveColumn, snapshotRows, toRecord } from './columns.js';
-import { SELECTION_CELL_SELECTOR, setSelected } from './selection.js';
+import { LuHarness } from '../core/harness.ts';
+import { dataHeaders, dataValues, type LuDataTableColumn, type LuDataTableSnapshot, resolveColumn, snapshotRows, toRecord } from './columns.ts';
+import { SELECTION_CELL_SELECTOR, setSelected } from './selection.ts';
 
 /**
  * One row of a data table, in its body or its foot. Obtained from `LuDataTableHarness.row()`,

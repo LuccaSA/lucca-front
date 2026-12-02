@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import { exactText, matchesExactText, type LuHarnessText } from '../core/scope.js';
+import { LuHarness } from '../core/harness.ts';
+import { exactText, matchesExactText, type LuHarnessText } from '../core/scope.ts';
 
 /** Both roles an option takes, and the state that tells the ones holding the value. */
 const OPTION_SELECTOR = '[role="option"], [role="treeitem"]';

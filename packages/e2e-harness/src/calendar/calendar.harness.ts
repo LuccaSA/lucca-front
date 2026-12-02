@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import { type CalendarDay, formatCalendarDay, type LuCalendarDate, toCalendarDay } from './calendar-date.js';
+import { LuHarness } from '../core/harness.ts';
+import { type CalendarDay, formatCalendarDay, type LuCalendarDate, toCalendarDay } from './calendar-date.ts';
 
 /**
  * The buttons that page the calendar back and forth. They sit next to the calendar rather than in

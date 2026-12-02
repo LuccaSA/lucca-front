@@ -1,5 +1,5 @@
-import type { LuHarnessText } from '../core/scope.js';
-import type { LuDataTableColumn, LuDataTableSnapshot } from './columns.js';
+import type { LuHarnessText } from '../core/scope.ts';
+import type { LuDataTableColumn, LuDataTableSnapshot } from './columns.ts';
 
 /**
  * The attribute `findRow()` stamps the row it found with, so that the harness it returns stays on

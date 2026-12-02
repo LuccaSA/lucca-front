@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LuCheckboxFilterPillHarness, LuFilterBarHarness, LuFilterPillHarness } from '../src/filter-pills/index.js';
-import { openStory, type StoryArgs } from './story.js';
+import { LuCheckboxFilterPillHarness, LuFilterBarHarness, LuFilterPillHarness } from '../src/filter-pills/index.ts';
+import { openStory, type StoryArgs } from './story.ts';
 import {
 	FILTER_BAR_STORY,
 	FILTER_PILLS_CHECKBOX_STORY,
@@ -8,7 +8,7 @@ import {
 	FILTER_PILLS_DATE_STORY,
 	FILTER_PILLS_SELECT_DEFAULT_VALUE_STORY,
 	FILTER_PILLS_STORY,
-} from './stories.js';
+} from './stories.ts';
 
 const SIMPLE_LABEL = 'Legume (simple)';
 const MULTI_LABEL = 'Légume (multi)';

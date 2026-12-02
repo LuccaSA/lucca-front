@@ -1,9 +1,9 @@
 import type { Locator } from '@playwright/test';
-import { LuCalendarHarness } from '../calendar/calendar.harness.js';
-import type { LuCalendarDate } from '../calendar/calendar-date.js';
-import { LuHarness } from '../core/harness.js';
-import { exactText, queryRoot, type LuHarnessScope, type LuHarnessText } from '../core/scope.js';
-import { locateByTestId } from '../select/locate.js';
+import { LuCalendarHarness } from '../calendar/calendar.harness.ts';
+import type { LuCalendarDate } from '../calendar/calendar-date.ts';
+import { LuHarness } from '../core/harness.ts';
+import { exactText, queryRoot, type LuHarnessScope, type LuHarnessText } from '../core/scope.ts';
+import { locateByTestId } from '../select/locate.ts';
 
 const HOST_SELECTOR = 'lu-date-range-input';
 

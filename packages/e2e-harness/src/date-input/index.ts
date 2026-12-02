@@ -1,2 +1,2 @@
-export { LuCalendarHarness, type LuCalendarDate } from '../calendar/index.js';
-export { LuDateInputHarness } from './date-input.harness.js';
+export { LuCalendarHarness, type LuCalendarDate } from '../calendar/index.ts';
+export { LuDateInputHarness } from './date-input.harness.ts';

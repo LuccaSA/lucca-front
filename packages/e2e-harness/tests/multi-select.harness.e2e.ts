@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { LuMultiSelectHarness } from '../src/index.js';
-import { MULTI_SELECT_BARE_STORY, MULTI_SELECT_DISABLED_OPTIONS_STORY, MULTI_SELECT_FIELD_STORY } from './stories.js';
-import { openStory } from './story.js';
+import { LuMultiSelectHarness } from '../src/index.ts';
+import { MULTI_SELECT_BARE_STORY, MULTI_SELECT_DISABLED_OPTIONS_STORY, MULTI_SELECT_FIELD_STORY } from './stories.ts';
+import { openStory } from './story.ts';
 
 /** The two values the disabled-options story starts on. */
 const INITIAL_VALUES = ['Artichaut', 'Asperge'];

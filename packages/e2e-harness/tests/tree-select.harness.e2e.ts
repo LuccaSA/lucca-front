@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { LuMultiSelectHarness, LuSimpleSelectHarness } from '../src/index.js';
-import { SIMPLE_SELECT_FIELD_STORY, TREE_MULTI_SELECT_STORY, TREE_SIMPLE_SELECT_STORY } from './stories.js';
-import { openStory } from './story.js';
+import { LuMultiSelectHarness, LuSimpleSelectHarness } from '../src/index.ts';
+import { SIMPLE_SELECT_FIELD_STORY, TREE_MULTI_SELECT_STORY, TREE_SIMPLE_SELECT_STORY } from './stories.ts';
+import { openStory } from './story.ts';
 
 /** The stories group the legumes by colour, which leaves one root per colour. */
 const ROOTS = ['Artichaut', 'Aubergine', 'Betterave', 'Carotte', 'Champignon', 'Maïs', 'Pomme de terre'];

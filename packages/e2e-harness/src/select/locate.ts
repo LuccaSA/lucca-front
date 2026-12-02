@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { queryRoot, type LuHarnessScope, type LuHarnessText } from '../core/scope.js';
+import { queryRoot, type LuHarnessScope, type LuHarnessText } from '../core/scope.ts';
 
 /**
  * Locates a select by the label of the form field wrapping it.

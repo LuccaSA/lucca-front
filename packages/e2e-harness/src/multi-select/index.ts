@@ -1,1 +1,1 @@
-export { LuMultiSelectHarness } from './multi-select.harness.js';
+export { LuMultiSelectHarness } from './multi-select.harness.ts';

@@ -1,8 +1,8 @@
 import type { Locator } from '@playwright/test';
-import { exactText, type LuHarnessScope, type LuHarnessText } from '../core/scope.js';
-import { locateByLabel, locateByTestId } from '../select/locate.js';
-import { locateOptionValues, locateSelectedOptions, matchesLabel } from '../select/option.harness.js';
-import { LuSelectHarness } from '../select/select.harness.js';
+import { exactText, type LuHarnessScope, type LuHarnessText } from '../core/scope.ts';
+import { locateByLabel, locateByTestId } from '../select/locate.ts';
+import { locateOptionValues, locateSelectedOptions, matchesLabel } from '../select/option.harness.ts';
+import { LuSelectHarness } from '../select/select.harness.ts';
 
 const HOST_SELECTOR = 'lu-multi-select';
 

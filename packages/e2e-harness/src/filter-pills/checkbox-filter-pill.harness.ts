@@ -1,8 +1,8 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import { queryRoot, type LuHarnessScope, type LuHarnessText } from '../core/scope.js';
-import { locateByTestId } from '../select/locate.js';
-import { normalizeText, PILL_HOST_SELECTOR, PILL_LABEL_SELECTOR } from './locate.js';
+import { LuHarness } from '../core/harness.ts';
+import { queryRoot, type LuHarnessScope, type LuHarnessText } from '../core/scope.ts';
+import { locateByTestId } from '../select/locate.ts';
+import { normalizeText, PILL_HOST_SELECTOR, PILL_LABEL_SELECTOR } from './locate.ts';
 
 /** The toggle of a checkbox pill, told apart from a popover pill's trigger by the state it announces. */
 const TOGGLE_SELECTOR = '[aria-pressed]';

@@ -1,6 +1,6 @@
 import { chromium, type FullConfig } from '@playwright/test';
-import { ALL_STORIES } from './stories.js';
-import { storyPath } from './story.js';
+import { ALL_STORIES } from './stories.ts';
+import { storyPath } from './story.ts';
 
 /**
  * Loads every story of the suite once, before the workers start.

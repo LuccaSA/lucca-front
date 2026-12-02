@@ -1,5 +1,5 @@
 import type { ElementHandle, Locator } from '@playwright/test';
-import type { LuHarnessText } from '../core/scope.js';
+import type { LuHarnessText } from '../core/scope.ts';
 
 /** The type of a toast: the value a product gives `LuToastsService.addToast`. */
 export type LuToastType = 'Info' | 'Success' | 'Warning' | 'Error';

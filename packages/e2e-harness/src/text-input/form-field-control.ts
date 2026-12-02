@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { readAriaReferences } from './aria-references.js';
+import { readAriaReferences } from './aria-references.ts';
 
 /**
  * What a `lu-form-field` tells about the control it wraps: its description, and whether it is

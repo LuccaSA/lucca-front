@@ -1,3 +1,3 @@
-export type { LuDataTableColumn, LuDataTableSort } from './columns.js';
-export { LuDataTableHarness } from './data-table.harness.js';
-export { LuDataTableRowHarness } from './row.harness.js';
+export type { LuDataTableColumn, LuDataTableSort } from './columns.ts';
+export { LuDataTableHarness } from './data-table.harness.ts';
+export { LuDataTableRowHarness } from './row.harness.ts';

@@ -1,10 +1,10 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import type { LuHarnessScope, LuHarnessText } from '../core/scope.js';
-import { locateByTestId } from '../select/locate.js';
-import { LuCheckboxFilterPillHarness } from './checkbox-filter-pill.harness.js';
-import { LuFilterPillHarness } from './filter-pill.harness.js';
-import { normalizeText, PILL_HOST_SELECTOR, PILL_LABEL_SELECTOR, stripColon } from './locate.js';
+import { LuHarness } from '../core/harness.ts';
+import type { LuHarnessScope, LuHarnessText } from '../core/scope.ts';
+import { locateByTestId } from '../select/locate.ts';
+import { LuCheckboxFilterPillHarness } from './checkbox-filter-pill.harness.ts';
+import { LuFilterPillHarness } from './filter-pill.harness.ts';
+import { normalizeText, PILL_HOST_SELECTOR, PILL_LABEL_SELECTOR, stripColon } from './locate.ts';
 
 /** The root of a bar, which has no role nor name of its own. */
 const HOST_SELECTOR = 'lu-filter-bar';

@@ -1,9 +1,9 @@
 import type { Locator } from '@playwright/test';
-import { LuHarness } from '../core/harness.js';
-import type { LuHarnessScope, LuHarnessText } from '../core/scope.js';
-import { locateByTestId } from '../select/locate.js';
-import { createToastHarness, type LuToastHarness } from './toast.harness.js';
-import { describeToastFilter, type LuToastFilter, runToastQuery, toToastQuery, type ToastSnapshot } from './toast-query.js';
+import { LuHarness } from '../core/harness.ts';
+import type { LuHarnessScope, LuHarnessText } from '../core/scope.ts';
+import { locateByTestId } from '../select/locate.ts';
+import { createToastHarness, type LuToastHarness } from './toast.harness.ts';
+import { describeToastFilter, type LuToastFilter, runToastQuery, toToastQuery, type ToastSnapshot } from './toast-query.ts';
 
 /**
  * The outlet every toast is rendered in. Its tag, not an ARIA hook: the stack's only accessible

@@ -1,4 +1,4 @@
-import { type LuHarnessText, matchesExactText } from '../core/scope.js';
+import { type LuHarnessText, matchesExactText } from '../core/scope.ts';
 
 /**
  * A column of a data table: its header text, matched on the whole text the way an option is
