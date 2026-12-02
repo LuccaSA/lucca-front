@@ -4,6 +4,7 @@
 @mixin component($atRoot: namespace.$defaultAtRoot) {
 	border-radius: var(--components-box-borderRadius);
 	padding: var(--components-box-padding);
+	// stylelint-disable-next-line declaration-property-value-disallowed-list -- Deprecated. Kept for consumer overrides.
 	background-color: var(--components-box-background, var(--components-box-backgroundColor));
 	display: var(--components-box-display);
 	flex-direction: var(--components-box-flexDirection);
