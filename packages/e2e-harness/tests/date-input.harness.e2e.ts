@@ -25,6 +25,14 @@ test.describe('LuDateInputHarness', () => {
 		expect(await date.isDisabled()).toBe(false);
 	});
 
+	test('finds a date input by its label inside a locator scope', async ({ page }) => {
+		await openStory(page, DATE_INPUT_STORY, { selected: day(2026, 11, 15) });
+
+		const date = LuDateInputHarness.byLabel(page.locator('lu-form-field'), LABEL);
+
+		expect(await date.value()).toBe('15/12/2026');
+	});
+
 	test('opens and closes the calendar', async ({ page }) => {
 		await openStory(page, DATE_INPUT_STORY, { selected: day(2026, 11, 15) });
 		const date = LuDateInputHarness.byLabel(page, LABEL);

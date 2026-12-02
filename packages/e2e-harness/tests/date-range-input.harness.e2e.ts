@@ -30,6 +30,14 @@ test.describe('LuDateRangeInputHarness', () => {
 		expect(await period.isDisabled()).toBe(false);
 	});
 
+	test('finds a date range input by its label inside a locator scope', async ({ page }) => {
+		await openOnDecember15(page, DATE_RANGE_INPUT_STORY);
+
+		const period = LuDateRangeInputHarness.byLabel(page.locator('lu-form-field'), LABEL);
+
+		expect(await period.startValue()).toBe('15/12/2026');
+	});
+
 	test('opens and closes the calendar', async ({ page }) => {
 		await openOnDecember15(page, DATE_RANGE_INPUT_STORY);
 		const period = LuDateRangeInputHarness.byLabel(page, LABEL);

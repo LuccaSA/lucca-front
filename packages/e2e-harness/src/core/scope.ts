@@ -1,4 +1,4 @@
-import type { Locator } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 /**
  * The querying subset shared by Playwright's `Page` and `Locator`.
@@ -7,6 +7,20 @@ import type { Locator } from '@playwright/test';
  * to restrict the search to a subtree (a dialog, a form section, a table row…).
  */
 export type LuHarnessScope = Pick<Locator, 'locator' | 'getByRole' | 'getByLabel' | 'getByTestId'>;
+
+/**
+ * Where an inner locator handed to `filter({ has })` is built from.
+ *
+ * Playwright evaluates such a locator relative to each element it filters, but with the whole
+ * chain of the locator it was built from: one built from a `Locator` scope looks for that scope
+ * again inside the element, and one built from a `FrameLocator` looks for the frame again, and
+ * neither ever matches. Built from the page, it carries no chain at all, and is evaluated relative
+ * to the filtered element in whatever frame that element lives in. Any scope reaches its page
+ * through a locator of its own, without resolving it.
+ */
+export function queryRoot(scope: LuHarnessScope): Page {
+	return scope.locator(':root').page();
+}
 
 /**
  * A text matcher, accepted everywhere a harness takes a label. A `RegExp` is always tested as it

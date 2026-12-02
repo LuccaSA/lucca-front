@@ -1,15 +1,16 @@
 import type { Locator } from '@playwright/test';
-import type { LuHarnessScope, LuHarnessText } from '../core/scope.js';
+import { queryRoot, type LuHarnessScope, type LuHarnessText } from '../core/scope.js';
 
 /**
  * Locates a select by the label of the form field wrapping it.
  *
  * `getByLabel` resolves to the labelled control, which Lucca selects render inside their own root:
  * filtering the roots on it is what ties a label to its select, without ever walking the DOM
- * upwards from the input.
+ * upwards from the input. That inner locator comes from {@link queryRoot}, not from the scope: built
+ * from a `Locator` scope, it would never match.
  */
 export function locateByLabel(scope: LuHarnessScope, hostSelector: string, label: LuHarnessText): Locator {
-	return scope.locator(hostSelector).filter({ has: scope.getByLabel(label) });
+	return scope.locator(hostSelector).filter({ has: queryRoot(scope).getByLabel(label) });
 }
 
 /**

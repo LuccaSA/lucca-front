@@ -15,6 +15,14 @@ test.describe('LuMultiSelectHarness', () => {
 		expect(await select.selectedLabels()).toEqual([]);
 	});
 
+	test('finds a select by its label inside a locator scope', async ({ page }) => {
+		await openStory(page, MULTI_SELECT_FIELD_STORY);
+		const select = LuMultiSelectHarness.byLabel(page.locator('lu-form-field'), 'Label');
+
+		await select.selectOption('Carotte');
+		await expect.poll(() => select.selectedLabels()).toEqual(['Carotte']);
+	});
+
 	test('reads the values a select starts on', async ({ page }) => {
 		await openStory(page, MULTI_SELECT_DISABLED_OPTIONS_STORY);
 		const select = LuMultiSelectHarness.from(page.locator('lu-multi-select'));

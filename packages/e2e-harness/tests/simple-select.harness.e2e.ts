@@ -15,6 +15,13 @@ test.describe('LuSimpleSelectHarness', () => {
 		await expect.poll(() => select.hasValue()).toBe(true);
 	});
 
+	test('finds a select by its label inside a locator scope', async ({ page }) => {
+		await openStory(page, SIMPLE_SELECT_FIELD_STORY);
+		const select = LuSimpleSelectHarness.byLabel(page.locator('lu-form-field'), 'Label');
+
+		await expect.poll(() => select.selectedLabel()).toBe(INITIAL_VALUE);
+	});
+
 	test('opens and closes the panel', async ({ page }) => {
 		await openStory(page, SIMPLE_SELECT_FIELD_STORY);
 		const select = LuSimpleSelectHarness.byLabel(page, 'Label');
