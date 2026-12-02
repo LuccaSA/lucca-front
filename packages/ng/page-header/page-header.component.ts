@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
 import { luBooleanAttribute, PortalContent, PortalDirective } from '@lucca-front/ng/core';
+import { DividerComponent } from '@lucca-front/ng/divider';
 
 @Component({
 	selector: 'lu-page-header',
@@ -8,7 +9,7 @@ import { luBooleanAttribute, PortalContent, PortalDirective } from '@lucca-front
 	templateUrl: './page-header.component.html',
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [PortalDirective, NgTemplateOutlet],
+	imports: [PortalDirective, NgTemplateOutlet, DividerComponent],
 })
 export class PageHeaderComponent {
 	/**
@@ -27,6 +28,11 @@ export class PageHeaderComponent {
 	readonly container = input(false, { transform: luBooleanAttribute });
 
 	readonly sticky = input(false, { transform: luBooleanAttribute });
+
+	/**
+	 * Displays a divider below the page header content. Not meant to be combined with a horizontal navigation, which has its own border.
+	 */
+	readonly divider = input(false, { transform: luBooleanAttribute });
 
 	readonly descriptionIsString = computed(() => this.isStringPortalContent(this.description()));
 	readonly labelIsString = computed(() => this.isStringPortalContent(this.label()));
