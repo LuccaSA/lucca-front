@@ -34,7 +34,9 @@ export default defineConfig({
 		// first request and re-transforms the module graph for every browser context, which the
 		// workers cannot outrun — most of them end up waiting on a story that never renders.
 		// Reused as is when a Storybook is already being served.
-		command: `npm run build-storybook -- --quiet && npx --yes http-server storybook-static --port ${storybookPort} --silent`,
+		// Given `E2E_HARNESS_SKIP_BUILD`, serves the `storybook-static` already there: several runs can
+		// then share one build, each on its own `STORYBOOK_URL` port.
+		command: `${process.env['E2E_HARNESS_SKIP_BUILD'] ? '' : 'npm run build-storybook -- --quiet && '}npx --yes http-server storybook-static --port ${storybookPort} --silent`,
 		cwd: repositoryRoot,
 		// The preview route, not the root: a dev Storybook answers its manager long before it can
 		// serve a story, and probing the root lets the suite start against a Storybook that is not

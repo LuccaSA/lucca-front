@@ -1,8 +1,14 @@
 export { LuCalendarHarness, type LuCalendarDate } from './calendar/index.js';
 export { LuHarness } from './core/harness.js';
 export type { LuHarnessScope, LuHarnessText } from './core/scope.js';
+export { LuDataTableHarness, LuDataTableRowHarness, type LuDataTableColumn, type LuDataTableSort } from './data-table/index.js';
 export { LuDateInputHarness } from './date-input/index.js';
 export { LuDateRangeInputHarness } from './date-range-input/index.js';
+export { LuDialogHarness, type LuDialogDismissOptions, type LuDialogDismissVia, type LuDialogTopmostOptions, type LuDialogTryDismissOptions } from './dialog/index.js';
+export { LuCheckboxFilterPillHarness, LuFilterBarHarness, LuFilterPillHarness } from './filter-pills/index.js';
 export { LuMultiSelectHarness } from './multi-select/index.js';
 export { LuSelectHarness, LuSelectOptionHarness, LuSelectPanelHarness } from './select/index.js';
 export { LuSimpleSelectHarness } from './simple-select/index.js';
+export { LuTextInputHarness } from './text-input/index.js';
+export { LuTextareaInputHarness } from './textarea-input/index.js';
+export { LuToastHarness, LuToastsHarness, type LuToastFilter, type LuToastType } from './toast/index.js';

@@ -35,6 +35,16 @@
         "default": "./cjs/index.js"
       }
     },
+    "./data-table": {
+      "import": {
+        "types": "./esm/data-table/index.d.ts",
+        "default": "./esm/data-table/index.js"
+      },
+      "require": {
+        "types": "./cjs/data-table/index.d.ts",
+        "default": "./cjs/data-table/index.js"
+      }
+    },
     "./date-input": {
       "import": {
         "types": "./esm/date-input/index.d.ts",
@@ -55,6 +65,26 @@
         "default": "./cjs/date-range-input/index.js"
       }
     },
+    "./dialog": {
+      "import": {
+        "types": "./esm/dialog/index.d.ts",
+        "default": "./esm/dialog/index.js"
+      },
+      "require": {
+        "types": "./cjs/dialog/index.d.ts",
+        "default": "./cjs/dialog/index.js"
+      }
+    },
+    "./filter-pills": {
+      "import": {
+        "types": "./esm/filter-pills/index.d.ts",
+        "default": "./esm/filter-pills/index.js"
+      },
+      "require": {
+        "types": "./cjs/filter-pills/index.d.ts",
+        "default": "./cjs/filter-pills/index.js"
+      }
+    },
     "./multi-select": {
       "import": {
         "types": "./esm/multi-select/index.d.ts",
@@ -73,6 +103,36 @@
       "require": {
         "types": "./cjs/simple-select/index.d.ts",
         "default": "./cjs/simple-select/index.js"
+      }
+    },
+    "./text-input": {
+      "import": {
+        "types": "./esm/text-input/index.d.ts",
+        "default": "./esm/text-input/index.js"
+      },
+      "require": {
+        "types": "./cjs/text-input/index.d.ts",
+        "default": "./cjs/text-input/index.js"
+      }
+    },
+    "./textarea-input": {
+      "import": {
+        "types": "./esm/textarea-input/index.d.ts",
+        "default": "./esm/textarea-input/index.js"
+      },
+      "require": {
+        "types": "./cjs/textarea-input/index.d.ts",
+        "default": "./cjs/textarea-input/index.js"
+      }
+    },
+    "./toast": {
+      "import": {
+        "types": "./esm/toast/index.d.ts",
+        "default": "./esm/toast/index.js"
+      },
+      "require": {
+        "types": "./cjs/toast/index.d.ts",
+        "default": "./cjs/toast/index.js"
       }
     },
     "./package.json": "./package.json"
