@@ -6,7 +6,7 @@
 	[optionIndex]="optionIndex()"
 	[scrollIntoViewOptions]="{ block: 'nearest' }"
 	[isSelected]="coveredByRule() || (branch().node | luIsOptionSelected: optionComparer() : selectedOptions())"
-	[collapsable]="collapsable() && (branch().expandable ?? (branch().children?.length ?? 0) > 0)"
+	[collapsable]="foldable()"
 	[expanded]="isExpanded()"
 	(expandedChange)="reportExpanded($event)"
 	[isHidden]="hiddenByCollapse()"
@@ -18,7 +18,7 @@
 	(onlyChildren)="selectOnlyChildren(branch())"
 	[hasChildren]="!simpleMode() && !parentStandsForChildren() && (branch().children?.length ?? 0) > 0"
 >
-	@if (branch().children?.length) {
+	@if (displayChildren()) {
 		<ng-container treeitem>
 			@for (child of branch().children; track $index) {
 				<lu-tree-branch

@@ -62,6 +62,7 @@ export class OptionComponent {
 	/**
 	 * Overrides the generated id used to label the group, so consumers can provide
 	 * a deterministic id (e.g. derived from a select id and a group key).
+	 * Ignored when it equals `elementId`, which would make the group label itself.
 	 */
 	readonly groupId = input<string | null>(null);
 
@@ -105,7 +106,10 @@ export class OptionComponent {
 	readonly disclosureSlot = computed(() => !this.collapsable() && !!this.#listboxRef?.collapsable() && !this.add() && !this.select() && !this.group() && !this.empty());
 	readonly id = computed(() => this.#listboxRef?.listboxId ?? null);
 
-	readonly groupLabelId = computed(() => this.groupId() ?? this.#defaultGroupId);
+	readonly groupLabelId = computed(() => {
+		const groupId = this.groupId();
+		return groupId !== null && groupId !== this.elementId() ? groupId : this.#defaultGroupId;
+	});
 
 	readonly #defaultGroupId = `group${nextId++}`;
 

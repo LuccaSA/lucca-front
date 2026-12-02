@@ -78,8 +78,8 @@ import { DialogContentComponent, DialogFooterComponent, DialogHeaderAction, Dial
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `stacked` | `stacked` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `fancyIllustration` | `fancyIllustration` | `'approval' \| 'checklist' \| 'email' \| 'install' \| 'mapping' \| 'save' \| 'users' \| 'welcome' \| 'payment-card'` | `'welcome'` | — | — | Modifie l’illustration affichée dans la Fancy dialog. |
-| `fancyIllustrationUrl` | `fancyIllustrationUrl` | `string \| null` | `null` | — | — | Surcharge l’illustration avec une URL personnalisée. |
+| `fancyIllustration` | `fancyIllustration` | `'approval' \| 'checklist' \| 'email' \| 'install' \| 'mapping' \| 'save' \| 'users' \| 'welcome' \| 'payment-card'` | `'welcome'` | — | — | — |
+| `fancyIllustrationUrl` | `fancyIllustrationUrl` | `string \| null` | `null` | — | — | — |
 
 ### DialogCloseDirective (directive)
 
@@ -131,7 +131,7 @@ import { DialogContentComponent, DialogFooterComponent, DialogHeaderAction, Dial
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
@@ -139,6 +139,12 @@ import { DialogContentComponent, DialogFooterComponent, DialogHeaderAction, Dial
   ~ `stacked` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Fixed
+
+- Leaving a routed dialog through the router (link, browser back button) no longer throws `EmptyError` when one of its `canDeactivate` guards completes without a value: the navigation is cancelled and the dialog stays open.
 
 #### 22.1.1
 

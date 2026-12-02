@@ -2,7 +2,7 @@ import { OverlayContainer } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component, getDebugNode } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
-import { LuDisabledOptionDirective, LuOptionDirective, ɵCoreSelectPanelElement } from '@lucca-front/ng/core-select';
+import { LuDisabledOptionDirective, LuOptionDirective, ɵCoreSelectPanelElement, ɵLU_UNGROUPED_OPTIONS } from '@lucca-front/ng/core-select';
 import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 import { LuMultiSelectInputComponent } from '../input/select-input.component';
 
@@ -87,6 +87,38 @@ describe('LuMultiSelectPanelComponent (listbox rendering)', () => {
 		const listboxOption = host.querySelector('lu-listbox-option')!;
 		expect(listboxOption.getAttribute('aria-checked')).toBe('mixed');
 		expect(listboxOption.hasAttribute('aria-selected')).toBe(false);
+	}));
+
+	it('should name each group by its label, with ids distinct from the group itself', fakeAsync(() => {
+		component.groupingSignal.set({ selector: (option) => (option.id < 3 ? 'Légumes racines' : 'Autres'), content: 'Groupe' });
+		openPanel();
+
+		const groups = overlayContainerElement.querySelectorAll('lu-listbox-option[role="group"]');
+		expect(groups.length).toBe(2);
+
+		const firstGroup = groups[0];
+		const labelId = firstGroup.getAttribute('aria-labelledby')!;
+		// aria-labelledby is a space-separated id list, so the label id must not carry the group key
+		expect(labelId).toMatch(/-group-label-0$/);
+		// The group must be labelled by its label element, not by itself
+		expect(firstGroup.getAttribute('id')).not.toBe(labelId);
+		expect(overlayContainerElement.querySelectorAll(`[id="${labelId}"]`).length).toBe(1);
+		const label = firstGroup.querySelector(`[id="${labelId}"]`)!;
+		expect(label).toBeTruthy();
+		expect(label.textContent).toContain('Groupe');
+	}));
+
+	it('should render ungrouped options at the top level, without a group header nor a group action', fakeAsync(() => {
+		component.grouping = { selector: (option) => (option.id === 1 ? ɵLU_UNGROUPED_OPTIONS : 'Autres'), content: 'Groupe' };
+		openPanel();
+
+		const groups = overlayContainerElement.querySelectorAll('lu-listbox-option[role="group"]');
+		expect(groups.length).toBe(1);
+		expect(overlayContainerElement.querySelectorAll('[group-action]').length).toBe(1);
+
+		const firstOption = overlayContainerElement.querySelector('lu-listbox-option[role="option"]')!;
+		expect(firstOption.textContent).toContain('Carotte');
+		expect(firstOption.closest('lu-listbox-option[role="group"]')).toBeNull();
 	}));
 
 	it('should toggle the clicked option in the emitted value', fakeAsync(() => {

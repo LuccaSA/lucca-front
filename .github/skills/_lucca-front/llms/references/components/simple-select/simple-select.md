@@ -50,7 +50,7 @@ import { LuSimpleSelectInputComponent, LuSelectPanelComponent } from '@lucca-fro
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
@@ -59,6 +59,13 @@ import { LuSimpleSelectInputComponent, LuSelectPanelComponent } from '@lucca-fro
   ~ `impersonation` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Fixed
+
+- Typing a letter while the panel is closed no longer inserts it twice in the search field.
+- Bottom sheet without search no longer shows an empty space above the options.
 
 #### 22.1.0
 

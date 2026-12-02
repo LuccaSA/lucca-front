@@ -61,7 +61,7 @@ import { DurationPickerComponent } from '@lucca-front/ng/time';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
@@ -70,6 +70,12 @@ import { DurationPickerComponent } from '@lucca-front/ng/time';
 ~ `hideZeroValue` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Fixed
+
+- `lu-time-picker`: hours are displayed with two digits (`03:12`) in locales that pad them, such as French.
 
 #### 21.3.1
 

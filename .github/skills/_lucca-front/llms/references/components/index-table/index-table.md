@@ -77,7 +77,7 @@ import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBod
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `align` | `align` | `IndexTableAlign \| null` | `null` | — | — | — |
 | `sort` | `sort` | `IndexTableSort \| null` | `null` | — | — | — |
-| `selectable` | `selectable` | `boolean` | `false` | — | `luBooleanAttribute` | Rend les lignes du tableau sélectionnables via des checkbox. |
+| `selectable` | `selectable` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `hiddenLabel` | `hiddenLabel` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `actions` | `actions` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `inlineSize` | `inlineSize` | `number` | `0` | — | `luNumberAttribute` | — |
@@ -155,7 +155,7 @@ import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBod
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

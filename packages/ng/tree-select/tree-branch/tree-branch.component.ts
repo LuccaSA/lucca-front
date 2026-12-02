@@ -108,6 +108,15 @@ export class TreeBranchComponent<T> {
 
 	readonly childrenHiddenByCollapse = computed(() => this.hiddenByCollapse() || (this.collapsable() && !this.isExpanded()));
 
+	/** Whether this row gets a chevron: never for a branch that keeps its children hidden on purpose (ɵcollapsed). */
+	protected readonly foldable = computed(() => {
+		const branch = this.branch();
+		return this.collapsable() && !branch.ɵcollapsed && (branch.expandable ?? (branch.children?.length ?? 0) > 0);
+	});
+
+	// A collapsed branch keeps its children to select them, but doesn't display them
+	protected readonly displayChildren = computed(() => !!this.branch().children?.length && !this.branch().ɵcollapsed);
+
 	constructor() {
 		if (this.selectInputComponent.selectChildren$) {
 			this.selectInputComponent.selectChildren$?.pipe(takeUntilDestroyed()).subscribe(() => {

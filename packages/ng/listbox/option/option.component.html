@@ -1,4 +1,4 @@
-<div class="listboxOption-content" [class.is-hovered]="hovered()" [attr.id]="group() ? groupLabelId() : null">
+<div class="listboxOption-content" [class.is-hovered]="hovered()">
 	@if (collapsable()) {
 		<span class="listboxOption-content-disclosure" aria-hidden="true" (click)="toggleExpanded($event)">
 			<lu-icon class="listboxOption-content-disclosure-icon" icon="arrowChevronRight" size="XS" />
@@ -15,7 +15,7 @@
 	@if (add()) {
 		<lu-icon icon="mathsPlus" />
 	}
-	<ng-content />
+	<span class="listboxOption-content-label" [attr.id]="group() ? groupLabelId() : null"><ng-content /></span>
 	<ng-content select="[group-action]" />
 	@if (selectAll()) {
 		<lu-listbox-option [elementId]="elementId() + '-selectAll'" select>{{ selectAll() }}</lu-listbox-option>

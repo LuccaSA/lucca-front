@@ -16,4 +16,9 @@ export interface TreeNode<T> {
 	 * branches it matched inside. Left out, only the chevron decides.
 	 */
 	expanded?: boolean;
+
+	/**
+	 * Internal: the node is displayed without its children, which it still selects (eg. the "My department" option).
+	 */
+	ɵcollapsed?: boolean;
 }

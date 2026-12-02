@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- The ellipsis no longer disappears in browsers without alternative text support for generated content.
+
 ### 21.3.0
 
 #### Added

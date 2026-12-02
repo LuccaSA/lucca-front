@@ -33,9 +33,9 @@ import { SegmentedControlFilterLabelDirective, SegmentedControlFilterComponent, 
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive le filtre. |
 | `value` | `value` | `T` | — | ✅ | — | Valeur du filtre (obligatoire). |
-| `label` | `label` | `PortalContent` | — | — | — | Libellé de l’onglet. Contenu riche : directive luSegmentedControlTabsPanelLabel (l’input prévaut). |
+| `label` | `label` | `PortalContent` | — | — | — | Libellé du filtre. Contenu riche : directive luSegmentedControlFilterLabel (l’input prévaut). |
 | `numericBadge` | `numericBadge` | `unknown` | `null` | — | `luNullableNumberAttribute` | Affiche un Numeric Badge après le libellé, généralement un compteur. |
 
 ### SegmentedControlComponent (component)
@@ -58,7 +58,7 @@ import { SegmentedControlFilterLabelDirective, SegmentedControlFilterComponent, 
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 
