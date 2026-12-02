@@ -1,3 +1,10 @@
+### 22.1.3
+
+#### Added
+
+- `icon` input accepts the module id of a Lucca application (`timmi-absences` displays the `absences` icon).
+- `getSoftwareIconFromModuleId()` function, to convert a module id into an icon in TypeScript.
+
 ### 22.1.2
 
 #### Added

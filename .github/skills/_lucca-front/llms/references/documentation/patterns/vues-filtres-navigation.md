@@ -4,67 +4,93 @@
 
 ## Principes généraux
 
-Les vues, représentées par le composant SegmentedControl, permettent de basculer entre différentes représentations d’un même contenu ou ensemble de données. Elles peuvent être utilisées pour :
+Une vue et un affichage prennent tous les deux la forme d'un SegmentedControl, mais ils ne font pas la même chose :
 
-* Changer la manière dont un même ensemble de données est présenté (ex. : afficher un graphique en tableau, afficher un formulaire dans une autre langue, etc.). **Dans ce cas, le SegmentedControl est utilisé comme des onglets**.
-* Filtrer les données affichées pour répondre à un besoin ou contexte spécifique (ex. : afficher uniquement les ressources en cours d’approbation, ou celles terminées, etc.). **Dans ce cas, le SegmentedControl est utilisé comme un filtre**.
+* **une vue** détermine quelles données sont affichées ;
+* **un affichage** présente le même jeu de données sous une autre forme.
 
-## Les vues en tant qu'onglets
+## Vues
 
-Les vues peuvent être utilisées comme des onglets, ce qui permet à l’utilisateur de modifier ce qui est affiché sur l’interface. D’un point de vue technique, cela n’engendre pas de rechargement de la page, le contenu de chaque onglet étant déjà présent dans le HTML. Lorsque l’utilisateur clique sur une vue, seul le contenu lié à l’onglet actif est visible, les autres sont masqués.
+Une vue filtre le jeu de données pour n'en garder qu'une partie.
 
-Cela peut être utilisé pour changer la manière dont les informations sont présentées, sans affecter les données elles-mêmes. Chaque vue représente une mise en forme ou un mode d’affichage différent du même ensemble de données. Ce type de vue peut-être accompagné de filtres supplémentaires. Ils peuvent être affiché pour toutes les vues.
+### Vues dans une FilterBar
 
-Dans ce contexte spécifique, les vues, représentées par le composant SegmentedControl, se positionnent sur la droite de l’interface.
+Dans une FilterBar, nous plaçons les vues à gauche, séparées des filtres par un Divider. Elles utilisent l'usage « filtres » du SegmentedControl (`lu-segmented-control`).
 
-## Vues en tant que filtres
+Nous distinguons deux types de vues : les vues par défaut, proposées à tous les utilisateurs, et les vues personnalisées, que l'utilisateur enregistre lui-même.
 
-Le composant SegmentedControl (disponible via le composant FilterBar) peut être utilisé seul, **comme un filtre** pour passer d'une vue à l'autre.
+En plus des vues, l'utilisateur peut affiner les résultats avec des FilterPills (Select, Date, Period, etc.). Quand il passe d'une vue à l'autre, les filtres actifs ne sont pas réinitialisés : ils se cumulent avec la vue sélectionnée.
 
-Des filtres supplémentaires sont disponibles via des FilterPills (Select, Date, Period, etc.). Lorsqu’un utilisateur bascule d’une vue à une autre les filtres actifs ne sont pas réinitialisés, ils sont cumulatifs.
+#### Vue par défaut
 
-### Vue par défaut
+Une vue par défaut expose les valeurs d'un filtre important dans le contexte, par exemple le statut d'une demande avec « En cours » et « Terminées ». Plutôt que de ranger ce filtre dans une FilterPill, nous le plaçons dans le SegmentedControl : l'utilisateur le voit d'emblée et en change la valeur en un clic. Ce filtre n'est donc pas doublé par une FilterPill.
 
-Les vues par défaut sont des configuration de référence, commune à tous les utilisateurs. Les filtres présents dans ces vues peuvent être modifiées librement.
+Quand une vue regroupe l'ensemble du jeu de données, par exemple « Tous » ou « Tous les collaborateurs », nous la plaçons en première position, avant les vues qui en restreignent le contenu. C'est aussi la vue sélectionnée à l'ouverture de la page.
 
-#### **Enregistrer en tant que nouvelle vue**
+Les vues par défaut sont communes à tous les utilisateurs. Chacun peut ajuster les filtres qui s'y appliquent : ces ajustements restent personnels et ne modifient pas la vue des autres utilisateurs.
 
-Si des filtres sont appliqués par l’utilisateur sur une vue par défaut, il a la possibilité de créer une nouvelle vue.
+#### Nom des vues par défaut
 
-L'action est accessible directement via un bouton **« Enregistrer en tant que nouvelle vue »**. Ce bouton apparaît au moment où l’utilisateur applique un filtre.
+Le nom d’une vue par défaut désigne une partie du jeu de données. Il s’accorde en genre et en nombre avec l’objet listé : « Tous », « Approuvés », « Clos » pour des achats par exemple. Le label d’une FilterPill, lui, nomme le critère filtré : il reste au singulier.
 
-La création se fait sous forme de "capture" instantanée des filtres appliqués.
+Quand l'utilisateur applique des filtres sur une vue par défaut, il peut en faire une nouvelle vue. Le bouton « Enregistrer en tant que nouvelle vue » apparaît dès que l'utilisateur modifie un filtre.
 
-Au clic sur le bouton, le système récupère automatiquement tous les filtres actifs. Une Dialog s'ouvre et le focus est immédiatement placé dans le TextField pour réduire la friction.
+Au clic, tous les filtres actifs sont repris tels quels dans la nouvelle vue, y compris les FilterPills sur leur valeur par défaut, pour que l'utilisateur voie que ces filtres sont pris en compte. Une Dialog s'ouvre avec le focus placé dans le Textfield : l'utilisateur saisit directement le nom de sa vue. Une fois validée, l’utilisateur est redirigé vers la nouvelle vue.
 
-Une fois validée, l’utilisateur est redirigé vers la nouvelle vue, la barre de filtres s'épure pour ne laisser apparaître que les champs ayant une valeur sélectionnée.
+#### Vue personnalisée
 
-### Vue personnalisée
+Une vue personnalisée enregistre une combinaison de filtres définie par l'utilisateur. Elle répond aux filtrages récurrents : l'utilisateur retrouve sa configuration sans la recomposer à chaque visite, et la met à jour quand son besoin évolue. Cette fonctionnalité n'est pas obligatoire : c'est un choix design et produit, qui ne s'applique pas systématiquement dès qu'une interface comporte une FilterBar.
 
-Une vue personnalisée est une configuration de filtres sauvegardée par l'utilisateur et commune à l'ensemble des autres utilisateurs. Ces vues sont itératives : elles peuvent être mises à jour pour s'adapter en continu aux besoins de l'utilisateur.
+Quand une vue personnalisée est sélectionnée, la FilterBar affiche uniquement les FilterPills des filtres actifs dans cette vue. Les autres filtres restent accessibles depuis le bouton d'ajout de filtres, si besoin.
 
-Les filtres sont sauvegardés en base de donnée.
+Les FilterPills enregistrées dans la vue s'affichent comme des filtres actifs, avec leur valeur initiale : le bouton Clear les vide, ce qui modifie la vue.
 
-#### **Enregistrement**
+Dès que l'utilisateur modifie les filtres d'une vue personnalisée, un bouton « Enregistrer la vue » apparaît. Il propose deux options :
 
-Toute modification des filtres actifs déclenche l'apparition d’un bouton `disclosure` « **Enregistrer la vue** » contenant les options d’enregistrement.
+* **Enregistrer les modifications** met à jour la vue en remplaçant son ancienne configuration. Le bouton disparaît ensuite.
+* **Enregistrer en tant que nouvelle vue** crée une nouvelle vue à partir des modifications, sans toucher à la vue actuelle. Le parcours est le même que depuis une vue par défaut.
 
-* **Enregistrer en tant que nouvelle vue** : l'utilisateur peut choisir de ne pas écraser sa vue actuelle et d'en générer une nouvelle à partir de ses modifications. Ceci déclenche alors le même parcours de création que la vue par défaut.
-* **Enregistrer les modifications** : l'utilisateur peut mettre à jour sa vue personnalisée en écrasant l'ancienne configuration. Une fois l'enregistrement effectué, le bouton d'action disparaît pour laisser place à une interface épurée.
+Pour renommer ou supprimer une vue personnalisée, l'utilisateur passe par un menu contextuel, à côté du nom de la vue dans le SegmentedControl.
 
-#### Renommer ou supprimer une vue
+Pour renommer une vue, une Dialog s'ouvre avec un seul champ. Le focus y est placé et le nom actuel est sélectionné : l'utilisateur tape directement le nouveau nom.
 
-Ces actions sur les vues personnalisées sont disponibles depuis un menu contextuel présent à côté du nom de la vue dans le SegmentedControl.
+Supprimer une vue est une action critique : une Dialog de confirmation la précède pour éviter toute perte accidentelle. Une fois la vue supprimée, l'utilisateur est redirigé vers la vue par défaut.
 
-L'utilisateur peut modifier le titre via une Dialog. Elle contient un champ de saisie unique. Le focus est automatiquement positionné dans le champ de texte, avec le texte sélectionné. Cela permet à l'utilisateur de commencer à taper son nouveau titre immédiatement, sans interaction intermédiaire.
+#### Nombre de vues personnalisées
 
-Un utilisateur peut décider de supprimer une vue. Cette action est considérée comme critique. Une Dialog de confirmation est requise pour éviter toute perte accidentelle. Une fois la vue supprimée, l'utilisateur est automatiquement redirigé vers la vue par défaut.
+Avec des vues personnalisées, au-delà de 5 vues, le SegmentedControl laisse place à un Select. Le menu contextuel de chaque vue n'est alors accessible que depuis la liste du Select.
 
-### Nombre de vues
+Pour garder une interface lisible et performante, nous pouvons limiter le nombre de vues personnalisées par utilisateur. Quand la limite est atteinte :
 
-Lorsque le nombre de vues est supérieur à 5, l'interface s'adapte : les vues s’affichent sous la forme d’un `select`. Le `dotmenu` d’une vue est accessible uniquement via le dropdown du select.
+* l'option « Créer une nouvelle vue » est désactivée ;
+* une Tooltip, au survol de l'option, indique la limite et invite l'utilisateur à supprimer ou modifier une vue personnalisée existante.
 
-Afin de maintenir une interface lisible et performante, un plafond de vues par utilisateur peut être défini. Lorsque ce quota est atteint :
+### **Vues en dehors d'une FilterBar**
 
-* L'option « Créer une nouvelle vue » est `disabled`.
-* Un `tooltip` s'affiche au survol de l'option pour informer l'utilisateur de la limite et l'inviter à supprimer ou modifier des vues existantes pour libérer de l'espace.
+Une vue peut aussi s'afficher en dehors d'une FilterBar. Dans un formulaire multilingue, par exemple, un SegmentedControl placé à droite du titre du fieldset ou dans l'entête d'une Dialog fait passer d'une langue à l'autre : chaque langue est une vue du formulaire.
+
+## **Affichages**
+
+Un affichage présente le même jeu de données sous une autre forme.
+
+### **Affichages dans une FilterBar**
+
+Nous plaçons le SegmentedControl des affichages à droite de la FilterBar.
+
+Changer d'affichage ne modifie que la présentation. Les données restent les mêmes : la vue sélectionnée et les FilterPills actives continuent de s'appliquer quel que soit l'affichage choisi. L'utilisateur passe ainsi d'un affichage à l'autre sans perdre le fil de sa recherche.
+
+### **Affichages en dehors d'une FilterBar**
+
+Un affichage ne s'accompagne pas toujours de filtres : l'interface peut proposer seulement plusieurs façons de présenter le même contenu. Nous plaçons alors le SegmentedControl à droite, en face du titre de la section.
+
+### **Plusieurs réglages d'affichage**
+
+Quand un seul réglage est possible, par exemple liste ou vignettes, un SegmentedControl suffit. Quand l'utilisateur peut régler plusieurs aspects de la présentation, nous les regroupons derrière un bouton « Affichage », placé à droite, qui ouvre un panneau. Tous ces réglages ne changent que le rendu, jamais les données.
+
+### **Actions sur les éléments**
+
+D'un affichage à l'autre, chaque élément propose les mêmes actions, et une même action mène au même endroit. Par exemple, si un clic sur une ligne ouvre la fiche d'un collaborateur en liste, un clic sur sa vignette ouvre aussi sa fiche, et non un panneau de résumé. Sans cette cohérence, l'utilisateur ne sait plus ce que déclenche son clic et doit réapprendre l'écran à chaque changement d'affichage.
+
+### **Un affichage n'est pas une action**
+
+Le SegmentedControl des affichages sert uniquement à changer de présentation. Ne l'utilisons pas pour agir sur le contenu, par exemple pour déplier ou replier toutes les lignes d'un tableau. Un SegmentedControl indique l'affichage en cours parmi ceux disponibles : il ne sert pas à exécuter une commande.

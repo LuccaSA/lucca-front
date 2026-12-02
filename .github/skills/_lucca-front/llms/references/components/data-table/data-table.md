@@ -50,7 +50,7 @@ import { DataTableBodyGroupDirective, DataTableBodyComponent, DataTableRowCellHe
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `group` | `group` | `PortalContent \| null` | `null` | — | — | Présente un groupe de lignes dans la story. |
+| `group` | `group` | `PortalContent \| null` | `null` | — | — | — |
 | `groupButtonAlt` | `groupButtonAlt` | `string \| null` | `null` | — | — | — |
 
 #### Models (two-way binding)
@@ -89,7 +89,7 @@ import { DataTableBodyGroupDirective, DataTableBodyComponent, DataTableRowCellHe
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `editable` | `editable` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `align` | `align` | `DataTableAlign \| null` | `null` | — | — | Aligne le contenu des cellules horizontalement. Posé sur une cellule d’en-tête, il s’applique à toute la colonne. |
+| `align` | `align` | `DataTableAlign \| null` | `null` | — | — | — |
 | `actions` | `actions` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 ### DataTableFootComponent (component)
@@ -141,7 +141,7 @@ import { DataTableBodyGroupDirective, DataTableBodyComponent, DataTableRowCellHe
 | `nested` | `nested` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `drag` | `drag` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `noOverflow` | `noOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive le défilement horizontal du tableau. Celui-ci prendra alors la place nécessaire pour afficher tout son contenu… |
-| `empty` | `empty` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `empty` | `empty` | `boolean` | `false` | — | `luBooleanAttribute` | Indique que le tableau est vide : la table passe en role="presentation" et l’en-tête devient inert. L’empty state lui-mê… |
 | `responsive` | `responsive` | `ResponsiveConfig<'layoutFixed', true>` | — | — | — | — |
 | `verticalAlign` | `verticalAlign` | `DataTableVerticalAlign \| null` | `null` | — | — | Aligne le contenu des cellules verticalement. |
 | `stickyColsStart` | `stickyColsStart` | `number` | `0` | — | `luNumberAttribute` | Nombre de colonnes figées depuis la gauche. Limité à 1 avec l’usage de colspan. |
@@ -162,7 +162,7 @@ import { DataTableBodyGroupDirective, DataTableBodyComponent, DataTableRowCellHe
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 
