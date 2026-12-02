@@ -1143,6 +1143,12 @@ export default [
 		actions: `Remplacer par \`.priorityLevel\` et \`.priorityLevel-icon\`.`,
 	},
 	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5770.
+		name: 'Software icon wrapper item',
+		versionDeprecated: '22.1.3',
+		actions: `Remplacer la directive \`*SoftwareIconWrapperItem\` par \`*luSoftwareIconWrapperItem\`, la classe \`SoftwareIconWrapperItemDirective\` reste la même.`,
+	},
+	{
 		// Mass selection row of the index table, removed without replacement
 		// SEE https://github.com/LuccaSA/lucca-front/blob/1a140ec515e5a903e06e55106a7eb4a536279bd1/packages/scss/src/components/indexTable/index.scss#L31.
 		// SEE https://github.com/LuccaSA/lucca-front/blob/1a140ec515e5a903e06e55106a7eb4a536279bd1/packages/scss/src/components/indexTable/mods.scss#L354.
@@ -1172,12 +1178,6 @@ export default [
 			* \`.formerEmployeeDisplayer\`, \`.archivedLegalUnitsDisplayer\` => option à case à cocher \`<lu-listbox-option checkbox>\` (\`.listboxOption.mod-checkbox\`)
 			* \`.lu-picker-content-option-group\` : sans remplacement, utiliser les groupes de \`lu-simple-select\` / \`lu-multi-select\`
 		`,
-	},
-	{
-		// SEE https://github.com/LuccaSA/lucca-front/pull/5770.
-		name: 'Software icon wrapper item',
-		versionDeprecated: '22.1.3',
-		actions: `Remplacer la directive \`*SoftwareIconWrapperItem\` par \`*luSoftwareIconWrapperItem\`, la classe \`SoftwareIconWrapperItemDirective\` reste la même.`,
 	},
 
 	// Deprecated components, including their children (`.textfield-input`…)
