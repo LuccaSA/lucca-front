@@ -7,6 +7,8 @@ describe('boolean transform', () => {
 			{ input: false as const, expected: false as const },
 			{ input: 'true' as const, expected: true as const },
 			{ input: 'false' as const, expected: false as const },
+			{ input: '' as const, expected: true as const },
+			{ input: undefined, expected: false as const },
 		])('should return $expected for $input', ({ input, expected }) => {
 			const result = luBooleanAttribute(input);
 			expect(result).toBe(expected);

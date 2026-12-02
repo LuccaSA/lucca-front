@@ -48,8 +48,8 @@ type NumberInputs = {
 };
 
 describe('prisme input bindings', () => {
-	it('accepts a boolean or a boolean attribute on boolean inputs', () => {
-		expectTypeOf<BooleanInputs>().toEqualTypeOf<ExpectedBindings<BooleanInputs, boolean | `${boolean}` | ''>>();
+	it('accepts a boolean, a boolean attribute or undefined on boolean inputs', () => {
+		expectTypeOf<BooleanInputs>().toEqualTypeOf<ExpectedBindings<BooleanInputs, boolean | `${boolean}` | '' | undefined>>();
 	});
 
 	it('accepts a number or a number attribute on number inputs', () => {
