@@ -158,8 +158,6 @@ $palettesStates: 'critical', 'criticalContrasted', 'error', 'warning', 'success'
 $palettesDefault: 'brand', 'brandContrasted', 'neutral', 'navigation', 'orchid';
 $palettesProduct: 'product';
 $palettesOtherProduct: () !default;
-
-// Every optional decorative palette, whatever the app loads (avatars rely on all of them)
 $palettesDecorativeOptional: 'kiwi', 'cucumber', 'mint', 'lagoon', 'blueberry', 'lavender', 'dragonfruit', 'raspberry', 'watermelon', 'coral', 'cacao', 'pumpkin';
 $palettesDecorative: $palettesDecorativeOptional !default;
 $palettesDecorativeMandatory: 'pineapple', 'lime', 'grape', 'glacier';

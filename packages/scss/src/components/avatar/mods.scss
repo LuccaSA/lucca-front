@@ -3,7 +3,6 @@
 @use '@lucca-front/icons/src/commons/utils/icon';
 @use '@lucca-front/icons/src/icon/exports' as icons;
 @use '@lucca-front/scss/src/commons/config';
-@use '@lucca-front/scss/src/commons/function';
 
 @mixin XS {
 	--components-avatar-size: 1.5rem;
@@ -92,17 +91,12 @@
 	}
 }
 
-// Initials colors, one class per decorative palette.
-// The fallback values keep them available when the app does not load the palette.
-@mixin palettes {
-	@each $palette in function.flatMap(config.$palettesDecorativeOptional, config.$palettesDecorativeMandatory) {
-		$shades: map.get(config.$palettesInterpolation, $palette);
+// The fallback values keep the colors available when the app does not load the palette.
+@mixin palette($palette) {
+	$shades: map.get(config.$palettesInterpolation, $palette);
 
-		.avatar-picture.palette-#{$palette} {
-			--components-avatar-picture-background: var(--palettes-#{$palette}-100, #{map.get($shades, 100)});
-			--components-avatar-picture-initials-color: var(--palettes-#{$palette}-800, #{map.get($shades, 800)});
-		}
-	}
+	--components-avatar-picture-background: var(--palettes-#{$palette}-100, #{map.get($shades, 100)});
+	--components-avatar-picture-initials-color: var(--palettes-#{$palette}-800, #{map.get($shades, 800)});
 }
 
 @mixin AI {

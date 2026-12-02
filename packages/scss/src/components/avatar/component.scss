@@ -25,8 +25,7 @@
 			align-items: center;
 
 			// Deprecated: an inline background color keeps white initials, use a `palette-*` class instead.
-			&[style*='background-color'],
-			&[style*='background:'] {
+			&[style*='background'] {
 				--components-avatar-picture-initials-color: var(--pr-t-color-text-reverse);
 			}
 		}
