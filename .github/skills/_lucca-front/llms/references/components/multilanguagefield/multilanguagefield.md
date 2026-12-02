@@ -56,7 +56,7 @@ import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 
@@ -70,375 +70,76 @@ import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
 
 ### Notes de release (ZeroHeight)
 
-#### 22.1.0
-
-##### Added
-
-- Opt-in bottom sheet below the `S` breakpoint (800px), enabled with `{ provide: SELECT_RESPONSIVE_DIALOG, useValue: true }` (`@lucca-front/ng/core-select`): the trigger becomes a button and the panel opens as a dialog titled with the field label, with its own search input. In the bottom sheet, the "select all" link of groups and the tree parent/children buttons are always visible. Selects inside a filter pill keep their behavior.
-- `width` input to size the select itself, using the form field width scale, including the new `10` value.
-
-##### Fixed
-
-- Border of an invalid select keeps its critical color on hover.
-
-#### 22.0.6
-
-##### Fixed
-
-- No more error on `keydown` events without `key`, as fired by browser autofill.
-
-#### 22.0.4
-
-##### Fixed
-
-- Counter of the selected options no longer wraps onto a new line.
-- Icon position when the select is displayed in a filter pill.
-
-#### 22.0.1
-
-##### Fixed
-
-- Selecting a group through "select all" now selects every option of that group.
-- Selects stay non-searchable when no `clueChange` binding is provided.
-
 #### 22.0.0
 
-##### Added
-
-- `dataSource` input accepting a `SelectDataSource` (`getOptions`, `getTotalCount`, `getGroupOptions`, `reset`, `paramsChange`, `clueDebounceMs`) to feed the options, next to the existing `options` input.
-
-##### Changed
-
-- Panel is now built on the `listbox` component and its shared panel layout.
-
-##### Removed
-
-- `previousPage` output — pagination is now driven by the data source.
-
 ##### Fixed
 
-- Clear button is now displayed in filter pill mode.
-- A failing "me" lookup no longer keeps a user select loading forever.
-- Loader is no longer started again when a filter pill is reopened.
+- Displayed row now matches the current locale on its language part (`en-US` matches an `en` row).
+- Values now carry a `lang` attribute and `translate="no"`, in presentation mode too, so automatic translation tools leave them alone.
 
 #### 21.4.1
 
-##### Added
+##### Changed
 
-- Presentation mode now formats the selected options with `Intl.ListFormat`.
-
-##### Fixed
-
-- Extra spacing when the select is displayed in a filter pill.
-
-#### 21.3.1
-
-##### Added
-
-- `departments`: use a dedicated API call to fetch the total count of departments.
+- Culture prefix now displays the full culture code instead of its first two letters in uppercase.
 
 ##### Fixed
 
-- `panel overlay`: keep connected overlays out of the push-panel zone so the panel is positioned correctly.
-- `search`: allow `Ctrl`/`Cmd` + `V` paste in the search field.
+- Popover width in "no invariant" mode now accounts for the culture prefix.
 
 #### 21.3.0
 
-##### Fixed
+##### Added
 
-- `displayer`: fix the value displayer rendering.
-- `option highlight`: keep the highlighted option consistent when navigating with both mouse and keyboard.
-- `select-all header`: do not display the select-all header when there are no values.
-- `assistive technologies`: fix the value announced to assistive technologies.
+- `hasNoInvariant` input (`booleanAttribute`) to display a field without an invariant value, paired with a `displayLocale` input to choose which locale is shown in the closed input.
+- `translateWithAI` output emitting the culture code when a translation is requested, and a `hasAIButtons` input (`booleanAttribute`) to opt into the AI translation buttons.
 
-#### 21.2.4
+##### Changed
 
-##### Fixed
-
-- `users`: fix the response type used to read the total count of the users directive.
-
-#### 21.2.3
-
-##### Fixed
-
-- `departments`: no longer load infinitely when the API returns a multiple of `pageSize` items.
-
-#### 21.2.2
-
-##### Fixed
-
-- `panel`: fix the loading state of the panel.
-
-#### 21.2.1
-
-##### Removed
-
-- `former employees`: remove the `panelHeader` setting used to display the former employees clue.
+- AI translation buttons are no longer shown by default; enable them explicitly through the `hasAIButtons` input.
 
 #### 21.1.3
 
 ##### Fixed
 
-- `displayer`: fix ellipsis on the multi-value displayer.
-- `empty value`: display the empty value the same way as other inputs.
-- `optionComparer`: do not compare options when the value is nil.
-
-#### 21.1.1
-
-##### Fixed
-
-- `intl`: the `intl` inputs are now public.
+- Empty value in presentation mode now displays the same em dash placeholder as other inputs.
 
 #### 21.1.0
 
 ##### Added
 
-- `intl`: allow overriding translations per instance through the `intl` input.
-- `presentation`: support the presentation display mode when used inside a form field.
+- `intl` input to override the component's translations.
+- `MultiLanguageInputValidators.invariantRequired` validator, which requires the invariant value to be filled.
+- Support for the form field presentation display mode (`presentation` mode / `*luPresentationDisplay`), showing an em dash when the value is empty.
 
-##### Fixed
+##### Changed
 
-- `presentation`: fix typo and tooltip in presentation mode.
-
-#### 21.0.4
-
-##### Fixed
-
-- `option highlight`: take panel elements into account when computing the highlighted option.
+- Renamed the `MultiLanguageInputValidators.allLanguagesFilled` validator to `MultiLanguageInputValidators.allLanguagesRequired`.
 
 #### 21.0.3
 
-##### Changed
+##### Added
 
-- `panel`: constrain the panel to a max width aligned with the input.
-
-##### Fixed
-
-- `placeholder`: keep the input focused and hide the placeholder when all options are selected.
-
-#### 21.0.2
-
-##### Changed
-
-- `api directives`: select directives are consolidated around a common implementation.
+- `autocomplete` input to set the `autocomplete` attribute on every language input at once (defaults to `"off"`).
 
 ##### Fixed
 
-- `select-all`: do not open the panel when `withSelectAll` is set on init.
+- Corrected the width of the languages panel.
 
-#### 21.0.0
+#### 20.3.0
 
 ##### Added
 
-- `lu-multi-select-content-displayer`: new displayer component that projects arbitrary content for the selected values.
-- `placeholder`: add a default placeholder for the multi-select.
-- `occupation-category`: new select directive, with its mock data.
-
-##### Changed
-
-- `select-all displayer`: render selected values with `lu-chip`.
-- `no result`: show a more specific message when a search returns no result.
-
-#### 20.3.3
-
-##### Fixed
-
-- `select-all displayer`: fix the numeric badge not showing when the displayer uses text.
-
-#### 20.3.2
-
-##### Fixed
-
-- `grouping`: wait for establishment grouping calls before fetching options.
-- `grouping`: fix a change detection issue on the grouping property.
-
-#### 20.3.1
-
-##### Fixed
-
-- `select-all displayer`: fix the wrong total count shown in the displayer.
-- `filter pill`: fix the filter pill displayer when using select-all.
-- `panel`: improve panel placement update logic.
-
-#### 20.2.2
-
-##### Fixed
-
-- `select-all`: properly handle toggling options of disabled groups.
-- `panel header`: `luSelectPanelHeader` now works with `lu-multi-select`.
-- `departments`: fix the total count in tree mode.
-
-#### 20.2.1
-
-##### Fixed
-
-- `users`: add the missing `uniqueOperationIds` for the `me` lookup.
-
-#### 20.2.0
-
-##### Added
-
-- `tree mode`: display options as a tree, with `Ctrl+Enter` to select the parent only and `Shift+Enter` to select children only.
-
-##### Fixed
-
-- `a11y`: accessibility audit fixes.
-
-#### 20.1.2
-
-##### Fixed
-
-- `homonyms`: additional data was missing when searching.
-
-#### 20.1.1
-
-##### Fixed
-
-- `filter pill`: make the displayed value match the selected value.
-
-#### 20.1.0
-
-##### Added
-
-- `panel header / footer`: support custom panel headers and footers, with accessibility for the select-all control.
-
-##### Changed
-
-- `autocomplete`: turn browser autocomplete off by default on the search field.
-
-#### 19.3.4
-
-##### Added
-
-- `optionComparer`: can be overridden for the API v4 directives.
-
-#### 19.3.0
-
-##### Added
-
-- `users`: support a custom user option template.
+- `openOnFocus` input (`booleanAttribute`) to open the languages panel when the input receives focus.
 
 #### 19.2.6
 
-##### Fixed
-
-- `grouping`: fix the group template not being displayed when a clue was used.
-- `filter pill`: make the filter pill clearable.
-
-#### 19.2.4
-
-##### Fixed
-
-- `api v4`: improve the initialization logic to prevent useless API calls.
-- `grouping`: fix the option id when grouping.
-
-#### 19.2.2
-
-##### Fixed
-
-- `displayer`: fix ellipsis on the displayer.
-
-#### 19.2.1
-
 ##### Changed
 
-- `inputs`: accept readonly arrays.
+- The component now inherits its size from the surrounding form field instead of applying a fixed size.
 
-#### 19.2.0
-
-##### Added
-
-- `filter pill mode`: integrate with filter pills, including a `filterPillLabelPlural` input for the pill label.
-- `noClue`: new directive to disable the API v3/v4 search.
-
-##### Changed
-
-- `search icon`: display a search icon when the component is searchable.
-- `select-all displayer`: option to disable the numeric badge tooltip.
-
-##### Fixed
-
-- `placeholder`: remove the placeholder when the search input is not used.
-
-#### 19.1.6
-
-##### Fixed
-
-- `select-all`: fix wrong selection/unselection when manually selecting or unselecting all options.
-
-#### 19.1.5
+#### 18.2.0
 
 ##### Added
 
-- `api directives`: new `uniqueOperationIds` input on the establishments and users directives.
-
-#### 19.1.4
-
-##### Fixed
-
-- `numeric badge`: fix the multi-establishment numeric badge in size S.
-- `users`: fix the wrong API used for the users count, and stop overriding `panelHeaderTpl`.
-
-#### 19.1.0
-
-##### Added
-
-- `LuMultiSelectionValidators`: new `required` validator for the multi-selection control.
-
-#### 18.3.3
-
-##### Changed
-
-- `overlay`: the select no longer overrides the overlay container.
-
-##### Fixed
-
-- `panel`: fix the searchable state when using `luOptionGroup`.
-
-#### 18.3.2
-
-##### Added
-
-- `keepSearchAfterSelection`: new input to keep the search clue after a value is selected instead of clearing it.
-
-##### Fixed
-
-- `select-all`: emit mode `none` when selecting all then unselecting each option.
-- `displayer`: fix error display and ARIA attributes on the displayer.
-
-#### 18.3.1
-
-##### Fixed
-
-- `initial value`: take initial values into account.
-- `select-all`: multiple select-all fixes.
-
-#### 18.3.0
-
-##### Added
-
-- `withSelectAll`: new `lu-multi-select[withSelectAll]` directive (`LuMultiSelectWithSelectAllDirective`) enabling a select-all mode, with the `lu-multi-select-all-displayer` and `lu-multi-select-all-header` components.
-- `users`: support `enableFormerEmployees` on the users select directive.
-
-#### 18.2.3
-
-##### Fixed
-
-- `ui`: multi-select UI fixes.
-
-#### 18.1.2
-
-##### Fixed
-
-- `option highlight`: fix the no-highlighted-option issue.
-- `option highlight`: fix the highlighted item not updating after a clue change.
-
-#### 18.1.0
-
-##### Added
-
-- `lu-multi-select-counter-displayer`: new displayer component showing a counter of selected values.
-
-##### Fixed
-
-- `chip`: fix the "+N" chip in size S.
+- `lu-multilanguage-input` component, a `ControlValueAccessor` for editing a text value across multiple languages, with a `placeholder` input and the `MultiLanguageInputValidators.allLanguagesFilled` validator.

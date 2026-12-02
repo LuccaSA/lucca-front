@@ -24,7 +24,7 @@ import { InputFramedComponent } from '@lucca-front/ng/form-field';
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `framedPortal` | `framedPortal` | `PortalContent \| null` | `null` | — | — | — |
 | `center` | `center` | `boolean` | `false` | — | `luBooleanAttribute` | Aligne le champ et son illustration verticalement lorsque le label est trop court. |
-| `size` | `size` | `InputFramedSize \| null` | `null` | — | — | — |
+| `size` | `size` | `InputFramedSize \| null` | `null` | — | — | Modifie la taille du composant. |
 
 ### Injection tokens
 
@@ -42,7 +42,7 @@ import { InputFramedComponent } from '@lucca-front/ng/form-field';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

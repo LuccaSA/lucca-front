@@ -160,7 +160,7 @@ export function migrateComponent(path: string, content: string, tree: Tree): str
 		angularSymbols.forEach((symbol) => {
 			const updatedSourceFile = createSourceFile(path, tree.readText(path), ScriptTarget.ESNext, true);
 			const recorder = tree.beginUpdate(path);
-			applyToUpdateRecorder(recorder, [insertAngularImportIfNeeded(updatedSourceFile, path, symbol)]);
+			applyToUpdateRecorder(recorder, insertAngularImportIfNeeded(updatedSourceFile, path, symbol));
 			tree.commitUpdate(recorder);
 		});
 	}

@@ -9,6 +9,13 @@
 - `lu-duration-picker`: `max` now defaults to `P99D` in `days` unit, `PT99H` in `hoursMinutes` unit as before.
 - `lu-duration-picker`: the `part` of a `durationChange` event whose source is `control` can now be `days`.
 
+### 22.1.3
+
+#### Fixed
+
+- `lu-time-picker` with AM/PM no longer logs the NG01354 warning inside a reactive form.
+- AM/PM labels no longer disappear in browsers without alternative text support for generated content.
+
 ### 22.1.2
 
 #### Fixed
