@@ -168,12 +168,14 @@ for (const s of queries) {
 	process.stderr.write(`  ${toQuery(s)}: ${byQuery.get(s).files.length} files\n`);
 }
 
+// A signal with nothing to search (a DOM change with no class around it) was not checked: it must not read as green.
 const results = searched.map((signal) => ({
 	...signal,
+	...(!signal.search.length && { unsearchable: true }),
 	queries: signal.search.map((s) => byQuery.get(s)),
 }));
 
-const incomplete = results.some((r) => r.queries.some((q) => q.incomplete));
+const incomplete = results.some((r) => r.unsearchable || r.queries.some((q) => q.incomplete));
 const out = { target: report.target, org, depth, incomplete, signals: results };
 
 if (json) {
@@ -181,7 +183,9 @@ if (json) {
 } else {
 	console.log(`${report.target} — usages in ${org}, depth ${depth}${incomplete ? ' (⚠️ incomplete search)' : ''}`);
 	for (const r of results) {
-		console.log(`\n## [${r.kind}] ${r.subject}${r.detail ? ` — ${r.detail}` : ''}`);
+		console.log(
+			`\n## [${r.kind}] ${r.subject}${r.detail ? ` — ${r.detail}` : ''}${r.unsearchable ? ' (⚠️ nothing to search: not checked)' : ''}`,
+		);
 		for (const q of r.queries) {
 			console.log(`\n### ${q.query}: ${q.files.length} files${q.incomplete ? ` (incomplete, ${q.total} hits on GitHub)` : ''}`);
 			for (const f of q.files) {

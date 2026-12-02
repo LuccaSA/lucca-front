@@ -297,13 +297,7 @@ for (const file of changed.filter((p) => isLib(p) && p.endsWith('.html'))) {
 	if (!details.length) continue; // binding-only changes
 
 	const search = [...[...enclosing].filter((c) => !STATE_CLASS.test(c)), ...goneClasses];
-	if (touchesProjection && selector)
-		search.push(
-			...selector
-				.split(',')
-				.map((s) => s.trim().replace(/\[.*$/, ''))
-				.filter(Boolean),
-		);
+	if (touchesProjection && selector) search.push(...selectorTokens(selector));
 	add('dom-changed', selector ?? file, details.join(' | '), file, search);
 }
 
@@ -360,16 +354,21 @@ function angularSurface(content) {
 	return out;
 }
 
-// Most specific searchable token of each selector part: the attribute of `button[luButton]` or `[luTooltip]`, else the element `lu-tag`.
-const selectorTokens = (selector) => [
-	...new Set(
-		selector
-			.split(',')
-			.map((s) => s.trim())
-			.map((s) => /\[([\w-]+)/.exec(s)?.[1] ?? /^[a-zA-Z][\w-]*/.exec(s)?.[0])
-			.filter(Boolean),
-	),
-];
+// Search terms for each selector part, quoted, ready to be completed with a member name:
+// `"lu-tag"`, `"luTooltip"` for `[luTooltip]`, `"luButton"` for `button[luButton]` (a native element says nothing),
+// and `"lu-simple-select" "users"` for `lu-simple-select[users]` (an attribute alone can be a common word).
+// A function declaration: the DOM section above uses it before this line runs.
+function selectorTokens(selector) {
+	const terms = selector.split(',').map((part) => {
+		const s = part.trim();
+		const element = /^[a-zA-Z][\w-]*/.exec(s)?.[0];
+		const attribute = /\[([\w-]+)/.exec(s)?.[1];
+		if (element?.includes('-') && attribute) return `"${element}" "${attribute}"`;
+		const term = attribute ?? element;
+		return term ? `"${term}"` : null;
+	});
+	return [...new Set(terms.filter(Boolean))];
+}
 
 const tsFiles = changed.filter((p) => isLib(p) && p.endsWith('.ts'));
 const baseTs = readFiles(mergeBase, tsFiles);
@@ -398,7 +397,7 @@ for (const file of tsFiles) {
 			const n = a.members.get(name);
 			// A model is also bound through its `<name>Change` output.
 			const names = m.kind === 'model' ? [name, `${name}Change`] : [name];
-			const query = tokens.flatMap((t) => names.map((nm) => `"${t}" "${nm}"`));
+			const query = tokens.flatMap((t) => names.map((nm) => `${t} "${nm}"`));
 			if (!n) {
 				const hint = addedNames.length ? `added in the same component: ${addedNames.join(', ')}` : '';
 				add(`${m.kind}-removed`, `${b.selector} ${name}`, hint, file, query);

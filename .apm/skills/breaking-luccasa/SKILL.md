@@ -56,7 +56,7 @@ node .claude/skills/breaking-luccasa/scripts/search-usages.mjs --depth <depth> -
 
 Au-delà d'une quinzaine de termes, lancer la commande en arrière-plan (`run_in_background`) et attendre sa notification.
 
-Le script exclut les dépôts du design system, la documentation, les changelogs et les lockfiles. Il ne garde que les fichiers où le terme apparaît comme un mot entier, et, pour une classe, seulement sous une forme de classe (`.x`, `class="… x"`, `[class.x]`). Il rend, par signal et par terme, les fichiers trouvés avec leurs lignes autour de chaque occurrence (`>` marque la ligne trouvée), le nombre total de fichiers trouvés par GitHub (`total`), et `incomplete: true` si tous n'ont pas pu être ouverts.
+Le script exclut les dépôts du design system, la documentation, les changelogs et les lockfiles. Il ne garde que les fichiers où le terme apparaît comme un mot entier, et, pour une classe, seulement sous une forme de classe (`.x`, `class="… x"`, `[class.x]`). Il rend, par signal et par terme, les fichiers trouvés avec leurs lignes autour de chaque occurrence (`>` marque la ligne trouvée), le nombre total de fichiers trouvés par GitHub (`total`), et `incomplete: true` si tous n'ont pas pu être ouverts. Un signal sans terme à chercher (DOM modifié sans classe autour) porte `unsearchable: true` et rend aussi la recherche incomplète : il n'a pas été vérifié.
 
 ## 3. Classement de chaque usage
 
@@ -110,7 +110,7 @@ Format :
 - <Org/Dépôt> `<chemin>:<ligne>` — <signal> : <ce qu'il faut vérifier>
 
 Sans impact : <N> fichiers (<raisons regroupées : sélecteurs de descendant, e2e par texte…>)
-Limites : branches par défaut des dépôts indexés seulement ; <si incomplete : « terme » — <ouverts> fichiers classés sur <total> trouvés → relancer avec --depth high>
+Limites : branches par défaut des dépôts indexés seulement ; <si incomplete : « terme » — <ouverts> fichiers classés sur <total> trouvés → relancer avec --depth high> ; <si unsearchable : « sujet » — rien à chercher, non vérifié>
 ```
 
 Omettre les rubriques vides. Lier chaque fichier par son URL GitHub (`url` dans le JSON) plutôt que de recopier le chemin quand il est long.

@@ -63,7 +63,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d1a72442081d488001f18e138161b4a20e4eada1583415c1904b50babf6fd91e
+  content_hash: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
 - kind: project-relative
   target: claude
   value: .claude/skills/breaking-luccasa/scripts/extract-surface.mjs
@@ -72,7 +72,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3eb9b90ad50ca194c7e23e5d24f92aa49489c1f9f5d6bb5a270aa2e378307605
+  content_hash: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
 - kind: project-relative
   target: claude
   value: .claude/skills/breaking-luccasa/scripts/search-usages.mjs
@@ -81,7 +81,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:800a5bb663c2df7585f3a586b0e4234980a2b86abe302e7180849865e4c418a8
+  content_hash: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
 - kind: project-relative
   target: claude
   value: .claude/skills/bump-qa
@@ -549,7 +549,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d1a72442081d488001f18e138161b4a20e4eada1583415c1904b50babf6fd91e
+  content_hash: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
 - kind: project-relative
   target: copilot
   value: .agents/skills/breaking-luccasa/scripts/extract-surface.mjs
@@ -558,7 +558,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3eb9b90ad50ca194c7e23e5d24f92aa49489c1f9f5d6bb5a270aa2e378307605
+  content_hash: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
 - kind: project-relative
   target: copilot
   value: .agents/skills/breaking-luccasa/scripts/search-usages.mjs
@@ -567,7 +567,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:800a5bb663c2df7585f3a586b0e4234980a2b86abe302e7180849865e4c418a8
+  content_hash: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
 - kind: project-relative
   target: copilot
   value: .agents/skills/bump-qa
@@ -1105,9 +1105,9 @@ local_deployed_files:
 local_deployed_file_hashes:
   .agents/skills/analyze-bug-report/SKILL.md: sha256:aa92745b7bd0571db80d452d566d8b7bad670eb7310c9db64e28aad279bd89e8
   .agents/skills/audit-pr/SKILL.md: sha256:3dc1084a667ec4589c61df3c49443f7046210ea733c3bba23538548eb5b5a5e4
-  .agents/skills/breaking-luccasa/SKILL.md: sha256:d1a72442081d488001f18e138161b4a20e4eada1583415c1904b50babf6fd91e
-  .agents/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:3eb9b90ad50ca194c7e23e5d24f92aa49489c1f9f5d6bb5a270aa2e378307605
-  .agents/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:800a5bb663c2df7585f3a586b0e4234980a2b86abe302e7180849865e4c418a8
+  .agents/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
+  .agents/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
+  .agents/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
   .agents/skills/bump-qa/SKILL.md: sha256:c74b4284c6f6053536f16d487ee664777910823df9ff1372b6ec7afa03b030ce
   .agents/skills/bump-qa/scripts/bump-qa.mjs: sha256:8cabb5a03e1576005a959e6ac0a38477a67d586a8dae04fd130513156425ff1e
   .agents/skills/bump-qa/scripts/bump-qa.test.mjs: sha256:8e652428810e799f69c4020acd844288aa4d2e68bfd367cb0302d08ef6b05dec
@@ -1144,9 +1144,9 @@ local_deployed_file_hashes:
   .claude/rules/scss.md: sha256:b69b0fa1cd3ecd28dbd5c0b54313c925e6c4e15b097d0481d1d065e287d58eb9
   .claude/skills/analyze-bug-report/SKILL.md: sha256:aa92745b7bd0571db80d452d566d8b7bad670eb7310c9db64e28aad279bd89e8
   .claude/skills/audit-pr/SKILL.md: sha256:3dc1084a667ec4589c61df3c49443f7046210ea733c3bba23538548eb5b5a5e4
-  .claude/skills/breaking-luccasa/SKILL.md: sha256:d1a72442081d488001f18e138161b4a20e4eada1583415c1904b50babf6fd91e
-  .claude/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:3eb9b90ad50ca194c7e23e5d24f92aa49489c1f9f5d6bb5a270aa2e378307605
-  .claude/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:800a5bb663c2df7585f3a586b0e4234980a2b86abe302e7180849865e4c418a8
+  .claude/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
+  .claude/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
+  .claude/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
   .claude/skills/bump-qa/SKILL.md: sha256:c74b4284c6f6053536f16d487ee664777910823df9ff1372b6ec7afa03b030ce
   .claude/skills/bump-qa/scripts/bump-qa.mjs: sha256:8cabb5a03e1576005a959e6ac0a38477a67d586a8dae04fd130513156425ff1e
   .claude/skills/bump-qa/scripts/bump-qa.test.mjs: sha256:8e652428810e799f69c4020acd844288aa4d2e68bfd367cb0302d08ef6b05dec
