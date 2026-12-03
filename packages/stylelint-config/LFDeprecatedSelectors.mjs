@@ -1131,7 +1131,7 @@ export default [
 		name: 'Highlight section',
 		objectPattern: /\.highlightSection(-(content-illustration|content-slot|bubbleStart|bubbleEnd|content))?(?![\w-])/,
 		versionDeprecated: '22.1.1',
-		actions: `Le composant Highlight section (\`.highlightSection\` et \`<lu-highlight-section>\`) sera remplacé en 22.2 par une évolution du composant Box.`,
+		actions: `Remplacer par le composant Box (\`<lu-box>\`, classe \`.box\`) avec un thème \`fancyWhite\`, \`fancyLight\` ou \`fancyDark\`, qui affichent bulle et illustration.`,
 	},
 	{
 		// SEE https://regex101.com/r/UwHko8.
