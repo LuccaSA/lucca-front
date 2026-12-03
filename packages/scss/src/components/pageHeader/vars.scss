@@ -1,6 +1,8 @@
+@use 'mods' as defaults;
+
 @mixin vars {
+	@include defaults.notNarrow;
+	@include defaults.notWide;
+
 	--components-pageHeader-description-max-width: 50rem;
-	--components-pageHeader-padding: var(--pr-t-spacings-300) var(--pr-t-spacings-200);
-	--components-pageHeader-content-actions-button-flex: 0 1 auto;
-	--components-pageHeader-content-actions-search-flexBasis: auto;
 }

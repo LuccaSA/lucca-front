@@ -6,27 +6,26 @@ Status: accepted
 
 **Context** — With navigations and panels that open beside the content, the width of the screen no longer tells the width available to a component, but changing the width behaviour of existing components would change the rendering of every application.
 
-**Decision** — The default width behaviour of a component stays the same, and an application opts in, component by component, to make it follow the width of a zone (container queries):
+**Decision** — The default width behaviour of a component stays the same, and an application opts in, component by component, to make it follow the width of a zone (container queries). The order of the cascade layers sets the priorities:
 
-- The default rules, based on the screen, have zero specificity (`:where()`), which is what `:where()` was specified for: defaults a library ships and its users override.
-- The component exposes a `responsive` mixin, called by the application, which writes in the same layer with the specificity of the component class.
-- Each state is complete: the state where it applies, and everywhere else the base values (`revert-layer`), so the default rules can’t leak through.
-- Explicit mods (`mod-narrow`…) and contexts (`.dialog .footer`) keep priority over the mixin.
+- The default rules, based on the screen, are in the `components` layer, with the base of the component.
+- The component exposes a `responsive` mixin, called by the application, which writes in a `responsive` layer, between `components` and `mods`.
+- Explicit mods (`mod-narrow`…) and contexts (`.dialog .footer`) stay in `mods`, above the mixin.
+- Each state is complete: the state where it applies, and everywhere else the base values of the component, so the default rules can’t leak through. The base values a state changes are a mixin written next to the state (`notNarrow` beside `narrow`), included both in the variables of the component and in the complement.
 - Outside any zone, no container query matches and the default behaviour applies.
 
-**Consequences** — No breaking change, and the HTML version of components works the same, since everything relies on classes. A component that joins needs its width states as CSS variables, and its mixin lists by hand the variables to send back to their base values: a forgotten one lets the default behaviour leak through.
+**Consequences** — No breaking change, and the HTML version of components works the same, since everything relies on classes. Between the default rules, the mixin and the mods, the priority depends neither on specificity nor on the order of the stylesheets. The `responsive` layer is declared with the layers of Lucca Front, and again by each call of a mixin. An application that declares the order of the layers itself, before Lucca Front, must add `responsive` between `components` and `mods`: otherwise the layer is created after `utils`, and the mixin wins over the mods. A component that joins needs its width states as CSS variables, with the base values of each state grouped in a mixin. A state nested under a mod that sets the same variables (a breakpoint under `mod-filterPill`) can’t sit below that mod: it stays in `mods` next to it, with the values of the mod as its complement.
 
 **Rejected options** — Two ways to replace the default behaviour:
 
 - Disabling it with a module configuration (`@use … with`): Angular components load their own styles, so an application can’t configure them.
 - Switching every component to container queries by default: a breaking change for every application.
 
-Two ways to make the mixin win over the default rules, instead of zero specificity with `revert-layer`:
+Other ways to make the mixin win over the default rules:
 
-- Sub-layers, one for the default rules and one for the mixin: the priority no longer depends on specificity, but `revert-layer` in the mixin only skips its own sub-layer and falls back on the default rules. Each state would have to repeat the base values of the component, which can drift apart from them.
+- Zero specificity on the default rules (`:where()`), in the same layer as the mixin, whose states go back to the base with `revert-layer`: the priority depends on specificity and on the order of writing, and the developer tools show `revert-layer` instead of the value.
 - `@scope`: not yet supported by all the browsers Angular supports.
-
-A mixin naming the intent (`resetSpecificity`) instead of writing `:where()`: it hides a native CSS feature behind a name to learn, while the compiled CSS still shows `:where()`, and it doesn’t fit the cases where only part of the selector has zero specificity.
+- Two sub-layers of `mods` (`mods.default` < `mods.responsive` < rules written in `mods` itself): robust to an older list of layers, but the priority of the rules outside the sub-layers has to be known, and the default rules are the base of the component rather than a mod.
 
 ## 2026-11-27 — A single zone named `zone`, declared on demand
 
@@ -55,7 +54,7 @@ Status: accepted
 
 **Rejected options** — Other ways to scope:
 
-- A plain descendant selector (`.myPage .footer`): it weighs as much as `.dialog .footer`, and a footer of a dialog inside the scope would lose the margins of the dialog.
+- A plain descendant selector (`.myPage .footer`): its weight depends on the scope written, a class or several, so two calls compete by their selectors instead of their order.
 - `@scope`: explicit and independent of the order, but not yet supported by all the browsers Angular supports.
 - A shared mixin wrapping the call in `:where(:host) ::ng-deep` for encapsulated components: one more module to load, where a value of `$scope` keeps the call the same everywhere.
 
@@ -77,7 +76,7 @@ The name of a state tells what the component does (`vertical`, `narrow`, `compac
 
 `$at` is always the first parameter and is passed without its name (`responsive('container')`), like the breakpoint of `media.max('XXS')`. The other parameters are named, and written only to change their default value.
 
-**Consequences** — The mixin of a component reads from top to bottom, with no shared helper beyond `media.query`, and a range needs no code in the component. The defaults are set at the top of the mixin rather than in its signature, and a single state can’t be turned off on its own: `none` turns off all of them. `$inverted` replaces `$max` in `media.query` and `container.query`: a breaking change for a direct call with `$max`. `between` stays the readable way to target a range.
+**Consequences** — The mixin of a component reads from top to bottom, with no shared helper beyond `media.query`, and a range needs no code in the component. The defaults are set at the top of the mixin rather than in its signature, and a single state can’t be turned off on its own: `none` turns off all of them. The default breakpoints are written once, read both by the mixin and by the default rules of the component, and not exposed to applications. `$inverted` replaces `$max` in `media.query` and `container.query`: a breaking change for a direct call with `$max`. `between` stays the readable way to target a range.
 
 **Rejected options** — Other ways to set the breakpoints of a state:
 

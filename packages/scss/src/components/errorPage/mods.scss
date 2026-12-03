@@ -9,13 +9,13 @@
 }
 
 @mixin notCompact {
-	--components-errorPage-overflowY: revert-layer;
-	--components-errorPage-section-flexDirection: revert-layer;
-	--components-errorPage-section-justifyContent: revert-layer;
-	--components-errorPage-section-info-marginBlock: revert-layer;
-	--components-errorPage-section-info-order: revert-layer;
-	--components-errorPage-section-info-paddingInlineEnd: revert-layer;
-	--components-errorPage-section-image-marginBlockStart: revert-layer;
+	--components-errorPage-overflowY: hidden;
+	--components-errorPage-section-flexDirection: row;
+	--components-errorPage-section-justifyContent: space-between;
+	--components-errorPage-section-info-marginBlock: 10vb 0;
+	--components-errorPage-section-info-order: 0;
+	--components-errorPage-section-info-paddingInlineEnd: var(--pr-t-spacings-400);
+	--components-errorPage-section-image-marginBlockStart: 10vb;
 }
 
 @mixin narrow {
@@ -25,9 +25,9 @@
 }
 
 @mixin notNarrow {
-	--components-errorPage-section-image-inlineSize: revert-layer;
-	--components-errorPage-section-image-maxInlineSize: revert-layer;
-	--components-errorPage-section-image-minInlineSize: revert-layer;
+	--components-errorPage-section-image-inlineSize: 50%;
+	--components-errorPage-section-image-maxInlineSize: 580px;
+	--components-errorPage-section-image-minInlineSize: 350px;
 }
 
 @mixin nested {

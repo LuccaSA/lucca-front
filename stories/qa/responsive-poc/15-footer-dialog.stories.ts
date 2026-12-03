@@ -13,12 +13,12 @@ const sassCode = `// styles.scss
 // .myApp holds the whole application, overlays included
 @include footer.responsive('media', $scope: '.myApp');`;
 
-const outputCode = `/* the call: the scope doesn’t count */
+const outputCode = `/* the call, in @layer responsive */
 @media (min-width: 50em) {
-	:where(.myApp) .footer { --components-footer-paddingInline: var(--pr-t-spacings-400); } /* (0,1,0) */
+	:where(.myApp) .footer { --components-footer-paddingInline: var(--pr-t-spacings-400); }
 }
-/* the context of the dialog */
-.dialog .footer { --components-footer-paddingInline: var(--pr-t-spacings-300); }          /* (0,2,0) → wins */`;
+/* the context of the dialog, in @layer mods: above responsive → wins */
+.dialog .footer { --components-footer-paddingInline: var(--pr-t-spacings-300); }`;
 
 // POC — not meant to be merged as is.
 @Component({
@@ -69,10 +69,7 @@ const outputCode = `/* the call: the scope doesn’t count */
 				<summary class="pocDoc-title">Mécanisme</summary>
 				<pre class="pocDoc-code">{{ outputCode }}</pre>
 				<ul>
-					<li>La portée est passée dans <code>:where()</code> : l’appel garde la spécificité de <code>.footer</code>, et le contexte de la dialog, plus spécifique, l’emporte.</li>
-					<li>
-						Avec un sélecteur simple, <code>.myApp .footer</code> pèserait autant que <code>.dialog .footer</code> : l’ordre des feuilles de style déciderait, et la dialog pourrait perdre ses marges.
-					</li>
+					<li>Le contexte de la dialog est dans <code>mods</code>, au-dessus de la couche des appels : il l’emporte quelle que soit la portée de l’appel et l’ordre des feuilles de style.</li>
 				</ul>
 			</details>
 		</div>

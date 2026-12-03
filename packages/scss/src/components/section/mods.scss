@@ -6,10 +6,10 @@
 	--components-section-paddingInline: var(--pr-t-spacings-400);
 }
 
-@mixin XS {
-	--components-section-paddingInline: var(--pr-t-spacings-200);
+@mixin notS {
+	--components-section-paddingInline: var(--pr-t-spacings-600);
 }
 
-@mixin notS {
-	--components-section-paddingInline: revert-layer;
+@mixin XS {
+	--components-section-paddingInline: var(--pr-t-spacings-200);
 }

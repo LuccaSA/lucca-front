@@ -19,6 +19,6 @@
 }
 
 @mixin notVertical {
-	--components-segmentedControl-direction: revert-layer;
-	--components-segmentedControl-width: revert-layer;
+	--components-segmentedControl-direction: row;
+	--components-segmentedControl-width: fit-content;
 }

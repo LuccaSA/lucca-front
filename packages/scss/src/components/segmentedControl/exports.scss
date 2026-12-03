@@ -2,4 +2,4 @@
 @forward 'mods';
 @forward 'states';
 @forward 'component';
-@forward 'responsive';
+@forward 'responsive' hide $verticalMaxDefault;

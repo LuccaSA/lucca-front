@@ -37,7 +37,7 @@
 }
 
 @mixin notNarrow {
-	--components-fieldset-title-content-flexWrap: revert-layer;
+	--components-fieldset-title-content-flexWrap: nowrap;
 }
 
 @mixin hiddenLegend {

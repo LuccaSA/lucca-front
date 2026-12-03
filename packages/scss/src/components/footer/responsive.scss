@@ -1,8 +1,9 @@
+@use '@lucca-front/scss/src/commons/config';
 @use '@lucca-front/scss/src/commons/utils/media';
-@use 'mods' as *;
+@use 'mods';
 
-$_narrowMaxDefault: 'XXS';
-$_wideMinDefault: 'S';
+$narrowMaxDefault: 'XXS';
+$wideMinDefault: 'S';
 
 @mixin responsive(
 	$at: 'container',
@@ -16,11 +17,11 @@ $_wideMinDefault: 'S';
 	$scope: null
 ) {
 	@if not $narrowMin and not $narrowMax {
-		$narrowMax: $_narrowMaxDefault;
+		$narrowMax: $narrowMaxDefault;
 	}
 
 	@if not $wideMin and not $wideMax {
-		$wideMin: $_wideMinDefault;
+		$wideMin: $wideMinDefault;
 	}
 
 	$selector: '.footer';
@@ -37,31 +38,34 @@ $_wideMinDefault: 'S';
 		$name: $containerName;
 	}
 
-	@layer mods {
+	// stylelint-disable-next-line layer-name-pattern
+	@layer #{config.$layers};
+
+	@layer responsive {
 		#{$selector} {
 			@if $at == none {
 				&:not([class*='mod-narrow']) {
-					@include notNarrow;
+					@include mods.notNarrow;
 				}
 
-				@include notWide;
+				@include mods.notWide;
 			} @else {
 				&:not([class*='mod-narrow']) {
 					@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
-						@include narrow;
+						@include mods.narrow;
 					}
 
 					@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
-						@include notNarrow;
+						@include mods.notNarrow;
 					}
 				}
 
 				@include media.query(($wideMin, $wideMax), $inverted: $wideInverted, $at: $at, $name: $name) {
-					@include wide;
+					@include mods.wide;
 				}
 
 				@include media.query(($wideMin, $wideMax), $inverted: not $wideInverted, $at: $at, $name: $name) {
-					@include notWide;
+					@include mods.notWide;
 				}
 			}
 		}

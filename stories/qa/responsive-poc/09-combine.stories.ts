@@ -14,12 +14,13 @@ const sassCode = `// styles.scss
 // Then the ones inside an area, written after the global call
 @include segmentedControl.responsive('container', $verticalMax: 'S', $scope: '.myArea');`;
 
-const outputCode = `/* global call */
+const outputCode = `/* in @layer responsive */
+/* global call */
 .segmentedControl { … }                               /* (0,1,0) */
 /* targeted call: same specificity, written after → wins */
 :where(.myArea) .segmentedControl { … }               /* (0,1,0) */
-/* context, untouched */
-.filterBar .filterBar-segmentedControl.segmentedControl { … } /* (0,3,0) */`;
+/* in @layer mods, above: context, untouched */
+.filterBar .filterBar-segmentedControl.segmentedControl { … }`;
 
 // POC — not meant to be merged as is.
 @Component({
@@ -67,8 +68,8 @@ const outputCode = `/* global call */
 						l’état étant complet, l’appel ciblé l’emporte sur toutes les largeurs.
 					</li>
 					<li>
-						Les contextes (segmented control dans une barre de filtres) restent plus forts que n’importe quel appel, ciblé ou non. Sans <code>:where()</code>, une portée ajouterait de la spécificité
-						et pourrait égaler un contexte : <a href="./?path=/story/qa-responsive-poc-15-footer-dans-une-dialog--story" target="_top">l’étape 15</a> le montre avec un footer dans une dialog.
+						Les contextes (segmented control dans une barre de filtres) sont dans <code>mods</code>, au-dessus de la couche des appels : ils restent plus forts que n’importe quel appel, ciblé ou non,
+						quelle que soit sa portée. <a href="./?path=/story/qa-responsive-poc-15-footer-dans-une-dialog--story" target="_top">L’étape 15</a> le montre avec un footer dans une dialog.
 					</li>
 				</ul>
 			</details>

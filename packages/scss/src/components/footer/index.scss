@@ -1,5 +1,6 @@
 @use 'exports' as *;
 @use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
 @use '@lucca-front/scss/src/commons/function';
 @use '@lucca-front/scss/src/commons/config';
 
@@ -7,6 +8,16 @@
 	@layer components {
 		@include vars;
 		@include component;
+
+		&:not([class*='mod-narrow']) {
+			@include media.max(responsive.$narrowMaxDefault) {
+				@include narrow;
+			}
+		}
+
+		@include media.min(responsive.$wideMinDefault) {
+			@include wide;
+		}
 	}
 
 	@layer mods {
@@ -16,12 +27,6 @@
 
 		&.mod-narrow {
 			@include narrow;
-		}
-
-		:where(&:not([class*='mod-narrow'])) {
-			@include media.max('XXS') {
-				@include narrow;
-			}
 		}
 
 		&.mod-narrowAtMediaMaxXXS {
@@ -45,12 +50,6 @@
 		&.mod-narrowAtMediaMaxM {
 			@include media.max('M') {
 				@include narrow;
-			}
-		}
-
-		:where(&) {
-			@include media.min('S') {
-				@include wide;
 			}
 		}
 

@@ -11,12 +11,12 @@ const sassCode = `// styles.scss
 // Vertical below 800px of zone instead of 480px
 @include segmentedControl.responsive('container', $verticalMax: 'S');`;
 
-const outputCode = `@layer mods {
+const outputCode = `@layer responsive {
 	@container zone not (min-width: 50rem) { /* zone < S: vertical */
 		.segmentedControl { --components-segmentedControl-direction: column; … }
 	}
 	@container zone (min-width: 50rem) {     /* zone ≥ S: back to the base values */
-		.segmentedControl { --components-segmentedControl-direction: revert-layer; … }
+		.segmentedControl { --components-segmentedControl-direction: row; … }
 	}
 }`;
 
@@ -52,7 +52,7 @@ const outputCode = `@layer mods {
 				<summary class="pocDoc-title">Mécanisme</summary>
 				<pre class="pocDoc-code">{{ outputCode }}</pre>
 				<ul>
-					<li>L’état et son retour (<code>revert-layer</code>) sont générés sur le même palier : changer l’un déplace l’autre, sans trou ni chevauchement.</li>
+					<li>L’état et son retour à la base sont générés sur le même palier : changer l’un déplace l’autre, sans trou ni chevauchement.</li>
 				</ul>
 			</details>
 		</div>

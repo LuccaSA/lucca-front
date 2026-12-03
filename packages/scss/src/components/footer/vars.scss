@@ -1,9 +1,10 @@
+@use 'mods' as defaults;
+
 @mixin vars {
+	@include defaults.notNarrow;
+	@include defaults.notWide;
+
 	--components-footer-position: static;
-	--components-footer-direction: row;
-	--components-footer-alignItems: center;
-	--components-footer-actions-margin: auto;
-	--components-footer-paddingInline: var(--pr-t-spacings-200);
 	--components-footer-paddingBlock: var(--pr-t-spacings-150);
 	--components-footer-boxShadow: var(--pr-t-elevation-shadow-overflow);
 	--components-footer-overflow: visible;

@@ -10,10 +10,10 @@ const sassCode = `// styles.scss
 
 @include segmentedControl.responsive(none);`;
 
-const outputCode = `@layer mods {
+const outputCode = `@layer responsive {
 	.segmentedControl {
-		--components-segmentedControl-direction: revert-layer;
-		--components-segmentedControl-width: revert-layer;
+		--components-segmentedControl-direction: row;
+		--components-segmentedControl-width: fit-content;
 	}
 }`;
 
@@ -47,8 +47,8 @@ const outputCode = `@layer mods {
 				<summary class="pocDoc-title">Mécanisme</summary>
 				<pre class="pocDoc-code">{{ outputCode }}</pre>
 				<ul>
-					<li>La mixin ne pose que le retour à la base (<code>revert-layer</code>), sans condition de largeur : le défaut en &#64;media est neutralisé partout, dans une zone ou non.</li>
-					<li><code>mod-vertical</code> et les contextes (barre de filtres) sont plus spécifiques, ils gardent la priorité.</li>
+					<li>La mixin ne pose que les valeurs de base, sans condition de largeur : le défaut en &#64;media est neutralisé partout, dans une zone ou non.</li>
+					<li><code>mod-vertical</code> et les contextes (barre de filtres) sont dans <code>mods</code>, au-dessus de l’appel : ils gardent la priorité.</li>
 					<li>
 						Ici, tous les segmented controls de l’application perdent leur comportement de largeur. Pour un seul composant, on ajoute une portée :
 						<a href="./?path=/story/qa-responsive-poc-9-combiner-global-et-ciblé--story" target="_top">étape 9</a>.

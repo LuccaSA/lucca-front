@@ -14,7 +14,7 @@ const sassCode = `// styles.scss
 
 @include segmentedControl.responsive('container');`;
 
-const outputCode = `@layer mods {
+const outputCode = `@layer responsive {
 	@container zone not (min-width: 30rem) { /* zone < XXS */
 		.segmentedControl {
 			--components-segmentedControl-direction: column;
@@ -23,8 +23,8 @@ const outputCode = `@layer mods {
 	}
 	@container zone (min-width: 30rem) {     /* zone ≥ XXS */
 		.segmentedControl {
-			--components-segmentedControl-direction: revert-layer;
-			--components-segmentedControl-width: revert-layer;
+			--components-segmentedControl-direction: row;
+			--components-segmentedControl-width: fit-content;
 		}
 	}
 }`;
@@ -71,12 +71,12 @@ const outputCode = `@layer mods {
 				<pre class="pocDoc-code">{{ outputCode }}</pre>
 				<ul>
 					<li>
-						Les règles de la mixin sont dans la même couche que le comportement par défaut (mods), avec la spécificité de <code>.segmentedControl</code> : elles passent devant le défaut, à spécificité
-						nulle. Ce qui est plus spécifique garde la priorité : <code>mod-vertical</code> et les contextes (segmented control dans une barre de filtres).
+						Les règles de la mixin sont dans la couche <code>responsive</code>, au-dessus du comportement par défaut (<code>components</code>). <code>mod-vertical</code> et les contextes (segmented
+						control dans une barre de filtres) sont dans <code>mods</code>, au-dessus des deux : ils gardent la priorité, quelle que soit leur spécificité.
 					</li>
 					<li>
-						L’état est complet : au-dessus du palier, <code>revert-layer</code> ramène les variables à leur valeur de base, pour que le défaut calé sur l’écran ne passe jamais à travers. Ici, il ne
-						retombe jamais sur le défaut (la zone n’est jamais plus large que l’écran), mais il devient utile dès qu’on inverse le palier (<a
+						L’état est complet : au-dessus du palier, la mixin remet les valeurs de base du composant, pour que le défaut calé sur l’écran ne passe jamais à travers. Ici, il ne retombe jamais sur le
+						défaut (la zone n’est jamais plus large que l’écran), mais il devient utile dès qu’on inverse le palier (<a
 							href="./?path=/story/qa-responsive-poc-6-inverser-le-palier--story"
 							target="_top"
 							>étape 6</a

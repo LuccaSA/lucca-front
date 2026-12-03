@@ -15,7 +15,7 @@ const sassCode = `// styles.scss
 
 @include footer.responsive('container');`;
 
-const outputCode = `@layer mods {
+const outputCode = `@layer responsive {
 	@container zone not (min-width: 30rem) {
 		.footer:not([class*=mod-narrow]) { … } /* the footers with a forced class are left out */
 	}
@@ -74,7 +74,7 @@ const outputCode = `@layer mods {
 				<ul>
 					<li>
 						La mixin exclut de l’état <code>narrow</code> les footers qui portent une classe <code>mod-narrow*</code>, avec <code>:not([class*=mod-narrow])</code>. Sans ce <code>:not</code>,
-						<code>mod-narrowAtMediaMaxM</code> ne gagnerait que sous M, par sa spécificité, et la zone reprendrait la main au-dessus.
+						<code>mod-narrowAtMediaMaxM</code>, dans <code>mods</code> au-dessus de l’appel, ne gagnerait que sous M, et la zone reprendrait la main au-dessus.
 					</li>
 					<li>
 						Pour la même raison, lu-footer ne pose plus <code>mod-narrowAtMediaMaxXXS</code> par défaut (l’input <code>narrowAtMediaMax</code> vaut <code>null</code>) : ce mod faisait la même chose

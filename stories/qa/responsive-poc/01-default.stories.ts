@@ -13,16 +13,19 @@ const sassCode = `// styles.scss
 
 const mechanismCode = `// segmentedControl/index.scss — loaded by lu-segmented-control, as before
 .segmentedControl {
+	@layer components {
+		@include vars;
+		@include component;
+
+		// default width behaviour, now with the base of the component
+		@include media.max('XXS') {
+			@include vertical;
+		}
+	}
+
 	@layer mods {
 		&.mod-vertical {
 			@include vertical;
-		}
-
-		// default width behaviour, now with zero specificity
-		:where(&) {
-			@include media.max('XXS') {
-				@include vertical;
-			}
 		}
 	}
 }`;
@@ -61,10 +64,10 @@ const mechanismCode = `// segmentedControl/index.scss — loaded by lu-segmented
 				<pre class="pocDoc-code">{{ mechanismCode }}</pre>
 				<ul>
 					<li>La règle &#64;media par défaut reste dans <code>index.scss</code>, chargé par lu-segmented-control : rien n’est déplacé, rien n’est chargé en plus.</li>
-					<li>Seul changement : sa spécificité passe à zéro (<code>:where()</code>), pour qu’une application puisse la remplacer (étapes suivantes).</li>
+					<li>Seul changement : elle passe de la couche <code>mods</code> à la couche <code>components</code>, sous les appels de l’application (couche <code>responsive</code>, étapes suivantes).</li>
 					<li>
-						Le rendu est le même : les autres règles qui posent les mêmes variables (<code>mod-vertical</code>, segmented control dans une barre de filtres) étaient déjà plus spécifiques. Vérifié en
-						comparant le CSS compilé de master et de la branche.
+						Le rendu est le même : les autres règles qui posent les mêmes variables (<code>mod-vertical</code>, segmented control dans une barre de filtres) restent dans <code>mods</code>, au-dessus
+						des deux. Vérifié en comparant les styles calculés avant et après.
 					</li>
 				</ul>
 			</details>

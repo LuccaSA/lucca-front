@@ -11,12 +11,12 @@ const sassCode = `// styles.scss
 // Vertical above 480px of zone instead of below
 @include segmentedControl.responsive('container', $verticalInverted: true);`;
 
-const outputCode = `@layer mods {
+const outputCode = `@layer responsive {
 	@container zone (min-width: 30rem) {     /* zone ≥ XXS: vertical */
 		.segmentedControl { --components-segmentedControl-direction: column; … }
 	}
 	@container zone not (min-width: 30rem) { /* zone < XXS: back to the base values */
-		.segmentedControl { --components-segmentedControl-direction: revert-layer; … }
+		.segmentedControl { --components-segmentedControl-direction: row; … }
 	}
 }`;
 
@@ -54,8 +54,8 @@ const outputCode = `@layer mods {
 				<pre class="pocDoc-code">{{ outputCode }}</pre>
 				<ul>
 					<li>
-						Les deux côtés s’échangent : vertical au-dessus du palier, retour à la base en dessous. C’est là que <code>revert-layer</code> sert vraiment : sous 480px, il neutralise le défaut, qui
-						mettrait le composant à la verticale.
+						Les deux côtés s’échangent : vertical au-dessus du palier, retour à la base en dessous. C’est là que le retour à la base sert vraiment : sous 480px, il passe devant le défaut, qui mettrait
+						le composant à la verticale.
 					</li>
 				</ul>
 			</details>

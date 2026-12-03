@@ -14,10 +14,10 @@ const sassCode = `// styles.scss
 
 @include segmentedControl.responsive('container');`;
 
-const outputCode = `/* the mixin */
-.segmentedControl { … }              /* (0,1,0) */
-/* the class, always applied */
-.segmentedControl.mod-vertical { … } /* (0,2,0) → wins */`;
+const outputCode = `/* the mixin, in @layer responsive */
+.segmentedControl { … }
+/* the class, in @layer mods: above responsive → wins */
+.segmentedControl.mod-vertical { … }`;
 
 // POC — not meant to be merged as is.
 @Component({
@@ -59,8 +59,7 @@ const outputCode = `/* the mixin */
 				<pre class="pocDoc-code">{{ outputCode }}</pre>
 				<ul>
 					<li>
-						La mixin écrit avec la spécificité de <code>.segmentedControl</code>, une classe ; <code>mod-vertical</code> en ajoute une seconde. Dans la même couche, la plus spécifique gagne : l’état
-						forcé par la classe s’applique sur toutes les largeurs.
+						La mixin écrit dans la couche <code>responsive</code> ; <code>mod-vertical</code> est dans <code>mods</code>, au-dessus : l’état forcé par la classe s’applique sur toutes les largeurs.
 					</li>
 					<li>Les classes et les inputs existants gardent donc leur sens : appeler la mixin ne change rien pour un composant à qui une classe impose déjà son état.</li>
 				</ul>

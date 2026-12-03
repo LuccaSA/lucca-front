@@ -74,7 +74,7 @@ export class PocStatesDirective {
 	}
 
 	// Where the breakpoint of a state comes from: the rules that set its variable and match right now.
-	// A @container rule wins over a @media one: the default rules have zero specificity, the mixin rules don’t.
+	// A @container rule wins over a @media one: the mixin rules are in a layer above the default rules.
 	#origin(component: HTMLElement, property: string): string {
 		const origins = new Set<string>();
 		const visit = (rules: CSSRuleList, conditions: string[]) => {

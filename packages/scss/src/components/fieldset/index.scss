@@ -1,4 +1,5 @@
 @use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
 
 @use 'exports' as *;
 
@@ -6,6 +7,10 @@
 	@layer components {
 		@include vars;
 		@include component;
+
+		@include media.max(responsive.$narrowMaxDefault) {
+			@include narrow;
+		}
 	}
 
 	@layer mods {
@@ -31,12 +36,6 @@
 
 		&:has(.fieldset-title-content-action:not(:empty)) {
 			@include withAction;
-		}
-
-		:where(&) {
-			@include media.max('XXS') {
-				@include narrow;
-			}
 		}
 	}
 }

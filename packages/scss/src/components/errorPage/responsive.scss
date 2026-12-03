@@ -1,8 +1,9 @@
+@use '@lucca-front/scss/src/commons/config';
 @use '@lucca-front/scss/src/commons/utils/media';
-@use 'mods' as *;
+@use 'mods';
 
-$_compactMaxDefault: 'S';
-$_narrowMaxDefault: 'XXS';
+$compactMaxDefault: 'S';
+$narrowMaxDefault: 'XXS';
 
 @mixin responsive(
 	$at: 'container',
@@ -16,11 +17,11 @@ $_narrowMaxDefault: 'XXS';
 	$scope: null
 ) {
 	@if not $compactMin and not $compactMax {
-		$compactMax: $_compactMaxDefault;
+		$compactMax: $compactMaxDefault;
 	}
 
 	@if not $narrowMin and not $narrowMax {
-		$narrowMax: $_narrowMaxDefault;
+		$narrowMax: $narrowMaxDefault;
 	}
 
 	$selector: '.errorPage';
@@ -37,26 +38,29 @@ $_narrowMaxDefault: 'XXS';
 		$name: $containerName;
 	}
 
-	@layer mods {
+	// stylelint-disable-next-line layer-name-pattern
+	@layer #{config.$layers};
+
+	@layer responsive {
 		#{$selector} {
 			@if $at == none {
-				@include notCompact;
-				@include notNarrow;
+				@include mods.notCompact;
+				@include mods.notNarrow;
 			} @else {
 				@include media.query(($compactMin, $compactMax), $inverted: $compactInverted, $at: $at, $name: $name) {
-					@include compact;
+					@include mods.compact;
 				}
 
 				@include media.query(($compactMin, $compactMax), $inverted: not $compactInverted, $at: $at, $name: $name) {
-					@include notCompact;
+					@include mods.notCompact;
 				}
 
 				@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
-					@include narrow;
+					@include mods.narrow;
 				}
 
 				@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
-					@include notNarrow;
+					@include mods.notNarrow;
 				}
 			}
 		}

@@ -10,7 +10,7 @@ const pageCode = `// my-page.component.scss — a page component with the defaul
 @include segmentedControl.responsive('container', $verticalMax: 'S', $scope: ':host');`;
 
 const outputCode = `/* :host becomes the attribute of the page, ::ng-deep reaches its children */
-@layer mods {
+@layer responsive {
 	@container zone not (min-width: 50rem) {
 		:where([_nghost-xyz]) .segmentedControl { … } /* (0,1,0) */
 	}
@@ -70,8 +70,7 @@ class PocPageComponent {}
 						<code>::ng-deep</code>, qui l’empêche d’ajouter son attribut au reste du sélecteur : la spécificité reste celle de l’appel global.
 					</li>
 					<li>
-						Sans ce <code>$scope</code>, Angular ajoute son attribut au sélecteur : la spécificité monte au niveau des mods et des contextes, et seuls les composants écrits directement dans le
-						template de la page sont visés.
+						Sans ce <code>$scope</code>, Angular ajoute son attribut au sélecteur : seuls les composants écrits directement dans le template de la page sont visés, pas ceux des composants enfants.
 					</li>
 					<li>Les styles d’une page sont injectés après le CSS global : l’appel de la page passe devant l’appel global, sans précaution d’ordre.</li>
 				</ul>

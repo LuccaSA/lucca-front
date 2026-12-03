@@ -11,9 +11,9 @@
 }
 
 @mixin notNarrow {
-	--components-footer-direction: revert-layer;
-	--components-footer-alignItems: revert-layer;
-	--components-footer-actions-margin: revert-layer;
+	--components-footer-direction: row;
+	--components-footer-alignItems: center;
+	--components-footer-actions-margin: auto;
 }
 
 @mixin insideDialog {
@@ -28,7 +28,7 @@
 }
 
 @mixin notWide {
-	--components-footer-paddingInline: revert-layer;
+	--components-footer-paddingInline: var(--pr-t-spacings-200);
 }
 
 @mixin withContainer {

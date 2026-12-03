@@ -10,7 +10,7 @@ const sassCode = `// styles.scss
 
 @include section.responsive('container');`;
 
-const outputCode = `@layer mods {
+const outputCode = `@layer responsive {
 	@container zone not (min-width: 40rem) {    /* zone < XS: 16px */
 		.section { --components-section-paddingInline: var(--pr-t-spacings-200); }
 	}
@@ -20,7 +20,7 @@ const outputCode = `@layer mods {
 		}
 	}
 	@container zone (min-width: 50rem) {        /* zone ≥ S: back to the base values, 48px */
-		.section { --components-section-paddingInline: revert-layer; }
+		.section { --components-section-paddingInline: var(--pr-t-spacings-600); }
 	}
 }`;
 

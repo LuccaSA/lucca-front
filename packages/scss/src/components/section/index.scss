@@ -1,25 +1,24 @@
 @use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
 @use 'exports' as *;
 
 .section {
 	@layer components {
 		@include vars;
 		@include component;
+
+		@include media.max(responsive.$compactMaxDefault) {
+			@include S;
+		}
+
+		@include media.max(responsive.$narrowMaxDefault) {
+			@include XS;
+		}
 	}
 
 	@layer mods {
 		&.mod-neutral {
 			@include neutral;
-		}
-
-		:where(&) {
-			@include media.max('S') {
-				@include S;
-			}
-
-			@include media.max('XS') {
-				@include XS;
-			}
 		}
 	}
 }

@@ -1,23 +1,22 @@
 @use 'exports' as *;
 @use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
 
 .errorPage {
 	@layer components {
 		@include vars;
 		@include component;
+
+		@include media.max(responsive.$compactMaxDefault) {
+			@include compact;
+		}
+
+		@include media.max(responsive.$narrowMaxDefault) {
+			@include narrow;
+		}
 	}
 
 	@layer mods {
-		:where(&) {
-			@include media.max('S') {
-				@include compact;
-			}
-
-			@include media.max('XXS') {
-				@include narrow;
-			}
-		}
-
 		:is(.appLayout, .dialog) & {
 			@include nested;
 		}

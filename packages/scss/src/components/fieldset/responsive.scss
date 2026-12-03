@@ -1,11 +1,12 @@
+@use '@lucca-front/scss/src/commons/config';
 @use '@lucca-front/scss/src/commons/utils/media';
-@use 'mods' as *;
+@use 'mods';
 
-$_narrowMaxDefault: 'XXS';
+$narrowMaxDefault: 'XXS';
 
 @mixin responsive($at: 'container', $containerName: 'zone', $narrowMin: null, $narrowMax: null, $narrowInverted: false, $scope: null) {
 	@if not $narrowMin and not $narrowMax {
-		$narrowMax: $_narrowMaxDefault;
+		$narrowMax: $narrowMaxDefault;
 	}
 
 	$selector: '.fieldset';
@@ -22,17 +23,20 @@ $_narrowMaxDefault: 'XXS';
 		$name: $containerName;
 	}
 
-	@layer mods {
+	// stylelint-disable-next-line layer-name-pattern
+	@layer #{config.$layers};
+
+	@layer responsive {
 		#{$selector} {
 			@if $at == none {
-				@include notNarrow;
+				@include mods.notNarrow;
 			} @else {
 				@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
-					@include narrow;
+					@include mods.narrow;
 				}
 
 				@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
-					@include notNarrow;
+					@include mods.notNarrow;
 				}
 			}
 		}

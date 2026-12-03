@@ -1,7 +1,8 @@
+@use '@lucca-front/scss/src/commons/config';
 @use '@lucca-front/scss/src/commons/utils/media';
-@use 'mods' as *;
+@use 'mods';
 
-$_verticalMaxDefault: 'XXS';
+$verticalMaxDefault: 'XXS';
 
 @mixin responsive(
 	$at: 'container',
@@ -12,7 +13,7 @@ $_verticalMaxDefault: 'XXS';
 	$scope: null
 ) {
 	@if not $verticalMin and not $verticalMax {
-		$verticalMax: $_verticalMaxDefault;
+		$verticalMax: $verticalMaxDefault;
 	}
 
 	$selector: '.segmentedControl';
@@ -29,17 +30,20 @@ $_verticalMaxDefault: 'XXS';
 		$name: $containerName;
 	}
 
-	@layer mods {
+	// stylelint-disable-next-line layer-name-pattern
+	@layer #{config.$layers};
+
+	@layer responsive {
 		#{$selector} {
 			@if $at == none {
-				@include notVertical;
+				@include mods.notVertical;
 			} @else {
 				@include media.query(($verticalMin, $verticalMax), $inverted: $verticalInverted, $at: $at, $name: $name) {
-					@include vertical;
+					@include mods.vertical;
 				}
 
 				@include media.query(($verticalMin, $verticalMax), $inverted: not $verticalInverted, $at: $at, $name: $name) {
-					@include notVertical;
+					@include mods.notVertical;
 				}
 			}
 		}

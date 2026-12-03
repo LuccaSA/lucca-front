@@ -11,14 +11,14 @@ const sassCode = `// styles.scss
 // Vertical between XS and S only
 @include segmentedControl.responsive('container', $verticalMin: 'XS', $verticalMax: 'S');`;
 
-const outputCode = `@layer mods {
+const outputCode = `@layer responsive {
 	@container zone (min-width: 40rem) {                            /* XS ≤ zone < S: vertical */
 		@container zone not (min-width: 50rem) {
 			.segmentedControl { --components-segmentedControl-direction: column; … }
 		}
 	}
 	@container zone (not (min-width: 40rem)) or (min-width: 50rem) { /* outside: back to the base values */
-		.segmentedControl { --components-segmentedControl-direction: revert-layer; … }
+		.segmentedControl { --components-segmentedControl-direction: row; … }
 	}
 }`;
 

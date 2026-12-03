@@ -1,19 +1,18 @@
 @use 'exports' as *;
 @use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
 
 .fancyBox {
 	@layer components {
 		@include vars;
 		@include component;
+
+		@include media.max(responsive.$narrowMaxDefault) {
+			@include narrow;
+		}
 	}
 
 	@layer mods {
-		:where(&) {
-			@include media.max('XS') {
-				@include narrow;
-			}
-		}
-
 		&.mod-S {
 			@include S;
 		}

@@ -12,13 +12,13 @@ const sassCode = `// styles.scss
 
 @include footer.responsive('container');`;
 
-const outputCode = `@layer mods {
+const outputCode = `@layer responsive {
 	/* narrow: in column below XXS */
 	@container zone not (min-width: 30rem) {
 		.footer:not([class*=mod-narrow]) { --components-footer-direction: column; … }
 	}
 	@container zone (min-width: 30rem) {
-		.footer:not([class*=mod-narrow]) { --components-footer-direction: revert-layer; … }
+		.footer:not([class*=mod-narrow]) { --components-footer-direction: row; … }
 	}
 
 	/* wide: wide margins from S */
@@ -26,7 +26,7 @@ const outputCode = `@layer mods {
 		.footer { --components-footer-paddingInline: var(--pr-t-spacings-400); }
 	}
 	@container zone not (min-width: 50rem) {
-		.footer { --components-footer-paddingInline: revert-layer; }
+		.footer { --components-footer-paddingInline: var(--pr-t-spacings-200); }
 	}
 }`;
 

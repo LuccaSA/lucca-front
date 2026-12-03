@@ -1,7 +1,11 @@
+@use '@lucca-front/scss/src/commons/config';
 @use '@lucca-front/scss/src/commons/utils/media';
-@use 'mods' as *;
+@use 'mods';
 
-@mixin responsive($at: 'container', $containerName: 'zone', $narrowMax: 'XS', $compactMax: 'S', $scope: null) {
+$compactMaxDefault: 'S';
+$narrowMaxDefault: 'XS';
+
+@mixin responsive($at: 'container', $containerName: 'zone', $narrowMax: $narrowMaxDefault, $compactMax: $compactMaxDefault, $scope: null) {
 	$selector: '.section';
 
 	@if $scope == ':host' {
@@ -16,21 +20,24 @@
 		$name: $containerName;
 	}
 
-	@layer mods {
+	// stylelint-disable-next-line layer-name-pattern
+	@layer #{config.$layers};
+
+	@layer responsive {
 		#{$selector} {
 			@if $at == none {
-				@include notS;
+				@include mods.notS;
 			} @else {
 				@include media.query((null, $narrowMax), $at: $at, $name: $name) {
-					@include XS;
+					@include mods.XS;
 				}
 
 				@include media.query(($narrowMax, $compactMax), $at: $at, $name: $name) {
-					@include S;
+					@include mods.S;
 				}
 
 				@include media.query(($compactMax, null), $at: $at, $name: $name) {
-					@include notS;
+					@include mods.notS;
 				}
 			}
 		}
