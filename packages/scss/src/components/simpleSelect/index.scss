@@ -57,9 +57,9 @@
 			@include filterPill;
 		}
 
-		// A select nobody searches keeps its field read-only: in a filter pill, it would read as a broken search.
+		// A select nobody searches has no search to show: in a filter pill, its field would read as a broken search.
 		// The field is masked rather than removed, its input stays the focused combobox driving the options.
-		&.mod-filterPill:has(.simpleSelect-field-input:read-only) {
+		&.mod-filterPill:has(.selectPanel.mod-noSearch) {
 			@include filterPillNotSearchable;
 		}
 
