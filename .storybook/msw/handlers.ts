@@ -374,7 +374,7 @@ export const handlers = [
 					.filter((establishment) => !legalEntityId || establishment.legalEntity.id === legalEntityId)
 					.filter((establishment) => !search || establishment.name.toLowerCase().includes(search));
 			},
-			// Each establishment carries only a reference to its legal unit: the full one travels here
+			// Each establishment carries only a reference to its legal entity: the full one travels here
 			(items) => ({
 				'legal-entity': Object.fromEntries(mockLegalEntities.filter((entity) => items.some((establishment) => establishment.legalEntity.id === entity.id)).map((entity) => [entity.id, entity])),
 			}),

@@ -3,11 +3,11 @@ import { ChangeDetectionStrategy, Component, inject, input, ViewEncapsulation } 
 import { intlInputOptions } from '@lucca-front/ng/core';
 import { ILuOptionContext, LU_OPTION_CONTEXT } from '@lucca-front/ng/core-select';
 import { IconComponent } from '@lucca-front/ng/icon';
-import { LU_CORE_SELECT_LEGAL_UNIT_ESTABLISHMENT_TRANSLATIONS } from './legal-unit-establishment.translate';
-import { LuLegalUnitEstablishmentOption } from './models';
+import { LU_CORE_SELECT_LEGAL_ENTITY_ESTABLISHMENT_TRANSLATIONS } from './legal-entity-establishment.translate';
+import { LuLegalEntityEstablishmentOption } from './models';
 
 /**
- * Renders a selected value in the input. A legal unit carries a leading icon and an establishment
+ * Renders a selected value in the input. A legal entity carries a leading icon and an establishment
  * does not: nothing else in a chip says which of the two levels it stands for, and the two behave
  * differently — one is a rule, the other an element.
  *
@@ -15,20 +15,20 @@ import { LuLegalUnitEstablishmentOption } from './models';
  * their nesting already telling the levels apart.
  */
 @Component({
-	selector: 'lu-legal-unit-establishment-displayer',
+	selector: 'lu-legal-entity-establishment-displayer',
 	imports: [AsyncPipe, IconComponent],
 	template: `@if (context.option$ | async; as option) {
-		@if (option.kind === 'legalUnit') {
+		@if (option.kind === 'legalEntity') {
 			<!-- The icon is decorative, so the distinction is spelled out for screen readers instead -->
-			<lu-icon icon="buildingCompany" [alt]="intl().legalUnit" />
+			<lu-icon icon="buildingCompany" [alt]="intl().legalEntity" />
 		}
 		{{ option.name }}
 	}`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
 })
-export class LuLegalUnitEstablishmentDisplayerComponent {
-	readonly context = inject<ILuOptionContext<LuLegalUnitEstablishmentOption>>(LU_OPTION_CONTEXT);
+export class LuLegalEntityEstablishmentDisplayerComponent {
+	readonly context = inject<ILuOptionContext<LuLegalEntityEstablishmentOption>>(LU_OPTION_CONTEXT);
 
-	readonly intl = input(...intlInputOptions(LU_CORE_SELECT_LEGAL_UNIT_ESTABLISHMENT_TRANSLATIONS));
+	readonly intl = input(...intlInputOptions(LU_CORE_SELECT_LEGAL_ENTITY_ESTABLISHMENT_TRANSLATIONS));
 }

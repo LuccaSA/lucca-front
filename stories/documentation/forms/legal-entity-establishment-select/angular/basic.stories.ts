@@ -3,20 +3,20 @@ import { provideHttpClient } from '@angular/common/http';
 import { LOCALE_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideAnimations } from '@angular/platform-browser/animations';
-import { LuCoreSelectLegalUnitEstablishmentDirective, LuLegalUnitEstablishmentSelection } from '@lucca-front/ng/core-select/legal-unit-establishment';
+import { LuCoreSelectLegalEntityEstablishmentDirective, LuLegalEntityEstablishmentSelection } from '@lucca-front/ng/core-select/legal-entity-establishment';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
 import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 
-interface LegalUnitEstablishmentBasicStory {
+interface LegalEntityEstablishmentBasicStory {
 	label: string;
 	clearable: boolean;
-	selection: LuLegalUnitEstablishmentSelection | null;
+	selection: LuLegalEntityEstablishmentSelection | null;
 }
 
 export default {
-	title: 'Documentation/Forms/Legal unit establishment select/Angular/Basic',
+	title: 'Documentation/Forms/Legal entity establishment select/Angular/Basic',
 	argTypes: {
 		label: {
 			description: 'Libellé du champ.',
@@ -29,23 +29,23 @@ export default {
 			table: { category: 'inputs' },
 		},
 		selection: {
-			description: 'Sélection courante. Les deux niveaux sont publiés séparément : une unité légale est une règle, un établissement un élément.',
+			description: 'Sélection courante. Les deux niveaux sont publiés séparément : une entité légale est une règle, un établissement un élément.',
 			control: false,
-			table: { category: 'models', type: { summary: 'LuLegalUnitEstablishmentSelection' } },
+			table: { category: 'models', type: { summary: 'LuLegalEntityEstablishmentSelection' } },
 		},
 	},
 	decorators: [
 		moduleMetadata({
-			imports: [LuMultiSelectInputComponent, LuCoreSelectLegalUnitEstablishmentDirective, FormFieldComponent, FormsModule, JsonPipe, StoryModelDisplayComponent],
+			imports: [LuMultiSelectInputComponent, LuCoreSelectLegalEntityEstablishmentDirective, FormFieldComponent, FormsModule, JsonPipe, StoryModelDisplayComponent],
 		}),
 		applicationConfig({
 			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }, provideAnimations(), provideHttpClient()],
 		}),
 	],
-	render: (args: LegalUnitEstablishmentBasicStory) => ({
+	render: (args: LegalEntityEstablishmentBasicStory) => ({
 		props: { ...args },
 		template: `<lu-form-field [label]="label">
-	<lu-multi-select legalUnitEstablishment [maxValuesShown]="20" [clearable]="clearable" [(ngModel)]="selection" />
+	<lu-multi-select legalEntityEstablishment [maxValuesShown]="20" [clearable]="clearable" [(ngModel)]="selection" />
 </lu-form-field>
 <pr-story-model-display>{{ selection | json }}</pr-story-model-display>`,
 	}),
@@ -53,8 +53,8 @@ export default {
 
 export const Basic = {
 	args: {
-		label: 'Unités légales et établissements',
+		label: 'Entités légales et établissements',
 		clearable: true,
-		selection: { legalUnits: [], establishments: [] },
+		selection: { legalEntities: [], establishments: [] },
 	},
 };
