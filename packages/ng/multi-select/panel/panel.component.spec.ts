@@ -1,5 +1,5 @@
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { ChangeDetectionStrategy, Component, getDebugNode } from '@angular/core';
+import { ChangeDetectionStrategy, Component, getDebugNode, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { LuDisabledOptionDirective, LuOptionDirective, ɵCoreSelectPanelElement, ɵLU_UNGROUPED_OPTIONS } from '@lucca-front/ng/core-select';
@@ -457,6 +457,118 @@ describe('LuMultiSelectPanelComponent (tree mode)', () => {
 		fixture.detectChanges();
 
 		expect(fixture.componentInstance.value).toEqual([radish]);
+	}));
+
+	function typeClue(clue: string): void {
+		(fixture.debugElement.children[0].componentInstance as LuMultiSelectInputComponent<TreeNodeEntity>).clueChanged(clue);
+		fixture.detectChanges();
+		tick();
+		fixture.detectChanges();
+	}
+
+	function tomatoRow(): HTMLElement {
+		return overlayContainerElement.querySelectorAll<HTMLElement>('lu-select-option')[1].querySelector('lu-listbox-option')!;
+	}
+
+	it('should keep the rows a rule covers from being unchecked while a clue is typed', fakeAsync(() => {
+		fixture.componentInstance.parentStandsForChildren = true;
+		openPanel();
+		clickBranchRoot();
+
+		// A search may hide rows the rule covers: breaking it now would hand back the visible ones only
+		typeClue('to');
+		expect(tomatoRow().getAttribute('aria-disabled')).toBe('true');
+
+		tomatoRow().click();
+		fixture.detectChanges();
+		tick();
+		expect(fixture.componentInstance.value).toEqual([red]);
+
+		typeClue('');
+		expect(tomatoRow().getAttribute('aria-disabled')).toBe('false');
+	}));
+
+	it('should unfold every branch while a clue is typed, and fold them back once it is cleared', fakeAsync(() => {
+		fixture.componentInstance.collapsable = true;
+		openPanel();
+		expect(rootRow().getAttribute('aria-expanded')).toBe('false');
+
+		// A match must never stay hidden under a folded parent
+		typeClue('to');
+		expect(rootRow().getAttribute('aria-expanded')).toBe('true');
+
+		// Folded by hand during the search: holds until the clue changes
+		rootRow().querySelector<HTMLElement>('.listboxOption-content-disclosure')!.click();
+		fixture.detectChanges();
+		expect(rootRow().getAttribute('aria-expanded')).toBe('false');
+
+		typeClue('tom');
+		expect(rootRow().getAttribute('aria-expanded')).toBe('true');
+
+		typeClue('');
+		expect(rootRow().getAttribute('aria-expanded')).toBe('false');
+	}));
+});
+
+describe('LuMultiSelectPanelComponent (tree mode, options changing)', () => {
+	// "Europe" (1) → "France" (2) → "Paris" (3), and "Germany" (4) → "Berlin" (5)
+	const europe: TreeNodeEntity = { id: 1, name: 'Europe', parentId: null };
+	const france: TreeNodeEntity = { id: 2, name: 'France', parentId: 1 };
+	const paris: TreeNodeEntity = { id: 3, name: 'Paris', parentId: 2 };
+	const germany: TreeNodeEntity = { id: 4, name: 'Germany', parentId: 1 };
+	const berlin: TreeNodeEntity = { id: 5, name: 'Berlin', parentId: 4 };
+	const tree = [europe, france, paris, germany, berlin];
+
+	@Component({
+		template: `<lu-multi-select [treeSelect]="groupingFn" collapsable [options]="options()" [optionKey]="optionKey" [(ngModel)]="value" />`,
+		imports: [LuMultiSelectInputComponent, TreeSelectDirective, FormsModule],
+		changeDetection: ChangeDetectionStrategy.OnPush,
+	})
+	class HostComponent {
+		readonly options = signal(tree);
+		readonly optionKey = (node: TreeNodeEntity) => node.id;
+		readonly groupingFn = (node: TreeNodeEntity): TreeNodeEntity | null => tree.find((candidate) => candidate.id === node.parentId) ?? null;
+		value: TreeNodeEntity[] = [];
+	}
+
+	let fixture: ComponentFixture<HostComponent>;
+	let overlayContainerElement: HTMLElement;
+
+	function row(name: string): HTMLElement {
+		return [...overlayContainerElement.querySelectorAll<HTMLElement>('lu-listbox-option')].find(
+			(option) => option.querySelector(':scope > .listboxOption-content .listboxOption-content-value')?.textContent?.trim() === name,
+		)!;
+	}
+
+	function unfold(name: string): void {
+		row(name).querySelector<HTMLElement>(':scope > .listboxOption-content .listboxOption-content-disclosure')!.click();
+		fixture.detectChanges();
+	}
+
+	beforeEach(fakeAsync(() => {
+		TestBed.configureTestingModule({ imports: [HostComponent] });
+		fixture = TestBed.createComponent(HostComponent);
+		overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
+		fixture.detectChanges();
+		(fixture.debugElement.children[0].componentInstance as LuMultiSelectInputComponent<TreeNodeEntity>).openPanel();
+		fixture.detectChanges();
+		tick(20);
+		fixture.detectChanges();
+	}));
+
+	it('should keep the unfolding of a branch with its own node when the options change', fakeAsync(() => {
+		unfold('Europe');
+		unfold('France');
+		expect(row('France').getAttribute('aria-expanded')).toBe('true');
+		expect(row('Germany').getAttribute('aria-expanded')).toBe('false');
+
+		// France leaves: Germany takes its place, and must not inherit its unfolded state
+		fixture.componentInstance.options.set([europe, germany, berlin]);
+		fixture.detectChanges();
+		tick();
+		fixture.detectChanges();
+
+		expect(row('Germany').getAttribute('aria-expanded')).toBe('false');
 	}));
 });
 

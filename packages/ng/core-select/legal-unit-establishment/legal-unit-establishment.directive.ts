@@ -357,11 +357,11 @@ export class LuCoreSelectLegalUnitEstablishmentDirective
 		for (const item of items) {
 			if (item.kind === 'legalUnit') {
 				// Unfoldable before anything is loaded: its establishments are fetched on unfold, so an
-				// empty branch is not a leaf.
+				// empty branch is not a leaf — until the answer says it has none, which makes it one.
 				const branch: TreeNode<LuLegalUnitEstablishmentOption> = {
 					node: item,
 					children: [],
-					expandable: true,
+					expandable: (this.#allChildren.get(item.id)?.length ?? 1) > 0,
 					// Unfolded straight away when a search reached it from below
 					expanded: this.#expandedLegalUnitIds.has(item.id),
 				};

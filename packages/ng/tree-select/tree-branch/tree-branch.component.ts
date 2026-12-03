@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal, TemplateRef, Type, viewChild, viewChildren, ViewEncapsulation } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal, TemplateRef, Type, viewChild, viewChildren, ViewEncapsulation } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { luBooleanAttribute } from '@lucca-front/ng/core';
 import {
 	ALuSelectInputComponent,
@@ -90,14 +90,26 @@ export class TreeBranchComponent<T> {
 	 */
 	readonly coveredByRule = input(false, { transform: luBooleanAttribute });
 
+	/** Keys the child branches, so a branch reused after the options change keeps its own node’s state. */
+	protected readonly optionKey = this.selectInputComponent.optionKey;
+
+	readonly #clue = toSignal(this.selectInputComponent.clue$, { initialValue: this.selectInputComponent.clue });
+
 	/**
 	 * Whether this branch shows its children. A generator that holds the state decides — which is
 	 * what makes an unfolded row survive the panel, rebuilt on every opening. One that says nothing
 	 * leaves it to the chevron, kept here for as long as the panel lives.
 	 */
-	readonly isExpanded = computed(() => this.branch().expanded ?? this.#expandedLocally());
+	readonly isExpanded = computed(() => this.branch().expanded ?? (this.#clue() ? this.#expandedDuringSearch() : this.#expandedLocally()));
 
 	readonly #expandedLocally = signal(false);
+
+	/**
+	 * A search unfolds every branch, so a match is never left hidden under a folded parent. A branch
+	 * folded by hand stays folded until the clue changes, and clearing the search gives back the
+	 * branches as they were before it.
+	 */
+	readonly #expandedDuringSearch = linkedSignal({ source: this.#clue, computation: () => true });
 
 	readonly #selectionStrategy = inject<ɵIsSelectedStrategy<T>>(ɵIsSelectedStrategy);
 
@@ -107,6 +119,13 @@ export class TreeBranchComponent<T> {
 	readonly childrenCoveredByRule = computed(() => this.parentStandsForChildren() && (this.coveredByRule() || this.#isSelectedInOwnRight()));
 
 	readonly childrenHiddenByCollapse = computed(() => this.hiddenByCollapse() || (this.collapsable() && !this.isExpanded()));
+
+	/**
+	 * A covered row cannot be unchecked while a clue is typed. A search filters the rows a branch
+	 * holds, and breaking the rule then would only hand the visible ones back, silently dropping the
+	 * rows it covered that did not match. Clearing the search makes the row actionable again.
+	 */
+	protected readonly inertWhileSearching = computed(() => this.coveredByRule() && !!this.#clue());
 
 	/** Whether this row gets a chevron: never for a branch that keeps its children hidden on purpose (ɵcollapsed). */
 	protected readonly foldable = computed(() => {
@@ -137,7 +156,7 @@ export class TreeBranchComponent<T> {
 
 	/** The chevron asks; the generator decides and hands the answer back through `branch().expanded`. */
 	protected reportExpanded(expanded: boolean): void {
-		this.#expandedLocally.set(expanded);
+		(this.#clue() ? this.#expandedDuringSearch : this.#expandedLocally).set(expanded);
 		this.selectInputComponent.optionExpandedChange$.next({ option: this.branch().node, expanded });
 	}
 
@@ -198,7 +217,9 @@ export class TreeBranchComponent<T> {
 		// branch. Stop it here so clicking a child never toggles its parent.
 		event?.stopPropagation();
 		if (this.coveredByRule()) {
-			this.coveredUnselect.emit(branchData.node);
+			if (!this.inertWhileSearching()) {
+				this.coveredUnselect.emit(branchData.node);
+			}
 			return;
 		}
 		if (this.parentStandsForChildren() && this.#absorbCoveredRows(branchData)) {
@@ -218,10 +239,6 @@ export class TreeBranchComponent<T> {
 	}
 
 	/**
-	 * A descendant covered by a rule was unchecked. Only the branch actually holding that rule can
-	 * break it, since it alone knows what the rule stood for; a branch in between just passes it on.
-	 */
-	/**
 	 * Selecting a rule takes in what it covers: the rows picked one by one underneath it are
 	 * redundant once it applies, so they leave the selection as it enters. Reaches the rows this
 	 * branch holds, which is every row the user could have picked — one only shows up once loaded.
@@ -240,6 +257,10 @@ export class TreeBranchComponent<T> {
 		return true;
 	}
 
+	/**
+	 * A descendant covered by a rule was unchecked. Only the branch actually holding that rule can
+	 * break it, since it alone knows what the rule stood for; a branch in between just passes it on.
+	 */
 	protected onCoveredUnselect(node: T): void {
 		if (!this.#isSelectedInOwnRight()) {
 			this.coveredUnselect.emit(node);

@@ -25,7 +25,6 @@ import { LuCoreSelectEstablishmentsDirective } from '@lucca-front/ng/core-select
 | `appInstanceId` | `appInstanceId` | `unknown` | `null` | — | `luNullableNumberAttribute` | ⚠️ **Déprécié** : use `uniqueOperationIds` instead  |
 | `searchDelimiter` | `searchDelimiter` | `string` | `' '` | — | — | — |
 | `displayMyEstablishmentOption` | `displayMyEstablishmentOption` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `legalUnitId` | `legalUnitId` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
 
 ### Providers
 
