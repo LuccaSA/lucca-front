@@ -11,4 +11,4 @@ export { LuSelectHarness, LuSelectOptionHarness, LuSelectPanelHarness } from './
 export { LuSimpleSelectHarness } from './simple-select/index.ts';
 export { LuTextInputHarness } from './text-input/index.ts';
 export { LuTextareaInputHarness } from './textarea-input/index.ts';
-export { LuToastHarness, LuToastsHarness, type LuToastFilter, type LuToastType } from './toast/index.ts';
+export { LuToastHarness, LuToastsHarness, type LuToastFilter, type LuToastType, type LuToastWaitOptions } from './toast/index.ts';

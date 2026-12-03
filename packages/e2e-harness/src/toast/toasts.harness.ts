@@ -72,10 +72,12 @@ export class LuToastsHarness extends LuHarness {
 	 * That toast may have been shown before the call: when the action under test can raise a toast
 	 * identical to one already there, use `waitForNewToast()`, which only takes a toast raised by
 	 * the action.
+	 *
+	 * With `pauseAutoDismiss`, the toast's delay is paused as it is found, so that it cannot expire
+	 * while the test reads it: see `LuToastHarness.pauseAutoDismiss()`.
 	 */
-	async waitForToast(filter: LuHarnessText | LuToastFilter = {}, options: { timeout?: number } = {}): Promise<LuToastHarness> {
-		const resolved = toFilter(filter);
-		const found = await this.#wait(resolved, [], options.timeout);
+	async waitForToast(filter: LuHarnessText | LuToastFilter = {}, options: LuToastWaitOptions = {}): Promise<LuToastHarness> {
+		const found = await this.#wait(toFilter(filter), [], options);
 		return this.#harness(found);
 	}
 
@@ -85,16 +87,19 @@ export class LuToastsHarness extends LuHarness {
 	 * never taken, even when they match: this is how a test tells "saved again" from "saved once".
 	 *
 	 * ```ts
-	 * const error = await toasts.waitForNewToast(() => submit.click(), { type: 'Error' });
+	 * const error = await toasts.waitForNewToast(() => submit.click(), { type: 'Error' }, { pauseAutoDismiss: true });
 	 * ```
+	 *
+	 * With `pauseAutoDismiss`, the toast's delay is paused as it is found, so that it cannot expire
+	 * while the test reads it: see `LuToastHarness.pauseAutoDismiss()`.
 	 */
-	async waitForNewToast(action: () => Promise<unknown>, filter: LuHarnessText | LuToastFilter = {}, options: { timeout?: number } = {}): Promise<LuToastHarness> {
+	async waitForNewToast(action: () => Promise<unknown>, filter: LuHarnessText | LuToastFilter = {}, options: LuToastWaitOptions = {}): Promise<LuToastHarness> {
 		const before = await runToastQuery(this.host, { stamp: 'all' });
 		await action();
 		const found = await this.#wait(
 			toFilter(filter),
 			before.map((toast) => toast.uid).filter((uid): uid is string => uid !== null),
-			options.timeout,
+			options,
 		);
 		return this.#harness(found);
 	}
@@ -139,9 +144,10 @@ export class LuToastsHarness extends LuHarness {
 	}
 
 	/** Waits for a toast matching the filter, outside the excluded ones, stamping the newest. */
-	async #wait(filter: LuToastFilter, exclude: string[], timeout: number | undefined): Promise<ToastSnapshot> {
+	async #wait(filter: LuToastFilter, exclude: string[], { timeout, pauseAutoDismiss }: LuToastWaitOptions): Promise<ToastSnapshot> {
 		try {
-			const found = await runToastQuery(this.host, { ...toToastQuery(filter), exclude, stamp: 'last' }, { timeout });
+			const timer = pauseAutoDismiss ? { timer: 'pause' as const } : {};
+			const found = await runToastQuery(this.host, { ...toToastQuery(filter), exclude, stamp: 'last', ...timer }, { timeout });
 			return found[found.length - 1]!;
 		} catch (error) {
 			if (error instanceof Error && error.name === 'TimeoutError') {
@@ -154,6 +160,14 @@ export class LuToastsHarness extends LuHarness {
 	#harness(toast: ToastSnapshot): LuToastHarness {
 		return createToastHarness(this.host, { uid: toast.uid! });
 	}
+}
+
+/** How `waitForToast()` and `waitForNewToast()` wait, and what they do with the toast they find. */
+export interface LuToastWaitOptions {
+	/** How long to wait for the toast, in milliseconds. Playwright's default timeout otherwise. */
+	timeout?: number;
+	/** Pauses the toast's auto-dismiss delay as it is found, so that it cannot expire while read. */
+	pauseAutoDismiss?: boolean;
 }
 
 /** A message alone stands for a filter on it. */

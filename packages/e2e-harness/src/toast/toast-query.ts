@@ -98,7 +98,19 @@ export interface ToastQuery {
 	 * would, so that `closeInViewport` tells whether a click can reach it at all.
 	 */
 	reveal?: boolean;
+	/**
+	 * What to do with the auto-dismiss delay of the toasts this query stamps, or of the one it is
+	 * pinned to by `uid`: done in the same evaluation that finds them, so that none can expire in
+	 * between.
+	 */
+	timer?: ToastTimerAction;
 }
+
+/**
+ * Pauses, resumes or runs out the auto-dismiss delay of a toast: the CSS animation of its close
+ * button, whose end the component takes as the toast expiring.
+ */
+export type ToastTimerAction = 'pause' | 'resume' | 'finish';
 
 /** A toast as read in one go off the page. */
 export interface ToastSnapshot {
@@ -226,6 +238,25 @@ export function queryToasts({ root, query, anchors }: { root: Element; query: To
 		if (entry.snapshot.uid === null) {
 			entry.snapshot.uid = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 			entry.item.setAttribute(anchors.stamp, entry.snapshot.uid);
+		}
+	}
+
+	if (query.timer) {
+		const targets = query.uid === undefined ? toStamp : found;
+		for (const { item } of targets) {
+			// The close button's own animations, transitions left out: the delay is the only CSS
+			// animation it runs. Once driven from a script, an animation no longer follows
+			// `animation-play-state`, so hovering the toast stops pausing it.
+			const animations = item.querySelector(anchors.close)?.getAnimations() ?? [];
+			for (const animation of animations.filter((candidate) => 'animationName' in candidate)) {
+				if (query.timer === 'pause') {
+					animation.pause();
+				} else if (query.timer === 'resume') {
+					animation.play();
+				} else {
+					animation.finish();
+				}
+			}
 		}
 	}
 

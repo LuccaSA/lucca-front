@@ -703,8 +703,8 @@ as they do for every other harness.
 ```ts
 const toasts = LuToastsHarness.on(page);
 
-// The toast the action raised, never an identical one already shown.
-const saved = await toasts.waitForNewToast(() => save.click(), { type: 'Success' });
+// The toast the action raised, never an identical one already shown, paused so it cannot expire mid-test.
+const saved = await toasts.waitForNewToast(() => save.click(), { type: 'Success' }, { pauseAutoDismiss: true });
 expect(await saved.message()).toBe('Saved');
 expect(await saved.autoDismissDelay()).toBe(5_000);
 
@@ -712,27 +712,29 @@ expect(await saved.autoDismissDelay()).toBe(5_000);
 await expect.poll(() => toasts.messages()).toContain('Saved');
 ```
 
-| Member                             | What it does                                                                           |
-| ---------------------------------- | -------------------------------------------------------------------------------------- |
-| `toast(filter)`                    | one toast, by its message or `{ message, title, type }`; fails when several match      |
-| `waitForToast(filter?)`            | waits for a matching toast to be shown and returns the newest; it may predate the call |
-| `waitForNewToast(action, filter?)` | runs the action, then waits for a matching toast it raised                             |
-| `toasts()`                         | every toast shown right now, in display order                                          |
-| `messages()`                       | the message of every toast shown, titles excluded, HTML read as text                   |
-| `dismissAll()`                     | closes every toast through its close button, until none is left                        |
+| Member                                       | What it does                                                                           |
+| -------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `toast(filter)`                              | one toast, by its message or `{ message, title, type }`; fails when several match      |
+| `waitForToast(filter?, options?)`            | waits for a matching toast to be shown and returns the newest; it may predate the call |
+| `waitForNewToast(action, filter?, options?)` | runs the action, then waits for a matching toast it raised                             |
+| `toasts()`                                   | every toast shown right now, in display order                                          |
+| `messages()`                                 | the message of every toast shown, titles excluded, HTML read as text                   |
+| `dismissAll()`                               | closes every toast through its close button, until none is left                        |
 
 ### `LuToastHarness` — `toasts.toast(filter)`
 
-| Member               | What it does                                                                 |
-| -------------------- | ---------------------------------------------------------------------------- |
-| `message()`          | the message, title excluded; an HTML or template message read as its text    |
-| `title()`            | the bold title, `null` without one                                           |
-| `type()`             | `'Info'`, `'Success'`, `'Warning'` or `'Error'`, `null` for an untyped toast |
-| `autoDismissDelay()` | how long it stays before closing by itself, in ms, `null` when it never does |
-| `isShown()`          | whether it is on the page right now                                          |
-| `dismiss()`          | closes it through its close button, waiting for it to leave                  |
-| `waitForDismissed()` | waits for it to leave, on its own or closed by something else                |
-| `locator`            | the toast element, once the harness has met it                               |
+| Member                                       | What it does                                                                             |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `message()`                                  | the message, title excluded; an HTML or template message read as its text                |
+| `title()`                                    | the bold title, `null` without one                                                       |
+| `type()`                                     | `'Info'`, `'Success'`, `'Warning'` or `'Error'`, `null` for an untyped toast             |
+| `autoDismissDelay()`                         | how long it stays before closing by itself, in ms, `null` when it never does             |
+| `isShown()`                                  | whether it is on the page right now                                                      |
+| `dismiss()`                                  | closes it through its close button, waiting for it to leave                              |
+| `waitForDismissed()`                         | waits for it to leave, on its own or closed by something else                            |
+| `pauseAutoDismiss()` / `resumeAutoDismiss()` | stops its delay, and lets it run again from where it stood                               |
+| `expire()`                                   | runs its delay out at once, so it closes as if it had expired, and waits for it to leave |
+| `locator`                                    | the toast element, once the harness has met it                                           |
 
 A message and a title are matched on their whole text, and a `RegExp` is tested as it is. Messages
 often repeat, so a toast harness stays bound to the first toast it meets. When the toasts before it
@@ -751,12 +753,19 @@ const toast = await toasts.waitForToast('Saved');
 await toast.locator.getByRole('button', { name: 'Undo' }).click();
 ```
 
-The delay is a CSS animation on the close button, not a timer. `page.clock` does not speed it up,
-and a screenshot taken with `animations: 'disabled'` finishes the animation, which closes every
-toast that would expire. A toast under the pointer or holding the focus never expires, because the
-component pauses it, and `dismiss()` leaves the pointer over the stack. So call
-`page.mouse.move(0, 0)` before `waitForDismissed()`. To assert that a toast stays, read
-`autoDismissDelay()` instead of waiting.
+The delay is a CSS animation on the close button, not a timer. It runs on the machine's own clock:
+`page.clock` does not speed it up, and on a loaded CI runner a few reads can outlast it, so a test
+reading a toast that expires can fail on a toast that has already gone. Pass
+`{ pauseAutoDismiss: true }` to `waitForToast()` or `waitForNewToast()`: the delay is paused as the
+toast is found, and the toast stays until the test resumes it, expires it or dismisses it.
+`expire()` tests what follows an expiry without waiting for it, and `autoDismissDelay()` tests how
+long a toast would stay without waiting at all.
+
+A screenshot taken with `animations: 'disabled'` finishes the animation, which closes every toast
+that would expire. A toast under the pointer or holding the focus never expires, because the
+component pauses it, and `dismiss()` leaves the pointer over the stack: call
+`page.mouse.move(0, 0)` before `waitForDismissed()`. A toast paused or resumed by the harness no
+longer follows the pointer.
 
 The stack is `position: fixed`. When it grows taller than the screen, the oldest toasts are pushed
 off it, and no scroll can bring them back. `dismiss()` on such a toast fails at once. Close the

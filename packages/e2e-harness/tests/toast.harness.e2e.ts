@@ -150,10 +150,13 @@ test.describe('LuToastsHarness', () => {
 			await openStory(page, TOASTS_STORY);
 		});
 
+		// Every toast that expires is paused as it is met: its delay runs on the machine's clock, which a
+		// loaded runner lets the reads below outlast.
+
 		test('returns the toast an action raises, with its type and its delay', async ({ page }) => {
 			const toasts = LuToastsHarness.on(page);
 
-			const toast = await toasts.waitForNewToast(() => trigger(page, 'Toast success').click());
+			const toast = await toasts.waitForNewToast(() => trigger(page, 'Toast success').click(), {}, { pauseAutoDismiss: true });
 
 			expect(await toast.type()).toBe('Success');
 			expect(await toast.autoDismissDelay()).toBe(5_000);
@@ -165,7 +168,7 @@ test.describe('LuToastsHarness', () => {
 			const toasts = LuToastsHarness.on(page);
 
 			await trigger(page, 'Toast error').click();
-			const toast = await toasts.waitForToast({ type: 'Error' });
+			const toast = await toasts.waitForToast({ type: 'Error' }, { pauseAutoDismiss: true });
 
 			expect(await toast.type()).toBe('Error');
 			expect(DOC_MESSAGES).toContain(await toast.message());
@@ -174,8 +177,8 @@ test.describe('LuToastsHarness', () => {
 		test('tells a new toast apart from an identical one already shown', async ({ page }) => {
 			const toasts = LuToastsHarness.on(page);
 
-			const first = await toasts.waitForNewToast(() => trigger(page, 'Toast warning').click(), { type: 'Warning' });
-			const second = await toasts.waitForNewToast(() => trigger(page, 'Toast warning').click(), { type: 'Warning' });
+			const first = await toasts.waitForNewToast(() => trigger(page, 'Toast warning').click(), { type: 'Warning' }, { pauseAutoDismiss: true });
+			const second = await toasts.waitForNewToast(() => trigger(page, 'Toast warning').click(), { type: 'Warning' }, { pauseAutoDismiss: true });
 			await second.dismiss();
 
 			expect(await second.isShown()).toBe(false);
@@ -187,15 +190,57 @@ test.describe('LuToastsHarness', () => {
 			const toasts = LuToastsHarness.on(page);
 
 			const manual = await toasts.waitForNewToast(() => trigger(page, 'Toast sans auto kill').click());
-			const short = await toasts.waitForNewToast(() => trigger(page, 'Toast 2000ms').click());
+			const short = await toasts.waitForNewToast(() => trigger(page, 'Toast 2000ms').click(), {}, { pauseAutoDismiss: true });
 			expect(await manual.autoDismissDelay()).toBeNull();
 			expect(await short.autoDismissDelay()).toBe(2_000);
 
-			// A toast under the pointer never expires: the component pauses it.
-			await page.mouse.move(0, 0);
+			// Resumed by the harness, the delay no longer follows the pointer: no need to move it away.
+			await short.resumeAutoDismiss();
 			await short.waitForDismissed({ timeout: 10_000 });
 
 			expect(await short.isShown()).toBe(false);
+			expect(await manual.isShown()).toBe(true);
+		});
+
+		test('keeps a paused toast past its delay, until it is resumed', async ({ page }) => {
+			const toasts = LuToastsHarness.on(page);
+			const short = await toasts.waitForNewToast(() => trigger(page, 'Toast 2000ms').click(), {}, { pauseAutoDismiss: true });
+
+			// Waiting is the point here: well past the 2 seconds the toast would have lasted.
+			await page.waitForTimeout(3_000);
+			expect(await short.isShown()).toBe(true);
+
+			await short.resumeAutoDismiss();
+			await short.waitForDismissed({ timeout: 10_000 });
+			expect(await short.isShown()).toBe(false);
+		});
+
+		test('pauses a toast it has already met', async ({ page }) => {
+			const toasts = LuToastsHarness.on(page);
+			const short = await toasts.waitForNewToast(() => trigger(page, 'Toast 2000ms').click());
+
+			await short.pauseAutoDismiss();
+			await page.waitForTimeout(3_000);
+
+			expect(await short.isShown()).toBe(true);
+		});
+
+		test('expires a toast at once, as the component does once its delay has passed', async ({ page }) => {
+			const toasts = LuToastsHarness.on(page);
+			// Paused: left alone, it would never leave, so leaving can only come from expire().
+			const toast = await toasts.waitForNewToast(() => trigger(page, 'Toast success').click(), {}, { pauseAutoDismiss: true });
+
+			await toast.expire();
+
+			expect(await toast.isShown()).toBe(false);
+			await toast.expire();
+		});
+
+		test('refuses to expire a toast only a user can close', async ({ page }) => {
+			const toasts = LuToastsHarness.on(page);
+			const manual = await toasts.waitForNewToast(() => trigger(page, 'Toast sans auto kill').click());
+
+			await expect(manual.expire()).rejects.toThrow(/never expires/);
 			expect(await manual.isShown()).toBe(true);
 		});
 
@@ -203,7 +248,7 @@ test.describe('LuToastsHarness', () => {
 			const toasts = LuToastsHarness.on(page);
 			await toasts.waitForNewToast(() => trigger(page, 'Toast sans auto kill').click());
 
-			const templated = await toasts.waitForNewToast(() => trigger(page, 'Toast avec template').click(), 'Toast avec button');
+			const templated = await toasts.waitForNewToast(() => trigger(page, 'Toast avec template').click(), 'Toast avec button', { pauseAutoDismiss: true });
 			expect(await templated.message()).toBe('Toast avec button');
 			expect(await templated.title()).toBeNull();
 			const messages = await toasts.messages();
@@ -224,12 +269,17 @@ test.describe('LuToastsHarness', () => {
 			await page.getByText('Positionnement bas', { exact: true }).click();
 			await expect(page.locator('lu-toasts .toasts')).toHaveClass(/mod-bottom/);
 			const oldest = await toasts.waitForNewToast(() => trigger(page, 'Toast sans auto kill').click());
-			// Enough toasts for the oldest ones to be pushed above the top of the viewport. Messages are
-			// drawn at random, so how many it takes varies: raise them until the oldest one is out.
-			for (let index = 0; index < 20 && ((await oldest.locator.boundingBox())?.y ?? 0) >= 0; index++) {
+			// Enough toasts for the oldest one to be pushed above the top of the viewport, close button
+			// included: wholly, since that button sits at the top of a toast whose height varies with its
+			// message, drawn at random. How many it takes varies too: raise them until it is out.
+			const isAboveViewport = async () => {
+				const box = await oldest.locator.boundingBox();
+				return !!box && box.y + box.height < 0;
+			};
+			for (let index = 0; index < 40 && !(await isAboveViewport()); index++) {
 				await toasts.waitForNewToast(() => trigger(page, 'Toast sans auto kill').click());
 			}
-			await expect.poll(async () => (await oldest.locator.boundingBox())?.y).toBeLessThan(0);
+			await expect.poll(isAboveViewport).toBe(true);
 
 			// No scroll brings a fixed stack's oldest toast back: closing it alone fails at once.
 			await expect(oldest.dismiss()).rejects.toThrow(/outside the viewport/);

@@ -448,9 +448,20 @@ a `RegExp` is tested as it is. A toast harness stays bound to its own toast whil
 Its `locator`, for reaching a template inside the toast, exists only once the harness has met its
 toast.
 
-Auto-dismiss is a CSS animation, not a timer, so `page.clock` does not speed it up. A toast under
-the pointer never expires. Move the mouse away before `waitForDismissed()`, or read
-`autoDismissDelay()` instead of waiting. On a stack taller than the screen, a toast pushed off it
+Auto-dismiss is a CSS animation, not a timer: it runs on the machine's own clock, which
+`page.clock` does not control, and a loaded CI runner can let a toast expire while the test is still
+reading it. Pass `{ pauseAutoDismiss: true }` to `waitForNewToast()` or `waitForToast()` to pause
+its delay as it is found:
+
+```ts
+const saved = await toasts.waitForNewToast(() => save.click(), { type: 'Success' }, { pauseAutoDismiss: true });
+expect(await saved.message()).toBe('Saved'); // whatever the time the reads take
+
+await saved.expire(); // closes it as if its delay had passed, without waiting for it
+```
+
+`resumeAutoDismiss()` lets the delay run again. A toast under the pointer never expires, so move the
+mouse away before `waitForDismissed()`. On a stack taller than the screen, a toast pushed off it
 cannot be closed alone. `dismissAll()` closes the stack from the toasts still in view.
 
 ## Waiting, and what to assert on

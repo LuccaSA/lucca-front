@@ -11,6 +11,7 @@ import {
 	TOAST_STAMP_ATTRIBUTE,
 	toToastQuery,
 	type ToastSnapshot,
+	type ToastTimerAction,
 } from './toast-query.ts';
 
 /** Who a toast harness stands for: a toast it has already met, or the filter it will meet one by. */
@@ -175,11 +176,68 @@ export class LuToastHarness extends LuHarness {
 	 * move the mouse away first (`page.mouse.move(0, 0)`); this does not move it for you. The delay
 	 * is a CSS animation on the close button, not a timer: `page.clock` does not speed it up, and a
 	 * screenshot taken with `animations: 'disabled'` finishes it, closing every toast that would
-	 * expire.
+	 * expire. To test what follows an expiry without waiting for it, use `expire()`.
 	 */
 	async waitForDismissed(options: { timeout?: number } = {}): Promise<void> {
 		await this.#meet(options.timeout);
 		await this.locator.waitFor({ state: 'detached', timeout: options.timeout });
+	}
+
+	/**
+	 * Stops the toast from closing by itself: its delay stands still until `resumeAutoDismiss()`.
+	 * Does nothing on a toast only a user can close.
+	 *
+	 * The delay is a CSS animation, which runs on the machine's own clock and not on `page.clock`:
+	 * on a loaded runner, a few reads can outlast it. Pausing it is what makes a test reading a toast
+	 * that expires deterministic. To leave no gap at all between a toast being shown and its pause,
+	 * pass `{ pauseAutoDismiss: true }` to `waitForToast()` or `waitForNewToast()` instead.
+	 *
+	 * Once paused or resumed by the harness, the toast no longer follows the pointer: hovering it
+	 * stops pausing it.
+	 *
+	 * Throws when the toast is no longer shown.
+	 */
+	async pauseAutoDismiss(): Promise<void> {
+		await this.#driveTimer('pause');
+	}
+
+	/**
+	 * Lets the delay of a toast paused by `pauseAutoDismiss()` run again, from where it stood.
+	 *
+	 * Throws when the toast is no longer shown.
+	 */
+	async resumeAutoDismiss(): Promise<void> {
+		await this.#driveTimer('resume');
+	}
+
+	/**
+	 * Runs the toast's delay out at once, so that the component closes it as it does once the delay
+	 * has passed, then waits for it to leave the page. Tests what follows an expiry without waiting
+	 * for it. Does nothing when the toast has already left.
+	 *
+	 * Throws on a toast only a user can close, which never expires.
+	 */
+	async expire(): Promise<void> {
+		await this.#meet();
+		const [snapshot] = await runToastQuery(this.#outlet, { uid: this.#uid!, stamp: 'none' });
+		if (!snapshot) {
+			return;
+		}
+		if (parseAnimationDuration(snapshot.animationDuration) === null) {
+			throw new Error(`LuToastHarness: the toast ${JSON.stringify(snapshot.message)} never expires: only a user can close it. Use dismiss().`);
+		}
+		const gone = this.locator.waitFor({ state: 'detached' });
+		await runToastQuery(this.#outlet, { uid: this.#uid!, stamp: 'none', timer: 'finish' });
+		await gone;
+	}
+
+	/** Pauses or resumes the toast's delay, failing on a toast that has left. */
+	async #driveTimer(action: ToastTimerAction): Promise<void> {
+		await this.#meet();
+		const [snapshot] = await runToastQuery(this.#outlet, { uid: this.#uid!, stamp: 'none', timer: action });
+		if (!snapshot) {
+			throw new Error('LuToastHarness: the toast is no longer shown. It expired or was dismissed; a harness never moves on to another toast.');
+		}
 	}
 
 	/** Waits for the toast to be met, if it has not been yet, by the filter it was asked for. */
