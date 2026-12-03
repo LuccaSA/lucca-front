@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, output, TemplateRef, Type, viewChild, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, TemplateRef, Type, viewChild, ViewEncapsulation } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { luBooleanAttribute } from '@lucca-front/ng/core';
 import { ALuSelectInputComponent, LuIsOptionSelectedPipe, LuOptionComparer, LuOptionContext, TreeNode, ɵCoreSelectPanelElement, ɵLuOptionComponent } from '@lucca-front/ng/core-select';
@@ -8,7 +8,6 @@ import { Treeitem } from '@lucca-front/ng/listbox';
 	selector: 'lu-tree-branch',
 	imports: [ɵCoreSelectPanelElement, LuIsOptionSelectedPipe, ɵLuOptionComponent, Treeitem],
 	templateUrl: './tree-branch.component.html',
-	styleUrl: './tree-branch.component.scss',
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -34,6 +33,9 @@ export class TreeBranchComponent<T> {
 	unselectMany = output<T[]>();
 
 	readonly simpleMode = input(false, { transform: luBooleanAttribute });
+
+	// A collapsed branch keeps its children to select them, but doesn't display them
+	protected readonly displayChildren = computed(() => !!this.branch().children?.length && !this.branch().ɵcollapsed);
 
 	constructor() {
 		if (this.selectInputComponent.selectChildren$) {

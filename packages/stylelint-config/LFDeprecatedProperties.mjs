@@ -177,6 +177,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/3ab3c0fa9d635cb9ddaa00ad7187398e0cf3d300/packages/scss/src/components/toast/vars.scss#L11.
 		objectPattern: /--components-toasts-(background|padding)(?![\w-])/,
 		versionDeprecated: '18.1.0',
+		versionDeleted: '22.2.0',
 		actions: `Retirer la variable, sans remplacement.`,
 	},
 	{
@@ -300,17 +301,23 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/3e49b45abf16b48b54ecf6000a66aaf7a107bc7f/packages/scss/src/components/formLabel/vars.scss#L10.
 		// SEE https://github.com/LuccaSA/lucca-front/blob/3e49b45abf16b48b54ecf6000a66aaf7a107bc7f/packages/scss/src/components/sortableList/vars.scss#L7.
 		// SEE https://github.com/LuccaSA/lucca-front/blob/3e49b45abf16b48b54ecf6000a66aaf7a107bc7f/packages/scss/src/components/tag/vars.scss#L9.
-		// SEE https://github.com/LuccaSA/lucca-front/blob/3e49b45abf16b48b54ecf6000a66aaf7a107bc7f/packages/scss/src/components/textField/vars.scss#L17.
 		objectPattern: [
 			/--components-button-(font-size|line-height)(?![\w-])/,
 			/--components-(callout|calloutFeedbackList|chip|comment-text|divider|formLabel|sortableList-description|tag)-(fontSize|lineHeight)(?![\w-])/,
-			/--component-textField-(fontSize|lineHeight)(?![\w-])/,
 		],
 		versionDeprecated: '20.1.0',
 		actions: `
 			* \`*-fontSize\` => \`*-font\`
 			* \`*-lineHeight\` => \`*-font\`
 		`,
+	},
+	{
+		// Text field font size and line height, split from the entry above to ship their deletion first
+		// SEE https://github.com/LuccaSA/lucca-front/blob/3e49b45abf16b48b54ecf6000a66aaf7a107bc7f/packages/scss/src/components/textField/vars.scss#L17.
+		objectPattern: /--component-textField-(fontSize|lineHeight)(?![\w-])/,
+		versionDeprecated: '20.1.0',
+		versionDeleted: '22.2.0',
+		actions: `Remplacer par \`--component-textField-font\`.`,
 	},
 	{
 		// Component font sizes and line heights deleted without deprecation, replaced by each component's `-font` shorthand
@@ -473,7 +480,7 @@ export default [
 		versionDeleted: '21.2.0',
 	},
 	{
-		// AI palette, renamed Orchid; `--palettes-ai-*` (lower case) is the AI gradient
+		// AI palette, renamed Orchid, then replaced by Grape; `--palettes-ai-*` (lower case) is the AI gradient
 		// The palette only ever defined 500 and 600
 		// SEE https://regex101.com/r/IFX5bZ.
 		// SEE https://github.com/LuccaSA/lucca-front/commit/f0b73e151f73e805500788cdaac6e65fcff20b7a.
@@ -482,7 +489,7 @@ export default [
 		actions: `
 			Avec \`*\` = 50-900 :
 
-			* couleur : \`--palettes-orchid-*\`
+			* couleur : \`--palettes-grape-*\`
 			* dégradé : \`--palettes-ai-*\`
 		`,
 	},
@@ -573,5 +580,11 @@ export default [
 		objectPattern: /--components-priorityLevels-(font|gap|minBlockSize|icon-color[1-3])(?![\w-])/,
 		versionDeleted: '22.1.1',
 		actions: `Remplacer par \`--components-priorityLevel-*\`.`,
+	},
+	{
+		// Orchid palette, replaced by the reworked Grape palette
+		objectPattern: /--palettes-orchid-(50|[1-9]00)(?![\w-])/,
+		versionDeprecated: '22.2.0',
+		actions: `\`--palettes-orchid-*\` => \`--palettes-grape-*\``,
 	},
 ];

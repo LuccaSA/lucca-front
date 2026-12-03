@@ -163,6 +163,31 @@
       "documentation": {
         "description": "Migration du file upload : taille par défaut, affichage du `FileEntry` et `.fileEntryDisplayWrapper`."
       }
+    },
+    "text-size": {
+      "description": "Replace the deprecated .(pr-)u-textXS~XXXL utilities with the body and heading utilities, and write a migration report",
+      "factory": "./text-size/index",
+      "schema": "./text-size/schema.json"
+    },
+    "menu": {
+      "description": "Migrate the deprecated .menu classes to .horizontalNavigation.",
+      "factory": "./menu/index",
+      "schema": "./menu/schema.json"
+    },
+    "lu-label": {
+      "description": "Replace the deprecated .label with lu-numeric-badge, lu-status-badge or lu-tag, and write a migration report",
+      "factory": "./lu-label/index",
+      "schema": "./lu-label/schema.json"
+    },
+    "reorder": {
+      "description": "Make cdkDropList lists accessible with luReorder: keyboard and menu moves, announcements",
+      "factory": "./reorder/index",
+      "schema": "./reorder/schema.json"
+    },
+    "no-value": {
+      "description": "Replace the dashes of empty Lucca Front table cells with the lu-no-value component",
+      "factory": "./no-value/index",
+      "schema": "./no-value/schema.json"
     }
   }
 }

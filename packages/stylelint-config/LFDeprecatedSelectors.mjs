@@ -134,7 +134,7 @@ export default [
 			/\.(menu|horizontalNavigation)(-[\w-]+)?\s(.*\s)?\.label(?![\w-])/,
 		],
 		versionDeprecated: '16.3.0',
-		actions: `Remplacer par [Numeric badge](https://prisme.lucca.io/94310e217/p/0548ef-numeric-badge).`,
+		actions: `Remplacer par [Numeric badge](https://prisme.lucca.io/94310e217/p/0548ef-numeric-badge), automatiquement avec \`ng g @lucca-front/ng:lu-label\`.`,
 	},
 	{
 		// Legacy form layout, including its children (`.form-group-line-col`…)
@@ -435,6 +435,7 @@ export default [
 		name: 'User picture',
 		objectPattern: /\.lu-user-picture(?![\w-])/,
 		versionDeprecated: '18.2.0',
+		versionDeleted: '22.2.0',
 		actions: `Remplacer par le composant [Avatar](https://prisme.lucca.io/94310e217/p/42b330-avatar) et sa classe \`.avatar\`.`,
 	},
 	{
@@ -525,6 +526,7 @@ export default [
 		name: 'View tabs',
 		objectPattern: /\.viewTabs(-item(-tab)?|_panel)?(?![\w-])/,
 		versionDeprecated: '18.2.1',
+		versionDeleted: '22.2.0',
 		actions: `
 			Segmented control :
 
@@ -617,7 +619,7 @@ export default [
 		name: 'Menu',
 		objectPattern: /\.menu(-(containerOptional|link-placeholder|list-item-action|link|list))?(?![\w-])/,
 		versionDeprecated: '19.3.0',
-		actions: `Remplacer par [Horizontal navigation](https://prisme.lucca.io/94310e217/p/29aaef-horizontal-navigation).`,
+		actions: `Remplacer par [Horizontal navigation](https://prisme.lucca.io/94310e217/p/29aaef-horizontal-navigation), automatiquement avec \`ng g @lucca-front/ng:menu\`.`,
 	},
 	{
 		// Misspelt class, renamed `.horizontalNavigation-containerOptional` in 19.3.0 without a deprecation.
@@ -626,7 +628,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/commit/63324c9df3d6955360f0d0e2843ea441d9f8f92f.
 		objectPattern: /\.menu-containerOptionnal(?![\w-])/,
 		versionDeleted: '19.3.0',
-		actions: `Remplacer par \`.horizontalNavigation-containerOptional\` du composant [Horizontal navigation](https://prisme.lucca.io/94310e217/p/29aaef-horizontal-navigation).`,
+		actions: `Remplacer par \`.horizontalNavigation-containerOptional\` du composant [Horizontal navigation](https://prisme.lucca.io/94310e217/p/29aaef-horizontal-navigation), automatiquement avec \`ng g @lucca-front/ng:menu\`.`,
 	},
 	{
 		// Page header layout for the deprecated `.menu`
@@ -636,7 +638,7 @@ export default [
 		objectPattern: /(?=[^\s>+~]*\.pageHeader(?![\w-]))(?=[^\s>+~]*\.mod-withMenu(?![\w-]))[^\s>+~]*/,
 		versionDeprecated: '19.3.0',
 		actions: `
-			* remplacement : \`*withHorizontalNavigation\`
+			* remplacement : \`*withHorizontalNavigation\`, automatiquement avec \`ng g @lucca-front/ng:menu\`
 			* suppression : \`.pageHeader\` détecte automatiquement \`.horizontalNavigation\`
 		`,
 	},
@@ -688,6 +690,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/bf00a13340eaea7a433a3e64100204381d193676/packages/scss/src/commons/utils/index.scss#L497.
 		objectPattern: /\.pr-u-(inset|top|bottom|left|right)Reset(?![\w-])/,
 		versionDeprecated: '20.2.0',
+		versionDeleted: '22.2.0',
 		actions: `\`*Reset\` => \`*0\``,
 	},
 	{
@@ -718,8 +721,8 @@ export default [
 		objectPattern: [
 			// Coins : pas d’utilitaire logique, utiliser les tokens `--pr-t-border-radius-*`
 			/\.pr-u-border(TopLeft|TopRight|BottomLeft|BottomRight)Radius[A-Z]\w*(?![\w-])/,
-			// Alignement, float & clear : `Left` => `Start` / `InlineStart`, `Right` => `End` / `InlineEnd`
-			/\.pr-u-(textAlign|float|clear)(Left|Right)(?![\w-])/,
+			// Alignement & float : `Left` => `Start` / `InlineStart`, `Right` => `End` / `InlineEnd`
+			/\.pr-u-(textAlign|float)(Left|Right)(?![\w-])/,
 		],
 		versionDeprecated: '20.2.0',
 		actions: `
@@ -729,9 +732,18 @@ export default [
 			* \`.pr-u-textAlignRight\` => \`.pr-u-textAlignEnd\`
 			* \`.pr-u-floatLeft\` => \`.pr-u-floatInlineStart\`
 			* \`.pr-u-floatRight\` => \`.pr-u-floatInlineEnd\`
-			* \`.pr-u-clearLeft\` => \`.pr-u-clearInlineStart\`
-			* \`.pr-u-clearRight\` => \`.pr-u-clearInlineEnd\`
 			* Coins physiques => tokens \`--pr-t-border-radius-*\`.
+		`,
+	},
+	{
+		// Physical clear utilities, split from the entry above to ship their deletion first
+		// SEE https://github.com/LuccaSA/lucca-front/blob/bf00a13340eaea7a433a3e64100204381d193676/packages/scss/src/commons/utils/index.scss#L311.
+		objectPattern: /\.pr-u-clear(Left|Right)(?![\w-])/,
+		versionDeprecated: '20.2.0',
+		versionDeleted: '22.2.0',
+		actions: `
+			* \`*Left\` => \`*InlineStart\`
+			* \`*Right\` => \`*InlineEnd\`
 		`,
 	},
 	{
@@ -1039,14 +1051,14 @@ export default [
 		`,
 	},
 	{
-		// AI palette, renamed Orchid
+		// AI palette, renamed Orchid, then replaced by Grape
 		// SEE https://regex101.com/r/LqKsYf.
 		// SEE https://github.com/LuccaSA/lucca-front/commit/f0b73e151f73e805500788cdaac6e65fcff20b7a.
 		objectPattern: [/\.palette-AI(?![\w-])/, /\.pr-u-colorTextAI(?![\w-])/],
 		versionDeleted: '21.3.0',
 		actions: `
-			* \`.palette-AI\` => \`.palette-orchid\`
-			* \`.pr-u-colorTextAI\` => \`.pr-u-colorTextOrchid\`
+			* \`.palette-AI\` => \`.palette-grape\`
+			* \`.pr-u-colorTextAI\` => \`.pr-u-colorTextGrape\`
 		`,
 	},
 	{
@@ -1129,6 +1141,37 @@ export default [
 		objectPattern: /\.priorityLevels(-icon)?(?![\w-])/,
 		versionDeleted: '22.1.1',
 		actions: `Remplacer par \`.priorityLevel\` et \`.priorityLevel-icon\`.`,
+	},
+	{
+		// Mass selection row of the index table, removed without replacement
+		// SEE https://github.com/LuccaSA/lucca-front/blob/1a140ec515e5a903e06e55106a7eb4a536279bd1/packages/scss/src/components/indexTable/index.scss#L31.
+		// SEE https://github.com/LuccaSA/lucca-front/blob/1a140ec515e5a903e06e55106a7eb4a536279bd1/packages/scss/src/components/indexTable/mods.scss#L354.
+		objectPattern: [
+			/(?=[^\s>+~]*\.indexTable-head-row(?![\w-]))(?=[^\s>+~]*\.mod-massSelection(?![\w-]))[^\s>+~]*/,
+			/\.indexTable-head-row-cell-massSelection(?![\w-])/,
+		],
+		versionDeprecated: '22.2.0',
+		actions: `Retirer la ligne \`.indexTable-head-row.mod-massSelection\` et sa cellule \`.indexTable-head-row-cell-massSelection\`, sans remplacement.`,
+	},
+	{
+		// Legacy option picker classes, still set on the select panels until v23 for the consumers that hook on them
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5747.
+		objectPattern: [/\.lu-option-picker-panel(?![\w-])/, /\.optionItem-icons(?![\w-])/],
+		versionDeprecated: '22.2.0',
+		actions: `
+			* \`.lu-option-picker-panel\` => \`.selectPanel\`
+			* \`.optionItem-icons\` => \`.listboxOption-content-treeActions\`
+		`,
+	},
+	{
+		// Legacy select rows and option groups, no longer rendered by Lucca Front, styled until v23
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5747.
+		objectPattern: [/\.(formerEmployee|archivedLegalUnits)Displayer(?![\w-])/, /\.lu-picker-content-option-group(?![\w-])/],
+		versionDeprecated: '22.2.0',
+		actions: `
+			* \`.formerEmployeeDisplayer\`, \`.archivedLegalUnitsDisplayer\` => option à case à cocher \`<lu-listbox-option checkbox>\` (\`.listboxOption.mod-checkbox\`)
+			* \`.lu-picker-content-option-group\` : sans remplacement, utiliser les groupes de \`lu-simple-select\` / \`lu-multi-select\`
+		`,
 	},
 	{
 		// SEE https://github.com/LuccaSA/lucca-front/pull/5770.
@@ -1264,11 +1307,11 @@ export default [
 		objectPattern: /\.label(-(icon))?(?![\w-])/,
 		versionDeprecated: '21.1.2',
 		actions: `
-			Remplacer par :
+			Remplacer, automatiquement avec \`ng g @lucca-front/ng:lu-label\`, par :
 
-			* [Chip](https://prisme.lucca.io/94310e217/p/3960bc-chip)
-			* [Tag](https://prisme.lucca.io/94310e217/p/6036ad-tag)
 			* [Numeric badge](https://prisme.lucca.io/94310e217/p/0548ef-numeric-badge)
+			* [Status badge](https://prisme.lucca.io/94310e217/p/425d98-statusbadge)
+			* [Tag](https://prisme.lucca.io/94310e217/p/6036ad-tag)
 		`,
 		urls: {
 			prisme: 'https://prisme.lucca.io/94310e217/p/640fae-label',
@@ -1315,6 +1358,12 @@ export default [
 		objectPattern: /\.notchBox(-(wrapper|badge))?(?![\w-])/,
 		versionDeprecated: '21.1.2',
 	},
+	{
+		name: 'Card',
+		objectPattern: /\.card(-(footer-right|action|content|footer|title))?(?![\w-])/,
+		versionDeprecated: '22.2.0',
+		actions: `Remplacer par le composant Card (\`<lu-card>\`, classe \`.card2\`) ; plusieurs cartes vont dans un \`<lu-card-wrapper>\` (\`.card2Wrapper\`).`,
+	},
 
 	// Catch-all, keep last
 	// ==============================================================================================
@@ -1332,5 +1381,14 @@ export default [
 		urls: {
 			schematics: 'https://github.com/LuccaSA/lucca-front/tree/master/packages/ng/schematics/class-prefix',
 		},
+	},
+	{
+		// Orchid palette, replaced by the reworked Grape palette
+		objectPattern: [/\.palette-orchid(?![\w-])/, /\.pr-u-colorTextOrchid(?![\w-])/],
+		versionDeprecated: '22.2.0',
+		actions: `
+			* \`.palette-orchid\` => \`.palette-grape\`
+			* \`.pr-u-colorTextOrchid\` => \`.pr-u-colorTextGrape\`
+		`,
 	},
 ];

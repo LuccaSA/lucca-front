@@ -17,6 +17,7 @@ import {
 	ɵinjectPointerNavigation,
 	ɵLuOptionComponent,
 	ɵLuOptionGroupPipe,
+	ɵLU_UNGROUPED_OPTIONS,
 } from '@lucca-front/ng/core-select';
 import { DialogComponent, DialogContentComponent, DialogHeaderComponent } from '@lucca-front/ng/dialog';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -31,7 +32,6 @@ import { LuIsOptionSelectedPipe } from './option-selected.pipe';
 @Component({
 	selector: 'lu-select-panel',
 	templateUrl: './panel.component.html',
-	styleUrl: './panel.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: {
 		class: 'selectPanel',
@@ -73,6 +73,7 @@ export class LuSelectPanelComponent<T> implements AfterViewInit, CoreSelectPanel
 
 	readonly dataSourceOptions = this.selectInput.dataSourceOptions;
 	readonly grouping = this.selectInput.groupingSignal;
+	protected readonly ungroupedOptions = ɵLU_UNGROUPED_OPTIONS;
 	treeGenerator = this.selectInput.treeGenerator;
 	readonly loading = this.selectInput.loading;
 	searchable = this.selectInput.searchable;

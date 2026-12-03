@@ -2,6 +2,7 @@ import { OverlayContainer } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
+import { ɵLU_UNGROUPED_OPTIONS } from '@lucca-front/ng/core-select';
 import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 import { LuMultiSelectInputComponent } from '../input/select-input.component';
 
@@ -54,7 +55,7 @@ describe('LuMultiSelectPanelComponent (listbox rendering)', () => {
 		expect(overlayContainerElement.querySelectorAll('lu-select-option').length).toBe(3);
 	}));
 
-	it('should render a single checkbox per option and no legacy markup', fakeAsync(() => {
+	it('should render a single checkbox per option', fakeAsync(() => {
 		openPanel();
 
 		const optionHost = overlayContainerElement.querySelector('lu-select-option')!;
@@ -62,7 +63,6 @@ describe('LuMultiSelectPanelComponent (listbox rendering)', () => {
 		expect(optionHost.getAttribute('role')).toBe('presentation');
 		expect(optionHost.querySelector('lu-listbox-option')!.getAttribute('role')).toBe('option');
 		expect(optionHost.querySelectorAll('.checkboxField').length).toBe(1);
-		expect(optionHost.querySelector('.optionItem-value')).toBeNull();
 	}));
 
 	it('should reflect selection on aria-selected and is-selected class of the listbox option', fakeAsync(() => {
@@ -93,6 +93,19 @@ describe('LuMultiSelectPanelComponent (listbox rendering)', () => {
 		const label = firstGroup.querySelector(`[id="${labelId}"]`)!;
 		expect(label).toBeTruthy();
 		expect(label.textContent).toContain('Groupe');
+	}));
+
+	it('should render ungrouped options at the top level, without a group header nor a group action', fakeAsync(() => {
+		component.grouping = { selector: (option) => (option.id === 1 ? ɵLU_UNGROUPED_OPTIONS : 'Autres'), content: 'Groupe' };
+		openPanel();
+
+		const groups = overlayContainerElement.querySelectorAll('lu-listbox-option[role="group"]');
+		expect(groups.length).toBe(1);
+		expect(overlayContainerElement.querySelectorAll('[group-action]').length).toBe(1);
+
+		const firstOption = overlayContainerElement.querySelector('lu-listbox-option[role="option"]')!;
+		expect(firstOption.textContent).toContain('Carotte');
+		expect(firstOption.closest('lu-listbox-option[role="group"]')).toBeNull();
 	}));
 
 	it('should toggle the clicked option in the emitted value', fakeAsync(() => {

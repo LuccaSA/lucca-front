@@ -1,6 +1,6 @@
 import { HttpClientModule } from '@angular/common/http';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { EMPTY_STATE_HX, EMPTY_STATE_HX_STYLE, EmptyStatePageComponent } from '@lucca-front/ng/empty-state';
+import { EMPTY_STATE_HEADING_LEVEL, EMPTY_STATE_HEADING_STYLE, EmptyStateDescriptionDirective, EmptyStatePageComponent } from '@lucca-front/ng/empty-state';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { CDN_URL } from '@lucca-front/ng/core';
 
@@ -9,21 +9,31 @@ export default {
 	component: EmptyStatePageComponent,
 	decorators: [
 		moduleMetadata({
-			imports: [EmptyStatePageComponent, ButtonComponent, HttpClientModule],
+			imports: [EmptyStatePageComponent, EmptyStateDescriptionDirective, ButtonComponent, HttpClientModule],
 		}),
 	],
 	render: (args) => {
-		const { heading, description, slotTop } = args;
-		const paramHx =
-			args['hx'] === 1
+		const { heading, slotTop, description } = args;
+		const richContent = args['richContent'];
+		const paramDescription = richContent
+			? ``
+			: `
+	description="${description}"`;
+		const projectedDescription = richContent ? `\n\t<p luEmptyStateDescription>You have <strong>no pending request</strong> yet. New requests will appear here.</p>` : ``;
+		const paramSlotTop = slotTop
+			? `
+	slotTop="${slotTop}"`
+			: ``;
+		const paramHeadingLevel =
+			args['headingLevel'] === 1
 				? ``
 				: `
-	hx="${args['hx']}"`;
-		const paramHxStyle =
-			args['hxStyle'] === 1
+	headingLevel="${args['headingLevel']}"`;
+		const paramHeadingStyle =
+			args['headingStyle'] === 1
 				? ``
 				: `
-	hxStyle="${args['hxStyle']}"`;
+	headingStyle="${args['headingStyle']}"`;
 		const paramContentBackgroundColor =
 			!args['contentBackgroundColor'] || args['contentBackgroundColor'] === 'var(--pr-t-elevation-surface-default)'
 				? ``
@@ -65,10 +75,8 @@ export default {
 `,
 			],
 			template: `<lu-empty-state-page
-	heading="${heading}"
-	slotTop="${slotTop}"
-	description="${description}"${paramIcon}${paramTopRightBackground}${paramTopRightForeground}${paramBottomLeftBackground}${paramBottomLeftForeground}${paramContentBackgroundColor}${paramHx}${paramHxStyle}
->
+	heading="${heading}"${paramDescription}${paramSlotTop}${paramIcon}${paramTopRightBackground}${paramTopRightForeground}${paramBottomLeftBackground}${paramBottomLeftForeground}${paramContentBackgroundColor}${paramHeadingLevel}${paramHeadingStyle}
+>${projectedDescription}
 	<button luButton type="button" palette="product">Button</button>
 	<button luButton="outlined" type="button">Button</button>
 </lu-empty-state-page>`,
@@ -181,34 +189,49 @@ export default {
 			description: 'Modifie la couleur de fond du contenu (variable CSS, couleur hexadécimale, etc.).',
 			table: { category: 'inputs', defaultValue: { summary: 'var(--pr-t-elevation-surface-default)' } },
 		},
-		hx: {
+		headingLevel: {
 			control: {
 				type: 'number',
-				min: EMPTY_STATE_HX.at(0),
-				max: EMPTY_STATE_HX.at(EMPTY_STATE_HX.length - 1),
+				min: EMPTY_STATE_HEADING_LEVEL.at(0),
+				max: EMPTY_STATE_HEADING_LEVEL.at(EMPTY_STATE_HEADING_LEVEL.length - 1),
 			},
 			description: 'Niveau de titre (sémantique).',
 			table: { category: 'inputs', defaultValue: { summary: '1' } },
 		},
-		hxStyle: {
+		headingStyle: {
 			control: {
 				type: 'number',
-				min: EMPTY_STATE_HX_STYLE.at(0),
-				max: EMPTY_STATE_HX_STYLE.at(EMPTY_STATE_HX_STYLE.length - 1),
+				min: EMPTY_STATE_HEADING_STYLE.at(0),
+				max: EMPTY_STATE_HEADING_STYLE.at(EMPTY_STATE_HEADING_STYLE.length - 1),
 			},
-			description: '[v21.2] Niveau du titre (style).',
+			description: 'Niveau du titre (style).',
 			table: { category: 'inputs', defaultValue: { summary: '1' } },
+		},
+		hx: {
+			control: false,
+			description: '[Déprécié] Utiliser <code>headingLevel</code>.',
+			table: { category: 'inputs (deprecated)' },
+		},
+		hxStyle: {
+			control: false,
+			description: '[Déprécié] Utiliser <code>headingStyle</code>.',
+			table: { category: 'inputs (deprecated)' },
 		},
 		heading: {
 			description: 'Titre du composant.',
 			table: { category: 'inputs' },
 		},
 		description: {
-			description: 'Description du composant. [PortalContent]',
+			if: { arg: 'richContent', truthy: false },
+			description: 'Texte affiché sous le titre. Contenu riche : directive <code>luEmptyStateDescription</code> (l’input prévaut).',
 			table: { category: 'inputs' },
 		},
+		richContent: {
+			description: 'Remplace l’input <code>description</code> par un contenu riche projeté avec la directive <code>luEmptyStateDescription</code>.',
+			table: { category: 'story' },
+		},
 		slotTop: {
-			description: 'Ajout d’un slot au dessus du titre. [PortalContent]',
+			description: 'Contenu affiché au-dessus du titre. Contenu riche : directive <code>luEmptyStateSlotTop</code> (l’input prévaut).',
 			table: { category: 'inputs' },
 		},
 		illustration: {
@@ -219,10 +242,10 @@ export default {
 	},
 } as Meta;
 
-export const Page: StoryObj<EmptyStatePageComponent> = {
+export const Page: StoryObj<EmptyStatePageComponent & { richContent: boolean }> = {
 	args: {
 		heading: 'Empty state page',
-		description: 'Description can be a string or a ng-template',
+		description: 'You have no pending request yet. New requests will appear here.',
 		slotTop: '',
 		icon: '',
 		topRightBackground: 'poplee/bubbles-top-right-01',
@@ -230,7 +253,8 @@ export const Page: StoryObj<EmptyStatePageComponent> = {
 		bottomLeftBackground: 'poplee/bubbles-bottom-left-01',
 		bottomLeftForeground: 'poplee/core-hr-01',
 		contentBackgroundColor: 'var(--pr-t-elevation-surface-default)',
-		hx: 1,
-		hxStyle: 1,
+		headingLevel: 1,
+		headingStyle: 1,
+		richContent: false,
 	},
 };

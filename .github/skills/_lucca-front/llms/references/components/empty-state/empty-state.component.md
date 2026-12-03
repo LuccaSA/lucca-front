@@ -36,7 +36,7 @@ import { TagComponent } from '@lucca-front/ng/tag';
 	[slotTop]="slotTop"
 	[illustration]="illustration"
 	[description]="description"
-	hx="1"
+	headingLevel="1"
 >
 	<button luButton type="button">Créer une campagne</button>
 </lu-empty-state-page>
@@ -61,14 +61,13 @@ import { TagComponent } from '@lucca-front/ng/tag';
 ```js
 import { HttpClientModule } from '@angular/common/http';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { EMPTY_STATE_HX, EMPTY_STATE_HX_STYLE, EmptyStatePageComponent } from '@lucca-front/ng/empty-state';
+import { EMPTY_STATE_HEADING_LEVEL, EMPTY_STATE_HEADING_STYLE, EmptyStateDescriptionDirective, EmptyStatePageComponent } from '@lucca-front/ng/empty-state';
 ```
 
 ```html
 <lu-empty-state-page
 	heading="Empty state page"
-	slotTop=""
-	description="Description can be a string or a ng-template"
+	description="You have no pending request yet. New requests will appear here."
 	topRightBackground="https://cdn.lucca.fr/lucca-front/assets/empty-states/poplee/bubbles-top-right-01.svg"
 	topRightForeground="https://cdn.lucca.fr/lucca-front/assets/empty-states/generic/coffee-01.svg"
 	bottomLeftBackground="https://cdn.lucca.fr/lucca-front/assets/empty-states/poplee/bubbles-bottom-left-01.svg"
@@ -85,15 +84,15 @@ import { EMPTY_STATE_HX, EMPTY_STATE_HX_STYLE, EmptyStatePageComponent } from '@
 import { HttpClientModule } from '@angular/common/http';
 import { BUBBLE_ILLUSTRATION } from '@lucca-front/ng/bubble-illustration';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { EMPTY_STATE_HX, EmptyStateSectionComponent } from '@lucca-front/ng/empty-state';
+import { EMPTY_STATE_HEADING_LEVEL, EmptyStateDescriptionDirective, EmptyStateSectionComponent } from '@lucca-front/ng/empty-state';
 ```
 
 ```html
 <lu-empty-state-section
 	illustration="rocket"
-	hx="3"
+	headingLevel="3"
 	heading="Empty state section"
-	description="Description can be a string or a ng-template"
+	description="You have no pending request yet. New requests will appear here."
 >
 	<button luButton type="button" palette="product">Button</button>
 	<button luButton="outlined" type="button">Button</button>

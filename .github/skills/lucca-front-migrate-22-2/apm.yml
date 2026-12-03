@@ -1,0 +1,7 @@
+name: lucca-front-migrate-22-2
+version: 1.1.0
+description: Migrates a project from Lucca Front 22.1.x to 22.2.x
+author: Prisme
+dependencies:
+  apm:
+    - LuccaSA/lucca-front/.github/skills/deprecated-components/textfield

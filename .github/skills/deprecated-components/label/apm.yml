@@ -1,0 +1,4 @@
+name: label
+version: 1.0.0
+description: Replaces the deprecated Lucca Front label with NumericBadge, StatusBadge or Tag
+author: Prisme
