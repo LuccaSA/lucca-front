@@ -35,7 +35,7 @@
     "start:scenarios": "ng serve scenarios",
     "test:eslint-plugin": "npm test -w @lucca-front/eslint-plugin",
     "jenkins-test": "vitest run --reporter=verbose",
-    "ci-test": "vitest run --reporter=verbose",
+    "ci-test": "vitest run --reporter=verbose && npm run test:eslint-plugin",
     "test": "vitest",
     "docs:llms": "node scripts/llms-skill/publish-skill.mjs storybook",
     "docs:llms-pack": "node scripts/llms-skill/publish-skill.mjs npm",
