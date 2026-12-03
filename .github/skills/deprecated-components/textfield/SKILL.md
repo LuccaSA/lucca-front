@@ -57,6 +57,7 @@ Selon ce qu’il contient :
 | le même input, relié à aucun formulaire | classes HTML `.form-field` + `.textField` | 3.C bis |
 | un `lu-simple-select`, `lu-multi-select` ou `lu-date-input` | `lu-form-field` autour du composant | 3.B |
 | un composant maison (`app-*`…) ou un `<select>` natif | classes HTML `.form-field` + `.formLabel` | 3.C |
+| un `lu-form-field` déjà en place (classe `.textfield` sur le `lu-form-field`, ou wrapper `.textfield` autour) | retirer le legacy | 3.B bis |
 | autre chose (`textarea`, `input[type=number]`, autre `type`, plusieurs contrôles) | — | ignoré |
 
 Puis vérifier les **cas ignorés** de l’Étape 4 : s’il y en a un, le champ entier est ignoré.
@@ -113,6 +114,38 @@ Appliquer ensuite les tables de correspondance (section 3.D).
 ```
 
 Le composant interne ne change pas. Largeur, taille, libellé et messages suivent la section 3.D.
+
+### 3.B bis — `lu-form-field` déjà en place → retirer le legacy
+
+Le champ a déjà été migré, mais l’ancienne classe est restée : sur le `lu-form-field` lui-même, ou sur un wrapper autour.
+
+```html
+<!-- avant -->
+<lu-form-field class="textfield mod-long pr-u-flexGrow1" label="Catégorie">
+	<lu-simple-select formControlName="category" [options]="categories" />
+</lu-form-field>
+
+<div class="textfield mod-block is-required">
+	<lu-form-field label="Départements">
+		<lu-multi-select formControlName="departments" />
+	</lu-form-field>
+</div>
+
+<!-- après -->
+<lu-form-field class="pr-u-flexGrow1" label="Catégorie">
+	<lu-simple-select formControlName="category" [options]="categories" />
+</lu-form-field>
+
+<lu-form-field label="Départements">
+	<lu-multi-select formControlName="departments" />
+</lu-form-field>
+```
+
+- Retirer `textfield` et ses mods (largeurs, `mod-block`, `mod-outlined`, `palette-neutral`, `is-required`) ; **ne pas** traduire la largeur en `width`.
+- Wrapper autour : le supprimer et reporter ses autres classes (utilitaires `pr-u-*`, classes maison) sur le `lu-form-field`. Un wrapper qui porte autre chose que des classes (attribut, directive, `@if`…) → ignoré.
+- Un autre mod legacy (`mod-inline`, `mod-compact`, `mod-material`…) → ignoré.
+
+⚠ Écart accepté : avec le CSS legacy chargé, `.textfield` limitait un `lu-simple-select` ou `lu-multi-select` à environ 12,5rem, quel que soit le mod. Sans la classe, le select prend toute la largeur du `lu-form-field`. `lu-date-input` garde sa largeur fixe.
 
 ### 3.C — Wrapper autour d’un composant maison ou d’un `<select>` natif → classes HTML
 
@@ -333,6 +366,7 @@ import { InlineMessageComponent } from '@lucca-front/ng/inline-message';
 3. Contrôle visuel des écrans touchés, en priorité :
    - les largeurs (écart de 1 à 3rem attendu) ;
    - les champs en erreur : le message et la bordure rouge apparaissent ensemble, au même moment qu’avant ;
+   - les selects d’un `lu-form-field` dont on a retiré `.textfield` (3.B bis) : ils passent en pleine largeur ;
    - les suffixes ;
    - les champs `hasClearer` / `type="password"` (le bouton du composant remplace l’ancien).
 
