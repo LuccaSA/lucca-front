@@ -6,9 +6,9 @@ Status: accepted
 
 **Context** — An avatar without a picture shows the user’s initials on a color derived from their name. Bold initials from size XS to L are not large text, so they need 4.5:1, and a user keeps the same color at every size. Generated colors with white initials met that ratio on few hues.
 
-**Decision** — The background comes from the decorative palettes, one per user, picked from their name, in shade 200. The initials are neutral 700 on every avatar.
+**Decision** — The background comes from the decorative palettes, one per user, picked from their name, in shade 200. The initials are neutral 800 on every avatar.
 
-- Neutral 700 on shade 200 meets 4.5:1 in every decorative palette.
+- Neutral 800 on shade 200 meets 4.5:1 in every decorative palette.
 - One text color for every avatar, with or without a palette: only the background carries the user’s color.
 - One shade per palette: a second one barely set users apart, and mixed two intensities in the same list.
 - Names one letter or one accent apart get palettes far apart in color. A hash of the name was not kept: it spreads every name at random, so these close names would share a color as often as any two users.
@@ -18,9 +18,10 @@ Status: accepted
 
 **Consequences** — The enhanced-contrast mode does not change these colors, which already meet 4.5:1. Two users can share a color: the color is decorative, the name identifies the user.
 
-**Rejected options** — Seven other ways to reach the ratio:
+**Rejected options** — Eight other ways to reach the ratio:
 
 - Shade 100: more discreet, but its pale colors set users apart less well than shade 200.
+- Initials in neutral 700: they also meet 4.5:1, but look dull on these backgrounds.
 - Initials in shade 800 of the background’s palette: a single text color was preferred.
 - Generated colors with a constant perceptual lightness (OKLCH): unlimited colors, but outside Prisme.
 - White or dark initials depending on the background: one rule for every avatar was preferred.
