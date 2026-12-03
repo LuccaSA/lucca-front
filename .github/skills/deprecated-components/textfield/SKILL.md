@@ -53,7 +53,8 @@ Selon ce qu’il contient :
 
 | Contenu du wrapper | Cible | Section |
 |---|---|---|
-| un `<input class="textfield-input">` de type `text`, `email`, `password` ou `url` (ou sans `type`) | `lu-form-field` + `lu-text-input` | 3.A |
+| un `<input class="textfield-input">` de type `text`, `email`, `password` ou `url` (ou sans `type`), relié à un formulaire | `lu-form-field` + `lu-text-input` | 3.A |
+| le même input, relié à aucun formulaire | classes HTML `.form-field` + `.textField` | 3.C bis |
 | un `lu-simple-select`, `lu-multi-select` ou `lu-date-input` | `lu-form-field` autour du composant | 3.B |
 | un composant maison (`app-*`…) ou un `<select>` natif | classes HTML `.form-field` + `.formLabel` | 3.C |
 | autre chose (`textarea`, `input[type=number]`, autre `type`, plusieurs contrôles) | — | ignoré |
@@ -77,11 +78,11 @@ Puis vérifier les **cas ignorés** de l’Étape 4 : s’il y en a un, le champ
 </lu-form-field>
 ```
 
-Attributs à reporter **tels quels** sur `lu-text-input` : `formControlName`, `[formControl]`, `[(ngModel)]` / `(ngModelChange)`, `placeholder`, `type`, `autocomplete`, `maxlength`, `minlength`, `required`, `disabled`.
+Attributs à reporter **tels quels** sur `lu-text-input` : `formControlName`, `[formControl]`, `[(ngModel)]` / `(ngModelChange)`, `[formField]` (signal forms), `placeholder`, `type`, `autocomplete`, `maxlength`, `minlength`, `required`, `disabled`.
 
 Sans attribut `autocomplete` sur l’ancien input, ne rien ajouter : `lu-text-input` met `autocomplete="off"` par défaut, et la perte des suggestions du navigateur est un écart accepté.
 
-Le contrôle doit être relié à un formulaire (`formControlName`, `[formControl]` ou `ngModel`) : sans lui, `lu-text-input` ne fonctionne pas → ignoré.
+Le contrôle doit être relié à un formulaire (`formControlName`, `[formControl]`, `ngModel` ou `[formField]`) : sans lui, `lu-text-input` ne fonctionne pas → section 3.C bis.
 
 Appliquer ensuite les tables de correspondance (section 3.D).
 
@@ -133,6 +134,36 @@ Conditions, **toutes** obligatoires :
 - Le libellé passe **avant** le contrôle (l’ancien wrapper le remettait en premier en CSS).
 - Largeur : `mod-widthXX` sur `.form-field`, avec la même table qu’en 3.D.
 - Un `<select class="textfield-input">` **garde** sa classe `.textfield-input` : Prisme n’a pas de style pour un `<select>` natif. La migration est **partielle** et doit être signalée comme telle dans le rapport.
+
+### 3.C bis — Champ texte sans formulaire → classes HTML
+
+Un `<input class="textfield-input">` de type `text`, `email`, `password` ou `url` (ou sans `type`) qui n’est relié à **aucun** formulaire (pas de `formControlName`, `[formControl]`, `ngModel` ni `[formField]`) : souvent une maquette ou un champ purement statique. `lu-text-input` ne fonctionne pas sans formulaire, et en ajouter un toucherait à la logique : on passe donc par les classes HTML du champ texte.
+
+Mêmes conditions qu’en 3.C, **toutes** obligatoires (seule une largeur ou `mod-block` sur le wrapper, en plus des classes sans effet de 3.D ; pas de surcharge CSS ; pas de test). En particulier, `mod-search`, `mod-clearable`, `mod-password` et un suffixe → ignoré.
+
+```html
+<!-- avant -->
+<label class="textfield palette-neutral mod-outlined mod-short">
+	<input class="textfield-input" type="text" placeholder="Extension" />
+	<span class="textfield-label">Extension</span>
+</label>
+
+<!-- après -->
+<label class="form-field mod-width20">
+	<span class="formLabel">Extension</span>
+	<span class="textField">
+		<span class="textField-input">
+			<input class="textField-input-value" type="text" placeholder="Extension" />
+		</span>
+	</span>
+</label>
+```
+
+- **Garder la même balise** et les mêmes règles de libellé qu’en 3.C (`<span class="formLabel">`, placé avant le champ). Sans `.textfield-label`, ne pas créer de `.formLabel`.
+- Envelopper l’input dans `<span class="textField"><span class="textField-input">…</span></span>` : des `<span>`, pas les `<div>` de la documentation, car un `<div>` est interdit dans un `<label>`. Le rendu est identique.
+- Sur l’input, remplacer **seulement** la classe `textfield-input` par `textField-input-value`, et retirer un éventuel `is-disabled` (l’état vient de l’attribut `disabled`). Tous les autres attributs restent tels quels (`placeholder`, `disabled`, `aria-required`…). Les cas ignorés de l’Étape 4 s’appliquent aussi (événements DOM, `readonly`, `name`, `id`…).
+- Un `.textfield-label.pr-u-mask` devient `<span class="formLabel pr-u-mask">`.
+- Largeur, astérisque et messages : comme en 3.C.
 
 ### 3.D — Tables de correspondance
 
@@ -194,8 +225,8 @@ Pour `mod-noLabel` : le champ reste sans libellé accessible, comme avant. Ce n�
 
 | Ancien | Nouveau |
 |---|---|
-| attribut `required` sur l’input (avec `formControlName`, `[formControl]` ou `ngModel`) | garder `required` sur le contrôle ; retirer `is-required` |
-| `Validators.required` trouvé dans le TS **pour ce contrôle** | rien à ajouter ; retirer `is-required` |
+| attribut `required` sur l’input (avec `formControlName`, `[formControl]`, `ngModel` ou `[formField]`) | garder `required` sur le contrôle ; retirer `is-required` |
+| `Validators.required` (ou `required(…)` dans le schéma des signal forms) trouvé dans le TS **pour ce contrôle** | rien à ajouter ; retirer `is-required` |
 | aucun validateur trouvé (classe conditionnelle, `addValidators` à l’exécution, validation serveur…) | **ignoré** |
 
 En 3.C (classes HTML), l’astérisque s’écrit `<sup class="formLabel-required" aria-hidden="true">*</sup>` dans le `.formLabel`.
@@ -237,7 +268,7 @@ Laisser le code tel quel et l’inscrire au rapport si l’un de ces points est 
 
 **Contrôle**
 - `input[type=number]`, ou un autre `type` que `text`, `email`, `password`, `url`
-- input sans `formControlName`, `[formControl]` ni `ngModel`
+- input sans `formControlName`, `[formControl]`, `ngModel` ni `[formField]`, qui ne remplit pas les conditions de 3.C bis
 - `readonly`, `name`, `id` (`lu-form-field` régénère l’`id`), `inputmode`
 - événements DOM sur l’input (`(blur)`, `(focus)`, `(keyup)`, `(input)`…), référence de template (`#input`) ou directive d’attribut maison sur l’input
 - plusieurs contrôles dans le même wrapper
@@ -272,6 +303,17 @@ import { TextInputComponent } from '@lucca-front/ng/forms';
 import { InlineMessageComponent } from '@lucca-front/ng/inline-message';
 ```
 
+**Styles des classes HTML (3.C et 3.C bis)** : le CSS de `.form-field`, `.formLabel` et `.textField` n’est embarqué que par le composant `lu-form-field`. Sur un écran qui n’en affiche aucun, ces classes restent sans style, sauf si le projet charge ce CSS globalement. Vérifier les styles globaux du projet (`styles.scss`, ou le fichier déclaré dans `styles` d’`angular.json`) :
+
+- s’ils importent `@lucca-front/scss/src/main-all` ou `@lucca-front/scss/src/components` : rien à faire ;
+- sinon, y ajouter une seule fois, selon ce qui est utilisé :
+
+```scss
+@use '@lucca-front/scss/src/components/form'; // .form-field (3.C, 3.C bis)
+@use '@lucca-front/scss/src/components/formLabel'; // .formLabel (3.C, 3.C bis, .textfield-label seul)
+@use '@lucca-front/scss/src/components/textField'; // .textField (3.C bis)
+```
+
 ## Étape 6 — Vérification
 
 1. Build Angular du projet, puis lint.
@@ -286,6 +328,6 @@ import { InlineMessageComponent } from '@lucca-front/ng/inline-message';
 
 Terminer par un rapport en trois sections :
 
-1. **Migrés** — fichier, nombre de champs, cible (`lu-text-input`, `lu-form-field` autour d’un composant, `lu-inline-message`, `.formLabel`).
+1. **Migrés** — fichier, nombre de champs, cible (`lu-text-input`, `lu-form-field` autour d’un composant, classes `.form-field` / `.textField`, `lu-inline-message`, `.formLabel`).
 2. **Migrés partiellement** — wrappers passés en `.form-field` dont le contrôle garde `.textfield-input` (`<select>` natif) : fichier et ligne.
 3. **Ignorés** — fichier, ligne, raison (reprendre le libellé de l’Étape 4). Regrouper par raison quand elles sont nombreuses.
