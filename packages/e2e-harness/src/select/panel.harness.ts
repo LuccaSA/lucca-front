@@ -21,9 +21,35 @@ export class LuSelectPanelHarness extends LuHarness {
 		super(host);
 	}
 
-	/** Waits for the panel to be rendered and visible. */
+	/**
+	 * Waits for the panel to be rendered, visible and settled.
+	 *
+	 * Settled, because the select keeps moving it for a few frames after it shows: its opening
+	 * animation scales it, and once that is over, the select scrolls its highlighted option into
+	 * view. A scroll made before that, by `scrollToEnd()` or by the test, would be undone.
+	 */
 	async waitForOpen(): Promise<void> {
-		await this.#listbox().waitFor({ state: 'visible' });
+		const listbox = this.#listbox();
+		await listbox.waitFor({ state: 'visible' });
+		await listbox.evaluate(async (element) => {
+			const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+			// The way the select itself tells its opening animation is over: the panel's box on screen,
+			// scale included, no longer changes from one frame to the next. Its geometry, not its
+			// animations, since a loading panel runs skeleton animations that never end.
+			let last = '';
+			for (let frame = 0; frame < 120; frame++) {
+				const { top, left, width, height } = element.getBoundingClientRect();
+				const box = `${top},${left},${width},${height}`;
+				if (box === last) {
+					break;
+				}
+				last = box;
+				await nextFrame();
+			}
+			// The frames the select takes to bring its highlighted option into view, once settled.
+			await nextFrame();
+			await nextFrame();
+		});
 	}
 
 	/** Waits for the panel to leave the DOM, which closing a select overlay does. */
