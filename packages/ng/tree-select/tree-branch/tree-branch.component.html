@@ -10,6 +10,7 @@
 	[expanded]="isExpanded()"
 	(expandedChange)="reportExpanded($event)"
 	[isHidden]="hiddenByCollapse()"
+	[disabled]="inertWhileSearching()"
 	[treeitemPosition]="treeitemPosition()"
 	[treeitemSetSize]="treeitemSetSize()"
 	(selected)="toggle(branch())"
@@ -20,7 +21,7 @@
 >
 	@if (displayChildren()) {
 		<ng-container treeitem>
-			@for (child of branch().children; track $index) {
+			@for (child of branch().children; track optionKey()(child.node)) {
 				<lu-tree-branch
 					[branch]="child"
 					[treeitemPosition]="$index + 1"

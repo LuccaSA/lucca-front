@@ -102,7 +102,7 @@ Status: accepted
 
 ## 2026-11-24 — A rule is broken into the rows the branch shows, and nothing more
 
-Status: accepted
+Status: accepted, superseded for searches by 2026-12-03
 
 **Context** — A branch knows the children it displays: those loaded, and, during a search, those the clue matched. Two moments ask for more than that. Breaking a rule — the legal unit leaves, its establishments take its place — can only give back the establishments it has in hand: a rule covering Paris and Marseille, broken while a search shows Paris alone, gives back nothing and Marseille is dropped. Selecting a legal unit as a rule absorbs the establishments already picked under it the same way, so one preselected under a branch never unfolded stays in the value next to the rule that covers it.
 
@@ -111,3 +111,15 @@ Status: accepted
 **Consequences** — Breaking a rule from a search is lossy as soon as the clue hides part of what the rule covered, and a rule can be published alongside an establishment it already covers, which reappears on its own when the rule is removed. Both are limits of a tree whose branches are loaded on demand, not of the swap itself: the complete membership is only knowable by asking the API for every establishment of the legal unit at the moment the selection changes.
 
 **Revisit if** — The swap is worth making asynchronous: `TreeNode` would carry the rule's complete membership, filled by a generator that fetches it for the legal units a search surfaces as selected, and the branch would read it instead of its displayed children.
+
+## 2026-12-03 — A covered row cannot be unchecked while a clue is typed
+
+Status: accepted
+
+**Context** — Review of the 2026-11-24 entry: breaking a rule from a search silently drops the establishments the clue hides, and a scope field that loses values without showing them is not an acceptable limit, even for one cycle.
+
+**Decision** — While a clue is typed, a row covered by a rule is disabled: it still reads as checked, but neither a click nor the keyboard can uncheck it. Clearing the search makes it actionable again, and the rule is then broken over every row the branch holds.
+
+**Consequences** — Undoing a rule one establishment at a time is only possible outside a search, which keeps the 2026-11-05 decision whole there. The other half of the 2026-11-24 entry stands: selecting a rule only absorbs the establishments the branch holds, which is redundant rather than lossy. Any tree whose parent stands for its children gets the same behaviour, since the guard lives in the branch.
+
+**Revisit if** — The complete membership of a rule becomes available, as described in the 2026-11-24 entry: the guard can then go.

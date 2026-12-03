@@ -309,6 +309,28 @@ describe(LuCoreSelectLegalUnitEstablishmentDirective.name, () => {
 		expect(optionKeys()).toEqual(['legalUnit:le-1', 'establishment:be-10', 'legalUnit:le-2']);
 	}));
 
+	it('should turn a legal unit into a leaf once it turns out to hold no establishment', fakeAsync(() => {
+		openPanel();
+		flushLegalEntities();
+
+		const expandable = () =>
+			host
+				.directive()
+				.generateTrees([...host.multiSelect().dataSourceOptions()])
+				.map((tree) => tree.expandable);
+
+		// Nothing is known before unfolding, so every legal unit may hold something
+		expect(expandable()).toEqual([true, true]);
+
+		expandLegalUnit('le-1', 'Lucca SAS');
+		httpTestingController.expectOne((candidate) => candidate.url === establishmentsUrl).flush(collection([]));
+		tick();
+		fixture.detectChanges();
+
+		// A chevron and aria-expanded="true" over nothing would announce children that are not there
+		expect(expandable()).toEqual([false, true]);
+	}));
+
 	it('should keep a legal unit unfolded when the panel is closed and opened again', fakeAsync(() => {
 		openPanel();
 		flushLegalEntities();

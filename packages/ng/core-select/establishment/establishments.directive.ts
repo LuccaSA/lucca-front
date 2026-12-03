@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
-import { Directive, Injector, OnInit, computed, forwardRef, inject, input, signal } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { luBooleanAttribute, luNullableNumberAttribute, ɵeffectWithDeps } from '@lucca-front/ng/core';
-import { CORE_SELECT_API_TOTAL_COUNT_PROVIDER, CoreSelectApiTotalCountProvider, LuOptionGrouping, applySearchDelimiter, luAccumulatePages, ɵLU_UNGROUPED_OPTIONS } from '@lucca-front/ng/core-select';
+import { DestroyRef, Directive, OnInit, computed, forwardRef, inject, input, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { luBooleanAttribute, luNullableNumberAttribute } from '@lucca-front/ng/core';
+import { CORE_SELECT_API_TOTAL_COUNT_PROVIDER, CoreSelectApiTotalCountProvider, applySearchDelimiter, ɵLU_UNGROUPED_OPTIONS } from '@lucca-front/ng/core-select';
 import { ALuCoreSelectApiDirective } from '@lucca-front/ng/core-select/api';
-import { Observable, catchError, combineLatest, debounceTime, map, of, shareReplay, switchMap, tap } from 'rxjs';
+import { Observable, catchError, combineLatest, debounceTime, filter, map, of, shareReplay, switchMap, tap } from 'rxjs';
 import { LuEstablishmentGroupingComponent } from './establishment-grouping.component';
 import { EstablishmentGroupingService } from './establishment-grouping.service';
 import { LuEstablishmentOptionComponent } from './establishment-option.component';
@@ -28,7 +28,7 @@ export class LuCoreSelectEstablishmentsDirective<T extends LuCoreSelectEstablish
 	implements OnInit, CoreSelectApiTotalCountProvider
 {
 	#groupingService = inject(EstablishmentGroupingService);
-	#injector = inject(Injector);
+	#destroyRef = inject(DestroyRef);
 
 	protected httpClient = inject(HttpClient);
 	public readonly currentEstablishmentId = inject(LU_CORE_SELECT_CURRENT_ESTABLISHMENT_ID, { optional: true });
@@ -47,23 +47,7 @@ export class LuCoreSelectEstablishmentsDirective<T extends LuCoreSelectEstablish
 	 */
 	readonly displayMyEstablishmentOption = input(false, { transform: luBooleanAttribute });
 
-	/**
-	 * Scopes the list to a single legal unit, server side. The establishments of the other legal
-	 * units are then neither listed nor reachable through a search, so a selection cannot mix two
-	 * legal units — the constraint is imposed rather than assumed. Grouping is dropped along with
-	 * it: a header repeating the one legal unit every option belongs to says nothing.
-	 */
-	readonly legalUnitId = input(null, { transform: luNullableNumberAttribute });
-
 	protected readonly clue = toSignal(this.clue$);
-
-	readonly #useGrouping = toSignal(this.#groupingService.useGrouping$, { initialValue: false });
-
-	// Built once, so the effect below can tell the grouping it installed from one a consumer set.
-	readonly #grouping: LuOptionGrouping<T, unknown> = {
-		selector: (option) => (this.isMyEstablishmentOption(option) ? ɵLU_UNGROUPED_OPTIONS : option.legalUnitId),
-		content: LuEstablishmentGroupingComponent,
-	};
 
 	/**
 	 * Id of the establishment currently displayed as "My establishment", set along with the options page that displays it.
@@ -81,18 +65,12 @@ export class LuCoreSelectEstablishmentsDirective<T extends LuCoreSelectEstablish
 	}
 
 	protected initGrouping() {
-		ɵeffectWithDeps(
-			[this.#useGrouping, this.legalUnitId],
-			(useGrouping, legalUnitId) => {
-				if (useGrouping && legalUnitId === null) {
-					this.select.groupingSignal.set(this.#grouping);
-				} else if (this.select.groupingSignal() === this.#grouping) {
-					// Only ever clears the grouping it installed, never one the consumer declared.
-					this.select.groupingSignal.set(undefined);
-				}
-			},
-			{ injector: this.#injector },
-		);
+		this.#groupingService.useGrouping$.pipe(filter(Boolean), takeUntilDestroyed(this.#destroyRef)).subscribe(() => {
+			this.select.groupingSignal.set({
+				selector: (option) => (this.isMyEstablishmentOption(option) ? ɵLU_UNGROUPED_OPTIONS : option.legalUnitId),
+				content: LuEstablishmentGroupingComponent,
+			});
+		});
 	}
 
 	/**
@@ -103,10 +81,8 @@ export class LuCoreSelectEstablishmentsDirective<T extends LuCoreSelectEstablish
 		const operationIds = this.operationIds();
 		const uniqueOperationIds = this.uniqueOperationIds();
 		const appInstanceId = this.appInstanceId();
-		const legalUnitId = this.legalUnitId();
 		return {
 			...this.filters(),
-			...(legalUnitId === null ? {} : { legalUnitId }),
 			...(operationIds ? { operations: operationIds.join(',') } : {}),
 			...(uniqueOperationIds ? { uniqueOperations: uniqueOperationIds.join(',') } : {}),
 			...(appInstanceId ? { appInstanceId } : {}),
@@ -201,28 +177,17 @@ export class LuCoreSelectEstablishmentsDirective<T extends LuCoreSelectEstablish
 	 * legal unit instead, page by page, so "select all" covers the options that are not rendered yet.
 	 * Groups are only displayed when the clue is empty, hence the clue-less params.
 	 */
-	protected override getGroupOptions = (legalUnitId: unknown): Observable<T[]> => this.#getAllLegalUnitOptions(legalUnitId as number, 0);
+	protected override getGroupOptions = (legalUnitId: unknown): Observable<T[]> => this.#getLegalUnitOptions(legalUnitId as number, 0);
 
-	/**
-	 * One page of the establishments of a single legal unit, sorted by name. Public so a select
-	 * listing legal units and their establishments together can fetch a branch when it unfolds,
-	 * rather than pulling every page the way the group select-all has to. `isLastPage` is reported
-	 * because the page size is not part of the public surface.
-	 *
-	 * A custom `url` may ignore `legalUnitId`, so the page is filtered here too — but whether another
-	 * one follows is read from the raw length, which is what the server actually paged.
-	 */
-	public getLegalUnitOptionsPage(legalUnitId: number, page: number): Observable<{ items: T[]; isLastPage: boolean }> {
-		return this.getOptions({ ...this.#restrictionParams(), legalUnitId, sort: 'name' }, page).pipe(
-			map((options) => ({
-				items: options.filter((option) => option.legalUnitId === legalUnitId),
-				isLastPage: options.length < this.pageSize,
-			})),
+	#getLegalUnitOptions(legalUnitId: number, page: number): Observable<T[]> {
+		const params = { ...this.#restrictionParams(), legalUnitId, sort: 'name' };
+		return this.getOptions(params, page).pipe(
+			switchMap((options) => {
+				// A custom `url` may ignore `legalUnitId`: keep this legal unit only, but page on the raw size
+				const legalUnitOptions = options.filter((option) => option.legalUnitId === legalUnitId);
+				return options.length < this.pageSize ? of(legalUnitOptions) : this.#getLegalUnitOptions(legalUnitId, page + 1).pipe(map((nextOptions) => [...legalUnitOptions, ...nextOptions]));
+			}),
 		);
-	}
-
-	#getAllLegalUnitOptions(legalUnitId: number, page: number): Observable<T[]> {
-		return luAccumulatePages((nextPage) => this.getLegalUnitOptionsPage(legalUnitId, nextPage), page);
 	}
 
 	protected override getOptions(params: Record<string, string | number | boolean> | null, page: number): Observable<T[]> {
@@ -253,13 +218,12 @@ export class LuCoreSelectEstablishmentsDirective<T extends LuCoreSelectEstablish
 	});
 	protected override readonly params$: Observable<Record<string, string | number | boolean>> = toObservable(this.paramsSignal);
 
-	public override readonly totalCount$ = toObservable(computed(() => ({ url: this.url(), filters: this.filters(), legalUnitId: this.legalUnitId() }))).pipe(
+	public override readonly totalCount$ = toObservable(computed(() => ({ url: this.url(), filters: this.filters() }))).pipe(
 		debounceTime(250),
-		switchMap(({ url, filters, legalUnitId }) =>
+		switchMap(({ url, filters }) =>
 			this.httpClient.get<{ count: number }>(url, {
 				params: {
 					...filters,
-					...(legalUnitId === null ? {} : { legalUnitId }),
 					['fields.root']: 'count',
 				},
 			}),
