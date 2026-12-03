@@ -78,7 +78,18 @@ Puis vérifier les **cas ignorés** de l’Étape 4 : s’il y en a un, le champ
 </lu-form-field>
 ```
 
-Attributs à reporter **tels quels** sur `lu-text-input` : `formControlName`, `[formControl]`, `[(ngModel)]` / `(ngModelChange)`, `[formField]` (signal forms), `placeholder`, `type`, `autocomplete`, `maxlength`, `minlength`, `required`, `disabled`.
+Attributs à reporter **tels quels** sur `lu-text-input` : `formControlName`, `[formControl]`, `[(ngModel)]` / `(ngModelChange)`, `[formField]` (signal forms), `name`, `placeholder`, `type`, `autocomplete`, `maxlength`, `minlength`, `required`, `disabled`.
+
+`name` reste sur `lu-text-input` : avec `ngModel` dans un `<form>`, c’est lui qui enregistre le contrôle. L’`<input>` interne n’a plus d’attribut `name` : écart accepté (seuls l’envoi natif du formulaire et l’autocomplétion du navigateur s’en servent).
+
+`id` : `lu-form-field` remplace toujours l’id de l’input par un id généré, il ne peut donc pas être conservé. Le **supprimer** s’il n’est référencé nulle part, après avoir cherché sa valeur dans :
+
+- les templates (`for="…"`, `aria-labelledby`, `aria-describedby`, `aria-controls`, `href="#…"`) ;
+- le CSS / SCSS (`#…`) ;
+- le TypeScript (`getElementById`, `querySelector('#…')`, `By.css('#…')`) ;
+- les tests unitaires et e2e.
+
+Un `id` dynamique (`[id]`, `[attr.id]`) ou référencé → ignoré.
 
 Sans attribut `autocomplete` sur l’ancien input, ne rien ajouter : `lu-text-input` met `autocomplete="off"` par défaut, et la perte des suggestions du navigateur est un écart accepté.
 
@@ -161,7 +172,7 @@ Mêmes conditions qu’en 3.C, **toutes** obligatoires (seule une largeur ou `mo
 
 - **Garder la même balise** et les mêmes règles de libellé qu’en 3.C (`<span class="formLabel">`, placé avant le champ). Sans `.textfield-label`, ne pas créer de `.formLabel`.
 - Envelopper l’input dans `<span class="textField"><span class="textField-input">…</span></span>` : des `<span>`, pas les `<div>` de la documentation, car un `<div>` est interdit dans un `<label>`. Le rendu est identique.
-- Sur l’input, remplacer **seulement** la classe `textfield-input` par `textField-input-value`, et retirer un éventuel `is-disabled` (l’état vient de l’attribut `disabled`). Tous les autres attributs restent tels quels (`placeholder`, `disabled`, `aria-required`…). Les cas ignorés de l’Étape 4 s’appliquent aussi (événements DOM, `readonly`, `name`, `id`…).
+- Sur l’input, remplacer **seulement** la classe `textfield-input` par `textField-input-value`, et retirer un éventuel `is-disabled` (l’état vient de l’attribut `disabled`). Tous les autres attributs restent tels quels (`placeholder`, `disabled`, `aria-required`…). L’input natif étant conservé, `id` et `name` restent dessus tels quels. Les autres cas ignorés de l’Étape 4 s’appliquent (événements DOM, `readonly`, `inputmode`…).
 - Un `.textfield-label.pr-u-mask` devient `<span class="formLabel pr-u-mask">`.
 - Largeur, astérisque et messages : comme en 3.C.
 
@@ -269,7 +280,8 @@ Laisser le code tel quel et l’inscrire au rapport si l’un de ces points est 
 **Contrôle**
 - `input[type=number]`, ou un autre `type` que `text`, `email`, `password`, `url`
 - input sans `formControlName`, `[formControl]`, `ngModel` ni `[formField]`, qui ne remplit pas les conditions de 3.C bis
-- `readonly`, `name`, `id` (`lu-form-field` régénère l’`id`), `inputmode`
+- `readonly`, `inputmode` (non pris en charge par `lu-text-input`)
+- `id` dynamique ou référencé ailleurs (voir 3.A)
 - événements DOM sur l’input (`(blur)`, `(focus)`, `(keyup)`, `(input)`…), référence de template (`#input`) ou directive d’attribut maison sur l’input
 - plusieurs contrôles dans le même wrapper
 
