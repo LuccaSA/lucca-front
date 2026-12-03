@@ -1,6 +1,6 @@
 ---
 name: lucca-front-migrate-22-2
-description: "Skill de migration vers Lucca Front 22.2. Charge ce skill pour migrer un projet consommateur de @lucca-front/ng 22.1.x vers 22.2.x. Déroule la migration étape par étape : chaque étape analyse le projet, résume ce qu'elle prévoit de modifier et demande l'accord avant d'appliquer. Couvre : les schematics text-size, lu-label et menu. Use when migrating a project to lucca-front 22.2."
+description: "Skill de migration vers Lucca Front 22.2. Charge ce skill pour migrer un projet consommateur de @lucca-front/ng 22.1.x vers 22.2.x. Déroule la migration étape par étape : chaque étape analyse le projet, résume ce qu'elle prévoit de modifier et demande l'accord avant d'appliquer. Couvre : les schematics text-size, lu-label et menu, et l'ancien textfield (skill textfield). Use when migrating a project to lucca-front 22.2."
 ---
 
 # lucca-front-migrate-22-2
@@ -9,7 +9,7 @@ Ce skill guide la migration d'un projet **consommateur** de `@lucca-front/ng` de
 
 **Ce skill s'exécute dans le dépôt du projet consommateur**, pas dans `lucca-front` (voir « Installation » plus bas).
 
-La 22.2 ne casse rien : toutes les étapes sont **facultatives**. Elles lancent les migrations de dette proposées par la version, à partir de leurs schematics.
+La 22.2 ne casse rien : toutes les étapes sont **facultatives**. Elles lancent les migrations de dette proposées par la version, à partir de leurs schematics ou, pour le textfield, du skill `textfield` installé avec celui-ci.
 
 Utiliser `TodoWrite` pour suivre les étapes : chaque étape devient une tâche, marquée `completed` une fois appliquée, refusée ou sautée.
 
@@ -72,6 +72,7 @@ Avant toute vérification, annoncer en deux ou trois phrases comment la migratio
    | Taille de texte | `\b(pr-)?u-text(XS\|S\|M\|L\|XL\|XXL\|XXXL)\b` dans les `.ts`, `.html`, `.scss`, `.css` |
    | Label | `class="… label …"` dans les `.html` et les `.ts` |
    | Menu | `menu-list`, `menu-link`, `menu-containerOption(n)al`, `mod-withMenu` dans les `.ts`, `.html`, `.scss` |
+   | Textfield | `\btextfield(-label\|-messages)?\b` dans les attributs `class` des `.html` et des `.ts` |
 
 5. **Annoncer le plan** : la liste des étapes qui seront proposées, dans l'ordre, puis celles qui n'ont rien à migrer, en une ligne. Exemple : « 2 étapes à te proposer : classes utilitaires de taille de texte, composant Menu. Rien à migrer pour : composant Label. » Le compteur des étapes (`Étape 1/2`…) ne compte que les étapes proposées. Si le dry-run d'une étape annoncée ne trouve finalement rien (motif présent, mais hors du périmètre du schematic), le dire en une ligne et passer à la suivante, sans renuméroter.
 
@@ -84,6 +85,7 @@ Avant toute vérification, annoncer en deux ou trois phrases comment la migratio
 | 1 | Schematic `text-size` (#5733) | Classes utilitaires CSS de taille de texte | Migration de dette | Identique | Facultatif |
 | 2 | Schematic `lu-label` (#5731) | Composant CSS Label | Migration de dette | Modifié | Facultatif |
 | 3 | Schematic `menu` (#5725) | Composant CSS Menu | Migration de dette | Identique (renommage de classes) | Facultatif |
+| 4 | Skill `textfield` (#5816) | Composant CSS Textfield | Migration de dette | Identique ou proche (écarts validés) | Facultatif |
 
 ### Étape 1 — Schematic `text-size`
 
@@ -177,6 +179,30 @@ Une classe `.menu` est générique : le schematic ne la renomme que s'il est sû
 
 1. Lancer `npx ng g @lucca-front/ng:menu`.
 2. Reporter chaque ligne de l'avertissement dans les cas non traités : à vérifier, puis à migrer à la main vers `.horizontalNavigation` s'il s'agit bien du Menu Lucca Front.
+
+### Étape 4 — Skill `textfield`
+
+**En bref** : remplace l'ancien textfield, écrit en HTML avec la classe CSS `.textfield`, par `lu-form-field` et `lu-text-input` (ou les classes `.form-field` / `.formLabel`), seulement là où l'apparence reste la même ou change très peu.
+
+L'ancien textfield (`.textfield`, `.textfield-label`, `.textfield-messages`…) est déprécié. Il fonctionne toujours en 22.x. Aucun schematic ne le couvre : les règles sont celles du skill `textfield`, installé avec ce skill (dépendance de son `apm.yml`). Le skill `textfield` ne modifie un champ que si tous ses éléments ont un équivalent sans casse ou avec un écart validé ; tous les autres champs restent tels quels.
+
+**Analyser**
+
+1. Vérifier que le skill `textfield` est disponible. Sinon, sauter l'étape et citer le skill dans les pistes du rapport final, avec son chemin d'installation `LuccaSA/lucca-front/.github/skills/deprecated-components/textfield`.
+2. Appliquer les Étapes 1, 2 et 4 du skill `textfield` (inventaire, classement de chaque wrapper, cas ignorés), sans rien modifier.
+
+**Résumer**
+
+- Le tableau : une ligne par cible, avec le nombre de champs : `lu-form-field` + `lu-text-input`, `lu-form-field` autour d'un composant Lucca Front, classes `.form-field` / `.formLabel` (dont migrations partielles), `.textfield-label` → `.formLabel`.
+- Le nombre de fichiers modifiés, et le nombre de champs laissés en l'état.
+- ⚠ Écarts acceptés : largeurs arrondies au palier le plus proche (1 à 3rem), icône sur les messages d'erreur, plus de suggestions du navigateur sur les champs sans `autocomplete`.
+- Aperçu : un exemple réel de champ texte, et un exemple de wrapper autour d'un composant s'il y en a un.
+
+**Appliquer**
+
+1. Appliquer les Étapes 3 et 5 du skill `textfield`, sans relecture au cas par cas.
+2. Ses champs ignorés vont dans les cas laissés en l'état, regroupés par raison (libellés de son Étape 4) ; ses migrations partielles y sont signalées à part.
+3. Écrans à contrôler : ceux des champs migrés, en priorité les largeurs, les champs en erreur et les suffixes.
 
 ---
 
