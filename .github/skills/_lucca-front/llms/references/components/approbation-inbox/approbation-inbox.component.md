@@ -217,7 +217,7 @@ import {
 	<header class="approbationInbox-detail-header">
 		<div class="approbationInbox-detail-header-illustration">
 			<div class="avatar mod-M">
-				<div class="avatar-picture palette-watermelon">
+				<div class="avatar-picture palette-pineapple">
 					<span translate="no" class="avatar-picture-initials">VV</span>
 				</div>
 			</div>
@@ -336,7 +336,7 @@ import {
 	<header class="approbationInbox-detail-header">
 		<div class="approbationInbox-detail-header-illustration">
 			<div class="avatar mod-M">
-				<div class="avatar-picture palette-watermelon">
+				<div class="avatar-picture palette-pineapple">
 					<span translate="no" class="avatar-picture-initials">VV</span>
 				</div>
 			</div>
@@ -761,7 +761,7 @@ import {
 				<div class="approbationInbox-list-content-items-item-content-info mod-center">
 					<div class="approbationInbox-list-content-items-item-content-info-visual">
 						<div class="avatar mod-M">
-							<div class="avatar-picture palette-watermelon">
+							<div class="avatar-picture palette-pineapple">
 								<span translate="no" class="avatar-picture-initials">VV</span>
 							</div>
 						</div>
@@ -844,7 +844,7 @@ import {
 				<div class="approbationInbox-list-content-items-item-content-info">
 					<div class="approbationInbox-list-content-items-item-content-info-visual">
 						<div class="avatar mod-M">
-							<div class="avatar-picture palette-watermelon">
+							<div class="avatar-picture palette-pineapple">
 								<span translate="no" class="avatar-picture-initials">VV</span>
 							</div>
 						</div>

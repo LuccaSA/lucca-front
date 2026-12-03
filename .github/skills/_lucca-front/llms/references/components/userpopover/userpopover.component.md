@@ -80,7 +80,7 @@ import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
 <section class="lu-popover-content userPopover">
 	<div class="userPopover-details">
 		<div class="userPopover-details-avatar avatar">
-			<div class="avatar-picture palette-grape">
+			<div class="avatar-picture palette-lagoon">
 				<span class="avatar-picture-initials" translate="no">CA</span>
 			</div>
 		</div>

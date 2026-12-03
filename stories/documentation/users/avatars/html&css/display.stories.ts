@@ -11,7 +11,7 @@ function getTemplate(): string {
 	<img alt="" class="avatar-picture" loading="lazy" src="${CDN_URL}/lucca-front/avatars/finn.png" />
 </span>
 <span class="avatar" translate="no">
-	<span class="avatar-picture palette-dragonfruit">
+	<span class="avatar-picture palette-cucumber">
 		<span class="avatar-picture-initials">FM</span>
 	</span>
 </span>

@@ -66,7 +66,7 @@ Classe CSS : `.impersonation`
 	<button type="button" class="impersonation-trigger" aria-expanded="false" aria-controls="popover-content-0">
 		<span class="pr-u-mask">Switch profile:</span>
 		<div class="avatar mod-softRounded mod-S">
-			<div class="avatar-picture palette-lavender">
+			<div class="avatar-picture palette-pumpkin">
 				<span translate="no" class="avatar-picture-initials">DP</span>
 			</div>
 		</div>

@@ -8,15 +8,20 @@ describe(LuUserPictureComponent.name, () => {
 	const renderPicture = (template: string, componentProperties: Record<string, unknown> = { user }) => render(template, { imports: [LuUserPictureComponent], componentProperties });
 
 	it('should pick the same decorative palette for the same name', () => {
-		expect(ɵgetUserPicturePalette('Marie Martin')).toBe('coral');
+		expect(ɵgetUserPicturePalette('Marie Martin')).toBe('glacier');
 		expect(ɵgetUserPicturePalette('Marie Martin')).toBe(ɵgetUserPicturePalette('Marie Martin'));
+	});
+
+	it('should pick different palettes for names one letter apart', () => {
+		expect(ɵgetUserPicturePalette('Adam Martin')).toBe('lagoon');
+		expect(ɵgetUserPicturePalette('Adan Martin')).toBe('dragonfruit');
 	});
 
 	it('should color the initials with the palette of the user', async () => {
 		const { container } = await renderPicture('<lu-user-picture [user]="user" />');
 
 		const picture = container.querySelector('.avatar-picture');
-		expect(picture).toHaveClass('palette-coral');
+		expect(picture).toHaveClass('palette-glacier');
 		expect(picture).not.toHaveAttribute('style');
 	});
 
@@ -35,6 +40,6 @@ describe(LuUserPictureComponent.name, () => {
 		fixture.detectChanges();
 
 		expect(container.querySelector('img')).toBeNull();
-		expect(container.querySelector('.avatar-picture')).toHaveClass('palette-coral');
+		expect(container.querySelector('.avatar-picture')).toHaveClass('palette-glacier');
 	});
 });

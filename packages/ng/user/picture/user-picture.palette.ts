@@ -1,24 +1,25 @@
 /**
- * Decorative palettes used for the initials, in the same order as the avatar styles.
+ * Decorative palettes used for the initials. Each palette is far from the next one in color,
+ * so names one letter apart, like Adam and Adan, do not get similar colors.
  * Their colors are embedded in the avatar styles, even when the app does not load the palette.
  */
 const USER_PICTURE_PALETTES = [
 	'kiwi',
-	'cucumber',
-	'mint',
-	'lagoon',
 	'blueberry',
-	'lavender',
-	'dragonfruit',
-	'raspberry',
-	'watermelon',
 	'coral',
-	'cacao',
-	'pumpkin',
-	'pineapple',
-	'lime',
+	'mint',
 	'grape',
+	'pumpkin',
+	'cucumber',
+	'raspberry',
+	'pineapple',
 	'glacier',
+	'watermelon',
+	'lime',
+	'lavender',
+	'cacao',
+	'lagoon',
+	'dragonfruit',
 ] as const;
 
 export type UserPicturePalette = (typeof USER_PICTURE_PALETTES)[number];
