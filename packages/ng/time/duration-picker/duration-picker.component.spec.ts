@@ -56,7 +56,7 @@ class DurationPickerFormControlMaxTestComponent {
 })
 class DurationPickerConfigurableTestComponent {
 	control = new FormControl<string | null>(null);
-	max: ISO8601Duration = 'PT99H';
+	max: ISO8601Duration | undefined = 'PT99H';
 	step: ISO8601Duration | null = null;
 }
 
@@ -88,11 +88,11 @@ function pressKey(key: string, input: HTMLInputElement, fixture: ComponentFixtur
 	fixture.detectChanges();
 }
 
-function createConfigurableHost(value: string | null, options: { max?: ISO8601Duration; step?: ISO8601Duration } = {}): ComponentFixture<DurationPickerConfigurableTestComponent> {
+function createConfigurableHost(value: string | null, options: { max?: ISO8601Duration | undefined; step?: ISO8601Duration } = {}): ComponentFixture<DurationPickerConfigurableTestComponent> {
 	TestBed.configureTestingModule({ imports: [DurationPickerConfigurableTestComponent] });
 	const fixture = TestBed.createComponent(DurationPickerConfigurableTestComponent);
 	fixture.componentInstance.control = new FormControl(value);
-	fixture.componentInstance.max = options.max ?? 'PT99H';
+	fixture.componentInstance.max = 'max' in options ? options.max : 'PT99H';
 	fixture.componentInstance.step = options.step ?? null;
 	fixture.detectChanges();
 	return fixture;
@@ -220,6 +220,17 @@ describe('DurationPickerComponent', () => {
 		it('should wrap back to 0 when incrementing the hours past max', () => {
 			// Arrange
 			const fixture = createConfigurableHost('PT9H0M', { max: 'PT9H' });
+
+			// Act
+			pressKey('ArrowUp', getInputs(fixture).hours, fixture);
+
+			// Assert
+			expect(fixture.componentInstance.control.value).toBe('PT0H0M');
+		});
+
+		it('should fall back to the default max when max is undefined, as signal forms bind it without a max() rule', () => {
+			// Arrange
+			const fixture = createConfigurableHost('PT99H0M', { max: undefined });
 
 			// Act
 			pressKey('ArrowUp', getInputs(fixture).hours, fixture);
