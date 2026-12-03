@@ -76,6 +76,12 @@
 	.simpleSelect-field {
 		@include a11y.mask;
 	}
+
+	// Without a visible field above it, the panel aligns its top on its sides
+	.lu-select-panel-layout-content {
+		margin-block-start: calc(var(--pr-t-spacings-100) * -1);
+		padding-block-start: var(--pr-t-spacings-50);
+	}
 }
 
 @mixin select {
