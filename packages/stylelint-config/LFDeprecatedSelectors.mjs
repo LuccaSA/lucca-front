@@ -1198,6 +1198,45 @@ export default [
 				* \`.box.mod-withArrow\` et input \`withArrow\`
 		`,
 	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5631.
+		name: 'Callout',
+		versionDeprecated: '22.2.0',
+		actions: `
+			* input \`hx\` => \`headingLevel\`
+			* type \`CalloutHx\` => \`CalloutHeadingLevel\`
+			* constante \`CALLOUT_HX\` => \`CALLOUT_HEADING_LEVEL\`
+		`,
+	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5631.
+		name: 'Empty state page',
+		versionDeprecated: '22.2.0',
+		actions: `
+			* input \`hx\` => \`headingLevel\`
+			* input \`hxStyle\` => \`headingStyle\`
+			* type \`Hx\` => \`EmptyStateHeadingLevel\`
+			* type \`HxStyle\` => \`EmptyStateHeadingStyle\`
+			* constante \`EMPTY_STATE_HX\` => \`EMPTY_STATE_HEADING_LEVEL\`
+			* constante \`EMPTY_STATE_HX_STYLE\` => \`EMPTY_STATE_HEADING_STYLE\`
+		`,
+	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5631.
+		name: 'Empty state section',
+		versionDeprecated: '22.2.0',
+		actions: `
+			* input \`hx\` => \`headingLevel\`
+			* type \`Hx\` => \`EmptyStateHeadingLevel\`
+			* constante \`EMPTY_STATE_HX\` => \`EMPTY_STATE_HEADING_LEVEL\`
+		`,
+	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5631.
+		name: 'Vertical navigation',
+		versionDeprecated: '22.2.0',
+		actions: `Remplacer l’input \`level\` par \`headingLevel\`.`,
+	},
 
 	// Deprecated components, including their children (`.textfield-input`…)
 	// Keep them after the entries targeting their children, so those messages win.
