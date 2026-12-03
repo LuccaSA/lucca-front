@@ -21,6 +21,7 @@ Directory of the names shared across components. Before naming a new input, chec
 | `dark`         | `boolean`                       | Applies a dark style for use on a gray background.                          | `inverted` (different meaning) |
 | `vertical`     | `boolean`                       | Displays the `<component>` vertically.                                      | `orientation`, `column`        |
 | `withEllipsis` | `boolean`                       | Truncates the text with an ellipsis and adds a tooltip when it is too long. | `ellipsis`, `truncate`         |
+| `divider`      | `boolean`                       | Displays a divider in the `<component>`.                                    | `separator`, `withDivider`     |
 
 ### Content
 
