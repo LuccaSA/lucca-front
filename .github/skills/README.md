@@ -17,13 +17,13 @@ dependencies:
 
 ## Migrations
 
-Install them when you need them, and remove them once the migration is done.
+Install them when you need them, and remove them once the migration is done. A `lucca-front-migrate-*` row ends with the path to install, pinned on a release tag.
 
 | Skill | What it does |
 |---|---|
-| [`lucca-front-migrate-22`](lucca-front-migrate-22/SKILL.md) | Migrates your project from Lucca Front 21.x to 22.x (breaking release): runs the official schematics, then handles what they leave (palettes, file upload, activity feed, select panel, strict/readonly/signals). |
-| [`lucca-front-migrate-22-1`](lucca-front-migrate-22-1/SKILL.md) | Migrates your project from Lucca Front 22.0.x to 22.1.x (fancy box SVG rendering and renamed inputs, removed `USER_POPOVER_IS_ACTIVATED`). |
-| [`lucca-front-migrate-22-2`](lucca-front-migrate-22-2/SKILL.md) | Migrates your project from Lucca Front 22.1.x to 22.2.x (text sizes, deprecated `.label` with the `lu-label` schematic, `.menu` to horizontal navigation). |
+| [`lucca-front-migrate-22`](lucca-front-migrate-22/SKILL.md) | Migrates your project from Lucca Front 21.x to 22.x (breaking release): runs the official schematics, then handles what they leave (palettes, file upload, activity feed, select panel, strict/readonly/signals). Install: `LuccaSA/lucca-front/.github/skills/lucca-front-migrate-22#v22.1.3`. |
+| [`lucca-front-migrate-22-1`](lucca-front-migrate-22-1/SKILL.md) | Migrates your project from Lucca Front 22.0.x to 22.1.x (fancy box SVG rendering and renamed inputs, removed `USER_POPOVER_IS_ACTIVATED`). Install: `LuccaSA/lucca-front/.github/skills/lucca-front-migrate-22-1#v22.1.3`. |
+| [`lucca-front-migrate-22-2`](lucca-front-migrate-22-2/SKILL.md) | Migrates your project from Lucca Front 22.1.x to 22.2.x (text sizes, deprecated `.label` with the `lu-label` schematic, `.menu` to horizontal navigation). Install: `LuccaSA/lucca-front/.github/skills/lucca-front-migrate-22-2#v22.2.0`. |
 | [`lucca-front-deprecated-resolver`](lucca-front-deprecated-resolver/SKILL.md) | Finds the APIs marked `@deprecated` in your project (NgModules, components, inputs, services, tokens) and migrates them. |
 | [`lf-select-migration`](lf-select-migration/SKILL.md) | Moves your app off the deprecated selects (`lu-select`, `lu-api-select`, `lu-user-select`…) to `lu-simple-select` / `lu-multi-select`, without changing what the back end receives. |
 | [`textfield`](deprecated-components/textfield/SKILL.md) | Migrates the deprecated textfield to the modern Angular textfield, with an anti-regression strategy. Path: `.github/skills/deprecated-components/textfield`. |

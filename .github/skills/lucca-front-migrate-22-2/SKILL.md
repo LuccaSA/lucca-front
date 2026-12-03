@@ -208,7 +208,7 @@ Ce skill vit dans [`lucca-front/.github/skills/`](https://github.com/LuccaSA/luc
 ```yaml
 dependencies:
   apm:
-    - LuccaSA/lucca-front/.github/skills/lucca-front-migrate-22-2
+    - LuccaSA/lucca-front/.github/skills/lucca-front-migrate-22-2#v22.2.0
 ```
 
 Claude Code le charge ensuite quand une migration LF 22.2 est demandée, ou via `/lucca-front-migrate-22-2`. Le retirer une fois la migration terminée.
