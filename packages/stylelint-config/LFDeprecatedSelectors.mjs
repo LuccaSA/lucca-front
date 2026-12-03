@@ -1179,6 +1179,25 @@ export default [
 			* \`.lu-picker-content-option-group\` : sans remplacement, utiliser les groupes de \`lu-simple-select\` / \`lu-multi-select\`
 		`,
 	},
+	{
+		// Classes set by the deprecated inputs of lu-box:
+		// .box with .mod-toggle or .mod-withArrow, within one compound selector.
+		// .box-close, the close button of a killable box.
+		// SEE https://github.com/LuccaSA/lucca-front/blob/29f3bc4998f13a25560a3923c8cc0f31c70b88d1/packages/scss/src/components/box/index.scss#L34.
+		// SEE https://github.com/LuccaSA/lucca-front/blob/29f3bc4998f13a25560a3923c8cc0f31c70b88d1/packages/scss/src/components/box/component.scss#L64.
+		// SEE https://github.com/LuccaSA/lucca-front/blob/29f3bc4998f13a25560a3923c8cc0f31c70b88d1/packages/ng/box/box.component.ts#L76.
+		objectPattern: [/(?=[^\s>+~]*\.box(?![\w-]))(?=[^\s>+~]*\.(mod-toggle|mod-withArrow)(?![\w-]))[^\s>+~]*/, /\.box-close(?![\w-])/],
+		versionDeprecated: '22.2.0',
+		actions: `
+			* input \`neutral\` => \`theme="neutral"\`
+			* sans remplacement, la box n’est plus interactive :
+				* \`.box.mod-toggle\` et input \`toggle\`
+				* \`.box-close\` et input \`killable\`
+				* output \`killed\`
+			* sans remplacement, la box ne pointe plus vers un autre élément :
+				* \`.box.mod-withArrow\` et input \`withArrow\`
+		`,
+	},
 
 	// Deprecated components, including their children (`.textfield-input`…)
 	// Keep them after the entries targeting their children, so those messages win.
