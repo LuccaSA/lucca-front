@@ -1,6 +1,6 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DecorativePalette, Palette } from '@lucca/prisme/core';
+import { DecorativePalette, Palette, PortalContent, PortalDirective } from '@lucca/prisme/core';
 import { IconComponent, LuccaIcon } from '@lucca/prisme/icon';
 import { LuTooltipModule } from '@lucca/prisme/tooltip';
 import { TagSize } from './tag.type';
@@ -11,13 +11,15 @@ import { TagSize } from './tag.type';
 	styleUrl: './tag.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
-	imports: [IconComponent, RouterLink, LuTooltipModule],
+	imports: [IconComponent, RouterLink, LuTooltipModule, PortalDirective],
 })
 export class TagComponent {
 	/**
-	 * Which text should the tag be? Defaults to medium
+	 * Changes the text displayed by the tag
 	 */
-	readonly label = input<string | null>(null);
+	readonly label = input<PortalContent | null>(null);
+
+	readonly labelIsString = computed(() => typeof this.label() === 'string');
 
 	/**
 	 * Which size should the tag be? Defaults to medium

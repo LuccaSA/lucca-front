@@ -28,7 +28,7 @@ import { TagComponent } from '@lucca-front/ng/tag';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `label` | `label` | `string \| null` | `null` | — | — | Modifie le texte affiché par le composant. |
+| `label` | `label` | `PortalContent \| null` | `null` | — | — | Modifie le texte affiché par le composant. |
 | `size` | `size` | `'S' \| 'M' \| 'L'` | `'M'` | — | — | Modifie la taille du tag. |
 | `palette` | `palette` | `Palette \| DecorativePalette` | `'none'` | — | — | — |
 | `outlined` | `outlined` | `boolean` | `false` | — | `booleanAttribute` | Applique un style secondaire au tag. |
