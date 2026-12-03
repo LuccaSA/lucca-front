@@ -19,6 +19,8 @@ export class TagComponent {
 	 */
 	readonly label = input<PortalContent | null>(null);
 
+	readonly labelIsString = computed(() => typeof this.label() === 'string');
+
 	/**
 	 * Which size should the tag be? Defaults to medium
 	 */

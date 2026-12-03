@@ -261,7 +261,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
+  content_hash: sha256:8cc431ae6f45a7ae2e371d92f837f84a82eb7cb3a560d318bdab3ef7e20ceb26
 - kind: project-relative
   target: claude
   value: .claude/skills/generate-version-changelog-markdown
@@ -756,7 +756,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
+  content_hash: sha256:8cc431ae6f45a7ae2e371d92f837f84a82eb7cb3a560d318bdab3ef7e20ceb26
 - kind: project-relative
   target: copilot
   value: .agents/skills/generate-version-changelog-markdown
@@ -1139,7 +1139,7 @@ local_deployed_file_hashes:
   .agents/skills/generate-migration-skill/scripts/list-version-prs.mjs: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
   .agents/skills/generate-story-qa/SKILL.md: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
   .agents/skills/generate-story/SKILL.md: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
-  .agents/skills/generate-test/SKILL.md: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
+  .agents/skills/generate-test/SKILL.md: sha256:8cc431ae6f45a7ae2e371d92f837f84a82eb7cb3a560d318bdab3ef7e20ceb26
   .agents/skills/generate-version-changelog-markdown/SKILL.md: sha256:b8b896da428099f04be64aaacd4814d8e256ce110e27fbb1abf0e7bd2f0cfc7d
   .agents/skills/generate-version-changelog-markdown/references/breaking.md: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
   .agents/skills/generate-version-changelog-markdown/references/classification.md: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
@@ -1179,7 +1179,7 @@ local_deployed_file_hashes:
   .claude/skills/generate-migration-skill/scripts/list-version-prs.mjs: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
   .claude/skills/generate-story-qa/SKILL.md: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
   .claude/skills/generate-story/SKILL.md: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
-  .claude/skills/generate-test/SKILL.md: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
+  .claude/skills/generate-test/SKILL.md: sha256:8cc431ae6f45a7ae2e371d92f837f84a82eb7cb3a560d318bdab3ef7e20ceb26
   .claude/skills/generate-version-changelog-markdown/SKILL.md: sha256:b8b896da428099f04be64aaacd4814d8e256ce110e27fbb1abf0e7bd2f0cfc7d
   .claude/skills/generate-version-changelog-markdown/references/breaking.md: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
   .claude/skills/generate-version-changelog-markdown/references/classification.md: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
