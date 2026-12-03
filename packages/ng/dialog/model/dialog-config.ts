@@ -6,11 +6,17 @@ import { Observable } from 'rxjs';
 const ɵdialogData = Symbol.for('luDialogData');
 const ɵdialogResult = Symbol.for('luDialogResult');
 
-export type ɵDialogDataFlag = { [ɵdialogData]: unknown };
+/**
+ * Carries the whole data type, `null` and `undefined` included: `injectDialogData` can only put the flag on the
+ * non-nullable part of the data, since `null & ɵDialogDataFlag` is `never`.
+ */
+export type ɵDialogDataFlag<TData = unknown> = { [ɵdialogData]: TData };
 export type ɵDialogResultFlag<R> = { [ɵdialogResult]: R };
 
+type FlaggedData<V> = Extract<V, ɵDialogDataFlag>;
+
 export type LuDialogData<T> = {
-	[K in keyof T]: T[K] extends ɵDialogDataFlag ? Omit<T[K], typeof ɵdialogData> : never;
+	[K in keyof T]: [FlaggedData<T[K]>] extends [never] ? never : FlaggedData<T[K]> extends ɵDialogDataFlag<infer TData> ? TData : never;
 }[keyof T];
 
 type DialogRefProps<C> = { [K in keyof C]: C[K] extends ɵDialogResultFlag<unknown> ? K : never }[keyof C] & keyof C;
