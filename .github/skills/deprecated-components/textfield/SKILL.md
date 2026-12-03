@@ -142,7 +142,7 @@ Le champ a déjà été migré, mais l’ancienne classe est restée : sur le `l
 ```
 
 - Retirer `textfield` et ses mods (largeurs, `mod-block`, `mod-outlined`, `palette-neutral`, `is-required`) ; **ne pas** traduire la largeur en `width`.
-- Wrapper autour : le supprimer et reporter ses autres classes (utilitaires `pr-u-*`, classes maison) sur le `lu-form-field`. Un wrapper qui porte autre chose que des classes (attribut, directive, `@if`…) → ignoré.
+- Wrapper autour : le supprimer et reporter ses utilitaires `pr-u-*` sur le `lu-form-field` (voir 3.D). Un wrapper qui porte une autre classe, un attribut, une directive ou un `@if` → ignoré.
 - Un autre mod legacy (`mod-inline`, `mod-compact`, `mod-material`…) → ignoré.
 
 ⚠ Écart accepté : avec le CSS legacy chargé, `.textfield` limitait un `lu-simple-select` ou `lu-multi-select` à environ 12,5rem, quel que soit le mod. Sans la classe, le select prend toute la largeur du `lu-form-field`. `lu-date-input` garde sa largeur fixe.
@@ -233,6 +233,18 @@ Mêmes conditions qu’en 3.C, **toutes** obligatoires (seule une largeur ou `mo
 | `mod-S` | `size="S"` (`.form-field.mod-S` en HTML) |
 | `mod-XS` | `size="XS"` (`.form-field.mod-XS` en HTML) |
 | `mod-outlined`, `mod-white`, `palette-neutral` | supprimer : sans effet dans le SCSS actuel |
+| un `mod-*` ou `palette-*` absent du SCSS legacy (`mod-fullWidth`, `mod-outline`, `mod-L`, `mod-code`, `palette-grey`…) | supprimer : sans effet aujourd’hui |
+
+Pour savoir si un mod existe, chercher `.mod-X` / `&.mod-X` dans `node_modules/@lucca-front/scss/src/components/textfields/` et `…/field/`. Dans le doute (mod trouvé ailleurs, `palette-product`…), ignorer le champ.
+
+#### Classes utilitaires du wrapper
+
+| Ancien | Nouveau |
+|---|---|
+| `pr-u-*` (marges, `padding`, `gap`…) | reporter telles quelles sur le nouvel élément racine (`lu-form-field` ou `.form-field`) |
+| `pr-u-width*` | reporter tel quel, et **ne pas** poser de `width` / `mod-widthXX` : l’utilitaire fixe déjà la largeur |
+
+Toute autre classe sur le wrapper (`grid-column`, classe maison…) → ignoré.
 
 #### Comportements (3.A uniquement)
 
@@ -335,6 +347,7 @@ Laisser le code tel quel et l’inscrire au rapport si l’un de ces points est 
 
 **Contexte**
 - `.textfield` dynamique (`[class.textfield]`, `[ngClass]`)
+- autre classe qu’un utilitaire `pr-u-*` sur le wrapper (`grid-column`, classe maison…)
 - surcharge SCSS / CSS qui cible `.textfield` ou ses enfants pour ce champ
 - test qui cible `.textfield`, `.textfield-input` ou `.textfield-label` pour ce champ (sauf accord du dev pour mettre le test à jour)
 
