@@ -57,6 +57,12 @@
 			@include filterPill;
 		}
 
+		// A select nobody searches keeps its field read-only: in a filter pill, it would read as a broken search.
+		// The field is masked rather than removed, its input stays the focused combobox driving the options.
+		&.mod-filterPill:has(.simpleSelect-field-input:read-only) {
+			@include filterPillNotSearchable;
+		}
+
 		&.is-searchFilled {
 			@include searchFilled;
 		}

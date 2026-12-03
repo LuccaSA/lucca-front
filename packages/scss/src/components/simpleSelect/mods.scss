@@ -1,6 +1,7 @@
 @use 'sass:math';
 @use '@lucca-front/icons/src/icon/exports' as icon;
 @use '@lucca-front/scss/src/components/clear/exports' as clear;
+@use '@lucca-front/scss/src/commons/utils/a11y';
 
 @mixin width($value) {
 	--components-simpleSelect-width: #{math.div($value, 2) * 1rem};
@@ -68,6 +69,12 @@
 		background-color: transparent;
 		padding: var(--pr-t-spacings-50);
 		margin: var(--pr-t-spacings-75) calc(var(--pr-t-spacings-100) * -1) calc(var(--pr-t-spacings-100) * -1);
+	}
+}
+
+@mixin filterPillNotSearchable {
+	.simpleSelect-field {
+		@include a11y.mask;
 	}
 }
 
