@@ -26,15 +26,17 @@ try {
 		.split('\n')
 		.filter((entry) => ['.storybook', 'stories', 'packages', 'package.json'].includes(entry) || /^tsconfig.*\.json$/.test(entry));
 	execFileSync('git', ['archive', '--format=tar', '-o', tarball, treeish, '--', ...entries], { cwd: repo });
-	execFileSync('tar', ['-xf', tarball, '-C', tree]);
+	// Relative path: Git Bash's GNU tar reads `C:\…` as a remote host.
+	execFileSync('tar', ['-xf', path.basename(tarball)], { cwd: tree });
 	fs.rmSync(tarball);
-	fs.symlinkSync(path.join(repo, 'node_modules'), path.join(tree, 'node_modules'));
+	// A junction needs no Windows developer mode; the type is ignored on other platforms.
+	fs.symlinkSync(path.join(repo, 'node_modules'), path.join(tree, 'node_modules'), 'junction');
 
-	process.chdir(tree);
 	const coreServer = createRequire(path.join(repo, 'package.json')).resolve('storybook/internal/core-server');
-	const { build } = await import(pathToFileURL(coreServer).href);
-	await build({ mode: 'index', configDir: '.storybook', outputFile: output });
+	// A process of its own: the esbuild service Storybook leaves running keeps `tree` as its cwd, which Windows refuses to delete.
+	const buildIndex = `const { build } = await import(${JSON.stringify(pathToFileURL(coreServer).href)});
+		await build({ mode: 'index', configDir: '.storybook', outputFile: ${JSON.stringify(output)} });`;
+	execFileSync(process.execPath, ['--input-type=module', '--eval', buildIndex], { cwd: tree, stdio: 'inherit' });
 } finally {
-	process.chdir(repo);
 	fs.rmSync(tree, { recursive: true, force: true });
 }
