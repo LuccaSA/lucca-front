@@ -69,7 +69,7 @@ export default {
 	],
 	render: (args: VerticalNavigationStories) => {
 		const heading = ` heading="${args.heading ? args.heading : ''}"`;
-		const headingLevel = args.headingLevel && args.headingLevel !== 3 ? ` headingLevel="${args.headingLevel}"` : '';
+		const headingLevel = args.headingLevel ? ` headingLevel="${args.headingLevel}"` : '';
 		const level = args.level ? ` level="${args.level}"` : '';
 		const icon = args.icon ? ` icon="${args.icon}"` : '';
 		const expanded = args.expanded === false ? ` [expanded]="false"` : '';
@@ -96,7 +96,6 @@ export default {
 export const Basic = {
 	args: {
 		heading: 'Section',
-		headingLevel: 3,
 		label: 'Group 1',
 		icon: 'heart',
 		expanded: true,
