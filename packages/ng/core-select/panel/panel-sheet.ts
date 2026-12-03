@@ -2,6 +2,7 @@ import { ComponentType } from '@angular/cdk/overlay';
 import { ApplicationRef, Injector } from '@angular/core';
 import { LuDialogConfig, LuDialogRef, LuDialogService } from '@lucca-front/ng/dialog';
 import { take } from 'rxjs';
+import { scrollIntoViewWithinList } from './panel.utils';
 
 /**
  * Opens a select panel as a bottom sheet.
@@ -11,14 +12,12 @@ import { take } from 'rxjs';
  * mode — backdrop, blocked page scroll, focus trap, focus restoration and close button all come with
  * it — so the panel is opened as a dialog instead of as a bespoke overlay.
  *
- * The opening animation is disabled (`mod-select`, styled by the select packages themselves — see their
- * `sheet` mixin) and the search input is focused by hand instead of through CDK's `autoFocus`. iOS
- * Safari only raises the virtual keyboard for a `focus()` call made synchronously inside the tap that
+ * The search input is focused by hand instead of through CDK's `autoFocus`, with `preventScroll`: a page scroll
+ * during the opening slide would leave the sheet behind the keyboard. iOS Safari only raises the virtual keyboard for a `focus()` call made synchronously inside the tap that
  * triggered it; CDK's own autofocus defers the actual `focus()` through `afterNextRender`, which always
  * lands after that window has closed, so the keyboard silently never opens. Forcing a render with
  * `ApplicationRef.tick()` right here — still inside the same synchronous call stack as the tap — makes
- * the search input exist in the DOM in time to focus it for real, and skipping the animation keeps the
- * sheet from visibly jumping once the keyboard's own viewport resize kicks in immediately after.
+ * the search input exist in the DOM in time to focus it for real.
  *
  * @param dialogService the dialog service provided alongside the select input
  * @param panel the panel component to render inside the sheet
@@ -32,7 +31,7 @@ export function openSelectPanelSheet<TPanel>(dialogService: LuDialogService, pan
 		size: 'maxContent',
 		ariaLabel: ariaLabel || undefined,
 		// `mod-select` lets the select packages scope their own dialog header tweaks (centered title,
-		// close button pulled out of flow, no opening animation) without reaching into the generic
+		// close button pulled out of flow, background filled below the sheet) without reaching into the generic
 		// dialog styles.
 		panelClasses: ['mod-select'],
 		// The panel ref and the select input reach the panel through this injector: the dialog's own
@@ -45,7 +44,7 @@ export function openSelectPanelSheet<TPanel>(dialogService: LuDialogService, pan
 
 	injector.get(ApplicationRef).tick();
 	const searchInput = dialogRef.cdkRef.overlayRef.overlayElement.querySelector<HTMLInputElement>('.textField-input-value');
-	searchInput?.focus();
+	searchInput?.focus({ preventScroll: true });
 
 	trackVisibleViewport(dialogRef);
 
@@ -84,25 +83,37 @@ function trackVisibleViewport<TPanel>(dialogRef: LuDialogRef<TPanel, never>): vo
 		return;
 	}
 
-	const style = dialogRef.cdkRef.overlayRef.overlayElement.style;
+	const sheet = dialogRef.cdkRef.overlayRef.overlayElement;
+	const style = sheet.style;
+	// The highlighted option is scrolled into view as soon as it's rendered (see scrollIntoViewOnceReady), before
+	// the keyboard has opened and the sheet has shrunk. That position is stale once the sheet's size changes, so the
+	// scroll is redone on every viewport update and again once the sheet's size transition ends.
+	const scrollToHighlighted = (): void => {
+		const highlighted = sheet.querySelector<HTMLElement>('.is-highlighted');
+		if (highlighted) {
+			scrollIntoViewWithinList(highlighted, { block: 'nearest' });
+		}
+	};
 	const update = (): void => {
 		style.setProperty('--components-dialog-visibleViewportBlockSize', `${viewport.height}px`);
 		style.setProperty('--components-dialog-insetBlockEnd', `${window.innerHeight - viewport.height - viewport.offsetTop}px`);
-		// The initially-selected option scrolls into view as soon as it's rendered (see
-		// `scrollIntoViewOnceReady`), which — with the opening animation disabled — happens before the
-		// keyboard has finished opening and before the resize above has clamped the sheet down to its
-		// final size. That earlier scroll position is stale once the sheet's own geometry has changed
-		// size underneath it, so it's redone here on every viewport update, landing correctly once the
-		// keyboard settles.
-		dialogRef.cdkRef.overlayRef.overlayElement.querySelector('.is-highlighted')?.scrollIntoView({ block: 'nearest' });
+		scrollToHighlighted();
+	};
+	const onTransitionEnd = ({ propertyName }: TransitionEvent): void => {
+		// Transition events name the physical property: `max-height` for the sheet's `max-block-size` transition.
+		if (propertyName === 'max-height') {
+			scrollToHighlighted();
+		}
 	};
 	update();
 	viewport.addEventListener('resize', update);
 	viewport.addEventListener('scroll', update);
+	sheet.addEventListener('transitionend', onTransitionEnd);
 
 	dialogRef.closed$.pipe(take(1)).subscribe(() => {
 		viewport.removeEventListener('resize', update);
 		viewport.removeEventListener('scroll', update);
+		sheet.removeEventListener('transitionend', onTransitionEnd);
 		style.removeProperty('--components-dialog-visibleViewportBlockSize');
 		style.removeProperty('--components-dialog-insetBlockEnd');
 	});
