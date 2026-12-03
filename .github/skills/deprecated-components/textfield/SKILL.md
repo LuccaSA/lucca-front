@@ -1,6 +1,6 @@
 ---
 name: textfield
-description: 'Migre l’ancien textfield de Lucca Front (`.textfield`, `.textfield-label`, `.textfield-messages`…) vers `lu-form-field` + `lu-text-input`, `lu-inline-message` ou les classes `.form-field` / `.formLabel`. Ne remplace que les cas dont le rendu reste identique ou dont l’écart est validé ; tout le reste est laissé tel quel et listé dans un rapport. Use when migrating deprecated `.textfield` usages, when someone says « migrer les textfields », « textfield déprécié », or when a lucca-front-migrate-22-x skill finds `.textfield` left in a project.'
+description: 'Migre l’ancien textfield de Lucca Front (`.textfield`, `.textfield-label`, `.textfield-messages`…) vers `lu-form-field` + `lu-text-input` ou `lu-textarea-input`, `lu-inline-message` ou les classes `.form-field` / `.formLabel`. Ne remplace que les cas dont le rendu reste identique ou dont l’écart est validé ; tout le reste est laissé tel quel et listé dans un rapport. Use when migrating deprecated `.textfield` usages, when someone says « migrer les textfields », « textfield déprécié », or when a lucca-front-migrate-22-x skill finds `.textfield` left in a project.'
 ---
 
 # textfield
@@ -55,10 +55,12 @@ Selon ce qu’il contient :
 |---|---|---|
 | un `<input class="textfield-input">` de type `text`, `email`, `password` ou `url` (ou sans `type`), relié à un formulaire | `lu-form-field` + `lu-text-input` | 3.A |
 | le même input, relié à aucun formulaire | classes HTML `.form-field` + `.textField` | 3.C bis |
+| un `<textarea class="textfield-input">`, relié à un formulaire | `lu-form-field` + `lu-textarea-input` | 3.A bis |
+| la même textarea, reliée à aucun formulaire | classes HTML `.form-field` + `.textField` | 3.C bis |
 | un `lu-simple-select`, `lu-multi-select` ou `lu-date-input` | `lu-form-field` autour du composant | 3.B |
 | un composant maison (`app-*`…) ou un `<select>` natif | classes HTML `.form-field` + `.formLabel` | 3.C |
 | un `lu-form-field` déjà en place (classe `.textfield` sur le `lu-form-field`, ou wrapper `.textfield` autour) | retirer le legacy | 3.B bis |
-| autre chose (`textarea`, `input[type=number]`, autre `type`, plusieurs contrôles) | — | ignoré |
+| autre chose (`input[type=number]`, autre `type`, plusieurs contrôles) | — | ignoré |
 
 Puis vérifier les **cas ignorés** de l’Étape 4 : s’il y en a un, le champ entier est ignoré.
 
@@ -97,6 +99,33 @@ Sans attribut `autocomplete` sur l’ancien input, ne rien ajouter : `lu-text-in
 Le contrôle doit être relié à un formulaire (`formControlName`, `[formControl]`, `ngModel` ou `[formField]`) : sans lui, `lu-text-input` ne fonctionne pas → section 3.C bis.
 
 Appliquer ensuite les tables de correspondance (section 3.D).
+
+### 3.A bis — Zone de texte → `lu-form-field` + `lu-textarea-input`
+
+```html
+<!-- avant -->
+<label class="textfield mod-multiline mod-block">
+	<textarea class="textfield-input" [(ngModel)]="comment" placeholder="Votre message"></textarea>
+	<span class="textfield-label">Commentaire</span>
+</label>
+
+<!-- après -->
+<lu-form-field label="Commentaire">
+	<lu-textarea-input [(ngModel)]="comment" placeholder="Votre message" />
+</lu-form-field>
+```
+
+Mêmes règles qu’en 3.A (liaison de formulaire obligatoire, `name`, `id`, `required`, `disabled`, tables de 3.D), avec ces différences :
+
+| Ancien | Nouveau |
+|---|---|
+| `mod-multiline` sur le wrapper | ne pas poser `rows` (3 par défaut : 88 px au lieu de 80 px, écart accepté) |
+| pas de `mod-multiline` | `rows="2"` (même hauteur) |
+
+- `lu-textarea-input` ne prend que `placeholder`, `rows`, `autoResize` et `disableSpellcheck` en plus de la liaison de formulaire. Tout autre attribut sur la textarea → ignoré, en particulier `maxlength` (la limite de saisie serait perdue), `autofocus`, `wrap`, `rows`, `cdkTextareaAutosize` / `cdkAutosize*`.
+- Une classe en plus de `textfield-input` sur la textarea (`mod-noResize`, `u-wrap`…) → ignoré.
+- Le redimensionnement devient vertical seulement, au lieu de libre sans `mod-multiline` : écart accepté.
+- Les mods de comportement et le suffixe de 3.D ne s’appliquent pas : `mod-search`, `mod-clearable`, `mod-password` ou un suffixe → ignoré.
 
 ### 3.B — Wrapper autour d’un composant Lucca Front → `lu-form-field`
 
@@ -179,7 +208,7 @@ Conditions, **toutes** obligatoires :
 - Largeur : `mod-widthXX` sur `.form-field`, avec la même table qu’en 3.D.
 - Un `<select class="textfield-input">` **garde** sa classe `.textfield-input` : Prisme n’a pas de style pour un `<select>` natif. La migration est **partielle** et doit être signalée comme telle dans le rapport.
 
-### 3.C bis — Champ texte sans formulaire → classes HTML
+### 3.C bis — Champ texte ou zone de texte sans formulaire → classes HTML
 
 Un `<input class="textfield-input">` de type `text`, `email`, `password` ou `url` (ou sans `type`) qui n’est relié à **aucun** formulaire (pas de `formControlName`, `[formControl]`, `ngModel` ni `[formField]`) : souvent une maquette ou un champ purement statique. `lu-text-input` ne fonctionne pas sans formulaire, et en ajouter un toucherait à la logique : on passe donc par les classes HTML du champ texte.
 
@@ -208,6 +237,7 @@ Mêmes conditions qu’en 3.C, **toutes** obligatoires (seule une largeur ou `mo
 - Sur l’input, remplacer **seulement** la classe `textfield-input` par `textField-input-value`, et retirer un éventuel `is-disabled` (l’état vient de l’attribut `disabled`). Tous les autres attributs restent tels quels (`placeholder`, `disabled`, `aria-required`…). L’input natif étant conservé, `id` et `name` restent dessus tels quels. Les autres cas ignorés de l’Étape 4 s’appliquent (événements DOM, `readonly`, `inputmode`…).
 - Un `.textfield-label.pr-u-mask` devient `<span class="formLabel pr-u-mask">`.
 - Largeur, astérisque et messages : comme en 3.C.
+- Une `<textarea class="textfield-input">` suit les mêmes règles (classe `textField-input-value`). Avec `mod-multiline` sur le wrapper, ajouter `rows="3"` si la textarea n’a pas de `rows` (88 px au lieu de 80 px) ; sans `mod-multiline`, ne rien ajouter. Les exclusions de 3.A bis s’appliquent (`maxlength`, `autofocus`, `wrap`, `cdkTextareaAutosize`, classe en plus…).
 
 ### 3.D — Tables de correspondance
 
@@ -316,7 +346,7 @@ Laisser le code tel quel et l’inscrire au rapport si l’un de ces points est 
 - `mod-compact` (libellé à gauche du champ), `mod-material`, `mod-framed` ou `.form.mod-framed`, `mod-filter`, `mod-radio`, `mod-invert`, `mod-inline`
 - `mod-autocomplete` avec une liste `.textfield-options`
 - `mod-shortest`
-- `mod-multiline` / `textarea`
+- textarea avec un attribut ou une classe non pris en charge (voir 3.A bis)
 
 **États sans équivalent**
 - `is-warning`, `is-success`, `is-valid`, `is-loading`
@@ -357,7 +387,7 @@ Ajouter dans les `imports` du composant standalone (ou du `NgModule` qui le déc
 
 ```ts
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
-import { TextInputComponent } from '@lucca-front/ng/forms';
+import { TextareaInputComponent, TextInputComponent } from '@lucca-front/ng/forms';
 import { InlineMessageComponent } from '@lucca-front/ng/inline-message';
 ```
 
@@ -387,6 +417,6 @@ import { InlineMessageComponent } from '@lucca-front/ng/inline-message';
 
 Terminer par un rapport en trois sections :
 
-1. **Migrés** — fichier, nombre de champs, cible (`lu-text-input`, `lu-form-field` autour d’un composant, classes `.form-field` / `.textField`, `lu-inline-message`, `.formLabel`).
+1. **Migrés** — fichier, nombre de champs, cible (`lu-text-input`, `lu-textarea-input`, `lu-form-field` autour d’un composant, classes `.form-field` / `.textField`, `lu-inline-message`, `.formLabel`).
 2. **Migrés partiellement** — wrappers passés en `.form-field` dont le contrôle garde `.textfield-input` (`<select>` natif) : fichier et ligne.
 3. **Ignorés** — fichier, ligne, raison (reprendre le libellé de l’Étape 4). Regrouper par raison quand elles sont nombreuses.
