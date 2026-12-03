@@ -524,7 +524,7 @@ export const mockMe = {
 
 /**
  * The v5 shape of the same organisation, served under /lucca-api. It lives next to the v4 fixtures
- * rather than replacing them: only the legal-unit-establishment select speaks v5, every other story
+ * rather than replacing them: only the legal-entity-establishment select speaks v5, every other story
  * still goes through /organization/structure/api.
  */
 export const mockLegalEntities = [
