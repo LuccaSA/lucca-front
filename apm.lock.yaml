@@ -27,7 +27,16 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:aa92745b7bd0571db80d452d566d8b7bad670eb7310c9db64e28aad279bd89e8
+  content_hash: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/analyze-bug-report/scripts/bug-report.sh
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
 - kind: project-relative
   target: claude
   value: .claude/skills/audit-pr
@@ -252,7 +261,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
+  content_hash: sha256:d7c887c2385bf6d7448042bd786ac95b506230fd6790abc0b0867521d8b7ed59
 - kind: project-relative
   target: claude
   value: .claude/skills/generate-version-changelog-markdown
@@ -513,7 +522,16 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:aa92745b7bd0571db80d452d566d8b7bad670eb7310c9db64e28aad279bd89e8
+  content_hash: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/analyze-bug-report/scripts/bug-report.sh
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
 - kind: project-relative
   target: copilot
   value: .agents/skills/audit-pr
@@ -738,7 +756,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
+  content_hash: sha256:d7c887c2385bf6d7448042bd786ac95b506230fd6790abc0b0867521d8b7ed59
 - kind: project-relative
   target: copilot
   value: .agents/skills/generate-version-changelog-markdown
@@ -994,6 +1012,7 @@ deployments:
 local_deployed_files:
 - .agents/skills/analyze-bug-report
 - .agents/skills/analyze-bug-report/SKILL.md
+- .agents/skills/analyze-bug-report/scripts/bug-report.sh
 - .agents/skills/audit-pr
 - .agents/skills/audit-pr/SKILL.md
 - .agents/skills/breaking-luccasa
@@ -1049,6 +1068,7 @@ local_deployed_files:
 - .claude/rules/scss.md
 - .claude/skills/analyze-bug-report
 - .claude/skills/analyze-bug-report/SKILL.md
+- .claude/skills/analyze-bug-report/scripts/bug-report.sh
 - .claude/skills/audit-pr
 - .claude/skills/audit-pr/SKILL.md
 - .claude/skills/breaking-luccasa
@@ -1103,7 +1123,8 @@ local_deployed_files:
 - .claude/skills/update-deprecated-doc/scripts/nom.mjs
 - .github/instructions/scss.instructions.md
 local_deployed_file_hashes:
-  .agents/skills/analyze-bug-report/SKILL.md: sha256:aa92745b7bd0571db80d452d566d8b7bad670eb7310c9db64e28aad279bd89e8
+  .agents/skills/analyze-bug-report/SKILL.md: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
+  .agents/skills/analyze-bug-report/scripts/bug-report.sh: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
   .agents/skills/audit-pr/SKILL.md: sha256:3dc1084a667ec4589c61df3c49443f7046210ea733c3bba23538548eb5b5a5e4
   .agents/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
   .agents/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
@@ -1118,7 +1139,7 @@ local_deployed_file_hashes:
   .agents/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
   .agents/skills/generate-story-qa/SKILL.md: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
   .agents/skills/generate-story/SKILL.md: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
-  .agents/skills/generate-test/SKILL.md: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
+  .agents/skills/generate-test/SKILL.md: sha256:d7c887c2385bf6d7448042bd786ac95b506230fd6790abc0b0867521d8b7ed59
   .agents/skills/generate-version-changelog-markdown/SKILL.md: sha256:b8b896da428099f04be64aaacd4814d8e256ce110e27fbb1abf0e7bd2f0cfc7d
   .agents/skills/generate-version-changelog-markdown/references/breaking.md: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
   .agents/skills/generate-version-changelog-markdown/references/classification.md: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
@@ -1142,7 +1163,8 @@ local_deployed_file_hashes:
   .agents/skills/update-deprecated-doc/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
   .agents/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
   .claude/rules/scss.md: sha256:b69b0fa1cd3ecd28dbd5c0b54313c925e6c4e15b097d0481d1d065e287d58eb9
-  .claude/skills/analyze-bug-report/SKILL.md: sha256:aa92745b7bd0571db80d452d566d8b7bad670eb7310c9db64e28aad279bd89e8
+  .claude/skills/analyze-bug-report/SKILL.md: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
+  .claude/skills/analyze-bug-report/scripts/bug-report.sh: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
   .claude/skills/audit-pr/SKILL.md: sha256:3dc1084a667ec4589c61df3c49443f7046210ea733c3bba23538548eb5b5a5e4
   .claude/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
   .claude/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
@@ -1157,7 +1179,7 @@ local_deployed_file_hashes:
   .claude/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
   .claude/skills/generate-story-qa/SKILL.md: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
   .claude/skills/generate-story/SKILL.md: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
-  .claude/skills/generate-test/SKILL.md: sha256:634c59e99f9c001c665b722a520d7578e0a1a833f921eef6160c48b2f69526c7
+  .claude/skills/generate-test/SKILL.md: sha256:d7c887c2385bf6d7448042bd786ac95b506230fd6790abc0b0867521d8b7ed59
   .claude/skills/generate-version-changelog-markdown/SKILL.md: sha256:b8b896da428099f04be64aaacd4814d8e256ce110e27fbb1abf0e7bd2f0cfc7d
   .claude/skills/generate-version-changelog-markdown/references/breaking.md: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
   .claude/skills/generate-version-changelog-markdown/references/classification.md: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
