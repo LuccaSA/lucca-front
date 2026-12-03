@@ -29,21 +29,6 @@ export function luNullableBooleanAttribute(value: boolean | `${boolean}` | '' | 
 }
 
 /**
- * Transforms a boolean, a string representation of a boolean, undefined or a string representation of undefined into a boolean or undefined.
- * @template T The specific boolean literal type to narrow to.
- * @param value The value to transform, can be a boolean, a string representation of a boolean, undefined or a string representation of undefined.
- * @returns The transformed boolean value or undefined.
- */
-export function luOptionalBooleanAttribute(value: boolean | `${boolean}` | '' | undefined | `${undefined}`): boolean | undefined;
-export function luOptionalBooleanAttribute<T extends boolean>(value: T | `${T}` | '' | undefined | `${undefined}`): T | undefined;
-export function luOptionalBooleanAttribute(value: boolean | `${boolean}` | '' | undefined | `${undefined}`): boolean | undefined {
-	if (value === undefined || value === 'undefined') {
-		return undefined;
-	}
-	return booleanAttribute(value);
-}
-
-/**
  * Transforms a boolean, a string representation of a boolean, null, a string representation of null, undefined or a string representation of undefined into a boolean, null or undefined.
  * @template T The specific boolean literal type to narrow to.
  * @param value The value to transform.

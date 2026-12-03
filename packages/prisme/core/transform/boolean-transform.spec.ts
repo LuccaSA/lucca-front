@@ -1,4 +1,4 @@
-import { luBooleanAttribute, luNullableBooleanAttribute, luOptionalBooleanAttribute, luOptionalNullableBooleanAttribute } from './boolean-transform';
+import { luBooleanAttribute, luNullableBooleanAttribute, luOptionalNullableBooleanAttribute } from './boolean-transform';
 
 describe('boolean transform', () => {
 	describe(luBooleanAttribute, () => {
@@ -35,25 +35,6 @@ describe('boolean transform', () => {
 
 		it('should narrow type with explicit generic parameter', () => {
 			const result: true | null = luNullableBooleanAttribute<true>('true');
-			expect(result).toBe(true);
-		});
-	});
-
-	describe(luOptionalBooleanAttribute, () => {
-		it.each([
-			{ input: true as const, expected: true as const },
-			{ input: false as const, expected: false as const },
-			{ input: 'true' as const, expected: true as const },
-			{ input: 'false' as const, expected: false as const },
-			{ input: undefined, expected: undefined },
-			{ input: 'undefined' as const, expected: undefined },
-		])('should return $expected for $input', ({ input, expected }) => {
-			const result = luOptionalBooleanAttribute(input);
-			expect(result).toBe(expected);
-		});
-
-		it('should narrow type with explicit generic parameter', () => {
-			const result: true | undefined = luOptionalBooleanAttribute<true>('true');
 			expect(result).toBe(true);
 		});
 	});

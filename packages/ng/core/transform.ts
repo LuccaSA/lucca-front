@@ -3,7 +3,6 @@ export {
 	luNullableBooleanAttribute,
 	luNullableNumberAttribute,
 	luNumberAttribute,
-	luOptionalBooleanAttribute,
 	luOptionalNullableBooleanAttribute,
 	luOptionalNullableNumberAttribute,
 	luOptionalNumberAttribute,
