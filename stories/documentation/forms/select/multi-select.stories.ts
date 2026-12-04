@@ -276,6 +276,8 @@ export const WithMultiDisplayer = generateStory({
 		args: {
 			selectedLegumes: [],
 			keepSearchAfterSelection: false,
+			// Storybook drops function args from meta, story args are injected as props by the generator's render.
+			legumesPluralFn: (count: number) => ({ one: `${count} légume`, other: `${count} légumes` }),
 		},
 	},
 });
