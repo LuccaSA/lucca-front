@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component, forwardRef, input, signal, viewChil
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { HtmlFormatterDirective } from '@lucca-front/ng/forms/rich-text-input/formatters/html';
 import { PlainTextFormatterWithTagsDirective, provideLuRichTextPlainTextFormatter } from '@lucca-front/ng/forms/rich-text-input/formatters/plain-text';
+import { $createParagraphNode, $createTextNode, $getRoot, LexicalEditor, ParagraphNode } from 'lexical';
 import { vi } from 'vitest';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextInputComponent, RichTextPluginComponent } from './rich-text-input.component';
 
@@ -57,6 +59,28 @@ class FakePluginGroupComponent implements RichTextPluginComponent {
 class RichTextInputHostComponent {
 	readonly presentation = signal(false);
 	readonly formControl = new FormControl<string | null>('Hello world');
+}
+
+// The HTML formatter turns an empty editor into an empty paragraph, unlike the plain text one
+@Component({
+	selector: 'lu-rich-text-input-html-host',
+	imports: [ReactiveFormsModule, RichTextInputComponent, HtmlFormatterDirective, FakePluginComponent],
+	template: `
+		<lu-rich-text-input luWithHtmlFormatter [formControl]="formControl">
+			<lu-fake-plugin name="a" />
+		</lu-rich-text-input>
+	`,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class RichTextInputHtmlHostComponent {
+	readonly formControl = new FormControl<string | null>(null);
+}
+
+/** Plugins receive the editor: editing through it is what typing does, without relying on how happy-dom handles contenteditable */
+function editThroughPlugin(hostFixture: ComponentFixture<unknown>, update: () => void): void {
+	const plugin = hostFixture.debugElement.query((el) => el.componentInstance instanceof FakePluginComponent).componentInstance as FakePluginComponent;
+	const editor = plugin.setEditorInstance.mock.calls[0][0] as LexicalEditor;
+	editor.update(update, { discrete: true });
 }
 
 describe(RichTextInputComponent.name, () => {
@@ -123,6 +147,62 @@ describe(RichTextInputComponent.name, () => {
 			expect(host.formControl.pristine).toBe(true);
 			expect(host.formControl.touched).toBe(false);
 			expect(host.formControl.value).toBe('Updated');
+		});
+	});
+
+	describe('user input', () => {
+		function edit(update: () => void): void {
+			editThroughPlugin(fixture, update);
+		}
+
+		beforeEach(async () => {
+			await vi.waitFor(() => expect(getTextbox().textContent).toBe('Hello world'));
+		});
+
+		it('should send the formatted value and mark the control dirty and touched when the user edits the content', () => {
+			// Act
+			edit(() => $getRoot().getFirstChildOrThrow<ParagraphNode>().append($createTextNode(' again')));
+
+			// Assert
+			expect(host.formControl.value).toBe('Hello world again');
+			expect(host.formControl.dirty).toBe(true);
+			expect(host.formControl.touched).toBe(true);
+		});
+
+		it('should send an empty string, not an empty paragraph, once the user clears the content', () => {
+			// Arrange
+			const htmlFixture = TestBed.createComponent(RichTextInputHtmlHostComponent);
+			htmlFixture.detectChanges();
+			editThroughPlugin(htmlFixture, () =>
+				$getRoot()
+					.clear()
+					.append($createParagraphNode().append($createTextNode('Carrots'))),
+			);
+			expect(htmlFixture.componentInstance.formControl.value).toContain('Carrots');
+
+			// Act
+			editThroughPlugin(htmlFixture, () => $getRoot().clear().append($createParagraphNode()));
+
+			// Assert
+			expect(htmlFixture.componentInstance.formControl.value).toBe('');
+		});
+
+		it('should keep the control pristine and untouched when only the selection moves', () => {
+			// Act
+			edit(() => $getRoot().selectEnd());
+
+			// Assert
+			expect(host.formControl.pristine).toBe(true);
+			expect(host.formControl.touched).toBe(false);
+		});
+
+		it('should mark the control touched, but keep it pristine, when the textbox loses focus', () => {
+			// Act
+			getTextbox().dispatchEvent(new FocusEvent('blur'));
+
+			// Assert
+			expect(host.formControl.touched).toBe(true);
+			expect(host.formControl.pristine).toBe(true);
 		});
 	});
 
@@ -208,6 +288,11 @@ describe(RichTextInputComponent.name, () => {
 			expect(getTextbox().getAttribute('aria-labelledby')).toContain(`${id}-label`);
 			expect(getToolbar().getAttribute('aria-labelledby')).toBe(`${id}-label`);
 			expect(getToolbar().getAttribute('aria-controls')).toBe(id);
+		});
+
+		it('should announce the textbox as multiline', () => {
+			// Assert
+			expect(getTextbox().getAttribute('aria-multiline')).toBe('true');
 		});
 
 		it('should make only the first plugin focusable initially', () => {
