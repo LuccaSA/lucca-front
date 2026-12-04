@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output, ViewEncapsulation } from '@angular/core';
 import { LuccaIcon } from '@lucca-front/icons';
 import { BubbleIconComponent } from '@lucca-front/ng/bubble-icon';
@@ -14,7 +15,7 @@ import { BoxHeadingLevel, BoxSize, BoxTheme } from './box.type';
 	styleUrl: './box.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
-	imports: [IconComponent, ButtonComponent, BubbleIconComponent, PortalDirective, OrnamentComponent],
+	imports: [IconComponent, ButtonComponent, BubbleIconComponent, PortalDirective, OrnamentComponent, NgTemplateOutlet],
 	host: {
 		class: 'box',
 		'[class.mod-toggle]': 'toggle()',
@@ -98,4 +99,10 @@ export class BoxComponent {
 	readonly killed = output();
 
 	readonly isFancy = computed(() => this.theme().startsWith('fancy'));
+
+	readonly hasOrnaments = computed(() => this.isFancy() && !!(this.bubble() || this.illustration()));
+
+	// The header layout (header, slot, ornaments) only applies when the box has a header or ornaments:
+	// otherwise the content stays a direct child of the box, so app layouts set on lu-box keep working.
+	readonly hasLayout = computed(() => !!this.heading() || this.hasOrnaments());
 }
