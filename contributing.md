@@ -2,11 +2,38 @@
 
 English is the main language used to debate, provide feedback and discuss features, please use it by default.
 
+- [Before you start](#before-you-start)
 - [Naming](#naming)
 - [Architecture](#architecture)
 - [Developer eXperience](#dx)
-- [Before you start](#before-you-start)
 - [Pull requests](#pull-requests)
+
+## <a name="before-you-start"></a> Before you start
+
+Some changes need a quick discussion with the Prisme team before any code is written. A few minutes upfront saves a pull request that gets rejected or rewritten.
+
+**Talk to us first** when you plan:
+
+- a new component or a new variant;
+- a change in a visible behavior or interaction;
+- a new public API or a cross-cutting mechanism;
+- an evolution of a legacy component, rather than a migration to its replacement.
+
+Reach out to the Prisme team, or open a GitHub issue if the need has to be tracked or prioritized.
+
+**Go straight to the pull request**, as long as neither the API nor the rendering changes, for:
+
+- a fix for a bug met in a product;
+- a task belonging to an already scoped Lucca technical project;
+- an alignment on a Figma mockup validated by the Prisme team;
+- an accessibility fix with no visual change;
+- an internal refactoring or optimization;
+- documentation, stories, tests or translations;
+- tooling (CI, lint, scripts, skills).
+
+This matters even more with an AI agent: it goes straight to a solution without knowing about ongoing discussions with other teams, so give it the context you gathered.
+
+When in doubt, ask.
 
 ## <a name="naming"></a> Naming
 
@@ -55,33 +82,6 @@ Overall, ask yourself: would I want to use this component, that input? Before de
 
 Finally, make sure you provide the right inputs and outputs for your component before releasing it, because once it's released, any change to its interface contract will result in a breaking change and nobody likes breaking changes.
 
-## <a name="before-you-start"></a> Before you start
-
-Some changes need a quick discussion with the Prisme team before any code is written. A few minutes upfront saves a pull request that gets rejected or rewritten.
-
-**Talk to us first** when you plan:
-
-- a new component or a new variant;
-- a change in a visible behavior or interaction;
-- a new public API or a cross-cutting mechanism;
-- an evolution of a legacy component, rather than a migration to its replacement.
-
-Reach out to the Prisme team, or open a GitHub issue if the need has to be tracked or prioritized.
-
-**Go straight to the pull request**, as long as neither the API nor the rendering changes, for:
-
-- a fix for a bug met in a product;
-- a task belonging to an already scoped Lucca technical project;
-- an alignment on a Figma mockup validated by the Prisme team;
-- an accessibility fix with no visual change;
-- an internal refactoring or optimization;
-- documentation, stories, tests or translations;
-- tooling (CI, lint, scripts, skills).
-
-This matters even more with an AI agent: it goes straight to a solution without knowing about ongoing discussions with other teams, so give it the context you gathered.
-
-When in doubt, ask.
-
 ## <a name="pull-requests"></a> Pull requests
 
 Many contributions are now written with the help of AI agents. That is fine, but it changes what we need from you by the time the pull request reaches us.
@@ -100,6 +100,8 @@ Draft pull requests are not reviewed. Mark yours as ready when:
 - the CI passes;
 - a story or a visual proof shows the change, if it is visible.
 
+Copilot reviews drafts automatically: address its comments before marking yours as ready.
+
 A pull request marked as ready without meeting these criteria goes back to draft.
 
 ### When we close a pull request
@@ -109,10 +111,13 @@ We close a pull request, with a comment explaining why, when:
 - it needed a discussion beforehand ([Before you start](#before-you-start)) and the team does not agree with the approach;
 - it does not follow the Prisme guidelines or the quality standards of this repository;
 - it duplicates an existing component or API;
-- its author has not been active for 45 days after a change request.
+- its author has not been active for 45 days after a change request;
+- it is a draft with no activity for 45 days (the branch is kept).
 
 ### Branches, titles and commit messages
 
+Fixes target `master`, features target the `release/X.Y` branch of the current cycle.
+
 Name branches `type/kebab-case-description` (`fix/select-option-aria-disabled`), and write pull request titles as conventional commits in English, subject in the imperative: `fix(tooltip): do not reopen when a closing overlay refocuses the trigger`. Same types on both sides — `feat`, `fix`, `chore`, `docs`, `test`, `refactor` — and the scope is the entrypoint being touched. Pull requests are squash-merged, so the title becomes the commit message kept in the history.
 
-Release pull requests, and those synchronizing `master` and `release/vX.X` (name those `chore/sync-21.4.1-to-22.0`), are merged with a merge commit, never squashed: squashing flattens the history shared by both branches, and the same changes come back on the next merge. Their title never becomes a commit message, so it is not bound to the convention above.
+Release pull requests, and those synchronizing `master` and `release/X.Y` (name those `chore/sync-21.4.1-to-22.0`), are merged with a merge commit, never squashed: squashing flattens the history shared by both branches, and the same changes come back on the next merge. Their title never becomes a commit message, so it is not bound to the convention above.
