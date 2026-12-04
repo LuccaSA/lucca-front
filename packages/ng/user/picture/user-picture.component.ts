@@ -1,7 +1,7 @@
-import { NgStyle } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, ViewEncapsulation } from '@angular/core';
 import { isNotNilOrEmptyString, luBooleanAttribute } from '@lucca-front/ng/core';
 import { LU_DEFAULT_DISPLAY_POLICY, LuDisplayFormat, LuDisplayFullname, LuDisplayHybrid, LuDisplayInitials, luUserDisplay } from '../display';
+import { ɵgetUserPicturePalette } from './user-picture.palette';
 import { UserPictureSize } from './user-picture.type';
 
 export interface LuUserPictureUserInput {
@@ -30,11 +30,10 @@ export const displayPictureFormatRecord: Record<LuDisplayFormat, LuDisplayInitia
 } as const satisfies Record<LuDisplayFormat, LuDisplayInitials>;
 
 /**
- * Displays user's picture or a placeholder with his/her initials and random bg color'
+ * Displays user's picture or a placeholder with their initials, colored from their name
  */
 @Component({
 	selector: 'lu-user-picture',
-	imports: [NgStyle],
 	templateUrl: './user-picture.component.html',
 	styleUrl: './user-picture.component.scss',
 	host: {
@@ -92,21 +91,7 @@ export class LuUserPictureComponent {
 		const user = this.user();
 		return user?.picture?.href || user?.pictureHref || null;
 	});
-	readonly style = linkedSignal(() => {
-		if (!this.hasPicture()) {
-			const hsl = this.#getNameHue();
-			return { 'background-color': `hsl(${hsl}, 60%, 60%)` };
-		}
-		return {};
-	});
-	readonly #getNameHue = computed(() => {
-		// we sum the chars in user's firstname + lastname
-		const charSum = luUserDisplay(this.user(), LuDisplayFullname.firstlast)
-			.split('')
-			.reduce((sum, a) => sum + a.charCodeAt(0), 0);
-		// and take a modulo 360 for hue
-		return charSum % 360;
-	});
+	readonly paletteClass = computed(() => (this.AI() ? null : `palette-${ɵgetUserPicturePalette(this.fullName())}`));
 
 	pictureError() {
 		const user = this.user();
@@ -119,7 +104,5 @@ export class LuUserPictureComponent {
 		}
 
 		this.hasPicture.set(false);
-		const hsl = this.#getNameHue();
-		this.style.set({ 'background-color': `hsl(${hsl}, 60%, 60%)` });
 	}
 }

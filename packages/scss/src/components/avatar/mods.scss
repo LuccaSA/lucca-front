@@ -1,5 +1,8 @@
+@use 'sass:map';
+
 @use '@lucca-front/icons/src/commons/utils/icon';
 @use '@lucca-front/icons/src/icon/exports' as icons;
+@use '@lucca-front/scss/src/commons/config';
 
 @mixin XS {
 	--components-avatar-size: 1.5rem;
@@ -86,6 +89,11 @@
 			font-size: var(--components-avatar-placeholder-size);
 		}
 	}
+}
+
+// The fallback value keeps the color available when the app does not load the palette.
+@mixin palette($palette) {
+	--components-avatar-picture-background: var(--palettes-#{$palette}-200, #{map.get(config.$palettesInterpolation, $palette, 200)});
 }
 
 @mixin AI {

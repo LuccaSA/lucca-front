@@ -7,7 +7,7 @@
 		[loading]="imageLoadingAttribute()"
 	/>
 } @else {
-	<div class="avatar-picture" [ngStyle]="AI() ? null : style()">
+	<div class="avatar-picture" [class]="paletteClass()">
 		<span class="avatar-picture-initials" translate="no" aria-hidden="true">{{ initials() }}</span>
 		@if (withAlt()) {
 			<span class="pr-u-mask">{{ fullName() }}</span>

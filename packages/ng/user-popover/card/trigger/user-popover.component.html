@@ -15,7 +15,7 @@
 					}
 					@case ("initials") {
 						@if (userInitials$ | async; as initials) {
-							<div class="avatar-picture" style.background-color="hsl({{ initials.color }}, 60%, 60%)">
+							<div class="avatar-picture" [class]="'palette-' + initials.palette">
 								<span class="avatar-picture-initials" translate="no">{{ initials.initials }}</span>
 							</div>
 						}
