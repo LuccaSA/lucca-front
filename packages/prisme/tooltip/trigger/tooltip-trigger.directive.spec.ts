@@ -1,4 +1,5 @@
-import { OverlayContainer } from '@angular/cdk/overlay';
+import { Overlay, OverlayContainer, OverlayRef } from '@angular/cdk/overlay';
+import { ComponentPortal } from '@angular/cdk/portal';
 import { Location } from '@angular/common';
 import { provideLocationMocks, SpyLocation } from '@angular/common/testing';
 import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, OnInit, signal, ViewChild, ViewContainerRef } from '@angular/core';
@@ -108,6 +109,23 @@ class DisabledHostComponent {
 	}
 }
 
+/** A trigger whose label is optional, like a calendar day without a label */
+@Component({
+	selector: 'lu-tooltip-unlabelled-host',
+	template: `<button type="button" luTooltip="">10</button>`,
+	imports: [LuTooltipTriggerDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class UnlabelledHostComponent {}
+
+/** Stands for a dialog, a popover or a dropdown panel around the trigger */
+@Component({
+	selector: 'lu-tooltip-surrounding-overlay',
+	template: '<p>Vegetable patch</p>',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class SurroundingOverlayComponent {}
+
 function directiveOf(fixture: ComponentFixture<unknown>): LuTooltipTriggerDirective {
 	return fixture.debugElement.query(By.directive(LuTooltipTriggerDirective)).injector.get(LuTooltipTriggerDirective);
 }
@@ -214,6 +232,78 @@ describe(`${LuTooltipTriggerDirective.name}: without a delegated trigger`, () =>
 		host.dispatchEvent(new MouseEvent('mouseleave'));
 		tick(150);
 		expect(directive.overlayRef?.hasAttached()).toBe(false);
+	}));
+});
+
+describe(`${LuTooltipTriggerDirective.name}: Escape inside an overlay`, () => {
+	// The CDK hands Escape to the topmost overlay listening to it, from a listener on the body
+	let surroundingOverlay: OverlayRef;
+	const escapesReceived = vi.fn();
+
+	beforeEach(() => {
+		surroundingOverlay = TestBed.inject(Overlay).create();
+		surroundingOverlay.attach(new ComponentPortal(SurroundingOverlayComponent));
+		surroundingOverlay.keydownEvents().subscribe((event) => {
+			if (event.key === 'Escape') {
+				escapesReceived();
+			}
+		});
+	});
+
+	afterEach(() => {
+		surroundingOverlay.dispose();
+		escapesReceived.mockReset();
+		TestBed.inject(OverlayContainer).getContainerElement().remove();
+	});
+
+	it('closes on Escape without closing the overlay around it', fakeAsync(() => {
+		const fixture = TestBed.createComponent(PlainHostComponent);
+		fixture.detectChanges();
+		const directive = directiveOf(fixture);
+		const host = fixture.nativeElement.querySelector('span') as HTMLElement;
+		host.dispatchEvent(new FocusEvent('focus'));
+		tick(150);
+		expect(directive.overlayRef?.hasAttached()).toBe(true);
+
+		pressEscape(host);
+
+		expect(directive.overlayRef?.hasAttached()).toBe(false);
+		expect(escapesReceived).not.toHaveBeenCalled();
+	}));
+
+	it('lets the next Escape close the overlay around it once the tooltip is closed', fakeAsync(() => {
+		const fixture = TestBed.createComponent(PlainHostComponent);
+		fixture.detectChanges();
+		const host = fixture.nativeElement.querySelector('span') as HTMLElement;
+		host.dispatchEvent(new FocusEvent('focus'));
+		tick(150);
+		pressEscape(host);
+
+		pressEscape(host);
+
+		expect(escapesReceived).toHaveBeenCalledOnce();
+	}));
+
+	it('lets Escape close the overlay around it when no tooltip is displayed', fakeAsync(() => {
+		const fixture = TestBed.createComponent(PlainHostComponent);
+		fixture.detectChanges();
+		const host = fixture.nativeElement.querySelector('span') as HTMLElement;
+
+		pressEscape(host);
+
+		expect(escapesReceived).toHaveBeenCalledOnce();
+	}));
+
+	it('lets Escape close the overlay around it when the tooltip has no content to display', fakeAsync(() => {
+		const fixture = TestBed.createComponent(UnlabelledHostComponent);
+		fixture.detectChanges();
+		const host = fixture.nativeElement.querySelector('button') as HTMLElement;
+		host.dispatchEvent(new FocusEvent('focus'));
+		tick(150);
+
+		pressEscape(host);
+
+		expect(escapesReceived).toHaveBeenCalledOnce();
 	}));
 });
 
