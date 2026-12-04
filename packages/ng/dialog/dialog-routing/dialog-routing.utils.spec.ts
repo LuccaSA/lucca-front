@@ -4,8 +4,8 @@ import { ActivatedRoute, provideRouter, Route, Router, RouterFeatures, RouterOut
 import { injectDialogData, injectDialogRef, LuDialogRef } from '../model';
 
 import { By } from '@angular/platform-browser';
-import { EMPTY, Observable, Subject } from 'rxjs';
-import { vi } from 'vitest';
+import { EMPTY, Observable, of, Subject, throwError } from 'rxjs';
+import { MockInstance, vi } from 'vitest';
 import { LuDialogService } from '../dialog.service';
 import { DIALOG_ROUTE_CLOSE_TRIGGER, DIALOG_ROUTE_DISMISS_TRIGGER, DialogRouteCloseTrigger, DialogRouteDismissTrigger } from './dialog-routing.models';
 import { dialogLazyRouteFactory, DialogFactoryResultOptions, dialogRouteFactory } from './dialog-routing.utils';
@@ -370,6 +370,181 @@ describe('dialog-routing.utils', () => {
 			await expect(navigated).resolves.toBe(false);
 			expect(emptyGuard).toHaveBeenCalledTimes(1);
 			expect($dialogRef().dismiss).not.toHaveBeenCalled();
+		});
+
+		describe('with a canClose in its dialog config', () => {
+			async function openDialogWithCanClose(canClose: (dialog: DialogRoutingTestComponent) => boolean | Observable<boolean>, ...canDeactivate: (() => boolean)[]) {
+				const addRouteWithCanClose = dialogRouteFactory(DialogRoutingTestComponent, { dialogConfig: { canClose } });
+				const route = addRouteWithCanClose({
+					path: 'test/:name',
+					dataFactory: () => ({ foo: 'bar' }),
+					dialogRouteConfig: canDeactivate.length ? { canDeactivate } : undefined,
+				});
+				const { router, fixture } = initTest(route);
+
+				await router.navigateByUrl('/test/bar');
+				fixture.detectChanges();
+				await fixture.whenStable();
+				await vi.runAllTimersAsync();
+
+				// Use real timers to avoid infinite timer loop from router navigation
+				vi.useRealTimers();
+
+				const dismissed = vi.fn();
+				$dialogRef().dismissed$.subscribe(dismissed);
+				return { router, fixture, dismissed };
+			}
+
+			it.each<{ answer: string; canClose: () => boolean | Observable<boolean> }>([
+				{ answer: 'false', canClose: () => false },
+				{ answer: 'of(false)', canClose: () => of(false) },
+				{ answer: 'EMPTY', canClose: () => EMPTY },
+			])('should keep the dialog open when canClose answers $answer', async ({ canClose }) => {
+				// Arrange
+				const canCloseSpy = vi.fn(canClose);
+				const { router, fixture, dismissed } = await openDialogWithCanClose(canCloseSpy);
+
+				// Act
+				$dialogRef().dismiss();
+				await fixture.whenStable();
+
+				// Assert
+				expect(canCloseSpy).toHaveBeenCalledOnce();
+				expect(dismissed).not.toHaveBeenCalled();
+				expect(router.url).toBe('/test/bar');
+			});
+
+			it('should give canClose the component of the route, and dismiss when it allows it', async () => {
+				// Arrange
+				const canClose = vi.fn((dialog: DialogRoutingTestComponent) => dialog.dialogData.foo === 'bar');
+				const { router, dismissed } = await openDialogWithCanClose(canClose);
+
+				// Act
+				$dialogRef().dismiss();
+
+				// Assert
+				await vi.waitFor(() => expect(router.url).toBe('/'));
+				expect(dismissed).toHaveBeenCalledOnce();
+				expect(canClose.mock.calls[0][0]).toBeInstanceOf(DialogRoutingTestComponent);
+			});
+
+			it('should not run canDeactivate guards once canClose refuses', async () => {
+				// Arrange
+				const canDeactivateGuard = vi.fn(() => true);
+				const { router, fixture, dismissed } = await openDialogWithCanClose(() => false, canDeactivateGuard);
+
+				// Act
+				$dialogRef().dismiss();
+				await fixture.whenStable();
+
+				// Assert
+				expect(canDeactivateGuard).not.toHaveBeenCalled();
+				expect(dismissed).not.toHaveBeenCalled();
+				expect(router.url).toBe('/test/bar');
+			});
+
+			it('should still run canDeactivate guards when canClose allows it', async () => {
+				// Arrange
+				const canDeactivateGuard = vi.fn(() => false);
+				const { router, fixture, dismissed } = await openDialogWithCanClose(() => true, canDeactivateGuard);
+
+				// Act
+				$dialogRef().dismiss();
+				await fixture.whenStable();
+
+				// Assert
+				expect(canDeactivateGuard).toHaveBeenCalledOnce();
+				expect(dismissed).not.toHaveBeenCalled();
+				expect(router.url).toBe('/test/bar');
+			});
+
+			it('should leave a navigation to canDeactivate, without asking canClose', async () => {
+				// Arrange
+				const canClose = vi.fn(() => false);
+				const { router } = await openDialogWithCanClose(canClose);
+
+				// Act
+				await router.navigateByUrl('/');
+
+				// Assert
+				expect(router.url).toBe('/');
+				expect(canClose).not.toHaveBeenCalled();
+			});
+
+			describe('when a guard fails', () => {
+				const guardError = new Error('guard failed');
+				let consoleError: MockInstance<typeof console.error>;
+
+				beforeEach(() => {
+					consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+				});
+
+				afterEach(() => {
+					consoleError.mockRestore();
+				});
+
+				it.each<{ failure: string; canClose: () => boolean | Observable<boolean> }>([
+					{
+						failure: 'throws',
+						canClose: () => {
+							throw guardError;
+						},
+					},
+					{ failure: 'errors', canClose: () => throwError(() => guardError) },
+				])('should keep the dialog open and report the error when canClose $failure', async ({ canClose }) => {
+					// Arrange
+					const { router, fixture, dismissed } = await openDialogWithCanClose(canClose);
+
+					// Act
+					$dialogRef().dismiss();
+					await fixture.whenStable();
+
+					// Assert
+					expect(dismissed).not.toHaveBeenCalled();
+					expect(router.url).toBe('/test/bar');
+					expect(consoleError).toHaveBeenCalledExactlyOnceWith(guardError);
+				});
+
+				it('should keep the dialog open and report the error when a canDeactivate guard throws', async () => {
+					// Arrange
+					const failingGuard = vi.fn((): boolean => {
+						throw guardError;
+					});
+					const { router, fixture, dismissed } = await openDialogWithCanClose(() => true, failingGuard);
+
+					// Act
+					$dialogRef().dismiss();
+					await fixture.whenStable();
+
+					// Assert
+					expect(failingGuard).toHaveBeenCalledOnce();
+					expect(dismissed).not.toHaveBeenCalled();
+					expect(router.url).toBe('/test/bar');
+					expect(consoleError).toHaveBeenCalledExactlyOnceWith(guardError);
+				});
+
+				it('should still listen to the escape key after canClose failed', async () => {
+					// Arrange
+					const canClose = vi
+						.fn<() => boolean>()
+						.mockImplementationOnce(() => {
+							throw guardError;
+						})
+						.mockReturnValue(true);
+					const { router, fixture, dismissed } = await openDialogWithCanClose(canClose);
+					const pressEscape = () => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+					// Act
+					pressEscape();
+					await fixture.whenStable();
+					pressEscape();
+
+					// Assert
+					await vi.waitFor(() => expect(router.url).toBe('/'));
+					expect(canClose).toHaveBeenCalledTimes(2);
+					expect(dismissed).toHaveBeenCalledOnce();
+				});
+			});
 		});
 
 		describe.each([
