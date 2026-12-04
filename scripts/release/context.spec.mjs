@@ -103,6 +103,37 @@ describe('changedComponents', () => {
 			expect(components).toEqual({ withChangelog: [owner], withoutChangelog: [] });
 		},
 	);
+
+	it('should attribute a SCSS component to its same-named changelog and to every component importing it', () => {
+		const changedFiles = ['packages/scss/src/components/segmentedControl/index.scss'];
+		const scssImporters = parseScssImports([
+			"origin/master:packages/ng/segmented-control/segmented-control.component.scss:1:@use '@lucca-front/scss/src/components/segmentedControl';",
+			"origin/master:packages/ng/segmented-control-tabs/segmented-control-tabs.component.scss:1:@use '@lucca-front/scss/src/components/segmentedControl';",
+		]);
+
+		const components = changedComponents(
+			changedFiles,
+			[...changelogDirs, 'packages/ng/segmented-control', 'packages/ng/segmented-control-tabs'],
+			scssImporters,
+		);
+
+		expect(components).toEqual({
+			withChangelog: ['packages/ng/segmented-control', 'packages/ng/segmented-control-tabs'],
+			withoutChangelog: [],
+		});
+	});
+
+	it.each`
+		changedFile                           | owner
+		${'packages/prisme/tag/tag.ts'}       | ${'packages/ng/tag'}
+		${'packages/ng/button/public-api.ts'} | ${'packages/prisme/button'}
+	`('should attribute $changedFile to $owner when its own package keeps no changelog at that path', ({ changedFile, owner }) => {
+		const changedFiles = [changedFile];
+
+		const components = changedComponents(changedFiles, [...changelogDirs, 'packages/ng/tag']);
+
+		expect(components).toEqual({ withChangelog: [owner], withoutChangelog: [] });
+	});
 });
 
 describe('syncCandidates', () => {

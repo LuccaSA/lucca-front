@@ -125,6 +125,12 @@ describe('releaseDeclaration', () => {
 		expect(() => releaseDeclaration(release, 'v22.1.3')).toThrow(/déjà sortie/);
 	});
 
+	it('should refuse a patch outside the line of the last reachable tag', () => {
+		const release = '22.2.1';
+
+		expect(() => releaseDeclaration(release, 'v22.1.3')).toThrow(/22\.2/);
+	});
+
 	it('should refuse a release that is not X.Y.Z', () => {
 		const release = '22.2';
 
