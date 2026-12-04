@@ -1,7 +1,7 @@
 import { assertInInjectionContext, ChangeDetectionStrategy, Component, DestroyRef, inject, Injector, OnDestroy, OnInit, runInInjectionContext, signal, TemplateRef, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, CanDeactivateFn, DeprecatedGuard, GuardResult, Router, RouterOutlet } from '@angular/router';
-import { concat, defaultIfEmpty, defer, every, map, Observable, of, take } from 'rxjs';
+import { catchError, concat, defaultIfEmpty, defer, every, map, Observable, of, take } from 'rxjs';
 import { provideLuDialog } from '../dialog.providers';
 import { LuDialogService } from '../dialog.service';
 import { LuDialogData, LuDialogRef, LuDialogResult } from '../model';
@@ -154,8 +154,18 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 			// Like the router, guards run one after the other and the first veto stops the chain.
 			// Each guard counts once, and the whole chain resolves to a single boolean.
 			// A guard that completes without a value is a veto: the router rejects it too (`EmptyError`).
+			// A guard that fails, by throwing or with an error, is a veto too: the router cancels the navigation on it.
 			const guards: (() => Observable<GuardResult>)[] = [...(canClose ? [() => this.#callCanClose(canClose)] : []), ...canDeactivate.map((cD) => () => this.callCanDeactivateFn(cD))];
-			const results$ = guards.map((guard) => defer(guard).pipe(take(1), defaultIfEmpty(false)));
+			const results$ = guards.map((guard) =>
+				defer(guard).pipe(
+					take(1),
+					defaultIfEmpty(false),
+					catchError((error: unknown) => {
+						console.error(error);
+						return of(false);
+					}),
+				),
+			);
 
 			return concat(...results$).pipe(
 				map((guardResult) => (typeof guardResult === 'boolean' ? guardResult : true)),
@@ -168,11 +178,7 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 		const instance = this.dialogComponentInstance();
 
 		// If instance is null, it means the dialog is already closed: there is nothing left to guard.
-		try {
-			return instance ? deferrableToObservable(canClose(instance)) : of(true);
-		} catch {
-			return of(true);
-		}
+		return instance ? deferrableToObservable(canClose(instance)) : of(true);
 	}
 
 	callCanDeactivateFn(canDeactivateFn: CanDeactivateFn<C> | DeprecatedGuard): Observable<GuardResult> {
