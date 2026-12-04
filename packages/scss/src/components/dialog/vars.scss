@@ -1,6 +1,7 @@
 @mixin vars {
 	--components-dialog-size: 40rem;
 	--components-dialog-width: var(--components-dialog-size);
+	--components-dialog-container: none;
 	--components-dialog-height: fit-content;
 	--components-dialog-maxWidth: calc(100vi - (var(--pr-t-spacings-200) * 2) - var(--commons-pushPanel-inlineSize));
 	--components-dialog-maxHeight: calc(100dvb - (var(--pr-t-spacings-200) * 2));

@@ -9,6 +9,7 @@
 	animation-duration: var(--components-dialog-animationDuration);
 	inset: var(--components-dialog-inset);
 	inline-size: var(--components-dialog-width);
+	container: var(--components-dialog-container);
 	block-size: var(--components-dialog-height);
 	min-block-size: var(--components-dialog-minBlockSize);
 	background-color: var(--palettes-neutral-0);

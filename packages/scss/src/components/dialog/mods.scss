@@ -17,6 +17,10 @@
 	--components-dialog-size: fit-content;
 }
 
+@mixin zone {
+	--components-dialog-container: zone / inline-size;
+}
+
 @mixin L {
 	--components-dialog-size: 50rem;
 }

@@ -1,6 +1,9 @@
 @mixin vars {
 	--components-mainLayout-flexDirection: column;
+	--components-mainLayout-sidebar-container: none;
 	--components-mainLayout-sidebar-inlineSize: auto;
+	--components-mainLayout-sidebar-inlineSizeWide: auto;
+	--components-mainLayout-content-container: none;
 	--components-mainLayout-content-inside-header-position: static;
 	--components-mainLayout-content-inside-footer-position: static;
 	--components-mainLayout-content-inside-block-position: static;

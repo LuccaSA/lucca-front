@@ -5,13 +5,13 @@ import { PocSegmentedComponent } from './poc-segmented.component';
 
 const layoutCode = `<div class="myLayout">
 	<main>…</main>
-	<aside class="myLayout-aside">
+	<aside class="myLayout-aside pr-u-containerZone">
 		<lu-segmented-control>…</lu-segmented-control>
 	</aside>
 </div>`;
 
-const cssCode = `.myLayout-aside {
-	container: zone / inline-size;
+const cssCode = `// A width that doesn’t come from the content
+.myLayout-aside {
 	inline-size: 20rem;
 }`;
 
@@ -33,7 +33,7 @@ const sassCode = `// styles.scss — same call as in step 2
 	template: `
 		<div class="pocCustomZoneStory-layout">
 			<div class="pocCustomZoneStory-main"><p class="pocLabel">Layout maison, sans lu-main-layout</p></div>
-			<div class="pocCustomZoneStory-aside">
+			<div class="pocCustomZoneStory-aside pr-u-containerZone">
 				<p class="pocLabel">Colonne de 320px, déclarée comme zone</p>
 				<poc-segmented />
 			</div>
@@ -41,8 +41,8 @@ const sassCode = `// styles.scss — same call as in step 2
 
 		<div class="pocDoc">
 			<p>
-				Le layout maison de <a href="./?path=/story/qa-responsive-poc-3-hors-zone--story" target="_top">l’étape 3, « Hors zone »</a>, dont la colonne se déclare cette fois comme zone, avec le nom
-				qu’interroge la mixin : <code>zone</code>.
+				Le layout maison de <a href="./?path=/story/qa-responsive-poc-3-hors-zone--story" target="_top">l’étape 3, « Hors zone »</a>, dont la colonne se déclare cette fois comme zone avec l’utilitaire
+				<code>pr-u-containerZone</code> : <code>container: zone / inline-size</code>, le nom qu’interroge la mixin.
 			</p>
 			<p>À observer : la colonne fait 320px, sous le palier XXS (480px) : le segmented control passe à la verticale, alors que l’écran est large. Sans zone, à l’étape 3, il restait horizontal.</p>
 			<p>

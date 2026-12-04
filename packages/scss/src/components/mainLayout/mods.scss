@@ -1,5 +1,6 @@
 @mixin wide {
 	--components-mainLayout-flexDirection: row;
+	--components-mainLayout-sidebar-inlineSize: var(--components-mainLayout-sidebar-inlineSizeWide);
 }
 
 @mixin stickyHeaderHorizontal {
@@ -38,7 +39,10 @@
 }
 
 @mixin contentZone {
-	.mainLayout-content {
-		container: zone / inline-size;
-	}
+	--components-mainLayout-content-container: zone / inline-size;
+}
+
+@mixin sidebarZone {
+	--components-mainLayout-sidebar-container: zone / inline-size;
+	--components-mainLayout-sidebar-inlineSizeWide: 20rem;
 }

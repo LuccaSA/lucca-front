@@ -1,0 +1,12 @@
+@use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
+
+// What an application writes, scoped to this story
+@include segmentedControl.responsive('container', $scope: '.pocDialogZoneStory');
+
+// The dialog is fixed to the viewport: in this story, it opens over the simulated application only,
+// and over the measure lines, like any overlay
+.pocDialogZoneStory-app {
+	contain: layout;
+	position: relative;
+	z-index: 2;
+}

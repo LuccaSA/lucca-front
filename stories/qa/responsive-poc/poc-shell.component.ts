@@ -36,7 +36,7 @@ import { MainLayoutComponent } from '@lucca-front/ng/main-layout';
 						</button>
 					</nav>
 				}
-				<lu-main-layout class="pocShell-content" [contentZone]="contentZone()">
+				<lu-main-layout class="pocShell-content" [contentZone]="contentZone()" [sidebarZone]="sidebarZone()">
 					<ng-content select="[mainLayoutSidebar]" ngProjectAs="[mainLayoutSidebar]" />
 					<ng-content />
 				</lu-main-layout>
@@ -74,6 +74,8 @@ export class PocShellComponent {
 	// Initial state from the Figma mockups; everything is then driven from the interface
 	// The content of lu-main-layout is a zone, as an application that switched to container queries declares it
 	readonly contentZone = input(true, { transform: booleanAttribute });
+	// The sidebar of lu-main-layout is a zone too, with a width of its own on a wide layout
+	readonly sidebarZone = input(false, { transform: booleanAttribute });
 
 	readonly navShown = signal(true);
 	readonly navCollapsed = signal(false);

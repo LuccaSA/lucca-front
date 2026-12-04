@@ -56,9 +56,12 @@ const outputCode = `/* the call, in @layer responsive */
 
 		<div class="pocDoc">
 			<p>
-				Une dialog s’ouvre en overlay, au-dessus de tout, hors de toute zone. Un appel en &#64;container ne l’atteint donc pas. Elle n’est concernée que par un appel qui la vise : en &#64;media, ou
-				avec une portée assez large pour contenir les overlays, comme une classe sur la racine de l’application. Même là, elle garde ses propres marges : la mixin ne prend jamais le pas sur un
-				contexte.
+				Une dialog s’ouvre en overlay, au-dessus de tout, hors de toute zone. Un appel en &#64;container ne l’atteint donc pas, sauf si elle est elle-même déclarée comme zone (<a
+					href="./?path=/story/qa-responsive-poc-17-zone-dans-une-dialog--story"
+					target="_top"
+					>l’étape 17</a
+				>). Elle n’est concernée que par un appel qui la vise : en &#64;media, ou avec une portée assez large pour contenir les overlays, comme une classe sur la racine de l’application. Même là, elle
+				garde ses propres marges : la mixin ne prend jamais le pas sur un contexte.
 			</p>
 			<p>À observer : à partir de S (800px d’écran), l’appel poserait les marges larges (32px), et le footer de la dialog garde pourtant ses marges de 24px.</p>
 

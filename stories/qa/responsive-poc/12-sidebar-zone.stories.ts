@@ -4,20 +4,16 @@ import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocSegmentedComponent } from './poc-segmented.component';
 import { PocShellComponent } from './poc-shell.component';
 
-const layoutCode = `<lu-main-layout class="myLayout" contentZone>
-	<div mainLayoutSidebar class="myLayout-sidebar">
+const layoutCode = `<lu-main-layout class="myLayout" contentZone sidebarZone>
+	<div mainLayoutSidebar>
 		<lu-segmented-control>…</lu-segmented-control>
 	</div>
 	…
 </lu-main-layout>`;
 
-const cssCode = `// The sidebar of lu-main-layout is as wide as its content by default: give it a width first
+const cssCode = `// Optional: another width than the default one (20rem), on a wide layout
 .myLayout {
-	--components-mainLayout-sidebar-inlineSize: 20rem;
-}
-
-.myLayout-sidebar {
-	container: zone / inline-size;
+	--components-mainLayout-sidebar-inlineSizeWide: 24rem;
 }`;
 
 const sassCode = `// styles.scss — same call as in step 2
@@ -36,7 +32,7 @@ const sassCode = `// styles.scss — same call as in step 2
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocSidebarZoneStory', 'data-poc-zone': '', 'data-poc-viewport': '' },
 	template: `
-		<poc-shell>
+		<poc-shell sidebarZone>
 			<div mainLayoutSidebar class="pocSidebarZoneStory-sidebar">
 				<p class="pocLabel">Sidebar de 320px, déclarée comme zone</p>
 				<poc-segmented />
@@ -46,8 +42,8 @@ const sassCode = `// styles.scss — same call as in step 2
 
 		<div class="pocDoc">
 			<p>
-				Même besoin qu’à <a href="./?path=/story/qa-responsive-poc-4-poser-sa-propre-zone--story" target="_top">l’étape 4, « Poser sa propre zone »</a>, dans la sidebar de lu-main-layout. Précaution
-				en plus : par défaut, la sidebar prend la largeur de son contenu, ce qu’une zone ne permet pas. L’application lui donne d’abord une largeur.
+				Même besoin qu’à <a href="./?path=/story/qa-responsive-poc-4-poser-sa-propre-zone--story" target="_top">l’étape 4, « Poser sa propre zone »</a>, dans la sidebar de lu-main-layout, avec l’input
+				<code>sidebarZone</code> (la classe <code>mod-sidebarZone</code> en HTML). Il déclare la sidebar comme zone et lui donne une largeur de 20rem quand le layout est en ligne.
 			</p>
 			<p>À observer : la sidebar fait 320px, sous le palier XXS (480px) : son segmented control passe à la verticale, quelle que soit la largeur de l’écran ou du contenu.</p>
 			<p>Le même mécanisme sur un composant plus chargé : <a href="./?path=/story/qa-responsive-poc-13-footer-deux-états--story" target="_top">l’étape 13, « Footer : deux états »</a>.</p>
@@ -67,7 +63,11 @@ const sassCode = `// styles.scss — same call as in step 2
 						<code>container-type: inline-size</code> ignore la largeur des enfants. La sidebar a par défaut <code>inline-size: auto</code> : sans largeur explicite, elle s’effondre à 0 dès qu’elle
 						devient une zone.
 					</li>
-					<li>La largeur passe par la variable du composant, <code>--components-mainLayout-sidebar-inlineSize</code>, posée sur lu-main-layout.</li>
+					<li>
+						Avec <code>sidebarZone</code>, la largeur passe par <code>--components-mainLayout-sidebar-inlineSizeWide</code> (20rem), que le layout n’applique qu’en ligne : en colonne, sur un écran
+						étroit, la sidebar garde toute la largeur et prend sa largeur du layout, pas de son contenu.
+					</li>
+					<li>L’application change la largeur avec cette variable, dans sa couche <code>product</code>.</li>
 				</ul>
 			</details>
 		</div>

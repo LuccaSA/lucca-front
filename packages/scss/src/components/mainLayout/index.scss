@@ -28,6 +28,10 @@
 			@include contentZone;
 		}
 
+		&.mod-sidebarZone {
+			@include sidebarZone;
+		}
+
 		&:has(.mainLayout-content-inside-header.mod-sticky) {
 			@include stickyHeaderVertical;
 		}

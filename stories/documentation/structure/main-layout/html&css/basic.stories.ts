@@ -21,6 +21,7 @@ interface MainLayoutHTMLBasicStory {
 	palette: string;
 	responsive: 'wideM' | '';
 	contentZone: boolean;
+	sidebarZone: boolean;
 }
 
 export default {
@@ -88,8 +89,13 @@ export default {
 			},
 			description: 'Modifie le comportement responsive du layout.',
 		},
+		sidebarZone: {
+			if: { arg: 'sidebar', truthy: true },
+			description:
+				'Déclare le panneau latéral comme zone (`container: zone / inline-size`) et lui donne une largeur de 20rem quand le layout est en ligne (`--components-mainLayout-sidebar-inlineSizeWide`).',
+		},
 		contentZone: {
-			description: 'Ajoute la classe `mod-contentZone` : déclare le contenu comme zone (`container: zone / inline-size`), suivie par les composants dont l’application appelle la mixin `responsive`.',
+			description: 'Déclare le contenu comme zone (`container: zone / inline-size`) : les composants dont l’application appelle la mixin `responsive` suivent sa largeur plutôt que celle de l’écran.',
 		},
 	},
 	render: (args: MainLayoutHTMLBasicStory) => {
@@ -147,6 +153,7 @@ export default {
 		const paletteClass = args.palette && args.palette !== 'none' ? ` palette-${args.palette}` : ``;
 		const responsiveClass = args.responsive ? ` mod-${args.responsive}` : ``;
 		const contentZoneClass = args.contentZone ? ` mod-contentZone` : ``;
+		const sidebarZoneClass = args.sidebar && args.sidebarZone ? ` mod-sidebarZone` : ``;
 
 		const sidebarContainer = args.sidebar
 			? `
@@ -248,7 +255,7 @@ export default {
 				`,
 			],
 			template: `
-		<main role="main" class="mainLayout${paletteClass}${responsiveClass}${contentZoneClass}">${bubblesStartEndContainer}${bubblesEndStartContainer}${sidebarContainer}
+		<main role="main" class="mainLayout${paletteClass}${responsiveClass}${contentZoneClass}${sidebarZoneClass}">${bubblesStartEndContainer}${bubblesEndStartContainer}${sidebarContainer}
 			<div class="mainLayout-content">
 				<div class="mainLayout-content-inside">${headerContainer}${content}${footerContainer}
 				</div>
@@ -276,5 +283,6 @@ export const Basic = {
 		palette: 'none',
 		responsive: '',
 		contentZone: false,
+		sidebarZone: false,
 	},
 };
