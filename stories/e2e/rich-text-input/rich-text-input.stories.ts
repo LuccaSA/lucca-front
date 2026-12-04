@@ -41,21 +41,34 @@ export const BasicTEST = createTestStory(WithTagPluginWithNoInitialValue, async 
 		await userEvent.type(editor, '{Enter}');
 		await clickToolbarButton('Liste à puces');
 		await userEvent.type(editor, 'Premier point{Enter}Second point');
-		await clickToolbarButton('Liste à puces');
 		await waitForAngular();
 
-		await expectNgModelDisplay(context.canvasElement, 'Premier point');
-		await expectNgModelDisplay(context.canvasElement, 'Second point');
+		await expectNgModelDisplay(context.canvasElement, '<ul><li value="1"><span>Premier point</span></li><li value="2"><span>Second point</span></li></ul>');
+
+		// Clicking the button again turns the whole list back into paragraphs
+		await clickToolbarButton('Liste à puces');
 	});
 
 	await context.step('Create a numbered list', async () => {
+		await userEvent.type(editor, '{Enter}');
 		await clickToolbarButton('Liste numérotée');
 		await userEvent.type(editor, 'Troisieme point{Enter}Quatrieme point');
-		await clickToolbarButton('Liste numérotée');
 		await waitForAngular();
 
-		await expectNgModelDisplay(context.canvasElement, 'Troisieme point');
-		await expectNgModelDisplay(context.canvasElement, 'Quatrieme point');
+		await expectNgModelDisplay(context.canvasElement, '<ol><li value="1"><span>Troisieme point</span></li><li value="2"><span>Quatrieme point</span></li></ol>');
+
+		await clickToolbarButton('Liste numérotée');
+	});
+
+	await context.step('Add a list item with Shift+Enter, as a line break cannot be written in a Markdown list', async () => {
+		await userEvent.type(editor, '{Enter}');
+		await clickToolbarButton('Liste à puces');
+		await userEvent.type(editor, 'Carottes{Shift>}{Enter}{/Shift}Poireaux');
+		await waitForAngular();
+
+		await expectNgModelDisplay(context.canvasElement, '<ul><li value="1"><span>Carottes</span></li><li value="2"><span>Poireaux</span></li></ul>');
+
+		await clickToolbarButton('Liste à puces');
 	});
 
 	await context.step('Create a link', async () => {
