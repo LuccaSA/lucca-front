@@ -168,7 +168,11 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 		const instance = this.dialogComponentInstance();
 
 		// If instance is null, it means the dialog is already closed: there is nothing left to guard.
-		return instance ? deferrableToObservable(canClose(instance)) : of(true);
+		try {
+			return instance ? deferrableToObservable(canClose(instance)) : of(true);
+		} catch {
+			return of(true);
+		}
 	}
 
 	callCanDeactivateFn(canDeactivateFn: CanDeactivateFn<C> | DeprecatedGuard): Observable<GuardResult> {
