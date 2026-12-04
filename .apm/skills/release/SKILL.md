@@ -118,6 +118,12 @@ Sauter cette sous-étape, et le dire dans le rapport, si `.github/skills/_lucca-
 npm run skills:update -- --minor X.Y
 ```
 
+**Avancer la borne des changelogs.** La skill documente l'API jusqu'au tag figé dans son manifeste (`lastTag`), pas jusqu'au dernier tag publié : un tag posé après le merge ne réécrit donc aucune page dans la PR suivante. C'est la PR de release qui avance cette borne, jusqu'au dernier tag publié, dans le même commit que le rafraîchissement ; le point de départ des changelogs (`sinceTag`, dernier tag publié de la majeure précédente) avance avec elle :
+
+```bash
+npm run skills:update -- --last-tag <PREV_TAG>
+```
+
 **Choisir la release ZeroHeight.** La mineure que documente la skill, `M.m`, est celle de son manifeste (la mineure déclarée, ou celle du dernier tag publié pour un patch) :
 
 ```bash
