@@ -30,7 +30,10 @@ export class DurationPickerComponent extends BasePickerComponent {
 	readonly intl = input(...intlInputOptions(LU_DURATION_PICKER_TRANSLATIONS));
 
 	readonly value = model<ISO8601Duration>('PT0S');
-	readonly max = input<ISO8601Duration>('PT99H');
+	/**
+	 * Longest duration that can be picked. `undefined`, which signal forms bind when the field has no `max()` rule, falls back to the default.
+	 */
+	readonly max = input<ISO8601Duration, ISO8601Duration | undefined>('PT99H', { transform: (max) => max ?? 'PT99H' });
 
 	readonly displayArrows = input(false, { transform: luBooleanAttribute });
 

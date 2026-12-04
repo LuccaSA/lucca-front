@@ -6,6 +6,7 @@ import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { By } from '@angular/platform-browser';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { addDays } from 'date-fns';
+import type { Mock } from 'vitest';
 import { CalendarMode } from '../calendar2/calendar-mode';
 import { DATE_FORMAT, DateFormat } from '../date2.type';
 import { DateInputComponent } from './date-input.component';
@@ -523,6 +524,53 @@ describe('DateInputComponent', () => {
 
 				expect(formControl.value).toEqual(new Date(2024, 0, 15));
 			});
+		});
+	});
+
+	describe('Escape', () => {
+		let pageListener: Mock<(event: Event) => void>;
+
+		beforeEach(() => {
+			pageListener = vi.fn();
+			document.addEventListener('keydown', pageListener);
+		});
+
+		afterEach(() => document.removeEventListener('keydown', pageListener));
+
+		function pressEscape(input: HTMLInputElement): void {
+			input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+			fixture.detectChanges();
+		}
+
+		function getPopover(): PopoverDirective {
+			return fixture.debugElement.query(By.directive(PopoverDirective)).injector.get(PopoverDirective);
+		}
+
+		it('should close the calendar without letting Escape reach the page, so a dialog around the field stays open', () => {
+			// Arrange
+			const input = createHost(new FormControl<Date | null>(null));
+			input.focus();
+			input.click();
+			fixture.detectChanges();
+
+			// Act
+			pressEscape(input);
+
+			// Assert
+			expect(getPopover().opened()).toBe(false);
+			expect(pageListener).not.toHaveBeenCalled();
+		});
+
+		it('should let Escape reach the page when the calendar is closed, so a dialog around the field can close', () => {
+			// Arrange
+			const input = createHost(new FormControl<Date | null>(null));
+			input.focus();
+
+			// Act
+			pressEscape(input);
+
+			// Assert
+			expect(pageListener).toHaveBeenCalledOnce();
 		});
 	});
 

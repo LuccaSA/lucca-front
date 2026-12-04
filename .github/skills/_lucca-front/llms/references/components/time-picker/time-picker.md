@@ -30,7 +30,7 @@ import { TimePickerComponent } from '@lucca-front/ng/time';
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | — |
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `max` | `max` | ``${string}:${string}:${string}`` | `MAX_TIME` | — | — | — |
+| `max` | `max` | `ISO8601Time, ISO8601Time \| undefined` | `MAX_TIME` | — | — | — |
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `forceMeridiemDisplay` | `forceMeridiemDisplay` | `unknown` | `null` | — | `luNullableBooleanAttribute` | — |
 | `label` | `label` | `string` | — | — | — | — |
@@ -64,7 +64,7 @@ import { TimePickerComponent } from '@lucca-front/ng/time';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

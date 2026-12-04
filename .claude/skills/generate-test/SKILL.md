@@ -5,11 +5,11 @@ description: 'Génère des tests unitaires `*.spec.ts` (Vitest + TestBed) pour u
 
 # Skill : generate-test
 
-Génère un fichier `*.spec.ts` à côté de la cible (composant, directive, service, pipe, fonction utilitaire) en suivant les conventions de test du repository (Vitest + `@analogjs/vite-plugin-angular`, `happy-dom`, `TestBed`, APIs signal-based) et les bonnes pratiques d'[Angular](https://angular.dev/guide/testing).
+Génère un fichier `*.spec.ts` à côté de la cible (composant, directive, service, pipe, fonction utilitaire), selon les conventions de test du repo et les bonnes pratiques d'[Angular](https://angular.dev/guide/testing).
 
-Le but est de produire des tests **comportementaux** : privilégier ce que la cible garantit (valeur de retour, effet observable, contrat public). Tester un état ou une méthode « interne » est légitime quand c'est le point testable le plus direct — le repo le fait couramment (ex. `form-field.component.spec.ts` appelle `formField()?.isInputRequired()`, `title.service.spec.ts` s'abonne à `title$`). La vraie limite à ne pas franchir : se coupler à un **détail d'implémentation volatil** (ordre d'appels privés, structure DOM interne non contractuelle, propriété privée) qui casserait le test lors d'un refactor sans changement de comportement.
+Les tests sont **comportementaux** : ce que la cible garantit (valeur de retour, effet observable, contrat public). Tester un état ou une méthode publique « interne » est légitime quand c'est le point testable le plus direct (`form-field.component.spec.ts` appelle `formField()?.isInputRequired()`). La limite : ne jamais se coupler à un **détail d'implémentation volatil** (ordre d'appels privés, DOM interne non contractuel, propriété privée), qui casserait au premier refactor.
 
-Exception : une logique privée **complexe** (calcul, parsing, algorithme à nombreuses branches) qu'on veut protéger de la régression peut être testée directement, quand la couvrir via l'API publique demanderait une combinatoire de setup disproportionnée. Accéder au membre via la notation crochet (`component['computeRanges'](…)`, pas possible avec un champ `#private`), justifier le choix dans le `describe` ou un commentaire, et s'en tenir à ses entrées/sorties — pas à ses appels internes. Une logique triviale ou simplement déléguée reste testée par le comportement public.
+Seule exception : une logique privée **complexe** (calcul, parsing, algorithme à nombreuses branches) dont la couverture par l'API publique demanderait un setup disproportionné. La tester via la notation crochet (`component['computeRanges'](…)`, impossible sur un champ `#private`), sur ses entrées/sorties seulement, en justifiant ce choix dans un commentaire.
 
 ---
 
@@ -27,128 +27,30 @@ Si le contrat n'est pas clair, **lire le code source de la cible** avant d'écri
 
 ---
 
-## Environnement de test (rappels)
+## Conventions
 
-- Runner : **Vitest**, globals activés → `describe` / `it` / `expect` / `beforeEach` sont globaux. `vi` s'importe explicitement : `import { vi } from 'vitest';`.
-- Environnement DOM : **happy-dom**. Fuseau forcé à **UTC** (`TZ=UTC`) — pertinent pour tout test de date/heure.
-- Convention de nommage du `describe` : préférer `describe(MaCible.name, () => { … })` (un plugin Vite réécrit `.name` pour la découverte statique des tests). `describe('MaCible', …)` reste accepté ; suivre le style du voisinage.
-- Fichier nommé `<cible>.spec.ts`, **à côté** du fichier testé (pas de dossier `__tests__`).
-- Structure d'un test : commenter en `// Arrange` / `// Act` / `// Assert` quand le test a plusieurs étapes (pattern utilisé dans le repo).
+L'environnement (Vitest avec globals, happy-dom, `TZ=UTC`, `describe(MaCible.name, …)`) est décrit dans le `CLAUDE.md`. En plus :
 
-Lancer les tests générés :
-
-```bash
-npx vitest run packages/ng/<entrypoint>/<cible>.spec.ts
-npx vitest run -t "nom du test"
-```
-
-Toujours exécuter le fichier généré et vérifier qu'il passe avant de conclure.
+- `vi` s'importe explicitement : `import { vi } from 'vitest';`.
+- Fichier `<cible>.spec.ts` **à côté** du fichier testé, pas de dossier `__tests__`.
+- Un test en plusieurs étapes se commente en `// Arrange` / `// Act` / `// Assert`.
 
 ---
 
 ## Choisir le pattern selon le type de cible
 
-### 1. Fonction / utilitaire pure
+Partir du spec modèle du repo correspondant au type de cible, et reprendre son style.
 
-Pas de `TestBed`. Import direct, appel, assertion. Découper par fonction avec un `describe` imbriqué.
+| Cible | Pattern | Modèle |
+|---|---|---|
+| Fonction / utilitaire pure | Pas de `TestBed` : import, appel, assertion. Un `describe` imbriqué par fonction ; couvrir chaque branche et les cas limites (vide, null, défauts) | `packages/ng/multi-select/select.utils.spec.ts` |
+| Pipe sans dépendance | `new MonPipe().transform(…)` | `packages/ng/core/translate/intl-params.pipe.spec.ts` |
+| Pipe avec injection (token, `LOCALE_ID`) | Dans le template d'un host component (voir Composant), lire `nativeElement.textContent` | `packages/ng/user/display/user-display.pipe.spec.ts` |
+| Service | `TestBed.configureTestingModule` + `TestBed.inject` ; dépendances mockées en `useValue` + `vi.fn()` ; Observables via `subscribe` ou `await vi.waitFor(…)` | `packages/ng/title/title.service.spec.ts` |
+| Service HTTP | `provideHttpClient()` + `provideHttpClientTesting()`, réponses pilotées par `HttpTestingController`, `verify()` en `afterEach` | `packages/ng/core-select/user/user-homonym.service.spec.ts` |
+| Composant, directive | Host component, voir ci-dessous (après le tri) | `form-field.component.spec.ts`, `portal.directive.spec.ts` |
 
-```typescript
-import { selectionToQueryParams } from './select.utils';
-
-describe('multi-select utils', () => {
-	describe('selectionToQueryParams', () => {
-		it('should return correct value when "include" selection', () => {
-			// Act
-			const result = selectionToQueryParams('id', { mode: 'include', values: [{ id: 12 }, { id: 13 }] }, (e) => e.id);
-			// Assert
-			expect(result).toEqual({ id: '12,13' });
-		});
-	});
-});
-```
-
-Couvrir : cas nominal, chaque branche, cas limites (vide, null, valeurs par défaut).
-
-### 2. Pipe
-
-Un pipe pur/sans dépendance se teste en instanciant la classe directement :
-
-```typescript
-import { IntlParamsPipe } from './intl-params.pipe';
-
-describe('IntlParamsPipe', () => {
-	it('applies params properly', () => {
-		const pipe = new IntlParamsPipe();
-		expect(pipe.transform('Hello {{param}}', { param: 'World' })).toEqual('Hello World');
-	});
-});
-```
-
-Si le pipe dépend de l'injection (token, `LOCALE_ID`, provider), le tester **dans un template** via un host component (voir §5) et lire `nativeElement.textContent`. Modèle : `packages/ng/user/display/user-display.pipe.spec.ts` (utilise `TestBed.overrideComponent` pour injecter le template et des providers optionnels).
-
-### 3. Service (sans HTTP)
-
-`TestBed.configureTestingModule` avec les providers, puis `TestBed.inject`. Mocker les dépendances avec `useValue` + `vi.fn()`.
-
-```typescript
-import { TestBed } from '@angular/core/testing';
-import { vi } from 'vitest';
-
-describe('MyService', () => {
-	beforeEach(() => {
-		TestBed.configureTestingModule({
-			providers: [MyService, { provide: DepToken, useValue: { doThing: vi.fn().mockReturnValue(42) } }],
-		});
-	});
-
-	it('should delegate to its dependency', () => {
-		// Act
-		const result = TestBed.inject(MyService).compute();
-		// Assert
-		expect(result).toBe(42);
-	});
-});
-```
-
-Pour vérifier un appel : `expect(dep.doThing).toHaveBeenCalledExactlyOnceWith(…)`. Pour les valeurs asynchrones (Observables), soit `subscribe` + assertion, soit `await vi.waitFor(() => …)`. Modèle riche (routing, resolvers, tokens de traduction) : `packages/ng/title/title.service.spec.ts`.
-
-### 4. Service avec HttpClient
-
-Utiliser `provideHttpClient()` + `provideHttpClientTesting()` et piloter les réponses avec `HttpTestingController`.
-
-```typescript
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { TestBed } from '@angular/core/testing';
-
-describe('MyApiService', () => {
-	let service: MyApiService;
-	let httpMock: HttpTestingController;
-
-	beforeEach(() => {
-		TestBed.configureTestingModule({
-			providers: [MyApiService, provideHttpClient(), provideHttpClientTesting()],
-		});
-		service = TestBed.inject(MyApiService);
-		httpMock = TestBed.inject(HttpTestingController);
-	});
-
-	afterEach(() => httpMock.verify()); // aucune requête en attente
-
-	it('should GET items', () => {
-		let result: Item[] | undefined;
-		service.getItems().subscribe((r) => (result = r));
-
-		const req = httpMock.expectOne('/api/items');
-		expect(req.request.method).toBe('GET');
-		req.flush([{ id: 1 }]);
-
-		expect(result).toEqual([{ id: 1 }]);
-	});
-});
-```
-
-### 5. Composant
+### Composant
 
 Avant d'écrire, passer par le tri (§« Composants et directives : évaluer avant d'écrire »).
 
@@ -205,12 +107,7 @@ Notes composant :
 - Après une mutation : `fixture.detectChanges()`. Pour l'asynchrone : `await fixture.whenStable()`, `await vi.waitFor(() => …)`, ou `fakeAsync` + `tick()` quand il faut contrôler le temps (timers, debounce). Modèle `fakeAsync` : `packages/ng/date2/date-input/date-input.component.spec.ts`.
 - Formulaires : monter la cible avec un `FormControl` dans le host (`ReactiveFormsModule`) et asserter `formControl.value` / `formControl.errors` (voir `form-field.component.spec.ts`, `date-input.component.spec.ts`).
 - Pour des scénarios orientés interaction/accessibilité, `@testing-library/angular` (`render`, `screen`), `@testing-library/user-event` (`userEvent`) et `jest-axe` (`axe`) sont disponibles (voir `packages/ng/api/api.spec.ts`).
-
-### 6. Directive
-
-Avant d'écrire, passer par le tri (§« Composants et directives : évaluer avant d'écrire »).
-
-Comme un composant : un host applique la directive, on pilote via inputs (`setInput`) et on vérifie l'effet sur le DOM ou le host. Modèle : `packages/ng/core/portal/portal.directive.spec.ts`.
+- **Directive** : même principe, un host applique la directive et on vérifie son effet sur le DOM ou le host (`packages/ng/core/portal/portal.directive.spec.ts`).
 
 ---
 
@@ -241,7 +138,7 @@ Un test est justifié si la cible coche **au moins un** critère. Chaque cas de 
 
    `<fichiers de la cible>` désigne ses propres fichiers (`.ts`, template, `.scss`), ou son dossier quand elle en a un dédié (`packages/ng/core-select/api/`, `packages/prisme/…`), jamais l'entrypoint entier : un fix sur un composant voisin ne qualifie pas la cible. Lire les commits remontés pour confirmer que le fix porte bien sur elle.
 
-5. **Connexion à une API** : construction des paramètres de requête, pagination, reset du clue, gestion des réponses vides ou en erreur (directives `core-select/api`, `users`, `establishments`…). Mocker le HTTP avec `HttpTestingController` (voir §4 du choix du pattern).
+5. **Connexion à une API** : construction des paramètres de requête, pagination, reset du clue, gestion des réponses vides ou en erreur (directives `core-select/api`, `users`, `establishments`…). Mocker le HTTP avec `HttpTestingController` (pattern « Service HTTP »).
 6. **Contrat d'accessibilité** : attributs sémantiques posés ou calculés par la cible — `role`, `aria-expanded`, `aria-disabled`, `aria-selected`, `aria-describedby`, nom accessible (`aria-label`, `aria-labelledby`), `tabindex`. Une régression ici casse les lecteurs d'écran sans aucun signal visuel, et la story QA ne l'asserte pas.
 
 Le nombre de consommateurs (select, form-field, file-upload…) ne suffit pas seul : il augmente la priorité d'une cible qui coche déjà un critère.
@@ -282,22 +179,19 @@ Viser peu de cas ciblés : un cas par comportement à risque, pas un cas par inp
 
 ## Workflow
 
-1. **Lire la cible** et déterminer son type (§« Choisir le pattern »). Lister inputs/outputs/méthodes publiques et dépendances.
-2. **Composant ou directive uniquement : évaluer** (§« Composants et directives : évaluer avant d'écrire ») : couverture existante, critères cochés, niveau de test. Si aucun critère n'est coché, s'arrêter là et le dire.
-3. **Cartographier les cas de test** : cas nominal, chaque branche/variante, valeurs par défaut, cas limites (null/vide), transitions d'état, gestion d'erreur. Privilégier peu de tests ciblés et lisibles. Pour un composant ou une directive, rattacher chaque cas à un critère, présenter le plan et **attendre la validation** de l'utilisateur.
-4. **Écrire le `*.spec.ts`** à côté de la cible avec le pattern adapté ; imports depuis les entrypoints publics (`@lucca-front/ng/<name>`) quand on croise un autre entrypoint, jamais en relatif inter-entrypoints.
+1. **Lire la cible** et identifier les entrées ci-dessus.
+2. **Composant ou directive : évaluer** (section précédente). Si aucun critère n'est coché, s'arrêter et le dire.
+3. **Lister les cas** : nominal, chaque branche, valeurs par défaut, cas limites (null/vide), transitions d'état, erreurs. Peu de tests ciblés. Pour un composant ou une directive, présenter le plan et **attendre la validation**.
+4. **Écrire le `*.spec.ts`** avec le pattern adapté. Un import qui croise un autre entrypoint passe par `@lucca-front/ng/<name>`, jamais en relatif.
 5. **Exécuter** `npx vitest run <chemin>` et corriger jusqu'au vert.
-6. **Relire** : chaque test a une intention claire, assertions explicites, aucun couplage à un détail d'implémentation volatil (une méthode privée n'est testée directement que si elle est complexe et que le choix est justifié), aucune fuite d'état entre tests.
 
 ---
 
 ## Règles
 
-1. Un test = un comportement observable ; nom `it('should …')` décrivant l'attendu.
-2. Assertions explicites (`toEqual`, `toBe`, `toBeNull`, `toHaveBeenCalledWith`, `toContain`…), jamais un simple `toBeTruthy` quand une valeur précise est attendue.
-3. Inputs signal → `fixture.componentRef.setInput(...)`. Ne pas configurer le `TestBed` après `createComponent`.
-4. Mocker les dépendances externes (HTTP, services Lucca, tokens) ; ne pas taper sur le réseau ni sur des I/O réelles.
-5. Isolation : réinitialiser via `beforeEach` ; `httpMock.verify()` en `afterEach` pour les services HTTP.
-6. Respecter le fuseau UTC pour les dates ; construire les dates de façon déterministe (`new Date('2024-01-01T00:00:00.000Z')`).
-7. Réutiliser un spec voisin comme référence quand la cible ressemble à un composant déjà testé — cohérence avant originalité.
-8. Ne pas éditer de traductions ni de code de production pour « faire passer » un test ; si la cible a un bug, le signaler plutôt que d'adapter l'assertion.
+1. Un test = un comportement observable, nommé `it('should …')`.
+2. Assertions explicites (`toEqual`, `toBe`, `toHaveBeenCalledWith`…), jamais un simple `toBeTruthy` quand une valeur précise est attendue.
+3. Ne pas configurer le `TestBed` après `createComponent`.
+4. Mocker les dépendances externes (HTTP, services Lucca, tokens) : ni réseau, ni I/O réelles. Aucune fuite d'état entre tests (`beforeEach`).
+5. Dates déterministes en UTC (`new Date('2024-01-01T00:00:00.000Z')`).
+6. Ne pas éditer de traductions ni de code de production pour « faire passer » un test : si la cible a un bug, le signaler.

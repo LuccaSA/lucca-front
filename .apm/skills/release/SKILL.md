@@ -71,6 +71,12 @@ Sauter cette sous-étape, et le dire dans le rapport, si `.github/skills/_lucca-
 npm run skills:update -- --release X.Y.Z
 ```
 
+**Avancer la borne des changelogs.** La skill documente l'API jusqu'au tag figé dans son manifeste (`lastTag`), pas jusqu'au dernier tag publié : un tag posé après le merge ne réécrit donc aucune page dans la PR suivante. C'est la PR de release qui avance cette borne, jusqu'au dernier tag publié, dans le même commit que le rafraîchissement ; le point de départ des changelogs (`sinceTag`, dernier tag publié de la majeure précédente) avance avec elle :
+
+```bash
+npm run skills:update -- --last-tag <PREV_TAG>
+```
+
 **Choisir la release ZeroHeight.** La mineure que documente la skill, `M.m`, est celle de son manifeste (la mineure déclarée, ou celle du dernier tag publié pour un patch) :
 
 ```bash
@@ -125,7 +131,7 @@ npm run skills:check
 git push -u origin docs/components-changelog-X.Y.Z
 gh pr create --base <release/X.Y | master | vX.Y-lts> --template feature.md \
   --title "docs(changelog): update components changelog for X.Y.Z" \
-  --label ":book: Documentation changes" --label "🤖 Produced by AI"
+  --label ":book: Documentation changes"
 ```
 
 Ne faire que le commit qui a quelque chose à commiter. S'il ne reste que le rafraîchissement, titrer la PR `chore(skills): refresh the ZeroHeight content for X.Y.Z` avec le label `:hammer: Technical`. Le rafraîchissement passe en premier : le hook pre-commit relit les baselines sur le disque, et les commits suivants régénèrent la skill avec elles. `npm run skills:check` doit passer avant le push : c'est le contrôle que la CI refera.
@@ -156,7 +162,7 @@ git switch -c chore/sync-X.Y.Z-to-A.B origin/release/A.B
 git merge --no-ff origin/master -m "chore(sync): X.Y.Z to A.B"
 git push -u origin chore/sync-X.Y.Z-to-A.B
 gh pr create --base release/A.B --title "chore(sync): X.Y.Z to A.B" --template feature.md \
-  --label ":hammer: Technical" --label "🤖 Produced by AI"
+  --label ":hammer: Technical"
 ```
 
 Corps : le template `feature.md` avec `Sync X.Y.Z to A.B` dans le premier bloc, séparateurs `-----` conservés.
@@ -223,7 +229,7 @@ Même déroulé que l'étape 2, sur une branche dédiée partant de `origin/rele
 
 - branche `chore/highlight-prisme-X.Y`
 - titre `chore(scss): update the highlight-prisme utility for X.Y`
-- base `release/X.Y`, milestone `X.Y`, labels `:hammer: Technical` et `🤖 Produced by AI`.
+- base `release/X.Y`, milestone `X.Y`, label `:hammer: Technical`.
 
 ---
 
@@ -257,7 +263,7 @@ Les modifications du glossaire suivent le même déroulé que l'étape 2, sur un
 
 - branche `docs/property-names-X.Y`
 - titre `docs: update the input names directory for X.Y`
-- base `release/X.Y`, milestone `X.Y`, labels `:book: Documentation changes` et `🤖 Produced by AI`.
+- base `release/X.Y`, milestone `X.Y`, label `:book: Documentation changes`.
 
 S'il n'y a rien à changer, le dire et passer à l'étape 5.
 

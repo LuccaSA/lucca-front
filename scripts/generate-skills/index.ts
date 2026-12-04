@@ -151,9 +151,11 @@ const flags = {
 let preparedMinor: string | null = null;
 /** With --ref: the last published tag the skill documents (`--last-tag`, or the committed manifest's). */
 let pinnedTag: string | null = null;
+/** With --ref: the previous-major tag the changelogs start from (the committed manifest's; recomputed by --last-tag). */
+let pinnedSince: string | null | undefined;
 
 function resolveTarget(minor: string): MinorResolution {
-	return flags.ref ? resolveSourceVersion(flags.ref, preparedMinor, pinnedTag) : resolveMinorVersion(minor);
+	return flags.ref ? resolveSourceVersion(flags.ref, preparedMinor, pinnedTag, pinnedSince) : resolveMinorVersion(minor);
 }
 
 /** Builds the Storybook index of a git tree into a temp file, removed when the run exits. */
@@ -379,6 +381,8 @@ async function main(): Promise<void> {
 		const manifest = readSkillManifest(config.output.skillsDir);
 		preparedMinor = flags.minor ?? manifest?.minor ?? null;
 		pinnedTag = flags.lastTag ?? manifest?.lastTag ?? null;
+		// The release PR moves both bounds: --last-tag takes the last tag published for the previous major.
+		pinnedSince = flags.lastTag || flags.release ? undefined : manifest?.sinceTag;
 		try {
 			if (flags.release) {
 				const lastTag = lastReachableTag(flags.ref, { includeOwnTags: true });
@@ -387,7 +391,7 @@ async function main(): Promise<void> {
 				preparedMinor = declaration.minor ?? manifest?.minor ?? null;
 				pinnedTag = declaration.lastTag;
 			}
-			resolved = resolveSourceVersion(flags.ref, preparedMinor, pinnedTag);
+			resolved = resolveSourceVersion(flags.ref, preparedMinor, pinnedTag, pinnedSince);
 		} catch (err: any) {
 			console.error(`❌ ${err.message}`);
 			process.exit(1);

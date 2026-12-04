@@ -235,10 +235,14 @@ export function lastReachableTag(ref: string, options: { includeOwnTags: boolean
  * `pinnedTag` (`--last-tag`, then kept in the committed manifest) is that tag. Without it, the last
  * tag the ref contains is taken, and a tag cut after the commit rewrites every page of the next,
  * unrelated commit: the release PR moves the pin instead, so the docs only change when it says so.
+ *
+ * `pinnedSince` (kept in the committed manifest, `undefined` when absent) is the previous-major tag
+ * the changelogs start from, pinned for the same reason: a maintenance tag of the previous major
+ * would otherwise rewrite the "depuis vX" of every page. Without it, the last one published is taken.
  */
-export function resolveSourceVersion(ref: string, preparedMinor: string | null = null, pinnedTag: string | null = null): MinorResolution {
+export function resolveSourceVersion(ref: string, preparedMinor: string | null = null, pinnedTag: string | null = null, pinnedSince?: string | null): MinorResolution {
 	const source = execFileSync('git', ['rev-parse', `${ref}^{tree}`], { encoding: 'utf-8' }).trim();
-	if (pinnedTag && !reachableTags(ref, { includeOwnTags: true }).has(pinnedTag)) {
+	if (pinnedTag && !(isStableTag(pinnedTag) && reachableTags(ref, { includeOwnTags: true }).has(pinnedTag))) {
 		throw new Error(`${pinnedTag} (--last-tag ou versions.json) n'est pas un tag publié contenu dans ${ref}.`);
 	}
 	// A tag cut on this very commit would rewrite its committed skill ("jusqu'à vX" on every page) and
@@ -254,6 +258,10 @@ export function resolveSourceVersion(ref: string, preparedMinor: string | null =
 	// A prepared minor has no tag yet: `tag` stays the last published one, where the changelogs stop.
 	const isPrepared = minorKey !== taggedMinor;
 	const { major, minor } = parseMinor(minorKey)!;
+	const sinceTag = pinnedSince === undefined ? previousMajorLastStableTag(major) : pinnedSince;
+	if (sinceTag && !(isStableTag(sinceTag) && parseVersion(sinceTag)!.major < major)) {
+		throw new Error(`${sinceTag} (sinceTag de versions.json) n'est pas un tag publié d'une majeure antérieure à la ${major}.`);
+	}
 	// A technical minor has no ZeroHeight release of its own: its design content is its covering minor's.
 	const zhMinor = getTechnicalMinor(minorKey)?.coveredBy ?? minorKey;
 	return {
@@ -264,6 +272,7 @@ export function resolveSourceVersion(ref: string, preparedMinor: string | null =
 			source,
 			storybookBaseUrl: STORYBOOK_URL_OF_INSTALLED_VERSION,
 			zhReleaseId: ZH_RELEASE_IDS[zhMinor] ?? null,
+			sinceTag,
 		},
 		patchTags: isPrepared ? [] : resolution.patchTags.filter((t) => compareTags(t, tag) <= 0),
 		technicalMinors: isPrepared ? [] : resolution.technicalMinors,
@@ -378,6 +387,11 @@ export function listStableTags(major: number): string[] {
 	return tags;
 }
 
+/** Whether a tag is a stable release that reached npm (see listStableTags). */
+function isStableTag(tag: string): boolean {
+	const version = parseVersion(tag);
+	return version !== null && listStableTags(version.major).includes(tag);
+}
 
 /** Majors that have at least one stable, published tag — descending. Cached, one git call. */
 let stableMajorsCache: number[] | null = null;

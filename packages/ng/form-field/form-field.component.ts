@@ -104,9 +104,10 @@ export class FormFieldComponent implements OnDestroy, DoCheck {
 	 */
 	readonly hiddenLabel = input(false, { transform: luBooleanAttribute });
 
+	/**
+	 * @deprecated since 22.1.4; remove it, without replacement: it no longer has any effect, a `label` element allows no role.
+	 */
 	readonly rolePresentationLabel = model(false);
-
-	readonly labelIsPresentation = computed(() => this.rolePresentationLabel() || this.presentation());
 
 	readonly inline = input(false, { transform: luBooleanAttribute });
 

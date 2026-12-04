@@ -38,7 +38,7 @@ Signaux à ne pas manquer :
 - la **description** de la PR (premier bloc = description fonctionnelle destinée au changelog) et le ticket ou la PR liée s'il y en a ;
 - l'**issue liée** (référence de fermeture de la PR, `Fixes #n` dans un commit, ou celle que `branch-context.mjs` a trouvée) : `gh issue view <n> --json title,body,labels,comments`. C'est la meilleure source de l'intention — ce que l'utilisateur constatait, ce qu'il attendait, comment reproduire — à confronter au diff ;
 - la **base** : `master` = fix, `release/vX.X` = feature du cycle en cours ;
-- les **labels** (`FIX`, `Feature`, `Technical`, `🤖 Produced by AI`) et l'état (draft, reviews en attente) ;
+- les **labels** (`FIX`, `Feature`, `Technical`) et l'état (draft, reviews en attente) ;
 - les **commentaires automatiques** : celui de `github-actions` donne l'URL de la preview Storybook déployée pour la PR — c'est le moyen de test le moins coûteux, à citer en priorité ;
 - les reviews déjà présentes : ce qui a déjà été discuté n'a pas à être redécouvert.
 
