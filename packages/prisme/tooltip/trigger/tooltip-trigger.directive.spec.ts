@@ -3,8 +3,9 @@ import { Location } from '@angular/common';
 import { provideLocationMocks, SpyLocation } from '@angular/common/testing';
 import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, OnInit, signal, ViewChild, ViewContainerRef } from '@angular/core';
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
+import { By, DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { config } from 'rxjs';
+import { TooltipPosition } from './tooltip-position';
 import { LuTooltipTriggerDirective } from './tooltip-trigger.directive';
 
 @Component({
@@ -423,4 +424,374 @@ describe(`${LuTooltipTriggerDirective.name}: trigger hidden from under the point
 		directive.overlayRef?.detach();
 		expect(notifyIntersection).toBeUndefined();
 	}));
+});
+
+@Component({
+	selector: 'lu-tooltip-garden-host',
+	template: `<span
+		[luTooltip]="content()"
+		[luTooltipDisabled]="disabled()"
+		[luTooltipOnlyForDisplay]="onlyForDisplay()"
+		[luTooltipPosition]="position()"
+		[luTooltipEnterDelay]="enterDelay()"
+		[luTooltipLeaveDelay]="leaveDelay()"
+		>Leeks</span
+	>`,
+	imports: [LuTooltipTriggerDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class GardenHostComponent {
+	readonly content = signal<string | SafeHtml>('Water the leeks');
+	readonly disabled = signal(false);
+	readonly onlyForDisplay = signal(false);
+	readonly position = signal<TooltipPosition | null>(null);
+	// 0 keeps the default delays of the directive
+	readonly enterDelay = signal(0);
+	readonly leaveDelay = signal(0);
+}
+
+@Component({
+	selector: 'lu-tooltip-garden-row-host',
+	template: `
+		<span luTooltip="Water the leeks">Leeks</span>
+		<span luTooltip="Pick the carrots">Carrots</span>
+		<span luTooltip="Sow the beans" id="beans" tabindex="-1">Beans</span>
+	`,
+	imports: [LuTooltipTriggerDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class GardenRowHostComponent {}
+
+@Component({
+	selector: 'lu-tooltip-static-disabled-host',
+	template: `<span luTooltip="Water the leeks" luTooltipDisabled>Leeks</span>`,
+	imports: [LuTooltipTriggerDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class StaticDisabledHostComponent {}
+
+@Component({
+	selector: 'lu-tooltip-expanded-host',
+	template: `<button type="button" luTooltip="Water the leeks" aria-expanded="true">Leeks</button>`,
+	imports: [LuTooltipTriggerDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class ExpandedHostComponent {}
+
+function overlayContainer(): HTMLElement {
+	return TestBed.inject(OverlayContainer).getContainerElement();
+}
+
+/** The tooltip lives in an overlay, outside any fixture */
+function tooltipPanel(): HTMLElement | null {
+	return overlayContainer().querySelector('[role="tooltip"]');
+}
+
+/** The displayed content of the tooltip */
+function bubble(): HTMLElement | null {
+	return tooltipPanel()?.querySelector('.tooltip') ?? null;
+}
+
+function createGarden(setUp: (host: GardenHostComponent) => void = () => {}): { fixture: ComponentFixture<GardenHostComponent>; trigger: HTMLElement } {
+	const fixture = TestBed.createComponent(GardenHostComponent);
+	setUp(fixture.componentInstance);
+	fixture.detectChanges();
+	return { fixture, trigger: fixture.nativeElement.querySelector('span') as HTMLElement };
+}
+
+function triggerOf(fixture: ComponentFixture<unknown>, text: string): HTMLElement {
+	return [...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('span, button')].find((element) => element.textContent?.trim() === text)!;
+}
+
+function hoverOver(element: HTMLElement): void {
+	element.dispatchEvent(new MouseEvent('mouseenter'));
+	tick(150);
+}
+
+function pressEscape(element: HTMLElement): void {
+	element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+	tick(150);
+}
+
+describe(`${LuTooltipTriggerDirective.name}: accessibility`, () => {
+	afterEach(() => {
+		overlayContainer().remove();
+	});
+
+	it('describes its trigger with a tooltip already in the page before it opens, as VoiceOver misses a late aria-describedby', fakeAsync(() => {
+		const { trigger } = createGarden();
+		const describedBy = trigger.getAttribute('aria-describedby') ?? '';
+
+		expect(describedBy).toBe(`${trigger.id}-panel`);
+		expect(document.getElementById(describedBy)).not.toBeNull();
+
+		hoverOver(trigger);
+		expect(document.getElementById(describedBy)?.querySelector('[role="tooltip"]')?.textContent?.trim()).toBe('Water the leeks');
+	}));
+
+	it('turns a trigger that cannot take the focus into a focusable button', () => {
+		const { trigger } = createGarden();
+
+		expect(trigger.getAttribute('tabindex')).toBe('0');
+		expect(trigger.getAttribute('role')).toBe('button');
+	});
+
+	it('leaves a native button as it is', () => {
+		const fixture = TestBed.createComponent(DisabledHostComponent);
+		fixture.detectChanges();
+		const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+
+		expect(button.hasAttribute('tabindex')).toBe(false);
+		expect(button.hasAttribute('role')).toBe(false);
+	});
+
+	it('keeps the tabindex its trigger already has', () => {
+		const fixture = TestBed.createComponent(GardenRowHostComponent);
+		fixture.detectChanges();
+
+		expect(triggerOf(fixture, 'Beans').getAttribute('tabindex')).toBe('-1');
+	});
+
+	it('gives each trigger its own tooltip', () => {
+		const fixture = TestBed.createComponent(GardenRowHostComponent);
+		fixture.detectChanges();
+		const leeks = triggerOf(fixture, 'Leeks').getAttribute('aria-describedby') ?? '';
+		const carrots = triggerOf(fixture, 'Carrots').getAttribute('aria-describedby') ?? '';
+
+		expect(leeks).not.toBe(carrots);
+		expect(document.getElementById(leeks)).not.toBeNull();
+		expect(document.getElementById(carrots)).not.toBeNull();
+	});
+
+	it('builds the id of its tooltip from the id of its trigger', () => {
+		const fixture = TestBed.createComponent(GardenRowHostComponent);
+		fixture.detectChanges();
+		const beans = triggerOf(fixture, 'Beans');
+
+		expect(beans.id).toBe('beans');
+		expect(beans.getAttribute('aria-describedby')).toBe('beans-panel');
+		expect(document.getElementById('beans-panel')).not.toBeNull();
+	});
+
+	it('hides its tooltip from screen readers with luTooltipOnlyForDisplay, and still shows it', fakeAsync(() => {
+		const { trigger } = createGarden((host) => host.onlyForDisplay.set(true));
+
+		expect(trigger.hasAttribute('aria-describedby')).toBe(false);
+		expect(trigger.hasAttribute('role')).toBe(false);
+
+		hoverOver(trigger);
+		expect(bubble()?.textContent).toBe('Water the leeks');
+	}));
+
+	it('neither describes its trigger nor opens when disabled', fakeAsync(() => {
+		const { trigger } = createGarden((host) => host.disabled.set(true));
+
+		expect(trigger.hasAttribute('aria-describedby')).toBe(false);
+		expect(trigger.hasAttribute('tabindex')).toBe(false);
+
+		hoverOver(trigger);
+		trigger.dispatchEvent(new FocusEvent('focus'));
+		tick(150);
+		expect(bubble()).toBeNull();
+	}));
+
+	it('is disabled by a luTooltipDisabled attribute without value', fakeAsync(() => {
+		const fixture = TestBed.createComponent(StaticDisabledHostComponent);
+		fixture.detectChanges();
+		const trigger = triggerOf(fixture, 'Leeks');
+
+		expect(trigger.hasAttribute('aria-describedby')).toBe(false);
+
+		hoverOver(trigger);
+		expect(bubble()).toBeNull();
+	}));
+
+	it('closes on Escape and leaves the focus on its trigger', fakeAsync(() => {
+		const { trigger } = createGarden();
+		trigger.focus();
+		tick(150);
+		expect(bubble()).not.toBeNull();
+
+		pressEscape(trigger);
+
+		expect(bubble()).toBeNull();
+		expect(document.activeElement).toBe(trigger);
+	}));
+
+	it('opens again on hover after an Escape', fakeAsync(() => {
+		const { trigger } = createGarden();
+		trigger.focus();
+		tick(150);
+		pressEscape(trigger);
+
+		hoverOver(trigger);
+
+		expect(bubble()?.textContent).toBe('Water the leeks');
+	}));
+
+	it('does not open on the focus of a trigger whose panel is expanded, and still opens on hover', fakeAsync(() => {
+		const fixture = TestBed.createComponent(ExpandedHostComponent);
+		fixture.detectChanges();
+		const trigger = triggerOf(fixture, 'Leeks');
+
+		trigger.dispatchEvent(new FocusEvent('focus'));
+		tick(150);
+		expect(bubble()).toBeNull();
+
+		hoverOver(trigger);
+		expect(bubble()).not.toBeNull();
+	}));
+});
+
+describe(`${LuTooltipTriggerDirective.name}: lifecycle and content`, () => {
+	afterEach(() => {
+		overlayContainer().remove();
+	});
+
+	it('removes its tooltip when its trigger is destroyed while it is displayed', fakeAsync(() => {
+		const { fixture, trigger } = createGarden();
+		hoverOver(trigger);
+		expect(tooltipPanel()).not.toBeNull();
+
+		fixture.destroy();
+		tick(150);
+
+		expect(tooltipPanel()).toBeNull();
+	}));
+
+	it('does not open a tooltip still pending when its trigger is destroyed', fakeAsync(() => {
+		const { fixture, trigger } = createGarden();
+		trigger.dispatchEvent(new MouseEvent('mouseenter'));
+		// hands the opening over to its timer, which has not fired yet when the trigger goes away
+		TestBed.tick();
+
+		fixture.destroy();
+		tick(150);
+
+		expect(tooltipPanel()).toBeNull();
+	}));
+
+	it('updates the content of a displayed tooltip', fakeAsync(() => {
+		const { fixture, trigger } = createGarden();
+		hoverOver(trigger);
+
+		fixture.componentInstance.content.set('Water the carrots');
+		fixture.detectChanges();
+		tick();
+
+		expect(bubble()?.textContent).toBe('Water the carrots');
+	}));
+
+	it('strips what is unsafe from its HTML content', fakeAsync(() => {
+		// Angular warns about the content it strips
+		vi.spyOn(console, 'warn').mockImplementation(() => {});
+		const { trigger } = createGarden((host) => host.content.set('<b>Leeks</b><img src="leeks.png" onerror="alert(1)">'));
+
+		hoverOver(trigger);
+
+		expect(bubble()?.querySelector('b')?.textContent).toBe('Leeks');
+		expect(bubble()?.querySelector('[onerror]')).toBeNull();
+	}));
+
+	it('keeps as it is the HTML its consumer trusts', fakeAsync(() => {
+		const trusted = TestBed.inject(DomSanitizer).bypassSecurityTrustHtml('<span style="color: green">Leeks</span>');
+		const { trigger } = createGarden((host) => host.content.set(trusted));
+
+		hoverOver(trigger);
+
+		expect(bubble()?.querySelector('span')?.getAttribute('style')).toBe('color: green');
+	}));
+
+	it('still closes a tooltip disabled while it is displayed', fakeAsync(() => {
+		const { fixture, trigger } = createGarden();
+		hoverOver(trigger);
+
+		fixture.componentInstance.disabled.set(true);
+		fixture.detectChanges();
+		trigger.dispatchEvent(new MouseEvent('mouseleave'));
+		tick(150);
+
+		expect(tooltipPanel()).toBeNull();
+	}));
+
+	it.each<[TooltipPosition, string]>([
+		['above', 'is-above'],
+		['below', 'is-below'],
+		['before', 'is-before'],
+		['after', 'is-after'],
+	])(
+		'places its tooltip %s its trigger',
+		fakeAsync((position: TooltipPosition, positionClass: string) => {
+			const { trigger } = createGarden((host) => host.position.set(position));
+
+			hoverOver(trigger);
+
+			expect(bubble()?.classList).toContain(positionClass);
+			expect([...(bubble()?.classList ?? [])].filter((className) => className.startsWith('is-'))).toEqual([positionClass]);
+		}),
+	);
+});
+
+describe(`${LuTooltipTriggerDirective.name}: hovering the tooltip`, () => {
+	afterEach(() => {
+		overlayContainer().remove();
+	});
+
+	it('stays open while the pointer moves from its trigger onto the tooltip', fakeAsync(() => {
+		const { trigger } = createGarden();
+		hoverOver(trigger);
+
+		trigger.dispatchEvent(new MouseEvent('mouseleave'));
+		tooltipPanel()?.dispatchEvent(new MouseEvent('mouseenter'));
+		tick(150);
+
+		expect(bubble()).not.toBeNull();
+	}));
+
+	it('closes once the pointer leaves the tooltip', fakeAsync(() => {
+		const { trigger } = createGarden();
+		hoverOver(trigger);
+		trigger.dispatchEvent(new MouseEvent('mouseleave'));
+		tooltipPanel()?.dispatchEvent(new MouseEvent('mouseenter'));
+		tick(150);
+
+		tooltipPanel()?.dispatchEvent(new MouseEvent('mouseleave'));
+		tick(150);
+
+		expect(tooltipPanel()).toBeNull();
+	}));
+
+	it.each<[string, number, number]>([
+		['the default', 0, 100],
+		['a custom', 300, 300],
+	])(
+		'waits for %s leave delay before closing',
+		fakeAsync((_label: string, leaveDelay: number, expectedDelay: number) => {
+			const { trigger } = createGarden((host) => host.leaveDelay.set(leaveDelay));
+			hoverOver(trigger);
+
+			trigger.dispatchEvent(new MouseEvent('mouseleave'));
+			tick(expectedDelay - 10);
+			expect(tooltipPanel()).not.toBeNull();
+
+			tick(20);
+			expect(tooltipPanel()).toBeNull();
+		}),
+	);
+
+	it.each<[string, number, string]>([
+		['the default', 0, '300ms'],
+		['a custom', 500, '500ms'],
+	])(
+		'shows its content right away and leaves %s enter delay to the animation',
+		fakeAsync((_label: string, enterDelay: number, animationDelay: string) => {
+			const { trigger } = createGarden((host) => host.enterDelay.set(enterDelay));
+
+			trigger.dispatchEvent(new MouseEvent('mouseenter'));
+			tick(1);
+
+			expect(bubble()?.textContent).toBe('Water the leeks');
+			expect(bubble()?.style.getPropertyValue('--components-tooltip-animationDelay')).toBe(animationDelay);
+		}),
+	);
 });
