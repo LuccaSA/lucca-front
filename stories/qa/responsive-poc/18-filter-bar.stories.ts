@@ -6,6 +6,8 @@ import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 import { SegmentedControlComponent, SegmentedControlFilterComponent } from '@lucca-front/ng/segmented-control';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
+import { ContainerComponent } from '@lucca-front/ng/container';
+import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { PocShellComponent } from './poc-shell.component';
 
 const sassCode = `// styles.scss
@@ -35,6 +37,8 @@ const outputCode = `/* .filterBar: the narrow state only sets variables of the f
 	imports: [
 		FormsModule,
 		PocShellComponent,
+		MainLayoutBlockComponent,
+		ContainerComponent,
 		FilterBarComponent,
 		FilterPillComponent,
 		FilterPillAddonBeforeDirective,
@@ -48,20 +52,24 @@ const outputCode = `/* .filterBar: the narrow state only sets variables of the f
 	host: { class: 'pocFilterBarStory', 'data-poc-zone': 'XS', 'data-poc-viewport': '' },
 	template: `
 		<poc-shell>
-			<p class="pocLabel">Barre de filtres dans le contenu</p>
-			<lu-filter-bar>
-				<lu-segmented-control *luFilterPillAddonBefore ariaLabel="Statut" [(ngModel)]="status">
-					<lu-segmented-control-filter label="Tous" value="all" />
-					<lu-segmented-control-filter label="Approuvés" value="approved" />
-					<lu-segmented-control-filter label="En attente" value="pending" />
-				</lu-segmented-control>
-				<lu-filter-pill label="Inclure les collaborateurs partis" name="includeFormerEmployees">
-					<lu-checkbox-input [(ngModel)]="formerEmployees" />
-				</lu-filter-pill>
-				<lu-filter-pill label="Date de début" name="startingDate">
-					<lu-date-input [(ngModel)]="startingDate" />
-				</lu-filter-pill>
-			</lu-filter-bar>
+			<lu-main-layout-block>
+				<lu-container>
+					<p class="pocLabel">Barre de filtres dans le contenu</p>
+					<lu-filter-bar>
+						<lu-segmented-control *luFilterPillAddonBefore ariaLabel="Statut" [(ngModel)]="status">
+							<lu-segmented-control-filter label="Tous" value="all" />
+							<lu-segmented-control-filter label="Approuvés" value="approved" />
+							<lu-segmented-control-filter label="En attente" value="pending" />
+						</lu-segmented-control>
+						<lu-filter-pill label="Inclure les collaborateurs partis" name="includeFormerEmployees">
+							<lu-checkbox-input [(ngModel)]="formerEmployees" />
+						</lu-filter-pill>
+						<lu-filter-pill label="Date de début" name="startingDate">
+							<lu-date-input [(ngModel)]="startingDate" />
+						</lu-filter-pill>
+					</lu-filter-bar>
+				</lu-container>
+			</lu-main-layout-block>
 		</poc-shell>
 
 		<div class="pocDoc">

@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocSegmentedComponent } from './poc-segmented.component';
+import { ContainerComponent } from '@lucca-front/ng/container';
+import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { PocShellComponent } from './poc-shell.component';
 
 const sassCode = `// styles.scss
@@ -25,14 +27,18 @@ const outputCode = `@layer responsive {
 	selector: 'poc-inverted-story',
 	styleUrl: './06-inverted.stories.scss',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, PocSegmentedComponent],
+	imports: [PocShellComponent, MainLayoutBlockComponent, ContainerComponent, PocSegmentedComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocInvertedStory', 'data-poc-zone': 'XXS', 'data-poc-viewport': '' },
 	template: `
 		<poc-shell>
-			<p class="pocLabel">Inversé : vertical au-dessus de XXS (480px) au lieu d’en dessous</p>
-			<poc-segmented />
+			<lu-main-layout-block>
+				<lu-container>
+					<p class="pocLabel">Inversé : vertical au-dessus de XXS (480px) au lieu d’en dessous</p>
+					<poc-segmented />
+				</lu-container>
+			</lu-main-layout-block>
 		</poc-shell>
 
 		<div class="pocDoc">

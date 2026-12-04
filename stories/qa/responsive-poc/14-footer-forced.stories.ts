@@ -3,6 +3,7 @@ import { ButtonComponent } from '@lucca-front/ng/button';
 import { FooterComponent } from '@lucca-front/ng/footer';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
+import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { PocShellComponent } from './poc-shell.component';
 import { PocStatesDirective } from './poc-states.directive';
 
@@ -30,19 +31,21 @@ const outputCode = `@layer responsive {
 	selector: 'poc-footer-forced-story',
 	styleUrl: './14-footer-forced.stories.scss',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, PocStatesDirective, FooterComponent, ButtonComponent],
+	imports: [PocShellComponent, MainLayoutBlockComponent, PocStatesDirective, FooterComponent, ButtonComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocFooterForcedStory', 'data-poc-zone': 'S', 'data-poc-viewport': 'M' },
 	template: `
 		<poc-shell>
-			<div pocStates>
-				<lu-footer narrowAtMediaMax="M">
-					<div footerContent>Contenu</div>
-					<button type="button" luButton>Valider</button>
-					<button type="button" luButton="outlined">Annuler</button>
-				</lu-footer>
-			</div>
+			<lu-main-layout-block>
+				<div pocStates>
+					<lu-footer narrowAtMediaMax="M">
+						<div footerContent>Contenu</div>
+						<button type="button" luButton>Valider</button>
+						<button type="button" luButton="outlined">Annuler</button>
+					</lu-footer>
+				</div>
+			</lu-main-layout-block>
 		</poc-shell>
 
 		<div class="pocDoc">

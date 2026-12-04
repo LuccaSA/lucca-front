@@ -31,7 +31,7 @@ const outputCode = `/* the call, in @layer responsive */
 	host: { class: 'pocFooterDialogStory', 'data-poc-viewport': '' },
 	template: `
 		<div class="pocFooterDialogStory-app">
-			<poc-shell />
+			<poc-shell navClosed panelClosed />
 			<div class="dialog_backdrop"></div>
 			<div class="dialog" role="dialog" aria-labelledby="pocFooterDialogTitle">
 				<div class="dialog-inside">

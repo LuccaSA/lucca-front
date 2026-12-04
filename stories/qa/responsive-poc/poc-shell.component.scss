@@ -166,12 +166,10 @@
 .pocLabel {
 	font: var(--pr-t-font-body-S);
 	margin-block: var(--pr-t-spacings-200) var(--pr-t-spacings-50);
-	padding-inline: var(--pr-t-spacings-100);
 }
 
 .pocSegmented {
 	display: block;
-	padding-inline: var(--pr-t-spacings-100);
 }
 
 // Indicators displayed in real time: width states of a component, width of each zone and of the viewport

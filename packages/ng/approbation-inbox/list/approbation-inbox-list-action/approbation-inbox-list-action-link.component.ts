@@ -1,4 +1,4 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, ViewEncapsulation } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, effect, inject, Injector, input, ViewEncapsulation } from '@angular/core';
 import { injectMediaMinBreakpoint } from '@lucca-front/ng/core';
 import { LuDialogService, provideLuDialog } from '@lucca-front/ng/dialog';
 import { ApprobationInboxDetailDialogComponent } from '../../detail/approbation-inbox-detail-dialog/approbation-inbox-detail-dialog.component';
@@ -21,6 +21,7 @@ export class ApprobationInboxLinkComponent {
 	private readonly listInstance = inject(APPROBATION_INBOX_LIST_INSTANCE);
 	readonly current = input(false, { transform: booleanAttribute });
 	readonly dialogService = inject(LuDialogService);
+	readonly #injector = inject(Injector);
 
 	// The detail is opened in a dialog when the styles hide it next to the list
 	readonly detailDisplayed = computed(() => this.listInstance.detailsComponent().displayed());
@@ -32,6 +33,7 @@ export class ApprobationInboxLinkComponent {
 		$event.preventDefault();
 		const detail = this.listInstance.detailsComponent();
 		detail.openedInDialog.set(true);
+		detail.headerRef()?.openedInDialog.set(true);
 		const dialogRef = this.dialogService.open({
 			content: ApprobationInboxDetailDialogComponent,
 			data: {
@@ -40,7 +42,20 @@ export class ApprobationInboxLinkComponent {
 			...(this.mediaMinM() ? { size: 'M', mode: 'drawer' } : { size: 'maxContent', mode: 'sheet' }),
 			surfaceDefault: true,
 		});
+		// POC — the detail is displayed again next to the list (wider screen or zone): the dialog closes, its content goes back to the detail
+		const closeWhenDetailDisplayed = effect(
+			() => {
+				if (detail.displayed()) {
+					dialogRef.dismiss();
+				}
+			},
+			{ injector: this.#injector },
+		);
 		// POC — see openedInDialog
-		dialogRef.closed$.subscribe(() => detail.openedInDialog.set(false));
+		dialogRef.closed$.subscribe(() => {
+			closeWhenDetailDisplayed.destroy();
+			detail.openedInDialog.set(false);
+			detail.headerRef()?.openedInDialog.set(false);
+		});
 	}
 }

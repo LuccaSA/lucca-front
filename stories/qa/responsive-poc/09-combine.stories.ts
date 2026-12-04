@@ -3,6 +3,8 @@ import { FilterBarComponent } from '@lucca-front/ng/filter-pills';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocSegmentedComponent } from './poc-segmented.component';
+import { ContainerComponent } from '@lucca-front/ng/container';
+import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { PocShellComponent } from './poc-shell.component';
 
 const sassCode = `// styles.scss
@@ -28,22 +30,26 @@ const outputCode = `/* in @layer responsive */
 	selector: 'poc-combine-story',
 	styleUrl: './09-combine.stories.scss',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, PocSegmentedComponent, FilterBarComponent],
+	imports: [PocShellComponent, MainLayoutBlockComponent, ContainerComponent, PocSegmentedComponent, FilterBarComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocCombineStory', 'data-poc-zone': 'XXS S', 'data-poc-viewport': '' },
 	template: `
 		<poc-shell>
-			<p class="pocLabel">Appel global : palier XXS</p>
-			<poc-segmented />
-			<div class="pocCombineStory-target">
-				<p class="pocLabel">Appel ciblé : palier S</p>
-				<poc-segmented />
-				<p class="pocLabel">Dans une barre de filtres : contexte</p>
-				<lu-filter-bar>
+			<lu-main-layout-block>
+				<lu-container>
+					<p class="pocLabel">Appel global : palier XXS</p>
 					<poc-segmented />
-				</lu-filter-bar>
-			</div>
+					<div class="pocCombineStory-target">
+						<p class="pocLabel">Appel ciblé : palier S</p>
+						<poc-segmented />
+						<p class="pocLabel">Dans une barre de filtres : contexte</p>
+						<lu-filter-bar>
+							<poc-segmented />
+						</lu-filter-bar>
+					</div>
+				</lu-container>
+			</lu-main-layout-block>
 		</poc-shell>
 
 		<div class="pocDoc">

@@ -1,4 +1,18 @@
-import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, signal, viewChild, ViewEncapsulation } from '@angular/core';
+import {
+	afterNextRender,
+	booleanAttribute,
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	DestroyRef,
+	ElementRef,
+	inject,
+	input,
+	linkedSignal,
+	signal,
+	viewChild,
+	ViewEncapsulation,
+} from '@angular/core';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { MainLayoutComponent } from '@lucca-front/ng/main-layout';
@@ -101,7 +115,10 @@ export class PocShellComponent {
 	// Parent of lu-main-layout as a zone named main, as .appLayout-main would be, followed by the layouts only (prototype)
 	readonly mainZone = input(false, { transform: booleanAttribute });
 
-	readonly navShown = signal(true);
+	// State on load only: the navigation and the panel can then be opened from the interface
+	readonly navClosed = input(false, { transform: booleanAttribute });
+	readonly panelClosed = input(false, { transform: booleanAttribute });
+	readonly navShown = linkedSignal(() => !this.navClosed());
 	readonly navCollapsed = signal(false);
 	// Expanded, the navigation would leave less than pageMin to the page, even with the panel at its minimum: it stays collapsed
 	// Even with the navigation collapsed and the panel at its minimum, the page would have less than pageMin: the panel leaves.
@@ -113,7 +130,7 @@ export class PocShellComponent {
 	// they leave, and the page takes the whole width. What replaces them (a menu button, an overlay…) is still to be designed.
 	readonly leftFits = computed(() => this.shellWidth() - 3 - 2.5 >= this.pageMin);
 	readonly navShownCollapsed = computed(() => this.navCollapsed() || this.navForcedCollapsed());
-	readonly open = signal(true);
+	readonly open = linkedSignal(() => !this.panelClosed());
 	// Width the user chose: kept when the page lacks room, and given back when the room comes back
 	readonly width = signal(25);
 	readonly shownWidth = computed(() => Math.min(this.width(), this.maxAvailable()));

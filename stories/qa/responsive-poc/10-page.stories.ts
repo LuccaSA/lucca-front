@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocSegmentedComponent } from './poc-segmented.component';
+import { ContainerComponent } from '@lucca-front/ng/container';
+import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { PocShellComponent } from './poc-shell.component';
 
 const pageCode = `// my-page.component.scss — a page component with the default encapsulation of Angular
@@ -31,13 +33,17 @@ class PocPageComponent {}
 @Component({
 	selector: 'poc-page-story',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, PocPageComponent],
+	imports: [PocShellComponent, MainLayoutBlockComponent, ContainerComponent, PocPageComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocPageStory', 'data-poc-zone': 'S', 'data-poc-viewport': '' },
 	template: `
 		<poc-shell>
-			<poc-page />
+			<lu-main-layout-block>
+				<lu-container>
+					<poc-page />
+				</lu-container>
+			</lu-main-layout-block>
 		</poc-shell>
 
 		<div class="pocDoc">

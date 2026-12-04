@@ -2,10 +2,16 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocSegmentedComponent } from './poc-segmented.component';
+import { ContainerComponent } from '@lucca-front/ng/container';
+import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { PocShellComponent } from './poc-shell.component';
 
 const layoutCode = `<lu-main-layout>
-	<lu-segmented-control>…</lu-segmented-control>
+	<lu-main-layout-block>
+		<lu-container>
+			<lu-segmented-control>…</lu-segmented-control>
+		</lu-container>
+	</lu-main-layout-block>
 </lu-main-layout>`;
 
 const sassCode = `// styles.scss
@@ -34,20 +40,24 @@ const mechanismCode = `// segmentedControl/index.scss — loaded by lu-segmented
 @Component({
 	selector: 'poc-default-story',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, PocSegmentedComponent],
+	imports: [PocShellComponent, MainLayoutBlockComponent, ContainerComponent, PocSegmentedComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { 'data-poc-viewport': 'XXS' },
 	template: `
-		<poc-shell [contentZone]="false">
-			<poc-segmented />
+		<poc-shell [contentZone]="false" navClosed panelClosed>
+			<lu-main-layout-block>
+				<lu-container>
+					<poc-segmented />
+				</lu-container>
+			</lu-main-layout-block>
 		</poc-shell>
 
 		<div class="pocDoc">
 			<p>L’application ne change rien. Le segmented control garde son comportement actuel, calé sur la largeur de l’écran (&#64;media) : il passe à la verticale sous XXS (480px).</p>
 			<p>
-				À observer : replier la navigation ou fermer le panneau change la largeur du contenu, mais pas le segmented control, qui suit l’écran. Sur un écran de 1024px, navigation dépliée et panneau
-				ouvert, le contenu ne fait plus qu’environ 340px : le segmented control reste horizontal et se tasse, comme sur un grand écran.
+				À observer : ouvrir la navigation ou le panneau change la largeur du contenu, mais pas le segmented control, qui suit l’écran. Sur un écran de 1024px, navigation dépliée et panneau ouvert, le
+				contenu ne fait plus qu’environ 340px : le segmented control reste horizontal et se tasse, comme sur un grand écran.
 			</p>
 			<p>Pour qu’il suive la largeur du contenu : <a href="./?path=/story/qa-responsive-poc-2-basculer-en-container--story" target="_top">l’étape 2, « Basculer en &#64;container »</a>.</p>
 

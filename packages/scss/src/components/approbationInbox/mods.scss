@@ -70,6 +70,9 @@
 }
 
 @mixin mainLayoutContentInsideBlock {
+	// The container of the detail already has its own vertical margins: the ones of the block would add up
+	--components-mainLayout-content-inside-block-firstLastOfType-marginBlock: 0;
+
 	display: flex;
 	flex-direction: column;
 	flex-grow: 1;

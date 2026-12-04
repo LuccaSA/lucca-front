@@ -39,7 +39,7 @@ container: var(--components-dialog-container); /* none by default */
 	host: { class: 'pocDialogZoneStory', 'data-poc-viewport': '' },
 	template: `
 		<div class="pocDialogZoneStory-app">
-			<poc-shell />
+			<poc-shell navClosed panelClosed />
 			<div class="dialog_backdrop"></div>
 			<div class="dialog mod-XS mod-zone" role="dialog" aria-labelledby="pocDialogZoneTitle">
 				<div class="dialog-inside">

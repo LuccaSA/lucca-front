@@ -2,13 +2,17 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocSegmentedComponent } from './poc-segmented.component';
+import { ContainerComponent } from '@lucca-front/ng/container';
+import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { PocShellComponent } from './poc-shell.component';
 
 const layoutCode = `<lu-main-layout class="myLayout" contentZone sidebarZone>
 	<div mainLayoutSidebar>
 		<lu-segmented-control>…</lu-segmented-control>
 	</div>
-	…
+	<lu-main-layout-block>
+		<lu-container>…</lu-container>
+	</lu-main-layout-block>
 </lu-main-layout>`;
 
 const cssCode = `// Optional: another width than the default one (20rem), on a wide layout
@@ -27,17 +31,21 @@ const sassCode = `// styles.scss — same call as in step 2
 	selector: 'poc-sidebar-zone-story',
 	styleUrl: './12-sidebar-zone.stories.scss',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, PocSegmentedComponent],
+	imports: [PocShellComponent, MainLayoutBlockComponent, ContainerComponent, PocSegmentedComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocSidebarZoneStory', 'data-poc-zone': '', 'data-poc-viewport': '' },
 	template: `
-		<poc-shell sidebarZone>
+		<poc-shell sidebarZone navClosed panelClosed>
 			<div mainLayoutSidebar class="pocSidebarZoneStory-sidebar">
 				<p class="pocLabel">Sidebar de 320px, déclarée comme zone</p>
 				<poc-segmented />
 			</div>
-			<p class="pocLabel">Contenu de lu-main-layout</p>
+			<lu-main-layout-block>
+				<lu-container>
+					<p class="pocLabel">Contenu de lu-main-layout</p>
+				</lu-container>
+			</lu-main-layout-block>
 		</poc-shell>
 
 		<div class="pocDoc">

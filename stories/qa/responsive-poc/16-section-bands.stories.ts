@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
+import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { PocShellComponent } from './poc-shell.component';
 import { PocStatesDirective } from './poc-states.directive';
 
@@ -29,17 +30,19 @@ const outputCode = `@layer responsive {
 	selector: 'poc-section-bands-story',
 	styleUrl: './16-section-bands.stories.scss',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, PocStatesDirective],
+	imports: [PocShellComponent, MainLayoutBlockComponent, PocStatesDirective],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocSectionBandsStory', 'data-poc-zone': 'XS S', 'data-poc-viewport': '' },
 	template: `
 		<poc-shell>
-			<div pocStates>
-				<div class="section">
-					<p>Les marges horizontales de la section dépendent de la largeur de la zone.</p>
+			<lu-main-layout-block>
+				<div pocStates>
+					<div class="section">
+						<p>Les marges horizontales de la section dépendent de la largeur de la zone.</p>
+					</div>
 				</div>
-			</div>
+			</lu-main-layout-block>
 		</poc-shell>
 
 		<div class="pocDoc">

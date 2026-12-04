@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocSegmentedComponent } from './poc-segmented.component';
+import { ContainerComponent } from '@lucca-front/ng/container';
+import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { PocShellComponent } from './poc-shell.component';
 
 const angularCode = `<lu-segmented-control vertical>…</lu-segmented-control>`;
@@ -24,13 +26,17 @@ const outputCode = `/* the mixin, in @layer responsive */
 	selector: 'poc-forced-story',
 	styleUrl: './11-forced.stories.scss',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, PocSegmentedComponent],
+	imports: [PocShellComponent, MainLayoutBlockComponent, ContainerComponent, PocSegmentedComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocForcedStory', 'data-poc-zone': 'XXS', 'data-poc-viewport': '' },
 	template: `
-		<poc-shell>
-			<poc-segmented vertical />
+		<poc-shell navClosed panelClosed>
+			<lu-main-layout-block>
+				<lu-container>
+					<poc-segmented vertical />
+				</lu-container>
+			</lu-main-layout-block>
 		</poc-shell>
 
 		<div class="pocDoc">
@@ -38,7 +44,7 @@ const outputCode = `/* the mixin, in @layer responsive */
 				L’application suit la zone pour tous les segmented controls, mais l’un d’eux est vertical par choix, avec l’input <code>vertical</code>. La classe qu’il pose l’emporte sur la mixin, quelle que
 				soit la largeur de la zone.
 			</p>
-			<p>À observer : en repliant la navigation et en fermant le panneau, la zone dépasse largement XXS, et il reste vertical.</p>
+			<p>À observer : navigation et panneau fermés, la zone dépasse largement XXS, et il reste vertical.</p>
 			<p>
 				Un dernier cas de zone, à part : la sidebar de lu-main-layout, qui demande une précaution :
 				<a href="./?path=/story/qa-responsive-poc-12-zone-dans-la-sidebar--story" target="_top">l’étape 12, « Zone dans la sidebar »</a>.
