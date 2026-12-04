@@ -1,6 +1,8 @@
 @mixin vars {
 	--components-appLayout-blockSize: 100dvb;
 	--components-appLayout-inlineSize: 100%;
+	--components-appLayout-main-containerName: none;
+	--components-appLayout-main-containerType: normal;
 	--components-appLayout-navSide-overflowX: hidden;
 	--components-appLayout-navSide-overflowY: auto;
 	--components-appLayout-gridTemplate:

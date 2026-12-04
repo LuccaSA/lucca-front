@@ -18,7 +18,7 @@ import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocShellComponent } from './poc-shell.component';
 
-const layoutCode = `<lu-main-layout responsive="wideM">
+const layoutCode = `<lu-main-layout responsive="wideM" contentZone>
 	<ng-container mainLayoutSidebar>
 		<lu-approbation-inbox-list>…</lu-approbation-inbox-list>
 	</ng-container>
@@ -31,9 +31,17 @@ const sassCode = `// styles.scss
 @use '@lucca-front/scss/src/main';
 @use '@lucca-front/scss/src/components/filterBar/exports' as filterBar;
 @use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
+@use '@lucca-front/scss/src/components/mainLayout/exports' as mainLayout;
+@use '@lucca-front/scss/src/components/approbationInbox/exports' as approbationInbox;
 
 @include filterBar.responsive('container');
-@include segmentedControl.responsive('container');`;
+@include segmentedControl.responsive('container');
+
+// The page whose sidebar is large switches to a row later
+@include mainLayout.responsive('container', $wideMin: 44rem, $scope: '.approbationInboxPage');
+
+// The inbox switches at the same width; the header of the detail follows the content column (contentZone)
+@include approbationInbox.responsive('container', $listAloneMax: 44rem, $wideMarginsMin: 44rem, $scope: '.approbationInboxPage');`;
 
 // POC — not meant to be merged as is.
 @Component({
@@ -139,7 +147,14 @@ const sassCode = `// styles.scss
 						Palier : M pour l’écran, qui compte aussi la navigation ; 44rem (704px, hors des paliers communs) pour la zone <code>main</code>, qui mesure la page elle-même : le détail garde au moins
 						400px ; à XS (640px), il descendait à 336px. Les paliers différant, les deux côtés sont écrits : une page au-dessus de 44rem peut être sur un écran sous M.
 					</li>
-					<li>Prototype écrit à la main dans le style de la story, avant tout mixin.</li>
+					<li>
+						Le layout suit la zone <code>main</code> par sa mixin, avec le palier de la page : <code>wideM</code> ne sert plus en &#64;container, l’application règle le palier là où elle appelle la
+						mixin. L’approbation inbox aussi, au même palier, écrit deux fois.
+					</li>
+					<li>
+						L’en-tête du détail suit sa colonne (<code>contentZone</code>), pas la page : sa place dépend aussi de la largeur de la liste. Sous S (800px) de colonne, les boutons passent à la ligne
+						quand ils ne tiennent plus à côté du titre ; au-dessus, ils restent à côté et le titre se coupe.
+					</li>
 					<li>
 						Ouvrir le détail en dialog suit ce que décide le style : le composant observe si le détail est affiché (un détail masqué mesure 0), sans recalculer de palier. La forme de la dialog suit
 						l’écran, puisqu’elle s’ouvre sur l’écran : sheet sous M, drawer au-dessus.

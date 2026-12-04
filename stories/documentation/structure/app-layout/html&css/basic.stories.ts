@@ -2,13 +2,20 @@ import { Meta } from '@storybook/angular-vite';
 
 interface AppLayoutHTMLBasicStory {
 	mobileNavSideBottom: boolean;
+	mainZone: boolean;
 }
 
 export default {
 	title: 'Documentation/Structure/App Layout/HTML&CSS/Basic',
-	argTypes: {},
+	argTypes: {
+		mainZone: {
+			description:
+				'Déclare la zone principale comme zone nommée `main` (`container-name: main`, `container-type: inline-size`) : les layouts dont l’application appelle la mixin `responsive` (`.mainLayout`) suivent sa largeur plutôt que celle de l’écran.',
+		},
+	},
 	render: (args: AppLayoutHTMLBasicStory) => {
 		const mobileNavSideBottomAttribute = args.mobileNavSideBottom ? ` mod-mobileNavSideBottom` : ``;
+		const mainZoneClass = args.mainZone ? ` mod-mainZone` : ``;
 
 		return {
 			styles: [
@@ -72,7 +79,7 @@ export default {
 				`,
 			],
 			template: `
-<div class="appLayout${mobileNavSideBottomAttribute}">
+<div class="appLayout${mobileNavSideBottomAttribute}${mainZoneClass}">
 	<div class="appLayout-banner">
 		banner
 	</div>
@@ -91,5 +98,6 @@ export default {
 export const Basic = {
 	args: {
 		mobileNavSideBottom: false,
+		mainZone: false,
 	},
 };

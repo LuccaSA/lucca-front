@@ -1,9 +1,14 @@
+@use 'mods' as defaults;
+
 @mixin vars {
-	--components-mainLayout-flexDirection: column;
-	--components-mainLayout-sidebar-container: none;
-	--components-mainLayout-sidebar-inlineSize: auto;
+	@include defaults.notWide;
+	@include defaults.notNarrow;
+
+	--components-mainLayout-sidebar-containerName: none;
+	--components-mainLayout-sidebar-containerType: normal;
 	--components-mainLayout-sidebar-inlineSizeWide: auto;
-	--components-mainLayout-content-container: none;
+	--components-mainLayout-content-containerName: none;
+	--components-mainLayout-content-containerType: normal;
 	--components-mainLayout-content-inside-header-position: static;
 	--components-mainLayout-content-inside-footer-position: static;
 	--components-mainLayout-content-inside-block-position: static;
@@ -12,16 +17,11 @@
 	--components-mainLayout-content-inside-block-firstLastOfType-marginBlock: var(--pr-t-spacings-200);
 	--components-mainLayout-content-inside-header-backgroundColor: transparent;
 	--components-mainLayout-content-inside-footer-backgroundColor: transparent;
-	--components-mainLayout-bubblesStartEndSvgInlineSize: 216px;
-	--components-mainLayout-bubblesEndStartSvgInlineSize: 248px;
-	--components-mainLayout-bubblesStartEndBlockSize: 232px;
-	--components-mainLayout-bubblesEndStartBlockSize: 232px;
 	--components-mainLayout-bubblesStartEndInsetInlineStart:
 		min(
 			calc(100% + var(--commons-container-paddingInline) * 2 - var(--components-mainLayout-bubblesStartEndSvgInlineSize)),
 			calc(var(--commons-container-maxWidth) + var(--commons-container-paddingInline) * 2 - var(--components-mainLayout-bubblesStartEndSvgInlineSize))
 		);
 	--components-mainLayout-bubblesStartEndInlineSize: calc(100% - var(--components-mainLayout-bubblesStartEndInsetInlineStart));
-	--components-mainLayout-bubblesStartEndSvgInsetInlineEnd: -1rem;
 	--components-mainLayout-backgroundImage: none;
 }

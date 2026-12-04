@@ -21,11 +21,13 @@ const sassCode = `// styles.scss — same call as in step 2
 @include segmentedControl.responsive('container');`;
 
 const outputCode = `/* .dialog */
-container: var(--components-dialog-container); /* none by default */
+container-name: var(--components-dialog-containerName); /* none by default */
+container-type: var(--components-dialog-containerType); /* normal by default */
 
 /* in @layer mods */
 .dialog.mod-zone:not(.mod-fitContent) {
-	--components-dialog-container: zone / inline-size;
+	--components-dialog-containerName: zone;
+	--components-dialog-containerType: inline-size;
 }`;
 
 // POC — not meant to be merged as is.

@@ -122,11 +122,12 @@ export default {
 			name: '↳ sidebarZone',
 			if: { arg: 'sidebar', truthy: true },
 			description:
-				'Déclare le panneau latéral comme zone (`container: zone / inline-size`) et lui donne une largeur de 20rem quand le layout est en ligne (`--components-mainLayout-sidebar-inlineSizeWide`).',
+				'Déclare le panneau latéral comme zone (`container-name: zone`, `container-type: inline-size`) et lui donne une largeur de 20rem quand le layout est en ligne (`--components-mainLayout-sidebar-inlineSizeWide`).',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		contentZone: {
-			description: 'Déclare le contenu comme zone (`container: zone / inline-size`) : les composants dont l’application appelle la mixin `responsive` suivent sa largeur plutôt que celle de l’écran.',
+			description:
+				'Déclare le contenu comme zone (`container-name: zone`, `container-type: inline-size`) : les composants dont l’application appelle la mixin `responsive` suivent sa largeur plutôt que celle de l’écran.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 	},

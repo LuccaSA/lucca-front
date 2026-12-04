@@ -1,4 +1,3 @@
-@use '@lucca-front/scss/src/commons/utils/media';
 @use '@lucca-front/scss/src/components/filterBar/exports' as filterBar;
 @use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
 @use '@lucca-front/scss/src/components/approbationInbox/exports' as approbationInbox;
@@ -8,79 +7,11 @@
 @include filterBar.responsive('container', $scope: '.pocApprobationInboxStory');
 @include segmentedControl.responsive('container', $scope: '.pocApprobationInboxStory');
 
-// Prototype: the layouts follow the main zone instead of the screen. Hand-written, before any mixin.
-// The screen keeps M, which includes the navigation; the main zone measures the page itself: its switch is lower.
-// Both sides are written: a page above the switch can be on a screen below M. In mods, like the @media rules it overrides.
-$_switch: 44rem;
+// The layout follows the main zone; this page, whose sidebar is large, switches to a row later than the default (S)
+@include mainLayout.responsive('container', $wideMin: 44rem, $scope: '.pocApprobationInboxStory');
 
-@layer mods {
-	.pocApprobationInboxStory {
-		// Under the switch: sidebar and content in a column, list alone, detail hidden
-		@include media.query($_switch, $inverted: true, $at: 'container', $name: 'main') {
-			.mainLayout:has(.approbationInbox-list) {
-				--components-mainLayout-flexDirection: column;
-				--components-mainLayout-sidebar-inlineSize: auto;
-			}
-
-			.mainLayout-sidebar:has(.approbationInbox-list) {
-				@include approbationInbox.mainLayoutSidebarMediaMaxM;
-			}
-
-			.approbationInbox-list {
-				@include approbationInbox.listMediaMaxM;
-
-				--components-approbationInbox-list-inlineSize: auto;
-			}
-
-			.approbationInbox-detail:not(.mod-insideDialog) {
-				@include approbationInbox.outsideDialogMediaMaxM;
-			}
-		}
-
-		// From the switch: sidebar and content in a row, list and detail side by side
-		@include media.query($_switch, $at: 'container', $name: 'main') {
-			.mainLayout:has(.approbationInbox-list) {
-				@include mainLayout.wide;
-			}
-
-			.mainLayout-sidebar:has(.approbationInbox-list) {
-				block-size: auto;
-			}
-
-			.approbationInbox-list {
-				--components-approbationInbox-list-footer-backgroundColor: var(--pr-t-elevation-surface-sunken);
-				--components-approbationInbox-list-footer-borderRadius: var(--pr-t-border-radius-structure);
-				--components-approbationInbox-list-footer-marginBlock: 0;
-				--components-approbationInbox-list-footer-marginInline: 0;
-				--components-approbationInbox-list-footer-paddingBlock: var(--pr-t-spacings-100);
-				--components-approbationInbox-list-footer-paddingInline: var(--pr-t-spacings-100);
-			}
-
-			.approbationInbox-detail:not(.mod-insideDialog) {
-				display: flex;
-			}
-		}
-
-		// List alone, under the switch (lower than S): margins of the list back to their default values
-		@include media.query($_switch, $inverted: true, $at: 'container', $name: 'main') {
-			.approbationInbox-list {
-				--components-approbationInbox-list-marginInlineEnd: var(--pr-t-spacings-200);
-				--components-approbationInbox-list-marginInlineStart: var(--pr-t-spacings-200);
-			}
-		}
-
-		// From the switch to L: narrower list, header of the detail on several lines
-		@include media.query(($_switch, 'L'), $at: 'container', $name: 'main') {
-			.approbationInbox-list {
-				@include approbationInbox.listMediaMinM;
-			}
-
-			.approbationInbox-detail {
-				@include approbationInbox.detailMediaMaxL;
-			}
-		}
-	}
-}
+// The inbox follows the main zone too, and switches at the same width as the layout. Under the switch, the list keeps its narrow margins.
+@include approbationInbox.responsive('container', $listAloneMax: 44rem, $wideMarginsMin: 44rem, $scope: '.pocApprobationInboxStory');
 
 // The drawer and its backdrop are fixed to the screen: in this story, they take the height of the simulated application only
 body:has(.pocApprobationInboxStory) .dialog_backdrop {
@@ -90,4 +21,9 @@ body:has(.pocApprobationInboxStory) .dialog_backdrop {
 body:has(.pocApprobationInboxStory) .dialog.mod-drawer:not(.mod-fromBottom) {
 	--components-dialog-height: calc(40rem - var(--pr-t-spacings-100) * 2);
 	--components-dialog-inset: var(--pr-t-spacings-100) var(--pr-t-spacings-100) auto auto;
+}
+
+body:has(.pocApprobationInboxStory) .dialog.mod-sheet {
+	--components-dialog-insetBlockEnd: calc(100dvb - 40rem);
+	--components-dialog-maxHeight: calc(40rem - var(--pr-t-spacings-150));
 }

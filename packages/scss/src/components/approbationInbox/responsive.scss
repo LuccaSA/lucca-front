@@ -1,0 +1,157 @@
+@use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods';
+
+$listAloneMaxDefault: 'M';
+$wideMarginsMinDefault: 'S';
+$wideListMinDefault: 'L';
+$wrappedHeaderMaxDefault: 'L';
+$wrappedHeaderZoneMaxDefault: 'S';
+
+// Like the layout, the inbox follows the zone named main by default: the list and the detail fill it.
+// The header of the detail follows the nearest zone instead, the column of the detail: its room depends on the width of the list too.
+@mixin responsive(
+	$at: 'container',
+	$containerName: 'main',
+	$listAloneMin: null,
+	$listAloneMax: null,
+	$listAloneInverted: false,
+	$wideMarginsMin: null,
+	$wideMarginsMax: null,
+	$wideMarginsInverted: false,
+	$wideListMin: null,
+	$wideListMax: null,
+	$wideListInverted: false,
+	$wrappedHeaderMin: null,
+	$wrappedHeaderMax: null,
+	$wrappedHeaderInverted: false,
+	$wrappedHeaderContainerName: 'zone',
+	$scope: null
+) {
+	@if not $listAloneMin and not $listAloneMax {
+		$listAloneMax: $listAloneMaxDefault;
+	}
+
+	@if not $wideMarginsMin and not $wideMarginsMax {
+		$wideMarginsMin: $wideMarginsMinDefault;
+	}
+
+	@if not $wideListMin and not $wideListMax {
+		$wideListMin: $wideListMinDefault;
+	}
+
+	@if not $wrappedHeaderMin and not $wrappedHeaderMax {
+		@if $at == 'container' {
+			$wrappedHeaderMax: $wrappedHeaderZoneMaxDefault;
+		} @else {
+			$wrappedHeaderMax: $wrappedHeaderMaxDefault;
+		}
+	}
+
+	$prefix: '';
+
+	@if $scope == ':host' {
+		$prefix: ':where(:host) ::ng-deep ';
+	} @else if $scope {
+		$prefix: ':where(#{$scope}) ';
+	}
+
+	$name: '';
+	$headerName: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+		$headerName: $wrappedHeaderContainerName;
+	}
+
+	$listAlone: ($listAloneMin, $listAloneMax);
+	$wideMargins: ($wideMarginsMin, $wideMarginsMax);
+	$wideList: ($wideListMin, $wideListMax);
+	$wrappedHeader: ($wrappedHeaderMin, $wrappedHeaderMax);
+
+	// Out of any layer the call is written in: the output belongs to the layers of Lucca Front
+	@at-root (without: layer) {
+		// stylelint-disable-next-line layer-name-pattern
+		@layer #{config.$layers};
+
+		@layer responsive {
+			#{$prefix}.mainLayout-sidebar:has(.approbationInbox-list) {
+				@if $at == none {
+					@include mods.notMainLayoutSidebarListAlone;
+				} @else {
+					@include media.query($listAlone, $inverted: $listAloneInverted, $at: $at, $name: $name) {
+						@include mods.mainLayoutSidebarListAlone;
+					}
+
+					@include media.query($listAlone, $inverted: not $listAloneInverted, $at: $at, $name: $name) {
+						@include mods.notMainLayoutSidebarListAlone;
+					}
+				}
+			}
+
+			#{$prefix}.approbationInbox-list {
+				@if $at == none {
+					@include mods.notListAlone;
+					@include mods.notWideMargins;
+					@include mods.notWideList;
+				} @else {
+					@include media.query($listAlone, $inverted: $listAloneInverted, $at: $at, $name: $name) {
+						@include mods.listAlone;
+					}
+
+					@include media.query($listAlone, $inverted: not $listAloneInverted, $at: $at, $name: $name) {
+						@include mods.notListAlone;
+					}
+
+					@include media.query($wideMargins, $inverted: $wideMarginsInverted, $at: $at, $name: $name) {
+						@include mods.wideMargins;
+					}
+
+					@include media.query($wideMargins, $inverted: not $wideMarginsInverted, $at: $at, $name: $name) {
+						@include mods.notWideMargins;
+					}
+
+					@include media.query($wideList, $inverted: $wideListInverted, $at: $at, $name: $name) {
+						@include mods.wideList;
+					}
+
+					@include media.query($wideList, $inverted: not $wideListInverted, $at: $at, $name: $name) {
+						@include mods.notWideList;
+					}
+				}
+			}
+
+			#{$prefix}.approbationInbox-detail {
+				@if $at == none {
+					&:not(.mod-insideDialog) {
+						@include mods.notDetailListAlone;
+					}
+				} @else {
+					&:not(.mod-insideDialog) {
+						@include media.query($listAlone, $inverted: $listAloneInverted, $at: $at, $name: $name) {
+							@include mods.detailListAlone;
+						}
+
+						@include media.query($listAlone, $inverted: not $listAloneInverted, $at: $at, $name: $name) {
+							@include mods.notDetailListAlone;
+						}
+					}
+				}
+			}
+
+			#{$prefix}.approbationInbox-detail-header-main {
+				@if $at == none {
+					@include mods.notWrappedHeader;
+				} @else {
+					@include media.query($wrappedHeader, $inverted: $wrappedHeaderInverted, $at: $at, $name: $headerName) {
+						@include mods.wrappedHeader;
+					}
+
+					@include media.query($wrappedHeader, $inverted: not $wrappedHeaderInverted, $at: $at, $name: $headerName) {
+						@include mods.notWrappedHeader;
+					}
+				}
+			}
+		}
+	}
+}

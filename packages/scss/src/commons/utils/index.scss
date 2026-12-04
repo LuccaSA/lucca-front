@@ -632,7 +632,8 @@
 
 	// Declares the element as a zone, followed by the components switched to container queries: its width must not come from its content
 	.pr-u-containerZone {
-		container: zone / inline-size !important;
+		container-name: zone !important;
+		container-type: inline-size !important;
 	}
 
 	@each $colorText, $value in config.$colorText {

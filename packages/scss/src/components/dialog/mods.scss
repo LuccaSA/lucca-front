@@ -18,7 +18,8 @@
 }
 
 @mixin zone {
-	--components-dialog-container: zone / inline-size;
+	--components-dialog-containerName: zone;
+	--components-dialog-containerType: inline-size;
 }
 
 @mixin L {
