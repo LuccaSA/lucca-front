@@ -327,6 +327,33 @@ deployments:
   content_hash: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
 - kind: project-relative
   target: claude
+  value: .claude/skills/recette-pr-feature
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/recette-pr-feature/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a846a9ee3715331a911c12d2eb97bc6d8be0167bbcc4c22c848cc8ee3d89951b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/recette-pr-feature/scripts/feature-context.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:8edec04ccf3d49ab67832958bacadb43fdfebab0e5cb43267b8dc9f5b96eb97b
+- kind: project-relative
+  target: claude
   value: .claude/skills/recette-pr-fix
   runtime: null
   scope: project
@@ -822,6 +849,33 @@ deployments:
   content_hash: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
 - kind: project-relative
   target: copilot
+  value: .agents/skills/recette-pr-feature
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/recette-pr-feature/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a846a9ee3715331a911c12d2eb97bc6d8be0167bbcc4c22c848cc8ee3d89951b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/recette-pr-feature/scripts/feature-context.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:8edec04ccf3d49ab67832958bacadb43fdfebab0e5cb43267b8dc9f5b96eb97b
+- kind: project-relative
+  target: copilot
   value: .agents/skills/recette-pr-fix
   runtime: null
   scope: project
@@ -1045,6 +1099,9 @@ local_deployed_files:
 - .agents/skills/generate-version-changelog-markdown/references/examples.md
 - .agents/skills/generate-version-changelog-markdown/references/naming.md
 - .agents/skills/generate-version-changelog-markdown/references/writing.md
+- .agents/skills/recette-pr-feature
+- .agents/skills/recette-pr-feature/SKILL.md
+- .agents/skills/recette-pr-feature/scripts/feature-context.mjs
 - .agents/skills/recette-pr-fix
 - .agents/skills/recette-pr-fix/SKILL.md
 - .agents/skills/recette-pr-fix/scripts/branch-context.mjs
@@ -1101,6 +1158,9 @@ local_deployed_files:
 - .claude/skills/generate-version-changelog-markdown/references/examples.md
 - .claude/skills/generate-version-changelog-markdown/references/naming.md
 - .claude/skills/generate-version-changelog-markdown/references/writing.md
+- .claude/skills/recette-pr-feature
+- .claude/skills/recette-pr-feature/SKILL.md
+- .claude/skills/recette-pr-feature/scripts/feature-context.mjs
 - .claude/skills/recette-pr-fix
 - .claude/skills/recette-pr-fix/SKILL.md
 - .claude/skills/recette-pr-fix/scripts/branch-context.mjs
@@ -1146,6 +1206,8 @@ local_deployed_file_hashes:
   .agents/skills/generate-version-changelog-markdown/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
   .agents/skills/generate-version-changelog-markdown/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
   .agents/skills/generate-version-changelog-markdown/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
+  .agents/skills/recette-pr-feature/SKILL.md: sha256:a846a9ee3715331a911c12d2eb97bc6d8be0167bbcc4c22c848cc8ee3d89951b
+  .agents/skills/recette-pr-feature/scripts/feature-context.mjs: sha256:8edec04ccf3d49ab67832958bacadb43fdfebab0e5cb43267b8dc9f5b96eb97b
   .agents/skills/recette-pr-fix/SKILL.md: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
   .agents/skills/recette-pr-fix/scripts/branch-context.mjs: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
   .agents/skills/recette-pr-fix/scripts/gate.mjs: sha256:b47d17b6631e25de1b1996a8a0f3273468b73136af7eda183073abd8db0e5c2a
@@ -1186,6 +1248,8 @@ local_deployed_file_hashes:
   .claude/skills/generate-version-changelog-markdown/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
   .claude/skills/generate-version-changelog-markdown/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
   .claude/skills/generate-version-changelog-markdown/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
+  .claude/skills/recette-pr-feature/SKILL.md: sha256:a846a9ee3715331a911c12d2eb97bc6d8be0167bbcc4c22c848cc8ee3d89951b
+  .claude/skills/recette-pr-feature/scripts/feature-context.mjs: sha256:8edec04ccf3d49ab67832958bacadb43fdfebab0e5cb43267b8dc9f5b96eb97b
   .claude/skills/recette-pr-fix/SKILL.md: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
   .claude/skills/recette-pr-fix/scripts/branch-context.mjs: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
   .claude/skills/recette-pr-fix/scripts/gate.mjs: sha256:b47d17b6631e25de1b1996a8a0f3273468b73136af7eda183073abd8db0e5c2a
