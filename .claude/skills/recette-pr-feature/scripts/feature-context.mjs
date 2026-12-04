@@ -128,6 +128,13 @@ const nativeAttributes = new Set([
 	'id', 'class', 'style', 'title', 'hidden', 'lang', 'dir', 'role', 'tabindex', 'slot', 'part', 'draggable',
 	'accesskey', 'contenteditable', 'inert', 'popover', 'translate', 'autofocus', 'spellcheck', 'nonce',
 ]);
+// lu* transforms reject values an input cannot read; a package expects them once its core entrypoint exports them
+const luCore = Object.fromEntries(
+	[
+		['ng', '@lucca-front/ng/core'],
+		['prisme', '@lucca/prisme/core'],
+	].map(([pkg, entry]) => [pkg, gitOrNull('grep', '-l', 'export function luBooleanAttribute', '--', `packages/${pkg}/core`)?.trim() ? entry : null]),
+);
 let contractIssues = 0;
 for (const m of newMembers) {
 	const where = `${m.owner}.${m.name}`;
@@ -135,12 +142,12 @@ for (const m of newMembers) {
 	if (generic.has(m.name.toLowerCase())) (warn(`${where}: generic name, prefer a specific one`), contractIssues++);
 	if (nativeAttributes.has(m.name.toLowerCase())) (warn(`${where}: collides with the host's native "${m.name}" attribute`), contractIssues++);
 	if (m.kind === 'input') {
-		const core = m.file.startsWith('packages/ng/') ? '@lucca-front/ng/core' : '@lucca/prisme/core';
+		const core = luCore[m.file.startsWith('packages/ng/') ? 'ng' : 'prisme'];
 		const bool = m.type === 'boolean' || (!m.type && /^(true|false)$/.test(m.initial ?? ''));
 		const num = m.type === 'number' || (!m.type && /^-?\d+(\.\d+)?$/.test(m.initial ?? ''));
-		const expected = bool ? 'luBooleanAttribute' : 'luNumberAttribute';
+		const expected = core ? (bool ? 'luBooleanAttribute' : 'luNumberAttribute') : bool ? 'booleanAttribute' : 'numberAttribute';
 		if ((bool || num) && !m.transform) (warn(`${where}: ${bool ? 'boolean' : 'number'} input without transform, use ${expected}`), contractIssues++);
-		else if (/^(booleanAttribute|numberAttribute)$/.test(m.transform ?? ''))
+		else if (core && /^(booleanAttribute|numberAttribute)$/.test(m.transform ?? ''))
 			(warn(`${where}: use the lu* variant of ${m.transform} (${core})`), contractIssues++);
 		if (m.type === 'string' && /(size|palette|variant|mod|layout|type|kind|status|position|align)$/i.test(m.name))
 			(warn(`${where}: typed as string, a union of literals would give autocompletion`), contractIssues++);
@@ -163,7 +170,9 @@ for (const p of [...changed.keys()].filter((p) => /^packages\/(ng|prisme)\/.*pub
 }
 
 // 3. Wiring
-// 3a. Every component with a styleUrl loads its SCSS through @use/@forward of @lucca-front/scss
+// 3a. Components load their SCSS through @use/@forward of @lucca-front/scss. Some only have local styles (lu-icon, lu-option):
+// an existing component is only flagged when its stylesheet loses that import, a new one gets a warning to confirm.
+const usesScssComponent = (scss) => /@(use|forward)\s+'@lucca-front\/scss\/src\/components\//.test(scss ?? '');
 for (const p of present.filter((p) => /\.component\.ts$/.test(p) && /^packages\/(ng|prisme)\//.test(p))) {
 	const src = readHead(p);
 	const styleUrl = /styleUrls?\s*:\s*\[?\s*['"`]([^'"`]+)['"`]/.exec(src ?? '')?.[1];
@@ -171,8 +180,11 @@ for (const p of present.filter((p) => /\.component\.ts$/.test(p) && /^packages\/
 	const scssPath = join(p.replace(/\/[^/]+$/, ''), styleUrl);
 	const scss = readHead(scssPath);
 	if (!scss) fail(`${p}: styleUrl "${styleUrl}" does not exist`);
-	else if (!/@(use|forward)\s+'@lucca-front\/scss\/src\/components\//.test(scss))
-		fail(`${scssPath} does not @use '@lucca-front/scss/src/components/<name>': the component ships without its style`);
+	else if (usesScssComponent(scss)) continue;
+	else if (usesScssComponent(readBase(scssPath)))
+		fail(`${scssPath} no longer @uses '@lucca-front/scss/src/components/<name>': the component ships without its style`);
+	else if (added.has(p))
+		warn(`${scssPath} does not @use '@lucca-front/scss/src/components/<name>': fine for local styles only, otherwise the component ships without its style`);
 }
 
 // 3b. New SCSS components registered in highlight-prisme.scss
@@ -272,12 +284,15 @@ function members(file, text) {
 					const kind = /^(input|model)(\.required)?$/.exec(callee)?.[1] ?? (/^(output|outputFromObservable)$/.test(callee) ? 'output' : null);
 					if (!kind) continue;
 					const required = callee.endsWith('.required');
-					const options = call.arguments.find(ts.isObjectLiteralExpression);
+					// input(default?, options?), input.required(options?), model likewise, output(options?), outputFromObservable(source, options?)
+					const hasDefault = !required && kind !== 'output';
+					const optionsArg = call.arguments[hasDefault || callee === 'outputFromObservable' ? 1 : 0];
+					const options = optionsArg && ts.isObjectLiteralExpression(optionsArg) ? optionsArg : undefined;
 					const option = (key) =>
 						options?.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === key)?.initializer.getText(sf);
 					const alias = option('alias')?.replace(/['"`]/g, '');
 					const name = alias ?? member.name.getText(sf);
-					const initial = !required && kind !== 'output' && call.arguments[0] && !ts.isObjectLiteralExpression(call.arguments[0]) ? call.arguments[0].getText(sf) : undefined;
+					const initial = hasDefault ? call.arguments[0]?.getText(sf) : undefined;
 					found.push({
 						key: `${node.name.text}.${name}`,
 						owner: node.name.text,
@@ -330,10 +345,37 @@ function publicClasses(read, list) {
 		const path = join(from.replace(/\/[^/]+$/, ''), spec).replace(/\.ts$/, '');
 		return [`${path}.ts`, `${path}/index.ts`].find((p) => read(p) !== null);
 	};
-	const walked = new Map(); // public-api -> { files: Set (export *), names: Set }
+	const classIn = (file, name) => {
+		const text = read(file);
+		if (text === null) return null;
+		const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+		return { sf, node: sf.statements.find((s) => ts.isClassDeclaration(s) && s.name?.text === name) };
+	};
+	// Base classes of an exported class are part of its contract even when not exported themselves (AbstractDateComponent)
+	const addAncestors = (file, name, into, depth = 0) => {
+		const found = classIn(file, name);
+		const base = found?.node?.heritageClauses
+			?.find((h) => h.token === ts.SyntaxKind.ExtendsKeyword)
+			?.types[0]?.expression;
+		if (!base || !ts.isIdentifier(base) || depth > 10) return;
+		let target = file;
+		let baseName = base.text;
+		if (!found.sf.statements.some((s) => ts.isClassDeclaration(s) && s.name?.text === baseName)) {
+			const imp = found.sf.statements.find(
+				(s) => ts.isImportDeclaration(s) && s.importClause?.namedBindings && ts.isNamedImports(s.importClause.namedBindings) && s.importClause.namedBindings.elements.some((e) => e.name.text === baseName),
+			);
+			if (!imp || !imp.moduleSpecifier.text.startsWith('.')) return;
+			baseName = (imp.importClause.namedBindings.elements.find((e) => e.name.text === baseName).propertyName ?? base).text;
+			target = resolve(file, imp.moduleSpecifier.text);
+			if (!target) return;
+		}
+		into.add(`${target}#${baseName}`);
+		addAncestors(target, baseName, into, depth + 1);
+	};
+	const walked = new Map(); // public-api -> { files: Set (export *), names: Set, ancestors: Set ("file#Class") }
 	const walk = (api) => {
 		if (walked.has(api)) return walked.get(api);
-		const reach = { files: new Set(), names: new Set() };
+		const reach = { files: new Set(), names: new Set(), ancestors: new Set() };
 		walked.set(api, reach);
 		const visit = (file, seen = new Set()) => {
 			if (!file || seen.has(file)) return;
@@ -349,17 +391,26 @@ function publicClasses(read, list) {
 				if (!s.exportClause) {
 					if (target) reach.files.add(target);
 					visit(target, seen);
-				} else if (ts.isNamedExports(s.exportClause)) s.exportClause.elements.forEach((e) => reach.names.add((e.propertyName ?? e.name).text));
+				} else if (ts.isNamedExports(s.exportClause))
+					s.exportClause.elements.forEach((e) => {
+						const name = (e.propertyName ?? e.name).text;
+						reach.names.add(name);
+						if (target) addAncestors(target, name, reach.ancestors);
+					});
 			}
 		};
 		visit(api);
+		for (const file of reach.files) {
+			const sf = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+			for (const c of sf.statements) if (ts.isClassDeclaration(c) && c.name) addAncestors(file, c.name.text, reach.ancestors);
+		}
 		return reach;
 	};
 	for (const m of list) {
 		const api = entrypointOf(m.file)?.api;
 		if (!api || read(api) === null) continue;
 		const reach = walk(api);
-		if (reach.files.has(m.file) || reach.names.has(m.owner)) exported.add(m.owner);
+		if (reach.files.has(m.file) || reach.names.has(m.owner) || reach.ancestors.has(`${m.file}#${m.owner}`)) exported.add(m.owner);
 	}
 	return exported;
 }

@@ -342,7 +342,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:78ee9de741f8491ace8d7dcfb7f4ce25e2933e094b978378cacf58a0f299432f
+  content_hash: sha256:28b616ad0f274735c696ae8fb9b4124454230d01bb7aca34b81b47a8fc506cdf
 - kind: project-relative
   target: claude
   value: .claude/skills/recette-pr-feature/scripts/feature-context.mjs
@@ -351,7 +351,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0706c76162f7f1b3e660ee13bd492e3a27e95ed069a686b65686701b09edbb30
+  content_hash: sha256:1594ad871ab183845c0911c615bfa13ab0261ca94b7f1a0c32ba0163ca64184d
 - kind: project-relative
   target: claude
   value: .claude/skills/recette-pr-fix
@@ -864,7 +864,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:78ee9de741f8491ace8d7dcfb7f4ce25e2933e094b978378cacf58a0f299432f
+  content_hash: sha256:28b616ad0f274735c696ae8fb9b4124454230d01bb7aca34b81b47a8fc506cdf
 - kind: project-relative
   target: copilot
   value: .agents/skills/recette-pr-feature/scripts/feature-context.mjs
@@ -873,7 +873,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0706c76162f7f1b3e660ee13bd492e3a27e95ed069a686b65686701b09edbb30
+  content_hash: sha256:1594ad871ab183845c0911c615bfa13ab0261ca94b7f1a0c32ba0163ca64184d
 - kind: project-relative
   target: copilot
   value: .agents/skills/recette-pr-fix
@@ -1206,8 +1206,8 @@ local_deployed_file_hashes:
   .agents/skills/generate-version-changelog-markdown/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
   .agents/skills/generate-version-changelog-markdown/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
   .agents/skills/generate-version-changelog-markdown/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
-  .agents/skills/recette-pr-feature/SKILL.md: sha256:78ee9de741f8491ace8d7dcfb7f4ce25e2933e094b978378cacf58a0f299432f
-  .agents/skills/recette-pr-feature/scripts/feature-context.mjs: sha256:0706c76162f7f1b3e660ee13bd492e3a27e95ed069a686b65686701b09edbb30
+  .agents/skills/recette-pr-feature/SKILL.md: sha256:28b616ad0f274735c696ae8fb9b4124454230d01bb7aca34b81b47a8fc506cdf
+  .agents/skills/recette-pr-feature/scripts/feature-context.mjs: sha256:1594ad871ab183845c0911c615bfa13ab0261ca94b7f1a0c32ba0163ca64184d
   .agents/skills/recette-pr-fix/SKILL.md: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
   .agents/skills/recette-pr-fix/scripts/branch-context.mjs: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
   .agents/skills/recette-pr-fix/scripts/gate.mjs: sha256:b47d17b6631e25de1b1996a8a0f3273468b73136af7eda183073abd8db0e5c2a
@@ -1248,8 +1248,8 @@ local_deployed_file_hashes:
   .claude/skills/generate-version-changelog-markdown/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
   .claude/skills/generate-version-changelog-markdown/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
   .claude/skills/generate-version-changelog-markdown/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
-  .claude/skills/recette-pr-feature/SKILL.md: sha256:78ee9de741f8491ace8d7dcfb7f4ce25e2933e094b978378cacf58a0f299432f
-  .claude/skills/recette-pr-feature/scripts/feature-context.mjs: sha256:0706c76162f7f1b3e660ee13bd492e3a27e95ed069a686b65686701b09edbb30
+  .claude/skills/recette-pr-feature/SKILL.md: sha256:28b616ad0f274735c696ae8fb9b4124454230d01bb7aca34b81b47a8fc506cdf
+  .claude/skills/recette-pr-feature/scripts/feature-context.mjs: sha256:1594ad871ab183845c0911c615bfa13ab0261ca94b7f1a0c32ba0163ca64184d
   .claude/skills/recette-pr-fix/SKILL.md: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
   .claude/skills/recette-pr-fix/scripts/branch-context.mjs: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
   .claude/skills/recette-pr-fix/scripts/gate.mjs: sha256:b47d17b6631e25de1b1996a8a0f3273468b73136af7eda183073abd8db0e5c2a

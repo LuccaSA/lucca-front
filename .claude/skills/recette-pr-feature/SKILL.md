@@ -22,10 +22,10 @@ Le script compare l'état courant (commité, non commité, non suivi) à la base
 
 - **Branche et base** : `feat/kebab-case` (50 caractères max), base `release/X.Y` du cycle.
 - **Contrat public** : membres `input()`/`model()`/`output()` des composants et directives **exportés par le `public-api.ts` de leur entrypoint**, tel que déclaré dans les `exports` de `packages/{ng,prisme}/package.json` (les composants internes sont listés et ignorés), avant/après :
-  - ajoutés (`ℹ️ New API`) et contrôlés : JSDoc sur chaque input et model, transform `luBooleanAttribute`/`luNumberAttribute` (dans `ng` comme dans `prisme`), nom générique, collision avec un attribut HTML natif, `string` là où une union de littéraux s'impose ;
-  - supprimés, renommés ou modifiés (type, défaut, `required`, transform) : `⚠️ Breaking?` — à trancher à l'étape 3 ;
+  - ajoutés (`ℹ️ New API`) et contrôlés : JSDoc sur chaque input et model, transform `luBooleanAttribute`/`luNumberAttribute` dans un paquet dont le `core` les exporte (`booleanAttribute`/`numberAttribute` sinon : `prisme` sur `master` avant la 22.2), nom générique, collision avec un attribut HTML natif, `string` là où une union de littéraux s'impose ;
+  - supprimés, renommés ou modifiés (type, défaut, y compris un objet, `required`, transform), classes parentes non exportées comprises : `⚠️ Breaking?` — à trancher à l'étape 3 ;
   - exports retirés d'un `public-api.ts`, décorateurs `@Input`/`@Output` ajoutés.
-- **Câblage** : `@use`/`@forward '@lucca-front/scss/src/components/<name>'` dans le `.component.scss` de chaque composant à `styleUrl`, nouveau composant SCSS enregistré dans `highlight-prisme.scss`, nouvel entrypoint déclaré dans les `exports` de son `package.json` (`"./<name>": "./<name>/public-api.ts"`), avec un `public-api.ts` existant, nouvelles clés de `translations.ts` présentes dans toutes les locales.
+- **Câblage** : `@use`/`@forward '@lucca-front/scss/src/components/<name>'` dans le `.component.scss` d'un nouveau composant (⚠️ à confirmer : certains n'ont que des styles locaux) ou perdu par un composant existant (❌), nouveau composant SCSS enregistré dans `highlight-prisme.scss`, nouvel entrypoint déclaré dans les `exports` de son `package.json` (`"./<name>": "./<name>/public-api.ts"`), avec un `public-api.ts` existant, nouvelles clés de `translations.ts` présentes dans toutes les locales.
 - **Docs et tests** : nouvelle API sans story de documentation, sans story QA, sans spec ni e2e ; `CHANGELOG.md` de composant touché (mis à jour à la release, pas dans la PR).
 - **Périmètre** (`ℹ️`) : entrypoints et composants SCSS touchés, cibles de lint, issue liée. Les réutiliser, ne pas les recalculer.
 
