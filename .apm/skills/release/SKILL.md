@@ -65,16 +65,10 @@ Le hook pre-commit et la CI régénèrent la documentation LLM (`.github/skills/
 
 Sauter cette sous-étape, et le dire dans le rapport, si `.github/skills/_lucca-front/versions.json` ne porte pas `"followsCode": true` (cas des `vX.Y-lts`).
 
-**Déclarer la release d'abord.** La skill fige dans son manifeste la mineure qu'elle documente (pour un `.0`, dont le tag n'existe pas encore) et la borne de ses changelogs (le dernier tag publié, `PREV_TAG`) : un tag posé après le merge ne réécrit donc aucune page dans la PR suivante. La déclaration part dans le même commit que le rafraîchissement :
+**Déclarer la release d'abord.** La skill fige dans son manifeste la mineure qu'elle documente (pour un `.0`, dont le tag n'existe pas encore) et la borne de ses changelogs (`lastTag`, le dernier tag publié, `PREV_TAG`) : un tag posé après le merge ne réécrit donc aucune page dans la PR suivante. Le point de départ des changelogs (`sinceTag`, dernier tag publié de la majeure précédente) avance avec cette borne. La déclaration part dans le même commit que le rafraîchissement :
 
 ```bash
 npm run skills:update -- --release X.Y.Z
-```
-
-**Avancer la borne des changelogs.** La skill documente l'API jusqu'au tag figé dans son manifeste (`lastTag`), pas jusqu'au dernier tag publié : un tag posé après le merge ne réécrit donc aucune page dans la PR suivante. C'est la PR de release qui avance cette borne, jusqu'au dernier tag publié, dans le même commit que le rafraîchissement ; le point de départ des changelogs (`sinceTag`, dernier tag publié de la majeure précédente) avance avec elle :
-
-```bash
-npm run skills:update -- --last-tag <PREV_TAG>
 ```
 
 **Choisir la release ZeroHeight.** La mineure que documente la skill, `M.m`, est celle de son manifeste (la mineure déclarée, ou celle du dernier tag publié pour un patch) :
@@ -148,7 +142,7 @@ Un fix publié depuis `master` doit redescendre dans chaque branche `release/A.B
 
 ### Branches cibles
 
-Ce sont les entrées de `syncTargets` : chaque `release/A.B` d'une version supérieure à `X.Y`, pas encore sortie et qui ne contient pas déjà `master`, avec le nom de branche de sync (`branch`) et la sync déjà ouverte (`existingPr`). Le `syncTargets` de l'étape 0 est périmé dès que la PR de l'étape 2 est mergée dans `master` : une branche qui contenait `master` ne le contient plus. Une fois cette PR mergée, relancer `node scripts/release/context.mjs X.Y.Z` (il refait le `git fetch`) et lire le nouveau `syncTargets`. Si la liste est vide, le dire et aller au rapport final.
+Ce sont les entrées de `syncTargets` : chaque `release/A.B` d'une version supérieure à `X.Y`, pas encore sortie et qui ne contient pas déjà `master`, avec le nom de branche de sync (`branch`) et la sync déjà ouverte (`existingPr`). Le `syncTargets` de l'étape 0 est périmé dès que la PR de l'étape 2 est mergée dans `master` : une branche qui contenait `master` ne le contient plus. Une fois cette PR mergée, relancer `node scripts/release/context.mjs X.Y.Z --sync-only` (il refait le `git fetch`, et accepte un patch déjà tagué) et lire le nouveau `syncTargets`. Si la liste est vide, le dire et aller au rapport final.
 
 ### Une PR par branche cible
 
