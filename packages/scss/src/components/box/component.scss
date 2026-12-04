@@ -19,8 +19,8 @@
 	&:has(> .box-slot) {
 		--components-box-display: flex;
 
-		flex-direction: var(--components-box-flexDirection);
-		gap: var(--components-box-gap);
+		flex-direction: column;
+		gap: var(--pr-t-spacings-100);
 	}
 
 	@at-root ($atRoot) {
