@@ -427,3 +427,52 @@ export const StandaloneDataDisplay: StoryObj = {
 		};
 	},
 };
+
+// Empty fields in presentation mode, and data presentation without value: an em dash, read "Non renseigné" by screen readers.
+export const NoValue: StoryObj = {
+	render: () => {
+		return {
+			props: {
+				legumes: allLegumes,
+				empty: null,
+				emptyList: [],
+			},
+			styles: [`:host { display: flex; flex-direction: column; gap: 1rem } :host > *:not(:first-child) { border-top: 1px solid var(--commons-divider-color);  padding-block-start: 1rem }`],
+			template: cleanupTemplate(`
+<lu-form-field presentation label="Text input">
+	<lu-text-input [(ngModel)]="empty" />
+</lu-form-field>
+
+<lu-form-field presentation label="Textarea input">
+	<lu-textarea-input [(ngModel)]="empty" />
+</lu-form-field>
+
+<lu-form-field presentation label="Number input">
+	<lu-number-input [(ngModel)]="empty" />
+</lu-form-field>
+
+<lu-form-field presentation label="Number format input">
+	<lu-number-format-input [(ngModel)]="empty" />
+</lu-form-field>
+
+<lu-form-field presentation label="Phone number input">
+	<lu-phone-number-input [(ngModel)]="empty" />
+</lu-form-field>
+
+<lu-form-field presentation label="Multilanguage input">
+	<lu-multilanguage-input [(ngModel)]="emptyList" />
+</lu-form-field>
+
+<lu-form-field presentation label="Simple select">
+	<lu-simple-select [options]="legumes" [(ngModel)]="empty" />
+</lu-form-field>
+
+<lu-form-field presentation label="Multi select">
+	<lu-multi-select [options]="legumes" [(ngModel)]="emptyList" />
+</lu-form-field>
+
+<lu-data-presentation label="Data presentation" noValue />
+			`),
+		};
+	},
+};
