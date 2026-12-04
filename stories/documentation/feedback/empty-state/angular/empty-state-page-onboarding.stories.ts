@@ -82,8 +82,8 @@ lu-empty-state-page {
 		},
 		hx: {
 			control: false,
-			description: '[Déprécié] Utiliser <code>headingLevel</code>.',
-			table: { category: 'inputs (deprecated)' },
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'inputs' },
 		},
 		src: {
 			description: 'URL de l’illustration.',
