@@ -197,6 +197,10 @@ export function releaseDeclaration(release: string, lastReachableTag: string): {
 	if (compareTags(lastReachableTag, `v${release}`) >= 0) {
 		throw new Error(`--release ${release} : la branche contient déjà ${lastReachableTag}, cette version est déjà sortie.`);
 	}
+	const tagged = parseVersion(lastReachableTag);
+	if (parsed.patch > 0 && (tagged?.major !== parsed.major || tagged?.minor !== parsed.minor)) {
+		throw new Error(`--release ${release} : un patch de ${parsed.major}.${parsed.minor} part d'une branche de cette ligne, pas de ${lastReachableTag}.`);
+	}
 	return { minor: parsed.patch === 0 ? `${parsed.major}.${parsed.minor}` : null, lastTag: lastReachableTag };
 }
 

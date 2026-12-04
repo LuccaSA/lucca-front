@@ -3,7 +3,8 @@
  * The deterministic part of the `release` skill: what a release of `<version>` is, where it comes from,
  * and what it touches. Prints one JSON object, or `{ "error": … }` with exit code 1.
  *
- * Usage: node scripts/release/context.mjs <version> [--no-fetch]   (22.1, 22.1.0, v22.1.0, 22.0.6)
+ * Usage: node scripts/release/context.mjs <version> [--no-fetch] [--sync-only]   (22.1, 22.1.0, v22.1.0, 22.0.6)
+ * `--sync-only` only computes the `syncTargets` of a patch, even once it is tagged.
  */
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -64,13 +65,16 @@ function compactName(name) {
 	return name.replace(/-/g, '').toLowerCase();
 }
 
-/** Changed shipped files → their CHANGELOG.md; a SCSS component without a same-named one → those of the stylesheets importing it. */
+/** Changed shipped files → their CHANGELOG.md: the nearest one, else the other Angular package's; a SCSS component → its same-named one and those of its importers. */
 export function changedComponents(changedFiles, changelogDirs, scssImporters = {}) {
 	const withChangelog = new Set();
 	const withoutChangelog = new Set();
 	const nearestChangelog = (file) => changelogDirs.filter((dir) => file.startsWith(`${dir}/`)).sort((a, b) => b.length - a.length)[0];
+	const angularChangelog = (file) =>
+		nearestChangelog(file) ??
+		nearestChangelog(file.replace(/^packages\/(ng|prisme)\//, (_, pkg) => `packages/${pkg === 'ng' ? 'prisme' : 'ng'}/`));
 	const byCompactName = (name) => changelogDirs.filter((dir) => compactName(dir.split('/').at(-1)) === compactName(name));
-	const byImport = (name) => [...new Set((scssImporters[name] ?? []).map(nearestChangelog).filter(Boolean))];
+	const byImport = (name) => (scssImporters[name] ?? []).map(angularChangelog).filter(Boolean);
 	for (const file of changedFiles.filter((f) => !NOT_SHIPPED.test(f))) {
 		const scss = /^packages\/scss\/src\/components\/([^/]+)\//.exec(file);
 		const angular = /^packages\/(ng|prisme)\/([^/]+)\//.exec(file);
@@ -78,15 +82,14 @@ export function changedComponents(changedFiles, changelogDirs, scssImporters = {
 		let name = null;
 		if (scss) {
 			name = scss[0].slice(0, -1);
-			owners = byCompactName(scss[1]);
-			if (!owners.length) owners = byImport(scss[1]);
+			owners = [...byCompactName(scss[1]), ...byImport(scss[1])];
 		} else if (file.startsWith('packages/icons/')) {
 			name = 'packages/icons';
 			owners = byCompactName('icon');
 		} else if (angular) {
 			name = angular[0].slice(0, -1);
-			const nearest = nearestChangelog(file);
-			owners = nearest ? [nearest] : [];
+			const owner = angularChangelog(file);
+			owners = owner ? [owner] : [];
 		}
 		if (!name) continue;
 		if (owners.length) owners.forEach((dir) => withChangelog.add(dir));
@@ -167,22 +170,58 @@ function sourceBranch(release) {
 	throw new Error(`ni origin/master (ligne de ${masterTag}) ni ${lts} ne publient la ligne ${release.line}.`);
 }
 
-export function releaseContext(input, { fetch = true } = {}) {
+function syncTargetsOf(release, source, tags) {
+	return release.type === 'patch' && source === 'origin/master'
+		? syncCandidates(
+				lines(git('branch', '-r', '--list', 'origin/release/*')).map((b) => b.replace('origin/release/', '')),
+				release,
+				tags,
+			)
+				.filter((line) => !succeeds('merge-base', '--is-ancestor', 'origin/master', `origin/release/${line}`))
+				.map((line) => {
+					const open = gh(
+						'pr',
+						'list',
+						'-R',
+						REPO,
+						'--base',
+						`release/${line}`,
+						'--state',
+						'open',
+						'--limit',
+						'500',
+						'--json',
+						'number,headRefName,url',
+					);
+					const existing = open.find((pr) => pr.headRefName.startsWith('chore/sync')) ?? null;
+					return {
+						base: `release/${line}`,
+						branch: `chore/sync-${release.version}-to-${line}`,
+						existingPr: existing && { number: existing.number, url: existing.url },
+					};
+				})
+		: [];
+}
+
+export function releaseContext(input, { fetch = true, syncOnly = false } = {}) {
 	const release = parseRelease(input);
 	if (fetch) git('fetch', '--quiet', 'origin', '--tags', '--prune');
+	if (syncOnly) {
+		if (release.type !== 'patch') throw new Error(`--sync-only : ${release.version} n'est pas un patch.`);
+		const source = sourceBranch(release);
+		return { version: release.version, source, syncTargets: syncTargetsOf(release, source, lines(git('tag', '-l', 'v*'))) };
+	}
 
 	const milestones = lines(
-		execFileSync(
-			'gh',
-			['api', `repos/${REPO}/milestones?state=all`, '--paginate', '--jq', '.[] | "\\(.number)\\t\\(.title)\\t\\(.state)"'],
-			{ encoding: 'utf-8' },
-		),
+		execFileSync('gh', ['api', `repos/${REPO}/milestones`, '--paginate', '--jq', '.[] | "\\(.number)\\t\\(.title)"'], {
+			encoding: 'utf-8',
+		}),
 	).map((row) => {
-		const [number, title, state] = row.split('\t');
-		return { number: Number(number), title, state };
+		const [number, title] = row.split('\t');
+		return { number: Number(number), title };
 	});
 	const milestone = milestones.find((m) => m.title === release.milestone);
-	if (!milestone) throw new Error(`le milestone ${release.milestone} n'existe pas.`);
+	if (!milestone) throw new Error(`le milestone ${release.milestone} n'existe pas ou est fermé.`);
 
 	const source = sourceBranch(release);
 	const tags = lines(git('tag', '-l', 'v*'));
@@ -201,37 +240,7 @@ export function releaseContext(input, { fetch = true } = {}) {
 		scssImporters(source),
 	);
 
-	const syncTargets =
-		release.type === 'patch' && source === 'origin/master'
-			? syncCandidates(
-					lines(git('branch', '-r', '--list', 'origin/release/*')).map((b) => b.replace('origin/release/', '')),
-					release,
-					tags,
-				)
-					.filter((line) => !succeeds('merge-base', '--is-ancestor', 'origin/master', `origin/release/${line}`))
-					.map((line) => {
-						const open = gh(
-							'pr',
-							'list',
-							'-R',
-							REPO,
-							'--base',
-							`release/${line}`,
-							'--state',
-							'open',
-							'--limit',
-							'500',
-							'--json',
-							'number,headRefName,url',
-						);
-						const existing = open.find((pr) => pr.headRefName.startsWith('chore/sync')) ?? null;
-						return {
-							base: `release/${line}`,
-							branch: `chore/sync-${release.version}-to-${line}`,
-							existingPr: existing && { number: existing.number, url: existing.url },
-						};
-					})
-			: [];
+	const syncTargets = syncTargetsOf(release, source, tags);
 
 	const releasePr =
 		release.type === 'patch'
@@ -253,7 +262,7 @@ export function releaseContext(input, { fetch = true } = {}) {
 
 	return {
 		...release,
-		milestone: { title: milestone.title, number: milestone.number, state: milestone.state },
+		milestone: { title: milestone.title, number: milestone.number },
 		source,
 		prevTag,
 		components,
@@ -266,7 +275,13 @@ export function releaseContext(input, { fetch = true } = {}) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 	try {
 		const [input] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-		console.log(JSON.stringify(releaseContext(input, { fetch: !process.argv.includes('--no-fetch') }), null, '\t'));
+		console.log(
+			JSON.stringify(
+				releaseContext(input, { fetch: !process.argv.includes('--no-fetch'), syncOnly: process.argv.includes('--sync-only') }),
+				null,
+				'\t',
+			),
+		);
 	} catch (err) {
 		console.log(JSON.stringify({ error: err.message }));
 		process.exit(1);
