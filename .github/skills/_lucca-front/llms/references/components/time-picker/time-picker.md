@@ -30,7 +30,7 @@ import { TimePickerComponent } from '@lucca-front/ng/time';
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | — |
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `max` | `max` | ``${string}:${string}:${string}`` | `MAX_TIME` | — | — | — |
+| `max` | `max` | `ISO8601Time, ISO8601Time \| undefined` | `MAX_TIME` | — | — | — |
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `forceMeridiemDisplay` | `forceMeridiemDisplay` | `unknown` | `null` | — | `luNullableBooleanAttribute` | — |
 | `label` | `label` | `string` | — | — | — | — |
