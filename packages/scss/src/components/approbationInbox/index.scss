@@ -25,6 +25,11 @@
 .approbationInbox-detail {
 	@layer components {
 		@include vars;
+
+		// POC — not meant to be merged as is (fix to bring from master): the block stretches, so that the empty illustration is centered
+		.mainLayout-content-inside-block:has(> &) {
+			@include mainLayoutContentInsideBlock;
+		}
 	}
 
 	@layer mods {

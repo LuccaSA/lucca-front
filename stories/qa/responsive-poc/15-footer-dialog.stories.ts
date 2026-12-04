@@ -32,6 +32,7 @@ const outputCode = `/* the call, in @layer responsive */
 	template: `
 		<div class="pocFooterDialogStory-app">
 			<poc-shell />
+			<div class="dialog_backdrop"></div>
 			<div class="dialog" role="dialog" aria-labelledby="pocFooterDialogTitle">
 				<div class="dialog-inside">
 					<header class="dialog-inside-header">

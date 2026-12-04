@@ -40,6 +40,7 @@ container: var(--components-dialog-container); /* none by default */
 	template: `
 		<div class="pocDialogZoneStory-app">
 			<poc-shell />
+			<div class="dialog_backdrop"></div>
 			<div class="dialog mod-XS mod-zone" role="dialog" aria-labelledby="pocDialogZoneTitle">
 				<div class="dialog-inside">
 					<header class="dialog-inside-header">

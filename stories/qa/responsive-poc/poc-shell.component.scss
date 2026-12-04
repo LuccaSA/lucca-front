@@ -59,6 +59,17 @@
 	}
 }
 
+// Parent of lu-main-layout, as .appLayout-main: the width left to the page, between the navigation and the panel
+.pocShell-appMain {
+	display: flex;
+	flex-grow: 1;
+	min-inline-size: 0;
+
+	&.is-zone {
+		container: main / inline-size;
+	}
+}
+
 .pocShell-content {
 	flex-grow: 1;
 	min-inline-size: 0;

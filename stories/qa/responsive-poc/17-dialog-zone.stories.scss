@@ -3,10 +3,15 @@
 // What an application writes, scoped to this story
 @include segmentedControl.responsive('container', $scope: '.pocDialogZoneStory');
 
-// The dialog is fixed to the viewport: in this story, it opens over the simulated application only,
+// The dialog and its backdrop are fixed to the viewport: in this story, they open over the simulated application only,
 // and over the measure lines, like any overlay
 .pocDialogZoneStory-app {
 	contain: layout;
 	position: relative;
 	z-index: 2;
+}
+
+// The shell sticks to the edges of the Storybook canvas, whose padding is 1rem: so does the backdrop
+.pocDialogZoneStory-app .dialog_backdrop {
+	inset: -1rem -1rem 0;
 }

@@ -1,4 +1,4 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input, ViewEncapsulation } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, ViewEncapsulation } from '@angular/core';
 import { injectMediaMinBreakpoint } from '@lucca-front/ng/core';
 import { LuDialogService, provideLuDialog } from '@lucca-front/ng/dialog';
 import { ApprobationInboxDetailDialogComponent } from '../../detail/approbation-inbox-detail-dialog/approbation-inbox-detail-dialog.component';
@@ -10,9 +10,9 @@ import { APPROBATION_INBOX_LIST_INSTANCE } from '../approbation-inbox-list/token
 	encapsulation: ViewEncapsulation.None,
 	host: {
 		class: 'approbationInbox-list-content-items-item-content-action',
-		'[attr.aria-current]': 'mediaMinM() && current() ? "page" : null',
-		'[attr.role]': '!mediaMinM() ? "button" : null',
-		'(click)': 'mediaMinM() ? null : openDialog($event)',
+		'[attr.aria-current]': 'detailDisplayed() && current() ? "page" : null',
+		'[attr.role]': '!detailDisplayed() ? "button" : null',
+		'(click)': 'detailDisplayed() ? null : openDialog($event)',
 	},
 	providers: [provideLuDialog()],
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,18 +22,25 @@ export class ApprobationInboxLinkComponent {
 	readonly current = input(false, { transform: booleanAttribute });
 	readonly dialogService = inject(LuDialogService);
 
+	// The detail is opened in a dialog when the styles hide it next to the list
+	readonly detailDisplayed = computed(() => this.listInstance.detailsComponent().displayed());
+
+	// The dialog is an overlay on the screen: its shape follows the screen, a sheet on a narrow one, a drawer on a wider one
 	readonly mediaMinM = injectMediaMinBreakpoint('M');
 
 	openDialog($event: Event) {
 		$event.preventDefault();
-		this.dialogService.open({
+		const detail = this.listInstance.detailsComponent();
+		detail.openedInDialog.set(true);
+		const dialogRef = this.dialogService.open({
 			content: ApprobationInboxDetailDialogComponent,
 			data: {
-				detailsRef: this.listInstance.detailsComponent(),
+				detailsRef: detail,
 			},
-			size: 'maxContent',
-			mode: 'sheet',
+			...(this.mediaMinM() ? { size: 'M', mode: 'drawer' } : { size: 'maxContent', mode: 'sheet' }),
 			surfaceDefault: true,
 		});
+		// POC — see openedInDialog
+		dialogRef.closed$.subscribe(() => detail.openedInDialog.set(false));
 	}
 }
