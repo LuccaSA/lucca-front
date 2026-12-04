@@ -8,6 +8,11 @@ import { SkeletonShape, SkeletonShapeSize } from './skeleton-shape.type';
 	styleUrl: './skeleton-shape.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
+	host: {
+		class: 'skeleton is-loading',
+		'[class.mod-dark]': 'dark()',
+		inert: '',
+	},
 })
 export class SkeletonShapeComponent {
 	/**

@@ -15,7 +15,7 @@ export default {
 			table: { category: 'inputs', defaultValue: { summary: '1' } },
 		},
 		textStyle: {
-			options: setStoryOptions(SKELETON_TEXT_STYLE),
+			options: [...SKELETON_TEXT_STYLE],
 			control: {
 				type: 'select',
 			},
@@ -33,7 +33,7 @@ export default {
 			table: { category: 'inputs', type: { summary: "'random' | string" } },
 		},
 		align: {
-			options: setStoryOptions(SKELETON_TEXT_ALIGN),
+			options: [...SKELETON_TEXT_ALIGN],
 			control: {
 				type: 'select',
 			},

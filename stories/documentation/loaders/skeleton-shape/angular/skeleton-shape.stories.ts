@@ -1,13 +1,12 @@
 import { SKELETON_SHAPE, SKELETON_SHAPE_SIZE, SkeletonShapeComponent } from '@lucca-front/ng/skeleton';
 import { Meta, StoryObj } from '@storybook/angular-vite';
-import { setStoryOptions } from '@/helpers/stories';
 
 export default {
 	title: 'Documentation/Loaders/Skeleton/Skeleton Shape',
 	component: SkeletonShapeComponent,
 	argTypes: {
 		shape: {
-			options: setStoryOptions(SKELETON_SHAPE),
+			options: [...SKELETON_SHAPE],
 			control: {
 				type: 'select',
 			},
@@ -15,7 +14,7 @@ export default {
 			table: { category: 'inputs', defaultValue: { summary: 'square' } },
 		},
 		size: {
-			options: setStoryOptions(SKELETON_SHAPE_SIZE),
+			options: [...SKELETON_SHAPE_SIZE],
 			control: {
 				type: 'select',
 			},
