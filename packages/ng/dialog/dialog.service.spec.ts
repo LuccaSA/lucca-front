@@ -2,7 +2,8 @@ import { OverlayContainer } from '@angular/cdk/overlay';
 import { Location } from '@angular/common';
 import { provideLocationMocks, SpyLocation } from '@angular/common/testing';
 import { ChangeDetectionStrategy, Component, inject, TemplateRef, viewChild } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { EMPTY, Observable, of, Subject } from 'rxjs';
 import { configureLuDialog, provideLuDialog } from './dialog.providers';
 import { LuDialogService } from './dialog.service';
@@ -26,6 +27,14 @@ class GardenDialogComponent {
 class GardenTemplateHostComponent {
 	readonly content = viewChild.required<TemplateRef<unknown>>('content');
 }
+
+@Component({
+	selector: 'lu-garden-tooltip-dialog-test',
+	template: '<button type="button" luTooltip="Water the leeks">Water</button>',
+	imports: [LuTooltipTriggerDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class GardenTooltipDialogComponent {}
 
 /** Provides its own dialog service, like a dropdown action opening a dialog */
 @Component({
@@ -406,6 +415,49 @@ describe(LuDialogService.name, () => {
 
 		// Assert
 		expect(dialogElement()).not.toBeNull();
+	});
+
+	describe('with a tooltip trigger focused', () => {
+		function focusTooltipTrigger(): HTMLElement | null {
+			service.open({ content: GardenTooltipDialogComponent });
+			TestBed.tick();
+			const trigger = overlay().querySelector<HTMLElement>('lu-garden-tooltip-dialog-test button');
+			trigger?.dispatchEvent(new FocusEvent('focus'));
+			tick(150);
+			return trigger;
+		}
+
+		function tooltip(): HTMLElement | null {
+			return overlay().querySelector('lu-tooltip-panel');
+		}
+
+		it('should only close the tooltip on Escape', fakeAsync(() => {
+			// Arrange
+			const trigger = focusTooltipTrigger();
+			expect(tooltip()).not.toBeNull();
+
+			// Act
+			pressEscape(trigger);
+			tick(150);
+
+			// Assert
+			expect(tooltip()).toBeNull();
+			expect(dialogElement()).not.toBeNull();
+		}));
+
+		it('should dismiss the dialog on the next Escape', fakeAsync(() => {
+			// Arrange
+			const trigger = focusTooltipTrigger();
+			pressEscape(trigger);
+			tick(150);
+
+			// Act
+			pressEscape(trigger);
+			tick(150);
+
+			// Assert
+			expect(dialogElement()).toBeNull();
+		}));
 	});
 
 	it('should still close on Escape when the trigger that opened it is already destroyed', () => {
