@@ -11,7 +11,7 @@
   - Services
 - core-select/legal-entity-establishment (`@lucca-front/ng/core-select/legal-entity-establishment`)
   - Injection tokens
-- core-select/legal-entities (`@lucca-front/ng/core-select/legal-entities`)
+- core-select/legal-units (`@lucca-front/ng/core-select/legal-units`)
   - Injection tokens
 - department (`@lucca-front/ng/department`)
   - Services
@@ -155,13 +155,13 @@ bind to a string with iso 26001 format YYYY-MM-DD
 |-------|------|-------------|
 | `LU_CORE_SELECT_LEGAL_ENTITY_ESTABLISHMENT_TRANSLATIONS` | `unknown` | — |
 
-## core-select/legal-entities (`@lucca-front/ng/core-select/legal-entities`)
+## core-select/legal-units (`@lucca-front/ng/core-select/legal-units`)
 
 ### Injection tokens
 
 | Token | Type | Description |
 |-------|------|-------------|
-| `ARCHIVED_LEGAL_ENTITYS_CONTEXT` | `ArchivedLegalEntitiesContext` | — |
+| `ARCHIVED_LEGAL_UNITS_CONTEXT` | `ArchivedLegalUnitsContext` | — |
 
 ## department (`@lucca-front/ng/department`)
 
@@ -189,7 +189,7 @@ bind to a string with iso 26001 format YYYY-MM-DD
 
 #### LuEstablishmentService
 
-#### LuLegalEntityService
+#### LuLegalUnitService
 
 ## filter-pills/core (`@lucca-front/ng/filter-pills/core`)
 
