@@ -188,6 +188,48 @@ export function documentedMinor(taggedMinor: string, preparedMinor: string | nul
 	return isNewer ? preparedMinor : taggedMinor;
 }
 
+/** The release PR of `X.Y.Z` declares its minor (only for a `.0`) and pins the changelogs to the last tag its branch contains. */
+export function releaseDeclaration(release: string, lastReachableTag: string): { minor: string | null; lastTag: string } {
+	const parsed = /^\d+\.\d+\.\d+$/.test(release) ? parseVersion(release) : null;
+	if (!parsed) {
+		throw new Error(`--release ${release} : attendu une version « X.Y.Z » (ex : 22.2.0, 22.1.4).`);
+	}
+	if (compareTags(lastReachableTag, `v${release}`) >= 0) {
+		throw new Error(`--release ${release} : la branche contient déjà ${lastReachableTag}, cette version est déjà sortie.`);
+	}
+	const tagged = parseVersion(lastReachableTag);
+	if (parsed.patch > 0 && (tagged?.major !== parsed.major || tagged?.minor !== parsed.minor)) {
+		throw new Error(`--release ${release} : un patch de ${parsed.major}.${parsed.minor} part d'une branche de cette ligne, pas de ${lastReachableTag}.`);
+	}
+	return { minor: parsed.patch === 0 ? `${parsed.major}.${parsed.minor}` : null, lastTag: lastReachableTag };
+}
+
+function reachableTags(ref: string, { includeOwnTags }: { includeOwnTags: boolean }): Set<string> {
+	const tagsOf = (args: string[]) =>
+		new Set(
+			execFileSync('git', ['tag', ...args, 'v*'], { encoding: 'utf-8', maxBuffer: 10 * 1024 * 1024 })
+				.split('\n')
+				.map((t) => t.trim()),
+		);
+	// A tree has no history: its tags are those of the commit it will be committed on top of.
+	const isTree = execFileSync('git', ['cat-file', '-t', ref], { encoding: 'utf-8' }).trim() === 'tree';
+	const reachable = tagsOf(['--merged', isTree ? 'HEAD' : ref]);
+	if (!includeOwnTags && !isTree) for (const ownTag of tagsOf(['--points-at', ref])) reachable.delete(ownTag);
+	return reachable;
+}
+
+/** The last published tag `ref` contains; `includeOwnTags` keeps those pointing at `ref` itself (a release declaration must see them). */
+export function lastReachableTag(ref: string, options: { includeOwnTags: boolean }): string | null {
+	const reachable = reachableTags(ref, options);
+	return (
+		listStableMajors()
+			.flatMap((major) => listStableTags(major))
+			.filter((t) => reachable.has(t))
+			.sort(compareTags)
+			.at(-1) ?? null
+	);
+}
+
 /**
  * Resolves a git ref that is not a release (`HEAD`, or the tree `git write-tree` builds from the
  * index) to the minor of the last published tag it documents. The code and stories are read from the
@@ -204,28 +246,12 @@ export function documentedMinor(taggedMinor: string, preparedMinor: string | nul
  */
 export function resolveSourceVersion(ref: string, preparedMinor: string | null = null, pinnedTag: string | null = null, pinnedSince?: string | null): MinorResolution {
 	const source = execFileSync('git', ['rev-parse', `${ref}^{tree}`], { encoding: 'utf-8' }).trim();
-	// A tree has no history: its tags are those of the commit it will be committed on top of.
-	const isTree = execFileSync('git', ['cat-file', '-t', ref], { encoding: 'utf-8' }).trim() === 'tree';
-	const tagsOf = (args: string[]) =>
-		new Set(
-			execFileSync('git', ['tag', ...args, 'v*'], { encoding: 'utf-8', maxBuffer: 10 * 1024 * 1024 })
-				.split('\n')
-				.map((t) => t.trim()),
-		);
-	const reachable = tagsOf(['--merged', isTree ? 'HEAD' : ref]);
-	if (pinnedTag && !(isStableTag(pinnedTag) && reachable.has(pinnedTag))) {
+	if (pinnedTag && !(isStableTag(pinnedTag) && reachableTags(ref, { includeOwnTags: true }).has(pinnedTag))) {
 		throw new Error(`${pinnedTag} (--last-tag ou versions.json) n'est pas un tag publié contenu dans ${ref}.`);
 	}
 	// A tag cut on this very commit would rewrite its committed skill ("jusqu'à vX" on every page) and
 	// turn its CI red: the commit keeps the skill it was committed with, the next one picks the tag up.
-	if (!isTree) for (const ownTag of tagsOf(['--points-at', ref])) reachable.delete(ownTag);
-	const tag =
-		pinnedTag ??
-		listStableMajors()
-			.flatMap((major) => listStableTags(major))
-			.filter((t) => reachable.has(t))
-			.sort(compareTags)
-			.at(-1);
+	const tag = pinnedTag ?? lastReachableTag(ref, { includeOwnTags: false });
 	if (!tag) {
 		throw new Error(`${ref} ne contient aucun tag publié : impossible de nommer la skill.`);
 	}
