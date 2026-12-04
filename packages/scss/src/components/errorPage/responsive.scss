@@ -38,29 +38,32 @@ $narrowMaxDefault: 'XXS';
 		$name: $containerName;
 	}
 
-	// stylelint-disable-next-line layer-name-pattern
-	@layer #{config.$layers};
+	// Out of any layer the call is written in: the output belongs to the layers of Lucca Front
+	@at-root (without: layer) {
+		// stylelint-disable-next-line layer-name-pattern
+		@layer #{config.$layers};
 
-	@layer responsive {
-		#{$selector} {
-			@if $at == none {
-				@include mods.notCompact;
-				@include mods.notNarrow;
-			} @else {
-				@include media.query(($compactMin, $compactMax), $inverted: $compactInverted, $at: $at, $name: $name) {
-					@include mods.compact;
-				}
-
-				@include media.query(($compactMin, $compactMax), $inverted: not $compactInverted, $at: $at, $name: $name) {
+		@layer responsive {
+			#{$selector} {
+				@if $at == none {
 					@include mods.notCompact;
-				}
-
-				@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
-					@include mods.narrow;
-				}
-
-				@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
 					@include mods.notNarrow;
+				} @else {
+					@include media.query(($compactMin, $compactMax), $inverted: $compactInverted, $at: $at, $name: $name) {
+						@include mods.compact;
+					}
+
+					@include media.query(($compactMin, $compactMax), $inverted: not $compactInverted, $at: $at, $name: $name) {
+						@include mods.notCompact;
+					}
+
+					@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
+						@include mods.narrow;
+					}
+
+					@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
+						@include mods.notNarrow;
+					}
 				}
 			}
 		}

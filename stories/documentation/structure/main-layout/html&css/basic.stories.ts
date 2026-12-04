@@ -20,6 +20,7 @@ interface MainLayoutHTMLBasicStory {
 	illustrationEndStart: string;
 	palette: string;
 	responsive: 'wideM' | '';
+	contentZone: boolean;
 }
 
 export default {
@@ -87,6 +88,9 @@ export default {
 			},
 			description: 'Modifie le comportement responsive du layout.',
 		},
+		contentZone: {
+			description: 'Ajoute la classe `mod-contentZone` : déclare le contenu comme zone (`container: zone / inline-size`), suivie par les composants dont l’application appelle la mixin `responsive`.',
+		},
 	},
 	render: (args: MainLayoutHTMLBasicStory) => {
 		const domain = CDN_URL;
@@ -142,6 +146,7 @@ export default {
 
 		const paletteClass = args.palette && args.palette !== 'none' ? ` palette-${args.palette}` : ``;
 		const responsiveClass = args.responsive ? ` mod-${args.responsive}` : ``;
+		const contentZoneClass = args.contentZone ? ` mod-contentZone` : ``;
 
 		const sidebarContainer = args.sidebar
 			? `
@@ -243,7 +248,7 @@ export default {
 				`,
 			],
 			template: `
-		<main role="main" class="mainLayout${paletteClass}${responsiveClass}">${bubblesStartEndContainer}${bubblesEndStartContainer}${sidebarContainer}
+		<main role="main" class="mainLayout${paletteClass}${responsiveClass}${contentZoneClass}">${bubblesStartEndContainer}${bubblesEndStartContainer}${sidebarContainer}
 			<div class="mainLayout-content">
 				<div class="mainLayout-content-inside">${headerContainer}${content}${footerContainer}
 				</div>
@@ -270,5 +275,6 @@ export const Basic = {
 		illustrationEndStart: '',
 		palette: 'none',
 		responsive: '',
+		contentZone: false,
 	},
 };

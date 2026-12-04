@@ -22,6 +22,7 @@ interface MainLayoutAngularBasicStory {
 	illustrationEndStart: string;
 	palette: string;
 	responsive: 'wideM' | '';
+	contentZone: boolean;
 }
 
 export default {
@@ -116,6 +117,10 @@ export default {
 			description: 'Modifie le comportement responsive du layout.',
 			table: { category: 'inputs', defaultValue: { summary: 'null' } },
 		},
+		contentZone: {
+			description: 'Déclare le contenu comme zone (`container: zone / inline-size`) : les composants dont l’application appelle la mixin `responsive` suivent sa largeur plutôt que celle de l’écran.',
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
+		},
 	},
 	decorators: [
 		moduleMetadata({
@@ -149,6 +154,7 @@ export default {
 		const illustrationEndStartParam = args.illustrationEndStart ? ` illustrationEndStart="${args.illustrationEndStart}"` : ``;
 		const paletteParam = args.palette ? ` palette="${args.palette}"` : ``;
 		const responsiveParam = args.responsive ? ` responsive="${args.responsive}"` : ``;
+		const contentZoneParam = args.contentZone ? ` contentZone` : ``;
 		const sidebarContainer = args.sidebar
 			? `
 		<ng-container mainLayoutSidebar>sidebar</ng-container>`
@@ -231,7 +237,7 @@ export default {
 				`,
 			],
 			template: `
-	<lu-main-layout${headerStickyParam}${footerStickyParam}${bubblesStartEndParam}${bubblesEndStartParam}${illustrationStartEndParam}${illustrationEndStartParam}${paletteParam}${responsiveParam}>${sidebarContainer}${headerContainer}
+	<lu-main-layout${headerStickyParam}${footerStickyParam}${bubblesStartEndParam}${bubblesEndStartParam}${illustrationStartEndParam}${illustrationEndStartParam}${paletteParam}${responsiveParam}${contentZoneParam}>${sidebarContainer}${headerContainer}
 		${content}
 		${footerContainer}
 	</lu-main-layout>`,
@@ -255,5 +261,6 @@ export const Basic = {
 		illustrationEndStart: '',
 		palette: '',
 		responsive: '',
+		contentZone: false,
 	},
 };

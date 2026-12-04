@@ -14,7 +14,7 @@ Status: accepted
 - Each state is complete: the state where it applies, and everywhere else the base values of the component, so the default rules can’t leak through. The base values a state changes are a mixin written next to the state (`notNarrow` beside `narrow`), included both in the variables of the component and in the complement.
 - Outside any zone, no container query matches and the default behaviour applies.
 
-**Consequences** — No breaking change, and the HTML version of components works the same, since everything relies on classes. Between the default rules, the mixin and the mods, the priority depends neither on specificity nor on the order of the stylesheets. The `responsive` layer is declared with the layers of Lucca Front, and again by each call of a mixin. An application that declares the order of the layers itself, before Lucca Front, must add `responsive` between `components` and `mods`: otherwise the layer is created after `utils`, and the mixin wins over the mods. A component that joins needs its width states as CSS variables, with the base values of each state grouped in a mixin. A state nested under a mod that sets the same variables (a breakpoint under `mod-filterPill`) can’t sit below that mod: it stays in `mods` next to it, with the values of the mod as its complement.
+**Consequences** — No breaking change, and the HTML version of components works the same, since everything relies on classes. Between the default rules, the mixin and the mods, the priority depends neither on specificity nor on the order of the stylesheets. The `responsive` layer is declared with the layers of Lucca Front, and again by each call of a mixin. The output of a call leaves the layer it is written in (`@at-root (without: layer)`): an application can write all its styles in `product`, the calls included, without its calls winning over the mods. An application that declares the order of the layers itself, before Lucca Front, must add `responsive` between `components` and `mods`: otherwise the layer is created after `utils`, and the mixin wins over the mods. A component that joins needs its width states as CSS variables, with the base values of each state grouped in a mixin. A state nested under a mod that sets the same variables (a breakpoint under `mod-filterPill`) can’t sit below that mod: it stays in `mods` next to it, with the values of the mod as its complement.
 
 **Rejected options** — Two ways to replace the default behaviour:
 
@@ -23,7 +23,7 @@ Status: accepted
 
 Other ways to make the mixin win over the default rules:
 
-- Zero specificity on the default rules (`:where()`), in the same layer as the mixin, whose states go back to the base with `revert-layer`: the priority depends on specificity and on the order of writing, and the developer tools show `revert-layer` instead of the value.
+- Zero specificity on the default rules (`:where()`), in the same layer as the mixin, whose states go back to the base with `revert-layer`: the priority depends on specificity and on the order of writing, and `revert-layer` goes back to the base of the component rather than to the value set by a mod or by another state on the same property.
 - `@scope`: not yet supported by all the browsers Angular supports.
 - Two sub-layers of `mods` (`mods.default` < `mods.responsive` < rules written in `mods` itself): robust to an older list of layers, but the priority of the rules outside the sub-layers has to be known, and the default rules are the base of the component rather than a mod.
 

@@ -9,7 +9,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b69b0fa1cd3ecd28dbd5c0b54313c925e6c4e15b097d0481d1d065e287d58eb9
+  content_hash: sha256:4df3023ec23a03993be40ad791f563241136ab66dd179e7e53f25336a40babff
 - kind: project-relative
   target: claude
   value: .claude/skills/analyze-bug-report
@@ -882,7 +882,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f2e4f1daf0d679f5819229ed1d02fcb3bb32da3de23d16909fca6e4449e2e2a4
+  content_hash: sha256:8629583d4af6378829b21e7001eca2b56fd5e9836195de7c52fe950be1a4aca5
 local_deployed_files:
 - .agents/skills/analyze-bug-report
 - .agents/skills/analyze-bug-report/SKILL.md
@@ -1017,7 +1017,7 @@ local_deployed_file_hashes:
   .agents/skills/update-deprecated-doc/scripts/generate.mjs: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
   .agents/skills/update-deprecated-doc/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
   .agents/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
-  .claude/rules/scss.md: sha256:b69b0fa1cd3ecd28dbd5c0b54313c925e6c4e15b097d0481d1d065e287d58eb9
+  .claude/rules/scss.md: sha256:4df3023ec23a03993be40ad791f563241136ab66dd179e7e53f25336a40babff
   .claude/skills/analyze-bug-report/SKILL.md: sha256:aa92745b7bd0571db80d452d566d8b7bad670eb7310c9db64e28aad279bd89e8
   .claude/skills/audit-pr/SKILL.md: sha256:3dc1084a667ec4589c61df3c49443f7046210ea733c3bba23538548eb5b5a5e4
   .claude/skills/bump-qa/SKILL.md: sha256:c74b4284c6f6053536f16d487ee664777910823df9ff1372b6ec7afa03b030ce
@@ -1052,4 +1052,4 @@ local_deployed_file_hashes:
   .claude/skills/update-deprecated-doc/scripts/generate.mjs: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
   .claude/skills/update-deprecated-doc/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
   .claude/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
-  .github/instructions/scss.instructions.md: sha256:f2e4f1daf0d679f5819229ed1d02fcb3bb32da3de23d16909fca6e4449e2e2a4
+  .github/instructions/scss.instructions.md: sha256:8629583d4af6378829b21e7001eca2b56fd5e9836195de7c52fe950be1a4aca5
