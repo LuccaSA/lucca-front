@@ -4,7 +4,7 @@ import { ActivatedRoute, provideRouter, Route, Router, RouterFeatures, RouterOut
 import { injectDialogData, LuDialogRef } from '../model';
 
 import { By } from '@angular/platform-browser';
-import { EMPTY, Observable, Subject } from 'rxjs';
+import { EMPTY, Observable, of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 import { LuDialogService } from '../dialog.service';
 import { dialogLazyRouteFactory, dialogRouteFactory } from './dialog-routing.utils';
@@ -360,6 +360,106 @@ describe('dialog-routing.utils', () => {
 			await expect(navigated).resolves.toBe(false);
 			expect(emptyGuard).toHaveBeenCalledTimes(1);
 			expect($dialogRef().dismiss).not.toHaveBeenCalled();
+		});
+
+		describe('with a canClose in its dialog config', () => {
+			async function openDialogWithCanClose(canClose: (dialog: DialogRoutingTestComponent) => boolean | Observable<boolean>, ...canDeactivate: (() => boolean)[]) {
+				const addRouteWithCanClose = dialogRouteFactory(DialogRoutingTestComponent, { dialogConfig: { canClose } });
+				const route = addRouteWithCanClose({
+					path: 'test/:name',
+					dataFactory: () => ({ foo: 'bar' }),
+					dialogRouteConfig: canDeactivate.length ? { canDeactivate } : undefined,
+				});
+				const { router, fixture } = initTest(route);
+
+				await router.navigateByUrl('/test/bar');
+				fixture.detectChanges();
+				await fixture.whenStable();
+				await vi.runAllTimersAsync();
+
+				// Use real timers to avoid infinite timer loop from router navigation
+				vi.useRealTimers();
+
+				const dismissed = vi.fn();
+				$dialogRef().dismissed$.subscribe(dismissed);
+				return { router, fixture, dismissed };
+			}
+
+			it.each<{ answer: string; canClose: () => boolean | Observable<boolean> }>([
+				{ answer: 'false', canClose: () => false },
+				{ answer: 'of(false)', canClose: () => of(false) },
+				{ answer: 'EMPTY', canClose: () => EMPTY },
+			])('should keep the dialog open when canClose answers $answer', async ({ canClose }) => {
+				// Arrange
+				const canCloseSpy = vi.fn(canClose);
+				const { router, fixture, dismissed } = await openDialogWithCanClose(canCloseSpy);
+
+				// Act
+				$dialogRef().dismiss();
+				await fixture.whenStable();
+
+				// Assert
+				expect(canCloseSpy).toHaveBeenCalledOnce();
+				expect(dismissed).not.toHaveBeenCalled();
+				expect(router.url).toBe('/test/bar');
+			});
+
+			it('should give canClose the component of the route, and dismiss when it allows it', async () => {
+				// Arrange
+				const canClose = vi.fn((dialog: DialogRoutingTestComponent) => dialog.dialogData.foo === 'bar');
+				const { router, dismissed } = await openDialogWithCanClose(canClose);
+
+				// Act
+				$dialogRef().dismiss();
+
+				// Assert
+				await vi.waitFor(() => expect(router.url).toBe('/'));
+				expect(dismissed).toHaveBeenCalledOnce();
+				expect(canClose.mock.calls[0][0]).toBeInstanceOf(DialogRoutingTestComponent);
+			});
+
+			it('should not run canDeactivate guards once canClose refuses', async () => {
+				// Arrange
+				const canDeactivateGuard = vi.fn(() => true);
+				const { router, fixture, dismissed } = await openDialogWithCanClose(() => false, canDeactivateGuard);
+
+				// Act
+				$dialogRef().dismiss();
+				await fixture.whenStable();
+
+				// Assert
+				expect(canDeactivateGuard).not.toHaveBeenCalled();
+				expect(dismissed).not.toHaveBeenCalled();
+				expect(router.url).toBe('/test/bar');
+			});
+
+			it('should still run canDeactivate guards when canClose allows it', async () => {
+				// Arrange
+				const canDeactivateGuard = vi.fn(() => false);
+				const { router, fixture, dismissed } = await openDialogWithCanClose(() => true, canDeactivateGuard);
+
+				// Act
+				$dialogRef().dismiss();
+				await fixture.whenStable();
+
+				// Assert
+				expect(canDeactivateGuard).toHaveBeenCalledOnce();
+				expect(dismissed).not.toHaveBeenCalled();
+				expect(router.url).toBe('/test/bar');
+			});
+
+			it('should leave a navigation to canDeactivate, without asking canClose', async () => {
+				// Arrange
+				const canClose = vi.fn(() => false);
+				const { router } = await openDialogWithCanClose(canClose);
+
+				// Act
+				await router.navigateByUrl('/');
+
+				// Assert
+				expect(router.url).toBe('/');
+				expect(canClose).not.toHaveBeenCalled();
+			});
 		});
 
 		describe.each([

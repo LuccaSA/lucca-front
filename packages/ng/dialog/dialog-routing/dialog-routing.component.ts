@@ -1,7 +1,7 @@
 import { assertInInjectionContext, ChangeDetectionStrategy, Component, DestroyRef, inject, Injector, OnDestroy, OnInit, runInInjectionContext, signal, TemplateRef, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, CanDeactivateFn, DeprecatedGuard, GuardResult, Router, RouterOutlet } from '@angular/router';
-import { combineLatest, concat, defaultIfEmpty, defer, every, map, Observable, of, take } from 'rxjs';
+import { concat, defaultIfEmpty, defer, every, map, Observable, of, take } from 'rxjs';
 import { provideLuDialog } from '../dialog.providers';
 import { LuDialogService } from '../dialog.service';
 import { LuDialogData, LuDialogRef, LuDialogResult } from '../model';
@@ -128,16 +128,19 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 			cdkConfigOverride: { closeOnNavigation: false, ...dialogConfig.cdkConfigOverride },
 			content: this.dialogTemplate(),
 			data,
-			canClose: this.#getCanCloseFn(dialogConfig),
-			canDismiss: this.#getCanDismissFn(),
+			// The dialog renders a template, so `LuDialogRef` has no component instance to give `canClose`: `canDismiss` runs it on the routed component.
+			canDismiss: this.#getCanDismissFn(dialogConfig),
 		});
 
 		this.#ref.result$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((result) => this.#onDialogClosed(result));
 		this.#ref.dismissed$.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe(() => this.#onDialogDismissed());
 	}
 
-	#getCanDismissFn(): (() => Observable<boolean>) | undefined {
-		if (!this.config.canDeactivate?.length) {
+	#getCanDismissFn(dialogConfig: DialogRouteDialogConfig<C>): (() => Observable<boolean>) | undefined {
+		const { canClose } = dialogConfig;
+		const canDeactivate = this.config.canDeactivate ?? [];
+
+		if (!canClose && !canDeactivate.length) {
 			return undefined;
 		}
 
@@ -147,10 +150,12 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 				return of(true);
 			}
 
+			// `canClose` runs first, then the guards of the route.
 			// Like the router, guards run one after the other and the first veto stops the chain.
 			// Each guard counts once, and the whole chain resolves to a single boolean.
 			// A guard that completes without a value is a veto: the router rejects it too (`EmptyError`).
-			const results$ = this.config.canDeactivate!.map((cD) => defer(() => this.callCanDeactivateFn(cD)).pipe(take(1), defaultIfEmpty(false)));
+			const guards: (() => Observable<GuardResult>)[] = [...(canClose ? [() => this.#callCanClose(canClose)] : []), ...canDeactivate.map((cD) => () => this.callCanDeactivateFn(cD))];
+			const results$ = guards.map((guard) => defer(guard).pipe(take(1), defaultIfEmpty(false)));
 
 			return concat(...results$).pipe(
 				map((guardResult) => (typeof guardResult === 'boolean' ? guardResult : true)),
@@ -159,34 +164,11 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 		};
 	}
 
-	#getCanCloseFn(config: DialogRouteDialogConfig<C>): ((c: C) => Observable<boolean>) | boolean {
-		const canCloseFns: ((c: C) => Observable<boolean>)[] = [];
+	#callCanClose(canClose: (dialog: C) => boolean | Observable<boolean>): Observable<boolean> {
+		const instance = this.dialogComponentInstance();
 
-		if (config.canClose) {
-			canCloseFns.push((c: C) => deferrableToObservable(config.canClose!(c)));
-		}
-
-		if (this.config.canDeactivate) {
-			canCloseFns.push(this.#getCanCloseFromGuardDialogFn(this.config.canDeactivate));
-		}
-
-		return canCloseFns.length ? (c: C) => combineLatest(canCloseFns.map((fn) => fn(c))).pipe(map((results) => results.every((r) => r))) : true;
-	}
-
-	#getCanCloseFromGuardDialogFn(canDeactivate: (CanDeactivateFn<C> | DeprecatedGuard)[]): () => Observable<boolean> {
-		return () => {
-			const results$ = canDeactivate.map((cD) => this.callCanDeactivateFn(cD));
-
-			return concat(...results$).pipe(
-				map((guardResult) => {
-					if (typeof guardResult === 'boolean') {
-						return guardResult;
-					}
-					void this.#router.navigate([guardResult]);
-					return true;
-				}),
-			);
-		};
+		// If instance is null, it means the dialog is already closed: there is nothing left to guard.
+		return instance ? deferrableToObservable(canClose(instance)) : of(true);
 	}
 
 	callCanDeactivateFn(canDeactivateFn: CanDeactivateFn<C> | DeprecatedGuard): Observable<GuardResult> {
