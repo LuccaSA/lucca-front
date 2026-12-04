@@ -6,7 +6,7 @@ import { HighlightSectionBubble, HighlightSectionIllustration, HighlightSectionP
 const ILLUSTRATION_CDN_PATH = `${CDN_URL}/transverse/prisme/visuals/highlight-section`;
 
 /**
- * @deprecated since 22.1.1; an evolution of BoxComponent will replace it in 22.2.
+ * @deprecated since 22.1.1; use BoxComponent with a `fancy*` theme.
  */
 @Component({
 	selector: 'lu-highlight-section',

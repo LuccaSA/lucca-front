@@ -4,6 +4,7 @@ import { IconsList } from '@/stories/icons-list';
 
 interface VerticalNavigationStories {
 	heading: string;
+	headingLevel: number;
 	level: number;
 	label: string;
 	icon: string;
@@ -20,7 +21,7 @@ export default {
 			description: 'Titre de la section. [PortalContent]',
 			table: { category: 'inputs' },
 		},
-		level: {
+		headingLevel: {
 			control: {
 				type: 'number',
 				min: 1,
@@ -28,6 +29,15 @@ export default {
 			},
 			description: 'Niveau sémantique (`aria-level`) du titre de la section.',
 			table: { category: 'inputs', defaultValue: { summary: '3' } },
+		},
+		level: {
+			control: {
+				type: 'number',
+				min: 1,
+				max: 6,
+			},
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'inputs' },
 		},
 		label: {
 			control: {
@@ -59,11 +69,12 @@ export default {
 	],
 	render: (args: VerticalNavigationStories) => {
 		const heading = ` heading="${args.heading ? args.heading : ''}"`;
-		const level = args.level && args.level !== 3 ? ` level="${args.level}"` : '';
+		const headingLevel = args.headingLevel ? ` headingLevel="${args.headingLevel}"` : '';
+		const level = args.level ? ` level="${args.level}"` : '';
 		const icon = args.icon ? ` icon="${args.icon}"` : '';
 		const expanded = args.expanded === false ? ` [expanded]="false"` : '';
 		return {
-			template: `<lu-vertical-navigation${heading}${level}>
+			template: `<lu-vertical-navigation${heading}${headingLevel}${level}>
 	<lu-vertical-navigation-group label="${args.label}"${icon}${expanded}>
 		<lu-vertical-navigation-item>
 			<a luVerticalNavigationLink href="#">Item 1</a>
@@ -85,7 +96,6 @@ export default {
 export const Basic = {
 	args: {
 		heading: 'Section',
-		level: 3,
 		label: 'Group 1',
 		icon: 'heart',
 		expanded: true,

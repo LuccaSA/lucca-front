@@ -112,8 +112,8 @@ export default {
 		},
 		hx: {
 			control: false,
-			description: '[Déprécié] Utiliser <code>headingLevel</code>.',
-			table: { category: 'inputs (deprecated)' },
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'inputs' },
 		},
 		removedChange: {
 			description: 'Événement déclenché lors de l’activation du bouton de suppression.',

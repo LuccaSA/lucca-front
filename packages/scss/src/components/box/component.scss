@@ -65,6 +65,7 @@
 			}
 		}
 
+		// stylelint-disable-next-line selector-disallowed-list -- Deprecated.
 		.box-close {
 			position: absolute;
 			font-size: var(--pr-t-font-body-M-fontSize);

@@ -7,7 +7,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import { LinkComponent } from '@lucca-front/ng/link';
 import { POPOVER_CONFIG } from '@lucca-front/ng/popover2';
 import { SkeletonUserPopoverComponent } from '@lucca-front/ng/skeleton';
-import { ILuUser, LuDisplayFullname, LuDisplayInitials, luUserDisplay } from '@lucca-front/ng/user';
+import { ILuUser, LuDisplayFullname, LuDisplayInitials, luUserDisplay, ɵgetUserPicturePalette } from '@lucca-front/ng/user';
 import { ɵinjectRandomPercent } from '@lucca/prisme/core';
 import { BehaviorSubject, catchError, combineLatest, Observable, of, switchMap, tap } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
@@ -89,10 +89,7 @@ export class LuUserPopoverComponent {
 
 			return {
 				initials,
-				color:
-					luUserDisplay(employee, LuDisplayFullname.firstlast)
-						.split('')
-						.reduce((sum, a) => sum + a.charCodeAt(0), 0) % 360,
+				palette: ɵgetUserPicturePalette(luUserDisplay(employee, LuDisplayFullname.firstlast)),
 			};
 		}),
 	);
