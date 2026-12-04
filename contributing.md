@@ -104,6 +104,10 @@ Copilot reviews drafts automatically: address its comments before marking yours 
 
 A pull request marked as ready without meeting these criteria goes back to draft.
 
+### For reviewers
+
+Each part of the repository has its code owners (see `CODEOWNERS`). In the "Files changed" tab, filter on "Only files owned by you" to focus on your part of the review.
+
 ### When we close a pull request
 
 We close a pull request, with a comment explaining why, when:
