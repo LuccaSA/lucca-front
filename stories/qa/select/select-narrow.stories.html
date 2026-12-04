@@ -64,7 +64,7 @@
 					<lu-form-field label="Légumes">
 						<lu-multi-select [options]="legumes | filterLegumes: multiClue" (clueChange)="multiClue = $event" [(ngModel)]="multiFilled" #counterSelectRef>
 							<ng-container *luMultiDisplayer="let values; select: counterSelectRef">
-								<lu-multi-select-counter-displayer [selected]="values" label="légumes sélectionnés" />
+								<lu-multi-select-counter-displayer [selected]="values" [labelFn]="legumesLabelFn" />
 							</ng-container>
 						</lu-multi-select>
 					</lu-form-field>
