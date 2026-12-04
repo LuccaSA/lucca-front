@@ -1,4 +1,6 @@
 import { OverlayContainer } from '@angular/cdk/overlay';
+import { Location } from '@angular/common';
+import { provideLocationMocks, SpyLocation } from '@angular/common/testing';
 import { ChangeDetectionStrategy, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { EMPTY, Observable, of, Subject } from 'rxjs';
@@ -42,7 +44,7 @@ describe(LuDialogService.name, () => {
 	let service: LuDialogService;
 
 	beforeEach(() => {
-		TestBed.configureTestingModule({ providers: [configureLuDialog(), provideLuDialog()] });
+		TestBed.configureTestingModule({ providers: [configureLuDialog(), provideLuDialog(), provideLocationMocks()] });
 		service = TestBed.inject(LuDialogService);
 	});
 
@@ -76,6 +78,115 @@ describe(LuDialogService.name, () => {
 	function clickBackdrop(): void {
 		overlay().querySelector<HTMLElement>('.dialog_backdrop')?.click();
 	}
+
+	function panel(): HTMLElement | null {
+		return overlay().querySelector('.cdk-overlay-pane');
+	}
+
+	describe('config', () => {
+		it.each<{ setting: string; config: GardenDialogConfig; classes: string[] }>([
+			{ setting: 'nothing', config: {}, classes: ['dialog', 'mod-M'] },
+			{ setting: 'a size', config: { size: 'L' }, classes: ['dialog', 'mod-L'] },
+			{ setting: 'the drawer mode', config: { mode: 'drawer' }, classes: ['mod-drawer'] },
+			{ setting: 'the drawer-from-bottom mode', config: { mode: 'drawer-from-bottom' }, classes: ['mod-drawer', 'mod-fromBottom'] },
+			{ setting: 'the sheet mode', config: { mode: 'sheet' }, classes: ['mod-drawer', 'mod-fromBottom', 'mod-sheet'] },
+			{ setting: 'the fancy mode', config: { mode: 'fancy' }, classes: ['mod-fancy'] },
+			{ setting: 'surfaceDefault', config: { surfaceDefault: true }, classes: ['mod-surfaceDefault'] },
+			{ setting: 'panelClasses', config: { panelClasses: ['garden-panel'] }, classes: ['garden-panel'] },
+		])('should style the panel from $setting', ({ config, classes }) => {
+			// Act
+			open(config);
+
+			// Assert
+			expect([...(panel()?.classList ?? [])]).toEqual(expect.arrayContaining(classes));
+		});
+
+		it('should open a modal dialog with a backdrop by default', () => {
+			// Act
+			open();
+
+			// Assert
+			expect(overlay().querySelector('.dialog_backdrop')).not.toBeNull();
+			expect(dialogElement()?.getAttribute('aria-modal')).toBe('true');
+		});
+
+		it('should open without a backdrop when modal is false', () => {
+			// Act
+			open({ modal: false });
+
+			// Assert
+			expect(overlay().querySelector('.dialog_backdrop')).toBeNull();
+			expect(dialogElement()?.getAttribute('aria-modal')).toBe('false');
+		});
+
+		it('should give an alert dialog the alertdialog role', () => {
+			// Act
+			open({ alert: true });
+
+			// Assert
+			expect(dialogElement()?.getAttribute('role')).toBe('alertdialog');
+		});
+	});
+
+	describe('resize()', () => {
+		it('should swap the size class of the panel', () => {
+			// Arrange
+			const ref = open({ size: 'S' });
+
+			// Act
+			ref.resize('XL');
+
+			// Assert
+			expect(panel()?.classList).toContain('mod-XL');
+			expect(panel()?.classList).not.toContain('mod-S');
+		});
+
+		it('should replace the default size', () => {
+			// Arrange
+			const ref = open();
+
+			// Act
+			ref.resize('L');
+
+			// Assert
+			expect(panel()?.classList).toContain('mod-L');
+			expect(panel()?.classList).not.toContain('mod-M');
+		});
+	});
+
+	describe('on a browser history navigation', () => {
+		function goBack(): void {
+			(TestBed.inject(Location) as SpyLocation).simulateUrlPop('/garden');
+		}
+
+		it('should dismiss the dialog', () => {
+			// Arrange
+			const ref = open();
+			const closed = vi.fn();
+			const dismissed = vi.fn();
+			ref.closed$.subscribe(closed);
+			ref.dismissed$.subscribe(dismissed);
+
+			// Act
+			goBack();
+
+			// Assert
+			expect(dialogElement()).toBeNull();
+			expect(closed).toHaveBeenCalledExactlyOnceWith(undefined);
+			expect(dismissed).toHaveBeenCalledOnce();
+		});
+
+		it('should keep the dialog open when closeOnNavigation is turned off, as routed dialogs do', () => {
+			// Arrange
+			open({ cdkConfigOverride: { closeOnNavigation: false } });
+
+			// Act
+			goBack();
+
+			// Assert
+			expect(dialogElement()).not.toBeNull();
+		});
+	});
 
 	describe('dismiss()', () => {
 		it('should close the dialog as dismissed when no guard is set', () => {
