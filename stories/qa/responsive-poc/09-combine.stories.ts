@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { FilterBarComponent } from '@lucca-front/ng/filter-pills';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocSegmentedComponent } from './poc-segmented.component';
@@ -20,14 +21,14 @@ const outputCode = `/* in @layer responsive */
 /* targeted call: same specificity, written after → wins */
 :where(.myArea) .segmentedControl { … }               /* (0,1,0) */
 /* in @layer mods, above: context, untouched */
-.filterBar .filterBar-segmentedControl.segmentedControl { … }`;
+.filterBar .filterBar-segmentedControl.segmentedControl:not(.mod-vertical) { … }`;
 
 // POC — not meant to be merged as is.
 @Component({
 	selector: 'poc-combine-story',
 	styleUrl: './09-combine.stories.scss',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, PocSegmentedComponent],
+	imports: [PocShellComponent, PocSegmentedComponent, FilterBarComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocCombineStory', 'data-poc-zone': 'XXS S', 'data-poc-viewport': '' },
@@ -38,6 +39,10 @@ const outputCode = `/* in @layer responsive */
 			<div class="pocCombineStory-target">
 				<p class="pocLabel">Appel ciblé : palier S</p>
 				<poc-segmented />
+				<p class="pocLabel">Dans une barre de filtres : contexte</p>
+				<lu-filter-bar>
+					<poc-segmented />
+				</lu-filter-bar>
 			</div>
 		</poc-shell>
 
@@ -46,7 +51,10 @@ const outputCode = `/* in @layer responsive */
 				L’application bascule tous les segmented controls en &#64;container, puis change le palier de ceux d’un endroit précis. Chaque cas d’usage (bascule, palier, annulation) peut viser tous les
 				composants ou seulement ceux d’un endroit, et les appels se combinent.
 			</p>
-			<p>À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px), le premier reste horizontal, celui de l’appel ciblé passe à la verticale.</p>
+			<p>
+				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px), le premier reste horizontal, celui de l’appel ciblé passe à la verticale. Celui de la barre
+				de filtres, dans la même zone, reste horizontal : il ne passe à la verticale que forcé (<code>vertical</code>).
+			</p>
 			<p>
 				Pour cibler une page entière, depuis son propre style : <a href="./?path=/story/qa-responsive-poc-10-appeler-depuis-une-page--story" target="_top">l’étape 10, « Appeler depuis une page »</a>.
 			</p>
@@ -69,7 +77,8 @@ const outputCode = `/* in @layer responsive */
 					</li>
 					<li>
 						Les contextes (segmented control dans une barre de filtres) sont dans <code>mods</code>, au-dessus de la couche des appels : ils restent plus forts que n’importe quel appel, ciblé ou non,
-						quelle que soit sa portée. <a href="./?path=/story/qa-responsive-poc-15-footer-dans-une-dialog--story" target="_top">L’étape 15</a> le montre avec un footer dans une dialog.
+						quelle que soit sa portée. Ce contexte n’annule que le passage automatique à la verticale : un segmented control forcé (<code>mod-vertical</code>) le reste.
+						<a href="./?path=/story/qa-responsive-poc-15-footer-dans-une-dialog--story" target="_top">L’étape 15</a> le montre avec un footer dans une dialog.
 					</li>
 				</ul>
 			</details>
