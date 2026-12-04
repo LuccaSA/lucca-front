@@ -5,6 +5,7 @@ English is the main language used to debate, provide feedback and discuss featur
 - [Naming](#naming)
 - [Architecture](#architecture)
 - [Developer eXperience](#dx)
+- [Before you start](#before-you-start)
 - [Pull requests](#pull-requests)
 
 ## <a name="naming"></a> Naming
@@ -54,15 +55,61 @@ Overall, ask yourself: would I want to use this component, that input? Before de
 
 Finally, make sure you provide the right inputs and outputs for your component before releasing it, because once it's released, any change to its interface contract will result in a breaking change and nobody likes breaking changes.
 
+## <a name="before-you-start"></a> Before you start
+
+Some changes need a quick discussion with the Prisme team before any code is written. A few minutes upfront saves a pull request that gets rejected or rewritten.
+
+**Talk to us first** when you plan:
+
+- a new component or a new variant;
+- a change in a visible behavior or interaction;
+- a new public API or a cross-cutting mechanism;
+- an evolution of a legacy component, rather than a migration to its replacement.
+
+Reach out to the Prisme team, or open a GitHub issue if the need has to be tracked or prioritized.
+
+**Go straight to the pull request**, as long as neither the API nor the rendering changes, for:
+
+- a fix for a bug met in a product;
+- a task belonging to an already scoped Lucca technical project;
+- an alignment on a Figma mockup validated by the Prisme team;
+- an accessibility fix with no visual change;
+- an internal refactoring or optimization;
+- documentation, stories, tests or translations;
+- tooling (CI, lint, scripts, skills).
+
+This matters even more with an AI agent: it goes straight to a solution without knowing about ongoing discussions with other teams, so give it the context you gathered.
+
+When in doubt, ask.
+
 ## <a name="pull-requests"></a> Pull requests
 
 Many contributions are now written with the help of AI agents. That is fine, but it changes what we need from you by the time the pull request reaches us.
 
 - **Keep the description short.** It is read by humans: one sentence for a simple change, and no restating of the diff, reviewers have it in front of them. Read what your agent wrote before submitting. In the templates, the first block feeds the changelog and deeper context goes after the separator; the `-----` separators are parsed by our bot, keep them.
-- **Ask us if you need to.** We are glad to help before you start: an agent goes straight to the point without knowing about wider concerns or ongoing discussions with other teams, and a bit of context in your prompt can save everyone a few review round-trips.
 - **Understand what you are sending.** You should be able to explain every change in your pull request, and why it is there. Understanding the context you are working in often unlocks a better approach than the first one an agent finds.
 - **Review your own diff first.** Read the "Files changed" tab and leave an inline comment wherever a reviewer would ask "why?". Two or three are enough, and they beat a paragraph in the description because they sit where the question arises. It is also the cheapest way to catch what an agent did on the side, and if you cannot annotate a passage you probably should not send it yet.
 - **Check a fix before opening it.** Run `/recette-pr-fix` in Claude Code: in about 30 seconds it lints and tests what you changed, checks that your test fails without the fix, and lists what to watch. Once the PR is open, it posts before/after captures from the Storybook previews. In Claude Code, opening a fix PR is refused until the recette has run on the branch; to waive it on purpose (urgent hotfix, broken CI), ask Claude to skip it and say why. Without Claude Code, the main checks run by hand: `node .claude/skills/recette-pr-fix/scripts/branch-context.mjs`, then `node .claude/skills/recette-pr-fix/scripts/regression-check.mjs --base origin/master` (or the base the first script reports). Then open the PR with the bugfix template, which holds the recette checklist: GitHub only applies it when you add `&template=bugfix.md` to the URL of the "Open a pull request" page (`…/compare/master...<branch>?expand=1`), or with `gh pr create --template bugfix.md`.
+
+### Draft or ready for review
+
+Draft pull requests are not reviewed. Mark yours as ready when:
+
+- you have reviewed your own diff and can explain every change, including AI-generated code;
+- the description is filled in: what changes, and why;
+- the CI passes;
+- a story or a visual proof shows the change, if it is visible.
+
+A pull request marked as ready without meeting these criteria goes back to draft.
+
+### When we close a pull request
+
+We close a pull request, with a comment explaining why, when:
+
+- it needed a discussion beforehand ([Before you start](#before-you-start)) and the team does not agree with the approach;
+- it does not follow the Prisme guidelines or the quality standards of this repository;
+- it duplicates an existing component or API;
+- its author has not been active for 45 days after a change request.
 
 ### Branches, titles and commit messages
 

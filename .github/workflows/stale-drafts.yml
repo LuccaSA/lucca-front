@@ -1,7 +1,7 @@
 name: Close inactive draft pull requests
 
 # Draft pull requests only: a reminder to the author after 7 days without activity, labeled `stale`
-# with a comment after 45 days, closed after 60. Any activity (push, comment, review, reopening)
+# with a comment after 30 days, closed after 45. Any activity (push, comment, review, reopening)
 # removes the label and restarts the count. Release pull requests (release/*) stay drafts on purpose and are skipped. actions/stale cannot target drafts only (it can merely exempt them), hence this script.
 
 on:
@@ -32,8 +32,8 @@ jobs:
         with:
           script: |
             const NUDGE_DAYS = 7;
-            const STALE_DAYS = 45;
-            const CLOSE_DAYS = 60;
+            const STALE_DAYS = 30;
+            const CLOSE_DAYS = 45;
             const LABEL = 'stale';
             const MARKER = '<!-- stale-draft -->';
             const NUDGE_MARKER = /<!-- draft-nudge:(\d+) -->/;
@@ -48,7 +48,7 @@ jobs:
 
             if (!dryRun) {
               await github.rest.issues.getLabel({ owner, repo, name: LABEL }).catch(() =>
-                github.rest.issues.createLabel({ owner, repo, name: LABEL, color: 'BFBFBF', description: 'Inactive draft pull request, closed after 60 days' }),
+                github.rest.issues.createLabel({ owner, repo, name: LABEL, color: 'BFBFBF', description: `Inactive draft pull request, closed after ${CLOSE_DAYS} days` }),
               );
             }
 
