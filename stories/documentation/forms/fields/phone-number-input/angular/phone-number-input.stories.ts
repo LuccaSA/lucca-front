@@ -32,7 +32,7 @@ export const Basic: StoryObj<PhoneNumberInputComponent & FormFieldComponent & { 
 				allowedCountries,
 				onCountryChange: (country: CountryCode) => countryChange?.(country),
 			},
-			template: cleanupTemplate(`<lu-form-field [rolePresentationLabel]="true" ${generateInputs(
+			template: cleanupTemplate(`<lu-form-field ${generateInputs(
 				{
 					label,
 					hiddenLabel,
