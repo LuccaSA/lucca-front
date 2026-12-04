@@ -1,5 +1,6 @@
 import { SKELETON_SHAPE, SKELETON_SHAPE_SIZE, SkeletonShapeComponent } from '@lucca-front/ng/skeleton';
 import { Meta, StoryObj } from '@storybook/angular-vite';
+import { generateInputs } from '@/helpers/stories';
 
 export default {
 	title: 'Documentation/Loaders/Skeleton/Skeleton Shape',
@@ -29,6 +30,11 @@ export default {
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 	},
+	// Boolean inputs are written as bare attributes (`dark`), and default values are left out
+	render: (args, { argTypes }) => ({
+		props: args,
+		template: `<lu-skeleton-shape${generateInputs(args, argTypes)} />`,
+	}),
 } as Meta;
 
 export const Template: StoryObj<SkeletonShapeComponent & { dark: boolean }> = {

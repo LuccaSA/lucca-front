@@ -1,6 +1,6 @@
 import { SKELETON_TEXT_ALIGN, SKELETON_TEXT_STYLE, SkeletonTextComponent } from '@lucca-front/ng/skeleton';
 import { Meta, StoryObj } from '@storybook/angular-vite';
-import { setStoryOptions } from '@/helpers/stories';
+import { generateInputs, setStoryOptions } from '@/helpers/stories';
 
 export default {
 	title: 'Documentation/Loaders/Skeleton/Skeleton Text',
@@ -48,6 +48,12 @@ export default {
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 	},
+	// Boolean inputs are written as bare attributes (`dark`), and default values are left out
+	render: (args, { argTypes }) => ({
+		props: args,
+		// `lines` is a number, its default summary a string: drop it explicitly at 1
+		template: `<lu-skeleton-text${generateInputs({ ...args, lines: args['lines'] === 1 ? undefined : args['lines'] }, argTypes)} />`,
+	}),
 } as Meta;
 
 export const Template: StoryObj<SkeletonTextComponent & { lines: number; dark: boolean }> = {
