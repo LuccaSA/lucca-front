@@ -135,13 +135,13 @@ for (const m of newMembers) {
 	if (generic.has(m.name.toLowerCase())) (warn(`${where}: generic name, prefer a specific one`), contractIssues++);
 	if (nativeAttributes.has(m.name.toLowerCase())) (warn(`${where}: collides with the host's native "${m.name}" attribute`), contractIssues++);
 	if (m.kind === 'input') {
-		const isNg = m.file.startsWith('packages/ng/');
+		const core = m.file.startsWith('packages/ng/') ? '@lucca-front/ng/core' : '@lucca/prisme/core';
 		const bool = m.type === 'boolean' || (!m.type && /^(true|false)$/.test(m.initial ?? ''));
 		const num = m.type === 'number' || (!m.type && /^-?\d+(\.\d+)?$/.test(m.initial ?? ''));
-		const expected = isNg ? (bool ? 'luBooleanAttribute' : 'luNumberAttribute') : bool ? 'booleanAttribute' : 'numberAttribute';
+		const expected = bool ? 'luBooleanAttribute' : 'luNumberAttribute';
 		if ((bool || num) && !m.transform) (warn(`${where}: ${bool ? 'boolean' : 'number'} input without transform, use ${expected}`), contractIssues++);
-		else if (isNg && /^(booleanAttribute|numberAttribute)$/.test(m.transform ?? ''))
-			(warn(`${where}: use the lu* variant of ${m.transform} (@lucca-front/ng/core)`), contractIssues++);
+		else if (/^(booleanAttribute|numberAttribute)$/.test(m.transform ?? ''))
+			(warn(`${where}: use the lu* variant of ${m.transform} (${core})`), contractIssues++);
 		if (m.type === 'string' && /(size|palette|variant|mod|layout|type|kind|status|position|align)$/i.test(m.name))
 			(warn(`${where}: typed as string, a union of literals would give autocompletion`), contractIssues++);
 	}
@@ -185,7 +185,7 @@ for (const name of newScss) {
 	else ok(`SCSS component "${name}" registered in highlight-prisme.scss`);
 }
 
-// 3c. New entrypoints: ng-package.json + public-api
+// 3c. New entrypoints: declared in the exports of their package.json, with a public API
 const newEntrypoints = new Set(
 	[...added]
 		.map((p) => /^packages\/(ng|prisme)\/([^/]+)\//.exec(p))
@@ -193,10 +193,12 @@ const newEntrypoints = new Set(
 		.map((m) => `packages/${m[1]}/${m[2]}`)
 		.filter((dir) => !gitOrNull('ls-tree', '-d', mergeBase, dir)?.trim()),
 );
+const headEntrypoints = declaredEntrypoints(readHead);
 for (const dir of newEntrypoints) {
-	const missing = ['ng-package.json'].filter((f) => !existsSync(join(cwd, dir, f)));
-	if (!existsSync(join(cwd, dir, 'public-api.ts')) && !existsSync(join(cwd, dir, 'public_api.ts'))) missing.push('public-api.ts');
-	if (missing.length) fail(`New entrypoint ${dir} has no ${missing.join(', ')}`);
+	const [, pkg, name] = /^packages\/([^/]+)\/(.+)$/.exec(dir);
+	const entry = headEntrypoints.find((e) => e.dir === dir);
+	if (!entry) fail(`New entrypoint ${dir} is not declared in the exports of packages/${pkg}/package.json ("./${name}": "./${name}/public-api.ts")`);
+	else if (readHead(entry.api) === null) fail(`New entrypoint ${dir}: ${entry.api}, declared in packages/${pkg}/package.json, does not exist`);
 	else info(`New entrypoint ${dir}`);
 }
 
@@ -297,16 +299,33 @@ function members(file, text) {
 	return found;
 }
 
-// Owners of `members` reachable from the public API of their entrypoint (nearest folder holding an ng-package.json),
+// Entrypoints declared in the exports of packages/{ng,prisme}/package.json ("./button": "./button/public-api.ts"),
+// deepest folder first so that a file resolves to its closest entrypoint. `read` gives a file's content on one side.
+function declaredEntrypoints(read) {
+	return ['ng', 'prisme']
+		.flatMap((pkg) => {
+			let exports;
+			try {
+				exports = JSON.parse(read(`packages/${pkg}/package.json`) ?? '{}').exports ?? {};
+			} catch {
+				return [];
+			}
+			return Object.entries(exports)
+				.filter(([, target]) => typeof target === 'string' && target.endsWith('.ts'))
+				.map(([key, target]) => ({
+					dir: join(`packages/${pkg}`, key),
+					api: join(`packages/${pkg}`, target),
+				}));
+		})
+		.sort((a, b) => b.dir.length - a.dir.length);
+}
+
+// Owners of `members` reachable from the public API of their entrypoint,
 // following `export *` and named re-exports of relative modules. `read` gives a file's content on one side.
 function publicClasses(read, list) {
 	const exported = new Set();
-	const entrypointOf = (file) => {
-		for (let dir = file.replace(/\/[^/]+$/, ''); /^packages\/(ng|prisme)/.test(dir); dir = dir.replace(/\/[^/]+$/, '')) {
-			if (read(`${dir}/ng-package.json`) !== null) return dir;
-		}
-		return null;
-	};
+	const declared = declaredEntrypoints(read);
+	const entrypointOf = (file) => declared.find((e) => file.startsWith(`${e.dir}/`)) ?? null;
 	const resolve = (from, spec) => {
 		const path = join(from.replace(/\/[^/]+$/, ''), spec).replace(/\.ts$/, '');
 		return [`${path}.ts`, `${path}/index.ts`].find((p) => read(p) !== null);
@@ -337,9 +356,8 @@ function publicClasses(read, list) {
 		return reach;
 	};
 	for (const m of list) {
-		const dir = entrypointOf(m.file);
-		const api = dir && [`${dir}/public-api.ts`, `${dir}/public_api.ts`].find((p) => read(p) !== null);
-		if (!api) continue;
+		const api = entrypointOf(m.file)?.api;
+		if (!api || read(api) === null) continue;
 		const reach = walk(api);
 		if (reach.files.has(m.file) || reach.names.has(m.owner)) exported.add(m.owner);
 	}

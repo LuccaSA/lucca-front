@@ -21,11 +21,11 @@ node .claude/skills/recette-pr-feature/scripts/feature-context.mjs [--base origi
 Le script compare l'état courant (commité, non commité, non suivi) à la base — celle de la PR si elle existe, sinon la plus proche parmi `release/*` et `master`. Il sort une ligne par constat (`✅` `⚠️` `❌` `ℹ️`) et le code 1 s'il y a au moins un `❌`. Il couvre :
 
 - **Branche et base** : `feat/kebab-case` (50 caractères max), base `release/X.Y` du cycle.
-- **Contrat public** : membres `input()`/`model()`/`output()` des composants et directives **exportés par leur `public-api.ts`** (les composants internes sont listés et ignorés), avant/après :
-  - ajoutés (`ℹ️ New API`) et contrôlés : JSDoc sur chaque input et model, transform `luBooleanAttribute`/`luNumberAttribute` (`booleanAttribute`/`numberAttribute` dans `prisme`), nom générique, collision avec un attribut HTML natif, `string` là où une union de littéraux s'impose ;
+- **Contrat public** : membres `input()`/`model()`/`output()` des composants et directives **exportés par le `public-api.ts` de leur entrypoint**, tel que déclaré dans les `exports` de `packages/{ng,prisme}/package.json` (les composants internes sont listés et ignorés), avant/après :
+  - ajoutés (`ℹ️ New API`) et contrôlés : JSDoc sur chaque input et model, transform `luBooleanAttribute`/`luNumberAttribute` (dans `ng` comme dans `prisme`), nom générique, collision avec un attribut HTML natif, `string` là où une union de littéraux s'impose ;
   - supprimés, renommés ou modifiés (type, défaut, `required`, transform) : `⚠️ Breaking?` — à trancher à l'étape 3 ;
   - exports retirés d'un `public-api.ts`, décorateurs `@Input`/`@Output` ajoutés.
-- **Câblage** : `@use`/`@forward '@lucca-front/scss/src/components/<name>'` dans le `.component.scss` de chaque composant à `styleUrl`, nouveau composant SCSS enregistré dans `highlight-prisme.scss`, nouvel entrypoint avec `ng-package.json` et `public-api.ts`, nouvelles clés de `translations.ts` présentes dans toutes les locales.
+- **Câblage** : `@use`/`@forward '@lucca-front/scss/src/components/<name>'` dans le `.component.scss` de chaque composant à `styleUrl`, nouveau composant SCSS enregistré dans `highlight-prisme.scss`, nouvel entrypoint déclaré dans les `exports` de son `package.json` (`"./<name>": "./<name>/public-api.ts"`), avec un `public-api.ts` existant, nouvelles clés de `translations.ts` présentes dans toutes les locales.
 - **Docs et tests** : nouvelle API sans story de documentation, sans story QA, sans spec ni e2e ; `CHANGELOG.md` de composant touché (mis à jour à la release, pas dans la PR).
 - **Périmètre** (`ℹ️`) : entrypoints et composants SCSS touchés, cibles de lint, issue liée. Les réutiliser, ne pas les recalculer.
 
@@ -117,11 +117,14 @@ Une casse 🔴 peut être acceptable quand elle révèle un bug de l'application
 
 Verdict, en un mot : **✅ Prête** (aucun ❌, aucun 🔴), **⚠️ À vérifier** (des ⚠️ ou 🟡 seulement), **❌ À corriger** (au moins un ❌ ou 🔴).
 
-Si le verdict est ❌, ne pas passer la PR en Ready for review (ni l'ouvrir prête) : proposer les corrections et attendre l'accord de l'utilisateur. Sinon, la PR peut être ouverte avec le template `feature.md` (`gh pr create --template feature.md`) : premier bloc = description fonctionnelle reprise dans le changelog, en langage utilisateur ; « Comment tester » traduit en anglais dans le second bloc ; label `:bookmark::sparkles: Feature` (`--label ":bookmark::sparkles: Feature"`). Les cases de la checklist sont des constats de l'auteur : les lui laisser.
+Si le verdict est ❌, ne pas passer la PR en Ready for review (ni l'ouvrir prête) : proposer les corrections et attendre l'accord de l'utilisateur. Sinon :
 
-## 5. Démonstration (après ouverture de la PR)
+- **PR déjà ouverte en draft** (cas courant : draft ouvert tôt, recette avant la relecture) : vérifier que sa description suit le template ci-dessous et la compléter si besoin (`gh pr edit`), puis, avec l'accord de l'auteur — c'est à lui de passer sa PR en Ready for review —, lancer `gh pr ready <n>`.
+- **Pas encore de PR** : elle peut être ouverte avec le template `feature.md` (`gh pr create --template feature.md`) : premier bloc = description fonctionnelle reprise dans le changelog, en langage utilisateur ; « Comment tester » traduit en anglais dans le second bloc ; label `:bookmark::sparkles: Feature` (`--label ":bookmark::sparkles: Feature"`). Les cases de la checklist sont des constats de l'auteur : les lui laisser.
 
-**Enchaîner sans demander.** Dans la même réponse que `gh pr create`, lancer l'attente de la preview en arrière-plan et préparer les scénarios pendant le déploiement. Seule la publication du commentaire attend l'accord de l'utilisateur.
+## 5. Démonstration (une fois la PR ouverte ou passée en Ready for review)
+
+**Enchaîner sans demander.** Dans la même réponse que `gh pr create` ou `gh pr ready`, lancer l'attente de la preview en arrière-plan et préparer les scénarios pendant le déploiement. Seule la publication du commentaire attend l'accord de l'utilisateur.
 
 Une feature se démontre sur **la preview de la PR seule** : `release/*` n'est pas déployée, et `master` n'a pas les autres features du cycle — une comparaison avant/après mélangerait les deux. La démonstration montre donc **chaque nouveauté**, et vérifie **l'absence de violation d'accessibilité et d'erreur console** sur les stories touchées.
 
