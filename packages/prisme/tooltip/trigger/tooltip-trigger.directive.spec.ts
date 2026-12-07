@@ -1037,9 +1037,15 @@ describe(`${LuTooltipTriggerDirective.name}: ellipsis measurement`, () => {
 		expect(tooltipPanel()).toBeNull();
 	}));
 
-	it('ignores a sub-pixel difference between the text and its trigger', fakeAsync(() => {
+	it('ignores a difference of less than a thousandth of a pixel between the text and its trigger', fakeAsync(() => {
 		const trigger = measure('100px', '100.0004px');
 
 		expect(trigger.hasAttribute('tabindex')).toBe(false);
+	}));
+
+	it('counts a text a thousandth of a pixel wider than its trigger as truncated', fakeAsync(() => {
+		const trigger = measure('100px', '100.001px');
+
+		expect(trigger.getAttribute('tabindex')).toBe('0');
 	}));
 });
