@@ -16,7 +16,6 @@
 	--components-card2-heading-paddingBlockStart: 0;
 	--components-card2-illustration-paddingBlock: calc((var(--pr-t-font-heading-3-lineHeight) + var(--pr-t-font-body-S-lineHeight) - var(--pr-t-spacings-500)) / 2);
 	--components-card2-rowGap: 0;
-	--components-card2-userSelect: auto;
 }
 
 @mixin varsWrapper {

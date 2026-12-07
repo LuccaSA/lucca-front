@@ -36,6 +36,11 @@
 	cursor: move;
 }
 
+// From the press on a handle: the CDK prevents selecting text once the drag has started, but not before
+.cdk-drop-list:has(.cdk-drag-handle:active) {
+	user-select: none;
+}
+
 .dragDrop-card {
 	z-index: 1;
 }

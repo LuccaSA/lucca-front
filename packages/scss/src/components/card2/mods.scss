@@ -12,11 +12,6 @@
 	}
 }
 
-// Moving the pointer from the handle selects the text of the cards otherwise. The action stretched over the card already prevents selecting it
-@mixin draggable {
-	--components-card2-userSelect: none;
-}
-
 @mixin grid {
 	--components-card2-alignItems: center;
 	--components-card2-gridTemplate:
