@@ -73,7 +73,7 @@ Présenter le résultat à l'utilisateur et le laisser trancher, sans décider s
 - **déprécier quand même** : l'action dit, pour chaque option, qu'elle n'a pas encore d'équivalent et ce qui est prévu (« il arrivera bientôt dans Card avec le composant Reorder »), sans version incertaine : ce texte est publié et ne sera pas corrigé ;
 - **reporter** la dépréciation jusqu'à ce que le remplacement couvre l'option.
 
-Option non utilisée : le dire dans le rapport, l'action n'a pas à la mentionner.
+Option non utilisée : le dire dans le rapport, l'action n'a pas à la mentionner. Seulement si la recherche est complète : une requête marquée `incomplete` se relance avec `--depth high` ; encore incomplète, l'usage est inconnu, et l'action garde la mention de l'option sans équivalent.
 
 ## 3. Fichiers à mettre à jour
 
@@ -83,12 +83,13 @@ Option non utilisée : le dire dans le rapport, l'action n'a pas à la mentionne
 - Chaque sélecteur déprécié qui reste déclaré doit passer `selector-disallowed-list`. Ne pas deviner les fichiers : une fois l'entrée `.mjs` écrite, lancer Stylelint sur tout le SCSS du dépôt, et traiter chaque fichier qui remonte la nouvelle entrée.
 
   ```bash
-  npx stylelint "packages/**/*.scss" "stories/**/*.scss" 2>&1 | grep -B1 -E '<motif du nom, ex. resourceCard>' | grep -E '^\S'
+  npx stylelint "packages/**/*.scss" "stories/**/*.scss" --formatter unix 2>&1 | grep selector-disallowed-list | cut -d: -f1 | sort -u
   ```
 
   - composant entier : `// stylelint-disable selector-disallowed-list -- Selectors are all deprecated.` en tête de chaque fichier du composant qui déclare des sélecteurs : `index.scss`, `component.scss`, et aussi `mods.scss` ou `states.scss` quand ils en contiennent ;
   - mod ou partie : commentaire `// .mod-x is deprecated` au-dessus, et un `stylelint-disable-next-line` si le lint le demande ;
-  - fichier hors du composant (styles CDK de `packages/ng/styles/`, `highlight-prisme.scss`, autre composant qui le cible) : `// stylelint-disable-next-line selector-disallowed-list -- .x is deprecated.` sur la ligne concernée, pas un disable de fichier.
+  - fichier hors du composant (styles CDK de `packages/ng/styles/`, autre composant qui le cible) : `// stylelint-disable-next-line selector-disallowed-list -- .x is deprecated.` sur la ligne concernée, pas un disable de fichier. Un sélecteur au milieu d'une liste (`.a, .x, .b {}`) n'est pas couvert par un `disable-next-line`, qui vise la règle : sortir le sélecteur de la liste, ou entourer la règle d'une paire `stylelint-disable` / `stylelint-enable` ;
+  - `highlight-prisme.scss` : pas de disable à poser, le sélecteur part dans le bloc `// DEPRECATED COMPONENTS`, déjà entouré d'un `stylelint-disable` (voir « Composant entier »).
   - Un avertissement `LF version not found` sur la nouvelle entrée est normal tant que sa version n'est pas publiée : il signale quand même le sélecteur à traiter.
 
 ### Jeu de classes
@@ -114,7 +115,7 @@ Plusieurs classes dépréciées dans la même PR : **une seule entrée par versi
 
 Variantes acceptées : `use A or B`, `use A with \`call()\``. Sans `@see` vers Prisme, ou sous une autre forme, le marqueur est ignoré : la ligne n'apparaît pas dans la doc.
 
-L'URL Prisme d'un composant (pour `@see` et `urls.prisme`, et pour lier le remplacement dans `actions`) : `https://prisme.lucca.io/94310e217/p/<id>`, l'`<id>` se lit dans `ZH_PAGES` de `scripts/generate-skills/sync-metadata.ts` (`'Resource card': '44a682'`). Composant absent de la table : `search-pages` du MCP zeroheight, dont l'URL rendue finit par le même identifiant (`…/p/44a682`).
+L'URL Prisme d'un composant (pour `@see` et `urls.prisme`, et pour lier le remplacement dans `actions`) : l'URL complète, **avec son slug** (`https://prisme.lucca.io/94310e217/p/44a682-resource-card`), jamais l'identifiant seul. `life-cycle.md` tire le nom de la ligne du slug, et rapproche l'entrée `.mjs` et le JSDoc par égalité stricte des URL : une URL sans slug donne une ligne nommée « 44a682 », ou deux lignes. Reprendre l'URL exacte de l'entrée `.mjs` existante quand il y en a une ; sinon la copier depuis Prisme ou depuis `search-pages` du MCP zeroheight.
 
 Deux cas, donc :
 
@@ -171,12 +172,12 @@ Contrôler que **chaque élément déprécié a sa ligne, avec une action rensei
 ## 5. Vérifier
 
 ```bash
-npx stylelint <fichiers .scss touchés>
-npx eslint --quiet <fichiers .ts touchés de packages/>
+npx stylelint --report-needless-disables --report-unscoped-disables --report-invalid-scope-disables <fichiers .scss touchés>
+npx eslint --quiet <fichiers .ts touchés de packages/> <fichiers .html touchés, stories comprises>
 npx prettier --check <stories touchées>
 ```
 
-ESLint ignore `stories/**` : passer les stories à `npx eslint` échoue (« all of the files … are ignored ») sans rien vérifier. Prettier est le seul contrôle des stories ; s'il signale un écart, `npx prettier --write` sur les mêmes fichiers, puis relire le diff.
+Les options de Stylelint sont celles de `npm run lint:style` : sans elles, un disable inutile passe ici et échoue en CI. ESLint ignore `stories/**/*.ts` : passer ces fichiers à `npx eslint` échoue (« all of the files … are ignored ») sans rien vérifier, Prettier est leur seul contrôle. Le HTML des stories (QA) reste vérifié par ESLint (règles de template Angular). Si Prettier signale un écart, `npx prettier --write` sur les mêmes fichiers, puis relire le diff.
 
 Puis tester les patterns de l'entrée en Node, sans passer par un fichier : chaque sélecteur déprécié doit tomber sur **la nouvelle entrée** (Stylelint prend la première qui correspond : une entrée plus haute masquerait la sienne), et les sélecteurs voisins qui restent autorisés — classe de remplacement, préfixe proche (`.highlightSectionX`), même mod sur un autre composant — sur aucune.
 
