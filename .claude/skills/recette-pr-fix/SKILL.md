@@ -1,6 +1,6 @@
 ---
 name: recette-pr-fix
-description: "Recette d'une branche de fix Lucca Front avant ouverture de la PR : contexte de la branche et conventions du repo (script), lint et tests ciblés sur le diff, points de vigilance et marche à suivre pour tester. Rapide (~30 s) : build et suites complètes restent à la CI. Une fois la PR ouverte, preuve du fix dans Chromium depuis les previews Storybook — le bug rejoué avant/après, prouvé par capture ou par valeurs observées (style calculé, ARIA, focus) quand une capture ne montre rien, avec cas témoin, audit d'accessibilité axe et erreurs console —, publiée en commentaire de la PR. À lancer avant tout `gh pr create` d'une branche fix/*, ou quand l'utilisateur demande une recette / une vérification de sa branche de fix."
+description: "Recette d'une branche de fix Lucca Front avant ouverture de la PR : contexte de la branche et conventions du repo (script), lint et tests ciblés sur le diff, casse éventuelle des applications LuccaSA (skill breaking-luccasa, profondeur low), points de vigilance et marche à suivre pour tester. Rapide (~30 s, en général moins d'une minute de plus quand la surface publique change) : build et suites complètes restent à la CI. Une fois la PR ouverte, preuve du fix dans Chromium depuis les previews Storybook — le bug rejoué avant/après, prouvé par capture ou par valeurs observées (style calculé, ARIA, focus) quand une capture ne montre rien, avec cas témoin, audit d'accessibilité axe et erreurs console —, publiée en commentaire de la PR. À lancer avant tout `gh pr create` d'une branche fix/*, ou quand l'utilisateur demande une recette / une vérification de sa branche de fix."
 argument-hint: "[--base origin/<branche>]"
 ---
 
@@ -20,9 +20,9 @@ Le script compare l'état courant (commité, non commité, non suivi) à la base
 
 Ne pas revérifier à la main ce que le script couvre (nom de branche, présence d'un test, code partagé touché).
 
-## 2. Lint, tests et couverture du fix (en arrière-plan, ≈ 15 s)
+## 2. Lint, tests, couverture du fix et casse LuccaSA (en arrière-plan, ≈ 15 s, en général moins d'une minute de plus si la surface publique change)
 
-Lancer **en arrière-plan** (`run_in_background`), dès la sortie du script, les deux commandes ci-dessous en parallèle, et passer à l'étape 3 sans attendre.
+Lancer **en arrière-plan** (`run_in_background`), dès la sortie du script, les commandes ci-dessous en parallèle, et passer à l'étape 3 sans attendre.
 
 **Couverture du fix** — les specs touchés par la branche doivent échouer sans le fix (exécutés contre les sources de la base, dans un worktree temporaire) :
 
@@ -48,6 +48,20 @@ SCSS=$(echo "$FILES" | grep -E '^packages/.+\.scss$')
 
 `vitest related` reçoit sources **et** specs : il lance les specs qui dépendent des sources modifiées, et les specs modifiés eux-mêmes — y compris quand le fix ne touche que du HTML ou du SCSS. Sauter une commande dont la liste est vide. Pas de build, pas de `tsc` (la config `tsconfig.src.json` remonte des erreurs de `rootDir` sans rapport avec le diff) : la compilation est vérifiée par la CI.
 
+**Casse dans les applications LuccaSA** — un fix part en patch : il ne doit casser aucune application. Extraire la surface publique modifiée (≈ 3 s) :
+
+```bash
+node .claude/skills/breaking-luccasa/scripts/extract-surface.mjs --base <base> --json > <scratchpad>/surface.json
+```
+
+Si `signals` est vide, le contrôle est fait (✅). Sinon, chercher les usages en profondeur `low` puis classer chaque fichier trouvé selon l'étape 3 du skill `breaking-luccasa`, et en tirer son verdict 🟢 / 🟠 / 🔴 :
+
+```bash
+node .claude/skills/breaking-luccasa/scripts/search-usages.mjs --depth low --json < <scratchpad>/surface.json > <scratchpad>/usages.json
+```
+
+La recherche coûte ≈ 6,5 s par terme : la plupart des fix n'en ont aucun ou moins de dix, mais la recette peut alors dépasser les trente secondes. Annoncer le nombre de termes et la durée estimée au lancement, et préparer l'étape 3 pendant la recherche.
+
 ## 3. Points de vigilance et test manuel
 
 Appliquer le skill `audit-pr` **en mode branche locale** (sans argument), avec la base donnée par le script, en ne produisant que deux de ses sections :
@@ -69,6 +83,7 @@ Attendre la fin de l'étape 2, puis répondre en français, court, sans préambu
 <✅ ou ❌ Lint (eslint/stylelint) — en cas d'échec, les erreurs utiles, pas le log complet>
 <✅ ou ❌ Tests (n fichiers, n tests) — en cas d'échec, le test et l'assertion>
 <ligne ✅ / ⚠️ de regression-check, ou rien si ℹ️ « sauté »>
+<✅ / ⚠️ / ❌ Applications LuccaSA — ✅ sans signal ou 🟢 ; ⚠️ 🟠 (usages à risque ou recherche incomplète) ; ❌ 🔴, suivi des usages cassés au format du skill `breaking-luccasa`>
 
 ### Points de vigilance   ← omise s'il n'y a rien
 - 🟡 …
@@ -80,7 +95,9 @@ Attendre la fin de l'étape 2, puis répondre en français, court, sans préambu
 - <ce que la recette n'a pas contrôlé et pourquoi : build et e2e (CI), preuve du fix à venir ou sans objet, état ou thème non prouvé…>
 ```
 
-« Non vérifié » est toujours présent : un manque passé sous silence se lit comme « couvert ».
+« Non vérifié » est toujours présent : un manque passé sous silence se lit comme « couvert ». Y rappeler, quand le contrôle LuccaSA a tourné, qu'il ne voit que les changements commités et les branches par défaut des applications.
+
+Une casse 🔴 peut être acceptable quand elle révèle un bug de l'application (signal non appelé, valeur d'un mauvais type) : seul l'auteur en décide. S'il l'accepte explicitement, la ligne passe en ⚠️ avec sa raison, et les usages concernés vont dans la description de la PR, pour prévenir les équipes.
 
 Verdict, en un mot : **✅ Prête** (aucun ❌, aucun 🔴), **⚠️ À vérifier** (des ⚠️ ou 🟡 seulement), **❌ À corriger** (au moins un ❌ ou 🔴).
 

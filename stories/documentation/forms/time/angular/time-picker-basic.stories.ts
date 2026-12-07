@@ -125,7 +125,7 @@ export const Basic: StoryObj<TimePickerComponent & FormFieldComponent & { requir
 				onTimeChange: (event: TimeChangeEvent) => timeChange?.(event),
 			},
 			template: `
-<lu-form-field [label]="labelID" [rolePresentationLabel]="true"${generateInputs({ hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, presentation }, meta.argTypes)}>
+<lu-form-field [label]="labelID"${generateInputs({ hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, presentation }, meta.argTypes)}>
 	<lu-time-picker label="${label}"${generateInputs(inputArgs, meta.argTypes)}${meridiemArg} [(ngModel)]="example" (timeChange)="onTimeChange($event)" />
 	<ng-template #labelID>
 		<span aria-hidden="true">${label}</span>

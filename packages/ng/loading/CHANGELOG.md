@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- `mod-invert` loader gets its translucent white back.
+
 ### 22.1.0
 
 #### Added

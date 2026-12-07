@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- Inner inputs no longer log the NG01354 warning inside a reactive form.
+
 ### 22.1.1
 
 #### Fixed

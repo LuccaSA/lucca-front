@@ -126,6 +126,7 @@ export function writeSkillManifest(
 			minor: `${version.major}.${version.minor}`,
 			followsCode: true,
 			lastTag: version.tag,
+			sinceTag: version.sinceTag ?? null,
 			zhReleaseId: version.zhReleaseId,
 			componentCount,
 		};

@@ -71,7 +71,7 @@ import { ListboxComponent, Treeitem, OptionComponent } from '@lucca-front/ng/lis
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
@@ -93,6 +93,12 @@ import { ListboxComponent, Treeitem, OptionComponent } from '@lucca-front/ng/lis
 + token `OPTION_INSTANCE` : OptionComponent
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Changed
+
+- Tree options are indented by 12px per depth level instead of 8px.
 
 #### 22.1.0
 

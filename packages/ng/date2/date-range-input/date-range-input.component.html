@@ -19,6 +19,7 @@
 					luInputStandalone
 					class="textField-input-value dateRangeField-fieldset-input-value"
 					[ngModel]="startLabel()"
+					[ngModelOptions]="{ standalone: true }"
 					(input)="textInputChange(start.value, 'start')"
 					(blur)="inputBlur($event)"
 					(focus)="inputFocused.set(true); editedField.set(0); highlightedField.set(0)"
@@ -29,7 +30,7 @@
 					(click)="editedField.set(0); openPopover(popoverRef, 'start')"
 					[attr.cdkFocusInitial]="isFilterPill && missingBoundField() === 0 ? '' : null"
 					(keydown.arrowDown)="arrowDown(popoverRef, 'start')"
-					(keydown.escape)="popoverRef.close()"
+					(keydown.escape)="escapeDown($event, popoverRef)"
 					[disabled]="disabled()"
 					[attr.placeholder]="placeholder() || dateFormatLocalized()"
 					[attr.autocomplete]="autocomplete()"
@@ -46,6 +47,7 @@
 					luInputStandalone
 					class="textField-input-value dateRangeField-fieldset-input-value"
 					[ngModel]="endLabel()"
+					[ngModelOptions]="{ standalone: true }"
 					(input)="textInputChange(end.value, 'end')"
 					(blur)="inputBlur($event)"
 					(focus)="inputFocused.set(true); editedField.set(1); highlightedField.set(1)"
@@ -56,7 +58,7 @@
 					(click)="editedField.set(1); openPopover(popoverRef, 'end')"
 					[attr.cdkFocusInitial]="isFilterPill && missingBoundField() === 1 ? '' : null"
 					(keydown.arrowDown)="arrowDown(popoverRef, 'end')"
-					(keydown.escape)="popoverRef.close()"
+					(keydown.escape)="escapeDown($event, popoverRef)"
 					[disabled]="disabled()"
 					[attr.placeholder]="placeholder() || dateFormatLocalized()"
 					[attr.autocomplete]="autocomplete()"

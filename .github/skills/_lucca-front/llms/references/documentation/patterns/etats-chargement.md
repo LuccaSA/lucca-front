@@ -38,14 +38,15 @@ Nous utiliserons un Loader animé accompagné de la mention « **Enregistrement�
 
 ### Processus longs et/ou asynchrones
 
-Cette section regroupe les actions dont la durée est longue ou imprévisibles (import, export, génération de document, etc.). Cet état de chargement **doit être matérialisé par une animation spécifique** illustrant l’action en cours :
+Cette section regroupe les actions dont la durée est longue ou imprévisible : import, export, génération de document, création ou activation d'une ressource. L'état de chargement prend l'une de deux formes, selon que la page reste utilisable ou non pendant le traitement.
 
-* l’illustration doit être accompagnée d'un message descriptif de l’état,
-* afin d'éviter tout mouvement superflu, nous n'ajouterons aucun élément animé en plus de l'illustration (ni Gauge, ni ProgressBar).
+#### Traitement au premier plan
 
-L'utilisateur doit pouvoir quitter la page si le traitement est asynchrone, nous l’avertirons alors de cette possibilité ainsi de la réussite ou de l’échec du traitement, ceci grâce à un email ou une notification système.
+Quand le traitement occupe la zone et que l'utilisateur attend son résultat pour continuer, nous utilisons une animation spécifique qui illustre l'action en cours, accompagnée d'un message qui décrit l'état. Pour éviter tout mouvement superflu, n'ajoutons aucun autre élément animé à côté de l'illustration, ni Gauge ni ProgressBar.
 
-#### Analyse de document
+L'illustration et le message dépendent de la nature du traitement.
+
+**Analyse de document**
 
 L’analyse de document est un état transitoire indispensable lors du traitement de fichiers importés par l'utilisateur. L’illustration doit indiquer l’analyse d’un document :
 
@@ -53,7 +54,7 @@ L’analyse de document est un état transitoire indispensable lors du traitemen
 * l’animation de scanner doit être identique pour assurer une cohérence visuelle entre toutes nos analyse,
 * le texte associé sera : « **Analyse en cours…** ».
 
-#### Génération de contenu
+**Génération de contenu**
 
 La génération de contenu intervient lorsque l'application synthétise, compile ou crée un nouvel élément de toutes pièces à partir de données existantes (par exemple : la création d'un rapport).
 
@@ -62,7 +63,7 @@ L’illustration doit refléter la création d’un document :
 * le type de document dans l’illustration peut-être adapté,
 * le texte quand à lui devra être : « **Génération du/de la [Nom de l’objet] en cours…**».
 
-#### Traduction
+**Traduction**
 
 Le pattern de traduction est présent lorsque l'application convertit ou génère des contenus textuels d'une langue à une autre, comme la traduction automatique de questions de formulaires.
 
@@ -70,6 +71,14 @@ L’animation doit ici valoriser la "réflexion" du système :
 
 * elle intègre les codes visuels de l’IA (étoiles),
 * le texte doit indiquer : « **Traduction en cours…** ».
+
+#### Traitement en arrière-plan
+
+Certains traitements concernent quelques éléments d'une page que l'utilisateur continue d'utiliser, comme l'activation de cartes de paiement ou la création d'une ressource. Une illustration occuperait alors une place disproportionnée par rapport à ce qui change. Nous signalons donc plutôt le traitement par un message court, qui laisse le reste de la page accessible.
+
+Ce message prend la forme d'une Box. Un Loading ouvre le message puis la description dit ce qui se passe. Le Loading suffit à montrer que le système travaille : n'ajoutons aucun autre élément animé dans le message.
+
+La description dit en une phrase ce qui se passe et sur quelle ressource : « Création de {nom de la ressource} en cours… ». Quand le traitement se termine, le message disparaît et la ressource apparaît directement dans la page.
 
 ### Chargement d'éléments paginés
 

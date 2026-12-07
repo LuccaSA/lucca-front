@@ -1130,6 +1130,18 @@ export default [
 		versionDeleted: '22.1.1',
 		actions: `Remplacer par \`.priorityLevel\` et \`.priorityLevel-icon\`.`,
 	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5770.
+		name: 'Software icon wrapper item',
+		versionDeprecated: '22.1.3',
+		actions: `Remplacer la directive \`*SoftwareIconWrapperItem\` par \`*luSoftwareIconWrapperItem\`, la classe \`SoftwareIconWrapperItemDirective\` reste la même.`,
+	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5823.
+		name: 'Form field',
+		versionDeprecated: '22.1.4',
+		actions: `Retirer l’input Angular \`rolePresentationLabel\` de \`<lu-form-field>\`, sans remplacement : il n’a plus d’effet, un élément \`label\` n’accepte aucun rôle.`,
+	},
 
 	// Deprecated components, including their children (`.textfield-input`…)
 	// Keep them after the entries targeting their children, so those messages win.

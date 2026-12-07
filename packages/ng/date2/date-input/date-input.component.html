@@ -18,7 +18,7 @@
 			role="combobox"
 			(click)="popoverRef.openPopover(true, true)"
 			(keydown.arrowDown)="arrowDown(popoverRef)"
-			(keydown.escape)="popoverRef.close()"
+			(keydown.escape)="escapeDown($event, popoverRef)"
 			(keydown.space)="spaceDown($event, popoverRef)"
 			[disabled]="disabled()"
 			[attr.placeholder]="placeholder() || dateFormatLocalized()"

@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject, Injectable } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, Route, Router, RouterFeatures, RouterOutlet } from '@angular/router';
-import { injectDialogData, LuDialogRef } from '../model';
+import { injectDialogData, injectDialogRef, LuDialogRef } from '../model';
 
 import { By } from '@angular/platform-browser';
 import { EMPTY, Observable, Subject } from 'rxjs';
 import { vi } from 'vitest';
 import { LuDialogService } from '../dialog.service';
-import { dialogLazyRouteFactory, dialogRouteFactory } from './dialog-routing.utils';
+import { DIALOG_ROUTE_CLOSE_TRIGGER, DIALOG_ROUTE_DISMISS_TRIGGER, DialogRouteCloseTrigger, DialogRouteDismissTrigger } from './dialog-routing.models';
+import { dialogLazyRouteFactory, DialogFactoryResultOptions, dialogRouteFactory } from './dialog-routing.utils';
 
 const originalOpen = LuDialogService.prototype.open;
 
@@ -51,6 +52,15 @@ interface DialogRoutingTestDialogData {
 })
 class DialogRoutingTestComponent {
 	dialogData = injectDialogData<DialogRoutingTestDialogData>();
+}
+
+@Component({
+	selector: 'lu-harvest-routed-dialog-test',
+	template: '',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class HarvestRoutedDialogComponent {
+	readonly ref = injectDialogRef<string>();
 }
 
 @Injectable()
@@ -515,6 +525,89 @@ describe('dialog-routing.utils', () => {
 					expect(dismissed).toHaveBeenCalledTimes(1);
 					expect(router.url).toBe('/');
 				});
+			});
+		});
+
+		describe('once the dialog is closed', () => {
+			const addHarvestRoute = dialogRouteFactory(HarvestRoutedDialogComponent);
+
+			async function openHarvestDialog(url: string, dialogRouteConfig: DialogFactoryResultOptions<HarvestRoutedDialogComponent>['dialogRouteConfig'] = {}) {
+				const { router, fixture } = initTest(addHarvestRoute({ path: 'harvests/:id', dialogRouteConfig }));
+
+				await router.navigateByUrl(url);
+				fixture.detectChanges();
+				await fixture.whenStable();
+				await vi.runAllTimersAsync();
+
+				// Use real timers to avoid infinite timer loop from router navigation
+				vi.useRealTimers();
+
+				const dialog = fixture.debugElement.parent?.query(By.directive(HarvestRoutedDialogComponent)).componentInstance as HarvestRoutedDialogComponent;
+				return { router, fixture, dialog };
+			}
+
+			it('should go back to the parent route, keeping the query params', async () => {
+				// Arrange
+				const { router, dialog } = await openHarvestDialog('/harvests/12?season=spring');
+
+				// Act
+				dialog.ref.close('Carrot');
+
+				// Assert
+				await vi.waitFor(() => expect(router.url).toBe('/?season=spring'));
+			});
+
+			it('should give onClosed the result, instead of going back', async () => {
+				// Arrange
+				let trigger: DialogRouteCloseTrigger | null = null;
+				const onClosed = vi.fn(() => {
+					trigger = inject(DIALOG_ROUTE_CLOSE_TRIGGER);
+				});
+				const { router, fixture, dialog } = await openHarvestDialog('/harvests/12', { onClosed });
+
+				// Act
+				dialog.ref.close('Carrot');
+				await fixture.whenStable();
+
+				// Assert
+				expect(onClosed).toHaveBeenCalledExactlyOnceWith('Carrot');
+				expect(trigger).toBe('dialog:closed');
+				expect(router.url).toBe('/harvests/12');
+			});
+
+			it('should call onDismissed, instead of going back', async () => {
+				// Arrange
+				let trigger: DialogRouteDismissTrigger | null = null;
+				const onDismissed = vi.fn(() => {
+					trigger = inject(DIALOG_ROUTE_DISMISS_TRIGGER);
+				});
+				const { router, fixture, dialog } = await openHarvestDialog('/harvests/12', { onDismissed });
+
+				// Act
+				dialog.ref.dismiss();
+				await fixture.whenStable();
+
+				// Assert
+				expect(onDismissed).toHaveBeenCalledOnce();
+				expect(trigger).toBe('dialog:dismissed');
+				expect(router.url).toBe('/harvests/12');
+			});
+
+			it('should tell onDismissed that a navigation closed the dialog', async () => {
+				// Arrange
+				let trigger: DialogRouteDismissTrigger | null = null;
+				const onDismissed = vi.fn(() => {
+					trigger = inject(DIALOG_ROUTE_DISMISS_TRIGGER);
+				});
+				const { router } = await openHarvestDialog('/harvests/12', { onDismissed });
+
+				// Act
+				await router.navigateByUrl('/');
+
+				// Assert
+				await vi.waitFor(() => expect(onDismissed).toHaveBeenCalledOnce());
+				expect(trigger).toBe('navigation');
+				expect(router.url).toBe('/');
 			});
 		});
 

@@ -103,7 +103,8 @@ export function extractNgTemplates(fileNameOrSourceFile: string | SourceFile, co
 					.map((prop) => prop.initializer)
 					.filter(orGuard(isStringLiteral, isNoSubstitutionTemplateLiteral))
 					.map((initializer) => ({
-						offsetStart: initializer.getStart(sourcefile) + initializer.getLeadingTriviaWidth(sourcefile),
+						// getStart() already skips the leading trivia: + 1 skips the opening quote or backtick.
+						offsetStart: initializer.getStart(sourcefile) + 1,
 						offsetEnd: initializer.getEnd(),
 						content: 'rawText' in initializer && initializer.rawText ? initializer.rawText : initializer.text,
 						filePath: sourcefile.fileName,
