@@ -21,6 +21,15 @@ describe('SkeletonTextComponent', () => {
 		expect(getWidths(container)).toEqual(['']);
 	});
 
+	it('should carry the skeleton root on the host, so custom properties set on it reach the lines', async () => {
+		const { container } = await render(`<lu-skeleton-text dark />`, { imports: [SkeletonTextComponent], providers });
+
+		const host = container.querySelector('lu-skeleton-text')!;
+		expect(host.className).toBe('skeleton is-loading mod-dark');
+		expect(host.hasAttribute('inert')).toBe(true);
+		expect(host.querySelectorAll('.skeleton')).toHaveLength(0);
+	});
+
 	it('should apply the given width to every line', async () => {
 		const { container } = await render(`<lu-skeleton-text lines="2" width="40%" />`, { imports: [SkeletonTextComponent], providers });
 

@@ -8,6 +8,11 @@ import { SkeletonTextAlign, SkeletonTextStyle, SkeletonTextWidth } from './skele
 	styleUrl: './skeleton-text.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
+	host: {
+		class: 'skeleton is-loading',
+		'[class.mod-dark]': 'dark()',
+		inert: '',
+	},
 })
 export class SkeletonTextComponent {
 	/**
