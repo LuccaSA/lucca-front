@@ -33,7 +33,7 @@ export default {
 		headerSticky: {
 			name: '↳ headerSticky',
 			if: { arg: 'header', truthy: true },
-			description: 'Fixe le footer en haut du layout.',
+			description: 'Fixe le header en haut du layout.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		footer: {
