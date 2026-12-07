@@ -10,7 +10,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 
 const cwd = process.cwd();
 if (!existsSync(join(cwd, 'packages/ng')) || !existsSync(join(cwd, 'packages/scss'))) {
@@ -43,10 +43,14 @@ function detectBase() {
 	} catch {
 		// No PR for this branch (or gh unavailable): fall back to detection
 	}
-	const candidates = lines(git('for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin/release/*', 'refs/remotes/origin/master'));
+	// Newest release first, master last: on a tie, the stable sort below keeps the newest release
+	const candidates = [
+		...lines(git('for-each-ref', '--sort=-version:refname', '--format=%(refname:short)', 'refs/remotes/origin/release/*')),
+		...lines(git('for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin/master')),
+	];
 	const [closest] = candidates
 		.map((ref) => ({ ref, ahead: Number(git('rev-list', '--count', `${ref}..HEAD`)) }))
-		.sort((a, b) => a.ahead - b.ahead); // stable sort: release/* wins ties
+		.sort((a, b) => a.ahead - b.ahead);
 	return [closest.ref, 'detected'];
 }
 
@@ -101,25 +105,49 @@ for (const p of sources([...changed.keys()])) {
 // Only classes reachable from their entrypoint's public API form the contract; internal parts are left to the audit
 const exportedBefore = publicClasses(readBase, [...apiBefore.values()]);
 const exportedAfter = publicClasses(readHead, [...apiAfter.values()]);
-const internal = new Set([...apiBefore.values(), ...apiAfter.values()].map((m) => m.owner).filter((o) => !exportedBefore.has(o) && !exportedAfter.has(o)));
-for (const map of [apiBefore, apiAfter]) for (const [k, m] of map) if (internal.has(m.owner)) map.delete(k);
-if (internal.size) info(`Internal (not exported) components skipped for the contract: ${[...internal].join(', ')}`);
+// Classes are identified by file#Class: two classes may share a name (LinkComponent in ng/link and in the rich-text-input link plugin)
+const internal = [...apiBefore.values(), ...apiAfter.values()].filter((m) => !exportedBefore.has(m.id) && !exportedAfter.has(m.id));
+for (const map of [apiBefore, apiAfter]) for (const [k, m] of map) if (internal.some((i) => i.id === m.id)) map.delete(k);
+if (internal.length)
+	info(`Internal (not exported) components skipped for the contract: ${[...new Set(internal.map((m) => m.owner))].join(', ')}`);
 
-const newMembers = [...apiAfter.values()].filter((m) => !apiBefore.has(m.key));
-const removedMembers = [...apiBefore.values()].filter((m) => !apiAfter.has(m.key));
-const modifiedMembers = [...apiAfter.values()].filter((m) => {
-	const b = apiBefore.get(m.key);
-	return b && (b.kind !== m.kind || b.required !== m.required || b.type !== m.type || b.initial !== m.initial || b.transform !== m.transform);
-});
+const addedMembers = [...apiAfter.values()].filter((m) => !apiBefore.has(m.key));
+const removedAll = [...apiBefore.values()].filter((m) => !apiAfter.has(m.key));
+// A class moved to another file of the same entrypoint keeps its contract: pair its members across the move
+const entriesBefore = declaredEntrypoints(readBase);
+const entriesAfter = declaredEntrypoints(readHead);
+const moveKey = (entries, m) => `${entries.find((e) => m.file.startsWith(`${e.dir}/`))?.dir ?? m.file}#${m.owner}.${m.name}`;
+const addedByMove = new Map(addedMembers.map((m) => [moveKey(entriesAfter, m), m]));
+const moved = new Map(); // after member -> before member
+for (const b of removedAll) {
+	const m = addedByMove.get(moveKey(entriesBefore, b));
+	if (m && !moved.has(m)) moved.set(m, b);
+}
+const movedBefore = new Set(moved.values());
+const newMembers = addedMembers.filter((m) => !moved.has(m));
+const removedMembers = removedAll.filter((b) => !movedBefore.has(b));
+const pairs = [...apiAfter.values()].map((m) => [apiBefore.get(m.key) ?? moved.get(m), m]).filter(([b]) => b);
+const modifiedMembers = pairs.filter(
+	([b, m]) => b.kind !== m.kind || b.required !== m.required || b.type !== m.type || b.initial !== m.initial || b.transform !== m.transform,
+);
 
-if (newMembers.length) info(`New API: ${newMembers.map((m) => `${m.owner}.${m.name} (${m.kind})`).join(', ')}`);
-for (const m of removedMembers) warn(`Breaking? ${m.owner}.${m.name} (${m.kind}) removed or renamed — ${m.file}`);
-for (const m of modifiedMembers) {
-	const b = apiBefore.get(m.key);
+// Homonymous classes on one side are labelled with their folder
+const homonyms = new Set(
+	[apiBefore, apiAfter].flatMap((map) => {
+		const ids = new Map();
+		for (const m of map.values()) ids.set(m.owner, new Set([...(ids.get(m.owner) ?? []), m.id]));
+		return [...ids].filter(([, s]) => s.size > 1).map(([owner]) => owner);
+	}),
+);
+const label = (m) => `${m.owner}${homonyms.has(m.owner) ? ` (${m.file.replace(/\/[^/]+$/, '')})` : ''}.${m.name}`;
+
+if (newMembers.length) info(`New API: ${newMembers.map((m) => `${label(m)} (${m.kind})`).join(', ')}`);
+for (const m of removedMembers) warn(`Breaking? ${label(m)} (${m.kind}) removed or renamed — ${m.file}`);
+for (const [b, m] of modifiedMembers) {
 	const diffs = ['kind', 'required', 'type', 'initial', 'transform']
 		.filter((k) => b[k] !== m[k])
 		.map((k) => `${k}: ${b[k] ?? '—'} → ${m[k] ?? '—'}`);
-	warn(`Contract change, breaking? ${m.owner}.${m.name} (${diffs.join(', ')}) — ${m.file}`);
+	warn(`Contract change, breaking? ${label(m)} (${diffs.join(', ')}) — ${m.file}`);
 }
 
 const generic = new Set(['config', 'configuration', 'param', 'params', 'options', 'settings', 'data', 'props']);
@@ -137,7 +165,7 @@ const luCore = Object.fromEntries(
 );
 let contractIssues = 0;
 for (const m of newMembers) {
-	const where = `${m.owner}.${m.name}`;
+	const where = label(m);
 	if (m.kind !== 'output' && !m.jsDoc) (fail(`${where}: public ${m.kind} without JSDoc — ${m.file}`), contractIssues++);
 	if (generic.has(m.name.toLowerCase())) (warn(`${where}: generic name, prefer a specific one`), contractIssues++);
 	if (nativeAttributes.has(m.name.toLowerCase())) (warn(`${where}: collides with the host's native "${m.name}" attribute`), contractIssues++);
@@ -177,7 +205,7 @@ for (const p of present.filter((p) => /\.component\.ts$/.test(p) && /^packages\/
 	const src = readHead(p);
 	const styleUrl = /styleUrls?\s*:\s*\[?\s*['"`]([^'"`]+)['"`]/.exec(src ?? '')?.[1];
 	if (!styleUrl) continue;
-	const scssPath = join(p.replace(/\/[^/]+$/, ''), styleUrl);
+	const scssPath = posix.join(p.replace(/\/[^/]+$/, ''), styleUrl);
 	const scss = readHead(scssPath);
 	if (!scss) fail(`${p}: styleUrl "${styleUrl}" does not exist`);
 	else if (usesScssComponent(scss)) continue;
@@ -294,7 +322,8 @@ function members(file, text) {
 					const name = alias ?? member.name.getText(sf);
 					const initial = hasDefault ? call.arguments[0]?.getText(sf) : undefined;
 					found.push({
-						key: `${node.name.text}.${name}`,
+						key: `${file}#${node.name.text}.${name}`,
+						id: `${file}#${node.name.text}`,
 						owner: node.name.text,
 						name,
 						kind,
@@ -328,21 +357,21 @@ function declaredEntrypoints(read) {
 			return Object.entries(exports)
 				.filter(([, target]) => typeof target === 'string' && target.endsWith('.ts'))
 				.map(([key, target]) => ({
-					dir: join(`packages/${pkg}`, key),
-					api: join(`packages/${pkg}`, target),
+					dir: posix.join(`packages/${pkg}`, key),
+					api: posix.join(`packages/${pkg}`, target),
 				}));
 		})
 		.sort((a, b) => b.dir.length - a.dir.length);
 }
 
-// Owners of `members` reachable from the public API of their entrypoint,
+// Classes (file#Class) of `members` reachable from the public API of their entrypoint,
 // following `export *` and named re-exports of relative modules. `read` gives a file's content on one side.
 function publicClasses(read, list) {
 	const exported = new Set();
 	const declared = declaredEntrypoints(read);
 	const entrypointOf = (file) => declared.find((e) => file.startsWith(`${e.dir}/`)) ?? null;
 	const resolve = (from, spec) => {
-		const path = join(from.replace(/\/[^/]+$/, ''), spec).replace(/\.ts$/, '');
+		const path = posix.join(from.replace(/\/[^/]+$/, ''), spec).replace(/\.ts$/, '');
 		return [`${path}.ts`, `${path}/index.ts`].find((p) => read(p) !== null);
 	};
 	const classIn = (file, name) => {
@@ -410,7 +439,7 @@ function publicClasses(read, list) {
 		const api = entrypointOf(m.file)?.api;
 		if (!api || read(api) === null) continue;
 		const reach = walk(api);
-		if (reach.files.has(m.file) || reach.names.has(m.owner) || reach.ancestors.has(`${m.file}#${m.owner}`)) exported.add(m.owner);
+		if (reach.files.has(m.file) || reach.names.has(m.owner) || reach.ancestors.has(m.id)) exported.add(m.id);
 	}
 	return exported;
 }

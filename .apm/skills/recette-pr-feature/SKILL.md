@@ -8,7 +8,7 @@ argument-hint: "[--base origin/<branche>] [--issue <n>]"
 
 Objectif : en **trente secondes**, dire à l'auteur d'une feature si sa branche est prête à partir en PR, et sinon quoi corriger. Une feature n'a pas de bug à rejouer : la recette vérifie que **le contrat public est propre et complet**, que **le composant est câblé** comme le build ne le vérifie pas, puis **montre ce qui est nouveau**. Le build, le lint complet, la suite de tests et les e2e sont rejoués par la CI : ne jamais les lancer ici.
 
-Périmètre : branches `feat/*` du dépôt lucca-front. À lancer depuis la racine du dépôt ; ailleurs, s'arrêter et le signaler. Ne rien corriger ni commiter de soi-même : rapporter, puis proposer.
+Périmètre : branches `feat/*` du dépôt lucca-front. À lancer depuis la racine du dépôt ; ailleurs, s'arrêter et le signaler. Ne rien corriger ni commiter de soi-même : rapporter, puis proposer. Seule exception : la doc LLM régénérée par `skills:check` (étape 2), laissée non commitée pour que l'auteur relise le diff.
 
 Ce skill réutilise les scripts de preuve du skill `recette-pr-fix` du dépôt (`.claude/skills/recette-pr-fix/scripts/`).
 
