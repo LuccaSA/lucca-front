@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
 	ApprobationInboxDetailComponent,
@@ -14,7 +14,7 @@ import { FilterBarComponent, FilterPillAddonBeforeDirective, FilterPillComponent
 import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { SegmentedControlComponent, SegmentedControlFilterComponent } from '@lucca-front/ng/segmented-control';
-import { Meta, StoryObj } from '@storybook/angular-vite';
+import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocShellComponent } from './poc-shell.component';
 
@@ -157,7 +157,8 @@ const sassCode = `// styles.scss
 					</li>
 					<li>
 						Ouvrir le détail en dialog suit ce que décide le style : le composant observe si le détail est affiché (un détail masqué mesure 0), sans recalculer de palier. La forme de la dialog suit
-						l’écran, puisqu’elle s’ouvre sur l’écran : sheet sous M, drawer au-dessus.
+						l’écran, puisqu’elle s’ouvre sur l’écran : sheet sous M, drawer au-dessus, et elle change de forme si l’écran franchit M pendant qu’elle est ouverte. Elle se ferme quand le détail
+						réapparaît à côté de la liste, une fois les transitions terminées : une navigation ou un panneau qui glisse élargit la zone un instant.
 					</li>
 				</ul>
 			</details>
@@ -176,6 +177,7 @@ export default {
 	title: 'QA/Responsive POC/19. Approbation inbox',
 	component: PocApprobationInboxStory,
 	tags: ['!autodocs'],
+	decorators: [applicationConfig({ providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] })],
 } as Meta;
 
 export const Story: StoryObj<PocApprobationInboxStory> = {
