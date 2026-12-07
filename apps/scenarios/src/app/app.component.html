@@ -1,14 +1,33 @@
 <lu-app-layout>
-	<!-- lu-vertical-navigation renders a list: the nav element makes it a navigation landmark -->
-	<nav appLayoutNavSide aria-label="Scénarios">
-		<lu-vertical-navigation>
-			@for (page of pages; track page.path) {
-				<lu-vertical-navigation-item>
-					<!-- Not exact: the link of a page stays current on its sub-pages, as its section -->
-					<a luVerticalNavigationLink [routerLink]="page.path" routerLinkActive ariaCurrentWhenActive="page">{{ page.title }}</a>
-				</lu-vertical-navigation-item>
-			}
-		</lu-vertical-navigation>
-	</nav>
+	<!-- Side navigation of Lucca applications: the "Menu secondary" markup of Prisme, which has no Angular component -->
+	<div appLayoutNavSide class="navSide" [class.is-open]="menuOpened()">
+		<nav class="navSide-wrapper" aria-label="Scénarios">
+			<div class="navSide-mainSection">
+				<!-- Only displayed on small screens, where the navigation is folded -->
+				<div class="navSide-item mod-mobileToggle">
+					<button type="button" class="navSide-item-link" [attr.aria-expanded]="menuOpened()" (click)="menuOpened.set(!menuOpened())">
+						<span class="navSide-item-link-title">Menu</span>
+						<span aria-hidden="true" class="navSide-item-arrow lucca-icon icon-arrowChevronRight"></span>
+					</button>
+				</div>
+				<ul class="navSide-scrollWrapper">
+					@for (page of pages; track page.path) {
+						<li class="navSide-item">
+							<!-- Not exact: the link of a page stays current on its sub-pages, as its section -->
+							<a
+								class="navSide-item-link"
+								[routerLink]="page.path"
+								routerLinkActive="is-active"
+								ariaCurrentWhenActive="page"
+								(click)="menuOpened.set(false)"
+							>
+								<span class="navSide-item-link-title">{{ page.title }}</span>
+							</a>
+						</li>
+					}
+				</ul>
+			</div>
+		</nav>
+	</div>
 	<router-outlet />
 </lu-app-layout>
