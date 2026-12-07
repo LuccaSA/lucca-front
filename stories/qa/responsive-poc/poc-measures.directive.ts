@@ -2,7 +2,7 @@ import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@ang
 
 // Same values as `$breakpoints` in packages/scss/src/commons/config.scss
 // Components whose responsive behavior the stories demonstrate
-const DEMO_SELECTOR = 'poc-segmented, lu-footer, .section, .filterBar, .approbationInbox-detail-header-main';
+const DEMO_SELECTOR = 'poc-segmented, lu-footer, .section, .filterBar, .approbationInbox-detail-header-main, .emptyState';
 
 const BREAKPOINTS: Record<string, number> = { XXXS: 320, XXS: 480, XS: 640, S: 800, M: 1024, L: 1280, XL: 1366, XXL: 1600, XXXL: 1920 };
 

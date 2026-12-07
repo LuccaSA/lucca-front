@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
-import { FilterBarComponent } from '@lucca-front/ng/filter-pills';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocSegmentedComponent } from './poc-segmented.component';
@@ -21,16 +20,14 @@ const outputCode = `/* in @layer responsive */
 /* global call */
 .segmentedControl { … }                               /* (0,1,0) */
 /* targeted call: same specificity, written after → wins */
-:where(.myArea) .segmentedControl { … }               /* (0,1,0) */
-/* in @layer mods, above: context, untouched */
-.filterBar .filterBar-segmentedControl.segmentedControl:not(.mod-vertical) { … }`;
+:where(.myArea) .segmentedControl { … }               /* (0,1,0) */`;
 
 // POC — not meant to be merged as is.
 @Component({
 	selector: 'poc-combine-story',
 	styleUrl: './09-combine.stories.scss',
 	encapsulation: ViewEncapsulation.None,
-	imports: [PocShellComponent, MainLayoutBlockComponent, ContainerComponent, PocSegmentedComponent, FilterBarComponent],
+	imports: [PocShellComponent, MainLayoutBlockComponent, ContainerComponent, PocSegmentedComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
 	host: { class: 'pocCombineStory', 'data-poc-zone': 'XXS S', 'data-poc-viewport': '' },
@@ -43,10 +40,6 @@ const outputCode = `/* in @layer responsive */
 					<div class="pocCombineStory-target">
 						<p class="pocLabel">Appel ciblé : palier S</p>
 						<poc-segmented />
-						<p class="pocLabel">Dans une barre de filtres : contexte</p>
-						<lu-filter-bar>
-							<poc-segmented />
-						</lu-filter-bar>
 					</div>
 				</lu-container>
 			</lu-main-layout-block>
@@ -60,7 +53,7 @@ const outputCode = `/* in @layer responsive */
 			<h2 class="pocDoc-title">À observer</h2>
 			<p>
 				Sur un écran de <span class="pocValue mod-viewport">1440px</span>, navigation étendue et panneau ouvert (contenu d’environ <span class="pocValue mod-zone">750px</span>), le premier reste
-				horizontal, celui de l’appel ciblé passe à la verticale. Celui de la barre de filtres, dans la même zone, reste horizontal : il ne passe à la verticale que forcé (<code>vertical</code>).
+				horizontal, celui de l’appel ciblé passe à la verticale.
 			</p>
 			<p>
 				Pour cibler une page entière, depuis son propre style :

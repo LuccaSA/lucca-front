@@ -1,8 +1,6 @@
-@use '@lucca-front/scss/src/commons/utils/media';
-
 @mixin page {
 	--components-emptyState-container-maxWidth: var(--commons-container-maxWidth);
-	--components-emptyState-content-heading-font: var(--pr-t-font-heading-1);
+	--components-emptyState-content-heading-font: var(--components-emptyState-page-heading-font);
 
 	background-image:
 		var(--components-emptyState-illustration-foreground-bottom-left),
@@ -13,17 +11,9 @@
 	background-position:
 		bottom left,
 		bottom left,
-		top left var(--components-emptyState-illustration-top-right-offset-left),
-		top left var(--components-emptyState-illustration-top-right-offset-left);
-
-	@include media.max('S') {
-		background-position:
-			bottom left,
-			bottom left,
-			top left var(--components-emptyState-illustration-top-right-offset-left-S),
-			top left var(--components-emptyState-illustration-top-right-offset-left-S);
-		background-size: auto 10.875rem;
-	}
+		top left var(--components-emptyState-illustration-top-right-offset),
+		top left var(--components-emptyState-illustration-top-right-offset);
+	background-size: var(--components-emptyState-backgroundSize);
 
 	.emptyState-content {
 		background-color: var(--components-emptyState-background-color);
@@ -36,9 +26,7 @@
 
 	.emptyState-actions {
 		.button {
-			@include media.max('XXS') {
-				flex-basis: 100%;
-			}
+			flex-basis: var(--components-emptyState-actions-button-flexBasis);
 		}
 	}
 }
@@ -69,12 +57,46 @@
 	--components-emptyState-illustration-foreground-bottom-left: none !important;
 	--components-emptyState-illustration-background-top-right: none !important;
 	--components-emptyState-illustration-foreground-top-right: none !important;
+	--components-emptyState-container-flexDirection: var(--components-emptyState-hasIllustration-container-flexDirection);
 }
 
+@mixin hasIllustrationImg {
+	--components-emptyState-illustration-display: var(--components-emptyState-hasIllustrationImg-illustration-display);
+}
+
+// deprecated: the narrow state sets it
 @mixin hasIllustrationNarrow {
 	--components-emptyState-container-flexDirection: column;
 }
 
+// deprecated: the narrow state sets it
 @mixin hasIllustrationImgNarrow {
 	--components-emptyState-illustration-display: none;
+}
+
+// Width states of the page. They only set variables, read by the page and by the contexts of the illustration.
+// Narrow: the illustration goes above the text, an image is hidden, the bubbles of the background get smaller.
+@mixin narrow {
+	--components-emptyState-backgroundSize: auto 10.875rem;
+	--components-emptyState-illustration-top-right-offset: var(--components-emptyState-illustration-top-right-offset-left-S);
+	--components-emptyState-hasIllustration-container-flexDirection: column;
+	--components-emptyState-hasIllustrationImg-illustration-display: none;
+}
+
+@mixin notNarrow {
+	--components-emptyState-backgroundSize: auto;
+	--components-emptyState-illustration-top-right-offset: var(--components-emptyState-illustration-top-right-offset-left);
+	--components-emptyState-hasIllustration-container-flexDirection: row;
+	--components-emptyState-hasIllustrationImg-illustration-display: grid;
+}
+
+// Compact: a smaller heading, actions on the whole width.
+@mixin compact {
+	--components-emptyState-page-heading-font: var(--pr-t-font-heading-2);
+	--components-emptyState-actions-button-flexBasis: 100%;
+}
+
+@mixin notCompact {
+	--components-emptyState-page-heading-font: var(--pr-t-font-heading-1);
+	--components-emptyState-actions-button-flexBasis: auto;
 }

@@ -8,6 +8,10 @@ $wideListMinDefault: 'L';
 $wrappedHeaderMaxDefault: 'L';
 $wrappedHeaderZoneMaxDefault: 'S';
 
+// In the zone named main, the page measures itself, without the navigation: from 44rem, the detail keeps at least 400px beside the list
+$listAloneZoneMaxDefault: 44rem;
+$wideMarginsZoneMinDefault: 44rem;
+
 // Like the layout, the inbox follows the zone named main by default: the list and the detail fill it.
 // The header of the detail follows the nearest zone instead, the column of the detail: its room depends on the width of the list too.
 @mixin responsive(
@@ -29,11 +33,19 @@ $wrappedHeaderZoneMaxDefault: 'S';
 	$scope: null
 ) {
 	@if not $listAloneMin and not $listAloneMax {
-		$listAloneMax: $listAloneMaxDefault;
+		@if $at == 'container' {
+			$listAloneMax: $listAloneZoneMaxDefault;
+		} @else {
+			$listAloneMax: $listAloneMaxDefault;
+		}
 	}
 
 	@if not $wideMarginsMin and not $wideMarginsMax {
-		$wideMarginsMin: $wideMarginsMinDefault;
+		@if $at == 'container' {
+			$wideMarginsMin: $wideMarginsZoneMinDefault;
+		} @else {
+			$wideMarginsMin: $wideMarginsMinDefault;
+		}
 	}
 
 	@if not $wideListMin and not $wideListMax {

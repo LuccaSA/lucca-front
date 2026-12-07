@@ -7,11 +7,11 @@
 @include filterBar.responsive('container', $scope: '.pocApprobationInboxStory');
 @include segmentedControl.responsive('container', $scope: '.pocApprobationInboxStory');
 
-// The layout follows the main zone; this page, whose sidebar is large, switches to a row later than the default (S)
+// The layout follows the main zone; this page, whose sidebar is large, sets its own breakpoint, the one of the inbox
 @include mainLayout.responsive('container', $wideMin: 44rem, $scope: '.pocApprobationInboxStory');
 
-// The inbox follows the main zone too, and switches at the same width as the layout. Under the switch, the list keeps its narrow margins.
-@include approbationInbox.responsive('container', $listAloneMax: 44rem, $wideMarginsMin: 44rem, $scope: '.pocApprobationInboxStory');
+// The inbox follows the main zone too: by default, it switches at 44rem, the same width as the layout. Under the switch, the list keeps its narrow margins.
+@include approbationInbox.responsive('container', $scope: '.pocApprobationInboxStory');
 
 // The drawer and its backdrop are fixed to the screen: in this story, they take the height of the simulated application only
 body:has(.pocApprobationInboxStory) .dialog_backdrop {

@@ -35,7 +35,9 @@
 	--components-approbationInbox-list-footer-borderRadius: 0;
 	--components-approbationInbox-list-footer-marginBlock: var(--pr-t-spacings-150) calc(var(--components-approbationInbox-list-marginBlockEnd) * -1);
 	--components-approbationInbox-list-footer-paddingBlock: var(--pr-t-spacings-100) var(--pr-t-spacings-200);
-	--components-approbationInbox-list-footer-paddingInline: var(--pr-t-spacings-400);
+
+	// POC — fix to bring from master: from edge to edge, like the margins of the list
+	--components-approbationInbox-list-footer-paddingInline: var(--components-approbationInbox-list-aloneMarginInline);
 	--components-approbationInbox-list-footer-marginInline: calc(var(--components-approbationInbox-list-footer-paddingInline) * -1);
 }
 
@@ -90,10 +92,6 @@
 
 @mixin notWrappedHeader {
 	--components-approbationInbox-detail-header-main-flexWrap: nowrap;
-}
-
-@mixin listMediaMaxS {
-	--components-approbationInbox-list-footer-paddingInline: var(--pr-t-spacings-300);
 }
 
 @mixin blockLastChild {

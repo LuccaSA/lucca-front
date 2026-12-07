@@ -33,11 +33,6 @@
 		@include media.min(responsive.$wideListMinDefault) {
 			@include wideList;
 		}
-
-		// Kept as is: the footer padding of listMediaMaxS is never applied
-		@include media.max('S') {
-			@include listAlone;
-		}
 	}
 }
 

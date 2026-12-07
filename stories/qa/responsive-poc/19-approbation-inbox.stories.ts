@@ -36,11 +36,11 @@ const sassCode = `// styles.scss
 @include filterBar.responsive('container');
 @include segmentedControl.responsive('container');
 
-// The page whose sidebar is large switches to a row later
+// The page whose sidebar is large sets its own breakpoint, the one of the inbox
 @include mainLayout.responsive('container', $wideMin: 44rem, $scope: '.approbationInboxPage');
 
-// The inbox switches at the same width; the header of the detail follows the content column (contentZone)
-@include approbationInbox.responsive('container', $listAloneMax: 44rem, $wideMarginsMin: 44rem, $scope: '.approbationInboxPage');`;
+// The inbox switches at 44rem by default; the header of the detail follows the content column (contentZone)
+@include approbationInbox.responsive('container', $scope: '.approbationInboxPage');`;
 
 // POC — not meant to be merged as is.
 @Component({
@@ -135,7 +135,7 @@ const sassCode = `// styles.scss
 					</li>
 					<li>
 						Le layout suit la zone <code>main</code> par sa mixin, avec le palier de la page : <code>wideM</code> ne sert plus en &#64;container, l’application règle le palier là où elle appelle la
-						mixin. L’approbation inbox aussi, au même palier, écrit deux fois.
+						mixin. L’approbation inbox aussi, avec 44rem comme palier par défaut en &#64;container : l’application ne l’écrit que pour le layout.
 					</li>
 					<li>
 						L’en-tête du détail suit sa colonne (<code>contentZone</code>), pas la page : sa place dépend aussi de la largeur de la liste. Sous S (800px) de colonne, les boutons passent à la ligne
