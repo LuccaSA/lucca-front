@@ -57,9 +57,10 @@ const outputCode = `/* in @layer responsive */
 				L’application bascule tous les segmented controls en &#64;container, puis change le palier de ceux d’un endroit précis. Chaque cas d’usage (bascule, palier, annulation) peut viser tous les
 				composants ou seulement ceux d’un endroit, et les appels se combinent.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px), le premier reste horizontal, celui de l’appel ciblé passe à la verticale. Celui de la barre
-				de filtres, dans la même zone, reste horizontal : il ne passe à la verticale que forcé (<code>vertical</code>).
+				Sur un écran de <span class="pocValue mod-viewport">1440px</span>, navigation étendue et panneau ouvert (contenu d’environ <span class="pocValue mod-zone">750px</span>), le premier reste
+				horizontal, celui de l’appel ciblé passe à la verticale. Celui de la barre de filtres, dans la même zone, reste horizontal : il ne passe à la verticale que forcé (<code>vertical</code>).
 			</p>
 			<p>
 				Pour cibler une page entière, depuis son propre style :

@@ -55,9 +55,11 @@ const mechanismCode = `// segmentedControl/index.scss — loaded by lu-segmented
 
 		<div class="pocDoc">
 			<p>L’application ne change rien. Le segmented control garde son comportement actuel, calé sur la largeur de l’écran (&#64;media) : il passe à la verticale sous XXS (480px).</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : ouvrir la navigation ou le panneau change la largeur du contenu, mais pas le segmented control, qui suit l’écran. Sur un écran de 1024px, navigation dépliée et panneau ouvert, le
-				contenu ne fait plus qu’environ 340px : le segmented control reste horizontal et se tasse, comme sur un grand écran.
+				Ouvrir la navigation ou le panneau change la largeur du contenu, mais pas le segmented control, qui suit l’écran. Sur un écran de
+				<span class="pocValue mod-viewport">1024px</span>, navigation étendue et panneau ouvert, le contenu ne fait plus qu’environ 340px : le segmented control reste horizontal et se tasse, comme sur
+				un grand écran.
 			</p>
 			<p>Pour qu’il suive la largeur du contenu : <a href="./?path=/story/qa-responsive-poc-comprendre-2-basculer-en-container--story" target="_top">l’étape 2, « Basculer en &#64;container »</a>.</p>
 

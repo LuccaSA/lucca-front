@@ -65,7 +65,11 @@ container-type: var(--components-dialog-containerType); /* normal by default */
 				Une dialog s’ouvre en overlay, hors de toute zone (<a href="./?path=/story/qa-responsive-poc-cas-particuliers-15-footer-dans-une-dialog--story" target="_top">l’étape 15</a>). Avec l’option
 				<code>zone</code> de sa configuration (la classe <code>mod-zone</code> en HTML), elle devient elle-même une zone, et les composants basculés en &#64;container suivent sa largeur.
 			</p>
-			<p>À observer : la dialog XS fait 400px, sous le palier XXS (480px) : le segmented control passe à la verticale, alors que l’écran est large. Sans l’option, il resterait horizontal.</p>
+			<h2 class="pocDoc-title">À observer</h2>
+			<p>
+				La dialog XS fait <span class="pocValue mod-zone">400px</span>, sous le palier XXS (480px) : le segmented control passe à la verticale, alors que l’écran est large. Sans l’option, il resterait
+				horizontal.
+			</p>
 
 			<h2 class="pocDoc-title">Ouverture</h2>
 			<pre class="pocDoc-code">{{ openCode }}</pre>

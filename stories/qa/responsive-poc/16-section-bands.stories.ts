@@ -50,9 +50,11 @@ const outputCode = `@layer responsive {
 				Une seule variable, la marge horizontale, avec trois valeurs : 16px sous XS, 32px entre XS et S, et la marge de base (48px) à partir de S. C’est un seul état à trois bandes : deux états
 				séparés touchant la même variable s’annuleraient, le retour à la base de l’un effaçant l’autre.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px, entre XS et S), les marges font 32px. Navigation repliée et panneau fermé, le contenu
-				dépasse S : 48px. Sur un écran de 1024px, panneau ouvert (contenu d’environ 340px) : 16px.
+				Sur un écran de <span class="pocValue mod-viewport">1440px</span>, navigation étendue et panneau ouvert (contenu d’environ <span class="pocValue mod-zone">750px</span>, entre XS et S), les
+				marges font 32px. Navigation réduite et panneau fermé, le contenu dépasse S : 48px. Sur un écran de <span class="pocValue mod-viewport">1024px</span>, panneau ouvert (contenu d’environ
+				<span class="pocValue mod-zone">340px</span>) : 16px.
 			</p>
 
 			<h2 class="pocDoc-title">Sass</h2>

@@ -58,9 +58,10 @@ const outputCode = `@layer responsive {
 				Correctif de <a href="./?path=/story/qa-responsive-poc-comprendre-1-sans-changement--story" target="_top">l’étape 1, « Sans changement »</a> : l’application fait passer le segmented control en
 				&#64;container : il suit la largeur de sa zone, ici le contenu de lu-main-layout, avec le même palier qu’avant (vertical sous XXS), appliqué à la zone au lieu de l’écran.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1024px, navigation dépliée et panneau ouvert (contenu d’environ 340px), il passe à la verticale. Replier la navigation ou fermer le panneau élargit le contenu, et
-				il repasse à l’horizontale dès que le contenu dépasse 480px.
+				Sur un écran de <span class="pocValue mod-viewport">1024px</span>, navigation étendue et panneau ouvert (contenu d’environ <span class="pocValue mod-zone">340px</span>), il passe à la
+				verticale. Réduire la navigation ou fermer le panneau élargit le contenu, et il repasse à l’horizontale dès que le contenu dépasse 480px.
 			</p>
 			<p>Et s’il n’est dans aucune zone ? <a href="./?path=/story/qa-responsive-poc-comprendre-3-hors-zone--story" target="_top">L’étape 3, « Hors zone »</a>.</p>
 
@@ -71,7 +72,6 @@ const outputCode = `@layer responsive {
 				La zone répond aussi aux container queries sans nom de la page, comme les utilitaires <code>pr-u-displayNoneAtContainer*</code> : celles qui n’ont pas de container plus proche se mettent à
 				suivre la largeur du contenu. À vérifier en activant <code>contentZone</code>.
 			</p>
-			<p>Un composant dans un overlay (dialog, popover…) n’est dans aucune zone : il garde son comportement selon l’écran.</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>

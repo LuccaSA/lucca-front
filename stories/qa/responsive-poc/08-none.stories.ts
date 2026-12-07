@@ -39,7 +39,8 @@ const outputCode = `@layer responsive {
 
 		<div class="pocDoc">
 			<p>L’application ne veut aucune variation de largeur pour le segmented control, nulle part : il reste horizontal, quelle que soit la largeur de l’écran ou de la zone.</p>
-			<p>À observer : sur un écran de moins de 480px, il reste horizontal, là où le défaut le passerait à la verticale.</p>
+			<h2 class="pocDoc-title">À observer</h2>
+			<p>Sur un écran de moins de 480px, il reste horizontal, là où le défaut le passerait à la verticale.</p>
 			<p>
 				Ces réglages valent pour toute l’application ; pour un endroit précis :
 				<a href="./?path=/story/qa-responsive-poc-régler-les-paliers-9-combiner-global-et-ciblé--story" target="_top">l’étape 9, « Combiner global et ciblé »</a>.

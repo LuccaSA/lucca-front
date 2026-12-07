@@ -77,14 +77,21 @@ import { PocShellComponent } from './poc-shell.component';
 			<p>
 				Aujourd’hui, un composant regarde la largeur de l’écran (&#64;media). Avec une container query (&#64;container), il regarde la largeur de la zone où il est posé : ici, le contenu de la page.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : la navigation est réduite et le panneau Ask Lucca fermé. Sur un écran de 1024px, étendre la navigation et ouvrir le panneau ne laisse qu’environ 340px au contenu. En &#64;media,
-				les composants se tassent comme sur un grand écran : ils suivent l’écran. En &#64;container, chacun s’adapte à la place qui reste : les boutons de l’en-tête passent l’un sous l’autre, le
-				segmented control de la barre de filtres prend toute la largeur, le pied de page empile ses boutons sur toute la largeur. Réduire la navigation ou fermer le panneau leur rend la place.
+				La navigation est réduite et le panneau Ask Lucca fermé. Sur un écran de <span class="pocValue mod-viewport">1024px</span>, étendre la navigation et ouvrir le panneau ne laisse qu’environ
+				<span class="pocValue mod-zone">340px</span> au contenu. En &#64;media, les composants se tassent comme sur un grand écran : ils suivent l’écran. En &#64;container, chacun s’adapte à la place
+				qui reste : les boutons de l’en-tête passent l’un sous l’autre, le segmented control de la barre de filtres prend toute la largeur, le pied de page empile ses boutons sur toute la largeur.
+				Réduire la navigation ou fermer le panneau leur rend la place.
 			</p>
 			<p>
 				Pourquoi maintenant : la navigation, les panneaux et Ask Lucca prennent de la place à côté du contenu, la largeur de l’écran ne dit plus la place qui reste. Rien ne change tant qu’une
 				application ne le demande pas : elle bascule composant par composant, et peut régler les paliers.
+			</p>
+			<h2 class="pocDoc-title">Et après ?</h2>
+			<p>
+				Pour l’instant, rien ne change par défaut : une application choisit de suivre la zone en appelant la mixin. Quand les équipes l’auront adoptée, on fera des réglages les plus courants le
+				comportement par défaut, dans une version majeure. Les applications qui veulent garder l’ancien comportement le feront en une ligne de configuration.
 			</p>
 		</div>
 	`,

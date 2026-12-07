@@ -46,9 +46,10 @@ const outputCode = `@layer responsive {
 				L’état s’applique au-dessus du palier au lieu d’en dessous : <code>$verticalMax</code> garde sa valeur par défaut (XXS), <code>$verticalInverted</code> la retourne. Sur un segmented control,
 				c’est surtout une démonstration.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px), il passe à la verticale. Sur un écran de moins de 480px, il reste horizontal, alors que le
-				défaut calé sur l’écran le passerait à la verticale.
+				Sur un écran de <span class="pocValue mod-viewport">1440px</span>, navigation étendue et panneau ouvert (contenu d’environ <span class="pocValue mod-zone">750px</span>), il passe à la
+				verticale. Sur un écran de moins de 480px, il reste horizontal, alors que le défaut calé sur l’écran le passerait à la verticale.
 			</p>
 			<p>Un seul palier ne suffit pas : <a href="./?path=/story/qa-responsive-poc-régler-les-paliers-7-utiliser-une-plage--story" target="_top">l’étape 7, « Utiliser une plage »</a>.</p>
 

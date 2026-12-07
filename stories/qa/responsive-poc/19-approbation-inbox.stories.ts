@@ -15,7 +15,6 @@ import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 import { MainLayoutBlockComponent } from '@lucca-front/ng/main-layout';
 import { SegmentedControlComponent, SegmentedControlFilterComponent } from '@lucca-front/ng/segmented-control';
 import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
-import { PocMeasuresDirective } from './poc-measures.directive';
 import { PocShellComponent } from './poc-shell.component';
 
 const layoutCode = `<lu-main-layout responsive="wideM" contentZone>
@@ -68,8 +67,7 @@ const sassCode = `// styles.scss
 		SegmentedControlFilterComponent,
 	],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	hostDirectives: [PocMeasuresDirective],
-	host: { class: 'pocApprobationInboxStory', 'data-poc-zone': 'M L', 'data-poc-viewport': '' },
+	host: { class: 'pocApprobationInboxStory' },
 	template: `
 		<poc-shell responsive="wideM" mainZone>
 			<ng-container mainLayoutSidebar>
@@ -110,21 +108,9 @@ const sassCode = `// styles.scss
 		</poc-shell>
 
 		<div class="pocDoc">
-			<p>
-				L’approbation inbox est un layout : la liste vit dans la sidebar de lu-main-layout, le détail dans son contenu. Sans zone <code>main</code>, tous ses comportements suivent l’écran, en
-				&#64;media : détail masqué sous M (la liste seule, le détail s’ouvre à sa place), largeur de la liste selon S, M et L, pied de liste collant sous M, en-tête du détail qui passe à la ligne sous
-				L. Avec le panneau Ask Lucca ouvert en grand, la liste et le détail restaient côte à côte : le détail descendait à 120px, un mot par ligne.
-			</p>
-			<p>
-				Prototype : le parent de lu-main-layout est une zone nommée <code>main</code>, la place laissée à la page entre la navigation et le panneau : dans une application,
-				<code>.appLayout-main</code> de lu-app-layout. Le layout et l’approbation inbox suivent cette zone au lieu de l’écran.
-			</p>
-			<p>
-				À observer : sur un écran de 1440px, panneau à 25rem, la page fait 752px : deux colonnes, détail de 448px. À partir de 29rem, la page passe sous 44rem (704px) : la liste est seule, le détail
-				masqué, comme sur un écran étroit. Panneau fermé, la page fait 1152px, sous L : la liste prend la largeur du palier M (17rem). Sur un écran de 1000px, navigation repliée, la page fait 912px :
-				deux colonnes, alors que l’écran est sous M. Liste seule, un élément s’ouvre dans une dialog : un drawer sur un écran large (ici à la hauteur de l’application simulée), une sheet sur un écran
-				étroit.
-			</p>
+			<p>L’approbation inbox suit la place laissée à la page, entre la navigation et le panneau Ask Lucca, plutôt que l’écran.</p>
+			<h2 class="pocDoc-title">À observer</h2>
+			<p>Élargis le panneau : la liste passe seule et un élément s’ouvre dans une dialog. Réduis-le : la liste et le détail reviennent côte à côte.</p>
 
 			<h2 class="pocDoc-title">Layout</h2>
 			<pre class="pocDoc-code">{{ layoutCode }}</pre>
@@ -174,7 +160,7 @@ class PocApprobationInboxStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/Exemples/19. Approbation inbox',
+	title: 'QA/Responsive POC/Exemple/19. Approbation inbox',
 	component: PocApprobationInboxStory,
 	tags: ['!autodocs'],
 	decorators: [applicationConfig({ providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] })],

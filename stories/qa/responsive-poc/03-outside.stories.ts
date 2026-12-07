@@ -44,9 +44,10 @@ const sassCode = `// styles.scss — same call as in step 2
 				n’est dans aucune zone : il est dans un layout maison, sans lu-main-layout. Il se comporte de la même façon dans un overlay ou dans une page qui n’utilise pas le layout : sans zone, il suit
 				l’écran.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : la colonne fait 320px, sous le palier XXS (480px), mais le segmented control reste horizontal et se tasse. Il suit l’écran, comme avant la bascule. Dans une zone de même largeur,
-				il passerait à la verticale.
+				La colonne fait 320px, sous le palier XXS (480px), mais le segmented control reste horizontal et se tasse. Il suit l’écran, comme avant la bascule. Dans une zone de même largeur, il passerait
+				à la verticale.
 			</p>
 			<p>
 				Pour qu’il suive sa colonne, celle-ci doit se déclarer comme zone :

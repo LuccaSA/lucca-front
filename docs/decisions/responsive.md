@@ -100,3 +100,28 @@ Status: accepted
 - The `zone` declared by `lu-main-layout`: it measures its content, not the layout itself.
 - `mod-wideM` in the mixin: the call already sets the breakpoint.
 - A utility to declare the `main` zone outside `lu-app-layout`: the zone belongs to `lu-app-layout`, a high-level component that must work on its own, without an application rebuilding part of it elsewhere.
+
+## 2026-12-07 — The margins of the page follow the zone with a single call
+
+Status: accepted
+
+**Context** — The horizontal margins of the page are shared by several components: the containers, the footer, the page header, the horizontal navigation. The vertical margins of the blocks of `lu-main-layout` go with them. If each component makes them follow the zone on its own, a page loses its alignment as soon as one component doesn’t follow the same breakpoint.
+
+**Decision** — The margins of the page follow the zone when the application asks for it, with a single call: the `responsive` mixin of the container. It has two states: `wide`, the horizontal margins, 32px from S, and `spacedBlocks`, the vertical margins of the blocks, 24px from XS. The footer and the page header take their horizontal margin from the variable of the containers: their own mixins no longer touch the margins.
+
+**Consequences** — Everything stays aligned, whatever the breakpoint chosen. Without this call, the margins follow the screen, even when the application calls the mixins of the footer or of the page header. The default rendering doesn’t change. The `wide` mixin of the footer and of the page header is deprecated. Contexts keep the upper hand, such as the footer of a dialog.
+
+**Rejected options** — Other ways to make the margins follow the zone:
+
+- A state for the margins in the mixin of each component: the application would have to call all of them, with the same breakpoint, and forgetting one breaks the alignment of the page.
+- Leaving the margins on the screen: when the zone gets narrower, margins that follow the screen make no sense.
+
+## 2026-12-07 — The default will switch once applications follow the zone
+
+Status: accepted
+
+**Context** — Following the zone is optional, so that existing applications don’t change.
+
+**Decision** — Once the teams have adopted it, the most common settings (zone followed, breakpoints) become the default, in a major version. The applications that keep the former behavior do so with a single line of configuration.
+
+**Consequences** — The switch is a breaking change, announced and planned. Choosing the new default requires knowing which settings the applications use.

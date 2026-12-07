@@ -64,7 +64,8 @@ const outputCode = `/* the call, in @layer responsive */
 				>). Elle n’est concernée que par un appel qui la vise : en &#64;media, ou avec une portée assez large pour contenir les overlays, comme une classe sur la racine de l’application. Ses marges
 				restent celles de la dialog : la mixin ne les touche pas.
 			</p>
-			<p>À observer : sous XXS (480px d’écran), le footer de la dialog passe en colonne. Ses marges restent de 24px à toutes les largeurs.</p>
+			<h2 class="pocDoc-title">À observer</h2>
+			<p>Sous XXS (480px d’écran), le footer de la dialog passe en colonne. Ses marges restent de 24px à toutes les largeurs.</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>

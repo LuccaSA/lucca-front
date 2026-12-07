@@ -27,3 +27,9 @@ body:has(.pocApprobationInboxStory) .dialog.mod-sheet {
 	--components-dialog-insetBlockEnd: calc(100dvb - 40rem);
 	--components-dialog-maxHeight: calc(40rem - var(--pr-t-spacings-150));
 }
+
+// The sheet slides in from under the simulated application: cut at its bottom, so that it does not pass over the explanations.
+// The sheet is fixed: overflow does not cut it, clip-path does.
+body:has(.pocApprobationInboxStory) .cdk-global-overlay-wrapper:has(> .dialog.mod-sheet) {
+	clip-path: inset(0 0 calc(100dvb - 40rem) 0);
+}

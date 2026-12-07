@@ -45,10 +45,12 @@ const outputCode = `@layer responsive {
 
 		<div class="pocDoc">
 			<p>Avec <code>$verticalMin</code> et <code>$verticalMax</code> renseignés tous les deux, l’état s’applique entre les deux paliers, et nulle part ailleurs.</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px, entre XS et S), il passe à la verticale. Sur un écran de 1300px (contenu d’environ 610px,
-				sous XS), il repasse à l’horizontale, et sur un écran de 1024px (contenu d’environ 340px) aussi : la plage remplace le palier XXS. En repliant la navigation et en fermant le panneau, le
-				contenu dépasse S : il repasse aussi à l’horizontale.
+				Sur un écran de <span class="pocValue mod-viewport">1440px</span>, navigation étendue et panneau ouvert (contenu d’environ <span class="pocValue mod-zone">750px</span>, entre XS et S), il
+				passe à la verticale. Sur un écran de <span class="pocValue mod-viewport">1300px</span> (contenu d’environ <span class="pocValue mod-zone">610px</span>, sous XS), il repasse à l’horizontale,
+				et sur un écran de <span class="pocValue mod-viewport">1024px</span> (contenu d’environ <span class="pocValue mod-zone">340px</span>) aussi : la plage remplace le palier XXS. En réduisant la
+				navigation et en fermant le panneau, le contenu dépasse S : il repasse aussi à l’horizontale.
 			</p>
 			<p>À l’extrême, ne plus varier du tout : <a href="./?path=/story/qa-responsive-poc-régler-les-paliers-8-annuler-le-responsive--story" target="_top">l’étape 8, « Annuler le responsive »</a>.</p>
 

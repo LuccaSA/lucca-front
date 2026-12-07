@@ -51,7 +51,7 @@ import { MainLayoutComponent } from '@lucca-front/ng/main-layout';
 					<nav class="pocShell-navSide" id="pocNavSide" aria-label="Navigation de la solution" [class.is-collapsed]="navShownCollapsed()" animate.leave="is-leaving">
 						@if (!navForcedCollapsed()) {
 							<button type="button" luButton="ghost" size="S" (click)="navCollapsed.set(!navCollapsed())">
-								<lu-icon [icon]="navCollapsed() ? 'arrowChevronRight' : 'arrowChevronLeft'" [alt]="navCollapsed() ? 'Déplier la navigation' : 'Replier la navigation'" />
+								<lu-icon [icon]="navCollapsed() ? 'arrowChevronRight' : 'arrowChevronLeft'" [alt]="navCollapsed() ? 'Étendre la navigation' : 'Réduire la navigation'" />
 							</button>
 						}
 					</nav>

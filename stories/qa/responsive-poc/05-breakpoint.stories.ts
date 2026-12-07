@@ -45,9 +45,10 @@ const outputCode = `@layer responsive {
 			<p>
 				Le layout de l’application laisse moins de place que prévu au segmented control : elle le fait passer à la verticale plus tôt. Elle ne touche pas au composant, seulement au palier de la mixin.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert, le contenu fait environ 750px. Sous S, le segmented control passe à la verticale, là où le palier par défaut le
-				laisserait horizontal. En repliant la navigation et en fermant le panneau, il repasse à l’horizontale.
+				Sur un écran de <span class="pocValue mod-viewport">1440px</span>, navigation étendue et panneau ouvert, le contenu fait environ <span class="pocValue mod-zone">750px</span>. Sous S, le
+				segmented control passe à la verticale, là où le palier par défaut le laisserait horizontal. En réduisant la navigation et en fermant le panneau, il repasse à l’horizontale.
 			</p>
 			<p>
 				Le palier peut aussi jouer dans l’autre sens : <a href="./?path=/story/qa-responsive-poc-régler-les-paliers-6-inverser-le-palier--story" target="_top">l’étape 6, « Inverser le palier »</a>.

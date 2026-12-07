@@ -49,12 +49,18 @@ const outputCode = `/* .filterBar: the narrow state only sets variables of the f
 	],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
-	host: { class: 'pocFilterBarStory', 'data-poc-zone': 'XS', 'data-poc-viewport': '' },
+	host: { class: 'pocFilterBarStory', 'data-poc-zone': 'XXS XS', 'data-poc-viewport': '' },
 	template: `
 		<poc-shell>
 			<lu-main-layout-block>
 				<lu-container>
-					<p class="pocLabel">Barre de filtres dans le contenu</p>
+					<p class="pocLabel">Segmented control seul</p>
+					<lu-segmented-control ariaLabel="Statut" [(ngModel)]="aloneStatus">
+						<lu-segmented-control-filter label="Tous" value="all" />
+						<lu-segmented-control-filter label="Approuvés" value="approved" />
+						<lu-segmented-control-filter label="En attente" value="pending" />
+					</lu-segmented-control>
+					<p class="pocLabel">Le même, dans une barre de filtres</p>
 					<lu-filter-bar>
 						<lu-segmented-control *luFilterPillAddonBefore ariaLabel="Statut" [(ngModel)]="status">
 							<lu-segmented-control-filter label="Tous" value="all" />
@@ -74,18 +80,19 @@ const outputCode = `/* .filterBar: the narrow state only sets variables of the f
 
 		<div class="pocDoc">
 			<p>
-				La barre de filtres suit la largeur de la zone, comme les autres composants basculés. Son état étroit (retour à la ligne, segmented control et divider en pleine largeur) s’appliquait jusqu’ici
-				sous le palier XS de l’écran.
+				Un composant posé dans un autre peut avoir un rendu imposé par son parent. Seul, le segmented control passe à la verticale quand sa zone est sous XXS. Dans une barre de filtres, il reste
+				horizontal : c’est la barre qui fixe sa largeur et son orientation, même quand l’application appelle la mixin du segmented control.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1440px, navigation dépliée, le contenu fait environ 750px avec le panneau à 25rem : la barre est en rendu large. En agrandissant le panneau à 40rem, le contenu
-				passe sous le palier XS (640px) : la barre passe en rendu étroit, alors que l’écran est large. Le segmented control reste horizontal : dans une barre de filtres, il ne passe à la verticale que
-				forcé (<code>vertical</code>).
+				Sur un écran de <span class="pocValue mod-viewport">1024px</span>, navigation étendue et panneau ouvert (contenu d’environ <span class="pocValue mod-zone">340px</span>, sous XXS), le segmented
+				control seul passe à la verticale. Celui de la barre de filtres reste horizontal, sur toute la largeur : la barre est en rendu étroit, sous XS. Pour le forcer à la verticale dans la barre, il
+				faut le demander (<code>vertical</code>).
 			</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>
-			<p>Les deux appels sont indépendants : sans celui de la barre de filtres, son segmented control reste horizontal, et la barre suit l’écran.</p>
+			<p>Sans l’appel de la barre de filtres, elle suit l’écran. L’appel du segmented control ne change rien dans la barre : c’est elle qui impose sa largeur et son orientation.</p>
 
 			<details class="pocDoc-details">
 				<summary class="pocDoc-title">Mécanisme</summary>
@@ -105,17 +112,18 @@ class PocFilterBarStory {
 	readonly sassCode = sassCode;
 	readonly outputCode = outputCode;
 
+	aloneStatus = 'all';
 	status = 'all';
 	formerEmployees = false;
 	startingDate: Date | null = null;
 }
 
 export default {
-	title: 'QA/Responsive POC/Exemples/18. Barre de filtres',
+	title: 'QA/Responsive POC/Cas particuliers/18. Composant imbriqué',
 	component: PocFilterBarStory,
 	tags: ['!autodocs'],
 } as Meta;
 
 export const Story: StoryObj<PocFilterBarStory> = {
-	name: '18. Barre de filtres',
+	name: '18. Composant imbriqué',
 };

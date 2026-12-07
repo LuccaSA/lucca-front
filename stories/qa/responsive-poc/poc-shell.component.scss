@@ -213,6 +213,10 @@
 	position: absolute;
 }
 
+.pocMeasures-zoneTag.mod-main {
+	inset-block-end: calc(var(--pocMeasures-tagsOffset, 0px) + 2lh + var(--pr-t-spacings-200));
+}
+
 .pocMeasures-viewport {
 	background-color: var(--palettes-neutral-600);
 	display: block;
@@ -234,6 +238,11 @@
 
 	// One row above the zone width (same font, so 1lh is its height), so that they never overlap
 	--pocMeasures-lineLabel-insetBlockEnd: calc(var(--pocMeasures-tagsOffset, 0px) + 1lh + var(--pr-t-spacings-150));
+}
+
+// The zone named main: its labels two rows above the ones of the zone inside it, whose right edge is often the same
+.pocMeasures-zoneLines.mod-main {
+	--pocMeasures-lineLabel-insetBlockEnd: calc(var(--pocMeasures-tagsOffset, 0px) + 3lh + var(--pr-t-spacings-250));
 }
 
 // Holds the lines, positioned by the directive
@@ -279,4 +288,20 @@
 	padding: 0 var(--pr-t-spacings-50);
 	position: absolute;
 	white-space: nowrap;
+}
+
+// A width quoted in the documentation, with the colors of the measures: the screen in grey, a zone in orange
+.pocValue {
+	border-radius: var(--pr-t-border-radius-default);
+	color: var(--palettes-neutral-0);
+	padding: 0 var(--pr-t-spacings-50);
+	white-space: nowrap;
+
+	&.mod-viewport {
+		background-color: var(--palettes-neutral-600);
+	}
+
+	&.mod-zone {
+		background-color: var(--palettes-product-700);
+	}
 }

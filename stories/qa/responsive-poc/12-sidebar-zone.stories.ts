@@ -53,7 +53,8 @@ const sassCode = `// styles.scss — same call as in step 2
 				Même besoin qu’à <a href="./?path=/story/qa-responsive-poc-comprendre-4-poser-sa-propre-zone--story" target="_top">l’étape 4, « Poser sa propre zone »</a>, dans la sidebar de lu-main-layout,
 				avec l’input <code>sidebarZone</code> (la classe <code>mod-sidebarZone</code> en HTML). Il déclare la sidebar comme zone et lui donne une largeur de 20rem quand le layout est en ligne.
 			</p>
-			<p>À observer : la sidebar fait 320px, sous le palier XXS (480px) : son segmented control passe à la verticale, quelle que soit la largeur de l’écran ou du contenu.</p>
+			<h2 class="pocDoc-title">À observer</h2>
+			<p>La sidebar fait <span class="pocValue mod-zone">320px</span>, sous le palier XXS (480px) : son segmented control passe à la verticale, quelle que soit la largeur de l’écran ou du contenu.</p>
 			<p>
 				Les marges de la page, communes à plusieurs composants :
 				<a href="./?path=/story/qa-responsive-poc-cas-particuliers-13-marges-de-page--story" target="_top">l’étape 13, « Marges de page »</a>.

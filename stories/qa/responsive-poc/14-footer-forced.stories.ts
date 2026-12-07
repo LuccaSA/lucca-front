@@ -53,9 +53,10 @@ const outputCode = `@layer responsive {
 				Le footer a des classes qui forcent la colonne, gardées pour ne rien casser. <code>narrowAtMediaMax</code> le met en colonne sous un palier, selon l’écran. Avec la mixin, la classe garde son
 				comportement en entier, même au-dessus de son palier : la zone n’intervient pas.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1024px, navigation dépliée et panneau ouvert, la zone ne fait qu’environ 340px, sous XXS, et le footer reste pourtant en ligne : l’écran n’est pas sous M. Sur un
-				écran de 1000px, il passe en colonne.
+				Sur un écran de <span class="pocValue mod-viewport">1024px</span>, navigation étendue et panneau ouvert, la zone ne fait qu’environ <span class="pocValue mod-zone">340px</span>, sous XXS, et
+				le footer reste pourtant en ligne : l’écran n’est pas sous M. Sur un écran de <span class="pocValue mod-viewport">1000px</span>, il passe en colonne.
 			</p>
 			<p>
 				Un contexte qui impose ses propres valeurs, la dialog :

@@ -51,9 +51,10 @@ class PocPageComponent {}
 				L’application change le comportement des segmented controls d’une page, depuis le style de cette page : un composant Angular avec l’encapsulation par défaut. La portée s’écrit
 				<code>$scope: ':host'</code>.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px, sous S), il passe à la verticale. Le segmented control est dans un composant enfant de la
-				page : il est quand même visé.
+				Sur un écran de <span class="pocValue mod-viewport">1440px</span>, navigation étendue et panneau ouvert (contenu d’environ <span class="pocValue mod-zone">750px</span>, sous S), il passe à la
+				verticale. Le segmented control est dans un composant enfant de la page : il est quand même visé.
 			</p>
 			<p>
 				Quand une classe impose déjà un état au composant :

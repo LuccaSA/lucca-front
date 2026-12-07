@@ -76,9 +76,11 @@ const outputCode = `@layer responsive {
 				Les marges horizontales de la page, 16px puis 32px à partir de S, sont communes aux containers, au footer, à l’en-tête et à la navigation horizontale : ils lisent tous la même variable,
 				<code>--commons-container-paddingInline</code>. Un seul appel, celui du container, la fait suivre la zone : tout reste aligné, quel que soit le palier choisi.
 			</p>
+			<h2 class="pocDoc-title">À observer</h2>
 			<p>
-				À observer : sur un écran de 1440px, navigation étendue et panneau ouvert (contenu d’environ 750px, sous S), le container et le footer passent ensemble à 16px. Navigation réduite et panneau
-				fermé, le contenu dépasse S : ils reprennent ensemble 32px. Sur un écran de 1024px, panneau ouvert (contenu d’environ 340px), le footer passe en plus en colonne.
+				Sur un écran de <span class="pocValue mod-viewport">1440px</span>, navigation étendue et panneau ouvert (contenu d’environ <span class="pocValue mod-zone">750px</span>, sous S), le container
+				et le footer passent ensemble à 16px. Navigation réduite et panneau fermé, le contenu dépasse S : ils reprennent ensemble 32px. Sur un écran de
+				<span class="pocValue mod-viewport">1024px</span>, panneau ouvert (contenu d’environ <span class="pocValue mod-zone">340px</span>), le footer passe en plus en colonne.
 			</p>
 			<p>
 				Le footer a aussi des classes qui forcent la colonne :

@@ -44,7 +44,11 @@ const sassCode = `// styles.scss — same call as in step 2
 				Le layout maison de <a href="./?path=/story/qa-responsive-poc-comprendre-3-hors-zone--story" target="_top">l’étape 3, « Hors zone »</a>, dont la colonne se déclare cette fois comme zone avec
 				l’utilitaire <code>pr-u-containerZone</code> : <code>container-name: zone</code> (le nom qu’interroge la mixin) et <code>container-type: inline-size</code>.
 			</p>
-			<p>À observer : la colonne fait 320px, sous le palier XXS (480px) : le segmented control passe à la verticale, alors que l’écran est large. Sans zone, à l’étape 3, il restait horizontal.</p>
+			<h2 class="pocDoc-title">À observer</h2>
+			<p>
+				La colonne fait <span class="pocValue mod-zone">320px</span>, sous le palier XXS (480px) : le segmented control passe à la verticale, alors que l’écran est large. Sans zone, à l’étape 3, il
+				restait horizontal.
+			</p>
 			<p>
 				Les zones en place, reste à ajuster le palier à la place réelle :
 				<a href="./?path=/story/qa-responsive-poc-régler-les-paliers-5-surcharger-un-palier--story" target="_top">l’étape 5, « Surcharger un palier »</a>.
