@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
 import { luBooleanAttribute } from '@lucca-front/ng/core';
 
+/**
+ * @deprecated since 22.2.0; use CardActionDirective on an `a`.
+ */
 @Component({
 	// eslint-disable-next-line @angular-eslint/component-selector
 	selector: 'a[luResourceCardAction]',
