@@ -218,7 +218,7 @@ Status: accepted · PR #5850
 
 **Context** — The Angular CDK resets the padding and the background of its drag preview in a CSS layer that overrides the components. The card background, set on its `::before`, also hid the backgrounds of the drag preview and placeholder.
 
-**Decision** — The CDK styles of Lucca Front restore the card padding on the drag preview, and make the card background transparent on the drag preview and on the placeholder, as for `resourceCard`.
+**Decision** — The CDK styles of Lucca Front restore the card padding on the drag preview, and make the card background transparent on the drag preview and on the placeholder, as for `resourceCard`. The drag preview stays in the wrapper list (`cdkDragPreviewContainer` defaults to `parent`), to keep the layout the wrapper gives to the cards, such as the grid.
 
 **Consequences** — The card padding is written a second time, in the CDK styles.
 

@@ -31,7 +31,9 @@ export class CardComponent {
 	/**
 	 * Only the `cdkDrag` of the card itself: a card nested in a draggable item has no handle
 	 */
-	protected readonly draggable = !!inject(CdkDrag, { optional: true, self: true });
+	readonly #drag = inject(CdkDrag, { optional: true, self: true });
+
+	protected readonly draggable = !!this.#drag;
 
 	/**
 	 * Heading level of the card title
@@ -54,4 +56,11 @@ export class CardComponent {
 	protected readonly sizeValue = computed(() => this.wrapperRef?.size() ?? this.size());
 
 	protected readonly handleSize = computed(() => (this.sizeValue() === 'S' ? 'XS' : 'S'));
+
+	constructor() {
+		// The drag preview stays in the wrapper list, to keep the layout the wrapper gives to its cards (grid). `cdkDragPreviewContainer` still overrides it
+		if (this.#drag && !this.#drag.previewContainer) {
+			this.#drag.previewContainer = 'parent';
+		}
+	}
 }

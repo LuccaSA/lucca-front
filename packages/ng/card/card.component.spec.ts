@@ -201,6 +201,12 @@ describe(CardComponent.name, () => {
 			expect(element.querySelector('lu-reorder-handle button')?.classList.contains('mod-XS')).toBe(true);
 		});
 
+		it('should keep the drag preview in the wrapper list, to keep its layout', () => {
+			// Assert
+			const drags = fixture.debugElement.queryAll(By.directive(CdkDrag)).map((debugElement) => debugElement.injector.get(CdkDrag));
+			expect(drags.map((drag) => drag.previewContainer)).toEqual(['parent', 'parent']);
+		});
+
 		it('should sort the cards in the wrapper list', () => {
 			// Assert
 			const dropList = fixture.debugElement.query(By.directive(CdkDropList)).injector.get(CdkDropList);

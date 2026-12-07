@@ -31,11 +31,14 @@
 	--components-card2-rowGap: var(--pr-t-spacings-50);
 }
 
+// The title is centered on the illustration: the handle too
 @mixin headingAlignedIllustration {
+	--components-card2-handle-marginBlockStart: calc((var(--pr-t-spacings-500) - var(--pr-t-spacings-400)) / 2);
 	--components-card2-heading-paddingBlockStart: calc((var(--pr-t-spacings-500) - var(--pr-t-font-heading-3-lineHeight)) / 2);
 }
 
 @mixin headingAlignedIllustrationS {
+	--components-card2-handle-marginBlockStart: calc((var(--pr-t-spacings-400) - var(--pr-t-spacings-300)) / 2);
 	--components-card2-heading-paddingBlockStart: calc((var(--pr-t-spacings-400) - var(--pr-t-font-heading-4-lineHeight)) / 2);
 }
 

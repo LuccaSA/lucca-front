@@ -28,7 +28,7 @@ interface CardBasicStory extends CardArgs {
 	wrapperSize: string;
 	wrapperAction: boolean;
 	dragAndDrop: boolean;
-	luReorder?: (event: ReorderEvent<string[]>) => void;
+	luReorder?: (event: ReorderEvent) => void;
 }
 
 const defaultCardArgs: CardArgs = { heading: 'Title', content: 'Card content', action: 'link', disabled: false };
@@ -181,7 +181,7 @@ export default {
 				? `
 	${content}`
 				: '';
-			const dragAttrs = draggable ? ` cdkDrag [luReorderItemLabel]="card"` : '';
+			const dragAttrs = draggable ? ` cdkDrag [luReorderItemLabel]="card.title"` : '';
 			return `<lu-card${cardInputs}${dragAttrs}${bubbleIconAttr}>${headerStartTemplate}
 	${actionTemplate}${contentTemplate}
 </lu-card>`;
@@ -189,7 +189,8 @@ export default {
 		const gridAttr = grid ? ' grid' : '';
 		// In columns, the cards wrap: the CDK sorts them on both axes
 		const dropListAttrs = draggable ? ` cdkDropList${grid ? ' cdkDropListOrientation="mixed"' : ''} luReorder (luReorder)="onReorder($event)"` : '';
-		const cardTitles = Array.from({ length: cards }, (_, index) => (index === 0 ? cardArgs.heading : `${defaultCardArgs.heading} ${index + 1}`));
+		// Tracked by id: the editable heading can repeat another title
+		const cardItems = Array.from({ length: cards }, (_, index) => ({ id: index, title: index === 0 ? cardArgs.heading : `${defaultCardArgs.heading} ${index + 1}` }));
 		const plainAttr = plain ? ' plain' : '';
 		// The defaults (level 3, size M) render like a wrapper without these inputs
 		const wrapperHeadingLevelAttr = wrapperHeadingLevel !== 3 ? ` headingLevel="${wrapperHeadingLevel}"` : '';
@@ -200,17 +201,17 @@ export default {
 			: '';
 		// Draggable cards are rendered from a list, so that moving one reorders it
 		const cardsTemplate = draggable
-			? `    @for (card of cardTitles; track card) {
-${getCardTemplate({ ...cardArgs, heading: '{{ card }}' }).replace(/^/gm, '        ')}
+			? `    @for (card of cardItems; track card.id) {
+${getCardTemplate({ ...cardArgs, heading: '{{ card.title }}' }).replace(/^/gm, '        ')}
     }`
 			: Array.from({ length: cards }, (_, index) => getCardTemplate(index === 0 ? cardArgs : defaultCardArgs))
 					.map((card) => card.replace(/^/gm, '    '))
 					.join('\n');
 		return {
 			props: {
-				cardTitles,
-				onReorder: (event: ReorderEvent<string[]>) => {
-					moveItemInArray(cardTitles, event.previousIndex, event.currentIndex);
+				cardItems,
+				onReorder: (event: ReorderEvent) => {
+					moveItemInArray(cardItems, event.previousIndex, event.currentIndex);
 					luReorder?.(event);
 				},
 			},
