@@ -111,7 +111,7 @@ class PocFilterBarStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/18. Barre de filtres',
+	title: 'QA/Responsive POC/Exemples/18. Barre de filtres',
 	component: PocFilterBarStory,
 	tags: ['!autodocs'],
 } as Meta;

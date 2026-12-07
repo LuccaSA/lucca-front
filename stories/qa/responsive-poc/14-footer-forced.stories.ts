@@ -59,7 +59,7 @@ const outputCode = `@layer responsive {
 			</p>
 			<p>
 				Un contexte qui impose ses propres valeurs, la dialog :
-				<a href="./?path=/story/qa-responsive-poc-15-footer-dans-une-dialog--story" target="_top">l’étape 15, « Footer dans une dialog »</a>.
+				<a href="./?path=/story/qa-responsive-poc-cas-particuliers-15-footer-dans-une-dialog--story" target="_top">l’étape 15, « Footer dans une dialog »</a>.
 			</p>
 
 			<h2 class="pocDoc-title">Angular</h2>
@@ -95,7 +95,7 @@ class PocFooterForcedStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/14. Footer : classes forcées',
+	title: 'QA/Responsive POC/Cas particuliers/14. Footer : classes forcées',
 	component: PocFooterForcedStory,
 	tags: ['!autodocs'],
 } as Meta;

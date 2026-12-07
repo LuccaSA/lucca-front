@@ -174,7 +174,7 @@ class PocApprobationInboxStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/19. Approbation inbox',
+	title: 'QA/Responsive POC/Exemples/19. Approbation inbox',
 	component: PocApprobationInboxStory,
 	tags: ['!autodocs'],
 	decorators: [applicationConfig({ providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] })],

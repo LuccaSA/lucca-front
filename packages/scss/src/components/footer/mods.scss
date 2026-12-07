@@ -23,12 +23,9 @@
 	--components-footer-isolation: isolate;
 }
 
+// deprecated: the margins follow --commons-container-paddingInline
 @mixin wide {
 	--components-footer-paddingInline: var(--pr-t-spacings-400);
-}
-
-@mixin notWide {
-	--components-footer-paddingInline: var(--pr-t-spacings-200);
 }
 
 @mixin withContainer {

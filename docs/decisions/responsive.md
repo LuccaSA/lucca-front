@@ -84,3 +84,19 @@ The name of a state tells what the component does (`vertical`, `narrow`, `compac
 - `$min` and `$max` without the name of the state for a component with a single state: the call doesn’t show which state it sets.
 - A rule written by the application after the call, with the exported state mixins: it asks the application to know the layer and the specificity to use.
 - A shared engine that generates the states and their complement from maps of declarations: shorter components, but too hard to read and maintain for the team.
+
+## 2026-12-04 — Layouts follow a zone named `main`
+
+Status: accepted
+
+**Context** — `lu-main-layout` and the approbation inbox decide their own layout (a row or a column, the list alone or beside the detail) from their whole width. The `zone` they declare is inside them, so it can’t measure them.
+
+**Decision** — `lu-app-layout` declares its main area as a zone named `main` when the application asks for it, with the `mainZone` input (the `mod-mainZone` class in HTML). The mixins of the layouts (`mainLayout`, `approbationInbox`) read this zone by its name by default, `$containerName` changes it. The other components keep following the nearest zone. Inside the approbation inbox, the header of the detail follows the nearest zone too, since it only depends on the width of its column.
+
+**Consequences** — The name `main` is a public contract, like `zone`. The main area is a cell of the grid of `lu-app-layout`: it gets its width from the grid and doesn’t collapse, and it measures the space left to the page beside the navigation. An application without `lu-app-layout` declares no `main` zone for now. `mod-wideM` of `lu-main-layout` only moves the default breakpoint, on the screen: with a container query, the application sets the breakpoint in its call, with `$scope` to target a page. A global call also aligns the layouts that have `mod-wideM`.
+
+**Rejected options** — Other ways for the layouts to follow the width:
+
+- The `zone` declared by `lu-main-layout`: it measures its content, not the layout itself.
+- `mod-wideM` in the mixin: the call already sets the breakpoint.
+- A utility to declare the `main` zone outside `lu-app-layout`: the zone belongs to `lu-app-layout`, a high-level component that must work on its own, without an application rebuilding part of it elsewhere.

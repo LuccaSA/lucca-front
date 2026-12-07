@@ -44,13 +44,13 @@ const outputCode = `@layer responsive {
 		<div class="pocDoc">
 			<p>
 				L’état s’applique au-dessus du palier au lieu d’en dessous : <code>$verticalMax</code> garde sa valeur par défaut (XXS), <code>$verticalInverted</code> la retourne. Sur un segmented control,
-				c’est surtout une démonstration ; le footer s’en sert pour ses marges larges (<a href="./?path=/story/qa-responsive-poc-13-footer-deux-états--story" target="_top">étape 13</a>).
+				c’est surtout une démonstration.
 			</p>
 			<p>
 				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert (contenu d’environ 750px), il passe à la verticale. Sur un écran de moins de 480px, il reste horizontal, alors que le
 				défaut calé sur l’écran le passerait à la verticale.
 			</p>
-			<p>Un seul palier ne suffit pas : <a href="./?path=/story/qa-responsive-poc-7-utiliser-une-plage--story" target="_top">l’étape 7, « Utiliser une plage »</a>.</p>
+			<p>Un seul palier ne suffit pas : <a href="./?path=/story/qa-responsive-poc-régler-les-paliers-7-utiliser-une-plage--story" target="_top">l’étape 7, « Utiliser une plage »</a>.</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>
@@ -74,7 +74,7 @@ class PocInvertedStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/6. Inverser le palier',
+	title: 'QA/Responsive POC/Régler les paliers/6. Inverser le palier',
 	component: PocInvertedStory,
 	tags: ['!autodocs'],
 } as Meta;

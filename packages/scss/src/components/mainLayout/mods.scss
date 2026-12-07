@@ -61,3 +61,12 @@
 	--components-mainLayout-sidebar-containerType: inline-size;
 	--components-mainLayout-sidebar-inlineSizeWide: 20rem;
 }
+
+// Vertical margins of the blocks, from XS: a page spacing, set by the responsive mixin of the container when the application calls it
+@mixin spacedBlocks {
+	--components-mainLayout-content-inside-block-firstLastOfType-marginBlock: var(--pr-t-spacings-300);
+}
+
+@mixin notSpacedBlocks {
+	--components-mainLayout-content-inside-block-firstLastOfType-marginBlock: var(--pr-t-spacings-200);
+}

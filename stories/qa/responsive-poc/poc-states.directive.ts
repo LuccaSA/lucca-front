@@ -66,7 +66,9 @@ export class PocStatesDirective {
 			}
 			const wide = parseFloat(style.getPropertyValue('--pr-t-spacings-400')) * rootFontSize;
 			if (parseFloat(style.paddingInlineStart) === wide) {
-				states.push(`wide (${this.#origin(component, '--components-footer-paddingInline')})`);
+				// The margins of the page: on the screen by default (root variables), on the zone when the application calls the mixin of the container
+				const origin = this.#origin(component, '--commons-container-paddingInline');
+				states.push(`wide (${origin === 'palier' ? '@media' : origin})`);
 			}
 		}
 

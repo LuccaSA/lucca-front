@@ -2,10 +2,12 @@
 
 @mixin vars {
 	@include defaults.notNarrow;
-	@include defaults.notWide;
 
 	--components-footer-position: static;
 	--components-footer-paddingBlock: var(--pr-t-spacings-150);
+
+	// Page spacing, like the containers: follows the zone when the application calls the responsive mixin of the container
+	--components-footer-paddingInline: var(--commons-container-paddingInline);
 	--components-footer-boxShadow: var(--pr-t-elevation-shadow-overflow);
 	--components-footer-overflow: visible;
 	--components-footer-backgroundColor: var(--pr-t-elevation-surface-raised);

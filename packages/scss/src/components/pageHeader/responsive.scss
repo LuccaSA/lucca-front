@@ -3,25 +3,10 @@
 @use 'mods';
 
 $narrowMaxDefault: 'XS';
-$wideMinDefault: 'S';
 
-@mixin responsive(
-	$at: 'container',
-	$containerName: 'zone',
-	$narrowMin: null,
-	$narrowMax: null,
-	$narrowInverted: false,
-	$wideMin: null,
-	$wideMax: null,
-	$wideInverted: false,
-	$scope: null
-) {
+@mixin responsive($at: 'container', $containerName: 'zone', $narrowMin: null, $narrowMax: null, $narrowInverted: false, $scope: null) {
 	@if not $narrowMin and not $narrowMax {
 		$narrowMax: $narrowMaxDefault;
-	}
-
-	@if not $wideMin and not $wideMax {
-		$wideMin: $wideMinDefault;
 	}
 
 	$selector: '.pageHeader';
@@ -47,8 +32,6 @@ $wideMinDefault: 'S';
 			#{$selector} {
 				@if $at == none {
 					@include mods.notNarrow;
-
-					@include mods.notWide;
 				} @else {
 					@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
 						@include mods.narrow;
@@ -56,14 +39,6 @@ $wideMinDefault: 'S';
 
 					@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
 						@include mods.notNarrow;
-					}
-
-					@include media.query(($wideMin, $wideMax), $inverted: $wideInverted, $at: $at, $name: $name) {
-						@include mods.wide;
-					}
-
-					@include media.query(($wideMin, $wideMax), $inverted: not $wideInverted, $at: $at, $name: $name) {
-						@include mods.notWide;
 					}
 				}
 			}

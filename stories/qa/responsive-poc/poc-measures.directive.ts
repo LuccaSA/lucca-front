@@ -11,6 +11,7 @@ const BREAKPOINTS: Record<string, number> = { XXXS: 320, XXS: 480, XS: 640, S: 8
  * Displays only the measures relevant to the story, declared by attributes of the host:
  * - `data-poc-zone`: width of each zone queried by a demonstrated component (its nearest ancestor with the container name `zone`);
  * - `data-poc-viewport`: width of the viewport, between the example and its documentation.
+ * - `data-poc-tags-above`: a selector, for an element at the bottom of a zone (a footer) that the labels of the zone stay above.
  * An absent attribute displays nothing. Its value lists the breakpoints to draw (`"XXS S"`), or none for the width only:
  * a vertical line in each zone, from the start of its content box (container queries), or in the viewport (media queries).
  * The component switches when the edge of the zone, or of the viewport, crosses the line.
@@ -29,6 +30,8 @@ export class PocMeasuresDirective {
 
 			const lines: HTMLElement[] = [];
 			const zoneBreakpoints = this.#breakpoints('pocZone');
+			const tagsAbove = this.#host.dataset['pocTagsAbove'];
+			const observed: HTMLElement[] = [];
 			const viewportBreakpoints = this.#breakpoints('pocViewport');
 
 			// Every line is drawn over the host, positioned by `layouts`: a zone can be in an element that clips its overflow
@@ -65,8 +68,17 @@ export class PocMeasuresDirective {
 					zoneLines.style.blockSize = `${zoneBox.height}px`;
 					zoneLines.style.insetInlineStart = `${contentStart - hostBox.left}px`;
 					zoneLines.style.inlineSize = `${window.innerWidth - contentStart}px`;
+					// The labels of the zone go above the element at its bottom
+					const below = tagsAbove ? zone.querySelector<HTMLElement>(tagsAbove) : null;
+					const offset = below ? `${Math.max(0, zoneBox.bottom - below.getBoundingClientRect().top)}px` : '';
+					zone.style.setProperty('--pocMeasures-tagsOffset', offset);
+					zoneLines.style.setProperty('--pocMeasures-tagsOffset', offset);
 				});
 				tags.push({ element: zone, tag, label: () => `zone ${Math.round(zone.getBoundingClientRect().width)}px` });
+				const below = tagsAbove ? zone.querySelector<HTMLElement>(tagsAbove) : null;
+				if (below) {
+					observed.push(below);
+				}
 			});
 
 			const update = () => {
@@ -85,7 +97,7 @@ export class PocMeasuresDirective {
 			};
 			const observer = new ResizeObserver(update);
 			// The host too: its height moves the viewport width, where the viewport lines end
-			[this.#host, ...tags.map(({ element }) => element)].forEach((element) => observer.observe(element));
+			[this.#host, ...tags.map(({ element }) => element), ...observed].forEach((element) => observer.observe(element));
 			window.addEventListener('resize', update);
 			update();
 

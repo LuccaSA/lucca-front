@@ -47,7 +47,7 @@ const outputCode = `/* the mixin, in @layer responsive */
 			<p>À observer : navigation et panneau fermés, la zone dépasse largement XXS, et il reste vertical.</p>
 			<p>
 				Un dernier cas de zone, à part : la sidebar de lu-main-layout, qui demande une précaution :
-				<a href="./?path=/story/qa-responsive-poc-12-zone-dans-la-sidebar--story" target="_top">l’étape 12, « Zone dans la sidebar »</a>.
+				<a href="./?path=/story/qa-responsive-poc-cas-particuliers-12-zone-dans-la-sidebar--story" target="_top">l’étape 12, « Zone dans la sidebar »</a>.
 			</p>
 
 			<h2 class="pocDoc-title">Angular</h2>
@@ -81,7 +81,7 @@ class PocForcedStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/11. Forcer un état avec une classe',
+	title: 'QA/Responsive POC/Cas particuliers/11. Forcer un état avec une classe',
 	component: PocForcedStory,
 	tags: ['!autodocs'],
 } as Meta;

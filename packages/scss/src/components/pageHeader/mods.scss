@@ -35,16 +35,14 @@
 	--components-pageHeader-padding: var(--pr-t-spacings-300) 0;
 }
 
+// deprecated: the margins follow --commons-container-paddingInline
 @mixin wide {
 	--components-pageHeader-padding: var(--pr-t-spacings-300) var(--pr-t-spacings-400);
 }
 
-@mixin notWide {
-	--components-pageHeader-padding: var(--pr-t-spacings-300) var(--pr-t-spacings-200);
-}
-
 @mixin narrow {
-	--components-pageHeader-content-actions-button-flex: 1;
+	// POC — not meant to be merged with the responsive PR (fix to bring from master): from the width of their text, so that the actions wrap instead of their text
+	--components-pageHeader-content-actions-button-flex: 1 1 auto;
 	--components-pageHeader-content-actions-search-flexBasis: 100%;
 }
 

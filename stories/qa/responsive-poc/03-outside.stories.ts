@@ -40,8 +40,9 @@ const sassCode = `// styles.scss — same call as in step 2
 
 		<div class="pocDoc">
 			<p>
-				L’application a basculé le segmented control en &#64;container (<a href="./?path=/story/qa-responsive-poc-2-basculer-en-container--story" target="_top">étape 2</a>), mais celui-ci n’est dans
-				aucune zone : il est dans un layout maison, sans lu-main-layout. Il se comporte de la même façon dans un overlay ou dans une page qui n’utilise pas le layout : sans zone, il suit l’écran.
+				L’application a basculé le segmented control en &#64;container (<a href="./?path=/story/qa-responsive-poc-comprendre-2-basculer-en-container--story" target="_top">étape 2</a>), mais celui-ci
+				n’est dans aucune zone : il est dans un layout maison, sans lu-main-layout. Il se comporte de la même façon dans un overlay ou dans une page qui n’utilise pas le layout : sans zone, il suit
+				l’écran.
 			</p>
 			<p>
 				À observer : la colonne fait 320px, sous le palier XXS (480px), mais le segmented control reste horizontal et se tasse. Il suit l’écran, comme avant la bascule. Dans une zone de même largeur,
@@ -49,7 +50,7 @@ const sassCode = `// styles.scss — same call as in step 2
 			</p>
 			<p>
 				Pour qu’il suive sa colonne, celle-ci doit se déclarer comme zone :
-				<a href="./?path=/story/qa-responsive-poc-4-poser-sa-propre-zone--story" target="_top">l’étape 4, « Poser sa propre zone »</a>.
+				<a href="./?path=/story/qa-responsive-poc-comprendre-4-poser-sa-propre-zone--story" target="_top">l’étape 4, « Poser sa propre zone »</a>.
 			</p>
 
 			<h2 class="pocDoc-title">Layout</h2>
@@ -58,7 +59,9 @@ const sassCode = `// styles.scss — same call as in step 2
 
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>
-			<p>Rien de propre à ce cas : c’est le même appel qu’à <a href="./?path=/story/qa-responsive-poc-2-basculer-en-container--story" target="_top">l’étape 2</a>, pour toute l’application.</p>
+			<p>
+				Rien de propre à ce cas : c’est le même appel qu’à <a href="./?path=/story/qa-responsive-poc-comprendre-2-basculer-en-container--story" target="_top">l’étape 2</a>, pour toute l’application.
+			</p>
 
 			<details class="pocDoc-details">
 				<summary class="pocDoc-title">Mécanisme</summary>
@@ -77,7 +80,7 @@ class PocOutsideStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/3. Hors zone',
+	title: 'QA/Responsive POC/Comprendre/3. Hors zone',
 	component: PocOutsideStory,
 	tags: ['!autodocs'],
 } as Meta;

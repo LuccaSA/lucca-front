@@ -45,11 +45,6 @@
 	@layer components {
 		@include vars;
 
-		// POC — not meant to be merged as is (fix to bring from master): the block stretches, so that the empty illustration is centered
-		.mainLayout-content-inside-block:has(> &) {
-			@include mainLayoutContentInsideBlock;
-		}
-
 		&:not(.mod-insideDialog) {
 			@include media.max(responsive.$listAloneMaxDefault) {
 				@include detailListAlone;
@@ -62,6 +57,12 @@
 	}
 
 	@layer mods {
+		// POC — not meant to be merged as is (fix to bring from master): the block stretches, so that the empty illustration is centered.
+		// A context, in mods: above the margins of the blocks set by the responsive mixin of the container
+		.mainLayout-content-inside-block:has(> &) {
+			@include mainLayoutContentInsideBlock;
+		}
+
 		&:has(.approbationInbox-detail-header-main-infos-description:empty),
 		&:not(:has(.approbationInbox-detail-header-main-infos-description)) {
 			@include noDescription;

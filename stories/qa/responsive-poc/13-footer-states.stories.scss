@@ -1,4 +1,6 @@
 @use '@lucca-front/scss/src/components/footer/exports' as footer;
+@use '@lucca-front/scss/src/components/container/exports' as container;
 
 // What an application writes, scoped to this story
 @include footer.responsive('container', $scope: '.pocFooterStatesStory');
+@include container.responsive('container', $scope: '.pocFooterStatesStory');

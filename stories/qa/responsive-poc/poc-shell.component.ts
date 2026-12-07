@@ -23,7 +23,7 @@ import { MainLayoutComponent } from '@lucca-front/ng/main-layout';
  * rail (48px) | solution navigation (240px, 40px or none) + lu-main-layout | resizable push panel (Ask Lucca).
  * Only lu-main-layout is a real Lucca Front component: the rail, the navigation and the panel are simulated.
  *
- * Slots are passed through to lu-main-layout: `[mainLayoutSidebar]` and default (content).
+ * Slots are passed through to lu-main-layout: `[mainLayoutSidebar]`, `[mainLayoutHeader]`, default (content) and `[mainLayoutFooter]`.
  * The panel holds no Lucca Front component: it only takes width from the content.
  */
 @Component({
@@ -59,7 +59,9 @@ import { MainLayoutComponent } from '@lucca-front/ng/main-layout';
 				<div class="pocShell-appMain" [class.is-zone]="mainZone()">
 					<lu-main-layout class="pocShell-content" [contentZone]="contentZone()" [sidebarZone]="sidebarZone()" [responsive]="responsive()">
 						<ng-content select="[mainLayoutSidebar]" ngProjectAs="[mainLayoutSidebar]" />
+						<ng-content select="[mainLayoutHeader]" ngProjectAs="[mainLayoutHeader]" />
 						<ng-content />
+						<ng-content select="[mainLayoutFooter]" ngProjectAs="[mainLayoutFooter]" />
 					</lu-main-layout>
 				</div>
 			</div>
@@ -118,8 +120,9 @@ export class PocShellComponent {
 	// State on load only: the navigation and the panel can then be opened from the interface
 	readonly navClosed = input(false, { transform: booleanAttribute });
 	readonly panelClosed = input(false, { transform: booleanAttribute });
+	readonly navStartsCollapsed = input(false, { transform: booleanAttribute });
 	readonly navShown = linkedSignal(() => !this.navClosed());
-	readonly navCollapsed = signal(false);
+	readonly navCollapsed = linkedSignal(() => this.navStartsCollapsed());
 	// Expanded, the navigation would leave less than pageMin to the page, even with the panel at its minimum: it stays collapsed
 	// Even with the navigation collapsed and the panel at its minimum, the page would have less than pageMin: the panel leaves.
 	// Its open state is kept, and it comes back when the room does. What it becomes instead (overlay, full screen…) is still to be designed.

@@ -41,13 +41,13 @@ const sassCode = `// styles.scss — same call as in step 2
 
 		<div class="pocDoc">
 			<p>
-				Le layout maison de <a href="./?path=/story/qa-responsive-poc-3-hors-zone--story" target="_top">l’étape 3, « Hors zone »</a>, dont la colonne se déclare cette fois comme zone avec l’utilitaire
-				<code>pr-u-containerZone</code> : <code>container-name: zone</code> (le nom qu’interroge la mixin) et <code>container-type: inline-size</code>.
+				Le layout maison de <a href="./?path=/story/qa-responsive-poc-comprendre-3-hors-zone--story" target="_top">l’étape 3, « Hors zone »</a>, dont la colonne se déclare cette fois comme zone avec
+				l’utilitaire <code>pr-u-containerZone</code> : <code>container-name: zone</code> (le nom qu’interroge la mixin) et <code>container-type: inline-size</code>.
 			</p>
 			<p>À observer : la colonne fait 320px, sous le palier XXS (480px) : le segmented control passe à la verticale, alors que l’écran est large. Sans zone, à l’étape 3, il restait horizontal.</p>
 			<p>
 				Les zones en place, reste à ajuster le palier à la place réelle :
-				<a href="./?path=/story/qa-responsive-poc-5-surcharger-un-palier--story" target="_top">l’étape 5, « Surcharger un palier »</a>.
+				<a href="./?path=/story/qa-responsive-poc-régler-les-paliers-5-surcharger-un-palier--story" target="_top">l’étape 5, « Surcharger un palier »</a>.
 			</p>
 
 			<h2 class="pocDoc-title">Layout</h2>
@@ -79,7 +79,7 @@ class PocCustomZoneStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/4. Poser sa propre zone',
+	title: 'QA/Responsive POC/Comprendre/4. Poser sa propre zone',
 	component: PocCustomZoneStory,
 	tags: ['!autodocs'],
 } as Meta;

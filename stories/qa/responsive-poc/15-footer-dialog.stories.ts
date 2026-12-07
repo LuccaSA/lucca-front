@@ -14,10 +14,10 @@ const sassCode = `// styles.scss
 @include footer.responsive('media', $scope: '.myApp');`;
 
 const outputCode = `/* the call, in @layer responsive */
-@media (min-width: 50em) {
-	:where(.myApp) .footer { --components-footer-paddingInline: var(--pr-t-spacings-400); }
+@media not (min-width: 30em) {
+	:where(.myApp) .footer:not([class*=mod-narrow]) { --components-footer-direction: column; … }
 }
-/* the context of the dialog, in @layer mods: above responsive → wins */
+/* the context of the dialog, in @layer mods: its margins, whatever the width */
 .dialog .footer { --components-footer-paddingInline: var(--pr-t-spacings-300); }`;
 
 // POC — not meant to be merged as is.
@@ -28,7 +28,7 @@ const outputCode = `/* the call, in @layer responsive */
 	imports: [PocShellComponent, FooterComponent, ButtonComponent, IconComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [PocMeasuresDirective],
-	host: { class: 'pocFooterDialogStory', 'data-poc-viewport': '' },
+	host: { class: 'pocFooterDialogStory', 'data-poc-viewport': 'XXS' },
 	template: `
 		<div class="pocFooterDialogStory-app">
 			<poc-shell navClosed panelClosed />
@@ -58,13 +58,13 @@ const outputCode = `/* the call, in @layer responsive */
 		<div class="pocDoc">
 			<p>
 				Une dialog s’ouvre en overlay, au-dessus de tout, hors de toute zone. Un appel en &#64;container ne l’atteint donc pas, sauf si elle est elle-même déclarée comme zone (<a
-					href="./?path=/story/qa-responsive-poc-17-zone-dans-une-dialog--story"
+					href="./?path=/story/qa-responsive-poc-cas-particuliers-17-zone-dans-une-dialog--story"
 					target="_top"
 					>l’étape 17</a
-				>). Elle n’est concernée que par un appel qui la vise : en &#64;media, ou avec une portée assez large pour contenir les overlays, comme une classe sur la racine de l’application. Même là, elle
-				garde ses propres marges : la mixin ne prend jamais le pas sur un contexte.
+				>). Elle n’est concernée que par un appel qui la vise : en &#64;media, ou avec une portée assez large pour contenir les overlays, comme une classe sur la racine de l’application. Ses marges
+				restent celles de la dialog : la mixin ne les touche pas.
 			</p>
-			<p>À observer : à partir de S (800px d’écran), l’appel poserait les marges larges (32px), et le footer de la dialog garde pourtant ses marges de 24px.</p>
+			<p>À observer : sous XXS (480px d’écran), le footer de la dialog passe en colonne. Ses marges restent de 24px à toutes les largeurs.</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>
@@ -73,7 +73,10 @@ const outputCode = `/* the call, in @layer responsive */
 				<summary class="pocDoc-title">Mécanisme</summary>
 				<pre class="pocDoc-code">{{ outputCode }}</pre>
 				<ul>
-					<li>Le contexte de la dialog est dans <code>mods</code>, au-dessus de la couche des appels : il l’emporte quelle que soit la portée de l’appel et l’ordre des feuilles de style.</li>
+					<li>
+						Les marges du footer ne sont pas dans la mixin. Celles de la dialog sont un contexte, dans <code>mods</code> : elles l’emportent sur les marges par défaut, quelle que soit la largeur de
+						l’écran.
+					</li>
 				</ul>
 			</details>
 		</div>
@@ -85,7 +88,7 @@ class PocFooterDialogStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/15. Footer dans une dialog',
+	title: 'QA/Responsive POC/Cas particuliers/15. Footer dans une dialog',
 	component: PocFooterDialogStory,
 	tags: ['!autodocs'],
 } as Meta;

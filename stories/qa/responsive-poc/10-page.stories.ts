@@ -57,7 +57,7 @@ class PocPageComponent {}
 			</p>
 			<p>
 				Quand une classe impose déjà un état au composant :
-				<a href="./?path=/story/qa-responsive-poc-11-forcer-un-état-avec-une-classe--story" target="_top">l’étape 11, « Forcer un état avec une classe »</a>.
+				<a href="./?path=/story/qa-responsive-poc-cas-particuliers-11-forcer-un-état-avec-une-classe--story" target="_top">l’étape 11, « Forcer un état avec une classe »</a>.
 			</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
@@ -90,7 +90,7 @@ class PocPageStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/10. Appeler depuis une page',
+	title: 'QA/Responsive POC/Cas particuliers/10. Appeler depuis une page',
 	component: PocPageStory,
 	tags: ['!autodocs'],
 } as Meta;

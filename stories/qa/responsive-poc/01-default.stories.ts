@@ -59,7 +59,7 @@ const mechanismCode = `// segmentedControl/index.scss — loaded by lu-segmented
 				À observer : ouvrir la navigation ou le panneau change la largeur du contenu, mais pas le segmented control, qui suit l’écran. Sur un écran de 1024px, navigation dépliée et panneau ouvert, le
 				contenu ne fait plus qu’environ 340px : le segmented control reste horizontal et se tasse, comme sur un grand écran.
 			</p>
-			<p>Pour qu’il suive la largeur du contenu : <a href="./?path=/story/qa-responsive-poc-2-basculer-en-container--story" target="_top">l’étape 2, « Basculer en &#64;container »</a>.</p>
+			<p>Pour qu’il suive la largeur du contenu : <a href="./?path=/story/qa-responsive-poc-comprendre-2-basculer-en-container--story" target="_top">l’étape 2, « Basculer en &#64;container »</a>.</p>
 
 			<h2 class="pocDoc-title">Layout</h2>
 			<pre class="pocDoc-code">{{ layoutCode }}</pre>
@@ -91,7 +91,7 @@ class PocDefaultStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/1. Sans changement',
+	title: 'QA/Responsive POC/Comprendre/1. Sans changement',
 	component: PocDefaultStory,
 	tags: ['!autodocs'],
 } as Meta;

@@ -79,7 +79,7 @@ class PocSectionBandsStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/16. Section : trois bandes',
+	title: 'QA/Responsive POC/Cas particuliers/16. Section : trois bandes',
 	component: PocSectionBandsStory,
 	tags: ['!autodocs'],
 } as Meta;

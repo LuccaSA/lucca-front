@@ -2,7 +2,9 @@
 
 @mixin vars {
 	@include defaults.notNarrow;
-	@include defaults.notWide;
+
+	// Page spacing, like the containers: follows the zone when the application calls the responsive mixin of the container
+	--components-pageHeader-padding: var(--pr-t-spacings-300) var(--commons-container-paddingInline);
 
 	--components-pageHeader-description-max-width: 50rem;
 }

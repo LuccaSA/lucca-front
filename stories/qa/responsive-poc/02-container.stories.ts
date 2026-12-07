@@ -55,14 +55,14 @@ const outputCode = `@layer responsive {
 
 		<div class="pocDoc">
 			<p>
-				Correctif de <a href="./?path=/story/qa-responsive-poc-1-sans-changement--story" target="_top">l’étape 1, « Sans changement »</a> : l’application fait passer le segmented control en
+				Correctif de <a href="./?path=/story/qa-responsive-poc-comprendre-1-sans-changement--story" target="_top">l’étape 1, « Sans changement »</a> : l’application fait passer le segmented control en
 				&#64;container : il suit la largeur de sa zone, ici le contenu de lu-main-layout, avec le même palier qu’avant (vertical sous XXS), appliqué à la zone au lieu de l’écran.
 			</p>
 			<p>
 				À observer : sur un écran de 1024px, navigation dépliée et panneau ouvert (contenu d’environ 340px), il passe à la verticale. Replier la navigation ou fermer le panneau élargit le contenu, et
 				il repasse à l’horizontale dès que le contenu dépasse 480px.
 			</p>
-			<p>Et s’il n’est dans aucune zone ? <a href="./?path=/story/qa-responsive-poc-3-hors-zone--story" target="_top">L’étape 3, « Hors zone »</a>.</p>
+			<p>Et s’il n’est dans aucune zone ? <a href="./?path=/story/qa-responsive-poc-comprendre-3-hors-zone--story" target="_top">L’étape 3, « Hors zone »</a>.</p>
 
 			<h2 class="pocDoc-title">Layout</h2>
 			<pre class="pocDoc-code">{{ layoutCode }}</pre>
@@ -87,10 +87,10 @@ const outputCode = `@layer responsive {
 					<li>
 						L’état est complet : au-dessus du palier, la mixin remet les valeurs de base du composant, pour que le défaut calé sur l’écran ne passe jamais à travers. Ici, il ne retombe jamais sur le
 						défaut (la zone n’est jamais plus large que l’écran), mais il devient utile dès qu’on inverse le palier (<a
-							href="./?path=/story/qa-responsive-poc-6-inverser-le-palier--story"
+							href="./?path=/story/qa-responsive-poc-régler-les-paliers-6-inverser-le-palier--story"
 							target="_top"
 							>étape 6</a
-						>) ou qu’on annule le responsive (<a href="./?path=/story/qa-responsive-poc-8-annuler-le-responsive--story" target="_top">étape 8</a>).
+						>) ou qu’on annule le responsive (<a href="./?path=/story/qa-responsive-poc-régler-les-paliers-8-annuler-le-responsive--story" target="_top">étape 8</a>).
 					</li>
 				</ul>
 			</details>
@@ -104,7 +104,7 @@ class PocContainerStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/2. Basculer en @container',
+	title: 'QA/Responsive POC/Comprendre/2. Basculer en @container',
 	component: PocContainerStory,
 	tags: ['!autodocs'],
 } as Meta;

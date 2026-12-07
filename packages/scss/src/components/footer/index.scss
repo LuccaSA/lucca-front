@@ -14,10 +14,6 @@
 				@include narrow;
 			}
 		}
-
-		@include media.min(responsive.$wideMinDefault) {
-			@include wide;
-		}
 	}
 
 	@layer mods {

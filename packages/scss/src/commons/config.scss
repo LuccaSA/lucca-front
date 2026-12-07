@@ -16,7 +16,7 @@ $fontFamily: 'SourceSans' !default;
 
 $fontPath: '//cdn.lucca.fr/transverse/fonts' !default;
 
-$fontPathBrand: 'http://127.0.0.1:8765' !default;
+$fontPathBrand: $fontPath !default;
 
 $fontUnicodeRangeFolder: 'unicode-range' !default;
 

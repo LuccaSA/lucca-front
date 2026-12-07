@@ -49,7 +49,9 @@ const outputCode = `@layer responsive {
 				À observer : sur un écran de 1440px, navigation dépliée et panneau ouvert, le contenu fait environ 750px. Sous S, le segmented control passe à la verticale, là où le palier par défaut le
 				laisserait horizontal. En repliant la navigation et en fermant le panneau, il repasse à l’horizontale.
 			</p>
-			<p>Le palier peut aussi jouer dans l’autre sens : <a href="./?path=/story/qa-responsive-poc-6-inverser-le-palier--story" target="_top">l’étape 6, « Inverser le palier »</a>.</p>
+			<p>
+				Le palier peut aussi jouer dans l’autre sens : <a href="./?path=/story/qa-responsive-poc-régler-les-paliers-6-inverser-le-palier--story" target="_top">l’étape 6, « Inverser le palier »</a>.
+			</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>
@@ -70,7 +72,7 @@ class PocBreakpointStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/5. Surcharger un palier',
+	title: 'QA/Responsive POC/Régler les paliers/5. Surcharger un palier',
 	component: PocBreakpointStory,
 	tags: ['!autodocs'],
 } as Meta;

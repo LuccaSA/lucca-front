@@ -2,4 +2,4 @@
 @forward 'mods';
 @forward 'states';
 @forward 'component';
-@forward 'responsive' hide $narrowMaxDefault, $wideMinDefault;
+@forward 'responsive' hide $narrowMaxDefault;

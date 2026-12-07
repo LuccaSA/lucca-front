@@ -208,7 +208,7 @@
 
 .pocMeasures-zoneTag {
 	background-color: var(--palettes-product-700);
-	inset-block-end: var(--pr-t-spacings-100);
+	inset-block-end: calc(var(--pocMeasures-tagsOffset, 0px) + var(--pr-t-spacings-100));
 	inset-inline-end: var(--pr-t-spacings-100);
 	position: absolute;
 }
@@ -233,7 +233,7 @@
 	--pocMeasures-line-color: var(--palettes-product-700);
 
 	// One row above the zone width (same font, so 1lh is its height), so that they never overlap
-	--pocMeasures-lineLabel-insetBlockEnd: calc(var(--pr-t-spacings-100) + 1lh + var(--pr-t-spacings-50));
+	--pocMeasures-lineLabel-insetBlockEnd: calc(var(--pocMeasures-tagsOffset, 0px) + 1lh + var(--pr-t-spacings-150));
 }
 
 // Holds the lines, positioned by the directive

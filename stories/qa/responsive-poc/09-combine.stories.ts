@@ -62,7 +62,8 @@ const outputCode = `/* in @layer responsive */
 				de filtres, dans la même zone, reste horizontal : il ne passe à la verticale que forcé (<code>vertical</code>).
 			</p>
 			<p>
-				Pour cibler une page entière, depuis son propre style : <a href="./?path=/story/qa-responsive-poc-10-appeler-depuis-une-page--story" target="_top">l’étape 10, « Appeler depuis une page »</a>.
+				Pour cibler une page entière, depuis son propre style :
+				<a href="./?path=/story/qa-responsive-poc-cas-particuliers-10-appeler-depuis-une-page--story" target="_top">l’étape 10, « Appeler depuis une page »</a>.
 			</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
@@ -84,7 +85,7 @@ const outputCode = `/* in @layer responsive */
 					<li>
 						Les contextes (segmented control dans une barre de filtres) sont dans <code>mods</code>, au-dessus de la couche des appels : ils restent plus forts que n’importe quel appel, ciblé ou non,
 						quelle que soit sa portée. Ce contexte n’annule que le passage automatique à la verticale : un segmented control forcé (<code>mod-vertical</code>) le reste.
-						<a href="./?path=/story/qa-responsive-poc-15-footer-dans-une-dialog--story" target="_top">L’étape 15</a> le montre avec un footer dans une dialog.
+						<a href="./?path=/story/qa-responsive-poc-cas-particuliers-15-footer-dans-une-dialog--story" target="_top">L’étape 15</a> le montre avec un footer dans une dialog.
 					</li>
 				</ul>
 			</details>
@@ -97,7 +98,7 @@ class PocCombineStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/9. Combiner global et ciblé',
+	title: 'QA/Responsive POC/Régler les paliers/9. Combiner global et ciblé',
 	component: PocCombineStory,
 	tags: ['!autodocs'],
 } as Meta;

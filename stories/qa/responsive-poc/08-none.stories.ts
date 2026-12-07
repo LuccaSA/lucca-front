@@ -42,7 +42,7 @@ const outputCode = `@layer responsive {
 			<p>À observer : sur un écran de moins de 480px, il reste horizontal, là où le défaut le passerait à la verticale.</p>
 			<p>
 				Ces réglages valent pour toute l’application ; pour un endroit précis :
-				<a href="./?path=/story/qa-responsive-poc-9-combiner-global-et-ciblé--story" target="_top">l’étape 9, « Combiner global et ciblé »</a>.
+				<a href="./?path=/story/qa-responsive-poc-régler-les-paliers-9-combiner-global-et-ciblé--story" target="_top">l’étape 9, « Combiner global et ciblé »</a>.
 			</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
@@ -57,7 +57,7 @@ const outputCode = `@layer responsive {
 					<li><code>mod-vertical</code> et les contextes (barre de filtres) sont dans <code>mods</code>, au-dessus de l’appel : ils gardent la priorité.</li>
 					<li>
 						Ici, tous les segmented controls de l’application perdent leur comportement de largeur. Pour un seul composant, on ajoute une portée :
-						<a href="./?path=/story/qa-responsive-poc-9-combiner-global-et-ciblé--story" target="_top">étape 9</a>.
+						<a href="./?path=/story/qa-responsive-poc-régler-les-paliers-9-combiner-global-et-ciblé--story" target="_top">étape 9</a>.
 					</li>
 				</ul>
 			</details>
@@ -70,7 +70,7 @@ class PocNoneStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/8. Annuler le responsive',
+	title: 'QA/Responsive POC/Régler les paliers/8. Annuler le responsive',
 	component: PocNoneStory,
 	tags: ['!autodocs'],
 } as Meta;

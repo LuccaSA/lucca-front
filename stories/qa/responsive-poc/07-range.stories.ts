@@ -50,7 +50,7 @@ const outputCode = `@layer responsive {
 				sous XS), il repasse à l’horizontale, et sur un écran de 1024px (contenu d’environ 340px) aussi : la plage remplace le palier XXS. En repliant la navigation et en fermant le panneau, le
 				contenu dépasse S : il repasse aussi à l’horizontale.
 			</p>
-			<p>À l’extrême, ne plus varier du tout : <a href="./?path=/story/qa-responsive-poc-8-annuler-le-responsive--story" target="_top">l’étape 8, « Annuler le responsive »</a>.</p>
+			<p>À l’extrême, ne plus varier du tout : <a href="./?path=/story/qa-responsive-poc-régler-les-paliers-8-annuler-le-responsive--story" target="_top">l’étape 8, « Annuler le responsive »</a>.</p>
 
 			<h2 class="pocDoc-title">Sass</h2>
 			<pre class="pocDoc-code">{{ sassCode }}</pre>
@@ -64,7 +64,7 @@ const outputCode = `@layer responsive {
 						Comme pour un palier, l’état est complet : l’état d’un côté, le retour à la base de l’autre. Dans la plage, deux requêtes imbriquées ; hors de la plage, une seule requête avec
 						<code>or</code>.
 					</li>
-					<li>Le footer accepte aussi une plage pour chacun de ses états : <code>$narrowMin</code> et <code>$narrowMax</code>, <code>$wideMin</code> et <code>$wideMax</code>.</li>
+					<li>Le footer accepte aussi une plage pour son état : <code>$narrowMin</code> et <code>$narrowMax</code>.</li>
 				</ul>
 			</details>
 		</div>
@@ -76,7 +76,7 @@ class PocRangeStory {
 }
 
 export default {
-	title: 'QA/Responsive POC/7. Utiliser une plage',
+	title: 'QA/Responsive POC/Régler les paliers/7. Utiliser une plage',
 	component: PocRangeStory,
 	tags: ['!autodocs'],
 } as Meta;
