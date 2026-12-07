@@ -189,3 +189,40 @@ Status: accepted
 **Rejected options** — A projected slot only: the whole `lu-bubble-icon` API would stay available with no pass-through input, but `card` and `box` would offer two APIs for the same pattern.
 
 **Revisit if** — More components show a bubble before their title, or one needs another bubble option: the bubble inputs could then be declared once and shared, instead of being forwarded by each component.
+
+## 2026-12-07 — Reorder handle displayed when the card carries `cdkDrag`
+
+Status: accepted · PR #PR_NUMBER
+
+**Context** — `card` replaces `resourceCard`, whose cards can be moved with drag and drop. Moving them must also work without dragging, with the keyboard and with a menu, which `lu-reorder-handle` provides.
+
+**Decision** — A `lu-card` that carries `cdkDrag` displays a `lu-reorder-handle`, in its own grid column before the illustration, above the action stretched over the card and centered on the first line of the title. The handle follows the card size: `S`, or `XS` for an `S` card. A `cdkDropList` set on `lu-card-wrapper` sorts the cards in its list element.
+
+**Consequences** — No input: `cdkDrag` alone makes the card draggable, and only the `cdkDrag` of the card itself counts, not the one of an ancestor. Every app using `card` loads `@lucca-front/ng/reorder`, as with `resourceCard`.
+
+**Rejected options** — A `draggable` input, as on `resourceCard`: it would repeat what `cdkDrag` already says.
+
+## 2026-12-07 — Text of a draggable card not selectable
+
+Status: accepted · PR #PR_NUMBER
+
+**Context** — Moving the pointer from the handle selects the text of the cards.
+
+**Decision** — A card with a handle cannot have its text selected (`user-select: none`), as for the items of `sortableList` with a handle.
+
+**Consequences** — Nothing is lost: the action stretched over the card already prevents selecting its text with the mouse.
+
+## 2026-12-07 — Drag preview and placeholder styled in the CDK styles
+
+Status: accepted · PR #PR_NUMBER
+
+**Context** — The Angular CDK resets the padding and the background of its drag preview in a CSS layer that overrides the components. The card background, set on its `::before`, also hid the backgrounds of the drag preview and placeholder.
+
+**Decision** — The CDK styles of Lucca Front restore the card padding on the drag preview, and make the card background transparent on the drag preview and on the placeholder, as for `resourceCard`.
+
+**Consequences** — The card padding is written a second time, in the CDK styles.
+
+**Rejected options** — None of the other options fits:
+
+- `!important` on the card padding, as for `sortableList`: `!important` is kept for utilities, and it would prevent apps from overriding the padding.
+- Declaring the CDK layer before the Lucca Front layers: it would fix every drag preview at once, but it changes all of them for an issue of the card only.
