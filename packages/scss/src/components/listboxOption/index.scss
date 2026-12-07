@@ -33,6 +33,10 @@
 		> .listboxOption-content {
 			@include multipleMixed;
 
+			.listboxOption-content-disclosure:hover:has(.listboxOption-content-disclosure-icon) {
+				@include selectedDisclosureHover;
+			}
+
 			&:hover,
 			&.is-hovered {
 				@include multipleMixedHover;
@@ -153,6 +157,10 @@
 		&.is-selected {
 			> .listboxOption-content {
 				@include selected;
+
+				.listboxOption-content-disclosure:hover:has(.listboxOption-content-disclosure-icon) {
+					@include selectedDisclosureHover;
+				}
 
 				&:hover {
 					.selectPanel.is-pointerNavigation & {

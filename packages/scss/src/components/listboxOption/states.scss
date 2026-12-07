@@ -114,6 +114,10 @@
 	--components-listboxOption-content-before-backgroundColor: var(--palettes-product-700);
 }
 
+@mixin selectedDisclosureHover {
+	--components-listboxOption-content-disclosure-backgroundColor: var(--palettes-product-200);
+}
+
 @mixin selectedHover {
 	--components-listboxOption-content-backgroundColor: var(--palettes-product-100);
 }
