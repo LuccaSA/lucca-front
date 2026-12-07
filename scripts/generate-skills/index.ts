@@ -667,7 +667,7 @@ async function main(): Promise<void> {
 	// fails the run — but only after everything is written, so the offending output can be read.
 	if (!flags.dryRun) {
 		// Only the generated skill is blocking: the hand-written skills beside it (the lucca-front
-		// pointer, lucca-front-scss…) are reported, not thrown at whoever runs the generator.
+		// pointer, the migration skills…) are reported, not thrown at whoever runs the generator.
 		const target = resolutions.get(flags.versions[0])!.version;
 		const generatedScope = path.relative(config.output.skillsDir, skillRoot(config.output.skillsDir));
 		const violations = reportOutputViolations(config.output.skillsDir, [generatedScope], listScssComponentNames(target.source));
