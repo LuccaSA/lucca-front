@@ -49,6 +49,15 @@ class SeasonDialogComponent {
 }
 
 @Component({
+	selector: 'lu-untyped-dialog-test',
+	template: '',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class UntypedDialogComponent {
+	readonly data = injectDialogData();
+}
+
+@Component({
 	selector: 'lu-dataless-dialog-test',
 	template: '',
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -122,6 +131,13 @@ describe(injectDialogData.name, () => {
 
 		it('should give the data as is to the dialog', () => {
 			expectTypeOf<HarvestDialogComponent['harvest']>().toExtend<Harvest>();
+		});
+	});
+
+	describe('with inferred data', () => {
+		it('should still reject null when the data type is not given', () => {
+			// @ts-expect-error the data type defaults to unknown, which the dialog reads as non-nullable
+			expectTypeOf<null>().toExtend<LuDialogData<UntypedDialogComponent>>();
 		});
 	});
 
