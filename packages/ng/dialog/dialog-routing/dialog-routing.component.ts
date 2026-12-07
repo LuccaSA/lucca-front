@@ -129,6 +129,7 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 			content: this.dialogTemplate(),
 			data,
 			// The dialog renders a template, so `LuDialogRef` has no component instance to give `canClose`: `canDismiss` runs it on the routed component.
+			// It replaces the `canDismiss` of the config, which joins the same chain.
 			canDismiss: this.#getCanDismissFn(dialogConfig),
 		});
 
@@ -137,10 +138,10 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 	}
 
 	#getCanDismissFn(dialogConfig: DialogRouteDialogConfig<C>): (() => Observable<boolean>) | undefined {
-		const { canClose } = dialogConfig;
+		const { canClose, canDismiss } = dialogConfig;
 		const canDeactivate = this.config.canDeactivate ?? [];
 
-		if (!canClose && !canDeactivate.length) {
+		if (!canClose && !canDismiss && !canDeactivate.length) {
 			return undefined;
 		}
 
@@ -150,12 +151,16 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 				return of(true);
 			}
 
-			// `canClose` runs first, then the guards of the route.
+			// `canClose` runs first, then `canDismiss`, then the guards of the route.
 			// Like the router, guards run one after the other and the first veto stops the chain.
 			// Each guard counts once, and the whole chain resolves to a single boolean.
 			// A guard that completes without a value is a veto: the router rejects it too (`EmptyError`).
 			// A guard that fails, by throwing or with an error, is a veto too: the router cancels the navigation on it.
-			const guards: (() => Observable<GuardResult>)[] = [...(canClose ? [() => this.#callCanClose(canClose)] : []), ...canDeactivate.map((cD) => () => this.callCanDeactivateFn(cD))];
+			const guards: (() => Observable<GuardResult>)[] = [
+				...(canClose ? [() => this.#callCanClose(canClose)] : []),
+				...(canDismiss ? [() => deferrableToObservable(canDismiss())] : []),
+				...canDeactivate.map((cD) => () => this.callCanDeactivateFn(cD)),
+			];
 			const results$ = guards.map((guard) =>
 				defer(guard).pipe(
 					take(1),
