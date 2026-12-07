@@ -5,15 +5,16 @@ import { TreeGenerator, TreeNode, applySearchDelimiter, luAccumulatePages } from
 import { ALuCoreSelectApiDirective } from '@lucca-front/ng/core-select/api';
 import { BehaviorSubject, Observable, finalize, forkJoin, map, of, takeUntil, tap } from 'rxjs';
 import { LuLegalEntityEstablishmentDisplayerComponent } from './legal-entity-establishment-displayer.component';
+import { LuLegalEntityEstablishmentOptionComponent } from './legal-entity-establishment-option.component';
 import {
 	LuEstablishmentOption,
 	LuLegalEntityEstablishmentOption,
 	LuLegalEntityEstablishmentSelection,
 	LuLegalEntityOption,
-	luEstablishmentOption,
+	luIsEstablishmentOption,
+	luIsLegalEntityOption,
 	luLegalEntityEstablishmentOptions,
 	luLegalEntityEstablishmentSelection,
-	luLegalEntityOption,
 } from './models';
 
 /** Pinned by the API, which rejects a request without it. */
@@ -24,17 +25,6 @@ interface ApiCollection<T> {
 	items?: T[];
 	links?: { prev?: { cursor: string } | null; next?: { cursor: string } | null } | null;
 	embedded?: Record<string, Record<string, unknown>> | null;
-}
-
-interface ApiLegalEntity {
-	id: string;
-	legalName: string;
-}
-
-interface ApiEstablishment {
-	id: string;
-	name: string;
-	legalEntity: { id: string };
 }
 
 /** One page, flattened: what it holds, and the cursor that reaches the next one. */
@@ -48,8 +38,8 @@ interface Page<T> {
  * either level. There is no endpoint serving both, so the two collections are combined here: the
  * legal entities drive the list, and a legal entity fetches its establishments when it is unfolded.
  *
- * The API, the published value, the option kinds and the labels all speak of legal entities, the
- * name the guideline uses.
+ * Options are the API's own legal entities and establishments, kept whole: nothing is mapped or
+ * added, so the published value hands back every field the API sent.
  *
  * The field shows up to 20 values before grouping the rest behind a "+ N" chip, which the
  * consumer sets with `[maxValuesShown]="20"`: a directive cannot give an Angular input a
@@ -58,14 +48,14 @@ interface Page<T> {
 @Directive({
 	// The attribute is already prefixed with "lu-multi-select"
 	// eslint-disable-next-line @angular-eslint/directive-selector
-	selector: 'lu-multi-select[legalEntityEstablishment]',
-	exportAs: 'luLegalEntityEstablishment',
+	selector: 'lu-multi-select[legalEntitiesEstablishments]',
+	exportAs: 'luLegalEntitiesEstablishments',
 	host: {
 		// Legal entity and establishment names run long, so a chip gets more room here than elsewhere
 		'[style.--components-multiSelect-displayerChip-maxInlineSize]': "'12rem'",
 	},
 })
-export class LuCoreSelectLegalEntityEstablishmentDirective
+export class LuCoreSelectLegalEntitiesEstablishmentsDirective
 	extends ALuCoreSelectApiDirective<LuLegalEntityEstablishmentOption>
 	implements OnInit, TreeGenerator<LuLegalEntityEstablishmentOption, TreeNode<LuLegalEntityEstablishmentOption>>
 {
@@ -151,14 +141,16 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 
 	protected override readonly params$: Observable<Record<string, string | number | boolean>> = toObservable(this.paramsSignal);
 
-	// A legal entity and an establishment can share an id, so the kind has to be part of the key:
+	// A legal entity and an establishment can share an id, so the level has to be part of the key:
 	// everything downstream — `track`, the comparer, the selected check — keys options on it.
-	protected override optionKey = (option: LuLegalEntityEstablishmentOption) => `${option.kind}:${option.id}`;
+	protected override optionKey = (option: LuLegalEntityEstablishmentOption) => `${luIsEstablishmentOption(option) ? 'establishment' : 'legalEntity'}:${option.id}`;
 
 	constructor() {
 		super();
 		this.select.treeGenerator = this;
-		// Only the chips read `valueTpl`; the option rows keep the default renderer.
+		// The default renderer reads `name`, which the API calls `legalName` on a legal entity
+		this.select.optionTpl.set(LuLegalEntityEstablishmentOptionComponent);
+		// Only the chips read `valueTpl`, which adds the icon of a legal entity to the label
 		this.select.valueTpl.set(LuLegalEntityEstablishmentDisplayerComponent);
 
 		// The select keeps working on a flat array of options internally — which is what every
@@ -268,9 +260,9 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 	}
 
 	#fetchLegalEntities(params: Record<string, string | number | boolean> | null, page: number): Observable<Page<LuLegalEntityOption>> {
-		return this.#fetchCollection<ApiLegalEntity>(this.legalEntitiesUrl(), params, page).pipe(
+		return this.#fetchCollection<LuLegalEntityOption>(this.legalEntitiesUrl(), params, page).pipe(
 			map((body) => ({
-				items: (body.items ?? []).map((entity) => luLegalEntityOption({ id: entity.id, name: entity.legalName })),
+				items: body.items ?? [],
 				nextCursor: body.links?.next?.cursor ?? null,
 			})),
 		);
@@ -283,16 +275,16 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 	 * place when the branch unfolds.
 	 */
 	#searchLegalEntitiesByEstablishment(params: Record<string, string | number | boolean> | null, page: number): Observable<Page<LuLegalEntityOption>> {
-		return this.#fetchCollection<ApiEstablishment>(this.establishmentsUrl(), { ...params, include: 'embedded,links' }, page).pipe(
+		return this.#fetchCollection<LuEstablishmentOption>(this.establishmentsUrl(), { ...params, include: 'embedded,links' }, page).pipe(
 			map((body) => {
-				const legalEntities = (body.embedded?.['legal-entity'] ?? {}) as Record<string, ApiLegalEntity | undefined>;
+				const legalEntities = (body.embedded?.['legal-entity'] ?? {}) as Record<string, LuLegalEntityOption | undefined>;
 				const byId = new Map<string, LuLegalEntityOption>();
 
 				for (const establishment of body.items ?? []) {
 					const legalEntityId = establishment.legalEntity.id;
 					const legalEntity = legalEntities[legalEntityId];
 					if (legalEntity && !byId.has(legalEntityId)) {
-						byId.set(legalEntityId, luLegalEntityOption({ id: legalEntity.id, name: legalEntity.legalName }));
+						byId.set(legalEntityId, legalEntity);
 					}
 					this.#recordMatch(establishment);
 				}
@@ -302,7 +294,7 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 		);
 	}
 
-	#recordMatch(establishment: ApiEstablishment): void {
+	#recordMatch(establishment: LuEstablishmentOption): void {
 		const legalEntityId = establishment.legalEntity.id;
 		const matched = this.#matchedChildren.get(legalEntityId);
 		// Unfolded on its first match of this search, so the match is visible. A row folded by hand
@@ -311,8 +303,7 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 		if (!matched) {
 			this.#expandedLegalEntityIds.add(legalEntityId);
 		}
-		const option = luEstablishmentOption({ id: establishment.id, name: establishment.name, legalEntityId });
-		this.#matchedChildren.set(legalEntityId, [...(matched ?? []), option]);
+		this.#matchedChildren.set(legalEntityId, [...(matched ?? []), establishment]);
 	}
 
 	/**
@@ -339,7 +330,7 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 					return true;
 				};
 				for (const option of options) {
-					if (!push(option) || option.kind !== 'legalEntity') {
+					if (!push(option) || luIsEstablishmentOption(option)) {
 						continue;
 					}
 					(children.get(option.id) ?? []).forEach(push);
@@ -354,7 +345,7 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 		const trees: TreeNode<LuLegalEntityEstablishmentOption>[] = [];
 
 		for (const item of items) {
-			if (item.kind === 'legalEntity') {
+			if (luIsLegalEntityOption(item)) {
 				// Unfoldable before anything is loaded: its establishments are fetched on unfold, so an
 				// empty branch is not a leaf — until the answer says it has none, which makes it one.
 				const branch: TreeNode<LuLegalEntityEstablishmentOption> = {
@@ -370,8 +361,8 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 		}
 
 		for (const item of items) {
-			if (item.kind === 'establishment') {
-				branchByLegalEntity.get(item.legalEntityId)?.children?.push({ node: item, children: [] });
+			if (luIsEstablishmentOption(item)) {
+				branchByLegalEntity.get(item.legalEntity.id)?.children?.push({ node: item, children: [] });
 			}
 		}
 
@@ -379,7 +370,7 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 	}
 
 	#onExpandedChange(option: LuLegalEntityEstablishmentOption, expanded: boolean): void {
-		if (option.kind !== 'legalEntity') {
+		if (luIsEstablishmentOption(option)) {
 			return;
 		}
 
@@ -421,11 +412,11 @@ export class LuCoreSelectLegalEntityEstablishmentDirective
 	#fetchEstablishmentsOf(legalEntityId: string): Observable<LuEstablishmentOption[]> {
 		let cursor: string | null = null;
 		return luAccumulatePages(() =>
-			this.#fetchCollection<ApiEstablishment>(this.establishmentsUrl(), { ['legalEntity.id']: legalEntityId }, 0, cursor).pipe(
+			this.#fetchCollection<LuEstablishmentOption>(this.establishmentsUrl(), { ['legalEntity.id']: legalEntityId }, 0, cursor).pipe(
 				map((body) => {
 					cursor = body.links?.next?.cursor ?? null;
 					return {
-						items: (body.items ?? []).map((establishment) => luEstablishmentOption({ id: establishment.id, name: establishment.name, legalEntityId })),
+						items: body.items ?? [],
 						isLastPage: cursor === null,
 					};
 				}),

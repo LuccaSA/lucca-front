@@ -368,10 +368,11 @@ export const handlers = [
 			'business-establishments',
 			mockBusinessEstablishments,
 			(items, params) => {
-				const legalEntityId = params.get('legalEntity.id');
+				// A query string only holds text: the id is read back as the number the mock stores
+				const legalEntityId = params.has('legalEntity.id') ? Number(params.get('legalEntity.id')) : null;
 				const search = params.get('search')?.toLowerCase();
 				return items
-					.filter((establishment) => !legalEntityId || establishment.legalEntity.id === legalEntityId)
+					.filter((establishment) => legalEntityId === null || establishment.legalEntity.id === legalEntityId)
 					.filter((establishment) => !search || establishment.name.toLowerCase().includes(search));
 			},
 			// Each establishment carries only a reference to its legal entity: the full one travels here

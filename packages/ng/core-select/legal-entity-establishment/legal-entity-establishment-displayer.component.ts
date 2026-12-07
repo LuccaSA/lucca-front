@@ -4,7 +4,7 @@ import { intlInputOptions } from '@lucca-front/ng/core';
 import { ILuOptionContext, LU_OPTION_CONTEXT } from '@lucca-front/ng/core-select';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { LU_CORE_SELECT_LEGAL_ENTITY_ESTABLISHMENT_TRANSLATIONS } from './legal-entity-establishment.translate';
-import { LuLegalEntityEstablishmentOption } from './models';
+import { LuLegalEntityEstablishmentOption, luIsLegalEntityOption, luLegalEntityEstablishmentLabel } from './models';
 
 /**
  * Renders a selected value in the input. A legal entity carries a leading icon and an establishment
@@ -18,11 +18,11 @@ import { LuLegalEntityEstablishmentOption } from './models';
 	selector: 'lu-legal-entity-establishment-displayer',
 	imports: [AsyncPipe, IconComponent],
 	template: `@if (context.option$ | async; as option) {
-		@if (option.kind === 'legalEntity') {
+		@if (isLegalEntity(option)) {
 			<!-- The icon is decorative, so the distinction is spelled out for screen readers instead -->
 			<lu-icon icon="buildingCompany" [alt]="intl().legalEntity" />
 		}
-		{{ option.name }}
+		{{ label(option) }}
 	}`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
@@ -31,4 +31,8 @@ export class LuLegalEntityEstablishmentDisplayerComponent {
 	readonly context = inject<ILuOptionContext<LuLegalEntityEstablishmentOption>>(LU_OPTION_CONTEXT);
 
 	readonly intl = input(...intlInputOptions(LU_CORE_SELECT_LEGAL_ENTITY_ESTABLISHMENT_TRANSLATIONS));
+
+	protected readonly isLegalEntity = luIsLegalEntityOption;
+
+	protected readonly label = luLegalEntityEstablishmentLabel;
 }

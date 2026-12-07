@@ -22,6 +22,7 @@ import { LuCoreSelectApiV3Directive, LuCoreSelectApiV4Directive } from '@lucca-f
 import { LuCoreSelectDepartmentsDirective, provideCoreSelectCurrentDepartmentId } from '@lucca-front/ng/core-select/department';
 import { LuCoreSelectEstablishmentsDirective, provideCoreSelectCurrentEstablishmentId } from '@lucca-front/ng/core-select/establishment';
 import { LuCoreSelectJobQualificationsDirective } from '@lucca-front/ng/core-select/job-qualification';
+import { LuCoreSelectLegalEntitiesEstablishmentsDirective, LuLegalEntityEstablishmentSelection } from '@lucca-front/ng/core-select/legal-entity-establishment';
 import { LuCoreSelectArchivedLegalUnitsComponent, LuCoreSelectLegalUnitsDirective } from '@lucca-front/ng/core-select/legal-units';
 import { LuCoreSelectOccupationCategoriesDirective } from '@lucca-front/ng/core-select/occupation-category';
 import { LuCoreSelectUsersDirective, provideCoreSelectCurrentUserId } from '@lucca-front/ng/core-select/user';
@@ -55,6 +56,7 @@ type LuMultiSelectInputStoryComponent = LuCoreSelectInputStoryComponent & {
 	selectedEstablishment: LuMultiSelection<{ id: number; name: string }>;
 	selectedDepartments: LuMultiSelection<{ id: number; name: string }>;
 	selectedLegalUnits: { id: number; name: string }[];
+	selectedLegalEntitiesEstablishments: LuLegalEntityEstablishmentSelection;
 	selectLegume(legume: ILegume, legumes: ILegume[]): ILegume[];
 	groupingFn?: TreeGroupingFn<ILegume>;
 	legumesPluralFn: (count: number) => LuPluralForms;
@@ -727,6 +729,28 @@ export const LegalUnitsWithArchived = generateStory({
 	},
 });
 
+export const LegalEntitiesEstablishments = generateStory({
+	name: 'LegalEntity and Establishment Select',
+	description: `Pour saisir des entités légales et leurs établissements dans un même champ, il suffit d’utiliser la directive \`legalEntitiesEstablishments\`.
+
+Une entité légale sélectionnée est une règle : elle couvre ses établissements, y compris ceux créés plus tard. La valeur publiée sépare donc les deux niveaux, \`{ legalEntities, establishments }\`, et un champ obligatoire utilise le validateur \`luLegalEntityEstablishmentRequired\`.`,
+	template: `<lu-multi-select
+	legalEntitiesEstablishments
+	[maxValuesShown]="20"
+	[(ngModel)]="selectedLegalEntitiesEstablishments"
+/>
+<pr-story-model-display>{{ selectedLegalEntitiesEstablishments | json }}</pr-story-model-display>`,
+	neededImports: {
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
+		'@lucca-front/ng/core-select/legal-entity-establishment': ['LuCoreSelectLegalEntitiesEstablishmentsDirective'],
+	},
+	storyPartial: {
+		args: {
+			selectedLegalEntitiesEstablishments: { legalEntities: [], establishments: [] },
+		},
+	},
+});
+
 export const GroupBy = generateStory({
 	name: 'Group options',
 	description: 'Pour grouper les options, il suffit d’utiliser la directive `luOptionGroup`.',
@@ -953,6 +977,7 @@ const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasI
 				LuCoreSelectJobQualificationsDirective,
 				LuCoreSelectLegalUnitsDirective,
 				LuCoreSelectArchivedLegalUnitsComponent,
+				LuCoreSelectLegalEntitiesEstablishmentsDirective,
 				LuCoreSelectOccupationCategoriesDirective,
 				LuCoreSelectPanelHeaderDirective,
 				LuDisabledOptionDirective,

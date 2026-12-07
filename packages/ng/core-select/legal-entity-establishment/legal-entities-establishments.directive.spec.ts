@@ -3,9 +3,9 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
-import { LuCoreSelectLegalEntityEstablishmentDirective } from './legal-entity-establishment.directive';
+import { LuCoreSelectLegalEntitiesEstablishmentsDirective } from './legal-entities-establishments.directive';
 import { luLegalEntityEstablishmentRequired } from './legal-entity-establishment.validators';
-import { LuLegalEntityEstablishmentOption, LuLegalEntityEstablishmentSelection, luEstablishmentOption, luLegalEntityOption } from './models';
+import { LuLegalEntityEstablishmentOption, LuLegalEntityEstablishmentSelection, luLegalEntityEstablishmentLabel } from './models';
 
 const legalEntitiesUrl = '/lucca-api/legal-entities';
 const establishmentsUrl = '/lucca-api/business-establishments';
@@ -22,16 +22,16 @@ const collection = <T>(items: T[], nextCursor: string | null = null, embedded: R
 
 @Component({
 	selector: 'lu-legal-entity-establishment-host',
-	imports: [LuMultiSelectInputComponent, LuCoreSelectLegalEntityEstablishmentDirective],
-	template: `<lu-multi-select legalEntityEstablishment />`,
+	imports: [LuMultiSelectInputComponent, LuCoreSelectLegalEntitiesEstablishmentsDirective],
+	template: `<lu-multi-select legalEntitiesEstablishments />`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class LuLegalEntityEstablishmentHostComponent {
 	readonly multiSelect = viewChild.required<LuMultiSelectInputComponent<LuLegalEntityEstablishmentOption>>(LuMultiSelectInputComponent);
-	readonly directive = viewChild.required(LuCoreSelectLegalEntityEstablishmentDirective);
+	readonly directive = viewChild.required(LuCoreSelectLegalEntitiesEstablishmentsDirective);
 }
 
-describe(LuCoreSelectLegalEntityEstablishmentDirective.name, () => {
+describe(LuCoreSelectLegalEntitiesEstablishmentsDirective.name, () => {
 	let httpTestingController: HttpTestingController;
 	let fixture: ComponentFixture<LuLegalEntityEstablishmentHostComponent>;
 	let host: LuLegalEntityEstablishmentHostComponent;
@@ -50,7 +50,7 @@ describe(LuCoreSelectLegalEntityEstablishmentDirective.name, () => {
 	}
 
 	function expandLegalEntity(id: string, name: string, expanded = true): void {
-		host.multiSelect().optionExpandedChange$.next({ option: luLegalEntityOption({ id, name }), expanded });
+		host.multiSelect().optionExpandedChange$.next({ option: legalEntity(id, name), expanded });
 	}
 
 	function expandedIds(): string[] {
@@ -104,7 +104,7 @@ describe(LuCoreSelectLegalEntityEstablishmentDirective.name, () => {
 		flushLegalEntities();
 
 		const optionKey = host.multiSelect().optionKey();
-		expect(optionKey(luLegalEntityOption({ id: 'x', name: 'Lucca SAS' }))).not.toBe(optionKey(luEstablishmentOption({ id: 'x', name: 'Lucca Brest', legalEntityId: 'le-1' })));
+		expect(optionKey(legalEntity('x', 'Lucca SAS'))).not.toBe(optionKey(establishment('x', 'Lucca Brest', 'le-1')));
 	}));
 
 	it('should splice the establishments of an unfolded legal entity right after it', fakeAsync(() => {
@@ -349,26 +349,26 @@ describe(LuCoreSelectLegalEntityEstablishmentDirective.name, () => {
 		expect(optionKeys()).toContain('establishment:be-10');
 	}));
 
-	it('should publish the two levels apart', fakeAsync(() => {
+	it('should publish the two levels apart, as the API returned them', fakeAsync(() => {
 		const onChange = vi.fn();
 		// The directive widens the form-control contract, so the declared array signature is bypassed
 		(host.multiSelect().registerOnChange as unknown as (fn: (value: LuLegalEntityEstablishmentSelection) => void) => void)(onChange);
 		openPanel();
 		flushLegalEntities();
 
-		host.multiSelect().updateValue([luLegalEntityOption({ id: 'le-1', name: 'Lucca SAS' }), luEstablishmentOption({ id: 'be-10', name: 'Lucca Brest', legalEntityId: 'le-1' })]);
+		// Fields the select does not read are kept too: nothing is mapped or added on the way
+		const lucca = { ...legalEntity('le-1', 'Lucca SAS'), type: 'legal-entity', countryCode: 'FRA' };
+		const brest = { ...establishment('be-10', 'Lucca Brest', 'le-1'), type: 'business-establishment', isHeadquarters: true };
+		host.multiSelect().updateValue([lucca, brest]);
 
-		expect(onChange).toHaveBeenLastCalledWith({
-			legalEntities: [{ kind: 'legalEntity', id: 'le-1', name: 'Lucca SAS' }],
-			establishments: [{ kind: 'establishment', id: 'be-10', name: 'Lucca Brest', legalEntityId: 'le-1' }],
-		});
+		expect(onChange).toHaveBeenLastCalledWith({ legalEntities: [lucca], establishments: [brest] });
 	}));
 
 	it('should take the published shape back on write', fakeAsync(() => {
 		openPanel();
 		flushLegalEntities();
 
-		const selection: LuLegalEntityEstablishmentSelection = { legalEntities: [luLegalEntityOption({ id: 'le-2', name: 'Lucca Software GMBH' })], establishments: [] };
+		const selection: LuLegalEntityEstablishmentSelection = { legalEntities: [legalEntity('le-2', 'Lucca Software GMBH')], establishments: [] };
 		(host.multiSelect().writeValue as unknown as (value: LuLegalEntityEstablishmentSelection) => void)(selection);
 
 		expect(host.multiSelect().valueLength()).toBe(1);
@@ -379,7 +379,7 @@ describe(LuCoreSelectLegalEntityEstablishmentDirective.name, () => {
 
 		expect(luLegalEntityEstablishmentRequired(control(null))).toEqual({ required: true });
 		expect(luLegalEntityEstablishmentRequired(control({ legalEntities: [], establishments: [] }))).toEqual({ required: true });
-		expect(luLegalEntityEstablishmentRequired(control({ legalEntities: [luLegalEntityOption({ id: 'le-1', name: 'Lucca SAS' })], establishments: [] }))).toBeNull();
+		expect(luLegalEntityEstablishmentRequired(control({ legalEntities: [legalEntity('le-1', 'Lucca SAS')], establishments: [] }))).toBeNull();
 	});
 
 	it('should nest establishments under their legal entity and ask the panel to fold them', fakeAsync(() => {
@@ -387,14 +387,10 @@ describe(LuCoreSelectLegalEntityEstablishmentDirective.name, () => {
 		flushLegalEntities();
 
 		const directive = host.directive();
-		const trees = directive.generateTrees([
-			luLegalEntityOption({ id: 'le-1', name: 'Lucca SAS' }),
-			luEstablishmentOption({ id: 'be-10', name: 'Lucca Brest', legalEntityId: 'le-1' }),
-			luEstablishmentOption({ id: 'be-20', name: 'Lucca Munich', legalEntityId: 'le-2' }),
-		]);
+		const trees = directive.generateTrees([legalEntity('le-1', 'Lucca SAS'), establishment('be-10', 'Lucca Brest', 'le-1'), establishment('be-20', 'Lucca Munich', 'le-2')]);
 
 		expect(directive.collapsable).toBe(true);
-		expect(trees.map((tree) => tree.node.name)).toEqual(['Lucca SAS']);
-		expect(trees[0].children?.map((child) => child.node.name)).toEqual(['Lucca Brest']);
+		expect(trees.map((tree) => luLegalEntityEstablishmentLabel(tree.node))).toEqual(['Lucca SAS']);
+		expect(trees[0].children?.map((child) => luLegalEntityEstablishmentLabel(child.node))).toEqual(['Lucca Brest']);
 	}));
 });

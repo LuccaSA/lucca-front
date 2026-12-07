@@ -528,14 +528,14 @@ export const mockMe = {
  * still goes through /organization/structure/api.
  */
 export const mockLegalEntities = [
-	{ id: 'le-1', type: 'legal-entity', legalName: 'Lucca FR', countryCode: 'FRA', currencyCode: 'EUR', isArchived: false },
-	{ id: 'le-2', type: 'legal-entity', legalName: 'Lucca US', countryCode: 'USA', currencyCode: 'USD', isArchived: false },
-	{ id: 'le-3', type: 'legal-entity', legalName: 'Lucca UK', countryCode: 'GBR', currencyCode: 'GBP', isArchived: false },
+	{ id: 1, type: 'legal-entity', legalName: 'Lucca FR', countryCode: 'FRA', currencyCode: 'EUR', isArchived: false },
+	{ id: 2, type: 'legal-entity', legalName: 'Lucca US', countryCode: 'USA', currencyCode: 'USD', isArchived: false },
+	{ id: 3, type: 'legal-entity', legalName: 'Lucca UK', countryCode: 'GBR', currencyCode: 'GBP', isArchived: false },
 ];
 
-const businessEstablishmentsOf = (legalEntityId: string, cities: string[], offset: number) =>
+const businessEstablishmentsOf = (legalEntityId: number, cities: string[], offset: number) =>
 	cities.map((city, index) => ({
-		id: `be-${offset + index + 1}`,
+		id: offset + index + 1,
 		type: 'business-establishment',
 		name: `Lucca ${city}`,
 		remoteId: null,
@@ -545,7 +545,7 @@ const businessEstablishmentsOf = (legalEntityId: string, cities: string[], offse
 	}));
 
 export const mockBusinessEstablishments = [
-	...businessEstablishmentsOf('le-1', frCities, 0),
-	...businessEstablishmentsOf('le-2', usCities, frCities.length),
-	...businessEstablishmentsOf('le-3', ukCities, frCities.length + usCities.length),
+	...businessEstablishmentsOf(1, frCities, 0),
+	...businessEstablishmentsOf(2, usCities, frCities.length),
+	...businessEstablishmentsOf(3, ukCities, frCities.length + usCities.length),
 ];

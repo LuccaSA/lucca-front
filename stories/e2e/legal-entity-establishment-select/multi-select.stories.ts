@@ -1,7 +1,7 @@
 import { expect, screen, userEvent, within } from 'storybook/test';
 import { createTestStory } from '@/helpers/stories';
 import { waitForAngular } from '@/helpers/test';
-import meta, { Basic } from '@/stories/forms/legal-entity-establishment-select/angular/basic.stories';
+import meta, { LegalEntitiesEstablishments } from '@/stories/forms/select/multi-select.stories';
 
 export default {
 	...meta,
@@ -23,7 +23,7 @@ function rowOf(tree: HTMLElement, name: string): HTMLElement {
 	return within(tree).getByText(name).closest('[role="treeitem"]') as HTMLElement;
 }
 
-export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) => {
+export const LegalEntitiesEstablishmentsTEST = createTestStory(LegalEntitiesEstablishments, async ({ canvasElement, step }) => {
 	const canvas = within(canvasElement);
 
 	await userEvent.click(canvas.getByRole('combobox'));
@@ -76,7 +76,8 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 		await expect(legalEntity.getAttribute('aria-selected')).toBe('true');
 
 		const model = canvas.getByTestId('pr-ng-model');
-		await expect(model.textContent).toContain('"name": "Lucca FR"');
+		// Published as the API returned it, under its own `legalName`
+		await expect(model.textContent).toContain('"legalName": "Lucca FR"');
 		// The rule covers the establishments it holds, so none of them is published next to it
 		await expect(model.textContent).toContain('"establishments": []');
 		await expect(chipIcons(canvasElement)).toHaveLength(1);

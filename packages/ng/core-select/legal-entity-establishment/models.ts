@@ -1,38 +1,44 @@
 /**
- * A legal entity row. Selecting it is a rule: it covers the establishments it holds today and those
- * created later, which is why it is published as the legal entity itself and never expanded into its
- * establishments.
+ * A legal entity, as the API returns it. Selecting it is a rule: it covers the establishments it
+ * holds today and those created later, which is why it is published as the legal entity itself and
+ * never expanded into its establishments.
  *
- * `id` is a string: the API identifies a legal entity with an opaque string, which this field
- * carries unchanged.
+ * The object is kept whole, every field the API sent included: only the fields the select reads are
+ * typed here.
  */
 export interface LuLegalEntityOption {
-	kind: 'legalEntity';
 	id: string;
-	name: string;
-}
-
-/** An establishment row. Selecting it covers only itself, so the selection is a fixed list. */
-export interface LuEstablishmentOption {
-	kind: 'establishment';
-	id: string;
-	name: string;
-	legalEntityId: string;
+	legalName: string;
 }
 
 /**
- * The two levels live in the same list, so an option is one or the other. `kind` is what tells them
- * apart everywhere the two would otherwise collide — the option key first of all, since a legal entity
- * and an establishment can share an id.
+ * An establishment, as the API returns it, kept whole the same way. Selecting it covers only itself,
+ * so the selection is a fixed list. `legalEntity` is the reference to the legal entity holding it.
  */
-export type LuLegalEntityEstablishmentOption = LuLegalEntityOption | LuEstablishmentOption;
-
-export function luLegalEntityOption(legalEntity: { id: string; name: string }): LuLegalEntityOption {
-	return { kind: 'legalEntity', id: legalEntity.id, name: legalEntity.name };
+export interface LuEstablishmentOption {
+	id: string;
+	name: string;
+	legalEntity: { id: string };
 }
 
-export function luEstablishmentOption(establishment: { id: string; name: string; legalEntityId: string }): LuEstablishmentOption {
-	return { kind: 'establishment', id: establishment.id, name: establishment.name, legalEntityId: establishment.legalEntityId };
+/** The two levels live in the same list, so an option is one or the other. */
+export type LuLegalEntityEstablishmentOption = LuLegalEntityOption | LuEstablishmentOption;
+
+/**
+ * Tells the two levels apart. An establishment always carries the reference to its legal entity, and
+ * a legal entity never does: the shape the API returns is enough, no marker is added to it.
+ */
+export function luIsEstablishmentOption(option: LuLegalEntityEstablishmentOption): option is LuEstablishmentOption {
+	return 'legalEntity' in option;
+}
+
+export function luIsLegalEntityOption(option: LuLegalEntityEstablishmentOption): option is LuLegalEntityOption {
+	return !luIsEstablishmentOption(option);
+}
+
+/** The label of an option: the API names a legal entity `legalName`, an establishment `name`. */
+export function luLegalEntityEstablishmentLabel(option: LuLegalEntityEstablishmentOption): string {
+	return luIsEstablishmentOption(option) ? option.name : option.legalName;
 }
 
 /**
@@ -47,8 +53,8 @@ export interface LuLegalEntityEstablishmentSelection {
 
 export function luLegalEntityEstablishmentSelection(options: readonly LuLegalEntityEstablishmentOption[]): LuLegalEntityEstablishmentSelection {
 	return {
-		legalEntities: options.filter((option): option is LuLegalEntityOption => option.kind === 'legalEntity'),
-		establishments: options.filter((option): option is LuEstablishmentOption => option.kind === 'establishment'),
+		legalEntities: options.filter(luIsLegalEntityOption),
+		establishments: options.filter(luIsEstablishmentOption),
 	};
 }
 

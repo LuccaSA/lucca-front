@@ -133,3 +133,13 @@ Status: accepted
 **Decision** — The select takes the new name everywhere it is not released yet: entrypoint, selector, classes, option kind, published value, labels and this record, whose earlier entries were reworded to match. The existing `core-select/legal-units` entrypoint and the establishments directive keep the old name for now.
 
 **Consequences** — Two names coexist in Lucca Front until the older directives are migrated: renaming them is a breaking change, which belongs to a later release.
+
+## 2026-12-07 — Options are the API's models, kept whole
+
+Status: accepted
+
+**Context** — Options were mapped to `{ kind, id, name }` objects, so the value handed back less than the API had sent, under names of the select's own, and a consumer needing another field had to fetch it again.
+
+**Decision** — An option is the legal entity or the establishment exactly as the API returns it: nothing is mapped, trimmed or added, and the value publishes those same objects. No `kind` marks the level: an establishment always carries the reference to its legal entity and a legal entity never does, which `luIsEstablishmentOption` and `luIsLegalEntityOption` read.
+
+**Consequences** — A legal entity is labelled by `legalName` and an establishment by `name`, so the directive installs its own option renderer, the default one reading `name` only. The option key still qualifies the id with the level, since the two collections may share ids. The types declare only the fields the select reads; every other field is there at runtime.
