@@ -58,14 +58,16 @@ function listFiles(dir: string, base: string = dir): string[] {
  * so a file isn't reported "modified" solely because of a version number in a Storybook/ZH link.
  */
 function normalizeForComparison(content: string): string {
-	return content
-		// Neutralize bare version tokens (e.g. "v21.2.3", "21.2.3", "18.2.0-alpha") so a file isn't
-		// reported "modified" solely because a label references the target version — the dominant
-		// noise (SKILL.md §1, Storybook URLs, changelog intro lines). Real content/API diffs
-		// (new changelog sections, added inputs…) still show because their lines genuinely differ.
-		.replace(/v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?/g, '__VER__')
-		.replace(/\/v\/\d+\//g, '/v/__RELEASE__/')
-		.replace(/[ \t]+$/gm, '');
+	return (
+		content
+			// Neutralize bare version tokens (e.g. "v21.2.3", "21.2.3", "18.2.0-alpha") so a file isn't
+			// reported "modified" solely because a label references the target version — the dominant
+			// noise (SKILL.md §1, Storybook URLs, changelog intro lines). Real content/API diffs
+			// (new changelog sections, added inputs…) still show because their lines genuinely differ.
+			.replace(/v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?/g, '__VER__')
+			.replace(/\/v\/\d+\//g, '/v/__RELEASE__/')
+			.replace(/[ \t]+$/gm, '')
+	);
 }
 
 interface DiffOp {
@@ -355,9 +357,7 @@ function writeChangelogAgainst(skillsDir: string, version: VersionConfig, previo
 	// a diff against a pre-merge-layout tree isn't flooded by their removals. fixes/ are excluded
 	// too: two minors have entirely different fix sets by construction — they are reviewed as
 	// their own files in the PR.
-	const diffs = diffDirectories(prevRoot, currRoot).filter(
-		(d) => !d.relativePath.endsWith('.changelog.md') && !d.relativePath.startsWith(`fixes${path.sep}`),
-	);
+	const diffs = diffDirectories(prevRoot, currRoot).filter((d) => !d.relativePath.endsWith('.changelog.md') && !d.relativePath.startsWith(`fixes${path.sep}`));
 
 	let md = `# ${minorKey} (contenu ${version.tag}) vs ${prevLabel}\n\n`;
 	md += `> Aide à la review (non consommé par la skill) : diff des fichiers générés avant et après ce run.\n\n`;
@@ -380,11 +380,7 @@ function writeChangelogAgainst(skillsDir: string, version: VersionConfig, previo
 	const renames = detectRenames(removed, added, prevRoot, currRoot);
 	const renamedFrom = new Set(renames.map((r) => r.from));
 	const trulyRemoved = removed.filter((d) => !renamedFrom.has(d.relativePath));
-	const shrunken = modified.filter(
-		(d) =>
-			(d.relativePath.endsWith('.design.md') || d.relativePath.includes(`${path.sep}documentation${path.sep}`)) &&
-			(d.linesAfter ?? 0) < (d.linesBefore ?? 0),
-	);
+	const shrunken = modified.filter((d) => (d.relativePath.endsWith('.design.md') || d.relativePath.includes(`${path.sep}documentation${path.sep}`)) && (d.linesAfter ?? 0) < (d.linesBefore ?? 0));
 	if (trulyRemoved.length > 0 || shrunken.length > 0) {
 		md += `## ⚠️ Suppressions à vérifier\n\n`;
 		md += `> Une suppression peut être légitime, mais elle est moins courante qu'un ajout — vérifier qu'elle ne trahit pas un fetch partiel.\n\n`;
@@ -410,12 +406,12 @@ function writeChangelogAgainst(skillsDir: string, version: VersionConfig, previo
 	for (const d of diffs) {
 		const g = groupOf(d.relativePath);
 		if (!groups.has(g)) groups.set(g, []);
-		groups.get(g)!.push(d);
+		groups.get(g).push(d);
 	}
 
 	for (const g of [...groups.keys()].sort()) {
 		md += `## ${g}\n\n`;
-		for (const d of groups.get(g)!) {
+		for (const d of groups.get(g)) {
 			if (d.status === 'added') {
 				md += `- ➕ \`${d.relativePath}\` (${d.linesAfter} lignes)\n`;
 			} else if (d.status === 'removed') {

@@ -93,7 +93,7 @@ function cacheDirOf(tag: string, pathspec: string): string | null {
 		const name = persistentKey(tag, pathspec);
 		cacheDirs.set(key, name === null ? null : path.join(CACHE_ROOT, name));
 	}
-	return cacheDirs.get(key)!;
+	return cacheDirs.get(key);
 }
 
 function git(args: string[], maxBuffer = 8 * 1024 * 1024): string {
@@ -129,7 +129,7 @@ function pathspecOf(filePath: string): string | null {
  */
 function snapshotRoot(tag: string, pathspec: string): string | null {
 	const key = `${tag}::${pathspec}`;
-	if (roots.has(key)) return roots.get(key)!;
+	if (roots.has(key)) return roots.get(key);
 
 	let root: string | null = null;
 	try {
