@@ -49,11 +49,28 @@
 	}
 }
 
+@mixin properties {
+	$prefix: '';
+
+	@if config.$cssVarNamespace != '' {
+		$prefix: '#{config.$cssVarNamespace}_';
+	}
+
+	@each $name, $descriptor in config.$properties {
+		@property --#{$prefix}#{$name} {
+			syntax: map.get($descriptor, syntax);
+			inherits: map.get($descriptor, inherits);
+			initial-value: map.get($descriptor, initial-value);
+		}
+	}
+}
+
 @mixin base($atRoot: namespace.$defaultAtRoot) {
 	@at-root ($atRoot) {
-		// A shadow root ignores @font-face: an embedded application declares its fonts in the page (ng/src/embedded-document)
+		// A shadow root ignores @font-face and @property: an embedded application declares them in the page (ng/src/embedded-document)
 		@if not config.$isEmbedded {
 			@include fontFaces;
+			@include properties;
 		}
 
 		*,

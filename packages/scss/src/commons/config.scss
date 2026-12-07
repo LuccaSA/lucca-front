@@ -6,6 +6,12 @@
 $layers: 'reset, base, components, mods, product, utils';
 
 $isEmbedded: false !default;
+
+// Same value as the namespace given to provideCssVarNamespacing (provideLuEmbedded): prefixes the registered properties.
+$cssVarNamespace: '' !default;
+
+// Custom properties registered with @property, by name without the leading `--`: (syntax, inherits, initial-value).
+$properties: ();
 $deprecatedSpacings: false !default;
 $deprecatedCardBoxMargin: false !default;
 $deprecatedUtilityPrefix: false !default;
