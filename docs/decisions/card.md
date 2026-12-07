@@ -192,7 +192,7 @@ Status: accepted
 
 ## 2026-12-07 — Reorder handle displayed when the card carries `cdkDrag`
 
-Status: accepted · PR #PR_NUMBER
+Status: accepted · PR #5850
 
 **Context** — `card` replaces `resourceCard`, whose cards can be moved with drag and drop. Moving them must also work without dragging, with the keyboard and with a menu, which `lu-reorder-handle` provides.
 
@@ -204,7 +204,7 @@ Status: accepted · PR #PR_NUMBER
 
 ## 2026-12-07 — Text of a draggable card not selectable
 
-Status: accepted · PR #PR_NUMBER
+Status: accepted · PR #5850
 
 **Context** — Moving the pointer from the handle selects the text of the cards.
 
@@ -214,7 +214,7 @@ Status: accepted · PR #PR_NUMBER
 
 ## 2026-12-07 — Drag preview and placeholder styled in the CDK styles
 
-Status: accepted · PR #PR_NUMBER
+Status: accepted · PR #5850
 
 **Context** — The Angular CDK resets the padding and the background of its drag preview in a CSS layer that overrides the components. The card background, set on its `::before`, also hid the backgrounds of the drag preview and placeholder.
 
