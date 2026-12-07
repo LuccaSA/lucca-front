@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@a
 import { luBooleanAttribute } from '@lucca-front/ng/core';
 
 /**
- * @deprecated since 22.2.0; use CardActionDirective on a `button`.
+ * @deprecated since 22.2.0; use CardActionDirective on a `button`: `<button type="button" luCardAction>`.
+ * To disable it, set the native `disabled` attribute.
  */
 @Component({
 	// eslint-disable-next-line @angular-eslint/component-selector

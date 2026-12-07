@@ -25,7 +25,7 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 
 **Selector:** `button[luResourceCardAction]`
 
-> ⚠️ **Déprécié** : since 22.2.0; use CardActionDirective on a `button`.
+> ⚠️ **Déprécié** : since 22.2.0; use CardActionDirective on a `button`: `<button type="button" luCardAction>`. To disable it, set the native `disabled` attribute.
 
 #### Inputs
 
@@ -37,7 +37,7 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 
 **Selector:** `a[luResourceCardAction]`
 
-> ⚠️ **Déprécié** : since 22.2.0; use CardActionDirective on an `a`.
+> ⚠️ **Déprécié** : since 22.2.0; use CardActionDirective on an `a`: `<a href="…" luCardAction>`. To disable it, remove its `href` instead of setting `disabled`.
 
 #### Inputs
 
