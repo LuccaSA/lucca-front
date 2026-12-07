@@ -1,0 +1,14 @@
+<lu-app-layout>
+	<!-- lu-vertical-navigation renders a list: the nav element makes it a navigation landmark -->
+	<nav appLayoutNavSide aria-label="Scénarios">
+		<lu-vertical-navigation>
+			@for (page of pages; track page.path) {
+				<lu-vertical-navigation-item>
+					<!-- Not exact: the link of a page stays current on its sub-pages, as its section -->
+					<a luVerticalNavigationLink [routerLink]="page.path" routerLinkActive ariaCurrentWhenActive="page">{{ page.title }}</a>
+				</lu-vertical-navigation-item>
+			}
+		</lu-vertical-navigation>
+	</nav>
+	<router-outlet />
+</lu-app-layout>
