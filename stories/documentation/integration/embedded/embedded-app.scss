@@ -1,5 +1,6 @@
 @use '@lucca-front/scss/src/commons/config' with (
 	$isEmbedded: true,
+	$cssVarNamespace: 'embedded',
 	$fontFamilyPrefix: 'Embedded ',
 	$product: 'cleemy',
 );

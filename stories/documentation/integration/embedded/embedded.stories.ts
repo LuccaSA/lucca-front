@@ -45,7 +45,7 @@ class EmbeddedAppComponent {
 	}
 }
 
-void createApplication({ providers: [provideLuEmbedded({ documentStylesheet }), provideLuDialog()] }).then((app) => {
+void createApplication({ providers: [provideLuEmbedded({ namespace: 'embedded', documentStylesheet }), provideLuDialog()] }).then((app) => {
 	if (!customElements.get('sb-embedded-app')) {
 		customElements.define('sb-embedded-app', createCustomElement(EmbeddedAppComponent, { injector: app.injector }));
 	}
@@ -75,14 +75,16 @@ export default {
 The root component loads the embedded stylesheet:
 
 \`\`\`scss
-@use '@lucca-front/scss/src/commons/config' with ($isEmbedded: true, $fontFamilyPrefix: 'Banner ');
+@use '@lucca-front/scss/src/commons/config' with ($isEmbedded: true, $cssVarNamespace: 'banner', $fontFamilyPrefix: 'Banner ');
 @use '@lucca-front/icons/src/commons/config' as icons with ($isEmbedded: true, $font-name: 'Banner Lucca icons');
 @use '@lucca-front/ng/src/embedded';
 \`\`\`
 
-The fonts and the page scroll blocking cannot apply from a shadow root: \`@lucca-front/ng/src/embedded-document\`, compiled with the same configuration into a separate stylesheet, goes to the page through \`provideLuEmbedded({ documentStylesheet })\`.
+The fonts and the page scroll blocking cannot apply from a shadow root: \`@lucca-front/ng/src/embedded-document\`, compiled with the same configuration into a separate stylesheet, goes to the page through \`provideLuEmbedded({ namespace: 'banner', documentStylesheet })\`. It also holds the properties registered with \`@property\`, which a shadow root ignores as well.
 
-The application reads \`--commons-pushPanel-inlineSize\`, the inline space reserved by a docked panel, from the page.`,
+\`namespace\` prefixes every custom property of the application (\`--banner_…\`, through Angular's \`provideCssVarNamespacing\`): the custom properties of the page and the ones it registers never reach the application, and the other way round.
+
+The application only reads \`--commons-pushPanel-inlineSize\`, the inline space reserved by a docked panel, from the page.`,
 			},
 		},
 	},

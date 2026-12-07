@@ -26,7 +26,7 @@ class ChildComponent {}
 @Component({
 	selector: 'lu-embedded-root',
 	template: '{{ moduleId() }}<lu-embedded-child />',
-	styles: '.embeddedRootMarker { color: red; }',
+	styles: '.embeddedRootMarker { color: var(--marker); } :host { --marker: red; }',
 	imports: [ChildComponent],
 	encapsulation: ViewEncapsulation.ShadowDom,
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,8 +45,8 @@ describe('provideLuEmbedded', () => {
 	let app: ApplicationRef;
 	let element: HTMLElement;
 
-	async function mount(options?: Parameters<typeof provideLuEmbedded>[0]): Promise<void> {
-		app = await createApplication({ providers: [provideLuEmbedded(options), provideLuDialog()] });
+	async function mount(options: Partial<Parameters<typeof provideLuEmbedded>[0]> = {}): Promise<void> {
+		app = await createApplication({ providers: [provideLuEmbedded({ namespace: 'test', ...options }), provideLuDialog()] });
 		const tagName = `lu-embedded-test-${tagIndex++}`;
 		customElements.define(tagName, createCustomElement(RootComponent, { injector: app.injector }));
 		element = document.createElement(tagName);
@@ -80,6 +80,13 @@ describe('provideLuEmbedded', () => {
 		expect(shadowStyles(element)).toContain('embeddedDialogMarker');
 		expect(headStyles()).not.toContain('embeddedDialogMarker');
 		expect(headStyles()).not.toContain('embeddedChildMarker');
+	});
+
+	it('should namespace the custom properties of the application', async () => {
+		await mount();
+
+		expect(shadowStyles(element)).toContain('--test_marker: red');
+		expect(shadowStyles(element)).toContain('var(--test_marker)');
 	});
 
 	it('should create the overlay container inside the shadow root', async () => {
