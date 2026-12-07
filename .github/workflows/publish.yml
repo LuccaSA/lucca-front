@@ -94,5 +94,12 @@ jobs:
       - run: $NPM_PUBLISH_COMMAND
         working-directory: dist/prisme
 
+      # Refreshes the milestone dates shipped with the config; on failure, the committed file is published
+      - run: node generateLFVersions.mjs
+        working-directory: packages/stylelint-config
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - run: $NPM_PUBLISH_COMMAND
         working-directory: packages/stylelint-config
