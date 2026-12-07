@@ -8,6 +8,10 @@
 		box-shadow: none;
 	}
 
+	&.card2 {
+		--components-card2-before-backgroundColor: transparent;
+	}
+
 	&.dataTable-body-row {
 		box-shadow: none;
 
@@ -75,6 +79,13 @@
 
 	&.resourceCard {
 		--components-resourceCard-before-backgroundColor: transparent;
+	}
+
+	// The CDK resets the preview padding, in a layer that overrides the components
+	&.card2 {
+		--components-card2-before-backgroundColor: transparent;
+
+		padding: var(--pr-t-spacings-150) var(--pr-t-spacings-200);
 	}
 
 	&.dataTable-body-row {

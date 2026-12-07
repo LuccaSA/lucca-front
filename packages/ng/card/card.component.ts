@@ -1,12 +1,15 @@
+import { CdkDrag } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, computed, inject, input, ViewEncapsulation } from '@angular/core';
 import { LuccaIcon } from '@lucca-front/icons';
 import { BubbleIconComponent } from '@lucca-front/ng/bubble-icon';
 import { luNumberAttribute } from '@lucca-front/ng/core';
+import { ReorderHandleComponent } from '@lucca-front/ng/reorder';
 import { CardHeadingLevel, CardSize } from './card.type';
 import { CardWrapperComponent } from './wrapper/card-wrapper.component';
 
 /**
  * Several cards must be grouped in a `lu-card-wrapper`, which carries the list semantics.
+ * A card that carries `cdkDrag` displays a `lu-reorder-handle`: in a `luReorder` list, it can also be moved without dragging.
  * Optional content must be wrapped in an `@if` (`@if (description) { {{ description }} }`): an empty interpolation still counts as content and keeps the space below the title.
  */
 @Component({
@@ -15,7 +18,7 @@ import { CardWrapperComponent } from './wrapper/card-wrapper.component';
 	styleUrl: './card.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
-	imports: [BubbleIconComponent],
+	imports: [BubbleIconComponent, ReorderHandleComponent],
 	host: {
 		class: 'card2',
 		'[class.mod-S]': 'sizeValue() === "S"',
@@ -24,6 +27,11 @@ import { CardWrapperComponent } from './wrapper/card-wrapper.component';
 })
 export class CardComponent {
 	protected readonly wrapperRef = inject(CardWrapperComponent, { optional: true });
+
+	/**
+	 * Only the `cdkDrag` of the card itself: a card nested in a draggable item has no handle
+	 */
+	protected readonly draggable = !!inject(CdkDrag, { optional: true, self: true });
 
 	/**
 	 * Heading level of the card title
@@ -44,4 +52,6 @@ export class CardComponent {
 	protected readonly headingLevelValue = computed(() => this.wrapperRef?.headingLevel() ?? this.headingLevel());
 
 	protected readonly sizeValue = computed(() => this.wrapperRef?.size() ?? this.size());
+
+	protected readonly handleSize = computed(() => (this.sizeValue() === 'S' ? 'XS' : 'S'));
 }

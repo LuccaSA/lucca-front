@@ -5,18 +5,25 @@
 @mixin S {
 	--components-card2-heading-font: var(--pr-t-font-heading-4);
 	--components-card2-illustration-paddingBlock: calc((var(--pr-t-font-heading-4-lineHeight) + var(--pr-t-font-body-S-lineHeight) - var(--pr-t-spacings-400)) / 2);
+	--components-card2-handle-marginBlockStart: calc((var(--pr-t-font-heading-4-lineHeight) - var(--pr-t-spacings-300)) / 2);
 
 	.bubbleIcon {
 		@include bubbleIcon.S;
 	}
 }
 
+// Moving the pointer from the handle selects the text of the cards otherwise. The action stretched over the card already prevents selecting it
+@mixin draggable {
+	--components-card2-userSelect: none;
+}
+
 @mixin grid {
 	--components-card2-alignItems: center;
 	--components-card2-gridTemplate:
-		'illustration heading' auto
-		'content      content' auto
-		/ auto        1fr;
+		'handle  illustration heading' auto
+		'content content      content' auto
+		/ auto   auto         1fr;
+	--components-card2-handle-marginBlockStart: 0;
 	--components-card2-illustration-paddingBlock: 0;
 }
 

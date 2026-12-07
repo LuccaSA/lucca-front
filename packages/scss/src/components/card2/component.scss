@@ -11,6 +11,7 @@
 	font: var(--pr-t-font-body-S);
 	position: relative;
 	isolation: isolate;
+	user-select: var(--components-card2-userSelect);
 	border-radius: var(--pr-t-border-radius-structure);
 	padding: var(--pr-t-spacings-150) var(--pr-t-spacings-200);
 
@@ -19,7 +20,7 @@
 		position: absolute;
 		inset: var(--components-card2-before-inset);
 		z-index: -1;
-		background-color: var(--pr-t-elevation-surface-raised);
+		background-color: var(--components-card2-before-backgroundColor);
 		box-shadow: var(--components-card2-before-boxShadow);
 		border-radius: inherit;
 		transition-duration: var(--commons-animations-durations-fast);
@@ -27,6 +28,15 @@
 	}
 
 	@at-root ($atRoot) {
+		// lu-reorder-handle, above the action stretched over the card, centered on the first line of the title
+		.card2-handle {
+			grid-area: handle;
+			position: relative;
+			z-index: 2;
+			margin-block-start: var(--components-card2-handle-marginBlockStart);
+			margin-inline: calc(var(--pr-t-spacings-100) * -1) var(--pr-t-spacings-50);
+		}
+
 		.card2-illustration {
 			grid-area: illustration;
 			display: flex;

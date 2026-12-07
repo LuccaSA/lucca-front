@@ -11,6 +11,10 @@
 			@include hover;
 		}
 
+		&:has(> .card2-handle) {
+			@include draggable;
+		}
+
 		&:has(.card2-heading-action:focus-visible) {
 			@include focusVisible;
 		}

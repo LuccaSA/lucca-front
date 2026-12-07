@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
+import { CdkDropList } from '@angular/cdk/drag-drop';
+import { ChangeDetectionStrategy, Component, inject, input, ViewEncapsulation } from '@angular/core';
 import { luBooleanAttribute, luNullableNumberAttribute } from '@lucca-front/ng/core';
 import { CardHeadingLevel, CardSize } from '../card.type';
 
@@ -35,4 +36,12 @@ export class CardWrapperComponent {
 	 * Size of every card, overriding the one set on each card
 	 */
 	readonly size = input<CardSize | null>(null);
+
+	constructor() {
+		// The cards are projected in the list element, not in the wrapper itself: a `cdkDropList` set on the wrapper sorts them there
+		const dropList = inject(CdkDropList, { optional: true, self: true });
+		if (dropList && !dropList.elementContainerSelector) {
+			dropList.elementContainerSelector = '.card2Wrapper-list';
+		}
+	}
 }

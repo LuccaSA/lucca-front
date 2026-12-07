@@ -1,7 +1,10 @@
+import { CdkDrag, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import { LOCALE_ID } from '@angular/core';
 import { BubbleIconComponent } from '@lucca-front/ng/bubble-icon';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { CARD_HEADING_LEVEL, CARD_SIZE, CardActionDirective, CardComponent, CardWrapperComponent } from '@lucca-front/ng/card';
-import { Meta, moduleMetadata } from '@storybook/angular-vite';
+import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucca-front/ng/reorder';
+import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
 import { IconsList } from '@/stories/icons-list';
 
@@ -24,6 +27,8 @@ interface CardBasicStory extends CardArgs {
 	wrapperHeadingLevel: number;
 	wrapperSize: string;
 	wrapperAction: boolean;
+	dragAndDrop: boolean;
+	luReorder?: (event: ReorderEvent<string[]>) => void;
 }
 
 const defaultCardArgs: CardArgs = { heading: 'Title', content: 'Card content', action: 'link', disabled: false };
@@ -133,6 +138,19 @@ export default {
 			if: { arg: 'wrapper' },
 			table: { category: 'lu-card-wrapper' },
 		},
+		dragAndDrop: {
+			name: '↳ drag and drop',
+			description:
+				'Rend les cartes déplaçables : `cdkDropList` et `luReorder` sur le wrapper, `cdkDrag` et `luReorderItemLabel` sur chaque carte, qui affiche alors sa poignée. En colonnes (`grid`), la liste passe en `cdkDropListOrientation="mixed"`.',
+			if: { arg: 'wrapper' },
+			table: { category: 'lu-card-wrapper' },
+		},
+		luReorder: {
+			description: 'Événement déclenché lorsqu’une carte est déplacée, à la souris, depuis le menu de sa poignée ou au clavier.',
+			action: 'luReorder',
+			control: false,
+			table: { category: 'outputs', type: { summary: 'ReorderEvent' } },
+		},
 		richContent: {
 			description: 'Remplace l’input `bubbleIcon` par un contenu projeté avec l’attribut `cardHeaderStartSlot` : une bulle avec une autre direction, ou un autre visuel.',
 			table: { category: 'story' },
@@ -140,11 +158,16 @@ export default {
 	},
 	decorators: [
 		moduleMetadata({
-			imports: [CardComponent, CardActionDirective, CardWrapperComponent, BubbleIconComponent, ButtonComponent],
+			imports: [CardComponent, CardActionDirective, CardWrapperComponent, BubbleIconComponent, ButtonComponent, CdkDropList, CdkDrag, ReorderDirective, ReorderItemLabelDirective],
 		}),
+		applicationConfig({ providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] }),
 	],
-	render: ({ headingLevel, size, bubbleIcon, richContent, wrapper, grid, plain, cards, wrapperHeadingLevel, wrapperSize, wrapperAction, ...cardArgs }: CardBasicStory, { argTypes }) => {
+	render: (
+		{ headingLevel, size, bubbleIcon, richContent, wrapper, grid, plain, cards, wrapperHeadingLevel, wrapperSize, wrapperAction, dragAndDrop, luReorder, ...cardArgs }: CardBasicStory,
+		{ argTypes },
+	) => {
 		const cardInputs = wrapper ? '' : generateInputs({ headingLevel: `${headingLevel}`, size }, argTypes);
+		const draggable = wrapper && dragAndDrop;
 		const getCardTemplate = ({ heading, content, action, disabled }: CardArgs) => {
 			const bubbleIconAttr = !richContent && bubbleIcon ? ` bubbleIcon="${bubbleIcon}"` : '';
 			const headerStartTemplate = richContent
@@ -158,11 +181,15 @@ export default {
 				? `
 	${content}`
 				: '';
-			return `<lu-card${cardInputs}${bubbleIconAttr}>${headerStartTemplate}
+			const dragAttrs = draggable ? ` cdkDrag [luReorderItemLabel]="card"` : '';
+			return `<lu-card${cardInputs}${dragAttrs}${bubbleIconAttr}>${headerStartTemplate}
 	${actionTemplate}${contentTemplate}
 </lu-card>`;
 		};
 		const gridAttr = grid ? ' grid' : '';
+		// In columns, the cards wrap: the CDK sorts them on both axes
+		const dropListAttrs = draggable ? ` cdkDropList${grid ? ' cdkDropListOrientation="mixed"' : ''} luReorder (luReorder)="onReorder($event)"` : '';
+		const cardTitles = Array.from({ length: cards }, (_, index) => (index === 0 ? cardArgs.heading : `${defaultCardArgs.heading} ${index + 1}`));
 		const plainAttr = plain ? ' plain' : '';
 		// The defaults (level 3, size M) render like a wrapper without these inputs
 		const wrapperHeadingLevelAttr = wrapperHeadingLevel !== 3 ? ` headingLevel="${wrapperHeadingLevel}"` : '';
@@ -171,12 +198,25 @@ export default {
 			? `
     <button type="button" luButton cardWrapperAction>Button</button>`
 			: '';
+		// Draggable cards are rendered from a list, so that moving one reorders it
+		const cardsTemplate = draggable
+			? `    @for (card of cardTitles; track card) {
+${getCardTemplate({ ...cardArgs, heading: '{{ card }}' }).replace(/^/gm, '        ')}
+    }`
+			: Array.from({ length: cards }, (_, index) => getCardTemplate(index === 0 ? cardArgs : defaultCardArgs))
+					.map((card) => card.replace(/^/gm, '    '))
+					.join('\n');
 		return {
+			props: {
+				cardTitles,
+				onReorder: (event: ReorderEvent<string[]>) => {
+					moveItemInArray(cardTitles, event.previousIndex, event.currentIndex);
+					luReorder?.(event);
+				},
+			},
 			template: wrapper
-				? `<lu-card-wrapper${gridAttr}${plainAttr}${wrapperHeadingLevelAttr}${wrapperSizeAttr}>
-${Array.from({ length: cards }, (_, index) => getCardTemplate(index === 0 ? cardArgs : defaultCardArgs))
-	.map((card) => card.replace(/^/gm, '    '))
-	.join('\n')}${wrapperActionTemplate}
+				? `<lu-card-wrapper${gridAttr}${plainAttr}${wrapperHeadingLevelAttr}${wrapperSizeAttr}${dropListAttrs}>
+${cardsTemplate}${wrapperActionTemplate}
 </lu-card-wrapper>`
 				: getCardTemplate(cardArgs),
 		};
@@ -196,6 +236,7 @@ export const Basic = {
 		wrapperHeadingLevel: 3,
 		wrapperSize: 'M',
 		wrapperAction: false,
+		dragAndDrop: false,
 		richContent: false,
 	},
 };
