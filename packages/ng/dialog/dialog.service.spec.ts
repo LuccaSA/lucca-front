@@ -474,4 +474,40 @@ describe(LuDialogService.name, () => {
 		// Assert
 		expect(dialogElement()).toBeNull();
 	});
+
+	describe('page scroll', () => {
+		// happy-dom lays nothing out: the height of the page is set by each test
+		let pageHeight = 0;
+
+		beforeEach(() => {
+			pageHeight = 0;
+			Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, get: () => pageHeight });
+		});
+
+		afterEach(() => {
+			Reflect.deleteProperty(document.documentElement, 'scrollHeight');
+			document.documentElement.classList.remove('cdk-global-scrollblock');
+		});
+
+		function isPageScrollLocked(): boolean {
+			return document.documentElement.classList.contains('cdk-global-scrollblock');
+		}
+
+		it.each<{ closing: string; close: (ref: LuDialogRef<GardenDialogComponent>) => void }>([
+			{ closing: 'dismissed', close: (ref) => ref.dismiss() },
+			{ closing: 'closed', close: (ref) => ref.close('Carrot') },
+		])('should release the page scroll when the dialog is $closing before the next render', ({ close }) => {
+			// Arrange
+			pageHeight = 5000;
+			const ref = service.open({ content: GardenDialogComponent });
+
+			// Act
+			close(ref);
+			TestBed.tick();
+
+			// Assert
+			expect(dialogElement()).toBeNull();
+			expect(isPageScrollLocked()).toBe(false);
+		});
+	});
 });

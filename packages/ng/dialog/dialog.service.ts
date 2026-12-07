@@ -73,7 +73,15 @@ export class LuDialogService {
 		// overflows at attach time, which can miss for dialogs opened asynchronously (e.g. via a route).
 		// With `provideLuDialog()` on a directive, `#injector` is the trigger's node injector.
 		// A `lu-dropdown-action` trigger is already destroyed by this click: `afterNextRender` on it would throw `NG0911`.
-		afterNextRender(() => scrollStrategy.enable(), { injector: this.#environmentInjector });
+		afterNextRender(
+			() => {
+				// A dialog closed in between has already released the scroll: enabling it again would lock the page.
+				if (cdkRef.overlayRef.hasAttached()) {
+					scrollStrategy.enable();
+				}
+			},
+			{ injector: this.#environmentInjector },
+		);
 
 		if (cdkRef.componentRef) {
 			const renderer = cdkRef.componentRef.injector.get(Renderer2);
