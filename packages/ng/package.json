@@ -30,10 +30,10 @@
   ],
   "author": "Guilde Front Lucca <guilde-front@lucca.fr>",
   "peerDependencies": {
-    "@angular/common": "^22.0.0",
-    "@angular/core": "^22.0.0",
+    "@angular/common": "^22.1.0",
+    "@angular/core": "^22.1.0",
     "@angular/cdk": "^22.0.0",
-    "@angular/animations": "^22.0.0",
+    "@angular/animations": "^22.1.0",
     "@lucca-front/icons": "*",
     "@lucca-front/scss": "*",
     "@lucca/prisme": "*",

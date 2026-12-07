@@ -1,5 +1,6 @@
 import { ComponentType } from '@angular/cdk/overlay';
 import { ApplicationRef, Injector } from '@angular/core';
+import { CssVarNamespacer } from '@angular/platform-browser';
 import { LuDialogConfig, LuDialogRef, LuDialogService } from '@lucca-front/ng/dialog';
 import { take } from 'rxjs';
 
@@ -47,7 +48,7 @@ export function openSelectPanelSheet<TPanel>(dialogService: LuDialogService, pan
 	const searchInput = dialogRef.cdkRef.overlayRef.overlayElement.querySelector<HTMLInputElement>('.textField-input-value');
 	searchInput?.focus();
 
-	trackVisibleViewport(dialogRef);
+	trackVisibleViewport(dialogRef, injector.get(CssVarNamespacer));
 
 	return dialogRef;
 }
@@ -67,16 +68,18 @@ export function openSelectPanelSheet<TPanel>(dialogService: LuDialogService, pan
  * are also read by any other dialog in `mode: 'sheet'` (e.g. approbation-inbox's), and a document-wide
  * value would leak this select's keyboard tracking onto an unrelated sheet stacked underneath it.
  */
-function trackVisibleViewport<TPanel>(dialogRef: LuDialogRef<TPanel, never>): void {
+function trackVisibleViewport<TPanel>(dialogRef: LuDialogRef<TPanel, never>, cssVars: CssVarNamespacer): void {
 	const viewport = window.visualViewport;
 	if (!viewport) {
 		return;
 	}
 
 	const style = dialogRef.cdkRef.overlayRef.overlayElement.style;
+	const visibleViewportBlockSize = cssVars.namespace('--components-dialog-visibleViewportBlockSize');
+	const insetBlockEnd = cssVars.namespace('--components-dialog-insetBlockEnd');
 	const update = (): void => {
-		style.setProperty('--components-dialog-visibleViewportBlockSize', `${viewport.height}px`);
-		style.setProperty('--components-dialog-insetBlockEnd', `${window.innerHeight - viewport.height - viewport.offsetTop}px`);
+		style.setProperty(visibleViewportBlockSize, `${viewport.height}px`);
+		style.setProperty(insetBlockEnd, `${window.innerHeight - viewport.height - viewport.offsetTop}px`);
 		// The initially-selected option scrolls into view as soon as it's rendered (see
 		// `scrollIntoViewOnceReady`), which — with the opening animation disabled — happens before the
 		// keyboard has finished opening and before the resize above has clamped the sheet down to its
@@ -92,7 +95,7 @@ function trackVisibleViewport<TPanel>(dialogRef: LuDialogRef<TPanel, never>): vo
 	dialogRef.closed$.pipe(take(1)).subscribe(() => {
 		viewport.removeEventListener('resize', update);
 		viewport.removeEventListener('scroll', update);
-		style.removeProperty('--components-dialog-visibleViewportBlockSize');
-		style.removeProperty('--components-dialog-insetBlockEnd');
+		style.removeProperty(visibleViewportBlockSize);
+		style.removeProperty(insetBlockEnd);
 	});
 }
