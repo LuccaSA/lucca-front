@@ -67,13 +67,7 @@ export const prCells = (pr) => [
 function compareMilestones(a, b) {
 	if (a === b) return 0;
 	if (!a || !b) return a ? -1 : 1;
-	const [partsA, partsB] = [a, b].map((title) => title.split('.').map(Number));
-	if ([...partsA, ...partsB].some(Number.isNaN)) return a.localeCompare(b);
-	for (let i = 0; i < Math.max(partsA.length, partsB.length); i++) {
-		const diff = (partsA[i] ?? 0) - (partsB[i] ?? 0);
-		if (diff) return diff;
-	}
-	return 0;
+	return a.localeCompare(b, undefined, { numeric: true });
 }
 
 let openMilestonesPromise;
