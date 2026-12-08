@@ -17,4 +17,11 @@ export interface TreeGenerator<T, R extends TreeNode<unknown>> {
 	 * to the children known at that moment.
 	 */
 	readonly parentStandsForChildren?: boolean;
+
+	/**
+	 * Whether an option sits somewhere under a branch. A folded branch shows how many of its
+	 * descendants are selected, and a generator fetching children on unfold has to answer for the
+	 * ones not loaded yet. Left out, only the children the tree holds are counted.
+	 */
+	isDescendant?(option: T, ancestor: T): boolean;
 }

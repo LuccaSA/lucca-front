@@ -1,6 +1,6 @@
-import { expect, screen, userEvent, within } from 'storybook/test';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { createTestStory } from '@/helpers/stories';
-import { waitForAngular } from '@/helpers/test';
+import { pressArrowKey, waitForAngular } from '@/helpers/test';
 import meta, { LegalEntitiesEstablishments } from '@/stories/forms/select/multi-select.stories';
 
 export default {
@@ -21,6 +21,46 @@ function disclosureOf(row: HTMLElement): HTMLElement {
 
 function rowOf(tree: HTMLElement, name: string): HTMLElement {
 	return within(tree).getByText(name).closest('[role="treeitem"]') as HTMLElement;
+}
+
+/** The row itself, without the establishments nested in the same treeitem. */
+function rowContentOf(row: HTMLElement): HTMLElement {
+	return row.querySelector<HTMLElement>(':scope > .listboxOption-content')!;
+}
+
+function loadingRowOf(row: HTMLElement): Element | null {
+	return row.querySelector(':scope > .listboxOptionWrapper > .skeleton.is-loading');
+}
+
+/** The label of the row the combobox points at. */
+function activeRowName(): string {
+	const combobox = screen.getAllByRole('combobox').find((element) => element.hasAttribute('aria-activedescendant'));
+	const active = document.getElementById(combobox?.getAttribute('aria-activedescendant') ?? '');
+	return active?.querySelector(':scope > .listboxOption-content .listboxOption-content-value')?.textContent?.trim() ?? '';
+}
+
+/**
+ * Rows as tall as in production (~2.75rem), so a legal entity and its establishments overflow the
+ * panel the way they do for real: the test fonts leave them too short for the panel to scroll.
+ */
+function ensureRealisticTreeRows(): void {
+	if (document.getElementById('test-tree-row-styles')) {
+		return;
+	}
+	const style = document.createElement('style');
+	style.id = 'test-tree-row-styles';
+	style.textContent = `.lu-select-panel-layout-content [role='treeitem'] > .listboxOption-content { min-block-size: 2.75rem; }`;
+	document.head.appendChild(style);
+}
+
+function isVisibleInPanel(element: HTMLElement): boolean {
+	let container = element.parentElement;
+	while (container && container.scrollHeight <= container.clientHeight + 1) {
+		container = container.parentElement;
+	}
+	const bounds = container!.getBoundingClientRect();
+	const rect = element.getBoundingClientRect();
+	return rect.height > 0 && rect.top >= bounds.top - 2 && rect.bottom <= bounds.bottom + 2;
 }
 
 export const LegalEntitiesEstablishmentsTEST = createTestStory(LegalEntitiesEstablishments, async ({ canvasElement, step }) => {
@@ -47,7 +87,10 @@ export const LegalEntitiesEstablishmentsTEST = createTestStory(LegalEntitiesEsta
 		await waitForAngular();
 
 		await expect(rowOf(tree, 'Lucca FR').getAttribute('aria-expanded')).toBe('true');
+		// The handler is delayed: the loading row of the listbox stands where the establishments will be
+		await expect(loadingRowOf(rowOf(tree, 'Lucca FR'))).not.toBeNull();
 		await expect(await panel.findByText('Lucca Paris')).toBeVisible();
+		await expect(loadingRowOf(rowOf(tree, 'Lucca FR'))).toBeNull();
 	});
 
 	await step('Selecting one establishment leaves its legal entity unchecked', async () => {
@@ -98,5 +141,32 @@ export const LegalEntitiesEstablishmentsTEST = createTestStory(LegalEntitiesEsta
 		await expect(model.textContent).toContain('"name": "Lucca Marseille"');
 		await expect(model.textContent).not.toContain('"name": "Lucca Paris"');
 		await expect(chipIcons(canvasElement)).toHaveLength(0);
+	});
+
+	await step('Climbing back to a legal entity with ArrowLeft scrolls its row into view', async () => {
+		ensureRealisticTreeRows();
+		// The last establishment of Lucca FR sits far below it, past the bottom of the panel
+		for (let i = 0; i < 20 && activeRowName() !== 'Lucca Lille'; i++) {
+			await pressArrowKey('ArrowDown');
+		}
+		await expect(activeRowName()).toBe('Lucca Lille');
+
+		await pressArrowKey('ArrowLeft');
+		await expect(activeRowName()).toBe('Lucca FR');
+		// The row holds its establishments: the row itself has to come into view, not just its block
+		await waitFor(() => expect(isVisibleInPanel(rowContentOf(rowOf(tree, 'Lucca FR')))).toBe(true));
+	});
+
+	await step('A folded legal entity counts the establishments selected under it', async () => {
+		await userEvent.click(disclosureOf(rowOf(tree, 'Lucca FR')));
+		await waitForAngular();
+
+		// Every establishment of Lucca FR but Lucca Paris, picked one by one in the step above
+		const badge = rowContentOf(rowOf(tree, 'Lucca FR')).querySelector('lu-numeric-badge');
+		await expect(badge?.textContent?.trim()).toBe('9');
+
+		await userEvent.click(disclosureOf(rowOf(tree, 'Lucca FR')));
+		await waitForAngular();
+		await expect(rowContentOf(rowOf(tree, 'Lucca FR')).querySelector('lu-numeric-badge')).toBeNull();
 	});
 });

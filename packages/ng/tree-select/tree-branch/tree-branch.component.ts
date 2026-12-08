@@ -12,11 +12,12 @@ import {
 	ɵIsSelectedStrategy,
 	ɵLuOptionComponent,
 } from '@lucca-front/ng/core-select';
-import { Treeitem } from '@lucca-front/ng/listbox';
+import { OptionComponent as ListboxOptionComponent, Treeitem } from '@lucca-front/ng/listbox';
+import { ɵinjectRandomPercent } from '@lucca/prisme/core';
 
 @Component({
 	selector: 'lu-tree-branch',
-	imports: [ɵCoreSelectPanelElement, LuIsOptionSelectedPipe, ɵLuOptionComponent, Treeitem],
+	imports: [ɵCoreSelectPanelElement, LuIsOptionSelectedPipe, ɵLuOptionComponent, Treeitem, ListboxOptionComponent],
 	templateUrl: './tree-branch.component.html',
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -132,6 +133,32 @@ export class TreeBranchComponent<T> {
 		const branch = this.branch();
 		return this.collapsable() && !branch.ɵcollapsed && (branch.expandable ?? (branch.children?.length ?? 0) > 0);
 	});
+
+	/**
+	 * How many of the rows this branch holds are selected, shown on its row while it is folded so a
+	 * selection is never lost from sight. Zero while unfolded, where the rows show for themselves,
+	 * and when a rule on this row or above covers them all.
+	 */
+	protected readonly selectedDescendantCount = computed(() => {
+		if (!this.foldable() || this.isExpanded() || this.coveredByRule() || this.#isSelectedInOwnRight()) {
+			return 0;
+		}
+		const node = this.branch().node;
+		const selectedOptions = this.selectedOptions();
+		const treeGenerator = this.selectInputComponent.treeGenerator;
+		if (treeGenerator?.isDescendant) {
+			return selectedOptions.filter((option) => treeGenerator.isDescendant!(option, node)).length;
+		}
+		const optionComparer = this.optionComparer();
+		const descendants = this.flattenTree(this.branch(), true);
+		return selectedOptions.filter((option) => descendants.some((descendant) => optionComparer(descendant, option))).length;
+	});
+
+	/** An unfolded branch whose children are still loading shows a row in their place. */
+	protected readonly showsLoadingRow = computed(() => !!this.branch().loading && !this.branch().ɵcollapsed && this.isExpanded());
+
+	/** Drawn once per branch: a width changing on every check would make the row flicker. */
+	protected readonly skeletonWidth = ɵinjectRandomPercent(20, 80)();
 
 	// A collapsed branch keeps its children to select them, but doesn't display them
 	protected readonly displayChildren = computed(() => !!this.branch().children?.length && !this.branch().ɵcollapsed);

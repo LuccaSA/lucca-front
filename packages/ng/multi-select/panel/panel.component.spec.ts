@@ -323,6 +323,30 @@ describe('LuMultiSelectPanelComponent (tree mode)', () => {
 		expect(leaf.querySelector('.listboxOption-content-disclosure-icon')).toBeNull();
 	}));
 
+	it('should count the selected rows a folded branch holds on its row, and only while folded', fakeAsync(() => {
+		fixture.componentInstance.collapsable = true;
+		fixture.componentInstance.value = [tomato];
+		openPanel();
+
+		const badge = () => rootRow().querySelector(':scope > .listboxOption-content lu-numeric-badge');
+		expect(badge()?.textContent?.trim()).toBe('1');
+		// The badge is hidden from assistive technologies, which read the count from the row's own text
+		expect(badge()?.getAttribute('aria-hidden')).toBe('true');
+		expect(rootRow().querySelector(':scope > .listboxOption-content .pr-u-mask')?.textContent?.trim()).toBe('1 selected');
+
+		// Unfolded, the selected rows show for themselves
+		pressKey('ArrowRight');
+		expect(badge()).toBeNull();
+	}));
+
+	it('should not count anything on a folded branch selected itself', fakeAsync(() => {
+		fixture.componentInstance.collapsable = true;
+		fixture.componentInstance.value = [red, tomato, radish];
+		openPanel();
+
+		expect(rootRow().querySelector('lu-numeric-badge')).toBeNull();
+	}));
+
 	it('should unfold and fold the highlighted branch with the arrow keys', fakeAsync(() => {
 		fixture.componentInstance.collapsable = true;
 		openPanel();

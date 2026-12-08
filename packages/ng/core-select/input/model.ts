@@ -18,6 +18,12 @@ export interface TreeNode<T> {
 	expanded?: boolean;
 
 	/**
+	 * The children are on their way, for a tree that fetches them on unfold: an unfolded branch
+	 * shows a loading row where they will appear.
+	 */
+	loading?: boolean;
+
+	/**
 	 * Internal: the node is displayed without its children, which it still selects (eg. the "My department" option).
 	 */
 	ɵcollapsed?: boolean;

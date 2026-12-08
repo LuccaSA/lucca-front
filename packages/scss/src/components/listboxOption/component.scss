@@ -37,6 +37,10 @@
 			box-shadow: var(--components-listboxOption-content-boxShadow);
 			overflow-wrap: anywhere;
 
+			// Set by a host that scrolls the row into view rather than itself: no default here, which would shadow it
+			scroll-margin-block: var(--components-listboxOption-content-scrollMarginBlock, 0);
+			scroll-margin-inline: var(--components-listboxOption-content-scrollMarginInline, 0);
+
 			&::before {
 				content: var(--components-listboxOption-content-before-content);
 				position: absolute;

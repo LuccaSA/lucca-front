@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
 import { LuCoreSelectLegalEntitiesEstablishmentsDirective } from './legal-entities-establishments.directive';
@@ -23,10 +23,15 @@ const collection = <T>(items: T[], nextCursor: string | null = null, embedded: R
 @Component({
 	selector: 'lu-legal-entity-establishment-host',
 	imports: [LuMultiSelectInputComponent, LuCoreSelectLegalEntitiesEstablishmentsDirective],
-	template: `<lu-multi-select legalEntitiesEstablishments />`,
+	template: `<lu-multi-select legalEntitiesEstablishments [filters]="filters()" [operationIds]="operationIds()" [uniqueOperationIds]="uniqueOperationIds()" [appInstanceId]="appInstanceId()" />`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class LuLegalEntityEstablishmentHostComponent {
+	readonly filters = signal<Record<string, string | number | boolean> | null>(null);
+	readonly operationIds = signal<number[] | null>(null);
+	readonly uniqueOperationIds = signal<number[] | null>(null);
+	readonly appInstanceId = signal<number | null>(null);
+
 	readonly multiSelect = viewChild.required<LuMultiSelectInputComponent<LuLegalEntityEstablishmentOption>>(LuMultiSelectInputComponent);
 	readonly directive = viewChild.required(LuCoreSelectLegalEntitiesEstablishmentsDirective);
 }
@@ -380,6 +385,103 @@ describe(LuCoreSelectLegalEntitiesEstablishmentsDirective.name, () => {
 		expect(luLegalEntityEstablishmentRequired(control(null))).toEqual({ required: true });
 		expect(luLegalEntityEstablishmentRequired(control({ legalEntities: [], establishments: [] }))).toEqual({ required: true });
 		expect(luLegalEntityEstablishmentRequired(control({ legalEntities: [legalEntity('le-1', 'Lucca SAS')], establishments: [] }))).toBeNull();
+	});
+
+	describe('restrictions', () => {
+		const restrictionsOf = (request: { request: { params: { get: (name: string) => string | null } } }) =>
+			['operations', 'uniqueOperations', 'appInstanceId', 'isArchived'].map((name) => request.request.params.get(name));
+
+		beforeEach(() => {
+			host.filters.set({ isArchived: false });
+			host.operationIds.set([1, 2]);
+			host.uniqueOperationIds.set([3]);
+			host.appInstanceId.set(4);
+			fixture.detectChanges();
+		});
+
+		it('should restrict the list and the establishments of an unfolded legal entity', fakeAsync(() => {
+			openPanel();
+			const list = httpTestingController.expectOne((request) => request.url === legalEntitiesUrl);
+			expect(restrictionsOf(list)).toEqual(['1,2', '3', '4', 'false']);
+			list.flush(collection([legalEntity('le-1', 'Lucca SAS')]));
+			tick();
+			fixture.detectChanges();
+
+			expandLegalEntity('le-1', 'Lucca SAS');
+			const establishments = httpTestingController.expectOne((request) => request.url === establishmentsUrl);
+			expect(restrictionsOf(establishments)).toEqual(['1,2', '3', '4', 'false']);
+			expect(establishments.request.params.get('legalEntity.id')).toBe('le-1');
+			establishments.flush(collection([]));
+			tick();
+		}));
+
+		it('should restrict both halves of a search', fakeAsync(() => {
+			openPanel();
+			flushLegalEntities();
+
+			host.multiSelect().clueChanged('lucca');
+			fixture.detectChanges();
+			tick(300);
+
+			const requests = httpTestingController.match((request) => request.url === legalEntitiesUrl || request.url === establishmentsUrl);
+			expect(requests.length).toBe(2);
+			requests.forEach((request) => {
+				expect(restrictionsOf(request)).toEqual(['1,2', '3', '4', 'false']);
+				request.flush(collection([]));
+			});
+			tick();
+		}));
+
+		it('should fetch the establishments again once the restrictions change', fakeAsync(() => {
+			openPanel();
+			flushLegalEntities();
+			expandLegalEntity('le-1', 'Lucca SAS');
+			httpTestingController.expectOne((request) => request.url === establishmentsUrl).flush(collection([establishment('be-10', 'Lucca Brest', 'le-1')]));
+			tick();
+
+			host.uniqueOperationIds.set([5]);
+			fixture.detectChanges();
+			tick(300);
+			fixture.detectChanges();
+			flushLegalEntities();
+
+			// The establishments fetched under the previous operations may not be selectable anymore
+			expandLegalEntity('le-1', 'Lucca SAS', false);
+			expandLegalEntity('le-1', 'Lucca SAS');
+			const establishments = httpTestingController.expectOne((request) => request.url === establishmentsUrl);
+			expect(establishments.request.params.get('uniqueOperations')).toBe('5');
+			establishments.flush(collection([]));
+			tick();
+		}));
+	});
+
+	it('should flag a legal entity as loading while its establishments are on their way', fakeAsync(() => {
+		openPanel();
+		flushLegalEntities();
+
+		const loading = () =>
+			host
+				.directive()
+				.generateTrees([...host.multiSelect().dataSourceOptions()])
+				.map((tree) => !!tree.loading);
+
+		expandLegalEntity('le-1', 'Lucca SAS');
+		expect(loading()).toEqual([true, false]);
+
+		httpTestingController.expectOne((request) => request.url === establishmentsUrl).flush(collection([establishment('be-10', 'Lucca Brest', 'le-1')]));
+		tick();
+		fixture.detectChanges();
+
+		expect(loading()).toEqual([false, false]);
+	}));
+
+	it('should tell the establishments a legal entity holds, loaded or not, from their own reference', () => {
+		const directive = host.directive();
+		const lucca = legalEntity('le-1', 'Lucca SAS');
+
+		expect(directive.isDescendant(establishment('be-10', 'Lucca Brest', 'le-1'), lucca)).toBe(true);
+		expect(directive.isDescendant(establishment('be-20', 'Lucca Munich', 'le-2'), lucca)).toBe(false);
+		expect(directive.isDescendant(legalEntity('le-2', 'Lucca Software GMBH'), lucca)).toBe(false);
 	});
 
 	it('should nest establishments under their legal entity and ask the panel to fold them', fakeAsync(() => {

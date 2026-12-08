@@ -8,7 +8,8 @@
 		@include multipleHover;
 	}
 
-	&:active {
+	// Pressing the chevron folds the row without selecting it: the row must not look pressed meanwhile
+	&:active:not(:has(.listboxOption-content-disclosure:active)) {
 		@include multipleActive;
 	}
 
@@ -23,7 +24,7 @@
 				@include multipleSelectedHover;
 			}
 
-			&:active {
+			&:active:not(:has(.listboxOption-content-disclosure:active)) {
 				@include multipleSelectedActive;
 			}
 		}
@@ -42,7 +43,7 @@
 				@include multipleMixedHover;
 			}
 
-			&:active {
+			&:active:not(:has(.listboxOption-content-disclosure:active)) {
 				@include multipleMixedActive;
 			}
 		}
@@ -174,7 +175,7 @@
 					}
 				}
 
-				&:active {
+				&:active:not(:has(.listboxOption-content-disclosure:active)) {
 					@include selectedActive;
 				}
 			}
@@ -219,7 +220,7 @@
 			}
 		}
 
-		&:active {
+		&:active:not(:has(.listboxOption-content-disclosure:active)) {
 			@include active;
 		}
 	}

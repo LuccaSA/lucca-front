@@ -16,9 +16,10 @@ import {
 	untracked,
 	viewChild,
 } from '@angular/core';
-import { intlInputOptions, isNil, luBooleanAttribute, luOptionalNumberAttribute, PortalDirective, ɵeffectWithDeps } from '@lucca-front/ng/core';
+import { intlInputOptions, IntlParamsPipe, isNil, luBooleanAttribute, luOptionalNumberAttribute, PortalDirective, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { OptionComponent as ListboxOptionComponent, Treeitem } from '@lucca-front/ng/listbox';
 import { IconComponent } from '@lucca-front/ng/icon';
+import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { asyncScheduler, observeOn } from 'rxjs';
 import { CoreSelectPanelInstance, SELECT_PANEL_INSTANCE } from '../panel/panel.instance';
@@ -35,7 +36,7 @@ import { LU_OPTION_TRANSLATIONS } from './option.translate';
 	templateUrl: './option.component.html',
 	styleUrl: './option.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [LuOptionOutletDirective, PortalDirective, LuOptionGroupPipe, LuTooltipTriggerDirective, NgTemplateOutlet, ListboxOptionComponent, IconComponent],
+	imports: [LuOptionOutletDirective, PortalDirective, LuOptionGroupPipe, LuTooltipTriggerDirective, NgTemplateOutlet, ListboxOptionComponent, IconComponent, NumericBadgeComponent, IntlParamsPipe],
 	host: {
 		class: 'selectOption',
 	},
@@ -58,6 +59,9 @@ export class LuOptionComponent<T> implements OnInit {
 
 	/** Whether the folded children are shown. The chevron of the listbox option toggles it. */
 	readonly expanded = model(false);
+
+	/** Selected rows held under this one, shown as a badge on the row when above zero. */
+	readonly selectedDescendantCount = input(0);
 
 	/**
 	 * Position of this row among its siblings in a tree, from 1. Set, the row also exposes its
@@ -111,12 +115,22 @@ export class LuOptionComponent<T> implements OnInit {
 	protected elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 	protected selectId = inject(SELECT_ID);
 
+	/**
+	 * What the highlight scrolls into view. A tree row holds its children inside its host, so the host
+	 * can be taller than the panel: already in view through its children, it would not scroll, leaving
+	 * the row itself out of sight — climbing back to a parent with ArrowLeft did exactly that.
+	 */
+	#scrollTarget(): HTMLElement {
+		const host = this.elementRef.nativeElement;
+		return (this.treeitemContent() && host.querySelector<HTMLElement>(':scope > .listboxOption > .listboxOption-content')) || host;
+	}
+
 	constructor() {
 		ɵeffectWithDeps([this.selectableItem.isHighlighted], (isHighlighted, onCleanup) => {
 			if (isHighlighted && !untracked(this.#panelRef.pointerNavigation)) {
 				// Wait for the panel layout to settle (opening animation) before scrolling,
 				// otherwise the browser computes a bogus scroll position.
-				onCleanup(scrollIntoViewOnceReady(this.elementRef.nativeElement, this.#injector, () => this.scrollIntoViewOptions()));
+				onCleanup(scrollIntoViewOnceReady(this.#scrollTarget(), this.#injector, () => this.scrollIntoViewOptions()));
 			}
 		});
 

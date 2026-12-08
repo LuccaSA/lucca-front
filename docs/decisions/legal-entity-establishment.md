@@ -143,3 +143,31 @@ Status: accepted
 **Decision** — An option is the legal entity or the establishment exactly as the API returns it: nothing is mapped, trimmed or added, and the value publishes those same objects. No `kind` marks the level: an establishment always carries the reference to its legal entity and a legal entity never does, which `luIsEstablishmentOption` and `luIsLegalEntityOption` read.
 
 **Consequences** — A legal entity is labelled by `legalName` and an establishment by `name`, so the directive installs its own option renderer, the default one reading `name` only. The option key still qualifies the id with the level, since the two collections may share ids. The types declare only the fields the select reads; every other field is there at runtime.
+
+## 2026-12-08 — A folded legal entity counts the establishments selected under it
+
+Status: accepted
+
+**Context** — Review: once a legal entity is folded, nothing in the list tells that establishments are selected under it, and the user has to unfold every row to find them back.
+
+**Decision** — A folded row shows a numeric badge with the number of rows it holds that are selected, and no badge once unfolded, where they show for themselves, nor when the row is a selected rule. Establishments are fetched on unfold, so the selected ones are often not in the tree yet: the count asks the tree generator, through an optional `isDescendant`, whether a selected option sits under the row, and the directive answers from the establishment's reference to its legal entity. A generator without it falls back on the children it holds.
+
+**Consequences** — The badge is hidden from assistive technologies, which read the count from a masked text of the row. Any collapsable tree gets the badge, since it lives in the branch.
+
+## 2026-12-08 — Unfolding shows the loading row of the listbox
+
+Status: accepted
+
+**Context** — Review: unfolding a legal entity showed nothing until its establishments came back, which reads as an empty branch on a slow network.
+
+**Decision** — A tree node may say its children are `loading`. An unfolded branch then shows, where they will appear, the same inert skeleton row the listbox shows while a page loads. The directive flags a legal entity while its establishments are on their way, and clears it when they come back or the request fails.
+
+## 2026-12-08 — The same restrictions as the establishments directive
+
+Status: accepted
+
+**Context** — Review: the select must honour the operations a product restricts its scope fields with, as the other API selects do.
+
+**Decision** — The directive takes `operationIds`, `uniqueOperationIds`, `appInstanceId` and `filters`, sent as `operations`, `uniqueOperations`, `appInstanceId` and as-is on every request: the list, both halves of a search and the establishments of an unfolded legal entity. Establishments fetched under other restrictions are dropped when they change, rather than kept across them like they are across searches.
+
+**Revisit if** — The v5 collections name these filters differently: the inputs stay, only the query params change.

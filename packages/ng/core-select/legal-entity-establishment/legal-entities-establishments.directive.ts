@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Directive, OnInit, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { luNullableNumberAttribute } from '@lucca-front/ng/core';
 import { TreeGenerator, TreeNode, applySearchDelimiter, luAccumulatePages } from '@lucca-front/ng/core-select';
 import { ALuCoreSelectApiDirective } from '@lucca-front/ng/core-select/api';
 import { BehaviorSubject, Observable, finalize, forkJoin, map, of, takeUntil, tap } from 'rxjs';
@@ -71,6 +72,37 @@ export class LuCoreSelectLegalEntitiesEstablishmentsDirective
 	readonly establishmentsUrl = input<string>('/lucca-api/business-establishments');
 	readonly searchDelimiter = input<string>(' ');
 
+	/** Extra query params, sent to both collections. */
+	readonly filters = input<Record<string, string | number | boolean> | null>(null);
+
+	/** Restricts both levels to the ones the user can act on through any of these operations, sent as `operations`. */
+	readonly operationIds = input<readonly number[] | null>(null);
+
+	/** Restricts both levels to the ones the user can act on through each of these operations, sent as `uniqueOperations`. */
+	readonly uniqueOperationIds = input<readonly number[] | null>(null);
+
+	/** The application instance the operations belong to, sent as `appInstanceId`. */
+	readonly appInstanceId = input(null, { transform: luNullableNumberAttribute });
+
+	/**
+	 * What restricts the selectable rows, sent with every request: the list, the search on both
+	 * levels and the establishments of an unfolded legal entity.
+	 */
+	readonly #restrictionParams = computed<Record<string, string | number | boolean>>(() => {
+		const operationIds = this.operationIds();
+		const uniqueOperationIds = this.uniqueOperationIds();
+		const appInstanceId = this.appInstanceId();
+		return {
+			...this.filters(),
+			...(operationIds ? { operations: operationIds.join(',') } : {}),
+			...(uniqueOperationIds ? { uniqueOperations: uniqueOperationIds.join(',') } : {}),
+			...(appInstanceId ? { appInstanceId } : {}),
+		};
+	});
+
+	/** The restrictions the establishments in `#allChildren` were fetched with. */
+	#allChildrenRestrictions = '';
+
 	/**
 	 * Establishments are folded under their legal entity. Read by the panel through the tree generator
 	 * contract: without it the list would have to load every establishment of every legal entity up
@@ -132,7 +164,7 @@ export class LuCoreSelectLegalEntitiesEstablishmentsDirective
 	protected override readonly paramsSignal = computed<Record<string, string | number | boolean>>(() => {
 		const clue = this.clue();
 		// Neither collection takes a sort, so the order is the one the API returns.
-		const params: Record<string, string | number | boolean> = {};
+		const params: Record<string, string | number | boolean> = { ...this.#restrictionParams() };
 		if (clue) {
 			params['search'] = applySearchDelimiter(clue, this.searchDelimiter());
 		}
@@ -181,6 +213,14 @@ export class LuCoreSelectLegalEntitiesEstablishmentsDirective
 		this.#matchedChildren.clear();
 		this.#nameMatchedLegalEntityIds.clear();
 		this.#cursorsByPage.clear();
+
+		// Establishments are kept across searches, but not across restrictions: those fetched under the
+		// previous ones may no longer be selectable, or be missing ones that now are
+		const restrictions = JSON.stringify(this.#restrictionParams());
+		if (restrictions !== this.#allChildrenRestrictions) {
+			this.#allChildrenRestrictions = restrictions;
+			this.#allChildren.clear();
+		}
 
 		if (clue && this.#expandedBeforeSearch === null) {
 			// Entering a search: what the user had unfolded is put aside, to be given back after
@@ -354,6 +394,8 @@ export class LuCoreSelectLegalEntitiesEstablishmentsDirective
 					expandable: (this.#allChildren.get(item.id)?.length ?? 1) > 0,
 					// Unfolded straight away when a search reached it from below
 					expanded: this.#expandedLegalEntityIds.has(item.id),
+					// Shows a loading row while its establishments are on their way
+					loading: this.#loadingLegalEntityIds.has(item.id),
 				};
 				branchByLegalEntity.set(item.id, branch);
 				trees.push(branch);
@@ -367,6 +409,14 @@ export class LuCoreSelectLegalEntitiesEstablishmentsDirective
 		}
 
 		return trees;
+	}
+
+	/**
+	 * Read off the establishment itself, which carries the reference to its legal entity: the badge of
+	 * a folded row counts the selected establishments it holds, even those not loaded yet.
+	 */
+	isDescendant(option: LuLegalEntityEstablishmentOption, ancestor: LuLegalEntityEstablishmentOption): boolean {
+		return luIsEstablishmentOption(option) && luIsLegalEntityOption(ancestor) && option.legalEntity.id === ancestor.id;
 	}
 
 	#onExpandedChange(option: LuLegalEntityEstablishmentOption, expanded: boolean): void {
@@ -396,9 +446,16 @@ export class LuCoreSelectLegalEntitiesEstablishmentsDirective
 		this.#fetchEstablishmentsOf(option.id)
 			.pipe(
 				takeUntil(this.destroy$),
-				finalize(() => this.#loadingLegalEntityIds.delete(option.id)),
+				// Cleared before the children are published, so the rows they rebuild drop the loading row.
+				// A failed fetch republishes too, or its loading row would stay forever
+				finalize(() => {
+					if (this.#loadingLegalEntityIds.delete(option.id)) {
+						this.#publishChildren();
+					}
+				}),
 			)
 			.subscribe((establishments) => {
+				this.#loadingLegalEntityIds.delete(option.id);
 				this.#allChildren.set(option.id, establishments);
 				this.#publishChildren();
 			});
@@ -412,7 +469,7 @@ export class LuCoreSelectLegalEntitiesEstablishmentsDirective
 	#fetchEstablishmentsOf(legalEntityId: string): Observable<LuEstablishmentOption[]> {
 		let cursor: string | null = null;
 		return luAccumulatePages(() =>
-			this.#fetchCollection<LuEstablishmentOption>(this.establishmentsUrl(), { ['legalEntity.id']: legalEntityId }, 0, cursor).pipe(
+			this.#fetchCollection<LuEstablishmentOption>(this.establishmentsUrl(), { ...this.#restrictionParams(), ['legalEntity.id']: legalEntityId }, 0, cursor).pipe(
 				map((body) => {
 					cursor = body.links?.next?.cursor ?? null;
 					return {

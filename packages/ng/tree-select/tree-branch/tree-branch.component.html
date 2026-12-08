@@ -9,6 +9,7 @@
 	[collapsable]="foldable()"
 	[expanded]="isExpanded()"
 	(expandedChange)="reportExpanded($event)"
+	[selectedDescendantCount]="selectedDescendantCount()"
 	[isHidden]="hiddenByCollapse()"
 	[disabled]="inertWhileSearching()"
 	[treeitemPosition]="treeitemPosition()"
@@ -19,7 +20,7 @@
 	(onlyChildren)="selectOnlyChildren(branch())"
 	[hasChildren]="!simpleMode() && !parentStandsForChildren() && (branch().children?.length ?? 0) > 0"
 >
-	@if (displayChildren()) {
+	@if (displayChildren() || showsLoadingRow()) {
 		<ng-container treeitem>
 			@for (child of branch().children; track optionKey()(child.node)) {
 				<lu-tree-branch
@@ -41,6 +42,12 @@
 					(coveredUnselect)="onCoveredUnselect($event)"
 					(parentSelectionSwapped)="parentSelectionSwapped.emit($event)"
 				/>
+			}
+			@if (showsLoadingRow()) {
+				<!-- The loading row of the listbox, out of reach of the keyboard and assistive technologies -->
+				<lu-listbox-option class="skeleton is-loading" inert="inert">
+					<span class="skeleton-item" [style.--components-skeleton-text-width]="skeletonWidth"></span>
+				</lu-listbox-option>
 			}
 		</ng-container>
 	}
