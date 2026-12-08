@@ -147,6 +147,22 @@ Facultatif : un composant dont le rendu change avec la largeur peut permettre au
 - **`responsive.scss`** : les paliers par défaut (`$narrowMaxDefault`…) et la mixin `responsive`. Ses paramètres sont `$at`, `$containerName`, `$scope`, et pour chaque état `$xMin`, `$xMax`, `$xInverted`. Elle écrit chaque état et son complément avec `media.query`, dans `@layer responsive`, enveloppé dans `@at-root (without: layer)` : un appel écrit dans `@layer product` ne place pas ses règles au-dessus des mods.
 - **`exports.scss`** : `@forward 'responsive' hide $narrowMaxDefault;`. Les paliers par défaut ne sont pas exposés aux applications.
 - Les mods (`.mod-narrow`…) et les contextes (`.dialog .footer`) qui touchent les mêmes variables restent dans `@layer mods`, au-dessus de la mixin.
+- Un mod qui fixe une valeur que l’état fait aussi varier (un titre plus petit, des boutons sur toute la largeur…) ne la pose pas directement : il lit une variable que l’état et son complément posent. Le mod étant dans `@layer mods`, au-dessus de la mixin, il l’emporterait sinon sur l’appel de l’application.
+
+```scss
+// mods.scss
+@mixin page {
+	--components-emptyState-content-heading-font: var(--components-emptyState-page-heading-font);
+}
+
+@mixin compact {
+	--components-emptyState-page-heading-font: var(--pr-t-font-heading-2);
+}
+
+@mixin notCompact {
+	--components-emptyState-page-heading-font: var(--pr-t-font-heading-1);
+}
+```
 
 ## Encapsulation
 
