@@ -1,13 +1,13 @@
 ---
 name: pr-todo
-description: "Liste les pull requests ouvertes de Lucca Front sur lesquelles l'utilisateur peut agir pour les faire avancer vers le merge : celles où son approbation est attendue en tant que membre d'une équipe code owner (guilde-front, ux-devs, ux-admins pour les fichiers qui lui sont réservés), et ses propres PR qui attendent une action de sa part (fils de relecture, changements demandés, checks obligatoires en échec, conflits, PR à merger), plus des tableaux personnels (label, auteur…). Ajoute aussi un tableau personnel à la demande. Lecture seule, rendu en tableau. À lancer quand l'utilisateur demande quelles PR relire, ce qu'il a à faire sur les PR, ce qui attend sa review, veut suivre des PR (un label, une équipe…) dans pr-todo, ou invoque /pr-todo."
+description: "Liste les pull requests ouvertes de Lucca Front sur lesquelles l'utilisateur peut agir pour les faire avancer vers le merge : celles où son approbation est attendue en tant que membre d'une équipe code owner (guilde-front, ux-devs, ux-admins pour les fichiers qui lui sont réservés), et ses propres PR qui attendent une action de sa part (fils de relecture, changements demandés, checks obligatoires en échec, conflits, PR à merger), plus des tableaux personnels (label, auteur…). Ajoute aussi un tableau personnel à la demande, et fait le récap de ce que les autres ont fait sur le repo depuis le dernier récap. Lecture seule, rendu en tableau. À lancer quand l'utilisateur demande quelles PR relire, ce qu'il a à faire sur les PR, ce qui attend sa review, veut suivre des PR (un label, une équipe…) dans pr-todo, demande « quoi de neuf » / un récap de l'activité du repo, ou invoque /pr-todo."
 ---
 
 # pr-todo
 
 Objectif : dire à un membre de l'équipe sur quelles PR son action débloque le merge.
 
-Lecture seule sur GitHub : ne rien approuver, commenter ni modifier. Seule exception, hors GitHub : le fichier de tableaux personnels (voir plus bas), avec l'accord de l'utilisateur. Le résultat s'affiche dans la conversation, en français.
+Lecture seule sur GitHub : ne rien approuver, commenter ni modifier. Hors GitHub, le skill n'écrit que deux fichiers personnels : la config des tableaux (avec l'accord de l'utilisateur) et la date du dernier récap (voir plus bas). Le résultat s'affiche dans la conversation, en français.
 
 Prérequis : `gh` authentifié avec un compte membre de l'organisation LuccaSA.
 
@@ -63,3 +63,22 @@ Quand l'utilisateur demande à suivre quelque chose (« ajoute un tableau avec l
 3. Après accord, ajouter l'entrée au fichier en gardant les entrées existantes, le créer au besoin, puis relancer le script.
 
 Le chemin du fichier peut être changé avec la variable d'environnement `PR_TODO_CONFIG`.
+
+## Récap de ce que les autres ont fait (`recap.mjs`)
+
+`/pr-todo` se termine par une ligne qui compte l'activité des autres depuis le dernier récap (PR mergées, PR ouvertes hors draft, releases) et propose de demander « quoi de neuf ». Rien ne s'affiche quand il ne s'est rien passé.
+
+Quand l'utilisateur demande le récap (« quoi de neuf », « qu'est-ce qui s'est passé »), lancer :
+
+```bash
+node .claude/skills/pr-todo/scripts/pr-todo.mjs --recap
+```
+
+Avec une période explicite (« quoi de neuf depuis lundi »), passer la date de début : `--recap 2026-12-07`.
+
+Recopier la sortie telle quelle. Le récap exclut les PR de l'utilisateur et se lit ainsi :
+
+- **À retenir** : uniquement des signaux objectifs, avec 3 lignes au plus pour les 💥 breaking changes (label `:boom: Breaking change` ou `!` dans le titre) et les 💀 dépréciations (label `:skull: Deprecate`), et 2 au plus pour les 🔥 sujets chauds (même scope dans au moins 3 PR publiques). Le bloc est absent quand aucun signal ne ressort.
+- **Mergées** et **Ouvertes** : les PR **pour les applications**, qui touchent un fichier publié sous `packages/` (hors `*.spec.ts`), sont listées (`feat`, puis `fix`, puis `refactor`, 10 au plus) ; les PR **internes** (outillage, stories, docs, CI, tests) sont seulement comptées.
+
+La date du dernier récap est enregistrée dans `~/.claude/pr-todo.state.json`, seulement quand le récap est affiché sans date explicite : lancer `/pr-todo` ne la fait pas avancer. Sans date enregistrée, le récap couvre les 7 derniers jours. Le chemin du fichier peut être changé avec la variable d'environnement `PR_TODO_STATE`.
