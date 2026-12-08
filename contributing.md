@@ -82,6 +82,15 @@ Overall, ask yourself: would I want to use this component, that input? Before de
 
 Finally, make sure you provide the right inputs and outputs for your component before releasing it, because once it's released, any change to its interface contract will result in a breaking change and nobody likes breaking changes.
 
+## <a name="browser-support"></a> Browser support
+
+Lucca Front follows [Angular's browser support](https://angular.dev/reference/versions#browser-support): the browsers in the *Baseline widely available* set. Lucca's commitment to its customers, [Quels sont les navigateurs et OS mobiles compatibles avec les applications Lucca ?](https://support.luccasoftware.com/s/article/quels-sont-les-navigateurs-et-os-mobiles-compatibles-avec-les-applications-lucca?language=fr) (in French), is based on the same policy.
+
+- A CSS or JavaScript feature that is *Baseline widely available* can be used freely.
+- A feature that is only *Baseline newly available*, or not Baseline at all, is allowed as a progressive enhancement only: the component must stay usable and fully styled without it.
+- A browser ignores a whole at-rule it does not know (`@scope`, for instance): a component whose base style lives in such a block shows up unstyled.
+- Check the status on the feature's MDN page or on [webstatus.dev](https://webstatus.dev), and say so in the pull request when you rely on a recent feature.
+
 ## <a name="pull-requests"></a> Pull requests
 
 Many contributions are now written with the help of AI agents. That is fine, but it changes what we need from you by the time the pull request reaches us.

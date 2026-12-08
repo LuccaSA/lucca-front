@@ -1,0 +1,92 @@
+name: Label the team that can approve a pull request
+
+# `👥 Front` when @LuccaSA/guilde-front owns every changed file, `👥 UI` when @LuccaSA/ux-devs does:
+# the label names a team whose single approval satisfies the code owner review.
+# Owners come from the CODEOWNERS of the base branch, the last matching rule winning, as GitHub reads it.
+# A pull request that no team can approve alone (a file owned by @LuccaSA/ux-admins only) gets neither label.
+# Once the pull request is approved, both labels go: nobody is awaited anymore. A push dismisses the approval and brings them back.
+
+on:
+  # Labels on pull requests from forks need a write token. Nothing from the pull request is checked out or run:
+  # only its file list is read through the API, and CODEOWNERS from the base branch.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [opened, synchronize, reopened, edited]
+  # On a fork, a review only gets a read-only token: its labels then wait for the next push
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  team-labels:
+    # `edited` only matters when the base branch changes, since CODEOWNERS is read from it
+    if: github.event.action != 'edited' || github.event.changes.base
+    # At job level: a skipped `edited` run must not cancel a labeling run in progress
+    concurrency:
+      group: team-labels-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const TEAMS = { 'guilde-front': '👥 Front', 'ux-devs': '👥 UI' };
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+
+            // CODEOWNERS pattern to a regular expression, following gitignore rules:
+            // anchored to the root when it contains a slash, `*` within a segment, `**` across segments, a folder matching its content.
+            const toRegExp = (pattern) => {
+              const anchored = pattern.startsWith('/') || pattern.replace(/\/$/, '').includes('/');
+              const body = pattern
+                .replace(/^\//, '')
+                .replace(/\/$/, '')
+                .split('/')
+                .map((segment) => (segment === '**' ? '\u0000' : segment.replace(/[.+^${}()|[\]\\?]/g, '\\$&').replace(/\*/g, '[^/]*')))
+                .join('/')
+                .replace(/^\u0000$/, '.*')
+                .replace(/\u0000\//g, '(?:.*/)?')
+                .replace(/\/\u0000/g, '(?:/.*)?');
+              return new RegExp(`${anchored ? '^' : '(?:^|/)'}${body}(?:/.*)?$`);
+            };
+
+            const { data: file } = await github.rest.repos.getContent({ owner, repo, path: 'CODEOWNERS', ref: pr.base.ref });
+            const rules = Buffer.from(file.content, 'base64')
+              .toString('utf8')
+              .split('\n')
+              .map((line) => line.trim())
+              .filter((line) => line && !line.startsWith('#'))
+              .map((line) => {
+                const [pattern, ...owners] = line.split(/\s+/);
+                return { regExp: toRegExp(pattern), owners: owners.map((o) => o.replace(`@${owner}/`, '')) };
+              });
+            const ownersOf = (path) => rules.findLast((rule) => rule.regExp.test(path))?.owners ?? [];
+
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+            // A rename needs an approval for its former path too
+            const paths = [...new Set(files.flatMap((f) => [f.filename, f.previous_filename].filter(Boolean)))];
+            if (paths.length === 0) return;
+
+            const { repository } = await github.graphql(
+              'query($owner: String!, $repo: String!, $number: Int!) { repository(owner: $owner, name: $repo) { pullRequest(number: $number) { reviewDecision } } }',
+              { owner, repo, number: pr.number },
+            );
+            const approved = repository.pullRequest.reviewDecision === 'APPROVED';
+
+            // Current labels, not the event's snapshot: an earlier run may have changed them since
+            const { data: labels } = await github.rest.issues.listLabelsOnIssue({ owner, repo, issue_number: pr.number, per_page: 100 });
+            const current = new Set(labels.map((l) => l.name));
+            for (const [team, label] of Object.entries(TEAMS)) {
+              const awaited = !approved && paths.every((path) => ownersOf(path).includes(team));
+              if (awaited && !current.has(label)) {
+                core.info(`#${pr.number}: ${team} owns every file, adding ${label}`);
+                await github.rest.issues.addLabels({ owner, repo, issue_number: pr.number, labels: [label] });
+              } else if (!awaited && current.has(label)) {
+                core.info(`#${pr.number}: ${approved ? 'approved' : `${team} does not own every file`}, removing ${label}`);
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: pr.number, name: label });
+              }
+            }

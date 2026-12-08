@@ -33,6 +33,7 @@
  *                        committed manifest, so later runs keep it until the tag catches up.
  *   --last-tag <vM.m.p>  With --ref: the last published tag the skill documents. Kept in the committed
  *                        manifest, so a new tag changes nothing until a release PR moves it.
+ *   --release <X.Y.Z>    With --ref: the release PR's --minor (X.Y for a `.0`) and --last-tag (the ref's last tag).
  *   --ref <git ref>      Read the code and stories from this ref (HEAD, or a tree from `git write-tree`)
  *                        instead of the minor's tag. The skill keeps the name, links and changelogs of
  *                        the last published tag the ref contains, and builds its Storybook index locally.
@@ -45,18 +46,19 @@ import path from 'path';
 import { extractPackageAPI } from './collectors/ast-extractor';
 import { promoteEagerly } from './collectors/git-snapshot';
 import { fetchStorybookIndex, restrictToStoryFamily, setStorybookIndexFile } from './collectors/storybook';
-import { readStorySourceFromGit, findInputDescription, extractBasicUsage, inferScssImports, formatStoryTemplates, resolveScssComponentName, listScssComponentNames, sanitizeScssForwards } from './collectors/story-source';
+import {
+	readStorySourceFromGit,
+	findInputDescription,
+	extractBasicUsage,
+	inferScssImports,
+	formatStoryTemplates,
+	resolveScssComponentName,
+	listScssComponentNames,
+	sanitizeScssForwards,
+} from './collectors/story-source';
 import { buildInputDefaults } from './collectors/story-eval';
 import { fetchZeroHeightPageGuarded, setAcceptShrink as setZhAcceptShrink, setOffline as setZhOffline } from './collectors/zeroheight-fetch';
-import {
-	FetchFailure,
-	TransientFetchError,
-	recordFailure,
-	clearFailures,
-	reportFailures,
-	writeFailureManifest,
-	readFailureManifest,
-} from './collectors/fetch-failures';
+import { FetchFailure, TransientFetchError, recordFailure, clearFailures, reportFailures, writeFailureManifest, readFailureManifest } from './collectors/fetch-failures';
 import { loadConfig } from './config';
 import {
 	renderComponentMd,
@@ -88,7 +90,7 @@ import { snapshotSkill, writeReviewChangelog } from './generators/version-diff-w
 import { auditStoryExamples, clearOutputViolations, reportOutputViolations } from './generators/output-guard';
 import { ensureZhReleaseIds } from './zh-release-guard';
 import { PreflightAbort, ensureReleasesExist, isNewMinor, refuseMinorForThisBranch, refuseOfflineRunOnNewMinor, refusePartialRunOnNewMinor } from './preflight';
-import { MinorResolution, followsCode, getTechnicalMinor, parseVersion, resolveMinorVersion, resolveSourceVersion } from './version-config';
+import { MinorResolution, followsCode, getTechnicalMinor, lastReachableTag, parseVersion, releaseDeclaration, resolveMinorVersion, resolveSourceVersion } from './version-config';
 import { collectAllDocumentation } from './collectors/documentation';
 import { collectDeprecated } from './collectors/deprecated';
 import { collectSchematics } from './collectors/schematics';
@@ -135,6 +137,7 @@ const flags = {
 	ref: getFlag('ref'),
 	minor: getFlag('minor'),
 	lastTag: getFlag('last-tag'),
+	release: getFlag('release'),
 	// ZeroHeight release-ID guard: supply IDs / assert "latest" non-interactively (CI).
 	zhIds: Object.fromEntries(
 		getFlags('zh-id')
@@ -204,51 +207,110 @@ async function validateZhCoverage(componentMap: ComponentMap): Promise<void> {
 	// Authoritative list of ZH component page paths (non-deprecated, non-tool pages)
 	const zhComponentPages: Record<string, string> = {
 		// Structure
-		'Footer': '419504', 'Filter bar': '13044b', 'Filter pill': '053be4',
-		'Section': '799d1e', 'Box': '1926ca', 'Page header': '6598e9',
-		'Fancy box': '19c95b', 'Divider': '22632c', 'Mobile header': '6771ab',
-		'App layout': '2615fa', 'Resource card': '44a682', 'Grid': '955d69',
-		'Container': '453b4f', 'Highlight data': '1827fe', 'Card': '878482',
+		Footer: '419504',
+		'Filter bar': '13044b',
+		'Filter pill': '053be4',
+		Section: '799d1e',
+		Box: '1926ca',
+		'Page header': '6598e9',
+		'Fancy box': '19c95b',
+		Divider: '22632c',
+		'Mobile header': '6771ab',
+		'App layout': '2615fa',
+		'Resource card': '44a682',
+		Grid: '955d69',
+		Container: '453b4f',
+		'Highlight data': '1827fe',
+		Card: '878482',
 		// Iconographie
-		'Icon': '9826b3', 'Bubble illustration': '30a66f', 'Bubble icon': '00d34a',
+		Icon: '9826b3',
+		'Bubble illustration': '30a66f',
+		'Bubble icon': '00d34a',
 		'Software icon': '37e39b',
 		// Overlays
-		'Fancy dialog': '32b1a9', 'Popover': '129fae', 'Tooltip': '9285d2',
-		'Dropdown': '557682', 'Modal': '4068ed', 'Dialogs': '841b0b',
+		'Fancy dialog': '32b1a9',
+		Popover: '129fae',
+		Tooltip: '9285d2',
+		Dropdown: '557682',
+		Modal: '4068ed',
+		Dialogs: '841b0b',
 		// Formulaires
-		'Input framed': '28896d', 'Select multiple': '927519', 'Listbox': '005487',
-		'Textfield': '459eda', 'Form label': '3491a2', 'Form field': '810797',
-		'Form layout': '36780d', 'Textarea': '60990a', 'Date range picker': '00bf9b',
-		'Color picker': '16e1d1', 'File upload': '8282a5', 'Switch': '39c7b7',
-		'Clear': '80fb2d', 'Multi language textfield': '5428d4', 'Radio': '45f82a',
-		'Inline message': '43a580', 'Fieldset': '431e99', 'Time and Duration picker': '2473a1',
-		'Data presentation': '02bfb1', 'Checkbox': '42c88e', 'Phone number field': '896abf',
-		'Date picker': '87a48d', 'Select simple': '587833', 'Rich textfield': '92f33b',
-		'Calendar': '76c144',
+		'Input framed': '28896d',
+		'Select multiple': '927519',
+		Listbox: '005487',
+		Textfield: '459eda',
+		'Form label': '3491a2',
+		'Form field': '810797',
+		'Form layout': '36780d',
+		Textarea: '60990a',
+		'Date range picker': '00bf9b',
+		'Color picker': '16e1d1',
+		'File upload': '8282a5',
+		Switch: '39c7b7',
+		Clear: '80fb2d',
+		'Multi language textfield': '5428d4',
+		Radio: '45f82a',
+		'Inline message': '43a580',
+		Fieldset: '431e99',
+		'Time and Duration picker': '2473a1',
+		'Data presentation': '02bfb1',
+		Checkbox: '42c88e',
+		'Phone number field': '896abf',
+		'Date picker': '87a48d',
+		'Select simple': '587833',
+		'Rich textfield': '92f33b',
+		Calendar: '76c144',
 		// Listes
-		'Sortable list': '883e34', 'Index table': '24fc14', 'Activity feed': '3541ee',
-		'Chip': '3960bc', 'Data table': '4263a5', 'Listing': '170797',
+		'Sortable list': '883e34',
+		'Index table': '24fc14',
+		'Activity feed': '3541ee',
+		Chip: '3960bc',
+		'Data table': '4263a5',
+		Listing: '170797',
 		// Textes
-		'Numeric badge': '0548ef', 'Code': '85d53c', 'Mobile push': '268432',
-		'Read more': '5054f0', 'Tag': '6036ad', 'Status badge': '425d98',
-		'Title and text': '021fef', 'PLG Push': '6035eb', 'Comment': '08238a',
-		'New badge': '36bcdf', 'Text flow': '51e878',
+		'Numeric badge': '0548ef',
+		Code: '85d53c',
+		'Mobile push': '268432',
+		'Read more': '5054f0',
+		Tag: '6036ad',
+		'Status badge': '425d98',
+		'Title and text': '021fef',
+		'PLG Push': '6035eb',
+		Comment: '08238a',
+		'New badge': '36bcdf',
+		'Text flow': '51e878',
 		// Feedbacks
-		'Onboarding empty state': '9490c7', 'Page empty state': '49b0ef',
-		'Section empty state': '97ca09', 'Callout': '64c8d8', 'Toast': '12eaab',
-		'Error page': '1622d2', 'Gauge': '75e507',
+		'Onboarding empty state': '9490c7',
+		'Page empty state': '49b0ef',
+		'Section empty state': '97ca09',
+		Callout: '64c8d8',
+		Toast: '12eaab',
+		'Error page': '1622d2',
+		Gauge: '75e507',
 		// Users
-		'Display name': '05750c', 'User tile': '56d611', 'Avatar': '42b330',
+		'Display name': '05750c',
+		'User tile': '56d611',
+		Avatar: '42b330',
 		'User popover': '85b183',
 		// Loaders
-		'Progress bar': '916abd', 'Loading': '91e25d', 'Skeleton': '4819e2',
+		'Progress bar': '916abd',
+		Loading: '91e25d',
+		Skeleton: '4819e2',
 		// Navigation
-		'Table of content': '05ca4d', 'Pagination': '093a9c', 'Mobile navigation': '337b80',
-		'Skip links': '48aefc', 'Segmented control': '88f854', 'Vertical navigation': '205934',
-		'Progress stepper': '8211e2', 'Horizontal navigation': '29aaef',
-		'Breadcrumbs': '691d7f', 'Side navigation': '160093', 'Timeline': '288e66',
+		'Table of content': '05ca4d',
+		Pagination: '093a9c',
+		'Mobile navigation': '337b80',
+		'Skip links': '48aefc',
+		'Segmented control': '88f854',
+		'Vertical navigation': '205934',
+		'Progress stepper': '8211e2',
+		'Horizontal navigation': '29aaef',
+		Breadcrumbs: '691d7f',
+		'Side navigation': '160093',
+		Timeline: '288e66',
 		// Actions
-		'Link': '95303b', 'Button': '098404',
+		Link: '95303b',
+		Button: '098404',
 	};
 
 	const mappedPaths = new Set(
@@ -334,7 +396,7 @@ function mergeNote(existing: string | undefined, incoming: string): string | und
 
 async function main(): Promise<void> {
 	if (flags.validate) {
-		const componentMap: ComponentMap = require('./component-map.json');
+		const componentMap: ComponentMap = JSON.parse(fs.readFileSync(path.join(__dirname, 'component-map.json'), 'utf8'));
 		await validateZhCoverage(componentMap);
 		return;
 	}
@@ -353,7 +415,7 @@ async function main(): Promise<void> {
 			process.exit(1);
 		}
 		if (!flags.storybookIndex && !flags.ref) {
-			console.error('❌ --offline exige --storybook-index <fichier> ou --ref : la liste des composants est construite à partir de l\'index.');
+			console.error("❌ --offline exige --storybook-index <fichier> ou --ref : la liste des composants est construite à partir de l'index.");
 			process.exit(1);
 		}
 		setZhOffline(true);
@@ -366,8 +428,12 @@ async function main(): Promise<void> {
 		console.error(`❌ --last-tag ${flags.lastTag} : attendu un tag publié « vM.m.p » (ex : v22.1.3).`);
 		process.exit(1);
 	}
-	if ((flags.minor || flags.lastTag) && !flags.ref) {
-		console.error('❌ --minor et --last-tag décrivent une branche qui suit le code : ils exigent --ref.');
+	if ((flags.minor || flags.lastTag || flags.release) && !flags.ref) {
+		console.error('❌ --minor, --last-tag et --release décrivent une branche qui suit le code : ils exigent --ref.');
+		process.exit(1);
+	}
+	if (flags.release && (flags.minor || flags.lastTag)) {
+		console.error('❌ --release déduit --minor et --last-tag : ne pas les passer en plus.');
 		process.exit(1);
 	}
 	if (flags.ref) {
@@ -376,8 +442,15 @@ async function main(): Promise<void> {
 		preparedMinor = flags.minor ?? manifest?.minor ?? null;
 		pinnedTag = flags.lastTag ?? manifest?.lastTag ?? null;
 		// The release PR moves both bounds: --last-tag takes the last tag published for the previous major.
-		pinnedSince = flags.lastTag ? undefined : manifest?.sinceTag;
+		pinnedSince = flags.lastTag || flags.release ? undefined : manifest?.sinceTag;
 		try {
+			if (flags.release) {
+				const lastTag = lastReachableTag(flags.ref, { includeOwnTags: true });
+				if (!lastTag) throw new Error(`${flags.ref} ne contient aucun tag publié : impossible de nommer la skill.`);
+				const declaration = releaseDeclaration(flags.release, lastTag);
+				preparedMinor = declaration.minor ?? manifest?.minor ?? null;
+				pinnedTag = declaration.lastTag;
+			}
 			resolved = resolveSourceVersion(flags.ref, preparedMinor, pinnedTag, pinnedSince);
 		} catch (err: any) {
 			console.error(`❌ ${err.message}`);
@@ -417,7 +490,9 @@ async function main(): Promise<void> {
 	// whose content silently differs from the minor's latest patch.
 	for (const v of flags.versions) {
 		if (parseVersion(v)) {
-			console.error(`❌ --version ${v} : le pipeline génère par mineure. Utilise --version ${v.split('.').slice(0, 2).join('.')} (le contenu reflète le dernier patch publié, les patchs sont couverts par fixes/).`);
+			console.error(
+				`❌ --version ${v} : le pipeline génère par mineure. Utilise --version ${v.split('.').slice(0, 2).join('.')} (le contenu reflète le dernier patch publié, les patchs sont couverts par fixes/).`,
+			);
 			process.exit(1);
 		}
 		// --ref documents the code of a tag, technical or not: there is no minor-wide skill to point at.
@@ -520,7 +595,7 @@ async function main(): Promise<void> {
 
 	for (let vi = 0; vi < flags.versions.length; vi++) {
 		const versionStr = flags.versions[vi];
-		const resolution = resolutions.get(versionStr)!;
+		const resolution = resolutions.get(versionStr);
 		const version = resolution.version;
 		console.log(`\n━━━━━━ Mineure ${vi + 1}/${flags.versions.length} : ${resolution.minorKey} (dernier patch : ${version.tag}, ${resolution.patchTags.length} patch·s publié·s) ━━━━━━`);
 
@@ -528,7 +603,7 @@ async function main(): Promise<void> {
 		if (!flags.skipDocumentation && !flags.component) {
 			console.log(`\n📖 Collecting documentation for v${version.major}.${version.minor}...`);
 			if (flags.dryRun) {
-				const docMap = require('./documentation-map.json');
+				const docMap = JSON.parse(fs.readFileSync(path.join(__dirname, 'documentation-map.json'), 'utf8'));
 				const total = Object.values(docMap).reduce((sum: number, arr: any) => sum + arr.length, 0);
 				console.log(`   DRY RUN — ${total} documentation pages would be fetched`);
 			} else {
@@ -569,7 +644,7 @@ async function main(): Promise<void> {
 		if (!flags.skipTools && !flags.component) {
 			console.log(`\n🔧 Collecting tools for ${version.tag}...`);
 			if (flags.dryRun) {
-				const toolsMap = require('./tools-map.json');
+				const toolsMap = JSON.parse(fs.readFileSync(path.join(__dirname, 'tools-map.json'), 'utf8'));
 				console.log(`   DRY RUN — ${toolsMap.length} tool pages would be fetched from ZeroHeight`);
 			} else {
 				const { written, errors } = await collectAllTools(config.output.skillsDir, version);
@@ -594,7 +669,7 @@ async function main(): Promise<void> {
 		if (!flags.dryRun && !flags.component && !flags.documentationOnly && !flags.skipTools) {
 			const attachments = Object.values(componentMap)
 				.filter((e) => e.ngPackage)
-				.map((e) => ({ ngPackage: e.ngPackage!, ngSelectors: e.ngSelectors }));
+				.map((e) => ({ ngPackage: e.ngPackage, ngSelectors: e.ngSelectors }));
 			const result = writeAngularApiPage(config.output.skillsDir, version, attachments);
 			if (result) console.log(`🧩 tools/angular-api.md — ${result.status}`);
 		}
@@ -629,7 +704,7 @@ async function main(): Promise<void> {
 	// Review changelog (human PR-aid, not consumed by the skill): the skill after the run vs before it.
 	// Offline runs regenerate on every commit, whose own diff already shows what changed.
 	if (!flags.dryRun && !flags.component && !flags.offline) {
-		const clPath = writeReviewChangelog(config.output.skillsDir, resolutions.get(flags.versions[0])!.version, previousSkill);
+		const clPath = writeReviewChangelog(config.output.skillsDir, resolutions.get(flags.versions[0]).version, previousSkill);
 		console.log(`📝 Review changelog: ${path.relative(config.output.skillsDir, clPath)}`);
 	}
 
@@ -654,8 +729,8 @@ async function main(): Promise<void> {
 	// fails the run — but only after everything is written, so the offending output can be read.
 	if (!flags.dryRun) {
 		// Only the generated skill is blocking: the hand-written skills beside it (the lucca-front
-		// pointer, lucca-front-scss…) are reported, not thrown at whoever runs the generator.
-		const target = resolutions.get(flags.versions[0])!.version;
+		// pointer, the migration skills…) are reported, not thrown at whoever runs the generator.
+		const target = resolutions.get(flags.versions[0]).version;
 		const generatedScope = path.relative(config.output.skillsDir, skillRoot(config.output.skillsDir));
 		const violations = reportOutputViolations(config.output.skillsDir, [generatedScope], listScssComponentNames(target.source));
 		if (violations.length > 0 && !flags.acceptOutputViolations) {
@@ -749,11 +824,7 @@ async function retryFailedRun(config: ReturnType<typeof loadConfig>, manifestPat
 	writeFailureManifest(manifestPath);
 }
 
-async function processVersion(
-	resolution: MinorResolution,
-	config: ReturnType<typeof loadConfig>,
-	replaySlugs?: Set<string>,
-): Promise<{ success: number; errors: number; componentMap: ComponentMap }> {
+async function processVersion(resolution: MinorResolution, config: ReturnType<typeof loadConfig>, replaySlugs?: Set<string>): Promise<{ success: number; errors: number; componentMap: ComponentMap }> {
 	const version = resolution.version;
 	// Component-scoped run = single --component OR a replay of specific failed slugs. In both
 	// cases we touch only those components and skip metadata sync / TOC rewrites.
@@ -787,9 +858,9 @@ async function processVersion(
 	// Filter by --component if requested (supports both hyphenated and concatenated forms)
 	if (flags.component) {
 		const targetCompact = flags.component.replace(/-/g, '');
-		discovered = discovered.filter(c => c.slug === flags.component || c.slug.replace(/-/g, '') === targetCompact);
+		discovered = discovered.filter((c) => c.slug === flags.component || c.slug.replace(/-/g, '') === targetCompact);
 		if (discovered.length === 0) {
-			const all = discoverComponents(storybookMap, version).map(c => c.slug);
+			const all = discoverComponents(storybookMap, version).map((c) => c.slug);
 			console.error(`❌ Component "${flags.component}" not found in ${version.tag}.`);
 			console.log(`   Available: ${all.join(', ')}`);
 			return { success: 0, errors: 1, componentMap: {} };
@@ -810,7 +881,7 @@ async function processVersion(
 	}
 
 	// Process each component
-	const entries: [string, ComponentEntry][] = discovered.map(c => [c.slug, c.entry]);
+	const entries: [string, ComponentEntry][] = discovered.map((c) => [c.slug, c.entry]);
 
 	console.log(`\n⚙️  Processing ${entries.length} components...\n`);
 
@@ -822,7 +893,6 @@ async function processVersion(
 	const results = await withConcurrency(entries, config.concurrency, async ([slug, entry]: [string, ComponentEntry]) => {
 		inFlight.add(slug);
 		try {
-
 			// 1. AST extraction (needs ngPackage — skip for CSS-only components)
 			const api = entry.ngPackage ? extractPackageAPI(entry.ngPackage, version, false, entry.ngSelectors) : null;
 
@@ -1037,7 +1107,7 @@ async function processVersion(
 
 	// Write shared type definitions (deduplicated across all components)
 	if (!flags.dryRun) {
-		const allData = results.map(r => r.data).filter((d): d is ComponentData => d !== null);
+		const allData = results.map((r) => r.data).filter((d): d is ComponentData => d !== null);
 		const sharedTypes = collectSharedTypeDefs(allData);
 		for (const typeDef of sharedTypes) {
 			const typeMd = renderSharedTypeMd(typeDef);

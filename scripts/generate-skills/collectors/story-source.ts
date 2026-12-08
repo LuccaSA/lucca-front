@@ -26,7 +26,7 @@ export function readStorySourceFromGit(
 	componentDefaults: Map<string, string> = new Map(),
 	extraGroups?: StorybookGroup[],
 ): StoryCollectionResult | null {
-	const allGroups = [storybook, ...(extraGroups ?? [])].filter(Boolean) as StorybookGroup[];
+	const allGroups = [storybook, ...(extraGroups ?? [])].filter(Boolean);
 	if (allGroups.length === 0) return null;
 
 	const seen = new Set<string>();
@@ -298,7 +298,7 @@ function readTemplateUrlFile(content: string, importPath: string, tag: string): 
 	const results: string[] = [];
 	const seen = new Set<string>();
 
-	for (const match of content.matchAll(/templateUrl:\s*['\"`]([^'\"`]+)['\"`]/g)) {
+	for (const match of content.matchAll(/templateUrl:\s*['"`]([^'"`]+)['"`]/g)) {
 		const rel = match[1];
 		if (/\.\./.test(rel) || rel.startsWith('/')) continue;
 		if (seen.has(rel)) continue;
@@ -320,7 +320,7 @@ const gitShowCache = new Map<string, string | null>();
 
 function gitShowFile(tag: string, filePath: string): string | null {
 	const key = `${tag}:${filePath}`;
-	if (gitShowCache.has(key)) return gitShowCache.get(key)!;
+	if (gitShowCache.has(key)) return gitShowCache.get(key);
 	const content = gitShowFileUncached(tag, filePath);
 	gitShowCache.set(key, content);
 	return content;
@@ -687,7 +687,7 @@ export function extractBasicUsage(storybook: StorybookGroup | null, version: Ver
  * - Removes empty attributes left behind (e.g. ` ="..."`)
  */
 function cleanBasicTemplate(raw: string): string | null {
-	let cleaned = raw
+	const cleaned = raw
 		.replace(/\$\{…\}/g, '') // strip interpolation placeholders
 		.replace(/\s+(?==)/g, '') // fix `attr ="val"` → `attr="val"`
 		.replace(/\s*=""\s*/g, ' ') // remove empty attributes `=""`
