@@ -157,6 +157,9 @@ export class TreeBranchComponent<T> {
 	/** An unfolded branch whose children are still loading shows a row in their place. */
 	protected readonly showsLoadingRow = computed(() => !!this.branch().loading && !this.branch().ɵcollapsed && this.isExpanded());
 
+	/** Listed by a search only to hold its matched children: a new search highlights them, not it. */
+	protected readonly searchContext = computed(() => !!this.branch().ɵsearchContext);
+
 	/** Drawn once per branch: a width changing on every check would make the row flicker. */
 	protected readonly skeletonWidth = ɵinjectRandomPercent(20, 80)();
 

@@ -53,6 +53,12 @@ export class CoreSelectPanelElement<T> implements Highlightable, OnDestroy {
 	 */
 	readonly isHidden = input(false);
 
+	/**
+	 * Set on a row a search lists only to hold the rows it matched below it. The key manager passes
+	 * over it when a new search sets the highlight, so Enter picks the match and not its parent.
+	 */
+	readonly searchContext = input(false);
+
 	readonly isHighlighted = signal(false);
 
 	selected = output<void>();

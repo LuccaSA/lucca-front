@@ -169,4 +169,21 @@ export const LegalEntitiesEstablishmentsTEST = createTestStory(LegalEntitiesEsta
 		await waitForAngular();
 		await expect(rowContentOf(rowOf(tree, 'Lucca FR')).querySelector('lu-numeric-badge')).toBeNull();
 	});
+
+	await step('A search reaching an establishment highlights it, not the legal entity holding it', async () => {
+		screen
+			.getAllByRole('combobox')
+			.find((element) => element.hasAttribute('aria-activedescendant'))
+			?.focus();
+		await userEvent.keyboard('Chicago');
+		await expect(await panel.findByText('Lucca Chicago')).toBeVisible();
+		// Lucca US comes first, but only to hold the match: Enter has to pick what was searched for
+		await waitFor(() => expect(activeRowName()).toBe('Lucca Chicago'));
+
+		await userEvent.keyboard('{Enter}');
+		await waitForAngular();
+		const model = canvas.getByTestId('pr-ng-model');
+		await expect(model.textContent).toContain('"name": "Lucca Chicago"');
+		await expect(model.textContent).not.toContain('"legalName": "Lucca US"');
+	});
 });

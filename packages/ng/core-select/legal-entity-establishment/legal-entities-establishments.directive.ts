@@ -396,6 +396,9 @@ export class LuCoreSelectLegalEntitiesEstablishmentsDirective
 					expanded: this.#expandedLegalEntityIds.has(item.id),
 					// Shows a loading row while its establishments are on their way
 					loading: this.#loadingLegalEntityIds.has(item.id),
+					// Listed by a search only for the establishments it matched below it: the highlight
+					// goes to the first of them, which is what was searched for
+					ɵsearchContext: !!this.clue() && !this.#nameMatchedLegalEntityIds.has(item.id),
 				};
 				branchByLegalEntity.set(item.id, branch);
 				trees.push(branch);

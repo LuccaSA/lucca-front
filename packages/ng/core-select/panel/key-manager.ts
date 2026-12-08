@@ -127,7 +127,7 @@ export class CoreSelectKeyManager<T> {
 	/**
 	 * Ensure always have the correct highlighted item:
 	 * 	- reset to null if no options
-	 * 	- set to first item if search has changed
+	 * 	- set to first match if search has changed
 	 * 	- set to first item if no active item
 	 */
 	#bindOptionsChange({ options }: CoreSelectKeyManagerOptions<T>): void {
@@ -144,8 +144,7 @@ export class CoreSelectKeyManager<T> {
 					if (this.#queryList().length === 0) {
 						keyManager.setActiveItem(-1);
 					} else if (this.#hasSearchChanged) {
-						this.#hasSearchChanged = false;
-						keyManager.setFirstItemActive();
+						this.#setFirstMatchActive(keyManager);
 					} else if (!keyManager.activeItem) {
 						keyManager.setFirstItemActive();
 					}
@@ -153,5 +152,23 @@ export class CoreSelectKeyManager<T> {
 			},
 			{ injector: this.#injector },
 		);
+	}
+
+	/**
+	 * The first row the search matched, passing over the parents it lists only to hold their matched
+	 * children: those come first in the tree, but are not what was searched for.
+	 *
+	 * Until a match is rendered the first reachable row stands in, and the search is not settled: a
+	 * tree can redraw the rows of the previous search, all of them parents, while its own matches are
+	 * on their way. Settling on that render would leave the highlight on a parent once they arrive.
+	 */
+	#setFirstMatchActive(keyManager: ActiveDescendantKeyManager<CoreSelectPanelElement<T>>): void {
+		const index = this.#queryList().findIndex((item) => !item.disabled && !item.isHidden() && !item.searchContext());
+		if (index === -1) {
+			keyManager.setFirstItemActive();
+			return;
+		}
+		this.#hasSearchChanged = false;
+		keyManager.setActiveItem(index);
 	}
 }

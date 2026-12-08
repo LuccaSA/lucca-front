@@ -24,6 +24,13 @@ export interface TreeNode<T> {
 	loading?: boolean;
 
 	/**
+	 * Internal: the node is listed during a search only to hold the nodes the clue matched below it,
+	 * not because the clue matched it. The highlight a new search sets passes over it to the first
+	 * match, which is what Enter is expected to pick; the arrow keys still reach it.
+	 */
+	ɵsearchContext?: boolean;
+
+	/**
 	 * Internal: the node is displayed without its children, which it still selects (eg. the "My department" option).
 	 */
 	ɵcollapsed?: boolean;

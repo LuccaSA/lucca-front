@@ -200,6 +200,26 @@ describe(LuCoreSelectLegalEntitiesEstablishmentsDirective.name, () => {
 		expect(expandedIds()).toEqual([]);
 	}));
 
+	it('should mark a legal entity listed only to hold the matches, for the highlight to pass over it', fakeAsync(() => {
+		openPanel();
+		flushLegalEntities();
+
+		search('lucca', [establishment('be-20', 'Lucca Munich', 'le-2')], { 'legal-entity': { 'le-2': legalEntity('le-2', 'Lucca Software GMBH') } }, [legalEntity('le-1', 'Lucca SAS')]);
+
+		const trees = host.directive().generateTrees([...host.multiSelect().dataSourceOptions()]);
+		const searchContextById = Object.fromEntries(trees.map((tree) => [tree.node.id, tree.ɵsearchContext]));
+		// Lucca SAS is a match of its own; Lucca Software GMBH only holds one
+		expect(searchContextById).toEqual({ 'le-1': false, 'le-2': true });
+	}));
+
+	it('should not mark any legal entity outside a search', fakeAsync(() => {
+		openPanel();
+		flushLegalEntities();
+
+		const trees = host.directive().generateTrees([...host.multiSelect().dataSourceOptions()]);
+		expect(trees.map((tree) => tree.ɵsearchContext)).toEqual([false, false]);
+	}));
+
 	it('should list a legal entity reached by both halves of the search only once', fakeAsync(() => {
 		openPanel();
 		flushLegalEntities();
