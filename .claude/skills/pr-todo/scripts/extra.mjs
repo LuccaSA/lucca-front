@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { graphql, PR_HEADERS, PR_ROW_FIELDS, prCells, REPO, table } from './gh.mjs';
+import { byMilestone, graphql, PR_HEADERS, PR_ROW_FIELDS, prCells, REPO, table } from './gh.mjs';
 
 export const CONFIG_PATH = process.env.PR_TODO_CONFIG ?? join(homedir(), '.claude', 'pr-todo.json');
 
@@ -25,7 +25,7 @@ async function userTable({ title, query: userQuery }) {
 	const data = await graphql(query, { search: `repo:${REPO} is:pr is:open sort:created-desc ${userQuery}` });
 	const prs = data.search.nodes;
 	if (!prs.length) return `**${title} (0)**\n\nAucune PR ouverte.`;
-	return [`**${title} (${prs.length})**`, '', table(PR_HEADERS, prs.map(prCells))].join('\n');
+	return [`**${title} (${prs.length})**`, '', table(PR_HEADERS, (await byMilestone(prs)).map(prCells))].join('\n');
 }
 
 // Shown until the user has a config file: an empty array `[]` hides it.

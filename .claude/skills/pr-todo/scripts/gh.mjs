@@ -48,7 +48,7 @@ export const escapeCell = (text) => text.replaceAll('|', '\\|');
 export const kindOf = (title) => /^(fix|feat)\b/i.exec(title)?.[1].toLowerCase() ?? 'task';
 
 /** GraphQL fields every table row needs. */
-export const PR_ROW_FIELDS = 'number title url isDraft milestone { title }';
+export const PR_ROW_FIELDS = 'number title url isDraft baseRefName milestone { title }';
 /** Headers of the columns shared by every table. */
 export const PR_HEADERS = ['PR', 'Type', 'Titre'];
 
@@ -59,6 +59,49 @@ export const table = (headers, rows) =>
 /** Cells of the shared columns for one PR. */
 export const prCells = (pr) => [
 	`[#${pr.number}](${pr.url})${pr.isDraft ? ' (draft)' : ''}`,
-	[kindOf(pr.title), pr.milestone?.title].filter(Boolean).join(' · '),
+	[kindOf(pr.title), pr.milestone && `${pr.milestone.deduced ? '~' : ''}${pr.milestone.title}`].filter(Boolean).join(' · '),
 	escapeCell(pr.title),
 ];
+
+// Milestones are version numbers: the nearest one first, PRs without a milestone last.
+function compareMilestones(a, b) {
+	if (a === b) return 0;
+	if (!a || !b) return a ? -1 : 1;
+	const [partsA, partsB] = [a, b].map((title) => title.split('.').map(Number));
+	if ([...partsA, ...partsB].some(Number.isNaN)) return a.localeCompare(b);
+	for (let i = 0; i < Math.max(partsA.length, partsB.length); i++) {
+		const diff = (partsA[i] ?? 0) - (partsB[i] ?? 0);
+		if (diff) return diff;
+	}
+	return 0;
+}
+
+let openMilestonesPromise;
+const openMilestones = () => (openMilestonesPromise ??= ghPaged(`repos/${REPO}/milestones?state=open&per_page=100`));
+const isPatch = (title) => /^\d+\.\d+\.\d+$/.test(title);
+
+// Milestone a PR without one most likely targets, from its base branch: `release/X.Y` → `X.Y`,
+// `master` → the open patch milestone due first. Other bases (feature branches) get none.
+function deduceMilestone(base, milestones) {
+	const release = /^release\/(\d+\.\d+)$/.exec(base)?.[1];
+	if (release) return milestones.find((milestone) => milestone.title === release)?.title;
+	if (base !== 'master') return undefined;
+	return milestones
+		.filter((milestone) => isPatch(milestone.title))
+		.toSorted((a, b) => (a.due_on ?? '9999').localeCompare(b.due_on ?? '9999') || compareMilestones(a.title, b.title))[0]?.title;
+}
+
+/**
+ * Sorts rows by the milestone of their PR; the sort is stable, so the order is kept within a milestone.
+ * A PR without milestone first gets the one deduced from its base branch, shown with a `~`.
+ */
+export async function byMilestone(rows, prOf = (row) => row) {
+	if (rows.some((row) => !prOf(row).milestone)) {
+		const milestones = await openMilestones();
+		for (const pr of rows.map(prOf).filter((pr) => !pr.milestone)) {
+			const title = deduceMilestone(pr.baseRefName, milestones);
+			if (title) pr.milestone = { title, deduced: true };
+		}
+	}
+	return rows.toSorted((a, b) => compareMilestones(prOf(a).milestone?.title, prOf(b).milestone?.title));
+}

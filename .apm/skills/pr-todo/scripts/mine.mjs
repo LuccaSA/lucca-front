@@ -1,6 +1,6 @@
 // The current user's open pull requests that need an action from them
 // to move toward merge, as a Markdown table.
-import { graphql, me, PR_HEADERS, PR_ROW_FIELDS, prCells, REPO, runCapture, table } from './gh.mjs';
+import { byMilestone, graphql, me, PR_HEADERS, PR_ROW_FIELDS, prCells, REPO, runCapture, table } from './gh.mjs';
 
 const query = `query {
 	search(query: "repo:${REPO} is:pr is:open author:@me", type: ISSUE, first: 100) {
@@ -81,7 +81,7 @@ export async function mine() {
 		'',
 		table(
 			[...PR_HEADERS, 'À faire'],
-			actionable.map(({ pr, todo }) => [...prCells(pr), todo.join(' · ')]),
+			(await byMilestone(actionable, ({ pr }) => pr)).map(({ pr, todo }) => [...prCells(pr), todo.join(' · ')]),
 		),
 	].join('\n');
 }
