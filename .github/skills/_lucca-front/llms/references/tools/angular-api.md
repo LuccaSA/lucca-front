@@ -27,6 +27,8 @@
   - Providers
 - input (`@lucca-front/ng/input`)
   - Modules dépréciés
+- nav-side (`@lucca-front/ng/nav-side`)
+  - Injection tokens
 - number (`@lucca-front/ng/number`)
   - Pipes
   - Modules dépréciés
@@ -220,6 +222,14 @@ bind to a string with iso 26001 format YYYY-MM-DD
 - ⚠️ `LuInputClearerModule` — use `LuInputClearerComponent` instead
 - ⚠️ `LuInputDisplayerModule` — use `LuInputDisplayerDirective` instead
 - ⚠️ `LuInputModule` — use `LuInputDirective, LuInputDisplayerDirective, LuInputClearerComponent` instead
+
+## nav-side (`@lucca-front/ng/nav-side`)
+
+### Injection tokens
+
+| Token | Type | Description |
+|-------|------|-------------|
+| `LU_NAV_SIDE_TRANSLATIONS` | `LuTranslation<LuNavSideLabel>` | — |
 
 ## number (`@lucca-front/ng/number`)
 

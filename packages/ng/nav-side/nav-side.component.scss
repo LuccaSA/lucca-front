@@ -1,0 +1,8 @@
+@use '@lucca-front/scss/src/components/navside';
+
+lu-nav-side-item,
+lu-nav-side-group {
+	@layer base {
+		display: block;
+	}
+}

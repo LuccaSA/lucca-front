@@ -1,0 +1,22 @@
+<nav id="navSide" tabindex="-1" class="navSide-wrapper" [attr.aria-label]="label()">
+	<div class="navSide-mainSection">
+		<div class="navSide-item mod-mobileToggle">
+			<button type="button" class="navSide-item-link" [attr.aria-expanded]="mobileOpen()" (click)="toggleMobile()">
+				<span class="navSide-item-link-title">{{ intl().Menu }}</span>
+				<lu-icon class="navSide-item-arrow" icon="arrowChevronRight" />
+			</button>
+		</div>
+		<ng-content select="[navSideMainStart]" />
+		<ul class="navSide-scrollWrapper">
+			<ng-content />
+		</ul>
+		@if (loading()) {
+			<div aria-hidden="true">
+				<div class="navSide-item-placeholder"></div>
+				<div class="navSide-item-placeholder"></div>
+			</div>
+		}
+		<ng-content select="[navSideMainEnd]" />
+	</div>
+	<div class="navSide-bottomSection"><ng-content select="[navSideBottom]" /></div>
+</nav>

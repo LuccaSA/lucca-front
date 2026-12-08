@@ -126,6 +126,10 @@
 			row-gap: var(--pr-t-spacings-50);
 			align-items: center;
 			margin-inline-start: auto;
+
+			&:empty {
+				display: none;
+			}
 		}
 
 		.navSide-item-arrow {
