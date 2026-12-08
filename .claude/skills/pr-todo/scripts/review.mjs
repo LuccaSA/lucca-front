@@ -60,17 +60,20 @@ const query = `query {
 				number title url isDraft baseRefName
 				author { login }
 				latestReviews(first: 100) { nodes { state author { login } } }
-				files(first: ${FILES_PAGE}) { totalCount nodes { path } }
+				files(first: ${FILES_PAGE}) { totalCount nodes { path changeType } }
 			}
 		}
 	}
 }`;
 
-// GraphQL returns the first files only: fetch the full list over REST for the largest PRs.
-const filesOf = async (pr) =>
-	pr.files.totalCount > pr.files.nodes.length
-		? (await ghPaged(`repos/${REPO}/pulls/${pr.number}/files?per_page=100`)).map((file) => file.filename)
-		: pr.files.nodes.map((file) => file.path);
+// Paths whose owners must approve. A rename changes both paths, but GraphQL only gives the new one,
+// and only the first files: fall back to REST for renames and for the largest PRs.
+async function filesOf(pr) {
+	const renamed = pr.files.nodes.some((file) => file.changeType === 'RENAMED');
+	if (!renamed && pr.files.totalCount <= pr.files.nodes.length) return pr.files.nodes.map((file) => file.path);
+	const files = await ghPaged(`repos/${REPO}/pulls/${pr.number}/files?per_page=100`);
+	return [...new Set(files.flatMap((file) => [file.filename, file.previous_filename].filter(Boolean)))];
+}
 
 export async function review() {
 	const [login, teams, data] = await Promise.all([me(), ghPaged('user/teams'), graphql(query)]);

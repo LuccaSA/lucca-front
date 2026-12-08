@@ -9,13 +9,19 @@ export const REPO = `${OWNER}/${NAME}`;
 const execFileAsync = promisify(execFile);
 const MAX_BUFFER = 64 * 1024 * 1024;
 
-/** Runs `gh` and returns its stdout. With `allowFailure`, a non-zero exit still returns stdout. */
-export async function run(args, { allowFailure = false } = {}) {
+/** Runs `gh` and returns its stdout; throws on a non-zero exit. */
+export async function run(args) {
+	return (await execFileAsync('gh', args, { encoding: 'utf8', maxBuffer: MAX_BUFFER })).stdout;
+}
+
+/** Runs `gh` without throwing on a non-zero exit, for commands whose exit code carries a result. */
+export async function runCapture(args) {
 	try {
-		return (await execFileAsync('gh', args, { encoding: 'utf8', maxBuffer: MAX_BUFFER })).stdout;
+		const { stdout, stderr } = await execFileAsync('gh', args, { encoding: 'utf8', maxBuffer: MAX_BUFFER });
+		return { code: 0, stdout, stderr };
 	} catch (error) {
-		if (allowFailure && error.stdout !== undefined) return error.stdout;
-		throw error;
+		if (typeof error.code !== 'number') throw error;
+		return { code: error.code, stdout: error.stdout ?? '', stderr: error.stderr ?? '' };
 	}
 }
 

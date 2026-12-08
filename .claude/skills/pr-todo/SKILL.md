@@ -39,10 +39,11 @@ Une PR ouverte de l'utilisateur, draft compris, est listée avec ce qu'il a à y
 - 💬 **à traiter** : fil de relecture non résolu, dont le dernier message n'est pas de l'utilisateur, sur du code toujours présent ;
 - 🧹 **à résoudre** : même chose sur un fil « outdated » (le code commenté a changé depuis) : sans doute traité, il reste à répondre ou à fermer le fil ;
 - ✋ **changements demandés** par un relecteur ;
-- ❌ **check obligatoire en échec** : seuls les checks requis par la branche cible sont regardés ;
+- ❌ **check obligatoire en échec ou annulé** : seuls les checks requis par la branche cible sont regardés ;
 - ⚔️ **conflits** avec la branche cible ;
 - ✅ **à merger** : PR approuvée, hors draft, sans aucun des signaux ci-dessus ;
-- ⏳ **checks obligatoires en cours** : à la place de ✅, tant qu'un check requis n'est pas terminé.
+- ⏳ **checks obligatoires en cours** ou **état de fusion en cours de calcul** : à la place de ✅, tant que GitHub n'a pas fini ;
+- ⚠️ **checks illisibles** ou **plus de 100 fils** : le script n'a pas pu tout lire, il n'affiche donc jamais ✅ dans ce cas.
 
 Une PR sans aucun de ces signaux n'est pas listée : elle attend les relecteurs.
 
