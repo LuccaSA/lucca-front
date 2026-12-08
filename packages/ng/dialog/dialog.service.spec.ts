@@ -1,4 +1,4 @@
-import { OverlayContainer } from '@angular/cdk/overlay';
+import { Overlay, OverlayContainer } from '@angular/cdk/overlay';
 import { Location } from '@angular/common';
 import { provideLocationMocks, SpyLocation } from '@angular/common/testing';
 import { ChangeDetectionStrategy, Component, inject, TemplateRef, viewChild } from '@angular/core';
@@ -492,6 +492,44 @@ describe(LuDialogService.name, () => {
 		function isPageScrollLocked(): boolean {
 			return document.documentElement.classList.contains('cdk-global-scrollblock');
 		}
+
+		it('should lock the page scroll once the page overflows after the opening, as with a dialog opened by a route', () => {
+			// Arrange: nothing overflows yet when the dialog is attached
+			service.open({ content: GardenDialogComponent });
+			expect(isPageScrollLocked()).toBe(false);
+
+			// Act
+			pageHeight = 5000;
+			TestBed.tick();
+
+			// Assert
+			expect(isPageScrollLocked()).toBe(true);
+		});
+
+		it('should release the page scroll once the dialog is dismissed', () => {
+			// Arrange
+			pageHeight = 5000;
+			const ref = open();
+			expect(isPageScrollLocked()).toBe(true);
+
+			// Act
+			ref.dismiss();
+			TestBed.tick();
+
+			// Assert
+			expect(isPageScrollLocked()).toBe(false);
+		});
+
+		it('should follow the scroll strategy given in cdkConfigOverride', () => {
+			// Arrange
+			pageHeight = 5000;
+
+			// Act
+			open({ cdkConfigOverride: { scrollStrategy: TestBed.inject(Overlay).scrollStrategies.noop() } });
+
+			// Assert
+			expect(isPageScrollLocked()).toBe(false);
+		});
 
 		it.each<{ closing: string; close: (ref: LuDialogRef<GardenDialogComponent>) => void }>([
 			{ closing: 'dismissed', close: (ref) => ref.dismiss() },

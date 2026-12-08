@@ -49,10 +49,7 @@ export function writeToc(skillsDir: string, version: VersionConfig, patchTags: s
 	// A technical minor with no local tag has no "last known patch" to name — same guard as in
 	// skill-writer: `patchTags` is empty on a clone without `fetch --tags`.
 	const techPatchLabels = techMinors.map((t) => t.patchTags.at(-1)?.replace(/^v/, '')).filter(Boolean);
-	const techPatchGuardSuffix =
-		techPatchLabels.length > 0
-			? ` — ou, pour une mineure technique, postérieur à son dernier patch connu (${techPatchLabels.map((l) => `\`${l}\``).join(', ')})`
-			: '';
+	const techPatchGuardSuffix = techPatchLabels.length > 0 ? ` — ou, pour une mineure technique, postérieur à son dernier patch connu (${techPatchLabels.map((l) => `\`${l}\``).join(', ')})` : '';
 	const techFixesLine =
 		techMinors.length > 0
 			? techMinors
@@ -119,7 +116,7 @@ Si le **patch** détecté est **postérieur** à ${latestPatch}${techPatchGuardS
 		: `
 ### Correctifs de patch (fixes/)
 
-\`./fixes/<M-m-p>.md\` — un fichier par patch publié de la mineure (delta vs le patch précédent : API, types partagés, codemods, sources de stories).${fixPatches.length > 0 ? ` Fichiers : ${fixPatches.map((p) => `\`${p.replace(/\./g, '-')}.md\``).join(', ')}.` : ' _(aucun patch publié après le .0 pour l\'instant)_'}${techFixesLine}
+\`./fixes/<M-m-p>.md\` — un fichier par patch publié de la mineure (delta vs le patch précédent : API, types partagés, codemods, sources de stories).${fixPatches.length > 0 ? ` Fichiers : ${fixPatches.map((p) => `\`${p.replace(/\./g, '-')}.md\``).join(', ')}.` : " _(aucun patch publié après le .0 pour l'instant)_"}${techFixesLine}
 
 À consulter quand : le projet est sur un patch **antérieur** à ${latestPatch} (les fixes postérieurs à sa version décrivent des correctifs absents de son code), ou pour comprendre ce qu'un patch précis a changé.
 `;
@@ -205,7 +202,7 @@ Slugs : animations, mixins, numbers, scrollbox, utilitaires, angular-api (provid
 
 ### Migrations (montée de version)
 
-\`./references/migrations.md\` — codemods de migration (\`ng generate @lucca-front/ng:<nom>\`) cumulatifs${codeSkill ? '' : ' jusqu\'à cette version'}, avec leur version d'introduction.
+\`./references/migrations.md\` — codemods de migration (\`ng generate @lucca-front/ng:<nom>\`) cumulatifs${codeSkill ? '' : " jusqu'à cette version"}, avec leur version d'introduction.
 ${fixesSection}
 ### Exemple
 
