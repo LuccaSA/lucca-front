@@ -475,6 +475,54 @@ describe(LuDialogService.name, () => {
 		expect(dialogElement()).toBeNull();
 	});
 
+	describe('opened from a popover', () => {
+		let popoverTrigger: HTMLButtonElement;
+		let popover: HTMLElement;
+		let popoverButton: HTMLButtonElement;
+
+		beforeEach(() => {
+			// The markup a popover2 trigger and its content leave in the page
+			popoverTrigger = document.createElement('button');
+			popoverTrigger.setAttribute('aria-controls', 'popover-content-garden');
+			popover = document.createElement('lu-popover-content');
+			popover.id = 'popover-content-garden';
+			popoverButton = document.createElement('button');
+			popover.append(popoverButton);
+			document.body.append(popoverTrigger, popover);
+			popoverButton.focus();
+		});
+
+		afterEach(() => {
+			popoverTrigger.remove();
+			popover.remove();
+		});
+
+		it('should give the focus back to the trigger of the popover once the popover has closed', () => {
+			// Arrange
+			const ref = open();
+			popover.remove();
+
+			// Act
+			ref.dismiss();
+			TestBed.tick();
+
+			// Assert
+			expect(document.activeElement).toBe(popoverTrigger);
+		});
+
+		it('should give the focus back to the element of the popover while the popover is still open', () => {
+			// Arrange
+			const ref = open();
+
+			// Act
+			ref.dismiss();
+			TestBed.tick();
+
+			// Assert
+			expect(document.activeElement).toBe(popoverButton);
+		});
+	});
+
 	describe('page scroll', () => {
 		// happy-dom lays nothing out: the height of the page is set by each test
 		let pageHeight = 0;
