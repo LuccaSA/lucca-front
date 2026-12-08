@@ -34,7 +34,7 @@ Une PR est listée quand l'approbation de l'utilisateur, au titre d'une de ses �
 
 Sont écartées : les drafts, les PR de l'utilisateur, celles qu'il a déjà approuvées. `ux-admins` peut approuver tous les fichiers : quand une autre équipe peut s'en charger, l'approbation d'un admin n'est qu'un dépannage et la PR n'est pas listée pour ce motif.
 
-Une équipe s'affiche en gras, suivie de « (seul de Prisme) », quand l'utilisateur est le seul développeur Prisme à pouvoir approuver pour elle : aucun autre membre de la liste `PRISME_DEVS` de `review.mjs`, hors auteur de la PR, n'appartient à cette équipe GitHub. La liste ne compte que les développeurs, pas les designers qui ont accès au repo ; elle se met à jour par PR quand l'équipe change.
+Une équipe s'affiche en gras, précédée de 👉 et suivie de « (dépend de toi) » (`👉 **ux-devs** (dépend de toi)`), quand l'utilisateur est le seul développeur Prisme à pouvoir approuver pour elle : aucun autre membre de la liste `PRISME_DEVS` de `review.mjs`, hors auteur de la PR, n'appartient à cette équipe GitHub. La liste ne compte que les développeurs, pas les designers qui ont accès au repo ; elle se met à jour par PR quand l'équipe change.
 
 ## Mes PR (`mine.mjs`)
 

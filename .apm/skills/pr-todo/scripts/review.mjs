@@ -135,7 +135,7 @@ export async function review() {
 			// Among the Prisme developers, only the user can approve for this team (the author cannot approve).
 			const onlyPrismeReviewer = (team) =>
 				PRISME_DEVS.includes(login) && !PRISME_DEVS.some((dev) => dev !== login && dev !== pr.author?.login && members.get(team).has(dev));
-			const teamCells = expectedTeams.map((team) => (onlyPrismeReviewer(team) ? `**${short(team)}** (seul de Prisme)` : short(team)));
+			const teamCells = expectedTeams.map((team) => (onlyPrismeReviewer(team) ? `👉 **${short(team)}** (dépend de toi)` : short(team)));
 			return { pr, teams: teamCells };
 		}),
 	);
