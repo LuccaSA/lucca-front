@@ -5,6 +5,8 @@ import { ghPaged, graphql, me, NAME, OWNER, PR_HEADERS, PR_ROW_FIELDS, prCells, 
 // Admins own every file: an approval that only counts as admin is not listed.
 const ADMIN_TEAM = `@${OWNER}/ux-admins`;
 const short = (team) => team.split('/').pop();
+// Developers of the Prisme team: a team approval nobody else among them can give is highlighted.
+const PRISME_DEVS = ['jeremie-lucca', 'JeSuisCharlie1', 'Supamiu', 'vvalentin-lucca'];
 
 // CODEOWNERS pattern to RegExp, following the gitignore syntax GitHub uses.
 function toRegex(pattern) {
@@ -129,8 +131,12 @@ export async function review() {
 			const expectedTeams = [
 				...new Set((coversAll ? mine : onlyMine).flatMap(({ owners }) => owners.filter((owner) => myBusinessTeams.has(owner)))),
 				...(adminOnly.length ? [ADMIN_TEAM] : []),
-			].map(short);
-			return { pr, teams: expectedTeams };
+			];
+			// Among the Prisme developers, only the user can approve for this team (the author cannot approve).
+			const onlyPrismeReviewer = (team) =>
+				PRISME_DEVS.includes(login) && !PRISME_DEVS.some((dev) => dev !== login && dev !== pr.author?.login && members.get(team).has(dev));
+			const teamCells = expectedTeams.map((team) => (onlyPrismeReviewer(team) ? `**${short(team)}** (seul de Prisme)` : short(team)));
+			return { pr, teams: teamCells };
 		}),
 	);
 	const expected = rows.filter(Boolean);
