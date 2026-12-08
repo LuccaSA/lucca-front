@@ -11,14 +11,13 @@ Lecture seule : ne rien approuver, commenter ni modifier. Le résultat s'affiche
 
 Prérequis : `gh` authentifié avec un compte membre de l'organisation LuccaSA.
 
-Lancer les deux scripts en parallèle :
+Lancer (≈ 5 s, les deux tableaux sont calculés en parallèle) :
 
 ```bash
-node .claude/skills/pr-todo/scripts/review.mjs
-node .claude/skills/pr-todo/scripts/mine.mjs
+node .claude/skills/pr-todo/scripts/pr-todo.mjs
 ```
 
-Recopier leurs sorties telles quelles, dans cet ordre, sans ajouter de commentaire ni de colonne, sans retirer de ligne.
+Recopier sa sortie telle quelle, sans ajouter de commentaire ni de colonne, sans retirer de ligne.
 
 ## PR à relire (`review.mjs`)
 
@@ -42,6 +41,7 @@ Une PR ouverte de l'utilisateur, draft compris, est listée avec ce qu'il a à y
 - ✋ **changements demandés** par un relecteur ;
 - ❌ **check obligatoire en échec** : seuls les checks requis par la branche cible sont regardés ;
 - ⚔️ **conflits** avec la branche cible ;
-- ✅ **à merger** : PR approuvée, hors draft, sans aucun des signaux ci-dessus.
+- ✅ **à merger** : PR approuvée, hors draft, sans aucun des signaux ci-dessus ;
+- ⏳ **checks obligatoires en cours** : à la place de ✅, tant qu'un check requis n'est pas terminé.
 
 Une PR sans aucun de ces signaux n'est pas listée : elle attend les relecteurs.

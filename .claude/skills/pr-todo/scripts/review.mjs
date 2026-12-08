@@ -1,24 +1,10 @@
-#!/usr/bin/env node
-// Lists the open pull requests where the current user's approval is expected
-// as a member of a code owner team, and prints them as a Markdown table.
-import { execFileSync } from 'node:child_process';
+// Open pull requests where the current user's approval is expected
+// as a member of a code owner team, as a Markdown table.
+import { escapeCell, ghPaged, graphql, me, NAME, OWNER, REPO, run } from './gh.mjs';
 
-const REPO = 'LuccaSA/lucca-front';
-const ORG = REPO.split('/')[0];
 // Admins own every file: an approval that only counts as admin is not listed.
-const ADMIN_TEAM = `@${ORG}/ux-admins`;
-
-const run = (args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-const gh = (args) => JSON.parse(run(args));
-const ghPaged = (path) => gh(['api', path, '--paginate', '--slurp']).flat();
+const ADMIN_TEAM = `@${OWNER}/ux-admins`;
 const short = (team) => team.split('/').pop();
-
-const me = gh(['api', 'user']).login;
-const myTeams = new Set(
-	ghPaged('user/teams')
-		.filter((team) => team.organization.login === ORG)
-		.map((team) => `@${ORG}/${team.slug}`),
-);
 
 // CODEOWNERS pattern to RegExp, following the gitignore syntax GitHub uses.
 function toRegex(pattern) {
@@ -47,88 +33,111 @@ function toRegex(pattern) {
 }
 
 // CODEOWNERS of the base branch: that is the one GitHub applies to the PR.
-const codeownersByRef = new Map();
-function codeowners(ref) {
-	if (!codeownersByRef.has(ref)) {
-		const raw = run([
-			'api',
-			`repos/${REPO}/contents/CODEOWNERS?ref=${encodeURIComponent(ref)}`,
-			'-H',
-			'Accept: application/vnd.github.raw',
-		]);
-		const rules = raw
-			.split('\n')
-			.map((line) => line.replace(/#.*/, '').trim())
-			.filter(Boolean)
-			.map((line) => {
-				const [pattern, ...owners] = line.split(/\s+/);
-				return { re: toRegex(pattern), owners };
-			});
-		codeownersByRef.set(ref, rules);
-	}
-	return codeownersByRef.get(ref);
+async function codeowners(ref) {
+	const raw = await run([
+		'api',
+		`repos/${REPO}/contents/CODEOWNERS?ref=${encodeURIComponent(ref)}`,
+		'-H',
+		'Accept: application/vnd.github.raw',
+	]);
+	return raw
+		.split('\n')
+		.map((line) => line.replace(/#.*/, '').trim())
+		.filter(Boolean)
+		.map((line) => {
+			const [pattern, ...owners] = line.split(/\s+/);
+			return { re: toRegex(pattern), owners };
+		});
 }
 // The last matching rule wins.
 const ownersOf = (rules, file) => rules.findLast((rule) => rule.re.test(file))?.owners ?? [];
 
-const membersByTeam = new Map();
-function membersOf(team) {
-	if (!membersByTeam.has(team)) {
-		membersByTeam.set(team, new Set(ghPaged(`orgs/${ORG}/teams/${short(team)}/members`).map((member) => member.login)));
+const FILES_PAGE = 100;
+const query = `query {
+	repository(owner: "${OWNER}", name: "${NAME}") {
+		pullRequests(states: OPEN, first: 100, orderBy: { field: CREATED_AT, direction: DESC }) {
+			nodes {
+				number title url isDraft baseRefName
+				author { login }
+				latestReviews(first: 100) { nodes { state author { login } } }
+				files(first: ${FILES_PAGE}) { totalCount nodes { path } }
+			}
+		}
 	}
-	return membersByTeam.get(team);
-}
-const canApprove = (login, owners) => owners.some((owner) => (owner.includes('/') ? membersOf(owner).has(login) : owner === `@${login}`));
+}`;
 
-const myBusinessTeams = new Set([...myTeams].filter((team) => team !== ADMIN_TEAM));
-const nonAdmin = (owners) => owners.filter((owner) => owner !== ADMIN_TEAM);
+// GraphQL returns the first files only: fetch the full list over REST for the largest PRs.
+const filesOf = async (pr) =>
+	pr.files.totalCount > pr.files.nodes.length
+		? (await ghPaged(`repos/${REPO}/pulls/${pr.number}/files?per_page=100`)).map((file) => file.filename)
+		: pr.files.nodes.map((file) => file.path);
 
-const prs = gh([
-	'pr',
-	'list',
-	'-R',
-	REPO,
-	'--state',
-	'open',
-	'--limit',
-	'200',
-	'--json',
-	'number,title,isDraft,baseRefName,author,url,latestReviews',
-]);
-const expected = [];
-for (const pr of prs) {
-	if (pr.isDraft || pr.author.login === me) continue;
-	// Stale approvals are dismissed on push: the latest approvals are the valid ones.
-	const approvers = pr.latestReviews.filter((review) => review.state === 'APPROVED').map((review) => review.author.login);
-	if (approvers.includes(me)) continue;
+export async function review() {
+	const [login, teams, data] = await Promise.all([me(), ghPaged('user/teams'), graphql(query)]);
+	const myTeams = new Set(teams.filter((team) => team.organization.login === OWNER).map((team) => `@${OWNER}/${team.slug}`));
+	const myBusinessTeams = new Set([...myTeams].filter((team) => team !== ADMIN_TEAM));
+	const nonAdmin = (owners) => owners.filter((owner) => owner !== ADMIN_TEAM);
 
-	const rules = codeowners(pr.baseRefName);
-	const pending = ghPaged(`repos/${REPO}/pulls/${pr.number}/files?per_page=100`)
-		.map((file) => ({ file: file.filename, owners: ownersOf(rules, file.filename) }))
-		.filter(({ owners }) => !approvers.some((login) => canApprove(login, owners)));
-	if (!pending.length) continue;
+	const candidates = data.repository.pullRequests.nodes.filter((pr) => {
+		if (pr.isDraft || pr.author?.login === login) return false;
+		return !pr.latestReviews.nodes.some((review) => review.state === 'APPROVED' && review.author?.login === login);
+	});
 
-	const mine = pending.filter(({ owners }) => owners.some((owner) => myBusinessTeams.has(owner)));
-	// Files that no other non-admin team can approve.
-	const onlyMine = pending.filter(({ owners }) => nonAdmin(owners).length && nonAdmin(owners).every((owner) => myBusinessTeams.has(owner)));
-	// Files only admins can approve (dependencies, CI, catch-all rule).
-	const adminOnly = myTeams.has(ADMIN_TEAM) ? pending.filter(({ owners }) => owners.includes(ADMIN_TEAM) && !nonAdmin(owners).length) : [];
-	const coversAll = mine.length === pending.length;
-	if (!coversAll && !onlyMine.length && !adminOnly.length) continue;
+	// Fetch each CODEOWNERS, team member list and long file list once, in parallel.
+	const rulesByRef = new Map();
+	const membersByTeam = new Map();
+	const rulesFor = (ref) => (rulesByRef.has(ref) ? rulesByRef : rulesByRef.set(ref, codeowners(ref))).get(ref);
+	const membersOf = (team) =>
+		(membersByTeam.has(team)
+			? membersByTeam
+			: membersByTeam.set(
+					team,
+					ghPaged(`orgs/${OWNER}/teams/${short(team)}/members`).then((members) => new Set(members.map((member) => member.login))),
+				)
+		).get(team);
 
-	const teams = [
-		...new Set((coversAll ? mine : onlyMine).flatMap(({ owners }) => owners.filter((owner) => myBusinessTeams.has(owner)))),
-		...(adminOnly.length ? [ADMIN_TEAM] : []),
-	].map(short);
-	expected.push({ pr, teams });
-}
+	const rows = await Promise.all(
+		candidates.map(async (pr) => {
+			// Stale approvals are dismissed on push: the latest approvals are the valid ones.
+			const approvers = pr.latestReviews.nodes.filter((review) => review.state === 'APPROVED').map((review) => review.author?.login);
+			const [rules, files] = await Promise.all([rulesFor(pr.baseRefName), filesOf(pr)]);
+			const filesWithOwners = files.map((file) => ({ file, owners: ownersOf(rules, file) }));
 
-if (!expected.length) {
-	console.log('Aucune PR n’attend ton approbation.');
-} else {
-	console.log(`**PR où ton approbation est attendue (${expected.length})**\n`);
-	console.log('| PR | Titre | Équipe |\n|---|---|---|');
-	for (const { pr, teams } of expected) {
-		console.log(`| [#${pr.number}](${pr.url}) | ${pr.title.replaceAll('|', '\\|')} | ${teams.join(', ')} |`);
-	}
+			const teamsToCheck = [...new Set(filesWithOwners.flatMap(({ owners }) => owners.filter((owner) => owner.includes('/'))))];
+			const members = new Map(await Promise.all(teamsToCheck.map(async (team) => [team, await membersOf(team)])));
+			const canApprove = (user, owners) =>
+				owners.some((owner) => (owner.includes('/') ? members.get(owner).has(user) : owner === `@${user}`));
+
+			const pending = filesWithOwners.filter(({ owners }) => !approvers.some((user) => canApprove(user, owners)));
+			if (!pending.length) return null;
+
+			const mine = pending.filter(({ owners }) => owners.some((owner) => myBusinessTeams.has(owner)));
+			// Files that no other non-admin team can approve.
+			const onlyMine = pending.filter(
+				({ owners }) => nonAdmin(owners).length && nonAdmin(owners).every((owner) => myBusinessTeams.has(owner)),
+			);
+			// Files only admins can approve (dependencies, CI, catch-all rule).
+			const adminOnly = myTeams.has(ADMIN_TEAM)
+				? pending.filter(({ owners }) => owners.includes(ADMIN_TEAM) && !nonAdmin(owners).length)
+				: [];
+			const coversAll = mine.length === pending.length;
+			if (!coversAll && !onlyMine.length && !adminOnly.length) return null;
+
+			const expectedTeams = [
+				...new Set((coversAll ? mine : onlyMine).flatMap(({ owners }) => owners.filter((owner) => myBusinessTeams.has(owner)))),
+				...(adminOnly.length ? [ADMIN_TEAM] : []),
+			].map(short);
+			return { pr, teams: expectedTeams };
+		}),
+	);
+	const expected = rows.filter(Boolean);
+
+	if (!expected.length) return "Aucune PR n'attend ton approbation.";
+	return [
+		`**PR où ton approbation est attendue (${expected.length})**`,
+		'',
+		'| PR | Titre | Équipe |',
+		'|---|---|---|',
+		...expected.map(({ pr, teams }) => `| [#${pr.number}](${pr.url}) | ${escapeCell(pr.title)} | ${teams.join(', ')} |`),
+	].join('\n');
 }
