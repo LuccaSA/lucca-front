@@ -23,6 +23,9 @@
 		}
 
 		.mobileNavigation-list-item-link {
+			@include reset.button;
+
+			align-items: center;
 			color: var(--palettes-neutral-700);
 			display: flex;
 			flex-direction: column;
@@ -31,6 +34,7 @@
 			padding-block: var(--pr-t-spacings-100);
 			padding-inline: var(--pr-t-spacings-50);
 			position: relative;
+			text-align: center;
 			text-decoration: none;
 
 			&:focus-visible {
@@ -45,16 +49,6 @@
 				color: var(--palettes-product-700);
 				font-weight: var(--pr-t-font-fontWeight-semibold);
 			}
-		}
-
-		.mobileNavigation-list-item-link-counter {
-			--components-numericBadge-background: var(--palettes-product-200);
-			--components-numericBadge-color: var(--palettes-product-800);
-
-			box-shadow: 0 0 0 2px var(--palettes-neutral-0);
-			position: absolute;
-			inset-inline-start: calc(50% + 5px);
-			inset-block-start: 5px;
 		}
 	}
 }

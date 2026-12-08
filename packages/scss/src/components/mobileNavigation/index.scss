@@ -6,3 +6,9 @@
 		@include component;
 	}
 }
+
+.mobileNavigation-list-item-link-counter {
+	@layer mods {
+		@include counter;
+	}
+}

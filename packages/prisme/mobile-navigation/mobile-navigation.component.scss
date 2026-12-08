@@ -1,0 +1,8 @@
+@use '@lucca-front/scss/src/components/mobileNavigation';
+
+lu-mobile-navigation,
+pr-mobile-navigation {
+	@layer base {
+		display: block;
+	}
+}

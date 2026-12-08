@@ -1,0 +1,9 @@
+@mixin counter {
+	--components-numericBadge-background: var(--palettes-product-200);
+	--components-numericBadge-color: var(--palettes-product-800);
+
+	box-shadow: 0 0 0 2px var(--palettes-neutral-0);
+	position: absolute;
+	inset-inline-start: calc(50% + 5px);
+	inset-block-start: 5px;
+}
