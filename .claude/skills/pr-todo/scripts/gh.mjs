@@ -59,7 +59,7 @@ export const table = (headers, rows) =>
 /** Cells of the shared columns for one PR. */
 export const prCells = (pr) => [
 	`[#${pr.number}](${pr.url})${pr.isDraft ? ' (draft)' : ''}`,
-	[kindOf(pr.title), pr.milestone?.title].filter(Boolean).join(' · '),
+	escapeCell([kindOf(pr.title), pr.milestone?.title].filter(Boolean).join(' · ')),
 	escapeCell(pr.title),
 ];
 
