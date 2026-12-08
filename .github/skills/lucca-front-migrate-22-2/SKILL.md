@@ -87,7 +87,7 @@ Avant toute vérification, annoncer en deux ou trois phrases comment la migratio
 | 2 | Schematic `lu-label` (#5731) | Composant CSS Label | Migration de dette | Modifié | Facultatif |
 | 3 | Schematic `menu` (#5725) | Composant CSS Menu | Migration de dette | Identique (renommage de classes) | Facultatif |
 | 4 | Skill `textfield` (#5816) | Composant CSS Textfield | Migration de dette | Identique ou proche (écarts validés) | Facultatif |
-| 5 | Schematic `lu-resource-card` | Composant Angular ResourceCard | Migration de dette | Modifié | Facultatif |
+| 5 | Schematic `lu-resource-card` (#5869) | Composant Angular ResourceCard | Migration de dette | Modifié | Facultatif |
 
 ### Étape 1 — Schematic `text-size`
 
