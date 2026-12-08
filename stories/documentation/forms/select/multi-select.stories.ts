@@ -54,7 +54,7 @@ type LuMultiSelectInputStoryComponent = LuCoreSelectInputStoryComponent & {
 	selectedAxisSection: LuMultiSelection<{ id: number; name: string }>;
 	selectedEstablishment: LuMultiSelection<{ id: number; name: string }>;
 	selectedDepartments: LuMultiSelection<{ id: number; name: string }>;
-	selectedLegalEntitys: { id: number; name: string }[];
+	selectedLegalEntities: { id: number; name: string }[];
 	selectLegume(legume: ILegume, legumes: ILegume[]): ILegume[];
 	groupingFn?: TreeGroupingFn<ILegume>;
 	legumesPluralFn: (count: number) => LuPluralForms;
@@ -691,17 +691,17 @@ export const LegalEntities = generateStory({
 	description: 'Pour saisir une entité légale, il suffit d’utiliser la directive `legalEntities`',
 	template: `<lu-multi-select
 	legalEntities
-	[(ngModel)]="selectedLegalEntitys"
+	[(ngModel)]="selectedLegalEntities"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />
-<pr-story-model-display>{{ selectedLegalEntitys | json }}</pr-story-model-display>`,
+<pr-story-model-display>{{ selectedLegalEntities | json }}</pr-story-model-display>`,
 	neededImports: {
 		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
 		'@lucca-front/ng/core-select/legal-entities': ['LuCoreSelectLegalEntitiesDirective'],
 	},
 	storyPartial: {
 		args: {
-			selectedLegalEntitys: [],
+			selectedLegalEntities: [],
 		},
 	},
 });
@@ -712,17 +712,17 @@ export const LegalEntitiesWithArchived = generateStory({
 	template: `<lu-multi-select
 	legalEntities
 	[enableArchivedLegalEntities]="true"
-	[(ngModel)]="selectedLegalEntitys"
+	[(ngModel)]="selectedLegalEntities"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />
-<pr-story-model-display>{{ selectedLegalEntitys | json }}</pr-story-model-display>`,
+<pr-story-model-display>{{ selectedLegalEntities | json }}</pr-story-model-display>`,
 	neededImports: {
 		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
 		'@lucca-front/ng/core-select/legal-entities': ['LuCoreSelectLegalEntitiesDirective', 'LuCoreSelectArchivedLegalEntitiesComponent'],
 	},
 	storyPartial: {
 		args: {
-			selectedLegalEntitys: [],
+			selectedLegalEntities: [],
 		},
 	},
 });
