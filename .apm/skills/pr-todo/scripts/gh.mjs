@@ -59,7 +59,7 @@ export const table = (headers, rows) =>
 /** Cells of the shared columns for one PR. */
 export const prCells = (pr) => [
 	`[#${pr.number}](${pr.url})${pr.isDraft ? ' (draft)' : ''}`,
-	[kindOf(pr.title), pr.milestone && `${pr.milestone.deduced ? '~' : ''}${pr.milestone.title}`].filter(Boolean).join(' · '),
+	[kindOf(pr.title), pr.milestone?.title].filter(Boolean).join(' · '),
 	escapeCell(pr.title),
 ];
 
@@ -91,25 +91,16 @@ function deduceMilestone(base, milestones) {
 		.toSorted((a, b) => (a.due_on ?? '9999').localeCompare(b.due_on ?? '9999') || compareMilestones(a.title, b.title))[0]?.title;
 }
 
-let milestoneDeduced = false;
-
-/** Legend of the `~` mark, once a table shows a deduced milestone. */
-export const DEDUCED_LEGEND = '_`~` : milestone déduite de la branche cible._';
-export const anyMilestoneDeduced = () => milestoneDeduced;
-
 /**
  * Sorts rows by the milestone of their PR; the sort is stable, so the order is kept within a milestone.
- * A PR without milestone first gets the one deduced from its base branch, shown with a `~`.
+ * A PR without milestone first gets the one deduced from its base branch.
  */
 export async function byMilestone(rows, prOf = (row) => row) {
 	if (rows.some((row) => !prOf(row).milestone)) {
 		const milestones = await openMilestones();
 		for (const pr of rows.map(prOf).filter((pr) => !pr.milestone)) {
 			const title = deduceMilestone(pr.baseRefName, milestones);
-			if (title) {
-				pr.milestone = { title, deduced: true };
-				milestoneDeduced = true;
-			}
+			if (title) pr.milestone = { title };
 		}
 	}
 	return rows.toSorted((a, b) => compareMilestones(prOf(a).milestone?.title, prOf(b).milestone?.title));
