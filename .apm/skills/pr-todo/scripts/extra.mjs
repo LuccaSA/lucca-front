@@ -31,7 +31,8 @@ async function userTable({ title, query: userQuery }) {
 // Shown until the user has a config file: an empty array `[]` hides it.
 const HINT = "_Astuce : tu peux suivre d'autres PR dans pr-todo, par exemple « ajoute un tableau avec les PR accessibilité »._";
 
+/** The user tables, or the hint when there is no config file yet. */
 export async function extra() {
-	if (!existsSync(CONFIG_PATH)) return [HINT];
-	return Promise.all(readConfig().map(userTable));
+	if (!existsSync(CONFIG_PATH)) return { tables: [], hint: HINT };
+	return { tables: await Promise.all(readConfig().map(userTable)) };
 }

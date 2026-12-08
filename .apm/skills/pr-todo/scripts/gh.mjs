@@ -91,6 +91,12 @@ function deduceMilestone(base, milestones) {
 		.toSorted((a, b) => (a.due_on ?? '9999').localeCompare(b.due_on ?? '9999') || compareMilestones(a.title, b.title))[0]?.title;
 }
 
+let milestoneDeduced = false;
+
+/** Legend of the `~` mark, once a table shows a deduced milestone. */
+export const DEDUCED_LEGEND = '_`~` : milestone déduite de la branche cible._';
+export const anyMilestoneDeduced = () => milestoneDeduced;
+
 /**
  * Sorts rows by the milestone of their PR; the sort is stable, so the order is kept within a milestone.
  * A PR without milestone first gets the one deduced from its base branch, shown with a `~`.
@@ -100,7 +106,10 @@ export async function byMilestone(rows, prOf = (row) => row) {
 		const milestones = await openMilestones();
 		for (const pr of rows.map(prOf).filter((pr) => !pr.milestone)) {
 			const title = deduceMilestone(pr.baseRefName, milestones);
-			if (title) pr.milestone = { title, deduced: true };
+			if (title) {
+				pr.milestone = { title, deduced: true };
+				milestoneDeduced = true;
+			}
 		}
 	}
 	return rows.toSorted((a, b) => compareMilestones(prOf(a).milestone?.title, prOf(b).milestone?.title));
