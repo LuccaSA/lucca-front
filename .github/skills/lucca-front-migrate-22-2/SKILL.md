@@ -1,6 +1,6 @@
 ---
 name: lucca-front-migrate-22-2
-description: "Skill de migration vers Lucca Front 22.2. Charge ce skill pour migrer un projet consommateur de @lucca-front/ng 22.1.x vers 22.2.x. Déroule la migration étape par étape : chaque étape analyse le projet, résume ce qu'elle prévoit de modifier et demande l'accord avant d'appliquer. Couvre : les schematics text-size, lu-label et menu, et l'ancien textfield (skill textfield). Use when migrating a project to lucca-front 22.2."
+description: "Skill de migration vers Lucca Front 22.2. Charge ce skill pour migrer un projet consommateur de @lucca-front/ng 22.1.x vers 22.2.x. Déroule la migration étape par étape : chaque étape analyse le projet, résume ce qu'elle prévoit de modifier et demande l'accord avant d'appliquer. Couvre : les schematics text-size, lu-label, menu et lu-resource-card, et l'ancien textfield (skill textfield). Use when migrating a project to lucca-front 22.2."
 ---
 
 # lucca-front-migrate-22-2
@@ -73,6 +73,7 @@ Avant toute vérification, annoncer en deux ou trois phrases comment la migratio
    | Label | `class="… label …"` dans les `.html` et les `.ts` |
    | Menu | `menu-list`, `menu-link`, `menu-containerOption(n)al`, `mod-withMenu` dans les `.ts`, `.html`, `.scss` |
    | Textfield | `\btextfield(-label\|-messages)?\b` dans les attributs `class` des `.html` et des `.ts` |
+   | Resource card | `<lu-resource-card` dans les `.html` et les `.ts` |
 
 5. **Annoncer le plan** : la liste des étapes qui seront proposées, dans l'ordre, puis celles qui n'ont rien à migrer, en une ligne. Exemple : « 2 étapes à te proposer : classes utilitaires de taille de texte, composant Menu. Rien à migrer pour : composant Label. » Le compteur des étapes (`Étape 1/2`…) ne compte que les étapes proposées. Si le dry-run d'une étape annoncée ne trouve finalement rien (motif présent, mais hors du périmètre du schematic), le dire en une ligne et passer à la suivante, sans renuméroter.
 
@@ -86,6 +87,7 @@ Avant toute vérification, annoncer en deux ou trois phrases comment la migratio
 | 2 | Schematic `lu-label` (#5731) | Composant CSS Label | Migration de dette | Modifié | Facultatif |
 | 3 | Schematic `menu` (#5725) | Composant CSS Menu | Migration de dette | Identique (renommage de classes) | Facultatif |
 | 4 | Skill `textfield` (#5816) | Composant CSS Textfield | Migration de dette | Identique ou proche (écarts validés) | Facultatif |
+| 5 | Schematic `lu-resource-card` | Composant Angular ResourceCard | Migration de dette | Modifié | Facultatif |
 
 ### Étape 1 — Schematic `text-size`
 
@@ -203,6 +205,48 @@ L'ancien textfield (`.textfield`, `.textfield-label`, `.textfield-messages`…) 
 1. Appliquer les Étapes 3 et 5 du skill `textfield`, sans relecture au cas par cas.
 2. Ses champs ignorés vont dans les cas laissés en l'état, regroupés par raison (libellés de son Étape 4) ; ses migrations partielles y sont signalées à part.
 3. Écrans à contrôler : ceux des champs migrés, en priorité les largeurs, les champs en erreur et les suffixes.
+
+### Étape 5 — Schematic `lu-resource-card`
+
+**En bref** : remplace le composant Angular ResourceCard (`lu-resource-card`) par le composant Card (`lu-card`), seulement pour les cartes qui ont un équivalent exact. L'apparence change un peu : c'est un autre composant.
+
+Le composant ResourceCard est déprécié depuis 22.2.0. Il fonctionne toujours en 22.x. Le schematic `lu-resource-card` le remplace par Card (`@lucca-front/ng/card`) :
+
+| Avant | Après |
+|---|---|
+| `lu-resource-card` | `lu-card` |
+| `lu-resource-card-wrapper` | `lu-card-wrapper` |
+| `luResourceCardAction` | `luCardAction` |
+| `resourceCardIllustration` | `cardHeaderStartSlot`, ou l'input `bubbleIcon` pour une Bubble icon seule |
+| `resourceCardContent` | contenu par défaut |
+
+Une carte reste en ResourceCard quand Card n'a pas d'équivalent : titre sans lien ni bouton, autre chose que l'action dans le titre, action désactivée, action latérale (`resourceCardAction`), infos à côté du titre (`resourceCardInfos`), `grid` sur une carte seule, glisser-déposer. Un wrapper et toutes ses cartes, y compris celles rendues par des composants enfants, sont convertis ensemble ou pas du tout. Le schematic met à jour les imports des composants, mais pas ceux des NgModules, et ne touche ni au HTML pur (`.resourceCard`) ni aux surcharges SCSS : il les liste dans `lu-resource-card-migration-report.md` (`converted`, `converted, check display`, `not converted`).
+
+Cette étape lance le schematic seul, sans relecture au cas par cas. Le skill `resource-card` (`.github/skills/deprecated-components/resource-card` dans `lucca-front`), qui traite le HTML pur, les surcharges SCSS et les NgModules, n'est pas lancé : il est seulement cité dans les pistes du rapport final.
+
+**Analyser**
+
+1. Vérifier que le schematic est livré : `node_modules/@lucca-front/ng/schematics/collection.json` doit contenir l'entrée `lu-resource-card`. Sinon, sauter l'étape et indiquer qu'il faut monter `@lucca-front/ng` en 22.2.
+2. Lancer `npx ng g @lucca-front/ng:lu-resource-card --dryRun`. Rien n'est écrit. Si la sortie indique `No lu-resource-card found in the templates.`, l'annoncer en une ligne et passer à la suivante.
+3. Sinon, la sortie donne les fichiers modifiés (`UPDATE`) et la synthèse `ResourceCard migration: X converted (Y to check), Z not converted.`
+
+**Résumer**
+
+- Le tableau : une ligne par remplacement de la colonne « Avant » trouvé dans les fichiers modifiés, avec son nombre. Puis le nombre de fichiers modifiés (templates et imports des composants).
+- Le nombre de cartes laissées en ResourceCard.
+- ⚠ Les surcharges SCSS de `.resourceCard*` et `--components-resourceCard*` ne s'appliquent plus aux cartes converties, s'il y en a dans le projet.
+- Aperçu : un exemple réel de carte convertie.
+
+**Appliquer**
+
+1. Lancer `npx ng g @lucca-front/ng:lu-resource-card`.
+2. Lire `lu-resource-card-migration-report.md` :
+   - les lignes `converted, check display` vont dans les écrans à contrôler. Pour la raison `standalone: false, import … in the NgModule`, ajouter les classes indiquées aux `imports` du NgModule qui déclare le composant : sans elles, le build échoue ;
+   - les lignes `not converted` vont dans les cas laissés en l'état, regroupées par raison ;
+   - les sections `Styles to check` et `Tests to check` vont dans les écrans à contrôler : les surcharges et les sélecteurs de test qui visaient une carte convertie ne la trouvent plus.
+
+   Laisser le fichier en place pour le détail (voir « Rapport »).
+3. Dans les pistes du rapport final, citer le skill `resource-card` pour le HTML pur, les surcharges SCSS et les sélecteurs de test.
 
 ---
 
