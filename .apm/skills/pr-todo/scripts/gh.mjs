@@ -43,3 +43,22 @@ let mePromise;
 export const me = () => (mePromise ??= ghJson(['api', 'user']).then((user) => user.login));
 
 export const escapeCell = (text) => text.replaceAll('|', '\\|');
+
+/** Kind of a PR from its title: `fix` and `feat` as is, anything else (chore, refactor, docs, test…) is a `task`. */
+export const kindOf = (title) => /^(fix|feat)\b/i.exec(title)?.[1].toLowerCase() ?? 'task';
+
+/** GraphQL fields every table row needs. */
+export const PR_ROW_FIELDS = 'number title url isDraft milestone { title }';
+/** Headers of the columns shared by every table. */
+export const PR_HEADERS = ['PR', 'Type', 'Titre'];
+
+/** Markdown table: headers, then one row per item. */
+export const table = (headers, rows) =>
+	[`| ${headers.join(' | ')} |`, `|${headers.map(() => '---').join('|')}|`, ...rows.map((cells) => `| ${cells.join(' | ')} |`)].join('\n');
+
+/** Cells of the shared columns for one PR. */
+export const prCells = (pr) => [
+	`[#${pr.number}](${pr.url})${pr.isDraft ? ' (draft)' : ''}`,
+	[kindOf(pr.title), pr.milestone?.title].filter(Boolean).join(' · '),
+	escapeCell(pr.title),
+];

@@ -19,6 +19,8 @@ node .claude/skills/pr-todo/scripts/pr-todo.mjs
 
 Recopier sa sortie telle quelle, sans ajouter de commentaire ni de colonne, sans retirer de ligne.
 
+Chaque tableau commence par les mêmes colonnes : PR (lien), Type et Titre. Le type est `fix` ou `feat` d'après le titre, `task` pour tout le reste, suivi de la milestone de la PR quand elle en a une (`fix · 22.1.4`).
+
 ## PR à relire (`review.mjs`)
 
 ### Ce que le script retient
@@ -55,7 +57,7 @@ Chacun peut ajouter ses propres tableaux dans `~/.claude/pr-todo.json`, hors du 
 [{ "title": "Accessibilité", "query": "label:\"👥 Accessibility\"" }]
 ```
 
-Les tableaux s'affichent après les deux autres, dans l'ordre du fichier, avec les colonnes PR et Titre. Sans fichier, une ligne d'astuce en fin de sortie signale cette possibilité ; un fichier contenant `[]` la masque sans ajouter de tableau.
+Les tableaux s'affichent après les deux autres, dans l'ordre du fichier, avec les colonnes communes seulement. Sans fichier, une ligne d'astuce en fin de sortie signale cette possibilité ; un fichier contenant `[]` la masque sans ajouter de tableau.
 
 Quand l'utilisateur demande à suivre quelque chose (« ajoute un tableau avec les PR accessibilité ») :
 

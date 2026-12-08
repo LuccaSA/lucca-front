@@ -1,6 +1,6 @@
 // Open pull requests where the current user's approval is expected
 // as a member of a code owner team, as a Markdown table.
-import { escapeCell, ghPaged, graphql, me, NAME, OWNER, REPO, run } from './gh.mjs';
+import { ghPaged, graphql, me, NAME, OWNER, PR_HEADERS, PR_ROW_FIELDS, prCells, REPO, run, table } from './gh.mjs';
 
 // Admins own every file: an approval that only counts as admin is not listed.
 const ADMIN_TEAM = `@${OWNER}/ux-admins`;
@@ -57,7 +57,7 @@ const query = `query {
 	repository(owner: "${OWNER}", name: "${NAME}") {
 		pullRequests(states: OPEN, first: 100, orderBy: { field: CREATED_AT, direction: DESC }) {
 			nodes {
-				number title url isDraft baseRefName
+				${PR_ROW_FIELDS} baseRefName
 				author { login }
 				latestReviews(first: 100) { nodes { state author { login } } }
 				files(first: ${FILES_PAGE}) { totalCount nodes { path changeType } }
@@ -139,8 +139,9 @@ export async function review() {
 	return [
 		`**PR où ton approbation est attendue (${expected.length})**`,
 		'',
-		'| PR | Titre | Équipe |',
-		'|---|---|---|',
-		...expected.map(({ pr, teams }) => `| [#${pr.number}](${pr.url}) | ${escapeCell(pr.title)} | ${teams.join(', ')} |`),
+		table(
+			[...PR_HEADERS, 'Équipe'],
+			expected.map(({ pr, teams }) => [...prCells(pr), teams.join(', ')]),
+		),
 	].join('\n');
 }
