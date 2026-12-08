@@ -19,8 +19,10 @@ import { LuLegalEntityEstablishmentOption, luIsLegalEntityOption, luLegalEntityE
 	imports: [AsyncPipe, IconComponent],
 	template: `@if (context.option$ | async; as option) {
 		@if (isLegalEntity(option)) {
-			<!-- The icon is decorative, so the distinction is spelled out for screen readers instead -->
-			<lu-icon icon="buildingCompany" [alt]="intl().legalEntity" />
+			<!-- The icon is decorative, so the distinction is spelled out for screen readers instead.
+			It sits in the line of the label, which the chip truncates: an inline-flex host left on the
+			baseline rides above the text and grows the line, so it is aligned the way an inline icon is -->
+			<lu-icon class="pr-u-verticalAlignTextBottom" icon="buildingCompany" [alt]="intl().legalEntity" />
 		}
 		{{ label(option) }}
 	}`,
