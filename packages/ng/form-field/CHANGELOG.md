@@ -1,3 +1,11 @@
+### 22.1.3
+
+#### Fixed
+
+- Empty values are announced to screen readers.
+- Missing values are displayed with an em dash (`—`) instead of an en dash.
+- The required asterisk no longer disappears in browsers without alternative text support for generated content.
+
 ### 22.1.1
 
 #### Fixed

@@ -8,7 +8,7 @@ Lucca Front est le framework front-end de Lucca : un monorepo npm workspaces ave
 
 **Le repo est public** : ne pas y mettre d'information interne à Lucca.
 
-La branche par défaut est **`master`** : elle reçoit principalement les PR de fix. Les features d'un cycle ciblent la branche de release correspondante (`release/vX.X`).
+La branche par défaut est **`master`** : elle reçoit principalement les PR de fix. Les features d'un cycle ciblent la branche de release correspondante (`release/X.Y`).
 
 ## Commandes
 
@@ -19,9 +19,11 @@ npx vitest run packages/ng/button/button.spec.ts   # un seul fichier de test
 npx vitest run -t "nom du test"                     # un seul test par son nom
 npm run test:eslint-plugin   # tests du plugin ESLint local (workspace dédié)
 npm run test-storybook       # tests d'interaction Storybook (vitest --project=storybook)
-npm run lint                 # lint:es (eslint packages/) + lint:style (stylelint SCSS)
+npm run start:scenarios      # app de scénarios (port 4300) : les composants dans une vraie app Angular, avec le router
+npm run test-scenarios       # parcours Playwright sur l'app de scénarios (dialogs routés, historique, axe) ; lance l'app tout seul
+npm run lint                 # lint:es (eslint packages/ apps/) + lint:style (stylelint SCSS)
 npm run lint:fix             # les deux, avec --fix
-npm run build                # build:ng (prisme + ng via ng-packagr) puis build.js (scss, icons, schematics) → dist/
+npm run build                # build:ng (prisme + ng via le builder `@angular/build:library`) puis build.js (scss, icons, schematics) → dist/
 npm run i18n:update          # récupère les traductions depuis Lokalise et prettifie les translations.ts
 ```
 
@@ -31,7 +33,7 @@ Environnement de test : Vitest + `@analogjs/vite-plugin-angular`, `happy-dom`, g
 
 Cinq workspaces sous `packages/`, publiés avec les dépendances `ng → scss → icons` :
 
-- **`@lucca-front/ng`** — composants Angular métier et logique spécifique Lucca. Chaque dossier de premier niveau (`button/`, `modal/`, `core-select/`…) est son **propre entrypoint secondaire ng-packagr** (avec son `ng-package.json`), donc son propre bundle. Les imports inter-entrypoints se font via `@lucca-front/ng/<name>` ; ESLint interdit les imports relatifs `packages/ng` ou `dist/ng`.
+- **`@lucca-front/ng`** — composants Angular métier et logique spécifique Lucca. Chaque dossier de premier niveau (`button/`, `modal/`, `core-select/`…) est son **propre entrypoint secondaire** (déclaré dans `exports` de `packages/ng/package.json`, à compléter pour tout nouveau dossier), donc son propre bundle. Les imports inter-entrypoints se font via `@lucca-front/ng/<name>` ; ESLint interdit les imports relatifs `packages/ng` ou `dist/ng`.
 - **`@lucca-front/prisme`** — composants purs du Design System (open source, atomiques/moléculaires, sans logique métier). Les nouveaux composants DS vont ici, pas dans `ng`.
 - **`@lucca-front/scss`** — framework SCSS ; **`@lucca-front/icons`** — police d'icônes (régénérée par le script `icons:update`).
 - **`@lucca-front/eslint-plugin`** — règles ESLint locales (chargées dans `eslint.config.mjs` sous `@lucca-front/*`).
@@ -80,15 +82,16 @@ Chaque entrypoint qui affiche du texte a un `translations.ts` indexé par locale
 
 ## Git & PR
 
-Ne jamais commit ni push sans demande explicite. Les fix ciblent `master`, les features la branche `release/vX.X` du cycle en cours.
+Ne jamais commit ni push sans demande explicite. Les fix ciblent `master`, les features la branche `release/X.Y` du cycle en cours.
 
 - **Nommage de branche** : `type/kebab-case-description`, avec les mêmes types que les commits (`feat`, `fix`, `chore`, `docs`, `test`, `refactor`) — `fix/select-option-aria-disabled`, `feat/tag-only-icon`. Description courte (50 caractères max), pas de point ni de slash supplémentaire. Le nom de branche n'est **pas** le titre de commit slugifié : ni parenthèses, ni deux-points, ni la phrase entière.
-- **Titres de PR et messages de commit** : conventional commits, en anglais, sujet à l'impératif — `type(scope): subject`. Types autorisés : `feat`, `fix`, `chore`, `docs`, `test`, `refactor`. Le scope est le nom de l'entrypoint en kebab-case (`core-select`, `date2`, `approbation-inbox`). Les PR étant squash-mergées, le titre de la PR devient le message de commit conservé dans l'historique : c'est le même exercice. Exception : les PR de release et les PR de synchronisation entre `master` et `release/vX.X` (`chore/sync-*`) se mergent en merge commit, jamais en squash — sinon l'historique commun aux deux branches est écrasé et les mêmes changements réapparaissent aux merges suivants. Leur titre échappe aux conventional commits, il ne devient pas un message de commit.
+- **Titres de PR et messages de commit** : conventional commits, en anglais, sujet à l'impératif — `type(scope): subject`. Types autorisés : `feat`, `fix`, `chore`, `docs`, `test`, `refactor`. Le scope est le nom de l'entrypoint en kebab-case (`core-select`, `date2`, `approbation-inbox`). Les PR étant squash-mergées, le titre de la PR devient le message de commit conservé dans l'historique : c'est le même exercice. Exception : les PR de release et les PR de synchronisation entre `master` et `release/X.Y` (`chore/sync-*`) se mergent en merge commit, jamais en squash — sinon l'historique commun aux deux branches est écrasé et les mêmes changements réapparaissent aux merges suivants. Leur titre échappe aux conventional commits, il ne devient pas un message de commit.
+- **Consultation préalable** : avant d'écrire du code, vérifier dans [contributing.md](contributing.md#before-you-start) si le changement demande d'en discuter d'abord avec l'équipe Prisme ; si oui, le signaler à l'auteur au lieu de commencer.
 - **Recette avant PR** : avant tout `gh pr create` d'une branche `fix/*`, lancer le skill `recette-pr-fix` ; ne pas ouvrir la PR si son verdict est ❌, proposer les corrections à la place. Un hook `PreToolUse` refuse `gh pr create` tant que la recette n'a pas enregistré son verdict (`scripts/gate.mjs` du skill).
-- **Draft ou prête ?** : avant tout `gh pr create`, demander à l'auteur si la PR est prête à être relue — ne jamais choisir le draft par prudence. Prête : PR normale. Pas prête : `--draft`, avec en tête de description une ligne qui dit ce qui reste à faire. Un draft n'est pas regardé par les relecteurs : c'est à l'auteur de passer la PR en *Ready for review*.
+- **Draft ou prête ?** : avant tout `gh pr create`, demander à l'auteur si la PR est prête à être relue — ne jamais choisir le draft par prudence. Prête : PR normale. Pas prête : `--draft`, avec en tête de description une ligne qui dit ce qui reste à faire. Un draft n'est pas regardé par les relecteurs : c'est à l'auteur de passer la PR en *Ready for review*, quand elle remplit les critères de [contributing.md](contributing.md#draft-or-ready-for-review).
 - **Description de PR** : partir du template qui correspond au type de PR : `gh pr create --template bugfix.md` pour un `fix`, `--template feature.md` pour un `feat`, sans `--template` pour les autres (`chore`, `docs`, `test`, `refactor`), qui prennent le template par défaut `.github/pull_request_template.txt`. Le premier bloc est la description fonctionnelle reprise dans le changelog, le second — facultatif — est le contexte technique pour les relecteurs. Les séparateurs `-----` sont parsés par c-3po (`check-functional-description`, `release-drafter`) : ne pas les retirer.
 - **Écrire pour un humain** : la description est lue par des relecteurs, pas par un outil — elle doit être courte et facile à comprendre. Phrases simples, pas d'énumération du diff (le relecteur l'a sous les yeux). Un changement local et sans ambiguïté se résume en une phrase ; garder les descriptions détaillées pour ce qui touche plusieurs composants, modifie un comportement existant ou demande de justifier un choix d'implémentation. Relire et raccourcir avant de soumettre.
-- **Labels** : poser le label de type (`FIX`, `Feature`, `Technical`…) et, quand le code est majoritairement produit par IA, `🤖 Produced by AI` (l'autocomplétion ne compte pas).
+- **Labels** : poser le label de type (`FIX`, `Feature`, `Technical`…).
 - **Scope maîtrisé** : rester dans le périmètre demandé, ne pas refactorer en passant. Si un changement hors périmètre paraît nécessaire, le signaler plutôt que de le faire. À la fin du travail, lister explicitement ce qui a été touché en dehors du périmètre demandé — fichier déplacé, helper introduit, nettoyage annexe, dépendance ajoutée — pour que l'auteur de la PR le voie avant de soumettre.
 - **Issues** : toute issue a un type (`Bug`, `Feature`, `Task`), qui sert au tri des issues entrantes. Les templates de `.github/ISSUE_TEMPLATE/` le posent quand l'issue est créée depuis GitHub, mais ce frontmatter est ignoré en CLI : toujours passer `gh issue create --type <Bug|Feature|Task>`, avec le corps du template correspondant.
 

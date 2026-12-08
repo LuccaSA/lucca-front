@@ -163,6 +163,14 @@ Facultatif : un composant dont le rendu change avec la largeur peut permettre au
 }
 ```
 
+## Support navigateur
+
+La cible est *Baseline widely available*, comme Angular (voir [Browser support](../../contributing.md#browser-support)). Avant d'utiliser une propriété, un sélecteur, une fonction ou une at-rule récents (`@scope`, `sibling-index()`…), vérifier leur statut Baseline sur MDN ou sur webstatus.dev.
+
+- *Widely available* : utilisable librement.
+- *Newly available* ou hors Baseline : en amélioration progressive seulement. Le composant garde un style complet sans la fonctionnalité, qui ne fait qu'affiner.
+- Un navigateur ignore en bloc une at-rule qu'il ne connaît pas : le style de base d'un composant ne vit jamais dans un `@scope` ou une at-rule aussi récente.
+
 ## Encapsulation
 
 Le style des composants ne communique pas entre eux. Un composant peut en **contenir** un autre, mais pas fusionner leurs classes sur un même élément :
@@ -231,6 +239,7 @@ lu-progress-stepper,
 - [ ] Propriétés logiques uniquement
 - [ ] Variables/tokens utilisés partout (pas de valeur en dur)
 - [ ] Media queries dans leur contexte
+- [ ] Aucune fonctionnalité CSS hors *Baseline widely available*, sauf en amélioration progressive
 - [ ] Style réparti dans les bons fichiers (`vars` / `component` / `mods` / `states`)
 - [ ] Composant qui suit la largeur d’une zone : `X` et `notX` côte à côte dans `mods.scss`, paliers par défaut lus depuis `responsive.scss` et masqués dans `exports.scss`
 - [ ] Nouveau composant enregistré dans `highlight-prisme.scss`

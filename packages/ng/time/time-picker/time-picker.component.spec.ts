@@ -2,9 +2,10 @@ import { registerLocaleData } from '@angular/common';
 import localesFr from '@angular/common/locales/fr';
 import { ChangeDetectionStrategy, Component, LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { ISO8601Time } from '../core/date-primitives';
 import { TimePickerComponent } from './time-picker.component';
 
 @Component({
@@ -44,6 +45,28 @@ class TimePickerFormControlTestComponent {
 class TimePickerStandaloneTestComponent {
 	control = new FormControl<string | null>(null);
 	forceMeridiemDisplay: boolean | null = null;
+}
+
+/** Binds max to undefined, as signal forms do for a field without a max() rule */
+@Component({
+	selector: 'lu-time-picker-undefined-max-test',
+	imports: [TimePickerComponent, ReactiveFormsModule],
+	template: `<lu-time-picker [formControl]="control" [max]="max" />`,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class TimePickerUndefinedMaxTestComponent {
+	control = new FormControl<string | null>(null);
+	max: ISO8601Time | undefined = undefined;
+}
+
+@Component({
+	selector: 'lu-time-picker-form-group-test',
+	imports: [TimePickerComponent, ReactiveFormsModule],
+	template: `<form [formGroup]="form"><lu-time-picker formControlName="time" [forceMeridiemDisplay]="true" /></form>`,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class TimePickerFormGroupTestComponent {
+	form = new FormGroup({ time: new FormControl<string | null>(null) });
 }
 
 registerLocaleData(localesFr);
@@ -360,6 +383,25 @@ describe('TimePickerComponent', () => {
 		});
 	});
 
+	describe('inside a form group', () => {
+		afterEach(() => {
+			vi.restoreAllMocks();
+		});
+
+		it('should not warn about its meridiem inputs registering with the parent form', () => {
+			// Arrange
+			const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+			// Act
+			const fixture = TestBed.createComponent(TimePickerFormGroupTestComponent);
+			fixture.detectChanges();
+
+			// Assert
+			expect((fixture.nativeElement as HTMLElement).querySelector('.timePicker-fieldset-meridiem')).not.toBeNull();
+			expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('NG01354'));
+		});
+	});
+
 	describe('disabled state', () => {
 		it('should disable the fieldset when the control is disabled', async () => {
 			// Arrange
@@ -392,6 +434,22 @@ describe('TimePickerComponent', () => {
 
 			// Assert
 			expect(((fixture.nativeElement as HTMLElement).querySelector('.timePicker-fieldset') as HTMLFieldSetElement).disabled).toBe(false);
+		});
+	});
+
+	describe('undefined max', () => {
+		it('should fall back to the latest time of the day, as without max', () => {
+			// Arrange
+			TestBed.configureTestingModule({ imports: [TimePickerUndefinedMaxTestComponent] });
+			const fixture = TestBed.createComponent(TimePickerUndefinedMaxTestComponent);
+			fixture.componentInstance.control = new FormControl('22:30:00');
+			fixture.detectChanges();
+
+			// Act
+			pressKey('ArrowUp', getInputs(fixture).hours, fixture);
+
+			// Assert
+			expect(fixture.componentInstance.control.value).toBe('23:30:00');
 		});
 	});
 });
