@@ -233,10 +233,7 @@ export function reportOutputViolations(skillsDir: string, scope?: string[], vali
 
 	const blocking = all.filter((v) => v.inScope);
 	const preexisting = all.length - blocking.length;
-	console.error(
-		`\n🛡️  Garde-fou de sortie : ${all.length} violation(s)` +
-			(preexisting > 0 ? ` — dont ${preexisting} hors périmètre de ce run (pré-existantes, à régénérer)` : ''),
-	);
+	console.error(`\n🛡️  Garde-fou de sortie : ${all.length} violation(s)` + (preexisting > 0 ? ` — dont ${preexisting} hors périmètre de ce run (pré-existantes, à régénérer)` : ''));
 	const byRule = new Map<string, OutputViolation[]>();
 	for (const v of all) {
 		const list = byRule.get(v.rule) ?? [];

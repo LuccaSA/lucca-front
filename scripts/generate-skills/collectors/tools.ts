@@ -77,9 +77,7 @@ function replaceStorybookLinks(content: string, version: VersionConfig, storyIdM
 	});
 
 	// 2. Replace any remaining standalone storybook links (outside <tab> blocks).
-	result = result.replace(STORYBOOK_LINK_RE, (_match, label: string, storyId: string) =>
-		buildExampleBlock(label, storyId, version, storyIdMap),
-	);
+	result = result.replace(STORYBOOK_LINK_RE, (_match, label: string, storyId: string) => buildExampleBlock(label, storyId, version, storyIdMap));
 
 	return result;
 }
@@ -91,9 +89,7 @@ function buildExampleBlock(label: string, storyId: string, version: VersionConfi
 	const templates = readStoryTemplates(importPath, version);
 	if (!templates || templates.length === 0) return label;
 
-	const blocks = templates
-		.map((tmpl) => `\`\`\`html\n${tmpl.trim()}\n\`\`\``)
-		.join('\n\n');
+	const blocks = templates.map((tmpl) => `\`\`\`html\n${tmpl.trim()}\n\`\`\``).join('\n\n');
 
 	return `**Exemple : ${label}**\n\n${blocks}`;
 }
@@ -104,11 +100,7 @@ function buildExampleBlock(label: string, storyId: string, version: VersionConfi
  *
  * @param only — Optional replay filter: restrict to these tool slugs.
  */
-export async function collectAllTools(
-	skillsDir: string,
-	version: VersionConfig,
-	{ only }: { only?: Set<string> } = {},
-): Promise<{ written: number; errors: number }> {
+export async function collectAllTools(skillsDir: string, version: VersionConfig, { only }: { only?: Set<string> } = {}): Promise<{ written: number; errors: number }> {
 	const tools = only ? loadToolsMap().filter((t) => only.has(t.slug)) : loadToolsMap();
 	const minorVersion = `${version.major}.${version.minor}`;
 	const bareVersion = `${version.major}.${version.minor}.${version.patch}`;

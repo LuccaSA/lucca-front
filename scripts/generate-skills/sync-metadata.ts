@@ -29,27 +29,27 @@ import { StorybookGroup } from './types';
 
 const ZH_PAGES: Record<string, string> = {
 	// Actions
-	'Button': '098404',
-	'Link': '95303b',
+	Button: '098404',
+	Link: '95303b',
 	// Feedbacks
-	'Callout': '64c8d8',
-	'Toast': '12eaab',
+	Callout: '64c8d8',
+	Toast: '12eaab',
 	'Error page': '1622d2',
-	'Gauge': '75e507',
+	Gauge: '75e507',
 	'Page empty state': '49b0ef',
 	'Onboarding empty state': '9490c7',
 	'Section empty state': '97ca09',
 	// Formulaires
-	'Textfield': '459eda',
-	'Textarea': '60990a',
-	'Checkbox': '42c88e',
-	'Radio': '45f82a',
-	'Switch': '39c7b7',
+	Textfield: '459eda',
+	Textarea: '60990a',
+	Checkbox: '42c88e',
+	Radio: '45f82a',
+	Switch: '39c7b7',
 	'Select simple': '587833',
 	'Select multiple': '927519',
 	'Date picker': '87a48d',
 	'Date range picker': '00bf9b',
-	'Calendar': '76c144',
+	Calendar: '76c144',
 	'Time and Duration picker': '2473a1',
 	'Color picker': '16e1d1',
 	'Phone number field': '896abf',
@@ -57,88 +57,88 @@ const ZH_PAGES: Record<string, string> = {
 	'Rich textfield': '92f33b',
 	'Form field': '810797',
 	'Form label': '3491a2',
-	'Fieldset': '431e99',
+	Fieldset: '431e99',
 	'Form layout': '36780d',
 	'Input framed': '28896d',
-	'Clear': '80fb2d',
+	Clear: '80fb2d',
 	'Inline message': '43a580',
 	'File upload': '8282a5',
 	'Data presentation': '02bfb1',
-	'Listbox': '005487',
+	Listbox: '005487',
 	// Listes
-	'Chip': '3960bc',
+	Chip: '3960bc',
 	'Data table': '4263a5',
 	'Index table': '24fc14',
-	'Listing': '170797',
+	Listing: '170797',
 	'Sortable list': '883e34',
 	'Activity feed': '3541ee',
 	// Loaders
-	'Loading': '91e25d',
+	Loading: '91e25d',
 	'Progress bar': '916abd',
-	'Skeleton': '4819e2',
+	Skeleton: '4819e2',
 	// Navigation
 	'Horizontal navigation': '29aaef',
 	'Vertical navigation': '205934',
-	'Breadcrumbs': '691d7f',
-	'Pagination': '093a9c',
+	Breadcrumbs: '691d7f',
+	Pagination: '093a9c',
 	'Segmented control': '88f854',
 	'Table of content': '05ca4d',
 	'Side navigation': '160093',
 	'Skip links': '48aefc',
 	'Mobile navigation': '337b80',
-	'Timeline': '288e66',
+	Timeline: '288e66',
 	'Progress stepper': '8211e2',
 	// Overlays
-	'Modal': '4068ed',
-	'Dialogs': '841b0b',
-	'Dropdown': '557682',
-	'Popover': '129fae',
-	'Tooltip': '9285d2',
+	Modal: '4068ed',
+	Dialogs: '841b0b',
+	Dropdown: '557682',
+	Popover: '129fae',
+	Tooltip: '9285d2',
 	'Fancy dialog': '32b1a9',
 	// Structure
 	'App layout': '2615fa',
-	'Container': '453b4f',
-	'Box': '1926ca',
-	'Card': '878482',
+	Container: '453b4f',
+	Box: '1926ca',
+	Card: '878482',
 	'Page header': '6598e9',
-	'Footer': '419504',
-	'Divider': '22632c',
-	'Section': '799d1e',
+	Footer: '419504',
+	Divider: '22632c',
+	Section: '799d1e',
 	'Fancy box': '19c95b',
-	'Grid': '955d69',
+	Grid: '955d69',
 	'Highlight data': '1827fe',
 	'Filter bar': '13044b',
 	'Filter pill': '053be4',
 	'Mobile header': '6771ab',
 	'Resource card': '44a682',
 	// Textes
-	'Code': '85d53c',
-	'Tag': '6036ad',
+	Code: '85d53c',
+	Tag: '6036ad',
 	'Status badge': '425d98',
 	'Numeric badge': '0548ef',
 	'New badge': '36bcdf',
 	'Title and text': '021fef',
-	'Comment': '08238a',
+	Comment: '08238a',
 	'Read more': '5054f0',
 	'Text flow': '51e878',
 	'PLG Push': '6035eb',
 	'Mobile push': '268432',
 	// Users
-	'Avatar': '42b330',
+	Avatar: '42b330',
 	'User tile': '56d611',
 	'Display name': '05750c',
 	'User popover': '85b183',
 	// Iconographie
-	'Icon': '9826b3',
+	Icon: '9826b3',
 	'Bubble illustration': '30a66f',
 	'Bubble icon': '00d34a',
 	'Software icon': '37e39b',
 	// Outils
-	'Scrollbox': '866ad0',
-	'Numbers': '49fa5a',
-	'Mixins': '94f032',
-	'Utilitaires': '21a286',
-	'Animations': '85c178',
+	Scrollbox: '866ad0',
+	Numbers: '49fa5a',
+	Mixins: '94f032',
+	Utilitaires: '21a286',
+	Animations: '85c178',
 };
 
 // ─── Slug-to-ZH-name mapping ────────────────────────────────────────────────
@@ -152,75 +152,75 @@ const SLUG_TO_ZH_NAME: Record<string, string> = {
 	'bubble-illustration': 'Bubble illustration',
 	'callout-disclosure': 'Callout',
 	'callout-popover': 'Callout',
-	'checkbox': 'Checkbox',
+	checkbox: 'Checkbox',
 	'color-picker': 'Color picker',
-	'comment': 'Comment',
+	comment: 'Comment',
 	'data-presentation': 'Data presentation',
 	'data-table': 'Data table',
-	'dateinput': 'Date picker',
-	'daterangeinput': 'Date range picker',
-	'dialog': 'Dialogs',
+	dateinput: 'Date picker',
+	daterangeinput: 'Date range picker',
+	dialog: 'Dialogs',
 	'display-name': 'Display name',
 	'duration-picker': 'Time and Duration picker',
 	'empty-state': 'Page empty state',
-	'errorpage': 'Error page',
+	errorpage: 'Error page',
 	'fancy-dialog': 'Fancy dialog',
-	'fancybox': 'Fancy box',
-	'fileentry': 'File upload',
-	'fileupload': 'File upload',
-	'filterbar': 'Filter bar',
-	'filterpills': 'Filter pill',
+	fancybox: 'Fancy box',
+	fileentry: 'File upload',
+	fileupload: 'File upload',
+	filterbar: 'Filter bar',
+	filterpills: 'Filter pill',
 	'form-field': 'Form field',
 	'form-label': 'Form label',
 	'form-layout': 'Form layout',
 	'highlight-data': 'Highlight data',
-	'horizontalnavigation': 'Horizontal navigation',
-	'icons': 'Icon',
+	horizontalnavigation: 'Horizontal navigation',
+	icons: 'Icon',
 	'index-table': 'Index table',
-	'inlinemessage': 'Inline message',
+	inlinemessage: 'Inline message',
 	'input-framed': 'Input framed',
-	'listing': 'Listing',
+	listing: 'Listing',
 	'mobile-header': 'Mobile header',
 	'mobile-push': 'Mobile push',
-	'mobilenavigation': 'Mobile navigation',
-	'modal': 'Modal',
+	mobilenavigation: 'Mobile navigation',
+	modal: 'Modal',
 	'multi-select': 'Select multiple',
-	'multilanguagefield': 'Multi language textfield',
-	'newbadge': 'New badge',
-	'numericbadge': 'Numeric badge',
+	multilanguagefield: 'Multi language textfield',
+	newbadge: 'New badge',
+	numericbadge: 'Numeric badge',
 	'onboarding-empty-state': 'Onboarding empty state',
-	'pageheader': 'Page header',
-	'phonenumberfield': 'Phone number field',
+	pageheader: 'Page header',
+	phonenumberfield: 'Phone number field',
 	'plg-push': 'PLG Push',
 	'progress-bar': 'Progress bar',
 	'progress-stepper': 'Progress stepper',
-	'radiofield': 'Radio',
-	'readmore': 'Read more',
+	radiofield: 'Radio',
+	readmore: 'Read more',
 	'resource-card': 'Resource card',
-	'richtextinput': 'Rich textfield',
-	'scrollbox': 'Scrollbox',
-	'section': 'Section',
+	richtextinput: 'Rich textfield',
+	scrollbox: 'Scrollbox',
+	section: 'Section',
 	'section-empty-state': 'Section empty state',
-	'segmentedcontrol': 'Segmented control',
+	segmentedcontrol: 'Segmented control',
 	'side-navigation': 'Side navigation',
 	'simple-select': 'Select simple',
-	'skiplinks': 'Skip links',
+	skiplinks: 'Skip links',
 	'software-icon': 'Software icon',
 	'sortable-list': 'Sortable list',
-	'statusbadge': 'Status badge',
-	'switchfield': 'Switch',
-	'tableofcontent': 'Table of content',
-	'tags': 'Tag',
+	statusbadge: 'Status badge',
+	switchfield: 'Switch',
+	tableofcontent: 'Table of content',
+	tags: 'Tag',
 	'text-flow': 'Text flow',
-	'textareafield': 'Textarea',
-	'textfield': 'Textfield',
-	'tile': 'User tile',
+	textareafield: 'Textarea',
+	textfield: 'Textfield',
+	tile: 'User tile',
 	'time-picker': 'Time and Duration picker',
-	'timelines': 'Timeline',
+	timelines: 'Timeline',
 	'title-and-text': 'Title and text',
-	'toasts': 'Toast',
-	'userpopover': 'User popover',
-	'verticalnavigation': 'Vertical navigation',
+	toasts: 'Toast',
+	userpopover: 'User popover',
+	verticalnavigation: 'Vertical navigation',
 };
 
 // ─── ZH path resolution ─────────────────────────────────────────────────────
@@ -265,11 +265,7 @@ export interface SyncResult {
  * @param dryRun - If true, don't write the file
  * @returns Summary of changes
  */
-export function syncMetadata(
-	storybookMap: Map<string, StorybookGroup>,
-	version: ReturnType<typeof resolveVersion>,
-	dryRun = false,
-): SyncResult {
+export function syncMetadata(storybookMap: Map<string, StorybookGroup>, version: ReturnType<typeof resolveVersion>, dryRun = false): SyncResult {
 	const existing = loadMetadataMap();
 	const ngPackages = listNgPackages(version.source);
 	const result: SyncResult = { added: [], updated: [], removed: [], warnings: [] };
@@ -318,7 +314,7 @@ export function syncMetadata(
 		}
 
 		// Compute ngPackageOverride
-		const needsOverride = !ngPackages.has(slug) && !([...ngPackages].some(pkg => pkg.replace(/-/g, '') === slug));
+		const needsOverride = !ngPackages.has(slug) && ![...ngPackages].some((pkg) => pkg.replace(/-/g, '') === slug);
 		if (needsOverride) {
 			// Try to find the right package by checking existing override or known mappings
 			const currentOverride = entry.ngPackageOverride;
@@ -335,7 +331,7 @@ export function syncMetadata(
 
 		// Only include entries that have at least one useful field
 		if (Object.keys(entry).length > 0) {
-			const isNew = !Object.keys(existing).some(k => k === slug || k.replace(/-/g, '') === compact);
+			const isNew = !Object.keys(existing).some((k) => k === slug || k.replace(/-/g, '') === compact);
 			if (isNew) result.added.push(slug);
 			updated[slug] = entry;
 		}
@@ -405,7 +401,7 @@ async function main() {
 		for (const w of result.warnings) console.log(`  ${w}`);
 	}
 
-	const total = Object.keys(require('./component-metadata.json')).length;
+	const total = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, 'component-metadata.json'), 'utf8'))).length;
 	if (dryRun) {
 		console.log(`\n🏷️  DRY RUN — ${total} entries would be written`);
 	} else {
@@ -414,7 +410,7 @@ async function main() {
 }
 
 if (require.main === module) {
-	main().catch(err => {
+	main().catch((err) => {
 		console.error(err);
 		process.exit(1);
 	});
