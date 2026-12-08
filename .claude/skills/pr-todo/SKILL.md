@@ -1,17 +1,17 @@
 ---
 name: pr-todo
-description: "Liste les pull requests ouvertes de Lucca Front sur lesquelles l'utilisateur peut agir pour les faire avancer vers le merge : celles où son approbation est attendue en tant que membre d'une équipe code owner (guilde-front, ux-devs, ux-admins pour les fichiers qui lui sont réservés), et ses propres PR qui attendent une action de sa part (fils de relecture, changements demandés, checks obligatoires en échec, conflits, PR à merger). Lecture seule, rendu en tableau. À lancer quand l'utilisateur demande quelles PR relire, ce qu'il a à faire sur les PR, ce qui attend sa review, ou invoque /pr-todo."
+description: "Liste les pull requests ouvertes de Lucca Front sur lesquelles l'utilisateur peut agir pour les faire avancer vers le merge : celles où son approbation est attendue en tant que membre d'une équipe code owner (guilde-front, ux-devs, ux-admins pour les fichiers qui lui sont réservés), et ses propres PR qui attendent une action de sa part (fils de relecture, changements demandés, checks obligatoires en échec, conflits, PR à merger), plus des tableaux personnels (label, auteur…). Ajoute aussi un tableau personnel à la demande. Lecture seule, rendu en tableau. À lancer quand l'utilisateur demande quelles PR relire, ce qu'il a à faire sur les PR, ce qui attend sa review, veut suivre des PR (un label, une équipe…) dans pr-todo, ou invoque /pr-todo."
 ---
 
 # pr-todo
 
 Objectif : dire à un membre de l'équipe sur quelles PR son action débloque le merge.
 
-Lecture seule : ne rien approuver, commenter ni modifier. Le résultat s'affiche dans la conversation, en français.
+Lecture seule sur GitHub : ne rien approuver, commenter ni modifier. Seule exception, hors GitHub : le fichier de tableaux personnels (voir plus bas), avec l'accord de l'utilisateur. Le résultat s'affiche dans la conversation, en français.
 
 Prérequis : `gh` authentifié avec un compte membre de l'organisation LuccaSA.
 
-Lancer (≈ 5 s, les deux tableaux sont calculés en parallèle) :
+Lancer (≈ 5 s, tous les tableaux sont calculés en parallèle) :
 
 ```bash
 node .claude/skills/pr-todo/scripts/pr-todo.mjs
@@ -45,3 +45,21 @@ Une PR ouverte de l'utilisateur, draft compris, est listée avec ce qu'il a à y
 - ⏳ **checks obligatoires en cours** : à la place de ✅, tant qu'un check requis n'est pas terminé.
 
 Une PR sans aucun de ces signaux n'est pas listée : elle attend les relecteurs.
+
+## Tableaux personnels (`extra.mjs`)
+
+Chacun peut ajouter ses propres tableaux dans `~/.claude/pr-todo.json`, hors du repo. Chaque entrée est une recherche GitHub, toujours limitée aux PR ouvertes de lucca-front, drafts compris :
+
+```json
+[{ "title": "Accessibilité", "query": "label:\"👥 Accessibility\"" }]
+```
+
+Les tableaux s'affichent après les deux autres, dans l'ordre du fichier, avec les colonnes PR et Titre. Sans fichier, une ligne d'astuce en fin de sortie signale cette possibilité ; un fichier contenant `[]` la masque sans ajouter de tableau.
+
+Quand l'utilisateur demande à suivre quelque chose (« ajoute un tableau avec les PR accessibilité ») :
+
+1. Traduire la demande en recherche GitHub (`label:`, `author:`, `review-requested:`, `involves:`, `base:`, `milestone:`, mots-clés…). Vérifier le nom exact d'un label avec `gh label list -R LuccaSA/lucca-front --search <mot>`.
+2. Montrer le titre et la recherche, avec le nombre de PR qu'elle trouve aujourd'hui (`gh pr list -R LuccaSA/lucca-front --search '<recherche>' --json number --jq length`).
+3. Après accord, ajouter l'entrée au fichier en gardant les entrées existantes, le créer au besoin, puis relancer le script.
+
+Le chemin du fichier peut être changé avec la variable d'environnement `PR_TODO_CONFIG`.

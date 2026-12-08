@@ -28,7 +28,7 @@ export const graphql = async (query, variables = {}) =>
 			'graphql',
 			'-f',
 			`query=${query}`,
-			...Object.entries(variables).flatMap(([key, value]) => ['-F', `${key}=${value}`]),
+			...Object.entries(variables).flatMap(([key, value]) => ['-f', `${key}=${value}`]),
 		])
 	).data;
 
