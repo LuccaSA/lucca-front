@@ -82,13 +82,20 @@ class SelectPanelRef<T> extends BaseSelectPanelRef<T> {
 
 	updatePosition(): void {
 		// Positioning resets the style of the overlay pane for a moment, which makes Firefox rebuild the panel and
-		// hide its scrollbar: it only runs again when the panel or its field has moved or been resized since.
-		if (this.#layout() === this.#positionedLayout) {
+		// hide its scrollbar: it only runs again when the panel or its field has moved or been resized since, or when
+		// the panel fills the space left to it, as new options could then make it flip to where there is more room.
+		if (this.#layout() === this.#positionedLayout && !this.#fillsAvailableSpace()) {
 			return;
 		}
 
 		this.overlayRef.updatePosition();
 		this.#positionedLayout = this.#layout();
+	}
+
+	/** Whether the panel is capped by the space the overlay leaves it (its bounding box) rather than by its own maximum height */
+	#fillsAvailableSpace(): boolean {
+		// Rounded values can differ by a fraction of a pixel
+		return this.overlayRef.overlayElement.getBoundingClientRect().height >= this.overlayRef.hostElement.getBoundingClientRect().height - 1;
 	}
 
 	#layout(): string {
