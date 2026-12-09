@@ -92,7 +92,9 @@
 			</td>
 			<td>
 				<div class="demo-QAtable-list">
-					<lu-box theme="fancyDark" heading="Title" subheading="Subheading" bubbleIcon="fileCopy" style="inline-size: 100%">Custom content</lu-box>
+					<lu-box theme="fancyDark" heading="Title" subheading="Subheading" bubbleIcon="fileCopy" style="inline-size: 100%"
+						>Custom content</lu-box
+					>
 				</div>
 			</td>
 		</tr>
@@ -181,11 +183,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -218,11 +216,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -255,11 +249,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -292,11 +282,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -320,9 +306,7 @@
 			<td>Without header</td>
 			<td>
 				<div class="demo-QAtable-list">
-					<div class="box mod-sunken" style="inline-size: 100%">
-						<div class="box-slot">Custom content</div>
-					</div>
+					<div class="box mod-sunken" style="inline-size: 100%">Custom content</div>
 				</div>
 			</td>
 			<td>
@@ -371,11 +355,7 @@
 									aria-hidden="true"
 									[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
 								></div>
-								<img
-									alt=""
-									class="ornament-front"
-									src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
-								/>
+								<img alt="" class="ornament-front" src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg" />
 							</div>
 						</div>
 					</div>
@@ -499,6 +479,67 @@
 						>Jujubes toppin gvueoat cake cake lemon drops chupa chups sweet roll. Macaroon icing tootsie roll bonbon dragée carrot cake
 						sweet roll. Pie gingerbread jelly beans cotton candy tart lollipop bonbon candy. Bonbon chocolate gingerbread pastry.</lu-box
 					>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Flex layout set on the box by the app</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<!-- Reproduces an app stylesheet (.imports-box) that turns the box itself into a flex container -->
+					<div class="box" style="inline-size: 100%; display: flex; flex-direction: column; gap: var(--pr-t-spacings-150)">
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-box style="inline-size: 100%; display: flex; flex-direction: column; gap: var(--pr-t-spacings-150)">
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+						<div class="card mod-action">
+							<div class="card-content">Card</div>
+						</div>
+					</lu-box>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Without header, around a box with a header</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<!-- The outer box keeps its block layout: its text and link stay inline, only the nested box gets a header -->
+					<div class="box" style="inline-size: 100%">
+						Some text <a href="#" class="link">link</a> and more
+						<div class="box mod-sunken">
+							<div class="box-header">
+								<div class="box-header-text">
+									<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+								</div>
+							</div>
+							<div class="box-slot">Content</div>
+						</div>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-box style="inline-size: 100%">
+						Some text <a href="#" class="link">link</a> and more
+						<lu-box heading="Title" theme="sunken">Content</lu-box>
+					</lu-box>
 				</div>
 			</td>
 		</tr>
