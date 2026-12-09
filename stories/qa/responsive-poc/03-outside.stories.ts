@@ -84,6 +84,7 @@ export default {
 	title: 'QA/Responsive POC/Comprendre/3. Hors zone',
 	component: PocOutsideStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocOutsideStory> = {

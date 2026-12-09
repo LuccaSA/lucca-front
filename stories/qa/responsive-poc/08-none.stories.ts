@@ -74,6 +74,7 @@ export default {
 	title: 'QA/Responsive POC/Régler les paliers/8. Annuler le responsive',
 	component: PocNoneStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocNoneStory> = {

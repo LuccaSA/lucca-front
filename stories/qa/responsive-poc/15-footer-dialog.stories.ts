@@ -92,6 +92,7 @@ export default {
 	title: 'QA/Responsive POC/Cas particuliers/15. Footer dans une dialog',
 	component: PocFooterDialogStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocFooterDialogStory> = {

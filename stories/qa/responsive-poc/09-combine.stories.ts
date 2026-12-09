@@ -95,6 +95,7 @@ export default {
 	title: 'QA/Responsive POC/Régler les paliers/9. Combiner global et ciblé',
 	component: PocCombineStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocCombineStory> = {

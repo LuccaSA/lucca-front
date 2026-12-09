@@ -110,6 +110,7 @@ export default {
 	title: 'QA/Responsive POC/0. Pourquoi',
 	component: PocWhyStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { include: ['at'] } },
 	argTypes: {
 		at: {
 			description: 'Ce que suivent les composants : l’écran (@media, leur comportement par défaut) ou leur zone (@container)',

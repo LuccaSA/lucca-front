@@ -81,6 +81,7 @@ export default {
 	title: 'QA/Responsive POC/Régler les paliers/7. Utiliser une plage',
 	component: PocRangeStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocRangeStory> = {

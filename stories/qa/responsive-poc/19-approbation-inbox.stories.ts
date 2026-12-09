@@ -163,6 +163,7 @@ export default {
 	title: 'QA/Responsive POC/Exemple/19. Approbation inbox',
 	component: PocApprobationInboxStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 	decorators: [applicationConfig({ providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] })],
 } as Meta;
 

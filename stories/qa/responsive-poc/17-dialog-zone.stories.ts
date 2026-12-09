@@ -105,6 +105,7 @@ export default {
 	title: 'QA/Responsive POC/Cas particuliers/17. Zone dans une dialog',
 	component: PocDialogZoneStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocDialogZoneStory> = {

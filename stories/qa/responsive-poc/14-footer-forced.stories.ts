@@ -99,6 +99,7 @@ export default {
 	title: 'QA/Responsive POC/Cas particuliers/14. Footer : classes forcées',
 	component: PocFooterForcedStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocFooterForcedStory> = {

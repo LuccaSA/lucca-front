@@ -76,6 +76,7 @@ export default {
 	title: 'QA/Responsive POC/Régler les paliers/5. Surcharger un palier',
 	component: PocBreakpointStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocBreakpointStory> = {

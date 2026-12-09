@@ -94,6 +94,7 @@ export default {
 	title: 'QA/Responsive POC/Cas particuliers/10. Appeler depuis une page',
 	component: PocPageStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocPageStory> = {

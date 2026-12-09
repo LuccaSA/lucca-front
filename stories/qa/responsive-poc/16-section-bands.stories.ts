@@ -84,6 +84,7 @@ export default {
 	title: 'QA/Responsive POC/Cas particuliers/16. Section : trois bandes',
 	component: PocSectionBandsStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocSectionBandsStory> = {

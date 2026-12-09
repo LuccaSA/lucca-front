@@ -78,6 +78,7 @@ export default {
 	title: 'QA/Responsive POC/Régler les paliers/6. Inverser le palier',
 	component: PocInvertedStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocInvertedStory> = {

@@ -95,6 +95,7 @@ export default {
 	title: 'QA/Responsive POC/Cas particuliers/12. Zone dans la sidebar',
 	component: PocSidebarZoneStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocSidebarZoneStory> = {

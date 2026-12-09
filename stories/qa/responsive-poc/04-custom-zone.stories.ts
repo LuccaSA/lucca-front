@@ -86,6 +86,7 @@ export default {
 	title: 'QA/Responsive POC/Comprendre/4. Poser sa propre zone',
 	component: PocCustomZoneStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocCustomZoneStory> = {

@@ -81,6 +81,7 @@ export default {
 	title: 'QA/Responsive POC/Exemple/20. Page vide',
 	component: PocEmptyStatePageStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 	decorators: [moduleMetadata({ imports: [HttpClientModule] })],
 } as Meta;
 

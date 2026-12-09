@@ -122,6 +122,7 @@ export default {
 	title: 'QA/Responsive POC/Cas particuliers/18. Composant imbriqué',
 	component: PocFilterBarStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocFilterBarStory> = {

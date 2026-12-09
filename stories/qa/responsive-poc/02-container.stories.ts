@@ -107,6 +107,7 @@ export default {
 	title: 'QA/Responsive POC/Comprendre/2. Basculer en @container',
 	component: PocContainerStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocContainerStory> = {

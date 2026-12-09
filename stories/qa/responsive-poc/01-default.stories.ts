@@ -96,6 +96,7 @@ export default {
 	title: 'QA/Responsive POC/Comprendre/1. Sans changement',
 	component: PocDefaultStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocDefaultStory> = {

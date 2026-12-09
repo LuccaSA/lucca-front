@@ -120,6 +120,7 @@ export default {
 	title: 'QA/Responsive POC/Cas particuliers/13. Marges de page',
 	component: PocFooterStatesStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocFooterStatesStory> = {

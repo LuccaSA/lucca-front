@@ -85,6 +85,7 @@ export default {
 	title: 'QA/Responsive POC/Cas particuliers/11. Forcer un état avec une classe',
 	component: PocForcedStory,
 	tags: ['!autodocs'],
+	parameters: { controls: { disable: true } },
 } as Meta;
 
 export const Story: StoryObj<PocForcedStory> = {
