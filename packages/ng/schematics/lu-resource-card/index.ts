@@ -117,12 +117,20 @@ function migrateComponent(tree: Parameters<Rule>[0], component: ComponentInfo): 
 
 	if (!component.standalone) {
 		// A component declared in an NgModule cannot have `imports`: its module has to import the Card classes.
-		entries
-			.filter((entry) => entry.result !== 'not converted')
-			.forEach((entry) => {
-				entry.result = 'converted, check display';
-				entry.reason = [entry.reason, `standalone: false, import ${needed.join(', ')} in the NgModule`].filter(Boolean).join('; ');
-			});
+		const reason = `standalone: false, import ${needed.join(', ')} in the NgModule`;
+		const converted = entries.filter((entry) => entry.result !== 'not converted');
+		converted.forEach((entry) => {
+			entry.result = 'converted, check display';
+			entry.reason = [entry.reason, reason].filter(Boolean).join('; ');
+		});
+		if (converted.length === 0) {
+			// Only a wrapper is converted, its cards come from other components: the row of the wrapper carries the reason.
+			const template = component.templates.find((candidate) => candidate.wrappers.some((wrapper) => wrapper.converted));
+			const wrapper = template?.wrappers.find((candidate) => candidate.converted);
+			if (template && wrapper) {
+				entries.push({ file: template.filePath.replace(/^\//, ''), line: lineOf(template.fileContent, template.offset + wrapper.element.startSourceSpan.start.offset), result: 'converted, check display', reason });
+			}
+		}
 	} else {
 		const removeBubbleIcon = movedBubbleIcon && !migratedTemplates.some((template) => template.includes('<lu-bubble-icon'));
 		content = updateComponentImports(component.path, content, needed, keepsResourceCard, removeBubbleIcon);

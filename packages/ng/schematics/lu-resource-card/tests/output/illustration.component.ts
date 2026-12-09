@@ -30,6 +30,17 @@ import { CardActionDirective, CardComponent } from '@lucca-front/ng/card';
 			</ng-container>
 			<a luCardAction routerLink="providers">Prestataires</a>
 		</lu-card>
+
+		<lu-card bubbleIcon="{{ module.icon }}">
+			<a luCardAction [routerLink]="module.id">{{ module.name }}</a>
+		</lu-card>
+
+		<lu-card>
+			@if (showIcon) {
+				<lu-bubble-icon cardHeaderStartSlot icon="calendar" />
+			}
+			<a luCardAction routerLink="planning">Planning</a>
+		</lu-card>
 	`,
 })
 export class IllustrationComponent {}

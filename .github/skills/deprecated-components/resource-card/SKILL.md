@@ -59,7 +59,7 @@ Le premier passage montre les fichiers touchés sans rien écrire. Le second app
 
 ### Lignes `not converted`
 
-Ces cartes restent en ResourceCard. Ne pas les modifier : les reporter au rapport final avec leur raison.
+Ces cartes restent en ResourceCard. Ne pas les modifier, sauf les raisons de la dernière ligne du tableau : les reporter au rapport final avec leur raison.
 
 | Raison | Pourquoi Card n'a pas d'équivalent |
 |---|---|
@@ -71,10 +71,11 @@ Ces cartes restent en ResourceCard. Ne pas les modifier : les reporter au rappor
 | `grid on the card` | Card n'a la disposition en grille que dans un wrapper. |
 | `drag and drop` | Card n'a pas encore de réorganisation. |
 | `wrapper kept: <fichier:ligne>` | Une autre carte du wrapper n'est pas convertie : le wrapper et toutes ses cartes restent ensemble. |
+| `several components in the file`, `aliased import`, `imports not an array`, `ResourceCard used in the code` | Le schematic ne peut pas mettre à jour le TypeScript du composant sans risque. Si la carte n'a pas d'autre raison, proposer au dev de la convertir à la main avec les règles de [references/schematic.md](./references/schematic.md), en mettant à jour les imports du composant (et la requête, pour `viewChild`). |
 
 ### Ligne `wrapper content unknown`
 
-Le schematic n'a trouvé aucune carte dans ce wrapper : elles viennent d'un composant qu'il n'a pas su relier, ou d'un `ng-template`. Trouver ces cartes à la main.
+Le schematic n'a trouvé aucune carte dans ce wrapper, ou il y a trouvé un composant introuvable dans le projet (composant de librairie, par exemple) : ses cartes viennent d'un composant qu'il n'a pas su relier, ou d'un `ng-template`. Trouver ces cartes à la main.
 
 - Toutes ont un équivalent (aucune raison du tableau ci-dessus ne s'applique) : proposer au dev de convertir le wrapper et ses cartes ensemble, avec les règles de [references/schematic.md](./references/schematic.md).
 - Sinon : laisser le wrapper et ses cartes.

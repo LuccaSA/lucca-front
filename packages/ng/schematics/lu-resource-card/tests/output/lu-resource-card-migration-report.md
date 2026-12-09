@@ -7,10 +7,13 @@ Line numbers refer to the files before the migration: they shift where imports w
 
 | File:line | Result | Reason |
 |---|---|---|
+| aliased-import.component.ts:8 | not converted | aliased import |
 | basic.component.ts:9 | converted | |
 | basic.component.ts:14 | converted | |
 | basic.component.ts:19 | converted | |
 | basic.component.ts:23 | converted, check display | class or style on the card |
+| defer.component.ts:9 | converted | |
+| defer.component.ts:13 | not converted | title without action |
 | folder-card.component.ts:8 | not converted | side action |
 | folder-list.component.ts:10 | not converted | wrapper kept: folder-list.component.ts:9 |
 | goal-card.component.ts:8 | converted | |
@@ -19,7 +22,10 @@ Line numbers refer to the files before the migration: they shift where imports w
 | illustration.component.ts:21 | converted | |
 | illustration.component.ts:26 | converted | |
 | illustration.component.ts:31 | converted | |
+| illustration.component.ts:38 | converted | |
+| illustration.component.ts:43 | converted | |
 | legacy-module.component.ts:7 | converted, check display | standalone: false, import CardComponent, CardActionDirective in the NgModule |
+| legacy-wrapper.component.ts:7 | converted, check display | standalone: false, import CardWrapperComponent in the NgModule |
 | not-converted.component.ts:8 | not converted | title without action |
 | not-converted.component.ts:13 | not converted | title without action |
 | not-converted.component.ts:18 | not converted | title without action |
@@ -31,8 +37,16 @@ Line numbers refer to the files before the migration: they shift where imports w
 | not-converted.component.ts:50 | not converted | infos |
 | not-converted.component.ts:57 | not converted | grid on the card |
 | not-converted.component.ts:61 | not converted | drag and drop |
+| not-converted.component.ts:65 | not converted | title without action |
+| shared-imports.component.ts:10 | not converted | imports not an array |
+| shell-user.component.ts:10 | converted | |
 | template-url.component.html:2 | converted | |
 | template-url.component.html:6 | converted | |
+| two-components.component.ts:8 | not converted | several components in the file |
+| two-components.component.ts:19 | not converted | several components in the file |
+| unknown-tag.component.ts:9 | not converted | wrapper content unknown |
+| unknown-tag.component.ts:10 | not converted | wrapper kept: unknown-tag.component.ts:9 |
+| view-child.component.ts:8 | not converted | ResourceCard used in the code |
 | wrapper.component.ts:10 | converted | |
 | wrapper.component.ts:17 | not converted | wrapper kept: wrapper.component.ts:16 |
 | wrapper.component.ts:20 | not converted | disabled action |

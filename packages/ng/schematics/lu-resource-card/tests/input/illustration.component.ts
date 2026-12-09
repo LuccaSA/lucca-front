@@ -34,6 +34,18 @@ import { ResourceCardComponent, ResourceCardLinkComponent } from '@lucca-front/n
 			</ng-container>
 			<a luResourceCardAction routerLink="providers">Prestataires</a>
 		</lu-resource-card>
+
+		<lu-resource-card>
+			<lu-bubble-icon resourceCardIllustration icon="{{ module.icon }}" />
+			<a luResourceCardAction [routerLink]="module.id">{{ module.name }}</a>
+		</lu-resource-card>
+
+		<lu-resource-card>
+			@if (showIcon) {
+				<lu-bubble-icon resourceCardIllustration icon="calendar" />
+			}
+			<a luResourceCardAction routerLink="planning">Planning</a>
+		</lu-resource-card>
 	`,
 })
 export class IllustrationComponent {}

@@ -72,12 +72,23 @@ export interface WrapperInfo {
 	element: TmplAstElement;
 	template: TemplateInfo;
 	draggable: boolean;
+	/** True when the TypeScript of its component cannot be updated safely. */
+	blocked: boolean;
 	/** Tags of the custom components inside the wrapper, outside its cards: they may render cards. */
 	customTags: Set<string>;
 	cards: CardInfo[];
 	converted: boolean;
 	/** True when no card was found for the wrapper: its content is projected or rendered by an unknown component. */
 	unknown: boolean;
+	/** True when the wrapper holds an `<ng-content />`: the cards placed in its component's tag are its cards. */
+	projects: boolean;
+}
+
+/** What a component places inside the tag of another component: it is projected there, maybe into a wrapper. */
+export interface ProjectedContent {
+	cards: CardInfo[];
+	/** Tags of the custom components placed there: they may render cards. */
+	customTags: Set<string>;
 }
 
 export interface ComponentInfo {
@@ -88,6 +99,8 @@ export interface ComponentInfo {
 	templates: TemplateInfo[];
 	/** Tags of the custom components outside any wrapper: they may render cards placed in a wrapper of this component's parent. */
 	customTags: Set<string>;
+	/** Content placed inside the tags of custom components, by tag. */
+	projected: Map<string, ProjectedContent>;
 }
 
 const compiler = () => currentSchematicContext.angularCompiler;
@@ -123,9 +136,10 @@ function children(node: TemplateNode): TemplateNode[] {
 	return 'children' in node && Array.isArray(node.children) ? node.children : [];
 }
 
-const SLOT_ATTRIBUTES = ['resourceCardInfos', 'resourceCardAction', 'resourceCardIllustration', 'resourceCardContent', 'luResourceCardAction'];
-
-/** The nodes projected into the card, with blocks and plain `ng-container`s flattened. */
+/**
+ * The nodes projected into the card, with blocks flattened. A plain `ng-container` is kept as is: it projects into the default content, so in Card
+ * anything inside it, an action included, ends up in the content.
+ */
 function projectedNodes(nodes: TemplateNode[]): TemplateNode[] {
 	const c = compiler();
 	return nodes.flatMap((node) => {
@@ -133,7 +147,7 @@ function projectedNodes(nodes: TemplateNode[]): TemplateNode[] {
 			// `*ngIf` on an element: the element itself is what gets projected. A bare `<ng-template>` is not rendered.
 			return node.tagName && node.tagName !== 'ng-template' ? projectedNodes(node.children) : [];
 		}
-		if (isElement(node) && (node.name !== 'ng-container' || SLOT_ATTRIBUTES.some((slot) => hasAttribute(node, slot)) || hasProjectAs(node))) {
+		if (isElement(node)) {
 			return [node];
 		}
 		if (node instanceof c.TmplAstText || node instanceof c.TmplAstBoundText || node instanceof c.TmplAstContent) {
@@ -210,16 +224,61 @@ function getSelectors(decorator: Decorator): string[] {
 		: [];
 }
 
-function getComponentDecorator(sourceFile: SourceFile): Decorator | null {
-	let found: Decorator | null = null;
+function getComponentDecorators(sourceFile: SourceFile): Decorator[] {
+	const found: Decorator[] = [];
 	const visit = (node: Node) => {
 		if (isDecorator(node) && isCallExpression(node.expression) && isIdentifier(node.expression.expression) && node.expression.expression.text === 'Component') {
-			found ??= node;
+			found.push(node);
 		}
 		node.forEachChild(visit);
 	};
 	visit(sourceFile);
 	return found;
+}
+
+function getComponentDecorator(sourceFile: SourceFile): Decorator | null {
+	return getComponentDecorators(sourceFile)[0] ?? null;
+}
+
+/** Why the TypeScript of a component cannot be updated safely: its cards and wrappers are then left as they are. */
+function componentBlocker(sourceFile: SourceFile): string | null {
+	// Templates and imports would have to be matched to their own decorator.
+	if (getComponentDecorators(sourceFile).length > 1) {
+		return 'several components in the file';
+	}
+	// The imports are rewritten with the exported names.
+	const aliased = [RESOURCE_CARD_ENTRYPOINT, CARD_ENTRYPOINT].some((module) => {
+		const bindings = findImport(sourceFile, module)?.importClause?.namedBindings;
+		return bindings && isNamedImports(bindings) && bindings.elements.some((element) => element.propertyName);
+	});
+	if (aliased) {
+		return 'aliased import';
+	}
+	// `imports: SHARED_IMPORTS`: the Card classes cannot be added to the component.
+	const argument = getComponentDecorator(sourceFile)?.expression;
+	const metadata = argument && isCallExpression(argument) ? argument.arguments[0] : undefined;
+	const imports = metadata && isObjectLiteralExpression(metadata) ? metadata.properties.find((property) => property.name && isIdentifier(property.name) && property.name.text === 'imports') : undefined;
+	if (imports && !(isPropertyAssignment(imports) && isArrayLiteralExpression(imports.initializer))) {
+		return 'imports not an array';
+	}
+	// `viewChild(ResourceCardComponent)`: its import would be removed, and the query would no longer find the card.
+	let usedInCode = false;
+	const visit = (node: Node) => {
+		if (usedInCode || isImportDeclaration(node) || node === imports) {
+			return;
+		}
+		usedInCode = isIdentifier(node) && !!symbolMapping[node.text];
+		node.forEachChild(visit);
+	};
+	visit(sourceFile);
+	return usedInCode ? 'ResourceCard used in the code' : null;
+}
+
+function visitTemplate(nodes: TemplateNode[], cb: (node: TemplateNode, parent?: TemplateNode) => void, parent?: TemplateNode): void {
+	for (const node of nodes) {
+		cb(node, parent);
+		visitTemplate(children(node), cb, node);
+	}
 }
 
 /** First pass: finds the cards and wrappers of a component and what blocks each card. */
@@ -233,6 +292,7 @@ export function analyzeComponent(path: string, content: string, tree: Tree): Com
 		return null;
 	}
 
+	const blocker = componentBlocker(sourceFile);
 	const component: ComponentInfo = {
 		path,
 		content,
@@ -240,6 +300,12 @@ export function analyzeComponent(path: string, content: string, tree: Tree): Com
 		standalone: !/standalone\s*:\s*false/.test(decorator.getText(sourceFile)),
 		templates: [],
 		customTags: new Set(),
+		projected: new Map(),
+	};
+	const projectedInto = (host: string): ProjectedContent => {
+		const content = component.projected.get(host) ?? { cards: [], customTags: new Set<string>() };
+		component.projected.set(host, content);
+		return content;
 	};
 
 	for (const template of extractNgTemplatesIncludingHtml(sourceFile, tree, path)) {
@@ -255,16 +321,44 @@ export function analyzeComponent(path: string, content: string, tree: Tree): Com
 			}
 			return null;
 		};
+		/** The closest custom component around a node: what the node is projected into. */
+		const host = (node: TemplateNode): string | null => {
+			for (let parent = parents.get(node); parent; parent = parents.get(parent)) {
+				if (isElement(parent) && isCustomTag(parent.name)) {
+					return parent.name;
+				}
+			}
+			return null;
+		};
 		const wrappers = new Map<TmplAstElement, WrapperInfo>();
 
-		new HtmlAst(template.content).visitNodes((node, parent) => {
+		// Not HtmlAst.visitNodes(): it skips the `@placeholder`, `@loading` and `@error` blocks of a `@defer`, which children() visits.
+		visitTemplate(new HtmlAst(template.content).nodes, (node, parent) => {
 			parents.set(node, parent);
+			if (node instanceof compiler().TmplAstContent) {
+				const wrapperElement = ancestor(node, 'lu-resource-card-wrapper');
+				const wrapper = wrapperElement ? wrappers.get(wrapperElement) : undefined;
+				if (wrapper) {
+					wrapper.projects = true;
+				}
+				return;
+			}
 			if (!isElement(node)) {
 				return;
 			}
 
 			if (node.name === 'lu-resource-card-wrapper') {
-				const wrapper: WrapperInfo = { element: node, template: info, draggable: hasAttribute(node, 'draggable'), customTags: new Set(), cards: [], converted: false, unknown: false };
+				const wrapper: WrapperInfo = {
+					element: node,
+					template: info,
+					draggable: hasAttribute(node, 'draggable'),
+					blocked: !!blocker,
+					customTags: new Set(),
+					cards: [],
+					converted: false,
+					unknown: false,
+					projects: false,
+				};
 				wrappers.set(node, wrapper);
 				info.wrappers.push(wrapper);
 				return;
@@ -274,21 +368,34 @@ export function analyzeComponent(path: string, content: string, tree: Tree): Com
 			const wrapper = wrapperElement ? (wrappers.get(wrapperElement) ?? null) : null;
 
 			if (node.name === 'lu-resource-card') {
-				const card: CardInfo = { element: node, template: info, component, wrapper, keptBy: null, ...analyzeCard(node, wrapper) };
+				const { blockers } = analyzeCard(node, wrapper);
+				const card: CardInfo = { element: node, template: info, component, wrapper, keptBy: null, blockers: blocker ? [...blockers, blocker] : blockers };
 				info.cards.push(card);
 				wrapper?.cards.push(card);
+				const projectedHost = host(node);
+				if (projectedHost) {
+					projectedInto(projectedHost).cards.push(card);
+				}
 				return;
 			}
 
 			// A custom component outside any card may render cards: they belong to the wrapper around it.
-			if (node.name.includes('-') && !/^(lu|ng)-/.test(node.name) && !ancestor(node, 'lu-resource-card')) {
+			if (isCustomTag(node.name) && !ancestor(node, 'lu-resource-card')) {
 				(wrapper ? wrapper.customTags : component.customTags).add(node.name);
+				const projectedHost = host(node);
+				if (projectedHost) {
+					projectedInto(projectedHost).customTags.add(node.name);
+				}
 			}
 		});
 	}
 
-	const hasResourceCard = component.templates.some((template) => template.cards.length > 0 || template.wrappers.length > 0);
-	return hasResourceCard || component.customTags.size > 0 ? component : null;
+	// Every component is kept, even without cards: a tag that matches none of their selectors is unknown to the migration.
+	return component;
+}
+
+function isCustomTag(name: string): boolean {
+	return name.includes('-') && !/^(lu|ng)-/.test(name);
 }
 
 /**
@@ -308,13 +415,28 @@ export function resolveWrappers(components: ComponentInfo[]): void {
 		return [...ownCards, ...[...component.customTags].flatMap((childTag) => cardsRenderedBy(childTag, seen))];
 	};
 
-	const groups = components
-		.flatMap((component) => component.templates.flatMap((template) => template.wrappers))
-		.map((wrapper) => ({ wrapper, cards: [...new Set([...wrapper.cards, ...[...wrapper.customTags].flatMap((tag) => cardsRenderedBy(tag, new Set()))])] }));
+	// A wrapper with an `<ng-content />` also holds what other components place inside the tag of its component.
+	const projectedCards = (component: ComponentInfo): CardInfo[] =>
+		components.flatMap((other) =>
+			component.selectors.flatMap((selector) => {
+				const content = other.projected.get(selector);
+				return content ? [...content.cards, ...[...content.customTags].flatMap((tag) => cardsRenderedBy(tag, new Set()))] : [];
+			}),
+		);
+
+	const groups = components.flatMap((component) =>
+		component.templates
+			.flatMap((template) => template.wrappers)
+			.map((wrapper) => ({
+				wrapper,
+				cards: [...new Set([...wrapper.cards, ...[...wrapper.customTags].flatMap((tag) => cardsRenderedBy(tag, new Set())), ...(wrapper.projects ? projectedCards(component) : [])])],
+			})),
+	);
 
 	groups.forEach(({ wrapper, cards }) => {
-		wrapper.unknown = cards.length === 0;
-		wrapper.converted = !wrapper.draggable && !wrapper.unknown;
+		// A component of a library, or one the migration could not read, may render ResourceCards in the wrapper.
+		wrapper.unknown = cards.length === 0 || [...wrapper.customTags].some((tag) => !bySelector.has(tag));
+		wrapper.converted = !wrapper.draggable && !wrapper.blocked && !wrapper.unknown;
 	});
 
 	// A card kept by one wrapper keeps every wrapper it belongs to: repeat until nothing changes.
@@ -391,14 +513,21 @@ function getLoneBubbleIcon(illustration: TmplAstElement): TmplAstElement | null 
 	return isLone(illustration) ? illustration : null;
 }
 
+/** The `icon` attribute of the Bubble icon as written (`icon="…"`, `[icon]='…'`, `icon="{{ … }}"`), renamed to `bubbleIcon`. */
 function bubbleIconAttribute(template: string, bubble: TmplAstElement): string {
-	const text = bubble.attributes.find((attribute: { name: string }) => attribute.name === 'icon');
-	if (text) {
-		return ` bubbleIcon="${text.value}"`;
-	}
-	// getLoneBubbleIcon() only keeps Bubble icons with an `icon`: bound when it is not a text attribute.
-	const value = bubble.inputs.find((input: { name: string }) => input.name === 'icon')?.valueSpan;
-	return value ? ` [bubbleIcon]="${template.slice(value.start.offset, value.end.offset)}"` : '';
+	// getLoneBubbleIcon() only keeps Bubble icons with an `icon`.
+	const attribute = [...bubble.attributes, ...bubble.inputs].find((attr: { name: string }) => attr.name === 'icon');
+	const start = attribute.sourceSpan.start.offset;
+	const key = attribute.keySpan?.start.offset ?? start;
+	return ` ${template.slice(start, key)}bubbleIcon${template.slice(key + 'icon'.length, attribute.sourceSpan.end.offset)}`;
+}
+
+/**
+ * The Bubble icon that becomes the `bubbleIcon` input: only from an illustration placed directly in the card. Inside a block or under a structural
+ * directive, moving it would drop its condition or take it out of the scope of its variables.
+ */
+function hoistedBubbleIcon(card: TmplAstElement, illustration: TmplAstElement): TmplAstElement | null {
+	return card.children.includes(illustration) ? getLoneBubbleIcon(illustration) : null;
 }
 
 /** End of the last attribute of the start tag, where a new attribute goes. */
@@ -428,7 +557,7 @@ function convertCardUpdates(template: string, card: CardInfo): FileUpdate[] {
 		} else if (hasAttribute(node, 'resourceCardContent')) {
 			updates.push(removeSlotUpdate(template, node, 'resourceCardContent'));
 		} else if (hasAttribute(node, 'resourceCardIllustration')) {
-			const bubble = getLoneBubbleIcon(node);
+			const bubble = hoistedBubbleIcon(element, node);
 			if (bubble) {
 				updates.push(removeNodeUpdate(template, node.sourceSpan.start.offset, node.sourceSpan.end.offset));
 				updates.push({ position: endOfAttributes(element), oldContent: '', newContent: bubbleIconAttribute(template, bubble) });
@@ -469,7 +598,7 @@ export function migrateTemplate(template: TemplateInfo): TemplateMigration {
 		usesCard: converted.length > 0,
 		usesCardWrapper: wrappers.length > 0,
 		keepsResourceCard: converted.length < template.cards.length || wrappers.length < template.wrappers.length,
-		movedBubbleIcon: converted.some((card) => projectedNodes(card.element.children).some((node) => isElement(node) && hasAttribute(node, 'resourceCardIllustration') && getLoneBubbleIcon(node))),
+		movedBubbleIcon: converted.some((card) => projectedNodes(card.element.children).some((node) => isElement(node) && hasAttribute(node, 'resourceCardIllustration') && hoistedBubbleIcon(card.element, node))),
 	};
 }
 

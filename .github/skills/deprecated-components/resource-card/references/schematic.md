@@ -23,8 +23,14 @@ Une carte est convertie seulement si **aucune** de ces conditions n'est remplie.
 | Infos (`resourceCardInfos`) | `infos` | Card n'a pas de zone à côté du titre, et la guideline ne dit pas encore où placer ces informations. |
 | `grid` / `[grid]` sur la carte | `grid on the card` | Dans Card, la grille ne se règle que sur le wrapper. |
 | `draggable` / `[draggable]` ou `cdkDrag` sur la carte, ou wrapper `draggable` | `drag and drop` | Hors périmètre pour l'instant. |
+| Le fichier déclare plusieurs composants | `several components in the file` | Les templates et les imports devraient être rattachés chacun à leur décorateur. |
+| Import ResourceCard ou Card avec un alias (`as RC`) | `aliased import` | Les imports sont réécrits avec les noms exportés. |
+| `imports` du composant qui n'est pas un tableau (`imports: SHARED_IMPORTS`) | `imports not an array` | Les classes Card ne peuvent pas y être ajoutées. |
+| Classe ResourceCard utilisée dans le code du composant (`viewChild(ResourceCardComponent)`…) | `ResourceCard used in the code` | Son import serait retiré, et la requête ne trouverait plus la carte. |
 
-Les enfants placés dans des blocs `@if` / `@for` / `@switch` ou dans un `ng-container` sans attribut de slot sont examinés comme s'ils étaient directement dans la carte : la projection Angular les traite ainsi.
+Les enfants placés dans des blocs `@if` / `@for` / `@switch` ou sous une directive structurelle sont examinés comme s'ils étaient directement dans la carte : la projection Angular les traite ainsi. Un `ng-container` sans attribut de slot, lui, est projeté dans le contenu par défaut : une action placée dedans finirait dans le contenu de Card, la carte reste donc telle quelle.
+
+Les quatre dernières conditions portent sur le composant : elles laissent toutes ses cartes et tous ses wrappers tels quels.
 
 ## Correspondances
 
@@ -35,7 +41,7 @@ Les enfants placés dans des blocs `@if` / `@for` / `@switch` ou dans un `ng-con
 | autres attributs, classes, directives, `[attr.*]`, directive structurelle | conservés |
 | `a[luResourceCardAction]`, `button[luResourceCardAction]` | `luCardAction`, les autres attributs de l'élément conservés (`luTooltip`, `type`, `(click)`…) |
 | élément `resourceCardContent` | attribut retiré, l'élément reste (contenu par défaut de Card) |
-| `<lu-bubble-icon resourceCardIllustration icon="x" />`, seule et sans autre input (`palette`, `alt`, `size`, `bubbleDirection`) | input `bubbleIcon="x"` (`[icon]="e"` → `[bubbleIcon]="e"`) sur `lu-card`, l'élément est retiré |
+| `<lu-bubble-icon resourceCardIllustration icon="x" />`, seule et sans autre input (`palette`, `alt`, `size`, `bubbleDirection`) | input `bubbleIcon` sur `lu-card`, écrit comme l'était `icon` (`icon="x"`, `[icon]="e"`, `icon="{{ e }}"`), l'élément est retiré. Seulement si l'illustration est placée directement dans la carte : dans un bloc ou sous une directive structurelle, elle perdrait sa condition, et son attribut est renommé en `cardHeaderStartSlot` |
 | tout autre élément `resourceCardIllustration` | attribut renommé en `cardHeaderStartSlot` |
 
 Un `ng-container` qui porte un attribut de slot garde son rôle : `<ng-container resourceCardIllustration>` devient `<ng-container cardHeaderStartSlot>`, `<ng-container resourceCardContent>` devient `<ng-container>`. Une Bubble icon seule dans un `<ng-container resourceCardIllustration>` suit la même règle que si elle portait l'attribut.
@@ -48,7 +54,8 @@ Un wrapper et ses cartes sont convertis **ensemble ou pas du tout**. Une Resourc
 - Si toutes ces cartes sont convertibles, le wrapper devient `<lu-card-wrapper>` (`grid`, `[grid]`, `size`, `[size]` et les autres attributs conservés) et toutes ses cartes sont converties.
 - Si une seule ne l'est pas, le wrapper et toutes ses cartes restent tels quels. Les cartes convertibles sont signalées `not converted`, raison `wrapper kept: <file:line>`.
 - Un wrapper `draggable` reste tel quel, avec ses cartes (`drag and drop`).
-- Un wrapper sans carte détectable (contenu projeté par `<ng-content />`, composant inconnu) reste tel quel (`wrapper content unknown`).
+- Un wrapper qui contient `<ng-content />` reçoit les cartes que d'autres composants placent dans la balise de son composant (`<app-card-shell><lu-resource-card>…`) : elles sont ses cartes.
+- Un wrapper sans carte détectable, ou qui contient un composant introuvable dans le projet (composant de librairie, par exemple), reste tel quel avec ses cartes (`wrapper content unknown`) : ce composant peut rendre des ResourceCards.
 - Une carte rendue par un composant utilisé hors de tout wrapper, ou dans plusieurs wrappers, n'est convertie que si tous ces wrappers le sont.
 
 ## Imports TypeScript
@@ -64,8 +71,7 @@ Depuis `@lucca-front/ng/resource-card` vers `@lucca-front/ng/card`, dans les `im
 - Une classe n'est retirée que si plus rien dans le template ne l'utilise. Dans un template où des cartes restent, les imports ResourceCard sont conservés et les imports Card ajoutés.
 - `BubbleIconComponent` est retiré quand une Bubble icon est devenue l'input `bubbleIcon` et que le template n'en utilise plus.
 - Les types et constantes (`ResourceCardHeadingLevel`, `RESOURCE_CARD_HEADING_LEVEL`, `ResourceCardSize`, `RESOURCE_CARD_SIZE`) ne sont pas renommés : `ResourceCardHeadingLevel` contient des chaînes (`'1'`…`'6'`), `CardHeadingLevel` des nombres. Leurs usages sont listés dans le rapport.
-- Composant `standalone: false` : le template est migré mais les `imports` ne sont pas touchés (Angular les refuse). La ligne du rapport passe en `check` et indique les classes à importer dans le NgModule.
-- Limite connue : dans un fichier qui déclare plusieurs composants, l'import est ajouté au dernier.
+- Composant `standalone: false` : le template est migré mais les `imports` ne sont pas touchés (Angular les refuse). La ligne du rapport passe en `check` et indique les classes à importer dans le NgModule. Si le composant n'a qu'un wrapper converti, sans carte à lui, c'est la ligne du wrapper qui porte cette indication.
 
 ## Rapport
 
@@ -125,11 +131,15 @@ Les lignes du rapport sont triées par fichier puis par ligne. La ligne d'une ca
 `packages/ng/schematics/lu-resource-card/tests/input` → `output`, avec le rapport attendu :
 
 1. `basic` — lien et bouton, `resourceCardContent` sur un élément et sur un `ng-container`, `headingLevel` / `size` statiques et bindés, attributs et directive structurelle (`*featureFlagEnabled`) conservés, `class` / `[style.--components-resourceCard-*]` → `check display`
-2. `illustration` — Bubble icon seule (`icon` statique, `[icon]` bindé dans un `ng-container`) → `bubbleIcon` ; Bubble icon avec `palette` ou `bubbleDirection` / `alt`, image dans un `ng-container` → `cardHeaderStartSlot` ; `BubbleIconComponent` conservé
+2. `illustration` — Bubble icon seule (`icon` statique, `[icon]` bindé dans un `ng-container`) → `bubbleIcon` ; Bubble icon avec `palette` ou `bubbleDirection` / `alt`, image dans un `ng-container`, Bubble icon dans un `@if` → `cardHeaderStartSlot` ; `icon="{{ … }}"` → `bubbleIcon="{{ … }}"` ; `BubbleIconComponent` conservé
 3. `wrapper` — wrapper converti (`grid`, `size`, `@for`) ; wrapper gardé parce qu'une carte ne l'est pas ; wrapper `draggable` ; imports ResourceCard conservés et imports Card ajoutés
 4. `goal-list` + `goal-card` — carte d'un composant enfant dans un wrapper : convertis ensemble
 5. `folder-list` + `folder-card` — carte d'un composant enfant bloquée (action latérale) : le wrapper et la carte de son propre template restent
-6. `not-converted` — titre en texte, titre en skeleton, `<ng-content />`, badge à côté de l'action, action `disabled` / `[disabled]`, `resourceCardAction` et `ngProjectAs`, infos, `grid` sur la carte, `cdkDrag`
+6. `not-converted` — titre en texte, titre en skeleton, `<ng-content />`, badge à côté de l'action, action `disabled` / `[disabled]`, `resourceCardAction` et `ngProjectAs`, infos, `grid` sur la carte, `cdkDrag`, action dans un `ng-container` sans slot
 7. `template-url` — template externe, wrapper et cartes convertis, imports ResourceCard remplacés, `BubbleIconComponent` et son import retirés
-8. `legacy-module` — composant `standalone: false` : template migré, pas d'`imports`
-9. `goal-card.component.scss`, `goals.e2e-spec.ts`, `card-level.ts` — surcharges SCSS, test e2e et type `ResourceCardHeadingLevel` listés dans le rapport, fichiers inchangés
+8. `legacy-module` — composant `standalone: false` : template migré, pas d'`imports` ; `legacy-wrapper` — composant `standalone: false` qui n'a qu'un wrapper : la ligne du wrapper indique l'import à ajouter
+9. `defer` — carte convertie dans un `@defer`, skeleton resté en ResourceCard dans son `@placeholder` : les imports ResourceCard sont conservés
+10. `card-shell` + `shell-user` — wrapper avec `<ng-content />` et carte placée dans la balise de son composant : convertis ensemble
+11. `unknown-tag` — wrapper avec une carte connue et un composant introuvable : wrapper et carte restent (`wrapper content unknown`, `wrapper kept`)
+12. `two-components`, `aliased-import`, `shared-imports`, `view-child` — composants dont le TypeScript ne peut pas être mis à jour sans risque : laissés tels quels
+13. `goal-card.component.scss`, `goals.e2e-spec.ts`, `card-level.ts` — surcharges SCSS, test e2e et type `ResourceCardHeadingLevel` listés dans le rapport, fichiers inchangés

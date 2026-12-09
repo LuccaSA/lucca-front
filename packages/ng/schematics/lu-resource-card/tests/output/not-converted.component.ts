@@ -61,6 +61,12 @@ import { ResourceCardButtonComponent, ResourceCardComponent, ResourceCardLinkCom
 		<lu-resource-card cdkDrag>
 			<a luResourceCardAction routerLink="steps">Étapes</a>
 		</lu-resource-card>
+
+		<lu-resource-card>
+			<ng-container>
+				<a luResourceCardAction routerLink="archives">Archives</a>
+			</ng-container>
+		</lu-resource-card>
 	`,
 })
 export class NotConvertedComponent {}
