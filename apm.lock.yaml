@@ -342,7 +342,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:8f29222f41475371752bfe86d58d1a9b7e1f5a69752ff46d74f2ad2951492b16
+  content_hash: sha256:46e6ff0a66d90248bb7594cdd078c8560155a4af954c6f164f3bb51d12b91ce3
 - kind: project-relative
   target: claude
   value: .claude/skills/pr-todo/scripts/extra.mjs
@@ -351,7 +351,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b84934db2ab3ee98f3c7d6540557dc74acaec8ba36ba41fd0c7fd7300146b561
+  content_hash: sha256:1cee3f7a765030885805433374fcd84aaa89708bd74dbf73a935a291d2a04c2b
 - kind: project-relative
   target: claude
   value: .claude/skills/pr-todo/scripts/gh.mjs
@@ -360,7 +360,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:6b69bb69df68cc338a873a5d4e719683a17cb5174eec9c017767c922de7698d6
+  content_hash: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
 - kind: project-relative
   target: claude
   value: .claude/skills/pr-todo/scripts/mine.mjs
@@ -369,7 +369,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d4ce92cc222b98b421f4e9d5e95a17b64f94b2efb1c42427ac051108597983a0
+  content_hash: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
 - kind: project-relative
   target: claude
   value: .claude/skills/pr-todo/scripts/pr-todo.mjs
@@ -396,7 +396,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:20f742bc10f6abb404fc8bb46dc1ec20a0267ae2faa0cc1d46cbc56b895f4b2e
+  content_hash: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
 - kind: project-relative
   target: claude
   value: .claude/skills/recette-pr-fix
@@ -909,7 +909,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:8f29222f41475371752bfe86d58d1a9b7e1f5a69752ff46d74f2ad2951492b16
+  content_hash: sha256:46e6ff0a66d90248bb7594cdd078c8560155a4af954c6f164f3bb51d12b91ce3
 - kind: project-relative
   target: copilot
   value: .agents/skills/pr-todo/scripts/extra.mjs
@@ -918,7 +918,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b84934db2ab3ee98f3c7d6540557dc74acaec8ba36ba41fd0c7fd7300146b561
+  content_hash: sha256:1cee3f7a765030885805433374fcd84aaa89708bd74dbf73a935a291d2a04c2b
 - kind: project-relative
   target: copilot
   value: .agents/skills/pr-todo/scripts/gh.mjs
@@ -927,7 +927,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:6b69bb69df68cc338a873a5d4e719683a17cb5174eec9c017767c922de7698d6
+  content_hash: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
 - kind: project-relative
   target: copilot
   value: .agents/skills/pr-todo/scripts/mine.mjs
@@ -936,7 +936,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d4ce92cc222b98b421f4e9d5e95a17b64f94b2efb1c42427ac051108597983a0
+  content_hash: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
 - kind: project-relative
   target: copilot
   value: .agents/skills/pr-todo/scripts/pr-todo.mjs
@@ -963,7 +963,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:20f742bc10f6abb404fc8bb46dc1ec20a0267ae2faa0cc1d46cbc56b895f4b2e
+  content_hash: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
 - kind: project-relative
   target: copilot
   value: .agents/skills/recette-pr-fix
@@ -1306,13 +1306,13 @@ local_deployed_file_hashes:
   .agents/skills/generate-version-changelog-markdown/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
   .agents/skills/generate-version-changelog-markdown/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
   .agents/skills/generate-version-changelog-markdown/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
-  .agents/skills/pr-todo/SKILL.md: sha256:8f29222f41475371752bfe86d58d1a9b7e1f5a69752ff46d74f2ad2951492b16
-  .agents/skills/pr-todo/scripts/extra.mjs: sha256:b84934db2ab3ee98f3c7d6540557dc74acaec8ba36ba41fd0c7fd7300146b561
-  .agents/skills/pr-todo/scripts/gh.mjs: sha256:6b69bb69df68cc338a873a5d4e719683a17cb5174eec9c017767c922de7698d6
-  .agents/skills/pr-todo/scripts/mine.mjs: sha256:d4ce92cc222b98b421f4e9d5e95a17b64f94b2efb1c42427ac051108597983a0
+  .agents/skills/pr-todo/SKILL.md: sha256:46e6ff0a66d90248bb7594cdd078c8560155a4af954c6f164f3bb51d12b91ce3
+  .agents/skills/pr-todo/scripts/extra.mjs: sha256:1cee3f7a765030885805433374fcd84aaa89708bd74dbf73a935a291d2a04c2b
+  .agents/skills/pr-todo/scripts/gh.mjs: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
+  .agents/skills/pr-todo/scripts/mine.mjs: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
   .agents/skills/pr-todo/scripts/pr-todo.mjs: sha256:0013d70d2066ee2ce1c0ad195db005f9b195f136ff770a6cccb460ebd898fd05
   .agents/skills/pr-todo/scripts/recap.mjs: sha256:e7e5885a06edcd88631a387c22340c4c079a391832c3a5e9731ae83504f37317
-  .agents/skills/pr-todo/scripts/review.mjs: sha256:20f742bc10f6abb404fc8bb46dc1ec20a0267ae2faa0cc1d46cbc56b895f4b2e
+  .agents/skills/pr-todo/scripts/review.mjs: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
   .agents/skills/recette-pr-fix/SKILL.md: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
   .agents/skills/recette-pr-fix/scripts/branch-context.mjs: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
   .agents/skills/recette-pr-fix/scripts/gate.mjs: sha256:1b846688024ad40bf653ba44a4f7c84f08234b4cbb2ccc759565bbc6af4ce06d
@@ -1353,13 +1353,13 @@ local_deployed_file_hashes:
   .claude/skills/generate-version-changelog-markdown/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
   .claude/skills/generate-version-changelog-markdown/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
   .claude/skills/generate-version-changelog-markdown/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
-  .claude/skills/pr-todo/SKILL.md: sha256:8f29222f41475371752bfe86d58d1a9b7e1f5a69752ff46d74f2ad2951492b16
-  .claude/skills/pr-todo/scripts/extra.mjs: sha256:b84934db2ab3ee98f3c7d6540557dc74acaec8ba36ba41fd0c7fd7300146b561
-  .claude/skills/pr-todo/scripts/gh.mjs: sha256:6b69bb69df68cc338a873a5d4e719683a17cb5174eec9c017767c922de7698d6
-  .claude/skills/pr-todo/scripts/mine.mjs: sha256:d4ce92cc222b98b421f4e9d5e95a17b64f94b2efb1c42427ac051108597983a0
+  .claude/skills/pr-todo/SKILL.md: sha256:46e6ff0a66d90248bb7594cdd078c8560155a4af954c6f164f3bb51d12b91ce3
+  .claude/skills/pr-todo/scripts/extra.mjs: sha256:1cee3f7a765030885805433374fcd84aaa89708bd74dbf73a935a291d2a04c2b
+  .claude/skills/pr-todo/scripts/gh.mjs: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
+  .claude/skills/pr-todo/scripts/mine.mjs: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
   .claude/skills/pr-todo/scripts/pr-todo.mjs: sha256:0013d70d2066ee2ce1c0ad195db005f9b195f136ff770a6cccb460ebd898fd05
   .claude/skills/pr-todo/scripts/recap.mjs: sha256:e7e5885a06edcd88631a387c22340c4c079a391832c3a5e9731ae83504f37317
-  .claude/skills/pr-todo/scripts/review.mjs: sha256:20f742bc10f6abb404fc8bb46dc1ec20a0267ae2faa0cc1d46cbc56b895f4b2e
+  .claude/skills/pr-todo/scripts/review.mjs: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
   .claude/skills/recette-pr-fix/SKILL.md: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
   .claude/skills/recette-pr-fix/scripts/branch-context.mjs: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
   .claude/skills/recette-pr-fix/scripts/gate.mjs: sha256:1b846688024ad40bf653ba44a4f7c84f08234b4cbb2ccc759565bbc6af4ce06d

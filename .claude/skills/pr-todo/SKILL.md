@@ -19,6 +19,8 @@ node .claude/skills/pr-todo/scripts/pr-todo.mjs
 
 Recopier sa sortie telle quelle, sans ajouter de commentaire ni de colonne, sans retirer de ligne.
 
+Chaque tableau commence par les mêmes colonnes : PR (lien), Type et Titre. Le type est `fix` ou `feat` d'après le titre, `task` pour tout le reste, suivi de la milestone de la PR (`fix · 22.1.4`). Sans milestone, elle est déduite de la branche cible, sans marque particulière : `release/X.Y` donne `X.Y`, `master` la milestone de patch ouverte dont l'échéance arrive en premier ; une autre branche cible (branche de feature) n'en donne aucune. Les lignes sont triées par milestone, la plus proche d'abord (`22.1.4`, `22.2`, puis `23.0`), une milestone déduite compte comme la vraie, les PR sans milestone à la fin ; à milestone égale, la plus récente d'abord.
+
 ## PR à relire (`review.mjs`)
 
 ### Ce que le script retient
@@ -31,6 +33,8 @@ Une PR est listée quand l'approbation de l'utilisateur, au titre d'une de ses �
 - pour un admin, la PR est aussi retenue si un fichier en attente n'est possédé que par `ux-admins` (dépendances, CI, fichiers sans règle dédiée) : la colonne Équipe affiche alors `ux-admins`.
 
 Sont écartées : les drafts, les PR de l'utilisateur, celles qu'il a déjà approuvées. `ux-admins` peut approuver tous les fichiers : quand une autre équipe peut s'en charger, l'approbation d'un admin n'est qu'un dépannage et la PR n'est pas listée pour ce motif.
+
+Une équipe s'affiche en gras, précédée de 👉 et suivie de « (dépend de toi) » (`👉 **ux-devs** (dépend de toi)`), quand l'utilisateur est le seul développeur Prisme à pouvoir approuver pour elle : aucun autre membre de la liste `PRISME_DEVS` de `review.mjs`, hors auteur de la PR, n'appartient à cette équipe GitHub. La liste ne compte que les développeurs, pas les designers qui ont accès au repo ; elle se met à jour par PR quand l'équipe change.
 
 ## Mes PR (`mine.mjs`)
 
@@ -55,7 +59,7 @@ Chacun peut ajouter ses propres tableaux dans `~/.claude/pr-todo.json`, hors du 
 [{ "title": "Accessibilité", "query": "label:\"👥 Accessibility\"" }]
 ```
 
-Les tableaux s'affichent après les deux autres, dans l'ordre du fichier, avec les colonnes PR et Titre. Sans fichier, une ligne d'astuce en fin de sortie signale cette possibilité ; un fichier contenant `[]` la masque sans ajouter de tableau.
+Les tableaux s'affichent après les deux autres, dans l'ordre du fichier, avec les colonnes communes seulement. Sans fichier, une ligne d'astuce en fin de sortie signale cette possibilité ; un fichier contenant `[]` la masque sans ajouter de tableau.
 
 Quand l'utilisateur demande à suivre quelque chose (« ajoute un tableau avec les PR accessibilité ») :
 
