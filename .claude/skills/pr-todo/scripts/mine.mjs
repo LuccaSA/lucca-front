@@ -1,12 +1,12 @@
 // The current user's open pull requests that need an action from them
 // to move toward merge, as a Markdown table.
-import { escapeCell, graphql, me, REPO, runCapture } from './gh.mjs';
+import { byMilestone, graphql, me, PR_HEADERS, PR_ROW_FIELDS, prCells, REPO, runCapture, table } from './gh.mjs';
 
 const query = `query {
 	search(query: "repo:${REPO} is:pr is:open author:@me", type: ISSUE, first: 100) {
 		nodes {
 			... on PullRequest {
-				number title url isDraft mergeable reviewDecision
+				${PR_ROW_FIELDS} mergeable reviewDecision
 				reviewThreads(first: 100) { totalCount nodes { isResolved isOutdated comments(last: 1) { nodes { author { login } } } } }
 				latestReviews(first: 50) { nodes { state author { login } } }
 			}
@@ -79,10 +79,9 @@ export async function mine() {
 	return [
 		`**Tes PR qui attendent une action (${actionable.length})**`,
 		'',
-		'| PR | Titre | À faire |',
-		'|---|---|---|',
-		...actionable.map(
-			({ pr, todo }) => `| [#${pr.number}](${pr.url})${pr.isDraft ? ' (draft)' : ''} | ${escapeCell(pr.title)} | ${todo.join(' · ')} |`,
+		table(
+			[...PR_HEADERS, 'À faire'],
+			(await byMilestone(actionable, ({ pr }) => pr)).map(({ pr, todo }) => [...prCells(pr), todo.join(' · ')]),
 		),
 	].join('\n');
 }

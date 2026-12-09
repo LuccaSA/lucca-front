@@ -1,6 +1,6 @@
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { Overlay } from '@angular/cdk/overlay';
-import { afterNextRender, EnvironmentInjector, inject, Injectable, Injector, Renderer2 } from '@angular/core';
+import { afterNextRender, DOCUMENT, EnvironmentInjector, inject, Injectable, Injector, Renderer2 } from '@angular/core';
 import { merge, take } from 'rxjs';
 import { filter, switchMap, takeUntil } from 'rxjs/operators';
 import { LuDialogConfig, LuDialogData, LuDialogRef, LuDialogResult } from './model';
@@ -15,6 +15,8 @@ export class LuDialogService {
 	#injector = inject(Injector);
 
 	#environmentInjector = inject(EnvironmentInjector);
+
+	#document = inject(DOCUMENT);
 
 	open<C, TData = LuDialogData<C>>(config: LuDialogConfig<C, NoInfer<TData>>): LuDialogRef<C, TData> {
 		// Assigned synchronously inside the `providers` callback below, which CDK calls during `Dialog.open()`.
@@ -34,6 +36,8 @@ export class LuDialogService {
 				modeClasses = ['mod-drawer', 'mod-fromBottom'];
 				break;
 		}
+		const focusFallback = this.#popoverTriggerOfFocusedElement();
+
 		// Built explicitly (rather than left to CDK's default) so we can force a re-check below.
 		const scrollStrategy = config.cdkConfigOverride?.scrollStrategy ?? this.#overlay.scrollStrategies.block();
 
@@ -96,6 +100,26 @@ export class LuDialogService {
 				});
 		}
 
+		if (focusFallback) {
+			// The popover the dialog was opened from has closed meanwhile, taking the element that had the focus with it:
+			// the focus goes back to the popover's trigger instead of being lost.
+			cdkRef.closed.pipe(take(1)).subscribe(() => {
+				const focused = this.#document.activeElement;
+				if ((!focused || focused === this.#document.body) && !focusFallback.focusedElement.isConnected && focusFallback.trigger.isConnected) {
+					focusFallback.trigger.focus();
+				}
+			});
+		}
+
 		return luDialogRef;
+	}
+
+	/** The focused element, when it is inside a popover, and the trigger of that popover */
+	#popoverTriggerOfFocusedElement(): { focusedElement: Element; trigger: HTMLElement } | null {
+		const focusedElement = this.#document.activeElement;
+		// Matched through the DOM rather than an import, to keep the popover out of the dialog bundle
+		const popoverId = focusedElement?.closest('lu-popover-content')?.id;
+		const trigger = popoverId ? this.#document.querySelector<HTMLElement>(`[aria-controls="${popoverId}"]`) : null;
+		return focusedElement && trigger ? { focusedElement, trigger } : null;
 	}
 }
