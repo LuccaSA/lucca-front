@@ -632,6 +632,28 @@ describe(PopoverDirective.name, () => {
 			expect(directive.opened()).toBe(false);
 		}));
 
+		it('should not open on click', fakeAsync(() => {
+			// Arrange
+			setup({ trigger: 'hover+focus' });
+			// Act: Enter and Space on a button fire a click as well
+			triggerElement.click();
+			tick(1000);
+			// Assert
+			expect(directive.opened()).toBe(false);
+		}));
+
+		it('should not close on click when opened on focus', fakeAsync(() => {
+			// Arrange
+			setup({ trigger: 'hover+focus' });
+			triggerElement.dispatchEvent(new FocusEvent('focus'));
+			tick(300);
+			// Act
+			triggerElement.click();
+			tick(1000);
+			// Assert
+			expect(directive.opened()).toBe(true);
+		}));
+
 		it('should not close on Shift+Tab with the click trigger', () => {
 			// Arrange
 			setup();
