@@ -256,6 +256,17 @@ describe(PopoverDirective.name, () => {
 			expect(host.closedCount).toBe(1);
 		});
 
+		it('should leave the focus where it is when it has left the popover before closing', () => {
+			// Arrange — e.g. a dialog opened from the popover took the focus
+			host.externalRef().nativeElement.focus();
+			// Act
+			directive.close();
+			fixture.detectChanges();
+			// Assert
+			expect(directive.opened()).toBe(false);
+			expect(document.activeElement).toBe(host.externalRef().nativeElement);
+		});
+
 		it('should close on Escape', () => {
 			// Act — CDK's keyboard dispatcher, which routes Escape to the topmost overlay, listens on `body`
 			document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
