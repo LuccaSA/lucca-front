@@ -137,6 +137,75 @@ describe(LuDialogService.name, () => {
 		});
 	});
 
+	describe('modal', () => {
+		let page: HTMLElement;
+
+		/** The Tab stops the focus trap puts around the dialog */
+		function focusTrapAnchors(): HTMLElement[] {
+			return [...overlay().querySelectorAll<HTMLElement>('.cdk-focus-trap-anchor')];
+		}
+
+		beforeEach(() => {
+			// The page content next to the overlay container
+			page = document.createElement('main');
+			document.body.append(page);
+		});
+
+		afterEach(() => page.remove());
+
+		it('should hide the rest of the page from assistive technologies by default', () => {
+			// Act
+			open();
+			TestBed.tick();
+
+			// Assert
+			expect(page.getAttribute('aria-hidden')).toBe('true');
+		});
+
+		it('should trap the focus by default', () => {
+			// Act
+			open();
+
+			// Assert
+			expect(focusTrapAnchors().length).toBeGreaterThan(0);
+			expect(focusTrapAnchors().every((anchor) => anchor.getAttribute('tabindex') === '0')).toBe(true);
+		});
+
+		it('should leave the rest of the page to assistive technologies when modal is false', () => {
+			// Act
+			open({ modal: false });
+			TestBed.tick();
+
+			// Assert
+			expect(page.hasAttribute('aria-hidden')).toBe(false);
+		});
+
+		it('should let the focus leave the dialog when modal is false', () => {
+			// Act
+			open({ modal: false });
+
+			// Assert
+			expect(focusTrapAnchors().some((anchor) => anchor.hasAttribute('tabindex'))).toBe(false);
+		});
+
+		it('should keep the class the dialog layout relies on when modal is false', () => {
+			// Act
+			open({ modal: false });
+
+			// Assert
+			expect(dialogElement()?.classList).toContain('cdk-dialog-container');
+		});
+
+		it('should still focus the dialog content when modal is false', () => {
+			// Act
+			open({ modal: false });
+			TestBed.tick();
+
+			// Assert
+			expect(dialogElement()?.contains(document.activeElement)).toBe(true);
+		});
+	});
+
 	describe('resize()', () => {
 		it('should swap the size class of the panel', () => {
 			// Arrange

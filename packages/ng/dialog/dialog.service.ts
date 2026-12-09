@@ -5,6 +5,7 @@ import { merge, take } from 'rxjs';
 import { filter, switchMap, takeUntil } from 'rxjs/operators';
 import { LuDialogConfig, LuDialogData, LuDialogRef, LuDialogResult } from './model';
 import { DISMISSED_VALUE } from './model/dialog-ref';
+import { NonModalDialogContainerComponent } from './non-modal-dialog-container.component';
 
 @Injectable()
 export class LuDialogService {
@@ -44,6 +45,8 @@ export class LuDialogService {
 		const cdkRef = this.#cdkDialog.open(config.content, {
 			ariaModal: config.modal ?? true,
 			hasBackdrop: config.modal ?? true,
+			// Without a backdrop, the page stays usable: Tab and assistive technologies have to reach it too
+			...(config.modal === false ? { container: NonModalDialogContainerComponent } : {}),
 			data: 'data' in config ? config.data : null,
 			disableClose: true,
 			closeOnDestroy: true,
