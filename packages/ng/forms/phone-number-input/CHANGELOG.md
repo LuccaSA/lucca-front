@@ -2,7 +2,7 @@
 
 #### Added
 
-- `validPhoneNumber`: new signal forms validator. It reports a `phoneNumber` error when the value is not a valid phone number, with the reason (`TOO_SHORT`, `INVALID`…) as its message.
+- `validPhoneNumber`: new signal forms validator. It reports a `phoneNumber` error when the value is not a valid phone number, typed as `PhoneNumberValidationError`: its `reason` property (`TOO_SHORT`, `INVALID`…) says why.
 
 ### 22.0.4
 

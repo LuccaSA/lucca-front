@@ -2,14 +2,14 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
 import { CountryCode } from 'libphonenumber-js';
-import { validPhoneNumber } from './validators';
+import { PhoneNumberValidationError, validPhoneNumber } from './validators';
 
 describe('validPhoneNumber', () => {
 	function errors(value: string | null, countryCode?: CountryCode) {
 		const field = TestBed.runInInjectionContext(() => form(signal(value), (path) => validPhoneNumber(path, countryCode)));
 		return field()
 			.errors()
-			.map(({ kind, message }) => ({ kind, message }));
+			.map((error) => ({ kind: error.kind, reason: (error as Partial<PhoneNumberValidationError>).reason, message: error.message }));
 	}
 
 	it('should be valid when there is no value', () => {
@@ -41,7 +41,7 @@ describe('validPhoneNumber', () => {
 		const result = errors('+336');
 
 		// Assert
-		expect(result).toEqual([{ kind: 'phoneNumber', message: 'TOO_SHORT' }]);
+		expect(result).toEqual([{ kind: 'phoneNumber', reason: 'TOO_SHORT', message: undefined }]);
 	});
 
 	it('should report phoneNumber as INVALID when the length is right but the number does not exist', () => {
@@ -49,6 +49,6 @@ describe('validPhoneNumber', () => {
 		const result = errors('+33012345678');
 
 		// Assert
-		expect(result).toEqual([{ kind: 'phoneNumber', message: 'INVALID' }]);
+		expect(result).toEqual([{ kind: 'phoneNumber', reason: 'INVALID', message: undefined }]);
 	});
 });
