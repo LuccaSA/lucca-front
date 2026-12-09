@@ -47,6 +47,6 @@ Status: accepted
 **Decision** — The router drives opening and closing the dialog:
 
 - The dialog route is a child route of the page. How the dialog displays (mode, size) is defined in the route, not in the URL.
-- Closing the dialog navigates to the parent route, keeping the query params. The CDK does not close a routed dialog on navigation: only deactivating its route closes it.
-- The router exit guards apply to every exit: navigation, close button, Escape, backdrop.
+- By default, closing the dialog navigates to the parent route, keeping the query params. The CDK does not close a routed dialog on navigation: only deactivating its route closes it.
+- The router exit guards apply to every exit without a result: navigation, close button, Escape, backdrop. Closing with a result, like a submission, does not trigger them.
 - Optionally, a change of route params closes the dialog and reopens it with the new params. A navigation between child routes inside the dialog does not reopen it.
