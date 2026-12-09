@@ -56,6 +56,6 @@
 	@if (value()) {
 		<a class="presentation-definition-link" href="tel:{{ value() }}">{{ value() }}</a>
 	} @else {
-		<span aria-hidden="true" data-content-before="–"></span>
+		<lu-presentation-no-value />
 	}
 </ng-container>

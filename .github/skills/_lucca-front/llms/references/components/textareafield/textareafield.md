@@ -26,7 +26,7 @@ import { TextareaInputComponent } from '@lucca-front/ng/forms';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive le champ. |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `placeholder` | `placeholder` | `string` | `''` | — | — | Applique un placeholder au champ. |
 | `rows` | `rows` | `number` | `3` | — | `luNumberAttribute` | — |
 | `autoResize` | `autoResize` | `boolean` | `false` | — | `luBooleanAttribute` | — |

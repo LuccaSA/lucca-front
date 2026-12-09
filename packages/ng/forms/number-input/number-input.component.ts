@@ -3,14 +3,14 @@ import { ChangeDetectionStrategy, Component, computed, ElementRef, input, model,
 import { FormValueControl } from '@angular/forms/signals';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { intlInputOptions, luBooleanAttribute, luNullableNumberAttribute, luNumberAttribute, luOptionalNumberAttribute } from '@lucca-front/ng/core';
-import { FormFieldWidth, InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { FormFieldWidth, InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { FormFieldIdDirective } from '../form-field-id.directive';
 import { TextInputAddon } from '../text-input/text-input-addon';
 import { LU_NUMBERFIELD_TRANSLATIONS } from './number-input.translate';
 
 @Component({
 	selector: 'lu-number-input',
-	imports: [InputDirective, FormFieldIdDirective, NgTemplateOutlet, ClearComponent, ɵPresentationDisplayDefaultDirective],
+	imports: [InputDirective, FormFieldIdDirective, NgTemplateOutlet, ClearComponent, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent],
 	templateUrl: './number-input.component.html',
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,

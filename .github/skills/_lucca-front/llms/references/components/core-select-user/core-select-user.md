@@ -26,7 +26,7 @@ import { LuCoreSelectUsersDirective, LuCoreSelectUserOptionDirective } from '@lu
 | `uniqueOperationIds` | `uniqueOperationIds` | `readonly number[] \| null` | `null` | — | — | — |
 | `appInstanceId` | `appInstanceId` | `unknown` | `null` | — | `luNullableNumberAttribute` | ⚠️ **Déprécié** : use `uniqueOperationIds` instead  |
 | `enableFormerEmployees` | `enableFormerEmployees` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `displayMeOption` | `displayMeOption` | `boolean` | `true` | — | `luBooleanAttribute` | — |
+| `displayMeOption` | `displayMeOption` | `boolean, boolean \| `${boolean}` \| ''` | `true` | — | `luBooleanAttribute` | — |
 | `searchDelimiter` | `searchDelimiter` | `string` | `' '` | — | — | — |
 
 #### Models (two-way binding)

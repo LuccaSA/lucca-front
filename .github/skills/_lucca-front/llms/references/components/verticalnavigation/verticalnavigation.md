@@ -30,7 +30,7 @@ import { VerticalNavigationLinkComponent, VerticalNavigationComponent, VerticalN
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `icon` | `icon` | `LuccaIcon \| null` | `null` | — | — | Ajoute une icône au groupe. |
+| `icon` | `icon` | `LuccaIcon \| null` | `null` | — | — | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive les liens (`luVerticalNavigationLink`) et le groupe (`lu-vertical-navigation-group`). |
 
 ### VerticalNavigationComponent (component)
@@ -42,8 +42,8 @@ import { VerticalNavigationLinkComponent, VerticalNavigationComponent, VerticalN
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `heading` | `heading` | `PortalContent \| null` | `null` | — | — | Titre de la section. [PortalContent] |
-| `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
-| `level` | `level` | `number` | `3` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead Niveau sémantique (`aria-level`) du titre de la section. |
+| `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | Niveau sémantique (`aria-level`) du titre de la section. |
+| `level` | `level` | `number` | `3` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead [Deprecated] Remplacé par headingLevel. |
 
 ### VerticalNavigationGroupComponent (component)
 
@@ -71,8 +71,8 @@ import { VerticalNavigationLinkComponent, VerticalNavigationComponent, VerticalN
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `label` | `label` | `string \| null` | `null` | — | — | Modifie le texte du groupe. [PortalContent] |
-| `icon` | `icon` | `LuccaIcon \| null` | `null` | — | — | Ajoute une icône au groupe. |
+| `label` | `label` | `string \| null` | `null` | — | — | — |
+| `icon` | `icon` | `LuccaIcon \| null` | `null` | — | — | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive les liens (`luVerticalNavigationLink`) et le groupe (`lu-vertical-navigation-group`). |
 
 #### Models (two-way binding)

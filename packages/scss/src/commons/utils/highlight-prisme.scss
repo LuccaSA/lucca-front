@@ -106,7 +106,6 @@
 	.highlightData,
 	.mobileHeader,
 	.pageHeader,
-	.resourceCard,
 	.appLayout,
 	.mainLayout,
 
@@ -171,6 +170,7 @@
 	lu-text-flow,
 	lu-mobile-push,
 	lu-data-presentation,
+	lu-no-value,
 	lu-highlight-text,
 
 	// Lists
@@ -249,7 +249,6 @@
 	lu-highlight-section,
 	lu-mobile-header,
 	lu-page-header,
-	lu-resource-card,
 	lu-app-layout,
 	lu-main-layout,
 
@@ -265,6 +264,8 @@
 	lu-skeleton-field,
 	lu-skeleton-header,
 	lu-skeleton-index-table,
+	lu-skeleton-shape,
+	lu-skeleton-text,
 	lu-skeleton-data-table,
 
 	// Misc & oldies
@@ -307,6 +308,8 @@
 	.filterBarDeprecated,
 	.highlightSection,
 	.card,
+	.resourceCard,
+	lu-resource-card,
 	lu-skeleton-table {
 		outline: 2px solid red;
 		outline-offset: 3px;

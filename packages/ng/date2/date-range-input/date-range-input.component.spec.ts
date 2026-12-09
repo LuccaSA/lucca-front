@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
 import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
@@ -87,6 +87,15 @@ const defaultRange: DateRange = { start: new Date(2025, 0, 1), end: new Date(202
 class DefaultValueFilterPillHostComponent {
 	readonly defaultValue = { ...defaultRange };
 	readonly formControl = new FormControl<DateRange | null>({ ...defaultRange });
+}
+
+@Component({
+	template: `<form [formGroup]="form"><lu-date-range-input formControlName="range" /></form>`,
+	imports: [ReactiveFormsModule, DateRangeInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class FormGroupHostComponent {
+	form = new FormGroup({ range: new FormControl<DateRange | null>(null) });
 }
 
 describe('DateRangeInputComponent', () => {
@@ -767,6 +776,28 @@ describe('DateRangeInputComponent', () => {
 
 			expect(fixture.componentInstance.formControl.value).toEqual(defaultRange);
 			expect(pillButton.classList).toContain('is-default');
+		});
+	});
+
+	describe('inside a form group', () => {
+		afterEach(() => {
+			vi.restoreAllMocks();
+		});
+
+		it('should not warn about its inner inputs registering with the parent form', () => {
+			// Arrange
+			const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+			TestBed.configureTestingModule({
+				imports: [FormGroupHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+
+			// Act
+			const fixture = TestBed.createComponent(FormGroupHostComponent);
+			fixture.detectChanges();
+
+			// Assert
+			expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('NG01354'));
 		});
 	});
 });

@@ -22,6 +22,6 @@
 	@if (value()) {
 		<lu-read-more plainText [innerContent]="value()" />
 	} @else {
-		<span aria-hidden="true" data-content-before="–"></span>
+		<lu-presentation-no-value />
 	}
 </ng-container>

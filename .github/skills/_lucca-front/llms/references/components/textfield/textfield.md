@@ -31,7 +31,7 @@ import { TextInputComponent } from '@lucca-front/ng/forms';
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `required` | `required` | `boolean` | `false` | — | `luBooleanAttribute` | Marque le champ comme obligatoire. |
+| `required` | `required` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `mask` | `mask` | `string \| null` | `null` | — | — | — |
 | `placeholder` | `placeholder` | `string` | `''` | — | — | — |
 | `autocomplete` | `autocomplete` | `AutoFill` | `'off'` | — | — | — |

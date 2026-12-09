@@ -41,13 +41,13 @@ import { FormFieldComponent, InputDirective, PresentationDisplayDirective } from
 | `iconAItooltip` | `iconAItooltip` | `string \| null` | `null` | — | — | — |
 | `iconAIalt` | `iconAIalt` | `string \| null` | `null` | — | — | — |
 | `width` | `width` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
-| `invalid` | `invalid` | `unknown` | `null` | — | `luNullableBooleanAttribute` | — |
+| `invalid` | `invalid` | `unknown` | `null` | — | `luNullableBooleanAttribute` | Applique l’état invalide au champ. |
 | `inlineMessage` | `inlineMessage` | `PortalContent \| null` | `null` | — | — | Texte indicatif sous le champ. Contenu riche : directive luFormFieldInlineMessage (l’input prévaut). |
 | `errorInlineMessage` | `errorInlineMessage` | `PortalContent \| null` | `null` | — | — | Texte d’erreur sous le champ invalide. Contenu riche : directive luFormFieldErrorInlineMessage (l’input prévaut). |
 | `inlineMessageState` | `inlineMessageState` | `InlineMessageState \| null` | `null` | — | — | Modifie l’état de l’inline message. |
 | `size` | `size` | `FormFieldSize \| null` | `null` | — | — | — |
 | `extraDescribedBy` | `extraDescribedBy` | `string` | `''` | — | — | — |
-| `counter` | `counter` | `number` | `0` | — | `luNumberAttribute` | — |
+| `counter` | `counter` | `number` | `0` | — | `luNumberAttribute` | Nombre de caractères maximum autorisés pour un champ de type texte. A seulement un impact sur l’interface et doit être c… |
 | `presentation` | `presentation` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 #### Models (two-way binding)

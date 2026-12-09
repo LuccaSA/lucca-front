@@ -1,3 +1,12 @@
+### 22.1.3
+
+#### Fixed
+
+- Option groups are named after their title again, instead of their whole content.
+- The "select all" group action is left out of the group label and announced as an option of its own.
+- Screen readers announce the "select all" header when it is the active option.
+- The value id no longer shares its prefix with `lu-simple-select`.
+
 ### 22.1.2
 
 #### Fixed

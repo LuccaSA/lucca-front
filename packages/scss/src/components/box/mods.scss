@@ -47,6 +47,7 @@
 		border-color: transparent;
 		border-style: solid;
 		border-width: var(--components-box-toggle-arrow-size);
+		// stylelint-disable-next-line declaration-property-value-disallowed-list -- Deprecated. Kept for consumer overrides.
 		border-block-end-color: var(--components-box-background, var(--components-box-backgroundColor));
 		border-block-start: 0;
 		block-size: 0;

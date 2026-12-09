@@ -3,9 +3,11 @@ import { ChangeDetectionStrategy, Component, computed, ElementRef, input, model,
 import { FormsModule } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { LuccaIcon } from '@lucca-front/icons';
+import { ButtonComponent } from '@lucca-front/ng/button';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { intlInputOptions, isNotNil, luBooleanAttribute, luNullableNumberAttribute, luNumberAttribute, PortalDirective } from '@lucca-front/ng/core';
-import { FormFieldWidth, InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { FormFieldWidth, InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
+import { IconComponent } from '@lucca-front/ng/icon';
 import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { FormFieldIdDirective } from '../form-field-id.directive';
 import { TextInputAddon } from './text-input-addon';
@@ -15,7 +17,19 @@ type TextFieldType = 'text' | 'email' | 'password' | 'url';
 
 @Component({
 	selector: 'lu-text-input',
-	imports: [InputDirective, FormsModule, FormFieldIdDirective, NgTemplateOutlet, NgxMaskDirective, ClearComponent, ɵPresentationDisplayDefaultDirective, PortalDirective],
+	imports: [
+		InputDirective,
+		ButtonComponent,
+		IconComponent,
+		FormsModule,
+		FormFieldIdDirective,
+		NgTemplateOutlet,
+		NgxMaskDirective,
+		ClearComponent,
+		ɵPresentationNoValueComponent,
+		ɵPresentationDisplayDefaultDirective,
+		PortalDirective,
+	],
 	templateUrl: './text-input.component.html',
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,

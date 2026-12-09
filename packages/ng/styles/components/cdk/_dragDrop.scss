@@ -73,6 +73,7 @@
 	rotate: 1deg;
 	cursor: grabbing;
 
+	// stylelint-disable-next-line selector-disallowed-list -- .resourceCard is deprecated.
 	&.resourceCard {
 		--components-resourceCard-before-backgroundColor: transparent;
 	}

@@ -158,7 +158,8 @@ $palettesStates: 'critical', 'criticalContrasted', 'error', 'warning', 'success'
 $palettesDefault: 'brand', 'brandContrasted', 'neutral', 'navigation', 'orchid';
 $palettesProduct: 'product';
 $palettesOtherProduct: () !default;
-$palettesDecorative: 'kiwi', 'cucumber', 'mint', 'lagoon', 'blueberry', 'lavender', 'dragonfruit', 'raspberry', 'watermelon', 'coral', 'cacao', 'pumpkin' !default;
+$palettesDecorativeOptional: 'kiwi', 'cucumber', 'mint', 'lagoon', 'blueberry', 'lavender', 'dragonfruit', 'raspberry', 'watermelon', 'coral', 'cacao', 'pumpkin';
+$palettesDecorative: $palettesDecorativeOptional !default;
 $palettesDecorativeMandatory: 'pineapple', 'lime', 'grape', 'glacier';
 
 // Decorative palettes with a contrasted variant: the variant is loaded only with its palette

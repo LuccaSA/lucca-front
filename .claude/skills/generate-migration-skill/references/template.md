@@ -1,8 +1,8 @@
 # Gabarit d'un skill `lucca-front-migrate-X-Y`
 
-Copier ce gabarit dans `.claude/skills/lucca-front-migrate-X-Y/SKILL.md`, remplacer les `<…>`, puis écrire une section par étape avec l'une des deux formes plus bas. Les parties communes (cycle d'une étape, Démarrage, Validation, Rapport, Installation) se recopient telles quelles : ce sont les règles validées avec les équipes. Les adapter seulement si l'auteur le demande.
+Copier ce gabarit dans `.github/skills/lucca-front-migrate-X-Y/SKILL.md`, remplacer les `<…>`, puis écrire une section par étape avec l'une des deux formes plus bas. Les parties communes (cycle d'une étape, Démarrage, Validation, Rapport, Installation) se recopient telles quelles : ce sont les règles validées avec les équipes. Les adapter seulement si l'auteur le demande.
 
-Référence complète : `.claude/skills/lucca-front-migrate-22-2/SKILL.md`.
+Référence complète : `.github/skills/lucca-front-migrate-22-2/SKILL.md`.
 
 ---
 
@@ -73,7 +73,7 @@ Utiliser `TodoWrite` pour suivre les étapes : chaque étape devient une tâche,
 
 ## Installation dans un projet consommateur
 
-<Recopier tel quel, en remplaçant le nom du skill.>
+<Recopier tel quel, en remplaçant le nom du skill. Le chemin se recopie sans tag : `publish-skill.mjs` l'épingle (Étape 4 de generate-migration-skill).>
 ```
 
 ---

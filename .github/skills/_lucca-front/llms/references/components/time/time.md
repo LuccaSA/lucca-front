@@ -38,7 +38,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ. |
+| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ (appliquée à `lu-form-field` et à `lu-time-range-picker`). |
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `max` | `max` | ``${string}P${string}`` | — | — | — | — |
 | `unit` | `unit` | `'hoursMinutes' \| 'days'` | `'hoursMinutes'` | — | — | — |
@@ -69,7 +69,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ. |
+| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ (appliquée à `lu-form-field` et à `lu-time-range-picker`). |
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `max` | `max` | `ISO8601Time \| undefined` | `MAX_TIME` | — | — | — |
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les boutons d’incrémentation. |
@@ -104,7 +104,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les boutons d’incrémentation. |
 | `forceMeridiemDisplay` | `forceMeridiemDisplay` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ. |
+| `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ (appliquée à `lu-form-field` et à `lu-time-range-picker`). |
 | `max` | `max` | `ISO8601Time \| undefined` | `MAX_TIME` | — | — | — |
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
 

@@ -27,7 +27,7 @@ import { RadioGroupInputComponent, RadioComponent } from '@lucca-front/ng/forms'
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive l’option. |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `name` | `name` | `string` | ``radio-group-${nextId++}`` | — | — | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille des boutons radio. |
 | `framed` | `framed` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche chaque option dans un cadre (input framed). |

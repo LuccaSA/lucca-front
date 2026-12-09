@@ -1,12 +1,12 @@
 import { afterRenderEffect, ChangeDetectionStrategy, Component, ElementRef, input, model, output, viewChild, ViewEncapsulation } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { luBooleanAttribute, luNumberAttribute } from '@lucca-front/ng/core';
-import { InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { ReadMoreComponent } from '@lucca-front/ng/read-more';
 
 @Component({
 	selector: 'lu-textarea-input',
-	imports: [InputDirective, ReadMoreComponent, ɵPresentationDisplayDefaultDirective],
+	imports: [InputDirective, ReadMoreComponent, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent],
 	templateUrl: './textarea-input.component.html',
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,

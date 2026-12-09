@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector } from '@angular/core';
 import { outputToObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ɵCoreSelectPanelElement, ɵscrollIntoViewOnceReady } from '@lucca-front/ng/core-select';
+import { SELECT_ID, ɵCoreSelectPanelElement, ɵscrollIntoViewOnceReady } from '@lucca-front/ng/core-select';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 import { MULTI_SELECT_WITH_SELECT_ALL_CONTEXT } from './select-all.models';
@@ -12,7 +12,7 @@ import { MULTI_SELECT_WITH_SELECT_ALL_CONTEXT } from './select-all.models';
 	hostDirectives: [ɵCoreSelectPanelElement],
 	styleUrl: './multi-select-all-header.component.scss',
 	template: `
-		<div class="multiSelectAllDisplayer" role="option">
+		<div class="multiSelectAllDisplayer" role="option" [id]="id">
 			<lu-form-field [label]="intl().selectAll">
 				<lu-checkbox-input class="multiSelectAllDisplayer-checkbox" [checked]="isSelected()" (checkedChange)="selectAllContext.setSelectAll($event)" [mixed]="mixed()" />
 			</lu-form-field>
@@ -27,9 +27,10 @@ export class LuMultiSelectAllHeaderComponent {
 	readonly #selectableItem = inject(ɵCoreSelectPanelElement);
 	readonly #elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 	readonly #injector = inject(Injector);
+	readonly id = `lu-select-${inject(SELECT_ID)}-select-all`;
 
 	constructor() {
-		this.#selectableItem.id.set(`multi-select-select-all`);
+		this.#selectableItem.id.set(this.id);
 		effect((onCleanup) => {
 			if (this.#selectableItem.isHighlighted()) {
 				// Wait for the panel layout to settle (opening animation) before scrolling,

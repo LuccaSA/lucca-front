@@ -1131,7 +1131,7 @@ export default [
 		name: 'Highlight section',
 		objectPattern: /\.highlightSection(-(content-illustration|content-slot|bubbleStart|bubbleEnd|content))?(?![\w-])/,
 		versionDeprecated: '22.1.1',
-		actions: `Le composant Highlight section (\`.highlightSection\` et \`<lu-highlight-section>\`) sera remplacé en 22.2 par une évolution du composant Box.`,
+		actions: `Remplacer par le composant Box (\`<lu-box>\`, classe \`.box\`) avec un thème \`fancyWhite\`, \`fancyLight\` ou \`fancyDark\`, qui affichent bulle et illustration.`,
 	},
 	{
 		// SEE https://regex101.com/r/UwHko8.
@@ -1141,6 +1141,12 @@ export default [
 		objectPattern: /\.priorityLevels(-icon)?(?![\w-])/,
 		versionDeleted: '22.1.1',
 		actions: `Remplacer par \`.priorityLevel\` et \`.priorityLevel-icon\`.`,
+	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5770.
+		name: 'Software icon wrapper item',
+		versionDeprecated: '22.1.3',
+		actions: `Remplacer la directive \`*SoftwareIconWrapperItem\` par \`*luSoftwareIconWrapperItem\`, la classe \`SoftwareIconWrapperItemDirective\` reste la même.`,
 	},
 	{
 		// Mass selection row of the index table, removed without replacement
@@ -1172,6 +1178,64 @@ export default [
 			* \`.formerEmployeeDisplayer\`, \`.archivedLegalUnitsDisplayer\` => option à case à cocher \`<lu-listbox-option checkbox>\` (\`.listboxOption.mod-checkbox\`)
 			* \`.lu-picker-content-option-group\` : sans remplacement, utiliser les groupes de \`lu-simple-select\` / \`lu-multi-select\`
 		`,
+	},
+	{
+		// Classes set by the deprecated inputs of lu-box:
+		// .box with .mod-toggle or .mod-withArrow, within one compound selector.
+		// .box-close, the close button of a killable box.
+		// SEE https://github.com/LuccaSA/lucca-front/blob/29f3bc4998f13a25560a3923c8cc0f31c70b88d1/packages/scss/src/components/box/index.scss#L34.
+		// SEE https://github.com/LuccaSA/lucca-front/blob/29f3bc4998f13a25560a3923c8cc0f31c70b88d1/packages/scss/src/components/box/component.scss#L64.
+		// SEE https://github.com/LuccaSA/lucca-front/blob/29f3bc4998f13a25560a3923c8cc0f31c70b88d1/packages/ng/box/box.component.ts#L76.
+		objectPattern: [/(?=[^\s>+~]*\.box(?![\w-]))(?=[^\s>+~]*\.(mod-toggle|mod-withArrow)(?![\w-]))[^\s>+~]*/, /\.box-close(?![\w-])/],
+		versionDeprecated: '22.2.0',
+		actions: `
+			* input \`neutral\` => \`theme="neutral"\`
+			* sans remplacement, la box n’est plus interactive :
+				* \`.box.mod-toggle\` et input \`toggle\`
+				* \`.box-close\` et input \`killable\`
+				* output \`killed\`
+			* sans remplacement, la box ne pointe plus vers un autre élément :
+				* \`.box.mod-withArrow\` et input \`withArrow\`
+		`,
+	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5631.
+		name: 'Callout',
+		versionDeprecated: '22.2.0',
+		actions: `
+			* input \`hx\` => \`headingLevel\`
+			* type \`CalloutHx\` => \`CalloutHeadingLevel\`
+			* constante \`CALLOUT_HX\` => \`CALLOUT_HEADING_LEVEL\`
+		`,
+	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5631.
+		name: 'Empty state page',
+		versionDeprecated: '22.2.0',
+		actions: `
+			* input \`hx\` => \`headingLevel\`
+			* input \`hxStyle\` => \`headingStyle\`
+			* type \`Hx\` => \`EmptyStateHeadingLevel\`
+			* type \`HxStyle\` => \`EmptyStateHeadingStyle\`
+			* constante \`EMPTY_STATE_HX\` => \`EMPTY_STATE_HEADING_LEVEL\`
+			* constante \`EMPTY_STATE_HX_STYLE\` => \`EMPTY_STATE_HEADING_STYLE\`
+		`,
+	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5631.
+		name: 'Empty state section',
+		versionDeprecated: '22.2.0',
+		actions: `
+			* input \`hx\` => \`headingLevel\`
+			* type \`Hx\` => \`EmptyStateHeadingLevel\`
+			* constante \`EMPTY_STATE_HX\` => \`EMPTY_STATE_HEADING_LEVEL\`
+		`,
+	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5631.
+		name: 'Vertical navigation',
+		versionDeprecated: '22.2.0',
+		actions: `Remplacer l’input \`level\` par \`headingLevel\`.`,
 	},
 
 	// Deprecated components, including their children (`.textfield-input`…)
@@ -1357,6 +1421,17 @@ export default [
 		objectPattern: /\.card(-(footer-right|action|content|footer|title))?(?![\w-])/,
 		versionDeprecated: '22.2.0',
 		actions: `Remplacer par le composant Card (\`<lu-card>\`, classe \`.card2\`) ; plusieurs cartes vont dans un \`<lu-card-wrapper>\` (\`.card2Wrapper\`).`,
+	},
+	{
+		// Resource card component, its wrapper and its layout children
+		name: 'Resource card',
+		objectPattern:
+			/\.resourceCard(Wrapper|-layout(-(header-title-action|before-illustration|before-button-icon|before-button|header-infos|header-title|content|header|before|after))?)?(?![\w-])/,
+		versionDeprecated: '22.2.0',
+		actions: `Remplacer par le composant [Card](https://prisme.lucca.io/94310e217/p/22dd79) (\`<lu-card>\`, classe \`.card2\`) ; plusieurs cartes vont dans un \`<lu-card-wrapper>\` (\`.card2Wrapper\`), \`luResourceCardAction\` devient \`luCardAction\`. Le glisser-déposer (\`draggable\`) n'a pas encore d'équivalent : il arrivera bientôt dans Card avec le composant Reorder.`,
+		urls: {
+			prisme: 'https://prisme.lucca.io/94310e217/p/44a682',
+		},
 	},
 
 	// Catch-all, keep last
