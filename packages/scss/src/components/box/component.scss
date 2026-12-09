@@ -4,19 +4,23 @@
 @mixin component($atRoot: namespace.$defaultAtRoot) {
 	border-radius: var(--components-box-borderRadius);
 	padding: var(--components-box-padding);
+	// stylelint-disable-next-line declaration-property-value-disallowed-list -- Deprecated. Kept for consumer overrides.
 	background-color: var(--components-box-background, var(--components-box-backgroundColor));
 	display: var(--components-box-display);
-	flex-direction: var(--components-box-flexDirection);
-	gap: var(--components-box-gap);
 	position: relative;
 
 	@if config.$deprecatedCardBoxMargin {
 		margin: var(--components-box-margin);
 	}
 
-	// Raw HTML boxes without slot keep their block layout
-	&:has(.box-slot) {
+	// Only boxes with a header or ornaments get the flex layout: the others keep the block layout,
+	// so app layouts set on the box (display: flex alone, gap…) apply to their content.
+	// `>` keeps a box without slot block even when a nested box has one.
+	&:has(> .box-slot) {
 		--components-box-display: flex;
+
+		flex-direction: column;
+		gap: var(--pr-t-spacings-100);
 	}
 
 	@at-root ($atRoot) {
@@ -61,6 +65,7 @@
 			}
 		}
 
+		// stylelint-disable-next-line selector-disallowed-list -- Deprecated.
 		.box-close {
 			position: absolute;
 			font-size: var(--pr-t-font-body-M-fontSize);

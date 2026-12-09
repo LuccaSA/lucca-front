@@ -37,7 +37,7 @@
     "./core-select/establishment": "./core-select/establishment/public-api.ts",
     "./core-select/job-qualification": "./core-select/job-qualification/public-api.ts",
     "./core-select/legal-entity-establishment": "./core-select/legal-entity-establishment/public-api.ts",
-    "./core-select/legal-units": "./core-select/legal-units/public-api.ts",
+    "./core-select/legal-entities": "./core-select/legal-entities/public-api.ts",
     "./core-select/occupation-category": "./core-select/occupation-category/public-api.ts",
     "./core-select/user": "./core-select/user/public-api.ts",
     "./data-table": "./data-table/public-api.ts",

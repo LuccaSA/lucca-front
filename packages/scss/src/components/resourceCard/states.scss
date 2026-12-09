@@ -1,6 +1,8 @@
 @use '@lucca-front/scss/src/components/button/exports' as button;
 @use '@lucca-front/scss/src/commons/utils/a11y';
 
+// stylelint-disable selector-disallowed-list -- Selectors are all deprecated.
+
 @mixin hover {
 	--components-resourceCard-before-inset: -4px;
 	--components-resourceCard-before-boxShadow: var(--pr-t-elevation-shadow-overlay);

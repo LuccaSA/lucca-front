@@ -1,6 +1,6 @@
 import { ILuApiItem } from '@lucca-front/ng/api';
 
-export interface LuCoreSelectLegalUnit extends ILuApiItem {
+export interface LuCoreSelectLegalEntity extends ILuApiItem {
 	code: string | null;
 	legalIdentificationNumber: string | null;
 	activityCode: string | null;

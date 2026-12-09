@@ -11,7 +11,7 @@
   - Services
 - core-select/legal-entity-establishment (`@lucca-front/ng/core-select/legal-entity-establishment`)
   - Injection tokens
-- core-select/legal-units (`@lucca-front/ng/core-select/legal-units`)
+- core-select/legal-entities (`@lucca-front/ng/core-select/legal-entities`)
   - Injection tokens
 - department (`@lucca-front/ng/department`)
   - Services
@@ -99,7 +99,6 @@
 | Token | Type | Description |
 |-------|------|-------------|
 | `LU_NATIVE_DATE_ADAPTER_OPTIONS` | `ILuNativeDateAdapterOptions` | — |
-| `PORTAL_CONTEXT` | `unknown` | — |
 | `LOCALE_PLURAL_RULES` | `unknown` | — |
 
 ### Pipes
@@ -161,7 +160,7 @@ bind to a string with iso 26001 format YYYY-MM-DD
 
 | Token | Type | Description |
 |-------|------|-------------|
-| `ARCHIVED_LEGAL_UNITS_CONTEXT` | `ArchivedLegalUnitsContext` | — |
+| `ARCHIVED_LEGAL_ENTITIES_CONTEXT` | `ArchivedLegalEntitiesContext` | — |
 
 ## department (`@lucca-front/ng/department`)
 
