@@ -21,21 +21,25 @@ Directory of the names shared across components. Before naming a new input, chec
 | `dark`         | `boolean`                       | Applies a dark style for use on a gray background.                          | `inverted` (different meaning) |
 | `vertical`     | `boolean`                       | Displays the `<component>` vertically.                                      | `orientation`, `column`        |
 | `withEllipsis` | `boolean`                       | Truncates the text with an ellipsis and adds a tooltip when it is too long. | `ellipsis`, `truncate`         |
+| `divider`      | `boolean`                       | Displays a divider in the `<component>`.                                    | `separator`, `withDivider`     |
+| `shape`        | union (`'square'`, `'circle'`…) | Changes the shape of the `<component>`.                                     | `circle`, `rounded` (booleans) |
 
 ### Content
 
-| Input          | Type                        | Description                                                                                                                   | Avoid                                      |
-| -------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `label`        | `string` or `PortalContent` | Changes the text displayed by the `<component>`.                                                                              | `text`, `content`                          |
-| `heading`      | `string` or `PortalContent` | Changes the title displayed by the `<component>`.                                                                             | `title` (native attribute)                 |
-| `headingLevel` | number union (`1` … `6`)    | Aria level of the title, exposed as a heading. Defaults to `<n>`: set it when the title is not an `h<n>` in the page outline. | `hx`, `level`, `titleLevel`                |
-| `headingStyle` | number union (`1`, `2`…)    | Applies the visual style of an `h<n>` to the title, regardless of its `headingLevel`.                                         | `hxStyle`, `titleStyle`                    |
-| `hiddenLabel`  | `boolean`                   | Hides the label while keeping it in the DOM for screen readers.                                                               | `showLabel`, `hideLabel`, `labelHidden`    |
-| `icon`         | `LuccaIcon`                 | Adds an icon to the `<component>`.                                                                                            | `iconName`, `glyph`                        |
-| `numericBadge` | `number`                    | Displays a numeric badge after the label of the `<component>`, typically a counter.                                           | `count`, `counter` (field length), `badge` |
-| `alt`          | `string`                    | Information conveyed by the screen reader.                                                                                    | `ariaLabel`, `altText`                     |
-| `tooltip`      | `string` or `SafeHtml`      | Displays an icon (?) associated with a tooltip.                                                                               | `help`, `hint`                             |
-| `withTooltip`  | `boolean`                   | Displays the label in a tooltip on hover.                                                                                     | `tooltip` (holds the tooltip content)      |
+| Input          | Type                        | Description                                                                                                                   | Avoid                                          |
+| -------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `label`        | `string` or `PortalContent` | Changes the text displayed by the `<component>`.                                                                              | `text`, `content`                              |
+| `heading`      | `string` or `PortalContent` | Changes the title displayed by the `<component>`.                                                                             | `title` (native attribute)                     |
+| `headingLevel` | number union (`1` … `6`)    | Aria level of the title, exposed as a heading. Defaults to `<n>`: set it when the title is not an `h<n>` in the page outline. | `hx`, `level`, `titleLevel`                    |
+| `headingStyle` | number union (`1`, `2`…)    | Applies the visual style of an `h<n>` to the title, regardless of its `headingLevel`.                                         | `hxStyle`, `titleStyle`                        |
+| `textStyle`    | union (`'bodyM'`, `'h2'`…)  | Applies the typography of a body size or a heading to the `<component>`, like the `pr-u-body*` and `pr-u-h*` utilities.       | `size` + `headingStyle` together, `typography` |
+| `lines`        | `number`                    | Defines the number of lines displayed by the `<component>`.                                                                   | `count`                                        |
+| `hiddenLabel`  | `boolean`                   | Hides the label while keeping it in the DOM for screen readers.                                                               | `showLabel`, `hideLabel`, `labelHidden`        |
+| `icon`         | `LuccaIcon`                 | Adds an icon to the `<component>`.                                                                                            | `iconName`, `glyph`                            |
+| `numericBadge` | `number`                    | Displays a numeric badge after the label of the `<component>`, typically a counter.                                           | `count`, `counter` (field length), `badge`     |
+| `alt`          | `string`                    | Information conveyed by the screen reader.                                                                                    | `ariaLabel`, `altText`                         |
+| `tooltip`      | `string` or `SafeHtml`      | Displays an icon (?) associated with a tooltip.                                                                               | `help`, `hint`                                 |
+| `withTooltip`  | `boolean`                   | Displays the label in a tooltip on hover.                                                                                     | `tooltip` (holds the tooltip content)          |
 
 ### Behavior
 
@@ -68,6 +72,12 @@ Directory of the names shared across components. Before naming a new input, chec
 | `align`               | `'start'` \| `'center'` \| `'end'` | Horizontally aligns the content of the cells.                                                                                                                                                              | `textAlign`, `left`                      |
 | `selectable`          | `boolean`                          | Makes table rows selectable via checkboxes.                                                                                                                                                                | `checkable`                              |
 | `autoSelectAllOnPage` | `boolean`                          | Lets the table manage the "select all" checkbox of the head row for the rows of the page: `selected` and `mixed` of the head row are then ignored. Leave it unset when "select all" acts on several pages. | `autoSelectAll`, `selectAllPage` (scope) |
+
+### Loaders
+
+| Input   | Type                     | Description                                                                                                  | Avoid                                |
+| ------- | ------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| `width` | CSS length or `'random'` | Applies a width to the skeleton lines: any CSS length, or `'random'` for a random width between 33% and 66%. | `size` (reserved for size), `length` |
 
 ### Known deviations
 
