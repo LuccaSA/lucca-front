@@ -47,6 +47,17 @@ class GardenTriggerComponent {
 	readonly dialog = inject(LuDialogService);
 }
 
+/** Dialog content that opens its own dialogs, through a trigger rendered inside it */
+@Component({
+	selector: 'lu-garden-shed-dialog-test',
+	template: '<lu-garden-trigger-test />',
+	imports: [GardenTriggerComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class GardenShedDialogComponent {
+	readonly trigger = viewChild.required(GardenTriggerComponent);
+}
+
 type GardenDialogConfig = Omit<LuDialogConfig<GardenDialogComponent>, 'content'>;
 
 describe(LuDialogService.name, () => {
@@ -194,6 +205,22 @@ describe(LuDialogService.name, () => {
 
 			// Assert
 			expect(dialogElement()?.classList).toContain('cdk-dialog-container');
+		});
+
+		it('should still trap the focus of a dialog opened from a non-modal one', () => {
+			// Arrange
+			const shed = service.open({ content: GardenShedDialogComponent, modal: false });
+			TestBed.tick();
+
+			// Act
+			shed.instance!.trigger().dialog.open({ content: GardenDialogComponent });
+			TestBed.tick();
+
+			// Assert
+			const dialogs = overlay().querySelectorAll<HTMLElement>('[role="dialog"]');
+			const anchors = [...dialogs[1].parentElement!.querySelectorAll<HTMLElement>('.cdk-focus-trap-anchor')];
+			expect(anchors.length).toBeGreaterThan(0);
+			expect(anchors.every((anchor) => anchor.getAttribute('tabindex') === '0')).toBe(true);
 		});
 
 		it('should still focus the dialog content when modal is false', () => {
