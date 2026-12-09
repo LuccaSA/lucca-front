@@ -5,41 +5,43 @@ import { luBooleanAttribute, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { CORE_SELECT_API_TOTAL_COUNT_PROVIDER, CoreSelectApiTotalCountProvider, applySearchDelimiter } from '@lucca-front/ng/core-select';
 import { ALuCoreSelectApiDirective } from '@lucca-front/ng/core-select/api';
 import { Observable, debounceTime, map, of, switchMap } from 'rxjs';
-import { ARCHIVED_LEGAL_UNITS_CONTEXT, LuCoreSelectArchivedLegalUnitsComponent } from './archived-legal-units.component';
-import { LuCoreSelectLegalUnit } from './models';
+import { ARCHIVED_LEGAL_ENTITIES_CONTEXT, LuCoreSelectArchivedLegalEntitiesComponent } from './archived-legal-entities.component';
+import { LuCoreSelectLegalEntity } from './models';
 
 @Directive({
 	// The attribute is already prefixed with "lu-simple-select" / "lu-multi-select"
 	// eslint-disable-next-line @angular-eslint/directive-selector
-	selector: 'lu-simple-select[legalUnits],lu-multi-select[legalUnits]',
-	exportAs: 'luLegalUnits',
+	selector: 'lu-simple-select[legalEntities],lu-multi-select[legalEntities]',
+	exportAs: 'luLegalEntities',
 	providers: [
 		{
 			provide: CORE_SELECT_API_TOTAL_COUNT_PROVIDER,
-			useExisting: forwardRef(() => LuCoreSelectLegalUnitsDirective),
+			useExisting: forwardRef(() => LuCoreSelectLegalEntitiesDirective),
 		},
 		{
-			provide: ARCHIVED_LEGAL_UNITS_CONTEXT,
-			useExisting: forwardRef(() => LuCoreSelectLegalUnitsDirective),
+			provide: ARCHIVED_LEGAL_ENTITIES_CONTEXT,
+			useExisting: forwardRef(() => LuCoreSelectLegalEntitiesDirective),
 		},
 	],
 })
-export class LuCoreSelectLegalUnitsDirective<T extends LuCoreSelectLegalUnit = LuCoreSelectLegalUnit> extends ALuCoreSelectApiDirective<T> implements OnInit, CoreSelectApiTotalCountProvider {
+export class LuCoreSelectLegalEntitiesDirective<T extends LuCoreSelectLegalEntity = LuCoreSelectLegalEntity> extends ALuCoreSelectApiDirective<T> implements OnInit, CoreSelectApiTotalCountProvider {
 	protected httpClient = inject(HttpClient);
 
 	readonly url = input<string>('/organization/structure/api/legal-units');
 	readonly filters = input<Record<string, string | number | boolean> | null>(null);
 	readonly uniqueOperationIds = input<readonly number[] | null>(null);
 	readonly searchDelimiter = input<string>(' ');
-	readonly enableArchivedLegalUnits = input(false, { transform: luBooleanAttribute });
+	readonly enableArchivedLegalEntities = input(false, { transform: luBooleanAttribute });
 
-	readonly includeArchivedLegalUnits = signal(false);
+	readonly includeArchivedLegalEntities = signal(false);
 
 	protected readonly clue = toSignal(this.clue$);
 
 	constructor() {
 		super();
-		ɵeffectWithDeps([this.enableArchivedLegalUnits], (enableArchivedLegalUnits) => this.select.panelHeaderTpl.set(enableArchivedLegalUnits ? LuCoreSelectArchivedLegalUnitsComponent : undefined));
+		ɵeffectWithDeps([this.enableArchivedLegalEntities], (enableArchivedLegalEntities) =>
+			this.select.panelHeaderTpl.set(enableArchivedLegalEntities ? LuCoreSelectArchivedLegalEntitiesComponent : undefined),
+		);
 	}
 
 	protected override buildParamsFromClue(clue: string): Observable<Record<string, string | number | boolean>> {
@@ -50,7 +52,7 @@ export class LuCoreSelectLegalUnitsDirective<T extends LuCoreSelectLegalUnit = L
 			sort: 'name',
 			...(clue ? { search: applySearchDelimiter(clue, this.searchDelimiter()) } : {}),
 			...(this.uniqueOperationIds() ? { uniqueOperations: this.uniqueOperationIds()!.join(',') } : {}),
-			...(this.includeArchivedLegalUnits() ? { isArchived: true } : {}),
+			...(this.includeArchivedLegalEntities() ? { isArchived: true } : {}),
 		});
 	}
 
@@ -69,13 +71,13 @@ export class LuCoreSelectLegalUnitsDirective<T extends LuCoreSelectLegalUnit = L
 	protected override readonly paramsSignal = computed<Record<string, string | number | boolean>>(() => {
 		const uniqueOperationIds = this.uniqueOperationIds();
 		const clue = this.clue();
-		const includeArchivedLegalUnits = this.includeArchivedLegalUnits();
+		const includeArchivedLegalEntities = this.includeArchivedLegalEntities();
 		return {
 			...this.filters(),
 			sort: 'name',
 			...(clue ? { search: applySearchDelimiter(clue, this.searchDelimiter()) } : {}),
 			...(uniqueOperationIds ? { uniqueOperations: uniqueOperationIds.join(',') } : {}),
-			...(includeArchivedLegalUnits ? { isArchived: true } : {}),
+			...(includeArchivedLegalEntities ? { isArchived: true } : {}),
 		};
 	});
 	protected override readonly params$: Observable<Record<string, string | number | boolean>> = toObservable(this.paramsSignal);
