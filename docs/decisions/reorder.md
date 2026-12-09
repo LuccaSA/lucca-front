@@ -74,7 +74,7 @@ Status: accepted · PR #5850
 
 **Context** — The Angular CDK resets the padding and the background of its drag preview in a CSS layer that overrides the components. The background of a component can also hide the backgrounds of the drag preview and placeholder.
 
-**Decision** — The CDK styles of Lucca Front hold a rule per component for its drag preview and placeholder: restoring its padding, making its background transparent.
+**Decision** — The CDK styles of Lucca Front hold a rule per component for its drag preview and placeholder: restoring its padding or its radius, making its background transparent.
 
 **Consequences** — A value of the component, such as its padding, is written a second time, in the CDK styles.
 
