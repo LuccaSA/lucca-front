@@ -106,6 +106,7 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `inputPanel` | `luDropdown` | `TemplateRef<unknown> \| Type<unknown> \| ALuPopoverPanel` | `undefined` | — | — | — |
+| `alignmentInput` | `luDropdownAlignment` | `LuPopoverAlignment` | `'right'` | — | — | ⚠️ **Déprécié** : prefer using customPositions instead  |
 
 ### Modules dépréciés
 
