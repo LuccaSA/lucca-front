@@ -23,6 +23,14 @@ interface ResourceCardAngularBasicStory {
 
 export default {
 	title: 'Documentation/Structure/Resource Card/Angular/Drag and drop',
+	parameters: {
+		docs: {
+			description: {
+				component:
+					'⚠️ Déprécié : remplacer par le composant Card (`<lu-card>`, classe `.card2`) ; plusieurs cartes vont dans un `<lu-card-wrapper>` (`.card2Wrapper`). Le glisser-déposer n’a pas encore d’équivalent : il arrivera bientôt dans Card avec le composant Reorder.',
+			},
+		},
+	},
 	argTypes: {
 		wrapperSize: {
 			options: setStoryOptions(RESOURCE_CARD_SIZE),

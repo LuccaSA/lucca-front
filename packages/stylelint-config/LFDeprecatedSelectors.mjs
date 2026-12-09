@@ -1422,6 +1422,17 @@ export default [
 		versionDeprecated: '22.2.0',
 		actions: `Remplacer par le composant Card (\`<lu-card>\`, classe \`.card2\`) ; plusieurs cartes vont dans un \`<lu-card-wrapper>\` (\`.card2Wrapper\`).`,
 	},
+	{
+		// Resource card component, its wrapper and its layout children
+		name: 'Resource card',
+		objectPattern:
+			/\.resourceCard(Wrapper|-layout(-(header-title-action|before-illustration|before-button-icon|before-button|header-infos|header-title|content|header|before|after))?)?(?![\w-])/,
+		versionDeprecated: '22.2.0',
+		actions: `Remplacer par le composant [Card](https://prisme.lucca.io/94310e217/p/22dd79) (\`<lu-card>\`, classe \`.card2\`) ; plusieurs cartes vont dans un \`<lu-card-wrapper>\` (\`.card2Wrapper\`), \`luResourceCardAction\` devient \`luCardAction\`. Le glisser-déposer (\`draggable\`) n'a pas encore d'équivalent : il arrivera bientôt dans Card avec le composant Reorder.`,
+		urls: {
+			prisme: 'https://prisme.lucca.io/94310e217/p/44a682',
+		},
+	},
 
 	// Catch-all, keep last
 	// ==============================================================================================
