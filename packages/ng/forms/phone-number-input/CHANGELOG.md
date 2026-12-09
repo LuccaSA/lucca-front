@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- `validPhoneNumber`: new signal forms validator. It reports a `phoneNumber` error when the value is not a valid phone number, with the reason (`TOO_SHORT`, `INVALID`…) as its message.
+
 ### 22.0.4
 
 #### Fixed

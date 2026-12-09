@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- `allLanguagesRequired` and `invariantRequired`: new signal forms validators, the counterparts of `MultiLanguageInputValidators.allLanguagesRequired` and `MultiLanguageInputValidators.invariantRequired`. They report the same `missingLang` and `missingInvariant` errors.
+
 ### 22.0.0
 
 #### Fixed
