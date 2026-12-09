@@ -1433,6 +1433,20 @@ export default [
 			prisme: 'https://prisme.lucca.io/94310e217/p/44a682',
 		},
 	},
+	{
+		// Section, its title and its content, to be replaced by an upcoming Section component
+		name: 'Section',
+		objectPattern: [
+			// Section container
+			/\.section(?![\w-])/,
+			// Section title and its children
+			/\.titleSection(-(title|sub))?(?![\w-])/,
+			// Section content
+			/\.contentSection(?![\w-])/,
+		],
+		versionDeprecated: '22.2.0',
+		actions: `Remplacé par un futur composant Section.`,
+	},
 
 	// Catch-all, keep last
 	// ==============================================================================================
