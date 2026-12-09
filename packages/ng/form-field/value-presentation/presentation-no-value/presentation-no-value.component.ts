@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, ViewEncapsulation } from '@angular/core';
 import { getIntl } from '@lucca-front/ng/core';
+import { NoValueComponent } from '@lucca-front/ng/no-value';
 import { FormFieldComponent } from '../../form-field.component';
 import { LU_FORM_FIELD_TRANSLATIONS } from '../../form-field.translate';
 
@@ -9,7 +10,9 @@ import { LU_FORM_FIELD_TRANSLATIONS } from '../../form-field.translate';
  */
 @Component({
 	selector: 'lu-presentation-no-value',
-	template: `<span aria-hidden="true" data-content-before="—"></span><span class="pr-u-mask">{{ label() }}</span>`,
+	imports: [NoValueComponent],
+	// The text is always given: a field is never a table cell, so the detection of lu-no-value does not apply.
+	template: `<lu-no-value [alt]="label()" />`,
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
