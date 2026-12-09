@@ -1,3 +1,13 @@
+### 22.2.0
+
+#### Added
+
+- `allLanguagesRequired` and `invariantRequired`: new signal forms validators, the counterparts of `MultiLanguageInputValidators.allLanguagesRequired` and `MultiLanguageInputValidators.invariantRequired`. They report the same `missingLang` and `missingInvariant` errors.
+
+#### Changed
+
+- Edited translations are now emitted as a new array with new rows, the rows of the given value are no longer mutated. Signal forms validation now updates while typing.
+
 ### 22.0.0
 
 #### Fixed
