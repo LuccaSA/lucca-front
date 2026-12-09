@@ -6,13 +6,13 @@ Status: proposed
 
 **Context** — In a single-page application, the router changes the URL without reloading the document. We need to know which of these changes are page changes, since they decide the page title and how assistive technologies learn that the page has changed.
 
-**Decision** — A navigation that adds a history entry is a page change, and changes the page title:
+**Decision** — A navigation that adds a history entry, or goes back or forward to another entry, is a page change, and changes the page title:
 
 - The title identifies what the history entry identifies: screen, resource, search terms, current page of a pagination.
 - A URL replaced without a new history entry, like a filter synced in the URL, does not change the title. Focus stays on the control used, and the result is announced as a status message.
-- Exception: a navigation within a routed dialog (opening, closing, change of view) adds an entry without changing the page title, since the dialog opens over the page.
+- Two navigations add an entry without changing the page title: a navigation within a routed dialog (opening, closing, change of view), since the dialog opens over the page, and a link to an anchor in the same page, which moves to the targeted section.
 
-**Consequences** — Every history entry has its own title, except routed dialogs:
+**Consequences** — Every history entry has its own title, except routed dialogs and anchors in the same page:
 
 - A shareable pagination is a navigation: its title includes the current page. Without a URL, it moves focus to the relevant place and announces the current page through a live region.
 - A horizontal navigation is a navigation: each entry changes the title. Tabs manage focus themselves and do not touch the history.
