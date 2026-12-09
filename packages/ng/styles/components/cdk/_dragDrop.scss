@@ -36,6 +36,12 @@
 	cursor: move;
 }
 
+// The CDK sets it on the drag preview and placeholder: also set here for their static markup, in the HTML stories
+.cdk-drag-preview,
+.cdk-drag-placeholder {
+	pointer-events: none;
+}
+
 // From the press on a handle: the CDK prevents selecting text once the drag has started, but not before
 .cdk-drop-list:has(.cdk-drag-handle:active) {
 	user-select: none;
