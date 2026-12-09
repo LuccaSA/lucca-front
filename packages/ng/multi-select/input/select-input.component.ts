@@ -85,7 +85,7 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 
 	readonly valuesTpl = model<TemplateRef<LuOptionContext<T[]>> | Type<unknown>>(LuMultiSelectDefaultDisplayerComponent);
 
-	readonly maxValuesShown = input(500, { transform: luNumberAttribute });
+	readonly maxValuesShown = input(50, { transform: luNumberAttribute });
 
 	readonly keepSearchAfterSelection = input(false, { transform: luBooleanAttribute });
 
