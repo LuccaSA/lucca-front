@@ -127,7 +127,7 @@ const ConditionalAddons: StoryObj = {
 		<button *luFilterPillAddonAfter type="button" luButton="outlined">Exporter</button>
 	}
 	<lu-filter-pill label="Inclure les collaborateurs partis" name="includeFormerEmployees">
-		<lu-checkbox-input [value]="false" />
+		<lu-checkbox-input [checked]="false" />
 	</lu-filter-pill>
 </lu-filter-bar>`,
 	}),

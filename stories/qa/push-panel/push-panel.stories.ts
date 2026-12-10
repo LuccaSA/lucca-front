@@ -1,3 +1,4 @@
+import { allLegumes } from '@/stories/forms/select/select.utils';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AppLayoutComponent } from '@lucca-front/ng/app-layout';
 import { ButtonComponent } from '@lucca-front/ng/button';
@@ -12,6 +13,7 @@ import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { LuSidepanel } from '@lucca-front/ng/sidepanel';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { LuToastsComponent, LuToastsService } from '@lucca-front/ng/toast';
+import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { Meta } from '@storybook/angular-vite';
 
 @Component({
@@ -41,6 +43,10 @@ class DeprecatedContentComponent implements ILuModalContent {
 		ContainerComponent,
 		FormFieldComponent,
 		SwitchInputComponent,
+		PopoverDirective,
+		LuTooltipTriggerDirective,
+		LuSimpleSelectInputComponent,
+		LuMultiSelectInputComponent,
 	],
 	providers: [provideLuModal(), LuSidepanel],
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -127,6 +133,10 @@ class DeprecatedContentComponent implements ILuModalContent {
 						--commons-container-maxWidth: 50rem;
 					}
 
+					.connectedOverlays lu-form-field {
+						inline-size: 16rem;
+					}
+
 					.fakeContent {
 						background-color: var(--pr-t-elevation-surface-raised);
 						border: 1px solid var(--palettes-neutral-50);
@@ -150,6 +160,10 @@ class PushPanelStory {
 	private sidepanel = inject(LuSidepanel);
 
 	showPushPanel = false;
+
+	allLegumes = allLegumes;
+	simpleExample = allLegumes[0];
+	multiExample = allLegumes;
 
 	showToast() {
 		this.toasts.addToast({
