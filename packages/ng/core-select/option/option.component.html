@@ -21,6 +21,11 @@
 <ng-template #optionContent>
 	<div class="listboxOption-content-value">
 		<ng-container *luOptionOutlet="optionTpl(); value: selectableItem.option()" />
+		@if (selectedDescendantCount() > 0) {
+			<!-- The dot is visual only: the count is read out by the masked text next to it -->
+			<span class="listboxOption-content-value-selectionDot" aria-hidden="true"></span>
+			<span class="pr-u-mask">{{ intl().selectedDescendants | intlParams: { count: selectedDescendantCount() } }}</span>
+		}
 
 		@if (groupTemplateLocation() === "option") {
 			@if (grouping(); as grouping) {
@@ -30,12 +35,6 @@
 			}
 		}
 	</div>
-
-	@if (selectedDescendantCount() > 0) {
-		<!-- The badge is visual only: the count is read out by the masked text next to it -->
-		<lu-numeric-badge [value]="selectedDescendantCount()" size="S" aria-hidden="true" />
-		<span class="pr-u-mask">{{ intl().selectedDescendants | intlParams: { count: selectedDescendantCount() } }}</span>
-	}
 
 	@if (hasChildren() && !selectableItem.disabled) {
 		<!-- `optionItem-icons` is kept until v23 for consumers that hook on it: prefer `.listboxOption-content-treeActions` -->

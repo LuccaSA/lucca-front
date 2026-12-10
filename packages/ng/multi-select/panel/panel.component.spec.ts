@@ -328,15 +328,14 @@ describe('LuMultiSelectPanelComponent (tree mode)', () => {
 		fixture.componentInstance.value = [tomato];
 		openPanel();
 
-		const badge = () => rootRow().querySelector(':scope > .listboxOption-content lu-numeric-badge');
-		expect(badge()?.textContent?.trim()).toBe('1');
-		// The badge is hidden from assistive technologies, which read the count from the row's own text
-		expect(badge()?.getAttribute('aria-hidden')).toBe('true');
+		const dot = () => rootRow().querySelector(':scope > .listboxOption-content .listboxOption-content-value-selectionDot');
+		// The dot is hidden from assistive technologies, which read the count from the row's own text
+		expect(dot()?.getAttribute('aria-hidden')).toBe('true');
 		expect(rootRow().querySelector(':scope > .listboxOption-content .pr-u-mask')?.textContent?.trim()).toBe('1 selected');
 
 		// Unfolded, the selected rows show for themselves
 		pressKey('ArrowRight');
-		expect(badge()).toBeNull();
+		expect(dot()).toBeNull();
 	}));
 
 	it('should not count anything on a folded branch selected itself', fakeAsync(() => {
@@ -344,7 +343,7 @@ describe('LuMultiSelectPanelComponent (tree mode)', () => {
 		fixture.componentInstance.value = [red, tomato, radish];
 		openPanel();
 
-		expect(rootRow().querySelector('lu-numeric-badge')).toBeNull();
+		expect(rootRow().querySelector('.listboxOption-content-value-selectionDot')).toBeNull();
 	}));
 
 	it('should unfold and fold the highlighted branch with the arrow keys', fakeAsync(() => {

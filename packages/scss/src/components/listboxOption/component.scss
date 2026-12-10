@@ -81,6 +81,16 @@
 			min-inline-size: 0;
 		}
 
+		.listboxOption-content-value-selectionDot {
+			background-color: var(--palettes-product-700);
+			block-size: 6px;
+			border-radius: var(--pr-t-border-radius-full);
+			display: inline-block;
+			inline-size: 6px;
+			margin-inline-start: var(--pr-t-spacings-75);
+			vertical-align: middle;
+		}
+
 		.listboxOption-content-treeActions {
 			position: var(--components-listboxOption-content-treeActions-position);
 			display: flex;
