@@ -353,7 +353,7 @@ describe(`${LuCoreSelectDepartmentsDirective.name} in a multi-select`, () => {
 		fixture.detectChanges();
 		const select = fixture.componentInstance.select();
 		emittedValues = [];
-		select.registerOnChange((value) => emittedValues.push(value));
+		select.value.subscribe((value) => emittedValues.push(value));
 
 		select.openPanel();
 		fixture.detectChanges();

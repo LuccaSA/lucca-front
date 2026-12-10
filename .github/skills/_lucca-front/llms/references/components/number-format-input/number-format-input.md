@@ -16,6 +16,7 @@ import { NumberFormatInputComponent } from '@lucca-front/ng/forms';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `formatStyle` | `formatStyle` | `NumberFormatStyle` | `'decimal'` | — | — | — |
 | `useAutoPrefixSuffix` | `useAutoPrefixSuffix` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `prefix` | `prefix` | `TextInputAddon \| undefined` | `undefined` | — | — | — |
@@ -33,6 +34,18 @@ import { NumberFormatInputComponent } from '@lucca-front/ng/forms';
 | `valueAlignRight` | `valueAlignRight` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `width` | `width` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
 | `intl` | `intl` | `unknown` | — | — | — | — |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `number \| null` | — | — |
 
 ### Injection tokens
 

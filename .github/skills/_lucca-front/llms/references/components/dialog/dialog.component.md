@@ -375,7 +375,7 @@ dialogRef.result$
 
 		<lu-dialog-content>
 			<lu-form-field label="Example input">
-				<lu-text-input [ngModel]="example" placeholder="This will be focused if autoFocus is set to first-input" />
+				<lu-text-input [value]="example" placeholder="This will be focused if autoFocus is set to first-input" />
 			</lu-form-field>
 		</lu-dialog-content>
 
@@ -392,36 +392,7 @@ dialogRef.result$
 ```html
 <!-- config: {"size":"S","alert":false,"mode":"default","autoFocus":"first-tabbable"} -->
 
-<button luButton [luDialogOpen]="dialogTpl" [luDialogConfig]="config">
-	Open Template-driven Dialog with Form inside
-</button>
-
-<ng-template #dialogTpl>
-	<lu-dialog #dialog>
-		<!--form = new FormGroup({
-			example: new FormControl('', Validators.required)
-		})-->
-		<form luForm [formGroup]="form">
-			<lu-dialog-header><h1>Template driven header</h1></lu-dialog-header>
-
-			<lu-dialog-content>
-				<lu-form-field label="Example input">
-					<lu-text-input
-						formControlName="example"
-						placeholder="This will be focused if autoFocus is set to first-input"
-					/>
-				</lu-form-field>
-			</lu-dialog-content>
-
-			<lu-dialog-footer>
-				<div class="footer-actions">
-					<button type="submit" luButton luDialogClose>Submit</button>
-					<button type="button" luButton="ghost" luDialogDismiss>Cancel</button>
-				</div>
-			</lu-dialog-footer>
-		</form>
-	</lu-dialog>
-</ng-template>
+<dialog-with-form-story [config]="config" />
 ```
 
 ```html

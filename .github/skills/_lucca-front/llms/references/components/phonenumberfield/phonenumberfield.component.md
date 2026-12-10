@@ -9,25 +9,21 @@ Component selector : `lu-phone-number-input`
 ### Number input
 
 ```js
-import { LOCALE_ID } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FORM_FIELD_SIZE, FormFieldComponent } from '@lucca-front/ng/form-field';
-import { CountryCode, PHONE_NUMBER_INPUT_AUTOCOMPLETE, PhoneNumberInputComponent } from '@lucca-front/ng/forms/phone-number-input';
+import { CountryCode, PHONE_NUMBER_INPUT_AUTOCOMPLETE, PhoneNumberInputComponent, validPhoneNumber } from '@lucca-front/ng/forms/phone-number-input';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 ```
 
 ```html
 <lu-form-field [rolePresentationLabel]="true">
-	<lu-phone-number-input
-		label="Phone"
-		[(ngModel)]="model.example"
-		(countryChange)="onCountryChange($event)"
-		#result="ngModel"
-	/>
+	<lu-phone-number-input label="Phone" [(value)]="model.example" (countryChange)="onCountryChange($event)" />
 </lu-form-field>
-@if (result.invalid && result.errors.validPhoneNumber) {
-	<div>{{ result.errors.validPhoneNumber }}</div>
-}
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>
+```
+
+```html
+<phone-number-input-signal-forms-story />
 ```

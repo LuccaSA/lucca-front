@@ -129,6 +129,7 @@ describe(NumberFormatInputComponent.name, () => {
 			// Arrange
 			setup({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
 			control.setValue(190);
+			fixture.detectChanges();
 			// Act
 			blurInput();
 			// Assert

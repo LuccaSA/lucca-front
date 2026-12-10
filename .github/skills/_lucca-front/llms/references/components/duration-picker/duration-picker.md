@@ -28,6 +28,7 @@ import { DurationPickerComponent } from '@lucca-front/ng/time';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `booleanAttribute` | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | — |
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `max` | `max` | ``${string}P${string}`` | — | — | — | — |
@@ -40,14 +41,14 @@ import { DurationPickerComponent } from '@lucca-front/ng/time';
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
 | `durationChange` | `durationChange` | `DurationChangeEvent` | — |
 
 #### Models (two-way binding)
 
 | Property | Type | Required | Notes |
 |----------|------|----------|-------|
-| `disabled` | `unknown` | — | — |
-| `value` | `ISO8601Duration` | — | — |
+| `value` | `ISO8601Duration \| null` | — | — |
 
 ### Injection tokens
 

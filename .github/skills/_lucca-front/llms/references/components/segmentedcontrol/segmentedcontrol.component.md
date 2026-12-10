@@ -48,7 +48,7 @@ import { SegmentedControlComponent, SegmentedControlFilterComponent } from '@luc
 ```
 
 ```html
-<lu-segmented-control [ariaLabel]="ariaLabel" [(ngModel)]="sample">
+<lu-segmented-control [ariaLabel]="ariaLabel" [(value)]="sample">
 	<lu-segmented-control-filter label="Lorem" value="0" />
 	<lu-segmented-control-filter label="Ipsum" value="1" />
 	<lu-segmented-control-filter label="Dolor sit amet" value="2" />

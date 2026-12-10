@@ -5,7 +5,6 @@ import { AsyncPipe, I18nPluralPipe } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import { LOCALE_ID } from '@angular/core';
 import { LuPluralForms } from '@lucca-front/ng/core';
-import { FormsModule } from '@angular/forms';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import {
 	LuCoreSelectPanelHeaderDirective,
@@ -94,7 +93,7 @@ export const SelectAll = generateStory({
 	[withSelectAllDisplayerLabelFn]="legumesPluralFn"
 	[clearable]="clearable"
 	[loading]="loading"
-	[(ngModel)]="legumeSelection"
+	[(value)]="legumeSelection"
 	[options]="legumes | filterLegumes:clue"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 	(clueChange)="clue = $event"
@@ -120,7 +119,7 @@ export const Basic = generateStory({
 	[clearable]="clearable"
 	[loading]="loading"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
 	[maxValuesShown]="maxValuesShown"
@@ -146,7 +145,7 @@ export const InputWidth = generateStory({
 	template: `<lu-form-field label="Légumes" inlineMessage="Ce message d’aide est volontairement long pour vérifier qu’il occupe toute la largeur du form field et ne se cale pas sur la largeur réduite du select." [width]="widthOnInput ? null : width">
 	<lu-multi-select
 		[width]="widthOnInput ? width : null"
-		[(ngModel)]="selectedLegumes"
+		[(value)]="selectedLegumes"
 		[options]="legumes | filterLegumes:clue"
 		(clueChange)="clue = $event"
 	/>
@@ -187,7 +186,7 @@ export const WithFormField = generateStory({
 		[clearable]="clearable"
 		[loading]="loading"
 		[keepSearchAfterSelection]="keepSearchAfterSelection"
-		[(ngModel)]="selectedLegumes"
+		[(value)]="selectedLegumes"
 		[options]="legumes | filterLegumes:clue"
 		(clueChange)="clue = $event"
 		[maxValuesShown]="maxValuesShown"
@@ -217,7 +216,7 @@ export const WithClue = generateStory({
 	[clearable]="clearable"
 	[loading]="loading"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
 	[maxValuesShown]="maxValuesShown"
@@ -238,7 +237,7 @@ export const ScrollOnOpen = generateStory({
 	description: `À l’ouverture, le panneau doit être positionné en haut de la liste (aucun défilement parasite), même si aucune valeur n’est sélectionnée.`,
 	template: `<lu-multi-select
 	#selectRef
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
 />`,
@@ -260,7 +259,7 @@ export const WithMultiDisplayer = generateStory({
 	#selectRef
 	[clearable]="clearable"
 	[loading]="loading"
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 	(clueChange)="clue = $event"
@@ -287,7 +286,7 @@ export const AllAsDefaultValue = generateStory({
 	#selectRef
 	[clearable]="clearable"
 	[loading]="loading"
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 	(clueChange)="clue = $event"
@@ -324,7 +323,7 @@ export const WithDisplayer = generateStory({
 	(clueChange)="clue = $event"
 	[clearable]="clearable"
 	[loading]="loading"
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[maxValuesShown]="maxValuesShown"
 >
 	<span *luDisplayer="let legume; select: selectRef" [luTooltip]="'Vive les ' + legume.name + '!'">
@@ -349,7 +348,7 @@ export const WithPagination = generateStory({
 		'Il est possible de charger les options au fur et à mesure en écoutant l’évènement `(nextPage)`. Le tableau passé à `[options]` reste la liste complète : c’est au consommateur d’afficher la ligne de chargement via l’input `[loading]` pendant qu’il récupère la suite.',
 	template: `<lu-multi-select
 	#selectRef
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="(legumes | filterLegumes:clue).slice(0, page * 10)"
 	(nextPage)="page = page + 1"
 	(clueChange)="clue = $event"
@@ -368,7 +367,7 @@ export const WithDisabledOptions = generateStory({
 	description: 'Il est possible de désactiver certaines options en utilisant la directive `luDisabledOption` sur l’option.',
 	template: `<lu-multi-select
 	#selectRef
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
 	[maxValuesShown]="maxValuesShown"
@@ -392,7 +391,7 @@ export const WithCustomOptionTemplate = generateStory({
 	description: 'Le template d’option occupe toute la largeur de la ligne : un contenu réparti avec `justify-content: space-between` aligne bien sa partie droite sur le bord de l’option.',
 	template: `<lu-multi-select
 	#selectRef
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
 	[maxValuesShown]="maxValuesShown"
@@ -423,7 +422,7 @@ export const ApiV3 = generateStory({
 	apiV3="/api/v3/axisSections"
 	withSelectAll
 	[withSelectAllDisplayerLabelFn]="sectionsPluralFn"
-	[(ngModel)]="selectedAxisSection"
+	[(value)]="selectedAxisSection"
 	[maxValuesShown]="maxValuesShown"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />
@@ -446,7 +445,7 @@ export const ApiV4 = generateStory({
 	withSelectAll
 	[withSelectAllDisplayerLabelFn]="establishmentsPluralFn"
 	apiV4="/organization/structure/api/establishments"
-	[(ngModel)]="selectedEstablishment"
+	[(value)]="selectedEstablishment"
 	[maxValuesShown]="maxValuesShown"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />
@@ -467,7 +466,7 @@ export const Establishment = generateStory({
 	description: 'Pour saisir un établissement, il suffit d’utiliser la directive `establishments`',
 	template: `<lu-multi-select
 	establishments
-	[(ngModel)]="selectedEstablishments"
+	[(value)]="selectedEstablishments"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />
 <pr-story-model-display>{{ selectedEstablishments | json }}</pr-story-model-display>`,
@@ -490,7 +489,7 @@ L’application doit le fournir avec \`provideCoreSelectCurrentEstablishmentId((
 	template: `<lu-multi-select
 	establishments
 	displayMyEstablishmentOption
-	[(ngModel)]="selectedEstablishments"
+	[(value)]="selectedEstablishments"
 />
 <pr-story-model-display>{{ selectedEstablishments | json }}</pr-story-model-display>`,
 	neededImports: {
@@ -510,7 +509,7 @@ export const EstablishmentCustomUrl = generateStory({
 	template: `<lu-multi-select
 	establishments
 	url="/custom/api/establishments"
-	[(ngModel)]="selectedEstablishments"
+	[(value)]="selectedEstablishments"
 />
 <pr-story-model-display>{{ selectedEstablishments | json }}</pr-story-model-display>`,
 	neededImports: {
@@ -529,7 +528,7 @@ export const Department = generateStory({
 	description: 'Pour saisir un département, il suffit d’utiliser la directive `departments`',
 	template: `<lu-multi-select
 	departments
-	[(ngModel)]="selectedDepartements"
+	[(value)]="selectedDepartements"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />{{ selectedDepartements | json }}`,
 	neededImports: {
@@ -553,7 +552,7 @@ L’application doit le fournir avec \`provideCoreSelectCurrentDepartmentId(() =
 	template: `<lu-multi-select
 	departments
 	displayMyDepartmentOption
-	[(ngModel)]="selectedDepartements"
+	[(value)]="selectedDepartements"
 />
 <pr-story-model-display>{{ selectedDepartements | json }}</pr-story-model-display>`,
 	neededImports: {
@@ -574,7 +573,7 @@ export const Tree = generateStory({
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
 	[treeSelect]="groupingFn"
-	[(ngModel)]="selectedTree"
+	[(value)]="selectedTree"
 />{{ selectedTree | json }}`,
 	neededImports: {
 		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent', 'LuMultiSelectWithSelectAllDirective'],
@@ -598,7 +597,7 @@ export const User = generateStory({
 	description: 'Pour saisir des utilisateurs, il suffit d’utiliser la directive `users`',
 	template: `<lu-multi-select
 	users
-	[(ngModel)]="selectedUsers"
+	[(value)]="selectedUsers"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />`,
 	storyPartial: {
@@ -620,7 +619,7 @@ export const UserWithSelectAll = generateStory({
 	withSelectAll
 	[withSelectAllDisplayerLabelFn]="usersPluralFn"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
-	[(ngModel)]="selectedUsers"
+	[(value)]="selectedUsers"
 />`,
 	storyPartial: {
 		args: {
@@ -640,7 +639,7 @@ export const FormerUser = generateStory({
 	users
 	enableFormerEmployees
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
-	[(ngModel)]="selectedUsers"
+	[(value)]="selectedUsers"
 />`,
 	storyPartial: {
 		args: {
@@ -659,7 +658,7 @@ export const JobQualification = generateStory({
 	template: `<lu-multi-select
 	jobQualifications
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
-	[(ngModel)]="selectedJobQualifications"
+	[(value)]="selectedJobQualifications"
 />`,
 	storyPartial: {
 		args: {
@@ -678,7 +677,7 @@ export const OccupationCategory = generateStory({
 	template: `<lu-multi-select
 	placeholder="Placeholder..."
 	occupationCategories
-	[(ngModel)]="selectedOccupationCategories"
+	[(value)]="selectedOccupationCategories"
 />`,
 	neededImports: {
 		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
@@ -691,7 +690,7 @@ export const LegalEntities = generateStory({
 	description: 'Pour saisir une entité légale, il suffit d’utiliser la directive `legalEntities`',
 	template: `<lu-multi-select
 	legalEntities
-	[(ngModel)]="selectedLegalEntities"
+	[(value)]="selectedLegalEntities"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />
 <pr-story-model-display>{{ selectedLegalEntities | json }}</pr-story-model-display>`,
@@ -712,7 +711,7 @@ export const LegalEntitiesWithArchived = generateStory({
 	template: `<lu-multi-select
 	legalEntities
 	[enableArchivedLegalEntities]="true"
-	[(ngModel)]="selectedLegalEntities"
+	[(value)]="selectedLegalEntities"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />
 <pr-story-model-display>{{ selectedLegalEntities | json }}</pr-story-model-display>`,
@@ -733,7 +732,7 @@ export const GroupBy = generateStory({
 	template: `<lu-multi-select
 	#selectRef
 	class="textfield-input"
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue | sortLegumes:(clue ? ['name', legumeColor] : [legumeColor])"
 	(clueChange)="clue = $event"
 	[maxValuesShown]="maxValuesShown"
@@ -765,7 +764,7 @@ export const GroupBySelectAll = generateStory({
 	[withSelectAllDisplayerLabelFn]="legumesPluralFn"
 	[totalCount]="legumes.length"
 	class="textfield-input"
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue | sortLegumes:(clue ? ['name', legumeColor] : [legumeColor])"
 	(clueChange)="clue = $event"
 	[maxValuesShown]="maxValuesShown"
@@ -800,7 +799,7 @@ export const TestDynamicDisabled = generateStory({
 	[clearable]="clearable"
 	[loading]="loading"
 	[disabled]="dynamicDisabled | async"
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
 	[maxValuesShown]="maxValuesShown"
@@ -827,7 +826,7 @@ export const AddOption = generateStory({
 	template: `<div class="pr-u-marginBlockEnd200">There is {{ legumes.length }} legumes in the list.</div>
 <lu-multi-select
 	#selectRef
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	[addOptionLabel]="'Ajouter ' + (clue || 'un légume')"
 	[addOptionStrategy]="addOptionStrategy"
@@ -875,7 +874,7 @@ export const CustomPanelHeader = generateStory({
 	description: 'Pour customiser l’en-tête du panel, il suffit d’utiliser la directive `luSelectPanelHeader`.',
 	template: `<lu-multi-select
 	#selectRef
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
@@ -895,7 +894,7 @@ export const IntlOverride = generateStory({
 	#selectRef
 	[options]="legumes | filterLegumes:clue"
 	(clueChange)="clue = $event"
-	[(ngModel)]="selectedLegumes"
+	[(value)]="selectedLegumes"
 	[intl]="{
 		placeholder: 'Choose vegetables...',
 		search: 'Search for vegetables',
@@ -932,7 +931,6 @@ const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasI
 		moduleMetadata({
 			imports: [
 				I18nPluralPipe,
-				FormsModule,
 				FilterLegumesPipe,
 				FormFieldComponent,
 				SortLegumesPipe,

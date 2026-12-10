@@ -1,73 +1,58 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { ISO8601Duration } from '../core/date-primitives';
 import { DurationPickerComponent } from './duration-picker.component';
 
 @Component({
-	selector: 'lu-duration-picker-ngmodel-test',
-	imports: [DurationPickerComponent, FormFieldComponent, FormsModule],
+	selector: 'lu-duration-picker-test',
+	imports: [DurationPickerComponent, FormFieldComponent],
 	template: `
 		<lu-form-field label="Label" tooltip="Tooltip message" inlineMessage="Helper text" inlineMessageState="default">
-			<lu-duration-picker [(ngModel)]="value" />
+			<lu-duration-picker [(value)]="value" />
 		</lu-form-field>
 	`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class DurationPickerNgModelTestComponent {
-	value: string | null = null;
+class DurationPickerTestComponent {
+	value: ISO8601Duration | null = null;
 }
 
 @Component({
-	selector: 'lu-duration-picker-formcontrol-test',
-	imports: [DurationPickerComponent, FormFieldComponent, ReactiveFormsModule],
+	selector: 'lu-duration-picker-max-test',
+	imports: [DurationPickerComponent, FormFieldComponent],
 	template: `
 		<lu-form-field label="Label" tooltip="Tooltip message" inlineMessage="Helper text" inlineMessageState="default">
-			<lu-duration-picker [formControl]="control" />
+			<lu-duration-picker [(value)]="value" max="PT9999H" />
 		</lu-form-field>
 	`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class DurationPickerFormControlTestComponent {
-	control = new FormControl<string | null>(null);
-}
-
-@Component({
-	selector: 'lu-duration-picker-formcontrol-max-test',
-	imports: [DurationPickerComponent, FormFieldComponent, ReactiveFormsModule],
-	template: `
-		<lu-form-field label="Label" tooltip="Tooltip message" inlineMessage="Helper text" inlineMessageState="default">
-			<lu-duration-picker [formControl]="control" max="PT9999H" />
-		</lu-form-field>
-	`,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-})
-class DurationPickerFormControlMaxTestComponent {
-	control = new FormControl<string | null>(null);
+class DurationPickerMaxTestComponent {
+	value: ISO8601Duration | null = null;
 }
 
 @Component({
 	selector: 'lu-duration-picker-configurable-test',
-	imports: [DurationPickerComponent, ReactiveFormsModule],
-	template: `<lu-duration-picker [formControl]="control" [max]="max" [step]="step" />`,
+	imports: [DurationPickerComponent],
+	template: `<lu-duration-picker [(value)]="value" [max]="max" [step]="step" />`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class DurationPickerConfigurableTestComponent {
-	control = new FormControl<string | null>(null);
+	value: ISO8601Duration | null = null;
 	max: ISO8601Duration = 'PT99H';
 	step: ISO8601Duration | null = null;
 }
 
 @Component({
 	selector: 'lu-duration-picker-days-test',
-	imports: [DurationPickerComponent, ReactiveFormsModule],
-	template: `<lu-duration-picker [formControl]="control" unit="days" [max]="max" [step]="step" displayArrows />`,
+	imports: [DurationPickerComponent],
+	template: `<lu-duration-picker [(value)]="value" unit="days" [max]="max" [step]="step" displayArrows />`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class DurationPickerDaysTestComponent {
-	control = new FormControl<string | null>(null);
+	value: ISO8601Duration | null = null;
 	max: ISO8601Duration | undefined = undefined;
 	step: ISO8601Duration | null = null;
 }
@@ -121,7 +106,7 @@ function isShaking(fixture: ComponentFixture<unknown>): boolean {
 function createConfigurableHost(value: string | null, options: { max?: ISO8601Duration; step?: ISO8601Duration } = {}): ComponentFixture<DurationPickerConfigurableTestComponent> {
 	TestBed.configureTestingModule({ imports: [DurationPickerConfigurableTestComponent] });
 	const fixture = TestBed.createComponent(DurationPickerConfigurableTestComponent);
-	fixture.componentInstance.control = new FormControl(value);
+	fixture.componentInstance.value = value;
 	fixture.componentInstance.max = options.max ?? 'PT99H';
 	fixture.componentInstance.step = options.step ?? null;
 	fixture.detectChanges();
@@ -131,7 +116,7 @@ function createConfigurableHost(value: string | null, options: { max?: ISO8601Du
 function createDaysHost(value: string | null, options: { max?: ISO8601Duration; step?: ISO8601Duration } = {}): ComponentFixture<DurationPickerDaysTestComponent> {
 	TestBed.configureTestingModule({ imports: [DurationPickerDaysTestComponent] });
 	const fixture = TestBed.createComponent(DurationPickerDaysTestComponent);
-	fixture.componentInstance.control = new FormControl(value);
+	fixture.componentInstance.value = value;
 	fixture.componentInstance.max = options.max;
 	fixture.componentInstance.step = options.step ?? null;
 	fixture.detectChanges();
@@ -147,8 +132,8 @@ function getDaysDisplay(fixture: ComponentFixture<unknown>): string {
 }
 
 describe('DurationPickerComponent', () => {
-	it('should render with empty ngModel (null)', async () => {
-		const fixture = TestBed.createComponent(DurationPickerNgModelTestComponent);
+	it('should render with empty value (null)', async () => {
+		const fixture = TestBed.createComponent(DurationPickerTestComponent);
 		fixture.componentInstance.value = null;
 		fixture.detectChanges();
 		await fixture.whenStable();
@@ -158,8 +143,8 @@ describe('DurationPickerComponent', () => {
 		expect(minutes).toBe('');
 	});
 
-	it('should render with filled ngModel', async () => {
-		const fixture = TestBed.createComponent(DurationPickerNgModelTestComponent);
+	it('should render with filled value', async () => {
+		const fixture = TestBed.createComponent(DurationPickerTestComponent);
 		fixture.componentInstance.value = 'PT1H';
 		fixture.detectChanges();
 		await fixture.whenStable();
@@ -170,31 +155,9 @@ describe('DurationPickerComponent', () => {
 		expect(minutes).toBe('00');
 	});
 
-	it('should render with empty formControl (null)', async () => {
-		const fixture = TestBed.createComponent(DurationPickerFormControlTestComponent);
-		fixture.detectChanges();
-		await fixture.whenStable();
-
-		const { hours, minutes } = getDisplayTexts(fixture);
-		expect(hours).toBe('');
-		expect(minutes).toBe('');
-	});
-
-	it('should render with filled formControl', async () => {
-		const fixture = TestBed.createComponent(DurationPickerFormControlTestComponent);
-		fixture.componentInstance.control = new FormControl('PT1H');
-		fixture.detectChanges();
-		await fixture.whenStable();
-		fixture.detectChanges();
-
-		const { hours, minutes } = getDisplayTexts(fixture);
-		expect(hours).toBe('1');
-		expect(minutes).toBe('00');
-	});
-
 	it('should render with 1000 hours when max allows it', async () => {
-		const fixture = TestBed.createComponent(DurationPickerFormControlMaxTestComponent);
-		fixture.componentInstance.control = new FormControl('PT1000H');
+		const fixture = TestBed.createComponent(DurationPickerMaxTestComponent);
+		fixture.componentInstance.value = 'PT1000H';
 		fixture.detectChanges();
 		await fixture.whenStable();
 		fixture.detectChanges();
@@ -205,23 +168,7 @@ describe('DurationPickerComponent', () => {
 	});
 
 	describe('value emission', () => {
-		it('should emit the ISO duration once hours and minutes are entered', async () => {
-			// Arrange
-			const fixture = TestBed.createComponent(DurationPickerNgModelTestComponent);
-			fixture.detectChanges();
-			await fixture.whenStable();
-			const inputs = getInputs(fixture);
-
-			// Act
-			typeInPart('2', inputs.hours, fixture);
-			typeInPart('30', inputs.minutes, fixture);
-			await fixture.whenStable();
-
-			// Assert
-			expect(fixture.componentInstance.value).toBe('PT2H30M');
-		});
-
-		it('should emit the ISO duration on the form control once hours and minutes are entered', () => {
+		it('should emit the ISO duration once hours and minutes are entered', () => {
 			// Arrange
 			const fixture = createConfigurableHost(null);
 			const inputs = getInputs(fixture);
@@ -231,7 +178,7 @@ describe('DurationPickerComponent', () => {
 			typeInPart('30', inputs.minutes, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT2H30M');
+			expect(fixture.componentInstance.value).toBe('PT2H30M');
 		});
 
 		it('should emit a durationChange event with its source when typing', () => {
@@ -264,7 +211,7 @@ describe('DurationPickerComponent', () => {
 			expect((fixture.nativeElement as HTMLElement).querySelector('.timePicker-fieldset-unit')?.getAttribute('data-content-before')).toBe('d');
 		});
 
-		it('should render an empty field with an empty form control', () => {
+		it('should render an empty field with an empty value', () => {
 			// Arrange & Act
 			const fixture = createDaysHost(null, { step: 'P0.5D' });
 
@@ -288,7 +235,7 @@ describe('DurationPickerComponent', () => {
 			typeInPart('0.5', getDaysInput(fixture), fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P0.5D');
+			expect(fixture.componentInstance.value).toBe('P0.5D');
 		});
 
 		it('should keep a typed value that is off the step', () => {
@@ -299,7 +246,7 @@ describe('DurationPickerComponent', () => {
 			typeInPart('0.3', getDaysInput(fixture), fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P0.3D');
+			expect(fixture.componentInstance.value).toBe('P0.3D');
 		});
 
 		it('should drop the decimals the step does not allow', () => {
@@ -310,7 +257,7 @@ describe('DurationPickerComponent', () => {
 			typeInPart('0.25', getDaysInput(fixture), fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P0.2D');
+			expect(fixture.componentInstance.value).toBe('P0.2D');
 		});
 
 		it('should not prepend the leading zero of the current value when typing a digit', () => {
@@ -322,7 +269,7 @@ describe('DurationPickerComponent', () => {
 
 			// Assert
 			expect(getDaysDisplay(fixture)).toBe('3');
-			expect(fixture.componentInstance.control.value).toBe('P3D');
+			expect(fixture.componentInstance.value).toBe('P3D');
 		});
 
 		it('should keep a lone zero while a decimal value is being typed', () => {
@@ -347,7 +294,7 @@ describe('DurationPickerComponent', () => {
 			appendToPart('5', input, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P2.5D');
+			expect(fixture.componentInstance.value).toBe('P2.5D');
 		});
 
 		it('should start the value over on the first digit typed after a focus', () => {
@@ -361,7 +308,7 @@ describe('DurationPickerComponent', () => {
 
 			// Assert
 			expect(getDaysDisplay(fixture)).toBe('0');
-			expect(fixture.componentInstance.control.value).toBe('P0D');
+			expect(fixture.componentInstance.value).toBe('P0D');
 		});
 
 		it('should append the digits typed after the first one', () => {
@@ -376,7 +323,7 @@ describe('DurationPickerComponent', () => {
 
 			// Assert
 			expect(getDaysDisplay(fixture)).toBe('12');
-			expect(fixture.componentInstance.control.value).toBe('P12D');
+			expect(fixture.componentInstance.value).toBe('P12D');
 		});
 
 		it('should not shake when the typed digit is accepted', () => {
@@ -429,7 +376,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowUp', getDaysInput(fixture), fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P0.75D');
+			expect(fixture.componentInstance.value).toBe('P0.75D');
 		});
 
 		it('should snap to the step when the current value is off-step', () => {
@@ -440,7 +387,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowUp', getDaysInput(fixture), fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P0.5D');
+			expect(fixture.componentInstance.value).toBe('P0.5D');
 		});
 
 		it('should increment by a whole day when no step is set', () => {
@@ -451,7 +398,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowUp', getDaysInput(fixture), fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P2D');
+			expect(fixture.componentInstance.value).toBe('P2D');
 		});
 
 		it('should clamp to zero when decrementing below zero', () => {
@@ -462,7 +409,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowDown', getDaysInput(fixture), fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P0D');
+			expect(fixture.componentInstance.value).toBe('P0D');
 		});
 
 		it('should clamp to max when incrementing past it', () => {
@@ -473,7 +420,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowUp', getDaysInput(fixture), fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P2D');
+			expect(fixture.componentInstance.value).toBe('P2D');
 		});
 
 		it('should clamp to max when typing a greater value', () => {
@@ -484,7 +431,7 @@ describe('DurationPickerComponent', () => {
 			typeInPart('99', getDaysInput(fixture), fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('P10D');
+			expect(fixture.componentInstance.value).toBe('P10D');
 		});
 
 		it('should emit a durationChange event for the days part', () => {
@@ -517,7 +464,7 @@ describe('DurationPickerComponent', () => {
 			typeInPart('10', getInputs(fixture).hours, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT9H0M');
+			expect(fixture.componentInstance.value).toBe('PT9H0M');
 		});
 
 		it('should clamp to max when incrementing the hours past it', () => {
@@ -528,7 +475,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowUp', getInputs(fixture).hours, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT9H0M');
+			expect(fixture.componentInstance.value).toBe('PT9H0M');
 		});
 
 		it('should keep a value equal to max untouched', () => {
@@ -537,7 +484,7 @@ describe('DurationPickerComponent', () => {
 
 			// Assert
 			expect(getDisplayTexts(fixture)).toEqual({ hours: '9', minutes: '00' });
-			expect(fixture.componentInstance.control.value).toBe('PT9H0M');
+			expect(fixture.componentInstance.value).toBe('PT9H0M');
 		});
 	});
 
@@ -550,7 +497,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowDown', getInputs(fixture).hours, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT0H0M');
+			expect(fixture.componentInstance.value).toBe('PT0H0M');
 		});
 
 		it('should clamp to zero when decrementing the minutes below it', () => {
@@ -561,7 +508,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowDown', getInputs(fixture).minutes, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT0H0M');
+			expect(fixture.componentInstance.value).toBe('PT0H0M');
 		});
 
 		it('should borrow from the hours when decrementing the minutes below zero', () => {
@@ -572,7 +519,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowDown', getInputs(fixture).minutes, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT0H59M');
+			expect(fixture.componentInstance.value).toBe('PT0H59M');
 		});
 	});
 
@@ -585,7 +532,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowUp', getInputs(fixture).minutes, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT1H15M');
+			expect(fixture.componentInstance.value).toBe('PT1H15M');
 		});
 
 		it('should snap the minutes to the step when the current value is off-step', () => {
@@ -596,7 +543,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowUp', getInputs(fixture).minutes, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT1H30M');
+			expect(fixture.componentInstance.value).toBe('PT1H30M');
 		});
 
 		it('should ignore the minutes arrows when the step has no minutes part', () => {
@@ -607,7 +554,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowUp', getInputs(fixture).minutes, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT1H0M');
+			expect(fixture.componentInstance.value).toBe('PT1H0M');
 		});
 
 		it('should increment the hours by the step', () => {
@@ -618,7 +565,7 @@ describe('DurationPickerComponent', () => {
 			pressKey('ArrowUp', getInputs(fixture).hours, fixture);
 
 			// Assert
-			expect(fixture.componentInstance.control.value).toBe('PT2H0M');
+			expect(fixture.componentInstance.value).toBe('PT2H0M');
 		});
 	});
 });

@@ -1,7 +1,7 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { PathKind, SchemaPath, SchemaPathRules, validate } from '@angular/forms/signals';
 import { isNil } from '@lucca-front/ng/core';
-import { isEndTimeBeforeStartTime } from '../core/duration.utils';
+import { isEndTimeBeforeStartTime, isValidTimeRangePicker } from '../core/duration.utils';
 import { TimeRangePickerRange } from './time-range-picker';
 
 /**
@@ -16,6 +16,17 @@ export function endTimeBeforeStartTimeValidator(): ValidatorFn {
 
 		return isEndTimeBeforeStartTime(control.value) ? { endTimeBeforeStartTime: true } : null;
 	};
+}
+
+/**
+ * Signal forms validator that requires the range to have both a start and an end time.
+ * Reports a `time` error otherwise.
+ */
+export function validTimeRange<TValue extends TimeRangePickerRange | null, TPathKind extends PathKind = PathKind.Root>(path: SchemaPath<TValue, SchemaPathRules.Supported, TPathKind>): void {
+	validate(path, ({ value }) => {
+		const range = value();
+		return isNil(range) || isValidTimeRangePicker(range) ? undefined : { kind: 'time' };
+	});
 }
 
 /**

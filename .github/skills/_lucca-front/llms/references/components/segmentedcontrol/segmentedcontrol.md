@@ -46,9 +46,23 @@ import { SegmentedControlFilterLabelDirective, SegmentedControlFilterComponent, 
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `small` | `small` | `boolean` | `false` | — | `luBooleanAttribute` | Modifie la taille du composant. |
 | `vertical` | `vertical` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche le composant en vue verticale. |
 | `ariaLabel` | `ariaLabel` | `string \| null` | `null` | — | — | Nom accessible du groupe d'onglets, restitué aux technologies d'assistance. |
+| `name` | `name` | `string` | `this.id` | — | — | — |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `T \| null` | — | — |
 
 ## Related files
 

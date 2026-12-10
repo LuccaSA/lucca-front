@@ -1,13 +1,15 @@
 import { registerLocaleData } from '@angular/common';
 import localesFr from '@angular/common/locales/fr';
-import { ChangeDetectionStrategy, Component, input, LOCALE_ID } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, LOCALE_ID, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TimePickerComponent } from '../time-picker/time-picker.component';
 import { TimeRangePickerRange } from './time-range-picker';
 import { TimeRangePickerComponent } from './time-range-picker.component';
+import { validTimeRange } from './time-range-picker.validators';
 
 @Component({
 	selector: 'lu-time-range-picker-host',
@@ -33,6 +35,17 @@ class TimeRangePickerHostComponent {
 })
 class TimeRangePickerNgModelHostComponent {
 	range: TimeRangePickerRange | null = { start: '09:00:00', end: '17:30:00' };
+}
+
+@Component({
+	selector: 'lu-time-range-picker-signal-forms-host',
+	imports: [FormField, TimeRangePickerComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: ` <lu-time-range-picker [formField]="rangeForm" /> `,
+})
+class TimeRangePickerSignalFormsHostComponent {
+	readonly range = signal<TimeRangePickerRange | null>({ start: '09:00:00', end: '17:30:00' });
+	readonly rangeForm = form(this.range, (path) => validTimeRange(path));
 }
 
 registerLocaleData(localesFr);
@@ -88,17 +101,25 @@ describe(TimeRangePickerComponent.name, () => {
 			// Assert
 			expect(host.formControl.value).toEqual({ start: '08:00:00', end: '12:15:00' });
 		});
+	});
 
+	describe('validTimeRange', () => {
 		it('should require both start and end', () => {
+			// Arrange
+			TestBed.configureTestingModule({ imports: [TimeRangePickerSignalFormsHostComponent] });
+			const signalFormsFixture = TestBed.createComponent(TimeRangePickerSignalFormsHostComponent);
+			const { range, rangeForm } = signalFormsFixture.componentInstance;
+			signalFormsFixture.detectChanges();
+
 			// Act & Assert
-			host.formControl.setValue(null);
-			expect(host.formControl.errors).toBeNull();
+			range.set(null);
+			expect(rangeForm().errors()).toEqual([]);
 
-			host.formControl.setValue({ start: '09:00:00' });
-			expect(host.formControl.errors).toEqual({ time: true });
+			range.set({ start: '09:00:00' });
+			expect(rangeForm().errors()).toEqual([expect.objectContaining({ kind: 'time' })]);
 
-			host.formControl.setValue({ start: '09:00:00', end: '17:30:00' });
-			expect(host.formControl.errors).toBeNull();
+			range.set({ start: '09:00:00', end: '17:30:00' });
+			expect(rangeForm().errors()).toEqual([]);
 		});
 	});
 

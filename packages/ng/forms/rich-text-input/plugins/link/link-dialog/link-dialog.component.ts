@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { form, FormField, required } from '@angular/forms/signals';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { intlInputOptions } from '@lucca-front/ng/core';
 import { DialogComponent, DialogContentComponent, DialogDismissDirective, DialogFooterComponent, injectDialogData, injectDialogRef } from '@lucca-front/ng/dialog';
@@ -11,7 +11,7 @@ import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../../rich-text-input.transl
 	selector: 'lu-rich-text-plugin-link-dialog',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: 'link-dialog.component.html',
-	imports: [DialogComponent, DialogContentComponent, DialogFooterComponent, FormFieldComponent, TextInputComponent, ReactiveFormsModule, ButtonComponent, DialogDismissDirective],
+	imports: [DialogComponent, DialogContentComponent, DialogFooterComponent, FormFieldComponent, TextInputComponent, FormField, ButtonComponent, DialogDismissDirective],
 })
 export class LinkDialogComponent {
 	public readonly dialogData = injectDialogData<{ url: string; canDelete: boolean }>();
@@ -19,18 +19,20 @@ export class LinkDialogComponent {
 
 	readonly intl = input(...intlInputOptions(LU_RICH_TEXT_INPUT_TRANSLATIONS));
 
-	public readonly formGroup = new FormGroup({
-		href: new FormControl<string>(this.dialogData.url, Validators.required),
-	});
+	public readonly href = signal<string>(this.dialogData.url);
+
+	protected readonly hrefForm = form(this.href, (path) => required(path));
 
 	public save() {
-		if (this.formGroup.invalid) {
-			this.formGroup.markAllAsTouched();
+		if (this.hrefForm().invalid()) {
+			// Shows the error on the field, the submit button would look unresponsive otherwise
+			this.hrefForm().markAsTouched();
 			return;
 		}
 
-		const hrefValue = this.formGroup.controls.href.value;
-		this.dialogRef.close(hrefValue ? this.#encodeHref(hrefValue.trim()) : hrefValue);
+		const hrefValue = this.href();
+
+		this.dialogRef.close(this.#encodeHref(hrefValue.trim()));
 	}
 
 	/**

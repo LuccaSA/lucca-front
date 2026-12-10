@@ -9,7 +9,6 @@ Component selector : `lu-textarea-input`
 ### Field
 
 ```js
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FORM_FIELD_SIZE, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TextareaInputComponent } from '@lucca-front/ng/forms';
@@ -18,7 +17,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 
 ```html
 <lu-form-field>
-	<lu-textarea-input placeholder="Placeholder" [(ngModel)]="model.example" />
+	<lu-textarea-input placeholder="Placeholder" [(value)]="model.example" />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>
 ```

@@ -20,6 +20,19 @@ import { ColorInputComponent } from '@lucca-front/ng/forms';
 | `colors` | `colors` | `ColorOption[]` | — | ✅ | — | — |
 | `clearable` | `clearable` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `compact` | `compact` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `ColorOption \| null` | — | — |
 
 ### Injection tokens
 

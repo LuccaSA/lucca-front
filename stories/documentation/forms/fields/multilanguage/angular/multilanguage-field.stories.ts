@@ -1,19 +1,17 @@
-import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories';
+import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions, useStoryModel } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 import { LOCALE_ID } from '@angular/core';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { luMultilanguageInputTranslations, MultilanguageInputComponent, MultilanguageTranslation } from '@lucca-front/ng/forms';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
-import { useState } from 'storybook/preview-api';
 
 export default {
 	title: 'Documentation/Forms/Fields/MultilanguageField/Angular',
 	decorators: [
 		moduleMetadata({
-			imports: [MultilanguageInputComponent, FormFieldComponent, ReactiveFormsModule, BrowserAnimationsModule, StoryModelDisplayComponent, FormsModule],
+			imports: [MultilanguageInputComponent, FormFieldComponent, BrowserAnimationsModule, StoryModelDisplayComponent],
 		}),
 		applicationConfig({
 			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
@@ -39,7 +37,7 @@ export default {
 				type: 'boolean',
 			},
 			description: 'Marque le champ comme obligatoire.',
-			table: { category: 'inputs (formControl)' },
+			table: { category: 'inputs' },
 		},
 		size: {
 			options: setStoryOptions(FORM_FIELD_SIZE),
@@ -134,36 +132,28 @@ export const Basic: StoryObj<
 > = {
 	render: (args, { argTypes }) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, disabled, displayLocale, translateWithAI, ...inputArgs } = args;
-		// Same lifetime as useStoryModel: kept across control changes, rebuilt when the story is remounted.
-		const [formControl] = useState(
-			() =>
-				new FormControl<MultilanguageTranslation[]>([
-					{
-						cultureCode: 'invariant',
-						value: 'Invariant value',
-					},
-					{
-						cultureCode: 'fr-FR',
-						value: 'Valeur en français',
-					},
-					{
-						cultureCode: 'en-US',
-						value: 'English value',
-					},
-					{
-						cultureCode: 'de-DE',
-						value: 'Wert auf Deutsch',
-					},
-				]),
-		);
-		if (disabled) {
-			formControl.disable();
-		} else {
-			formControl.enable();
-		}
+		const model = useStoryModel<MultilanguageTranslation[]>([
+			{
+				cultureCode: 'invariant',
+				value: 'Invariant value',
+			},
+			{
+				cultureCode: 'fr-FR',
+				value: 'Valeur en français',
+			},
+			{
+				cultureCode: 'en-US',
+				value: 'English value',
+			},
+			{
+				cultureCode: 'de-DE',
+				value: 'Wert auf Deutsch',
+			},
+		]);
 		return {
 			props: {
-				formControl,
+				model,
+				disabled,
 				onTranslateWithAI: (locale: string) => translateWithAI?.(locale),
 			},
 			template: cleanupTemplate(`<lu-form-field${generateInputs(
@@ -179,9 +169,9 @@ export const Basic: StoryObj<
 				},
 				argTypes,
 			)}>
-	<lu-multilanguage-input [formControl]="formControl"${generateInputs({ ...inputArgs, displayLocale: inputArgs.hasNoInvariant ? displayLocale : null }, argTypes)} (translateWithAI)="onTranslateWithAI($event)" />
+	<lu-multilanguage-input [(value)]="model.example" [disabled]="disabled"${generateInputs({ ...inputArgs, displayLocale: inputArgs.hasNoInvariant ? displayLocale : null }, argTypes)} (translateWithAI)="onTranslateWithAI($event)" />
 </lu-form-field>
-<pr-story-model-display>{{ formControl.value | json }}</pr-story-model-display>`),
+<pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`),
 		};
 	},
 	args: {

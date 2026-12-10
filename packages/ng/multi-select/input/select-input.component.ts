@@ -1,8 +1,9 @@
-import { AsyncPipe, CommonModule } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
+	effect,
 	forwardRef,
 	inject,
 	input,
@@ -14,11 +15,11 @@ import {
 	signal,
 	TemplateRef,
 	Type,
+	untracked,
 	viewChild,
 	ViewContainerRef,
 	ViewEncapsulation,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { getIntlPluralLabel, intlInputOptions, LOCALE_PLURAL_RULES, luBooleanAttribute, luNumberAttribute, LuPluralForms } from '@lucca-front/ng/core';
 import { ALuSelectInputComponent, LU_CORE_SELECT_TRANSLATIONS, LuOptionContext, provideLuSelectLabelsAndIds, ɵLuOptionOutletDirective } from '@lucca-front/ng/core-select';
@@ -40,7 +41,6 @@ import { LuMultiSelectPanelRef } from './panel.model';
 	styleUrl: './select-input.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
-		AsyncPipe,
 		LuTooltipModule,
 		ɵLuOptionOutletDirective,
 		FilterPillDisplayerDirective,
@@ -52,11 +52,6 @@ import { LuMultiSelectPanelRef } from './panel.model';
 		IconComponent,
 	],
 	providers: [
-		{
-			provide: NG_VALUE_ACCESSOR,
-			useExisting: forwardRef(() => LuMultiSelectInputComponent),
-			multi: true,
-		},
 		{
 			provide: ALuSelectInputComponent,
 			useExisting: forwardRef(() => LuMultiSelectInputComponent),
@@ -78,7 +73,7 @@ import { LuMultiSelectPanelRef } from './panel.model';
 	},
 	encapsulation: ViewEncapsulation.None,
 })
-export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T[]> implements ControlValueAccessor, OnDestroy, OnInit {
+export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T[]> implements OnDestroy, OnInit {
 	readonly intl = input(...intlInputOptions(LU_CORE_SELECT_TRANSLATIONS, LU_MULTI_SELECT_TRANSLATIONS));
 
 	showColon: false;
@@ -111,24 +106,33 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 	override readonly selectParent$ = new Subject<void>();
 	override readonly selectChildren$ = new Subject<void>();
 
+	constructor() {
+		super();
+
+		effect(() => {
+			const selectedOptions = this.selectedOptions();
+			untracked(() => this.panelRef?.updateSelectedOptions(selectedOptions));
+		});
+	}
+
 	public get filterPillClass() {
 		return this.filterPillMode;
 	}
 
-	readonly hideCombobox = computed(() => (this.valueSignal()?.length ?? 0) > 1);
+	// eslint-disable-next-line @angular-eslint/prefer-signals
+	public selectedOptions: Signal<T[]> = computed(() => this.value() ?? []);
+
+	readonly hideCombobox = computed(() => this.selectedOptions().length > 1);
 
 	readonly filterPillPanelAnchorRef = viewChild('filterPillPanelAnchor', { read: ViewContainerRef });
 
 	// eslint-disable-next-line @angular-eslint/prefer-signals
-	override isFilterPillEmpty = computed(() => {
-		const valueSignal = this.valueSignal();
-		return !valueSignal || valueSignal.length === 0;
-	});
+	override isFilterPillEmpty = computed(() => this.selectedOptions().length === 0);
 
 	// Not readonly: `withSelectAll` replaces it, the default value not being supported in that mode
 	override isFilterPillDefault: Signal<boolean> = computed(() => {
 		const defaultValue = this.defaultValue();
-		const value = this.valueSignal();
+		const value = this.value();
 		if (!defaultValue || !value || defaultValue.length !== value.length) {
 			return false;
 		}
@@ -145,15 +149,14 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 	getClearedValue: () => T[] = () => this.defaultValue() ?? [];
 
 	// eslint-disable-next-line @angular-eslint/prefer-signals
-	public valueLength = computed(() => this.valueSignal()?.length ?? 0);
+	public valueLength = computed(() => this.selectedOptions().length);
 	// eslint-disable-next-line @angular-eslint/prefer-signals
 	public useSingleOptionDisplayer: Signal<boolean> = signal(true);
-	public singleOptionForDisplay: Signal<T | undefined> = computed(() => this.valueSignal()?.[0]);
-	override _value: T[] = [];
+	public singleOptionForDisplay: Signal<T | undefined> = computed(() => this.selectedOptions()[0]);
 
 	#listFormat = new Intl.ListFormat(inject(LOCALE_ID));
 
-	protected readonly presentationSeparators = computed(() => listSeparators(this.#listFormat, this.valueSignal()?.length ?? 0));
+	protected readonly presentationSeparators = computed(() => listSeparators(this.#listFormat, this.selectedOptions().length));
 
 	public override get panelRef(): LuMultiSelectPanelRef<T> | undefined {
 		return this._panelRef;
@@ -193,11 +196,6 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 		this.emptyClue$.next();
 	}
 
-	public override writeValue(value: T[]): void {
-		super.writeValue(value);
-		this.panelRef?.updateSelectedOptions(value);
-	}
-
 	public override updateValue(value: T[], skipFocus = false): void {
 		super.updateValue(value, skipFocus, this.keepSearchAfterSelection());
 		if (!skipFocus) {
@@ -230,14 +228,15 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 	}
 
 	hasValue(): boolean {
-		return !!this.value?.length;
+		return this.selectedOptions().length > 0;
 	}
 
 	override clearValue(event?: Event): void {
 		event?.stopPropagation();
 		const value = this.getClearedValue();
-		this.onChange?.(value);
-		this.value = value;
+		// setValue, not value.set: withSelectAll swaps it to keep the LuMultiSelection shape
+		this.setValue(value);
+		this.touch.emit();
 		this.focusInput$.next({ keepClue: true });
 		this.panelRef?.updateSelectedOptions(value);
 	}

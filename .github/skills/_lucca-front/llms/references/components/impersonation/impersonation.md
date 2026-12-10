@@ -38,7 +38,7 @@ import { ImpersonationComponent } from '@lucca-front/ng/impersonation';
 
 | Property | Type | Required | Notes |
 |----------|------|----------|-------|
-| `selectedUser` | `ILuUser` | — | — |
+| `selectedUser` | `ILuUser \| null` | — | — |
 
 ### Injection tokens
 

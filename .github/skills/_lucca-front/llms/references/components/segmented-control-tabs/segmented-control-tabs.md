@@ -33,12 +33,19 @@ import { SegmentedControlTabsPanelComponent, SegmentedControlTabsComponent } fro
 | `small` | `small` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `vertical` | `vertical` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `ariaLabel` | `ariaLabel` | `string \| null` | `null` | — | — | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
 
 #### Models (two-way binding)
 
 | Property | Type | Required | Notes |
 |----------|------|----------|-------|
-| `active` | `T \| null` | — | — |
+| `value` | `T \| null` | — | — |
 
 ## Type definitions
 

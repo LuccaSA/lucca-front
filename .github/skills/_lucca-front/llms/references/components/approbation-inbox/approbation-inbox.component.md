@@ -92,7 +92,6 @@ import {
 Component selectors : `lu-approbation-inbox-list`
 
 ```js
-import { FormsModule } from '@angular/forms';
 import { ApprobationInboxDetailComponent, ApprobationInboxGroupComponent, ApprobationInboxIcon, ApprobationInboxIconsComponent, ApprobationInboxItemComponent, ApprobationInboxLinkComponent, ApprobationInboxListComponent, ApprobationInboxSubtleComponent, luApprobationInboxListGroupTranslations, luApprobationInboxListItemTranslations, luApprobationInboxListTranslations } from '@lucca-front/ng/approbation-inbox';
 import { BUBBLE_ILLUSTRATION } from '@lucca-front/ng/bubble-illustration';
 import { FilterBarComponent, FilterPillAddonAfterDirective, FilterPillAddonBeforeDirective, FilterPillComponent } from '@lucca-front/ng/filter-pills';

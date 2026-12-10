@@ -1,3 +1,9 @@
+### 23.0.0
+
+#### Changed
+
+- `lu-phone-number-input` no longer validates the number by itself, and no longer reports a `validPhoneNumber` error. Add the `validPhoneNumber` validator to the signal forms schema, or `PhoneNumberValidators.validPhoneNumber` to the reactive forms control.
+
 ### 22.2.0
 
 #### Added

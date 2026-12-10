@@ -32,12 +32,20 @@ import { PhoneNumberInputComponent } from '@lucca-front/ng/forms/phone-number-in
 | `allowedCountries` | `allowedCountries` | `ReadonlyArray<CountryCode \| string>` | `[]` | — | — | — |
 | `noAutoPlaceholder` | `noAutoPlaceholder` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `defaultCountryCode` | `country` | `CountryCode` | `undefined` | — | — | — |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 #### Outputs
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
 | `countryChange` | `countryChange` | `CountryCode` | — |
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `value` | `string` | — | — |
 
 ### Pipes
 

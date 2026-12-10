@@ -121,7 +121,6 @@ import { ALuDateAdapter, LuStringDateAdapter } from '@lucca-front/ng/core';
 ```js
 import { JsonPipe } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuCoreSelectUsersDirective, provideCoreSelectCurrentUserId } from '@lucca-front/ng/core-select/user';
 import { FilterPillComponent, luFilterPillsTranslations } from '@lucca-front/ng/filter-pills';
@@ -131,7 +130,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 
 ```html
 <lu-filter-pill label="Légume" name="legume">
-	<lu-simple-select [(ngModel)]="example" [options]="legumes | filterLegumes: clue" (clueChange)="clue = $event" />
+	<lu-simple-select [(value)]="example" [options]="legumes | filterLegumes: clue" (clueChange)="clue = $event" />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ example | json }}</pr-story-model-display>
@@ -140,7 +139,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 
 <lu-filter-pill label="Légume" name="legume">
 	<lu-multi-select
-		[(ngModel)]="examples"
+		[(value)]="examples"
 		[options]="legumes | filterLegumes: clue"
 		(clueChange)="clue = $event"
 		[filterPillLabelPluralFn]="legumesPluralFn"
@@ -152,7 +151,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 <hr class="divider pr-u-marginBlock400" />
 
 <lu-filter-pill label="Utilisateur" name="user">
-	<lu-simple-select [(ngModel)]="user" users enableFormerEmployees />
+	<lu-simple-select [(value)]="user" users enableFormerEmployees />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ user | json }}</pr-story-model-display>
@@ -161,7 +160,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 ```html
 <lu-filter-pill label="Légume" name="legume">
 	<lu-simple-select
-		[(ngModel)]="example"
+		[(value)]="example"
 		[defaultValue]="defaultLegume"
 		[options]="legumes | filterLegumes: clue"
 		(clueChange)="clue = $event"
@@ -174,7 +173,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 
 <lu-filter-pill label="Légumes" name="legumes">
 	<lu-multi-select
-		[(ngModel)]="examples"
+		[(value)]="examples"
 		[defaultValue]="defaultLegumes"
 		[options]="legumes | filterLegumes: clue"
 		(clueChange)="clue = $event"
@@ -187,7 +186,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 <hr class="divider pr-u-marginBlock400" />
 
 <lu-filter-pill label="Utilisateur" name="user">
-	<lu-simple-select [(ngModel)]="user" [defaultValue]="defaultUser" users />
+	<lu-simple-select [(value)]="user" [defaultValue]="defaultUser" users />
 </lu-filter-pill>
 
 <pr-story-model-display>{{ user | json }}</pr-story-model-display>

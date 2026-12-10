@@ -83,7 +83,7 @@ describe(TextInputComponent.name, () => {
 			expect(emittedValues).toEqual(['54321']);
 		});
 
-		it('should keep the control pristine when the mask truncates a value set by code', async () => {
+		it('should mark the control dirty when the mask truncates a value set by code', async () => {
 			// Arrange
 			setup();
 			// Act
@@ -93,9 +93,10 @@ describe(TextInputComponent.name, () => {
 			// Assert
 			expect(inputElement.value).toBe('12345');
 			expect(control.value).toBe('12345');
-			expect(control.dirty).toBe(false);
-			// ngx-mask 22.2.5 writes the masked value back through onChange, so a value it changes is emitted twice.
-			expect(emittedValues).toEqual(['12345', '12345']);
+			// The mask writes the truncated value back into the `value` model, and the forms count every change
+			// of a FormValueControl's `value` as a user edit.
+			expect(control.dirty).toBe(true);
+			expect(emittedValues).toEqual(['123456', '12345']);
 		});
 
 		it('should emit a value set by code only once with a mask containing literals', async () => {

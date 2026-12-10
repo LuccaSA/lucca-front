@@ -1,5 +1,15 @@
 # checkbox
 
+**Sommaire**
+
+- Import
+- API Reference
+  - CheckboxInputComponent (component)
+- Related files
+- Changelog
+  - 22.0.0
+  - Notes de release (ZeroHeight)
+
 ## Import
 
 ```typescript
@@ -16,8 +26,21 @@ import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `checklist` | `checklist` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `mixed` | `mixed` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+
+#### Outputs
+
+| Property | Binding name | Type | Notes |
+|----------|-------------|------|-------|
+| `touch` | `touch` | `void` | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `checked` | `unknown` | — | — |
 
 ## Related files
 

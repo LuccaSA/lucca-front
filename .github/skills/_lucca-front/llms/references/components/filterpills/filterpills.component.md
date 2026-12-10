@@ -13,7 +13,6 @@ Component selector : `lu-filter-pill`
 ```js
 import { provideHttpClient } from '@angular/common/http';
 import { LOCALE_ID } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuCoreSelectTotalCountDirective } from '@lucca-front/ng/core-select';
 import { LuCoreSelectDepartmentsDirective } from '@lucca-front/ng/core-select/department';
@@ -28,11 +27,11 @@ import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 
 ```html
 <lu-filter-pill label="Inclure les collaborateurs partis">
-	<lu-checkbox-input [ngModel]="false"></lu-checkbox-input>
+	<lu-checkbox-input [checked]="false"></lu-checkbox-input>
 </lu-filter-pill>
 <lu-filter-pill label="Légume (multi)" name="legume">
 	<lu-multi-select
-		[ngModel]="[]"
+		[value]="[]"
 		[options]="legumes | filterLegumes: clue"
 		[totalCount]="legumes.length"
 		(clueChange)="clue = $event"
@@ -40,26 +39,26 @@ import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 	/>
 </lu-filter-pill>
 <lu-filter-pill label="Legume (simple)" name="department">
-	<lu-simple-select [ngModel]="null" [options]="legumes | filterLegumes: clue" />
+	<lu-simple-select [value]="null" [options]="legumes | filterLegumes: clue" />
 </lu-filter-pill>
 <lu-filter-pill label="Départements" name="departments">
-	<lu-multi-select [ngModel]="[]" [filterPillLabelPluralFn]="departmentsPluralFn" departments />
+	<lu-multi-select [value]="[]" [filterPillLabelPluralFn]="departmentsPluralFn" departments />
 </lu-filter-pill>
 <lu-filter-pill label="Tree (simple)">
-	<lu-simple-select [ngModel]="null" [treeSelect]="groupingFn" [options]="legumes" />
+	<lu-simple-select [value]="null" [treeSelect]="groupingFn" [options]="legumes" />
 </lu-filter-pill>
 <lu-filter-pill label="Tree (multi)">
 	<lu-multi-select
-		[ngModel]="[]"
+		[value]="[]"
 		[filterPillLabelPluralFn]="treeLegumesPluralFn"
 		[treeSelect]="groupingFn"
 		[options]="legumes"
 	/>
 </lu-filter-pill>
 <lu-filter-pill label="Date de début">
-	<lu-date-input [ngModel]="null" />
+	<lu-date-input [value]="null" />
 </lu-filter-pill>
 <lu-filter-pill label="Période">
-	<lu-date-range-input [(ngModel)]="dateRange" />
+	<lu-date-range-input [(value)]="dateRange" />
 </lu-filter-pill>
 ```

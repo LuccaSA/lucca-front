@@ -155,8 +155,8 @@ export function runALuSelectInputComponentTestSuite<TValue>(config: LuSelectInpu
 
 	it('should not open the panel when clicking the clearer', () => {
 		// Arrange
-		component.clearable.set(true);
-		component.writeValue(config.exampleValue);
+		fixture.componentRef.setInput('clearable', true);
+		component.setValue(config.exampleValue);
 		fixture.detectChanges();
 
 		const clearer = nativeElement.querySelector(config.clearerSelector);
@@ -170,7 +170,7 @@ export function runALuSelectInputComponentTestSuite<TValue>(config: LuSelectInpu
 
 		// Assert
 		expect(component.isPanelOpen).toBe(false);
-		expect(component.value).toEqual(config.emptyValue);
+		expect(component.value()).toEqual(config.emptyValue);
 	});
 
 	it.each(['ArrowLeft', 'ArrowRight', 'Backspace', 'Meta'])('should not open the panel when sending not a letter events (%s)', (key) => {
@@ -216,7 +216,7 @@ export function runALuSelectInputComponentTestSuite<TValue>(config: LuSelectInpu
 		expect(component.filterPillDisabled?.()).toBe(false);
 
 		// Act
-		component.setDisabledState(true);
+		fixture.componentRef.setInput('disabled', true);
 
 		// Assert
 		expect(component.filterPillDisabled?.()).toBe(true);
@@ -224,7 +224,7 @@ export function runALuSelectInputComponentTestSuite<TValue>(config: LuSelectInpu
 
 	it('should not open the panel when disabled', () => {
 		// Arrange
-		component.setDisabledState(true);
+		fixture.componentRef.setInput('disabled', true);
 		fixture.detectChanges();
 
 		// Act
@@ -273,7 +273,7 @@ export function runALuSelectInputComponentTestSuite<TValue>(config: LuSelectInpu
 	describe('with the panel open', () => {
 		it('should close the panel on Escape without changing the value', async () => {
 			// Arrange
-			component.writeValue(config.exampleValue);
+			component.setValue(config.exampleValue);
 			await openPanelWithOptions();
 
 			// Act
@@ -281,7 +281,7 @@ export function runALuSelectInputComponentTestSuite<TValue>(config: LuSelectInpu
 
 			// Assert
 			expect(component.isPanelOpen).toBe(false);
-			expect(component.value).toEqual(config.exampleValue);
+			expect(component.value()).toEqual(config.exampleValue);
 		});
 
 		it('should keep Escape from reaching the page, so a dialog around the select stays open', async () => {
@@ -329,7 +329,7 @@ export function runALuSelectInputComponentTestSuite<TValue>(config: LuSelectInpu
 			// Arrange
 			const onTouched = vi.fn();
 			const panelClosed = vi.fn();
-			component.registerOnTouched(onTouched);
+			component.touch.subscribe(onTouched);
 			component.panelClosed.subscribe(panelClosed);
 			await openPanelWithOptions();
 
@@ -356,7 +356,7 @@ export function runALuSelectInputComponentTestSuite<TValue>(config: LuSelectInpu
 		it('should pick the highlighted option on Enter without submitting the form', async () => {
 			// Arrange
 			const onChange = vi.fn();
-			component.registerOnChange(onChange);
+			component.value.subscribe(onChange);
 			await openPanelWithOptions();
 			await press('ArrowDown');
 
@@ -371,7 +371,7 @@ export function runALuSelectInputComponentTestSuite<TValue>(config: LuSelectInpu
 		it.each([{ ctrlKey: true }, { shiftKey: true }])('should leave Enter to the browser when pressed with a modifier (%o)', async (modifier) => {
 			// Arrange
 			const onChange = vi.fn();
-			component.registerOnChange(onChange);
+			component.value.subscribe(onChange);
 			await openPanelWithOptions();
 
 			// Act

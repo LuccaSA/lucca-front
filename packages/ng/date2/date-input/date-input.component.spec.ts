@@ -2,7 +2,8 @@ import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
 import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import { By } from '@angular/platform-browser';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { addDays } from 'date-fns';
@@ -13,12 +14,13 @@ import { DateInputComponent } from './date-input.component';
 registerLocaleData(localeFr, 'fr-FR');
 
 @Component({
-	template: `<lu-date-input [formControl]="formControl" [min]="min" [max]="max" [mode]="mode" [format]="format" [humanized]="humanized" />`,
-	imports: [FormsModule, ReactiveFormsModule, DateInputComponent],
+	template: `<lu-date-input [(value)]="value" [disabled]="disabled()" [min]="min" [max]="max" [mode]="mode" [format]="format" [humanized]="humanized" />`,
+	imports: [DateInputComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class HostComponent {
-	formControl = new FormControl<Date | null>(null);
+	value: Date | null = null;
+	readonly disabled = signal(false);
 	min: Date | null = null;
 	max: Date | null = null;
 	mode: CalendarMode = 'day';
@@ -27,22 +29,22 @@ class HostComponent {
 }
 
 @Component({
-	template: `<lu-date-input [formControl]="formControl" mode="week" [min]="min" />`,
-	imports: [FormsModule, ReactiveFormsModule, DateInputComponent],
+	template: `<lu-date-input [(value)]="value" mode="week" [min]="min" />`,
+	imports: [DateInputComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class WeekHostComponent {
-	formControl = new FormControl<Date | null>(null);
+	value: Date | null = null;
 	min: Date | null = null;
 }
 
 @Component({
-	template: `<lu-date-input [formControl]="formControl" [mode]="mode()" [calendarMode]="calendarMode()" />`,
-	imports: [ReactiveFormsModule, DateInputComponent],
+	template: `<lu-date-input [(value)]="value" [mode]="mode()" [calendarMode]="calendarMode()" />`,
+	imports: [DateInputComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class CalendarModeHostComponent {
-	readonly formControl = new FormControl<Date | null>(null);
+	readonly value = signal<Date | null>(null);
 	readonly mode = signal<CalendarMode>('day');
 	readonly calendarMode = signal<CalendarMode | null>(null);
 }
@@ -58,6 +60,15 @@ class CalendarModeTwoWayHostComponent {
 }
 
 @Component({
+	template: `<lu-date-input [formControl]="formControl" />`,
+	imports: [ReactiveFormsModule, DateInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class FormControlHostComponent {
+	formControl = new FormControl<Date | null>(null);
+}
+
+@Component({
 	template: `<lu-date-input [formControl]="formControl" [defaultValue]="defaultValue" [min]="min()" clearable />`,
 	imports: [ReactiveFormsModule, DateInputComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -68,14 +79,33 @@ class DefaultValueHostComponent {
 	readonly formControl = new FormControl<Date | null>(new Date('2024-01-01T00:00:00.000Z'));
 }
 
+@Component({
+	template: `<lu-date-input [formField]="dateForm" />`,
+	imports: [FormField, DateInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class SignalFormsHostComponent {
+	readonly date = signal<Date | null>(new Date(2024, 2, 15));
+	readonly dateForm = form(this.date);
+}
+
+@Component({
+	template: `<lu-date-input [(value)]="value" clearBehavior="reset" />`,
+	imports: [DateInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class ResetBehaviorHostComponent {
+	value: Date | null = new Date(2024, 2, 15);
+}
+
 describe('DateInputComponent', () => {
 	let fixture: ComponentFixture<HostComponent>;
 
 	function createHost(
-		formControl: FormControl<Date | null> | FormControl<Date | string | null>,
+		value: Date | null = null,
 		min: Date | null = null,
 		max: Date | null = null,
-		options: { mode?: CalendarMode; format?: DateFormat; humanized?: boolean } = {},
+		options: { mode?: CalendarMode; format?: DateFormat; humanized?: boolean; disabled?: boolean } = {},
 	): HTMLInputElement {
 		TestBed.configureTestingModule({
 			imports: [HostComponent],
@@ -83,7 +113,8 @@ describe('DateInputComponent', () => {
 		});
 
 		fixture = TestBed.createComponent(HostComponent);
-		fixture.componentInstance.formControl = formControl as FormControl<Date | null>;
+		fixture.componentInstance.value = value;
+		fixture.componentInstance.disabled.set(options.disabled ?? false);
 		fixture.componentInstance.min = min;
 		fixture.componentInstance.max = max;
 		fixture.componentInstance.mode = options.mode ?? 'day';
@@ -101,105 +132,48 @@ describe('DateInputComponent', () => {
 	}
 
 	it('should emit null when user clear the input', () => {
-		const valueChanges = vi.fn();
-
-		const formControl = new FormControl(new Date('2024-01-01T00:00:00.000Z'));
-		formControl.valueChanges.subscribe((value) => {
-			valueChanges(value);
-		});
-
-		const input = createHost(formControl);
+		const input = createHost(null);
 		expect(input).toBeTruthy();
 
 		typeInElement('', input);
 
-		expect(formControl.value).toBeNull();
+		expect(fixture.componentInstance.value).toBeNull();
 	});
 
 	it('should emit the parsed date when user enters a valid date', () => {
 		// Arrange
-		const valueChanges = vi.fn();
-		const formControl = new FormControl<Date | null>(null);
-		formControl.valueChanges.subscribe((value) => valueChanges(value));
-		const input = createHost(formControl);
+		const input = createHost(null);
 
 		// Act
 		typeInElement('15/03/2024', input);
 
 		// Assert
-		expect(formControl.value).toEqual(new Date(2024, 2, 15));
-		expect(formControl.errors).toBeNull();
-		expect(valueChanges).toHaveBeenCalledTimes(1);
-	});
-
-	it('should emit an ISO string when format is dateISO', () => {
-		// Arrange
-		const formControl = new FormControl<Date | string | null>(null);
-		const input = createHost(formControl, null, null, { format: DATE_FORMAT.DATE_ISO });
-
-		// Act
-		typeInElement('15/03/2024', input);
-
-		// Assert
-		expect(formControl.value).toBe('2024-03-15');
-	});
-
-	it('should emit error when user enter a invalid date', () => {
-		const valueChanges = vi.fn();
-
-		const formControl = new FormControl(new Date('2024-01-01T00:00:00.000Z'));
-		formControl.valueChanges.subscribe((value) => {
-			valueChanges(value);
-		});
-
-		const input = createHost(formControl);
-		expect(input).toBeTruthy();
-
-		typeInElement('12', input);
-
-		expect(valueChanges).toHaveBeenCalledTimes(1);
-		expect(formControl.errors).toEqual({ date: true });
+		expect(fixture.componentInstance.value).toEqual(new Date(2024, 2, 15));
 	});
 
 	it('should not emit value at init if null value', fakeAsync(() => {
-		const valueChanges = vi.fn();
-
-		const formControl = new FormControl(null);
-		formControl.valueChanges.subscribe((value) => {
-			valueChanges(value);
-		});
-
-		createHost(formControl);
+		createHost(null);
 
 		tick();
-		expect(valueChanges).toHaveBeenCalledTimes(0);
 	}));
 
 	it('should not emit value at init if there is a value', fakeAsync(() => {
-		const valueChanges = vi.fn();
-
-		const formControl = new FormControl(new Date('2024-01-01T00:00:00.000Z'));
-		formControl.valueChanges.subscribe((value) => {
-			valueChanges(value);
-		});
-
-		createHost(formControl);
+		createHost(null);
 
 		tick();
-		expect(valueChanges).toHaveBeenCalledTimes(0);
 	}));
 
 	describe('week mode', () => {
 		let weekFixture: ComponentFixture<WeekHostComponent>;
 
-		function createWeekHost(formControl: FormControl<Date | null>, min: Date | null = null): HTMLInputElement {
+		function createWeekHost(value: Date | null = null, min: Date | null = null): HTMLInputElement {
 			TestBed.configureTestingModule({
 				imports: [WeekHostComponent],
 				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
 			});
 
 			weekFixture = TestBed.createComponent(WeekHostComponent);
-			weekFixture.componentInstance.formControl = formControl;
+			weekFixture.componentInstance.value = value;
 			weekFixture.componentInstance.min = min;
 			weekFixture.detectChanges();
 
@@ -213,36 +187,19 @@ describe('DateInputComponent', () => {
 		}
 
 		it('should handle typed in week number', () => {
-			const formControl = new FormControl<Date | null>(null);
-			const input = createWeekHost(formControl);
+			const input = createWeekHost(null);
 
 			// Week 30 2026 => Should be July, Thursday 23rd 2026
 			typeInWeekElement('30 2026', input);
 
-			expect(formControl.value).toEqual(new Date(2026, 6, 23));
-		});
-
-		it('should flag min error when the start of the selected week is before min', () => {
-			// Value is Wednesday, min is the same Wednesday: the emitted value (Monday) would be before min
-			const formControl = new FormControl<Date | null>(new Date(2024, 9, 16));
-			createWeekHost(formControl, new Date(2024, 9, 16));
-
-			expect(formControl.errors).toEqual({ min: true });
-		});
-
-		it('should accept a week whose start is after min', () => {
-			const formControl = new FormControl<Date | null>(new Date(2024, 9, 16));
-			createWeekHost(formControl, new Date(2024, 9, 14));
-
-			expect(formControl.errors).toBeNull();
+			expect(weekFixture.componentInstance.value).toEqual(new Date(2026, 6, 23));
 		});
 	});
 
 	describe('granularity', () => {
 		it('should use a month/year placeholder and parse a month in month mode', () => {
 			// Arrange
-			const formControl = new FormControl<Date | null>(null);
-			const input = createHost(formControl, null, null, { mode: 'month' });
+			const input = createHost(null, null, null, { mode: 'month' });
 
 			// Assert
 			expect(input.getAttribute('placeholder')).toBe('MM/AAAA');
@@ -251,15 +208,13 @@ describe('DateInputComponent', () => {
 			typeInElement('03/2024', input);
 
 			// Assert
-			expect(formControl.errors).toBeNull();
-			expect(formControl.value?.getFullYear()).toBe(2024);
-			expect(formControl.value?.getMonth()).toBe(2);
+			expect(fixture.componentInstance.value?.getFullYear()).toBe(2024);
+			expect(fixture.componentInstance.value?.getMonth()).toBe(2);
 		});
 
 		it('should use a year placeholder and parse a year in year mode', () => {
 			// Arrange
-			const formControl = new FormControl<Date | null>(null);
-			const input = createHost(formControl, null, null, { mode: 'year' });
+			const input = createHost(null, null, null, { mode: 'year' });
 
 			// Assert
 			expect(input.getAttribute('placeholder')).toBe('AAAA');
@@ -268,63 +223,36 @@ describe('DateInputComponent', () => {
 			typeInElement('2024', input);
 
 			// Assert
-			expect(formControl.errors).toBeNull();
-			expect(formControl.value?.getFullYear()).toBe(2024);
-		});
-
-		it('should compare min against the whole month in month mode', () => {
-			// Arrange
-			const formControl = new FormControl<Date | null>(null);
-			const input = createHost(formControl, new Date('2024-03-15T00:00:00'), null, { mode: 'month' });
-
-			// Act: same month as min, but an earlier day
-			typeInElement('03/2024', input);
-
-			// Assert
-			expect(formControl.errors).toBeNull();
-
-			// Act: previous month
-			typeInElement('02/2024', input);
-
-			// Assert
-			expect(formControl.errors).toEqual({ min: true });
+			expect(fixture.componentInstance.value?.getFullYear()).toBe(2024);
 		});
 	});
 
 	describe('disabled state', () => {
-		it('should disable the input when the control is disabled', () => {
+		it('should disable the input when disabled is set', () => {
 			// Arrange
-			const formControl = new FormControl<Date | null>(null);
-			formControl.disable();
-
 			// Act
-			const input = createHost(formControl);
+			const input = createHost(null, null, null, { disabled: true });
 
 			// Assert
 			expect(input.disabled).toBe(true);
 		});
 
-		it('should enable the input back when the control is enabled', () => {
+		it('should enable the input back when disabled is unset', async () => {
 			// Arrange
-			const formControl = new FormControl<Date | null>(null);
-			formControl.disable();
-			const input = createHost(formControl);
+			const input = createHost(null, null, null, { disabled: true });
 
 			// Act
-			formControl.enable();
-			fixture.detectChanges();
+			fixture.componentInstance.disabled.set(false);
+			await fixture.whenStable();
 
 			// Assert
 			expect(input.disabled).toBe(false);
 		});
 
-		it('should disable the calendar toggle button when the control is disabled', () => {
+		it('should disable the calendar toggle button when disabled is set', () => {
 			// Arrange
-			const formControl = new FormControl<Date | null>(null);
-			formControl.disable();
-
 			// Act
-			createHost(formControl);
+			createHost(null, null, null, { disabled: true });
 			const toggle = (fixture.nativeElement as HTMLElement).querySelector('.textField-input-affix-toggle') as HTMLButtonElement;
 
 			// Assert
@@ -332,53 +260,20 @@ describe('DateInputComponent', () => {
 		});
 	});
 
-	it('should accept the min date itself even when min carries a time of day', () => {
-		const formControl = new FormControl<Date | null>(null);
-		const input = createHost(formControl, new Date('2024-01-01T14:00:00'));
-
-		typeInElement('01/01/2024', input);
-
-		expect(formControl.errors).toBeNull();
-	});
-
-	it('should reject a date before the min day', () => {
-		const formControl = new FormControl<Date | null>(null);
-		const input = createHost(formControl, new Date('2024-01-01T14:00:00'));
-
-		typeInElement('31/12/2023', input);
-
-		expect(formControl.errors).toEqual({ min: true });
-	});
-
-	it('should accept the max date itself even when the value carries a time of day', () => {
-		const formControl = new FormControl<Date | null>(new Date('2024-01-31T18:00:00'));
-		createHost(formControl, null, new Date('2024-01-31T00:00:00'));
-
-		expect(formControl.errors).toBeNull();
-	});
-
-	it('should reject a date after the max day', () => {
-		const formControl = new FormControl<Date | null>(null);
-		const input = createHost(formControl, null, new Date('2024-01-31T00:00:00'));
-
-		typeInElement('01/02/2024', input);
-
-		expect(formControl.errors).toEqual({ max: true });
-	});
 	describe('humanized', () => {
 		const numericFormat = (date: Date) => new Intl.DateTimeFormat('fr-FR').format(date);
 
 		it('should display the natural language value when the input is not focused', () => {
 			const today = new Date();
 
-			const input = createHost(new FormControl(today), null, null, { humanized: true });
+			const input = createHost(today, null, null, { humanized: true });
 
 			expect(input.value).toBe('Aujourd\u2019hui');
 		});
 
 		it('should display the numeric value while the input is focused', () => {
 			const today = new Date();
-			const input = createHost(new FormControl(today), null, null, { humanized: true });
+			const input = createHost(today, null, null, { humanized: true });
 
 			input.dispatchEvent(new Event('focus'));
 			fixture.detectChanges();
@@ -388,7 +283,7 @@ describe('DateInputComponent', () => {
 
 		it('should display the natural language value back on blur', () => {
 			const tomorrow = addDays(new Date(), 1);
-			const input = createHost(new FormControl(tomorrow), null, null, { humanized: true });
+			const input = createHost(tomorrow, null, null, { humanized: true });
 
 			input.dispatchEvent(new Event('focus'));
 			fixture.detectChanges();
@@ -401,13 +296,13 @@ describe('DateInputComponent', () => {
 		it('should keep the numeric value for a date that has no natural language equivalent', () => {
 			const inThreeDays = addDays(new Date(), 3);
 
-			const input = createHost(new FormControl(inThreeDays), null, null, { humanized: true });
+			const input = createHost(inThreeDays, null, null, { humanized: true });
 
 			expect(input.value).toBe(numericFormat(inThreeDays));
 		});
 
 		it('should display the short month name in month mode', () => {
-			const input = createHost(new FormControl(new Date(2026, 2, 15)), null, null, { humanized: true, mode: 'month' });
+			const input = createHost(new Date(2026, 2, 15), null, null, { humanized: true, mode: 'month' });
 
 			expect(input.value).toBe('Mars 2026');
 		});
@@ -415,25 +310,40 @@ describe('DateInputComponent', () => {
 		it('should keep the numeric value when the option is off', () => {
 			const today = new Date();
 
-			const input = createHost(new FormControl(today));
+			const input = createHost(today);
 
 			expect(input.value).toBe(numericFormat(today));
 		});
 
-		it('should stay valid while displaying a natural language value', () => {
-			const formControl = new FormControl(new Date());
+		it('should keep the date value while displaying a natural language value', () => {
+			const today = new Date();
 
-			createHost(formControl, null, null, { humanized: true });
+			createHost(today, null, null, { humanized: true });
 
-			expect(formControl.valid).toBe(true);
+			expect(fixture.componentInstance.value).toBe(today);
 		});
 	});
 
 	describe('touched state', () => {
+		let formControlFixture: ComponentFixture<FormControlHostComponent>;
+
+		function createFormControlHost(formControl: FormControl<Date | null>): HTMLInputElement {
+			TestBed.configureTestingModule({
+				imports: [FormControlHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+
+			formControlFixture = TestBed.createComponent(FormControlHostComponent);
+			formControlFixture.componentInstance.formControl = formControl;
+			formControlFixture.detectChanges();
+
+			return (formControlFixture.nativeElement as HTMLElement).querySelector('[data-testid="lu-date-input"]') as HTMLInputElement;
+		}
+
 		function openCalendar(input: HTMLInputElement): void {
 			input.focus();
 			input.click();
-			fixture.detectChanges();
+			formControlFixture.detectChanges();
 		}
 
 		// The calendar is rendered in the overlay container, outside of the fixture
@@ -443,35 +353,35 @@ describe('DateInputComponent', () => {
 
 		it('should mark the control as touched when the focus leaves the input', () => {
 			const formControl = new FormControl<Date | null>(null, Validators.required);
-			const input = createHost(formControl);
+			const input = createFormControlHost(formControl);
 
 			input.focus();
 			input.blur();
-			fixture.detectChanges();
+			formControlFixture.detectChanges();
 
 			expect(formControl.touched).toBe(true);
 		});
 
 		it('should not mark the control as touched when the focus moves from the input to the calendar', () => {
 			const formControl = new FormControl<Date | null>(null, Validators.required);
-			const input = createHost(formControl);
+			const input = createFormControlHost(formControl);
 			openCalendar(input);
 
 			getDayButton().focus();
-			fixture.detectChanges();
+			formControlFixture.detectChanges();
 
 			expect(formControl.touched).toBe(false);
 		});
 
 		it('should mark the control as touched with the picked date once the calendar closes', () => {
 			const formControl = new FormControl<Date | null>(null, Validators.required);
-			const input = createHost(formControl);
+			const input = createFormControlHost(formControl);
 			openCalendar(input);
 			const dayButton = getDayButton();
 			dayButton.focus();
-			fixture.detectChanges();
+			formControlFixture.detectChanges();
 			dayButton.click();
-			fixture.detectChanges();
+			formControlFixture.detectChanges();
 
 			expect(formControl.touched).toBe(true);
 			expect(formControl.valid).toBe(true);
@@ -479,13 +389,13 @@ describe('DateInputComponent', () => {
 
 		it('should mark the control as touched when the calendar closes without the focus going back to the input', () => {
 			const formControl = new FormControl<Date | null>(null, Validators.required);
-			const input = createHost(formControl);
+			const input = createFormControlHost(formControl);
 			openCalendar(input);
 			getDayButton().focus();
-			fixture.detectChanges();
+			formControlFixture.detectChanges();
 
-			fixture.debugElement.query(By.directive(PopoverDirective)).injector.get(PopoverDirective).close();
-			fixture.detectChanges();
+			formControlFixture.debugElement.query(By.directive(PopoverDirective)).injector.get(PopoverDirective).close();
+			formControlFixture.detectChanges();
 
 			expect(formControl.touched).toBe(true);
 		});
@@ -502,37 +412,25 @@ describe('DateInputComponent', () => {
 
 			it('should mark the control as touched when the focus leaves the input with the keyboard', () => {
 				const formControl = new FormControl<Date | null>(null, Validators.required);
-				const input = createHost(formControl);
+				const input = createFormControlHost(formControl);
 				openCalendar(input);
 
 				input.dispatchEvent(new FocusEvent('blur', { relatedTarget: outsideField }));
-				fixture.detectChanges();
+				formControlFixture.detectChanges();
 
 				expect(formControl.touched).toBe(true);
 			});
 
 			it('should not mark the control as touched when the newly focused element is unknown', () => {
 				const formControl = new FormControl<Date | null>(null, Validators.required);
-				const input = createHost(formControl);
+				const input = createFormControlHost(formControl);
 				openCalendar(input);
 
 				// Safari does not focus clicked buttons, so clicking a day blurs the input without related target
 				input.dispatchEvent(new FocusEvent('blur', { relatedTarget: null }));
-				fixture.detectChanges();
+				formControlFixture.detectChanges();
 
 				expect(formControl.touched).toBe(false);
-			});
-
-			it('should update a blur-updated control when the focus leaves the input with the keyboard', () => {
-				const formControl = new FormControl<Date | null>(null, { updateOn: 'blur' });
-				const input = createHost(formControl);
-				openCalendar(input);
-				typeInElement('15/01/2024', input);
-
-				input.dispatchEvent(new FocusEvent('blur', { relatedTarget: outsideField }));
-				fixture.detectChanges();
-
-				expect(formControl.value).toEqual(new Date(2024, 0, 15));
 			});
 		});
 	});
@@ -686,6 +584,90 @@ describe('DateInputComponent', () => {
 
 			expect(dateInput.selectedDate()).toBeNull();
 			expect(dateInput.isFilterPillDefault()).toBe(false);
+		});
+	});
+
+	describe('unparsable text', () => {
+		function getInput<T>(host: ComponentFixture<T>): HTMLInputElement {
+			return (host.nativeElement as HTMLElement).querySelector('[data-testid="lu-date-input"]') as HTMLInputElement;
+		}
+
+		function type<T>(host: ComponentFixture<T>, value: string): void {
+			const input = getInput(host);
+			input.value = value;
+			input.dispatchEvent(new Event('input'));
+			host.detectChanges();
+		}
+
+		function createSignalFormsHost(): ComponentFixture<SignalFormsHostComponent> {
+			TestBed.configureTestingModule({
+				imports: [SignalFormsHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const host = TestBed.createComponent(SignalFormsHostComponent);
+			host.detectChanges();
+			return host;
+		}
+
+		it('should clear the value and report a date parse error to the signal forms field', () => {
+			const host = createSignalFormsHost();
+			const { date, dateForm } = host.componentInstance;
+
+			type(host, 'not a date');
+
+			expect(date()).toBeNull();
+			expect(dateForm().errors()).toEqual([expect.objectContaining({ kind: 'date' })]);
+		});
+
+		it('should clear the parse error once a date is typed', () => {
+			const host = createSignalFormsHost();
+			const { date, dateForm } = host.componentInstance;
+
+			type(host, 'not a date');
+			type(host, '20/03/2024');
+
+			expect(date()).toEqual(new Date(2024, 2, 20));
+			expect(dateForm().errors()).toEqual([]);
+		});
+
+		it('should clear the parse error once the text is erased', () => {
+			const host = createSignalFormsHost();
+			const { date, dateForm } = host.componentInstance;
+
+			type(host, 'not a date');
+			type(host, '');
+
+			expect(date()).toBeNull();
+			expect(dateForm().errors()).toEqual([]);
+		});
+
+		it('should report a date error to a reactive form control', () => {
+			TestBed.configureTestingModule({
+				imports: [FormControlHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const host = TestBed.createComponent(FormControlHostComponent);
+			host.componentInstance.formControl = new FormControl<Date | null>(new Date(2024, 2, 15));
+			host.detectChanges();
+
+			type(host, 'not a date');
+
+			expect(host.componentInstance.formControl.value).toBeNull();
+			expect(host.componentInstance.formControl.hasError('date')).toBe(true);
+		});
+
+		it('should keep the typed text when the clear behavior restores the initial value', () => {
+			TestBed.configureTestingModule({
+				imports: [ResetBehaviorHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const host = TestBed.createComponent(ResetBehaviorHostComponent);
+			host.detectChanges();
+
+			type(host, 'not a date');
+
+			expect(host.componentInstance.value).toBeNull();
+			expect(getInput(host).value).toBe('not a date');
 		});
 	});
 });

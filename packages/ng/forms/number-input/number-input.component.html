@@ -43,7 +43,10 @@
 			type="number"
 			class="textField-input-value"
 			[placeholder]="placeholder()"
-			[formControl]="ngControl.control"
+			[value]="value()"
+			[disabled]="disabled()"
+			(input)="onInput(inputElement)"
+			(blur)="touch.emit()"
 			[step]="step()"
 			[min]="min() ?? null"
 			[max]="max() ?? null"
@@ -60,8 +63,8 @@
 </div>
 
 <ng-container *luPresentationDisplayDefault>
-	@if (ngControl.value !== null && ngControl.value !== undefined && ngControl.value !== "") {
-		{{ ngControl.value }}
+	@if (value() !== null && value() !== undefined) {
+		{{ value() }}
 	} @else {
 		<lu-presentation-no-value />
 	}

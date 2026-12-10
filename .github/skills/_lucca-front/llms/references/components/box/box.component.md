@@ -32,7 +32,7 @@ import { RadioComponent, RadioGroupInputComponent } from '@lucca-front/ng/forms'
 
 ```html
 <lu-form-field label="Légende" hiddenLabel inline>
-	<lu-radio-group-input [(ngModel)]="example" arrow="neutral">
+	<lu-radio-group-input [(value)]="example" arrow="neutral">
 		<lu-radio [value]="1">Option A</lu-radio>
 		<lu-radio [value]="2">Option B</lu-radio>
 		<lu-radio [value]="3">Option C</lu-radio>

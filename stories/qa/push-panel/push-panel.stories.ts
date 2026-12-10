@@ -1,6 +1,5 @@
 import { allLegumes } from '@/stories/forms/select/select.utils';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { AppLayoutComponent } from '@lucca-front/ng/app-layout';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { ContainerComponent } from '@lucca-front/ng/container';
@@ -44,7 +43,6 @@ class DeprecatedContentComponent implements ILuModalContent {
 		ContainerComponent,
 		FormFieldComponent,
 		SwitchInputComponent,
-		FormsModule,
 		PopoverDirective,
 		LuTooltipTriggerDirective,
 		LuSimpleSelectInputComponent,
@@ -161,11 +159,11 @@ class PushPanelStory {
 	private modal = inject(LuModal);
 	private sidepanel = inject(LuSidepanel);
 
+	showPushPanel = false;
+
 	allLegumes = allLegumes;
 	simpleExample = allLegumes[0];
 	multiExample = allLegumes;
-
-	showPushPanel = false;
 
 	showToast() {
 		this.toasts.addToast({
