@@ -11,6 +11,7 @@ import { MobileNavigationComponent } from './mobile-navigation.component';
 		<lu-mobile-navigation label="App">
 			<lu-mobile-navigation-item><a luMobileNavigationLink href="/home" icon="home" active>Home</a></lu-mobile-navigation-item>
 			<lu-mobile-navigation-item><a luMobileNavigationLink href="/inbox" icon="email" [counter]="3">Inbox</a></lu-mobile-navigation-item>
+			<lu-mobile-navigation-item><a luMobileNavigationLink href="/tasks" icon="todolist" [counter]="0">Tasks</a></lu-mobile-navigation-item>
 			<lu-mobile-navigation-item><button type="button" luMobileNavigationLink icon="menuBurger" active>More</button></lu-mobile-navigation-item>
 		</lu-mobile-navigation>
 	`,
@@ -32,7 +33,7 @@ describe(MobileNavigationComponent.name, () => {
 		// Assert
 		expect(element.querySelector('lu-mobile-navigation.mobileNavigation > nav')?.getAttribute('aria-label')).toBe('App');
 		const items = element.querySelectorAll('ul.mobileNavigation-list > lu-mobile-navigation-item.mobileNavigation-list-item[role="listitem"]');
-		expect(items.length).toBe(3);
+		expect(items.length).toBe(4);
 	});
 
 	it('should render the icon and mark the active anchor as the current page', () => {
@@ -53,6 +54,7 @@ describe(MobileNavigationComponent.name, () => {
 	it('should display the counter only when provided', () => {
 		// Assert
 		expect(element.querySelector('a[href="/inbox"] .mobileNavigation-list-item-link-counter')?.textContent?.trim()).toBe('3');
+		expect(element.querySelector('a[href="/tasks"] .mobileNavigation-list-item-link-counter')?.textContent?.trim()).toBe('0');
 		expect(element.querySelector('a[href="/home"] .mobileNavigation-list-item-link-counter')).toBeNull();
 	});
 });
