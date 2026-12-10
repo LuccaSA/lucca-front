@@ -243,7 +243,7 @@ function migrateTemplate(path: string, template: string, component: ClassDeclara
 			state.symbolsToImport.add('ReorderDirective');
 			currentSchematicContext.logSuccess(`Adding luReorder on ${listSnippet} in ${path}`);
 
-			const { unlabelledItems, replacedHandles, itemsWithoutHandle } = migrateItems(template, list, lists, updates, commentedItems, state);
+			const { unlabelledItems, replacedHandles, keptHandles, itemsWithoutHandle } = migrateItems(template, list, lists, updates, commentedItems, state);
 
 			if (unlabelledItems.length > 0) {
 				currentSchematicContext.warn(
@@ -254,6 +254,12 @@ function migrateTemplate(path: string, template: string, component: ClassDeclara
 			if (replacedHandles.length > 0) {
 				currentSchematicContext.warn(
 					`${path}: the drag handles of ${listSnippet} were replaced with <lu-reorder-handle />, which renders its own button and icon: check that nothing was lost from their content or bindings: ${replacedHandles.join(', ')}`,
+				);
+			}
+
+			if (keptHandles.length > 0) {
+				currentSchematicContext.warn(
+					`${path}: the drag handles of ${listSnippet} carry a template reference that the template may use, they were kept: replace them with <lu-reorder-handle /> (and import ReorderHandleComponent), their items are marked with a TODO comment: ${keptHandles.join(', ')}`,
 				);
 			}
 
@@ -269,7 +275,8 @@ function migrateTemplate(path: string, template: string, component: ClassDeclara
 /**
  * Items have no generic way to get a label: the ones without `luReorderItemLabel` are marked with a TODO comment.
  * Their `cdkDragHandle` elements are replaced with `lu-reorder-handle`, and the items without a handle are marked with a TODO comment,
- * unless they are Lucca Front items that render their own handle.
+ * unless they are Lucca Front items that render their own handle. A handle carrying a template reference (`#tooltip`) is kept,
+ * and its item marked with a TODO comment: the rest of the template may use the reference.
  * Returns the snippets of the items and handles to check, for the log.
  */
 function migrateItems(
@@ -279,10 +286,11 @@ function migrateItems(
 	updates: FileUpdate[],
 	commentedItems: Set<number>,
 	state: MigrationState,
-): { unlabelledItems: string[]; replacedHandles: string[]; itemsWithoutHandle: string[] } {
+): { unlabelledItems: string[]; replacedHandles: string[]; keptHandles: string[]; itemsWithoutHandle: string[] } {
 	const nestedLists = lists.filter((other) => other !== list && isWithin(other, list));
 	const unlabelledItems: string[] = [];
 	const replacedHandles: string[] = [];
+	const keptHandles: string[] = [];
 	const itemsWithoutHandle: string[] = [];
 
 	new HtmlAstVisitor(list.children).visitElements(/.*/, (item) => {
@@ -322,15 +330,22 @@ function migrateItems(
 			}
 		});
 
-		handles.forEach((handle) => {
+		const [referencedHandles, replaceableHandles] = partition(handles, hasReference);
+
+		replaceableHandles.forEach((handle) => {
 			replacedHandles.push(getOpeningTagSnippet(template, handle));
 			updates.push({ position: handle.sourceSpan.start.offset, oldContent: template.slice(handle.sourceSpan.start.offset, getEnd(handle)), newContent: getReorderHandle(handle) });
 		});
 
-		if (handles.length > 0) {
+		if (replaceableHandles.length > 0) {
 			state.symbolsToImport.add('ReorderHandleComponent');
 			state.handlesReplaced = true;
-		} else if (!hasReorderHandle && !hasBuiltInHandle(item)) {
+		}
+
+		if (referencedHandles.length > 0) {
+			keptHandles.push(...referencedHandles.map((handle) => getOpeningTagSnippet(template, handle)));
+			todos.push(handleTodoComment);
+		} else if (handles.length === 0 && !hasReorderHandle && !hasBuiltInHandle(item)) {
 			todos.push(handleTodoComment);
 			itemsWithoutHandle.push(getOpeningTagSnippet(template, item));
 		}
@@ -341,7 +356,7 @@ function migrateItems(
 		}
 	});
 
-	return { unlabelledItems, replacedHandles, itemsWithoutHandle };
+	return { unlabelledItems, replacedHandles, keptHandles, itemsWithoutHandle };
 }
 
 /** `lu-reorder-handle` keeps the static classes of the former handle, except the button ones: it renders its own `luButton`. */
@@ -608,6 +623,20 @@ function hasAttribute(element: TmplAstElement, name: string): boolean {
 /** Whether the element carries `name` as a static attribute, an input or an output. */
 function hasBinding(element: TmplAstElement, name: string): boolean {
 	return [...element.attributes, ...element.inputs, ...element.outputs].some((binding) => binding.name === name);
+}
+
+/** Whether the element, or one of its descendants, declares a template reference (`#name`). */
+function hasReference(element: TmplAstElement): boolean {
+	const { angularCompiler } = currentSchematicContext;
+	let found = false;
+	new HtmlAstVisitor(element).visitNodes((node) => {
+		found ||= (node instanceof angularCompiler.TmplAstElement || node instanceof angularCompiler.TmplAstTemplate) && node.references.length > 0;
+	});
+	return found;
+}
+
+function partition<T>(items: T[], predicate: (item: T) => boolean): [T[], T[]] {
+	return [items.filter(predicate), items.filter((item) => !predicate(item))];
 }
 
 function isWithin(inner: TmplAstElement, outer: TmplAstElement): boolean {
