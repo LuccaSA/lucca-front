@@ -47,6 +47,17 @@ class GardenTriggerComponent {
 	readonly dialog = inject(LuDialogService);
 }
 
+/** Dialog content that opens its own dialogs, through a trigger rendered inside it */
+@Component({
+	selector: 'lu-garden-shed-dialog-test',
+	template: '<lu-garden-trigger-test />',
+	imports: [GardenTriggerComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class GardenShedDialogComponent {
+	readonly trigger = viewChild.required(GardenTriggerComponent);
+}
+
 type GardenDialogConfig = Omit<LuDialogConfig<GardenDialogComponent>, 'content'>;
 
 describe(LuDialogService.name, () => {
@@ -134,6 +145,91 @@ describe(LuDialogService.name, () => {
 
 			// Assert
 			expect(dialogElement()?.getAttribute('role')).toBe('alertdialog');
+		});
+	});
+
+	describe('modal', () => {
+		let page: HTMLElement;
+
+		/** The Tab stops the focus trap puts around the dialog */
+		function focusTrapAnchors(): HTMLElement[] {
+			return [...overlay().querySelectorAll<HTMLElement>('.cdk-focus-trap-anchor')];
+		}
+
+		beforeEach(() => {
+			// The page content next to the overlay container
+			page = document.createElement('main');
+			document.body.append(page);
+		});
+
+		afterEach(() => page.remove());
+
+		it('should hide the rest of the page from assistive technologies by default', () => {
+			// Act
+			open();
+			TestBed.tick();
+
+			// Assert
+			expect(page.getAttribute('aria-hidden')).toBe('true');
+		});
+
+		it('should trap the focus by default', () => {
+			// Act
+			open();
+
+			// Assert
+			expect(focusTrapAnchors().length).toBeGreaterThan(0);
+			expect(focusTrapAnchors().every((anchor) => anchor.getAttribute('tabindex') === '0')).toBe(true);
+		});
+
+		it('should leave the rest of the page to assistive technologies when modal is false', () => {
+			// Act
+			open({ modal: false });
+			TestBed.tick();
+
+			// Assert
+			expect(page.hasAttribute('aria-hidden')).toBe(false);
+		});
+
+		it('should let the focus leave the dialog when modal is false', () => {
+			// Act
+			open({ modal: false });
+
+			// Assert
+			expect(focusTrapAnchors().some((anchor) => anchor.hasAttribute('tabindex'))).toBe(false);
+		});
+
+		it('should keep the class the dialog layout relies on when modal is false', () => {
+			// Act
+			open({ modal: false });
+
+			// Assert
+			expect(dialogElement()?.classList).toContain('cdk-dialog-container');
+		});
+
+		it('should still trap the focus of a dialog opened from a non-modal one', () => {
+			// Arrange
+			const shed = service.open({ content: GardenShedDialogComponent, modal: false });
+			TestBed.tick();
+
+			// Act
+			shed.instance!.trigger().dialog.open({ content: GardenDialogComponent });
+			TestBed.tick();
+
+			// Assert
+			const dialogs = overlay().querySelectorAll<HTMLElement>('[role="dialog"]');
+			const anchors = [...dialogs[1].parentElement!.querySelectorAll<HTMLElement>('.cdk-focus-trap-anchor')];
+			expect(anchors.length).toBeGreaterThan(0);
+			expect(anchors.every((anchor) => anchor.getAttribute('tabindex') === '0')).toBe(true);
+		});
+
+		it('should still focus the dialog content when modal is false', () => {
+			// Act
+			open({ modal: false });
+			TestBed.tick();
+
+			// Assert
+			expect(dialogElement()?.contains(document.activeElement)).toBe(true);
 		});
 	});
 
