@@ -130,11 +130,12 @@ export class PhoneNumberInputComponent implements FormValueControl<string> {
 			if (!rawValue) {
 				return { value: '' };
 			}
-			const { number, isValid } = tryParsePhoneNumber(
+			// The validity of the number is not checked here, it is up to the `validPhoneNumber` validator of the schema.
+			const { number } = tryParsePhoneNumber(
 				rawValue,
 				untracked(() => this.countryCode()),
 			);
-			return isValid ? { value: number } : { value: number, error: { kind: 'phoneNumber' } };
+			return { value: number };
 		},
 		format: (value) =>
 			value

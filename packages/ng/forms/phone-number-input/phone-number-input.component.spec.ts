@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component, input, LOCALE_ID, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, LOCALE_ID, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import { vi } from 'vitest';
 import { PhoneNumberInputComponent } from './phone-number-input.component';
 import { PhoneNumberInputAutocomplete } from './phone-number-input.type';
 import { CountryCode } from './types';
+import { PhoneNumberValidationError, validPhoneNumber } from './validators';
 
 @Component({
 	selector: 'lu-phone-number-input-host',
@@ -91,15 +93,12 @@ describe(PhoneNumberInputComponent.name, () => {
 			expect(host.formControl.value).toBe('0698765432');
 		});
 
-		it('should report a phoneNumber parse error for an invalid typed number', () => {
-			// Act & Assert
+		it('should not validate the typed number on its own', () => {
+			// Act
 			type('+3361');
-			expect(host.formControl.hasError('phoneNumber')).toBe(true);
 
-			type('+33012345678');
-			expect(host.formControl.hasError('phoneNumber')).toBe(true);
-
-			type('+33612345678');
+			// Assert
+			expect(host.formControl.value).toBe('+3361');
 			expect(host.formControl.errors).toBeNull();
 		});
 
@@ -110,7 +109,6 @@ describe(PhoneNumberInputComponent.name, () => {
 
 			// Assert
 			expect(host.formControl.value).toBe('abc');
-			expect(host.formControl.hasError('phoneNumber')).toBe(true);
 		});
 
 		it('should switch country and emit countryChange when an international number of another country is typed', () => {
@@ -187,5 +185,60 @@ describe(PhoneNumberInputComponent.name, () => {
 			// Assert
 			expect(names).toEqual(['Afrique du Sud', 'Albanie', 'Algérie', 'Allemagne']);
 		});
+	});
+});
+
+@Component({
+	selector: 'lu-phone-number-input-signal-host',
+	imports: [FormField, PhoneNumberInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: ` <lu-phone-number-input [formField]="phoneForm" /> `,
+})
+class PhoneNumberInputSignalHostComponent {
+	readonly phone = signal('+33612345678');
+
+	readonly phoneForm = form(this.phone, (path) => validPhoneNumber(path));
+}
+
+describe(`${PhoneNumberInputComponent.name} with signal forms`, () => {
+	let fixture: ComponentFixture<PhoneNumberInputSignalHostComponent>;
+	let host: PhoneNumberInputSignalHostComponent;
+
+	function errors(): { kind: string; reason?: string }[] {
+		return host
+			.phoneForm()
+			.errors()
+			.map((error) => ({ kind: error.kind, reason: (error as Partial<PhoneNumberValidationError>).reason }));
+	}
+
+	beforeEach(async () => {
+		TestBed.configureTestingModule({ imports: [PhoneNumberInputSignalHostComponent], providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] });
+		fixture = TestBed.createComponent(PhoneNumberInputSignalHostComponent);
+		host = fixture.componentInstance;
+		fixture.detectChanges();
+		await fixture.whenStable();
+	});
+
+	it('should report a single phoneNumber error for an invalid typed number', async () => {
+		// Assert
+		expect(errors()).toEqual([]);
+
+		// Act
+		const numberInput = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('input#phoneNumberFieldsetTextfieldInput')!;
+		numberInput.value = '06';
+		numberInput.dispatchEvent(new Event('input'));
+		fixture.detectChanges();
+		await fixture.whenStable();
+
+		// Assert
+		expect(errors()).toEqual([{ kind: 'phoneNumber', reason: 'TOO_SHORT' }]);
+	});
+
+	it('should report a phoneNumber error for an invalid number set by code', () => {
+		// Act
+		host.phone.set('+336');
+
+		// Assert
+		expect(errors()).toEqual([{ kind: 'phoneNumber', reason: 'TOO_SHORT' }]);
 	});
 });

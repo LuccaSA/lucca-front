@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/
 import { form, FormField } from '@angular/forms/signals';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FORM_FIELD_SIZE, FormFieldComponent } from '@lucca-front/ng/form-field';
-import { CountryCode, PHONE_NUMBER_INPUT_AUTOCOMPLETE, PhoneNumberInputComponent } from '@lucca-front/ng/forms/phone-number-input';
+import { CountryCode, PHONE_NUMBER_INPUT_AUTOCOMPLETE, PhoneNumberInputComponent, validPhoneNumber } from '@lucca-front/ng/forms/phone-number-input';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
@@ -114,7 +114,8 @@ export const Basic: StoryObj<PhoneNumberInputComponent & FormFieldComponent & { 
 		},
 		country: {
 			control: { type: 'text' },
-			description: 'Pays utilisé par défaut (code ISO, ex. <code>FR</code>). Alias de <code>defaultCountryCode</code>. Aucun pays par défaut. Le pays déduit du numéro ou sélectionné par l’utilisateur est prioritaire.',
+			description:
+				'Pays utilisé par défaut (code ISO, ex. <code>FR</code>). Alias de <code>defaultCountryCode</code>. Aucun pays par défaut. Le pays déduit du numéro ou sélectionné par l’utilisateur est prioritaire.',
 			table: { category: 'inputs', type: { summary: 'CountryCode' } },
 		},
 		allowedCountries: {
@@ -171,7 +172,7 @@ export const Basic: StoryObj<PhoneNumberInputComponent & FormFieldComponent & { 
 })
 class PhoneNumberInputSignalFormsStory {
 	readonly model = signal({ phone: '+33612345678' });
-	readonly form = form(this.model);
+	readonly form = form(this.model, (path) => validPhoneNumber(path.phone));
 }
 
 export const SignalForms: StoryObj = {
@@ -179,7 +180,7 @@ export const SignalForms: StoryObj = {
 		docs: {
 			description: {
 				story:
-					'Pilotage par signal forms : `lu-phone-number-input` implémente `FormValueControl<string>` et se branche sur un champ via la directive `[formField]`. Aucun validator n’est nécessaire dans le schema : une saisie non valide remonte automatiquement une parse error de kind `phoneNumber` sur le champ.',
+					'Pilotage par signal forms : `lu-phone-number-input` implémente `FormValueControl<string>` et se branche sur un champ via la directive `[formField]`. Le composant ne valide pas le numéro lui-même : ajoutez le validator `validPhoneNumber` au schema pour remonter une erreur de kind `phoneNumber` sur le champ, avec sa `reason`.',
 			},
 		},
 	},
