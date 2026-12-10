@@ -122,10 +122,7 @@
 	// Misc & oldies
 	.scrollBox,
 	.suggestion,
-	.section,
-	.collapse,
-	.titleSection,
-	.contentSection {
+	.collapse {
 		outline: 2px dashed springgreen;
 		outline-offset: 3px;
 	}
@@ -310,6 +307,9 @@
 	.card,
 	.resourceCard,
 	lu-resource-card,
+	.section,
+	.titleSection,
+	.contentSection,
 	lu-skeleton-table {
 		outline: 2px solid red;
 		outline-offset: 3px;
