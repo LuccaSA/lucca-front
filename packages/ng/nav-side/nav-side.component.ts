@@ -34,6 +34,7 @@ export class NavSideComponent {
 
 	/**
 	 * Displays the compact version of the navigation, with icons above the labels
+	 * Meant for navigations without groups: their submenus are not displayed in this mode
 	 */
 	readonly compact = input(false, { transform: luBooleanAttribute });
 
