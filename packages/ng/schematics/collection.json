@@ -179,6 +179,14 @@
       "factory": "./lu-label/index",
       "schema": "./lu-label/schema.json"
     },
+    "lu-resource-card": {
+      "description": "Replace the deprecated lu-resource-card with lu-card where Card has an equivalent, and write a migration report",
+      "factory": "./lu-resource-card/index",
+      "schema": "./lu-resource-card/schema.json",
+      "documentation": {
+        "description": "Remplacement de Resource card par Card, quand Card a un équivalent."
+      }
+    },
     "reorder": {
       "description": "Make cdkDropList lists accessible with luReorder: keyboard and menu moves, announcements",
       "factory": "./reorder/index",

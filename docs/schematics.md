@@ -2,6 +2,7 @@
 
 | Description | Versions | Commande |
 | --- | --- | --- |
+| Remplacement de Resource card par Card, quand Card a un équivalent. | Prochaine version | `ng g @lucca-front/ng:lu-resource-card` |
 | Migration du file upload : taille par défaut, affichage du `FileEntry` et `.fileEntryDisplayWrapper`. | 22.0.3+ | `ng g @lucca-front/ng:file-upload` |
 | Migration des NgModules, types et inputs/outputs dépréciés vers leurs équivalents standalone. | 21.3+ | `ng g @lucca-front/ng:deprecated-resolver` |
 | Remplacement des Grid HTML par `<lu-grid>` | 21.3+ | `ng g @lucca-front/ng:lu-grid` |
