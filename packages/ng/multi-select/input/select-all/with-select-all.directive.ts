@@ -210,7 +210,7 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 
 		this.#selectWriteValue(nextValues);
 		this.#onSelectValuesChange(nextValues);
-		this.select.focusInput$.next({ keepClue: true });
+		this.select.focusInput();
 	}
 
 	override isSelected(option: TValue, selectedOptions: TValue[], optionComparer: LuOptionComparer<TValue>): boolean {
