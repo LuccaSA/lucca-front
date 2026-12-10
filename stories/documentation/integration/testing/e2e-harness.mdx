@@ -1,0 +1,513 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DateInputStories from '../../forms/date2/date-input.stories';
+import * as DateRangeInputStories from '../../forms/date2/date-range-input.stories';
+import * as TextFieldStories from '../../forms/fields/text/angular/text-field.stories';
+import * as FilterBarStories from '../../forms/filter-pills/angular/filter-bar.stories';
+import * as MultiSelectStories from '../../forms/select/multi-select.stories';
+import * as SimpleSelectStories from '../../forms/select/simple-select.stories';
+import * as DataTableDraggableStories from '../../listings/data-table/angular/draggable.stories';
+import * as DialogStories from '../../overlays/dialog/dialog.stories';
+import * as ToastsStories from '../../overlays/toasts/toasts.stories';
+
+<Meta title="Documentation/Integration/Testing/E2E harness" />
+
+# End-to-end harnesses
+
+`@lucca-front/e2e-harness` gives your Playwright tests a vocabulary for our components.
+
+A harness wraps one component instance and exposes what a test actually means — `selectOption`,
+`selectedLabel`, `isDisabled` — instead of the markup the component happens to be made of today.
+Your product stops writing CSS selectors against our internals, and we stop breaking your test
+suite whenever a class name or a DOM structure changes.
+
+```ts
+// Before: coupled to our DOM, broken by any refactor of the select.
+await page.click('lu-simple-select .simpleSelect-field');
+await page.click('.cdk-overlay-pane [role="option"]:has-text("Lucca Paris")');
+await expect(page.locator('.simpleSelect-field-value')).toHaveText('Lucca Paris');
+
+// After: coupled to the behaviour, which is what the test was about.
+const establishment = LuSimpleSelectHarness.byLabel(page, 'Établissement');
+await establishment.selectOption('Lucca Paris');
+await expect.poll(() => establishment.selectedLabel()).toBe('Lucca Paris');
+```
+
+This page documents the MVP: the two selects, the two date inputs, the text inputs, the filter
+pills, the dialog, the data table and the toasts. **What the MVP does not cover**, at the bottom,
+lists what is still missing and how to ask for it.
+
+## Install
+
+```bash
+npm install --save-dev @lucca-front/e2e-harness
+```
+
+`@playwright/test` is a peer dependency. Pin the harness on the same major as `@lucca-front/ng`:
+the two are released together, and a harness only knows the components of its own version.
+
+## A first test
+
+```ts
+import { expect, test } from '@playwright/test';
+import { LuSimpleSelectHarness } from '@lucca-front/e2e-harness/simple-select';
+
+test('picks an establishment', async ({ page }) => {
+	await page.goto('/employees/new');
+
+	const establishment = LuSimpleSelectHarness.byLabel(page, 'Établissement');
+
+	await establishment.search('Par');
+	await establishment.selectOption('Lucca Paris');
+
+	await expect.poll(() => establishment.selectedLabel()).toBe('Lucca Paris');
+});
+```
+
+## Finding a component
+
+A harness is found the same three ways:
+
+- `byLabel(scope, label)` — through the label of the form field wrapping the component;
+- `byTestId(scope, testId)` — through a `data-testid` carried by the component element itself;
+- `from(locator)` — around a locator you built yourself.
+
+A few components have no label to be found by. A dialog is found by its title (`byTitle`), or as
+the one on top of the stack (`topmost`). The toasts and a filter bar are found with `on(scope)`,
+since a page or a section holds only one. A data table has no accessible name today, so it is
+found with `byTestId` or `from`.
+
+`scope` is a `Page` to search the whole document, or a `Locator` to search inside a dialog, a form
+section or a table row:
+
+```ts
+const dialog = page.getByRole('dialog');
+const country = LuSimpleSelectHarness.byLabel(dialog, 'Pays');
+```
+
+The label of a form field is matched as a substring, case-insensitive, because several of our
+selects fold their current value into the accessible name of their control. Options and values
+are matched on their whole text, case-sensitive: `option('Paris')` never reaches `Paris Nord`. A
+`RegExp` works anywhere a label is expected, and is tested as it is.
+
+## Simple select
+
+<Canvas of={SimpleSelectStories.Basic} sourceState="none" />
+
+The select above is the very story the harness tests run against. Driven by a harness:
+
+```ts
+const legume = LuSimpleSelectHarness.byLabel(page, 'Label');
+
+await legume.open();
+expect(await legume.panel().optionLabels()).toContain('Carotte');
+
+await legume.selectOption('Carotte'); // opens if needed, then waits for the panel to close
+await expect.poll(() => legume.selectedLabel()).toBe('Carotte');
+
+await legume.clear();
+await expect.poll(() => legume.hasValue()).toBe(false);
+```
+
+- `selectOption(label)` — picks an option, waiting for the panel to close;
+- `selectedLabel()` — the text of the current value, `null` when empty;
+- `hasValue()` — whether the select holds a value;
+- `clear()` / `canClear()` — empties it through its clear button, and whether one is offered;
+- `open()` / `close()` — drives the panel, doing nothing when it is already in that state;
+- `isOpen()` / `isDisabled()` — state of the select;
+- `isSearchable()` — whether typing filters the options;
+- `search(clue)` — opens the panel and types a clue;
+- `panel()` — the panel harness, see below;
+- `highlightedOptionLabel()` — the option the keyboard is on, the one `Enter` would pick.
+
+The full member-by-member reference lives in the
+[package README](https://github.com/LuccaSA/lucca-front/blob/master/packages/e2e-harness/README.md),
+which is also what npm shows.
+
+## Multi select
+
+<Canvas of={MultiSelectStories.Basic} sourceState="none" />
+
+A multi select holds several values at once, so it reads them as a list and toggles them one by
+one — the panel stays open, as it does for a user picking values in a row:
+
+```ts
+const legumes = LuMultiSelectHarness.byLabel(page, 'Label');
+
+await legumes.selectOption('Carotte');
+await legumes.selectOption('Betterave');
+await legumes.deselectOption('Carotte');
+await legumes.removeValue('Betterave'); // through the chip's own button, no panel needed
+
+await expect.poll(() => legumes.selectedLabels()).toEqual([]);
+```
+
+`selectOption` and `deselectOption` state where the value should end up and do nothing when it is
+already there; `toggleOption` flips it whichever state it is in. To set the whole value at once,
+whatever the select already holds:
+
+```ts
+await legumes.setValue(['Carotte', 'Betterave']);
+await legumes.setValue([]); // empties it
+```
+
+`setValue` reads what is held off the panel, not off the chips, so it is right on a select given a
+`maxValuesShown` that displays only part of its value — `hiddenValuesCount()` reports the rest.
+The resulting order is the select's own: an option already held keeps its place.
+
+## The panel and its options
+
+`select.panel()` is only meaningful while that select's panel is open. The panel lives in an
+overlay shared by the whole page, and opening a select closes any other one, so there is at most
+one at a time.
+
+```ts
+const panel = legumes.panel();
+
+await panel.optionLabels(); // every option, in display order
+await panel.option('Carotte').isSelected();
+await panel.option('Carotte').isDisabled();
+await panel.isLoading(); // showing skeletons
+await panel.isEmpty(); // showing its empty state
+await panel.statusMessage(); // the message shown in place of the options
+await panel.scrollToEnd(); // asks a paginated select for its next page
+```
+
+## Rows that are not options
+
+A panel can offer two rows that look like options and are not: the one that makes an option out of
+the current search, and the one that takes every option at once. They are actions, so they are
+driven from the select in a single call and left out of `options()` and `optionLabels()`:
+
+```ts
+await select.addOption('Rutabaga'); // searches, then takes the row the panel offers
+await select.canAddOption();
+
+await legumes.selectAll();
+await legumes.selectAllState(); // 'none' | 'some' | 'all', or null without a select-all row
+```
+
+`addOption` only reports the clue to the select: what the new option becomes is your own
+`addOption` handler, so wait on the value rather than assuming it is there.
+
+## Tree selects
+
+<Canvas of={MultiSelectStories.Tree} sourceState="none" />
+
+`treeSelect` is a directive, not a component: there is no `lu-tree-select` to wrap, and a tree is
+driven through the simple or multi select harness it is applied to. What changes is the panel,
+which takes the `tree` role and nests its options:
+
+```ts
+const panel = legumes.panel();
+await legumes.open();
+
+expect(await panel.isTree()).toBe(true);
+expect(await panel.option('Carotte').hasChildren()).toBe(true);
+await panel.rootOptions(); // the top level, each node holding its own children
+
+// Picks the node and its whole subtree. The two shortcuts the panel offers on a node:
+await panel.option('Carotte').selectOnlyParent();
+await panel.option('Carotte').selectOnlyChildren();
+```
+
+A node renders its children inside its own element, so an option is always matched, read and
+clicked on its own row — `option('Carotte')` never resolves to one of its children, and
+`optionLabels()` lists each node's own label.
+
+## Date input
+
+<Canvas of={DateInputStories.Basic} sourceState="none" />
+
+A date input takes a day two ways, because they test different things: through the calendar, as a
+user clicking it, or through the field, as a user typing it.
+
+```ts
+import { LuDateInputHarness } from '@lucca-front/e2e-harness/date-input';
+
+const birthday = LuDateInputHarness.byLabel(page, 'Date de naissance');
+
+await birthday.selectDate('1990-07-14'); // or new Date(1990, 6, 14)
+await birthday.typeDate('14/07/1990'); // in the format the input displays
+
+await expect.poll(() => birthday.value()).toBe('14/07/1990');
+expect(await birthday.isDateDisabled('1890-01-01')).toBe(true);
+```
+
+`selectDate` works whatever the locale: a calendar cell only exposes its number, so the harness
+reaches a day by position — the year by its number, the month by its place in the year, the day by
+its number among that month's days. It throws on a day the calendar refuses, through `min`, `max`
+or `getCellInfo`. `typeDate` takes its text as it is, an unreadable one included, which is how the
+input's validation is tested.
+
+The value is read as the text the field displays, not as a `Date`: turning it back into a date
+needs your application's locale, which the test has no business knowing better than the input.
+Only the `day` mode is covered for now.
+
+## Date range input
+
+<Canvas of={DateRangeInputStories.WithShortcuts} sourceState="none" />
+
+A period is taken the same two ways, plus the shortcuts the input offers. Each bound is read on its
+own, since a period can be open on one side:
+
+```ts
+import { LuDateRangeInputHarness } from '@lucca-front/e2e-harness/date-range-input';
+
+const leave = LuDateRangeInputHarness.byLabel(page, 'Période');
+
+await leave.selectRange('2026-07-14', '2026-08-02');
+await leave.typeRange('14/07/2026', '02/08/2026');
+await leave.selectShortcut('Last month');
+
+await expect.poll(() => leave.startValue()).toBe('01/11/2026');
+expect(await leave.endValue()).toBe('30/11/2026');
+```
+
+The calendars of a range input can't zoom out to the years, so `selectRange` pages them month by
+month. It still works whatever the locale: it reads the year in the heading, where it is written in
+digits, and tells the month by the first February it meets or the year changing on the way. A day
+far from the month shown costs a click per month.
+
+## Text input
+
+<Canvas of={TextFieldStories.Basic} sourceState="none" />
+
+A text input takes its value two ways, because they test different things: in one go, as a user
+pasting it and moving on, or key by key, as a user typing it.
+
+```ts
+import { LuTextInputHarness } from '@lucca-front/e2e-harness/text-input';
+
+const email = LuTextInputHarness.byLabel(page, 'Courriel');
+
+await email.setValue(''); // replaces the value, then leaves the field
+await expect.poll(() => email.isInvalid()).toBe(true);
+await expect.poll(() => email.message()).toBe('Ce champ est obligatoire');
+
+await email.type('jane@example.com'); // at the end of the value, staying in the field
+await email.blur();
+await expect.poll(() => email.isInvalid()).toBe(false);
+```
+
+`setValue` leaves the field, which is what marks it touched and gets it validated. `type` stays in
+it, for a mask or an application reacting to each key, so call `blur()` after it. Both throw on a
+disabled field.
+
+The value is read as it is, spaces included, `null` when empty: a masked input reads as it displays.
+The message, the invalid and the required states are read off the control's ARIA, which is what a
+screen reader announces. `message()` is the helper text, or the error message your application
+gives the field while it is invalid. The form field updates them after the next render, so read them
+through `expect.poll`.
+
+The harness also drives what the input adds around its control: the clear button (`clear()`,
+`canClear()`), the password toggle (`showPassword()`, `hidePassword()`, `isPasswordVisible()`), and
+the prefix and suffix, read as announced — `dollars` rather than `$`.
+
+`LuTextareaInputHarness` drives a `lu-textarea-input` the same way, line breaks included, with
+nothing around its control. `lu-number-input` is not covered yet.
+
+## Filter pills and filter bar
+
+<Canvas of={FilterBarStories.Basic} sourceState="none" />
+
+A filter pill is driven through the input it wraps. Its harness opens the pill and hands over the
+select harness, or picks dates in the calendar the pill shows. The value is read on the pill, as
+the text the user sees.
+
+```ts
+import { LuFilterBarHarness, LuFilterPillHarness } from '@lucca-front/e2e-harness/filter-pills';
+
+const establishment = LuFilterPillHarness.byLabel(page, 'Établissement');
+await (await establishment.simpleSelect()).selectOption('Lucca Paris');
+await expect.poll(() => establishment.value()).toBe('Lucca Paris');
+
+const bar = LuFilterBarHarness.on(page);
+await bar.addFilter('Période');
+await bar.pill('Période').selectRange('2026-12-07', '2026-12-18');
+await bar.checkboxPill('Inclure les collaborateurs partis').check();
+
+expect(await bar.pillLabels()).toContain('Période');
+await expect.poll(() => bar.resultsCountLabel()).toBe('24 résultats');
+```
+
+A pill's label is matched as a substring of the label it displays. The value and the placeholder
+never take part. A checkbox pill is a toggle with no popover, so it has its own harness,
+`LuCheckboxFilterPillHarness`, with `check`, `uncheck` and `isChecked`.
+
+A multi select pill holding several values displays their count (`2 légumes`) in place of its
+label. `value()` reads that count, and `multiSelect().selectedLabels()` reads the values. Since
+the label is gone, `byLabel` stops finding such a pill: reach it with `byTestId`. The same goes for
+an icon-only pill, which displays no label or value at all: reading either one throws.
+
+`clear()` empties a pill, or takes it back to its default value when it has one, which
+`isDefault()` reports. Calling the wrong method for what a pill wraps (`selectDate` on a date
+range pill, for example) throws at once. `addFilter` and `removeFilter` drive the bar's add-filter
+pill, and removing a filter also empties it. Not covered yet: typing a date in a pill, and filter
+views.
+
+## Dialog
+
+<Canvas of={DialogStories.Basic} sourceState="none" />
+
+A dialog is opened by the product — a click on its own trigger — so the harness is found once the
+dialog is there, by its title, and searched into through its `scope`.
+
+```ts
+import { LuDialogHarness } from '@lucca-front/e2e-harness/dialog';
+
+await page.getByRole('button', { name: 'Edit address' }).click();
+const dialog = LuDialogHarness.byTitle(page, 'Edit address');
+await dialog.waitForOpen();
+
+await LuSimpleSelectHarness.byLabel(dialog.scope, 'City').selectOption('Lyon');
+await dialog.clickFooterAction('Save');
+await dialog.waitForClosed();
+```
+
+The title and the footer actions are matched on their whole text: stacked dialogs often have titles
+that contain one another, and `byTitle(page, 'Edit')` never reaches `Edit address`. A dialog renders
+at the end of the document, so every factory takes the `Page`. For a stack,
+`topmost(page, { above: dialog })` waits for the dialog opened over a known one — a confirmation over
+a drawer — and `all(page)` lists them bottom to top. Both pin each dialog, so a harness stays on its
+own dialog once the stack changes.
+
+`dismiss()` waits for the dialog, cancels it through its close button, or through Escape with
+`{ via: 'escape' }`, and waits for it to be gone. Both are dismissals, so `canClose` and
+`canDismiss` apply; closing with a result is a footer action, which no guard stops. `tryDismiss()`
+makes the same gesture and reports whether the dialog closed, which is how a guard is tested. A
+dialog covered by another one cannot be dismissed — the modal backdrop above hides its close button,
+and Escape only reaches the topmost — and Escape is refused by an alert and by
+`canCloseWithBackdrop: false`: the harness throws rather than cancel the wrong dialog.
+
+## Data table
+
+<Canvas of={DataTableDraggableStories.Basic} sourceState="none" />
+
+A data table is read as text, each row keyed by its column headers. The row you find is also the
+scope for anything else it holds.
+
+```ts
+import { LuDataTableHarness } from '@lucca-front/e2e-harness/data-table';
+
+const table = LuDataTableHarness.byTestId(page, 'employees');
+
+await expect
+	.poll(() => table.records())
+	.toEqual([
+		{ Name: 'Alice', Status: 'Active' },
+		{ Name: 'Bob', Status: 'Archived' },
+	]);
+
+const bob = await table.findRow('Bob', 'Name');
+await bob.select();
+await bob.locator.getByRole('button', { name: 'Edit' }).click();
+
+await table.sortBy('Name', 'descending');
+expect(await table.sortDirection('Name')).toBe('descending');
+```
+
+A column is its whole header text, a `RegExp`, or its index among the data columns. Use the index
+when a header is empty or shared with another column, or when the table has no head row. The drag
+and selection columns are never data columns.
+
+Cells are matched on the text the user sees: a string must be a cell's whole text, and a `RegExp` is
+tested against that same text. `findRow` waits for the row to render and fails when several rows
+hold the text.
+
+Readers read a table that has not rendered yet as empty, so they can be polled. The actions wait
+for the table.
+
+Sorting the rows and selecting them all depend on how your application wires the table. The harness
+clicks the header and the checkbox, then reads what they announce. Wait on the rows with
+`expect.poll`. Expanding row groups, reordering rows by drag and drop, and pagination are not
+covered yet.
+
+## Toasts
+
+<Canvas of={ToastsStories.Basic} sourceState="none" />
+
+An application renders its toasts in a single `lu-toasts` outlet, which `on(page)` finds. A test
+usually needs the toast its action has just raised. `waitForNewToast` runs the action and takes only
+a toast raised after it, never an identical one that was already shown.
+
+```ts
+import { LuToastsHarness } from '@lucca-front/e2e-harness/toast';
+
+const toasts = LuToastsHarness.on(page);
+
+const error = await toasts.waitForNewToast(() => submit.click(), { type: 'Error' });
+expect(await error.message()).toBe('The request failed.');
+expect(await error.autoDismissDelay()).toBeNull(); // stays until the user closes it
+
+await error.dismiss();
+await expect.poll(() => toasts.messages()).toEqual([]);
+```
+
+A toast can be found by its message, its title or its type. Text is matched on its whole text, and
+a `RegExp` is tested as it is. A toast harness stays bound to its own toast while the stack shifts.
+Its `locator`, for reaching a template inside the toast, exists only once the harness has met its
+toast.
+
+Auto-dismiss is a CSS animation, not a timer: it runs on the machine's own clock, which
+`page.clock` does not control, and a loaded CI runner can let a toast expire while the test is still
+reading it. Pass `{ pauseAutoDismiss: true }` to `waitForNewToast()` or `waitForToast()` to pause
+its delay as it is found:
+
+```ts
+const saved = await toasts.waitForNewToast(() => save.click(), { type: 'Success' }, { pauseAutoDismiss: true });
+expect(await saved.message()).toBe('Saved'); // whatever the time the reads take
+
+await saved.expire(); // closes it as if its delay had passed, without waiting for it
+```
+
+`resumeAutoDismiss()` lets the delay run again. A toast under the pointer never expires, so move the
+mouse away before `waitForDismissed()`. On a stack taller than the screen, a toast pushed off it
+cannot be closed alone. `dismissAll()` closes the stack from the toasts still in view.
+
+## Waiting, and what to assert on
+
+A harness method returns a value, not a locator, so Playwright's auto-retrying `expect(locator)`
+does not apply to it. Read a state through `expect.poll` whenever the component may not have
+caught up yet — after a selection, after a search, after anything your own code answers
+asynchronously:
+
+```ts
+await expect.poll(() => select.selectedLabel()).toBe('Carotte');
+```
+
+A plain `expect(await select.isOpen())` is right only for a state the previous call already waited
+on: `open()`, `close()` and `selectOption()` all return once the panel has settled.
+
+Filtering is your job — it happens in whatever `clueChange` is wired to — so `search()` returns as
+soon as the clue is typed. Wait on the resulting options rather than assuming they are there.
+
+## The escape hatch
+
+`harness.locator` is a plain Playwright locator on the component root, for what the harness does
+not cover yet — a screenshot, a bounding box, an assertion on a detail of the markup:
+
+```ts
+await expect(select.locator).toHaveScreenshot();
+```
+
+Anything expressed through it is coupled to our DOM again, and nothing protects it from our next
+refactor. Prefer asking for a harness method.
+
+## What the MVP does not cover
+
+Today the package covers the two selects, the two date inputs, the text and textarea inputs, the
+filter pills and filter bar, the dialog, the data table and the toasts. Everything else — number
+inputs, checkboxes, popovers, the old `lu-modal` — still needs your own selectors.
+
+Which component comes next is driven by what products ask for: open an issue on
+[lucca-front](https://github.com/LuccaSA/lucca-front/issues) describing the test you are trying to
+write, not the markup you are trying to reach. A harness is designed from the intentions a test
+needs, so the test you cannot write today is the useful part of the request.
+
+## How these are kept honest
+
+A harness has to know something about our markup — a few ARIA attributes, and the handful of class
+names for the parts that expose nothing else. That knowledge is protected by a Playwright suite
+living in the repository: it drives the harnesses against the real components, rendered by the
+Storybook of the very same commit. Change a class name, drop a role, move the value out of its
+element, and the harness tests fail on our side — before your suite does.
