@@ -87,6 +87,7 @@
     "./mobile-push": "./mobile-push/public-api.ts",
     "./modal": "./modal/public-api.ts",
     "./multi-select": "./multi-select/public-api.ts",
+    "./nav-side": "./nav-side/public-api.ts",
     "./new-badge": "./new-badge/public-api.ts",
     "./no-value": "./no-value/public-api.ts",
     "./number": "./number/public-api.ts",

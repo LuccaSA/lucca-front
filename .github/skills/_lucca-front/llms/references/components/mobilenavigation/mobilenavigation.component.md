@@ -1,6 +1,31 @@
 # mobilenavigation — Code & Implementation
 
-📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-navigation-mobilenavigation-basic--docs)
+📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-navigation-mobilenavigation-angular-basic--docs)
+
+## Angular
+
+### Basic
+
+```js
+import { MobileNavigationComponent, MobileNavigationItemComponent, MobileNavigationLinkComponent } from '@lucca/prisme/mobile-navigation';
+```
+
+```html
+<lu-mobile-navigation label="Nom application">
+	<lu-mobile-navigation-item>
+		<a luMobileNavigationLink href="#" icon="heart" active>Label</a>
+	</lu-mobile-navigation-item>
+	<lu-mobile-navigation-item>
+		<a luMobileNavigationLink href="#" icon="heart">Label</a>
+	</lu-mobile-navigation-item>
+	<lu-mobile-navigation-item>
+		<a luMobileNavigationLink href="#" icon="heart" counter="2">Label</a>
+	</lu-mobile-navigation-item>
+	<lu-mobile-navigation-item>
+		<button type="button" luMobileNavigationLink icon="menuBurger">More</button>
+	</lu-mobile-navigation-item>
+</lu-mobile-navigation>
+```
 
 ## HTML/CSS
 

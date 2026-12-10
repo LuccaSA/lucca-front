@@ -1,0 +1,8 @@
+@if (icon(); as icon) {
+	@if (!inGroup) {
+		<lu-icon [icon]="icon" />
+	}
+}
+<ng-content select="[navSideIcon]" />
+<span [class.navSide-item-link-title]="!inGroup"><ng-content /></span>
+<span class="navSide-item-link-badgesOptional"><ng-content select="[navSideBadge]" /></span>

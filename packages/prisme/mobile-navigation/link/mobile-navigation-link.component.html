@@ -1,0 +1,6 @@
+<lu-icon [icon]="icon()" />
+<ng-content />
+@let counterValue = counter();
+@if (counterValue !== null) {
+	<lu-numeric-badge class="mobileNavigation-list-item-link-counter" size="XS" [value]="counterValue" />
+}

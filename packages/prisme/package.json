@@ -7,6 +7,7 @@
     "./button": "./button/public-api.ts",
     "./core": "./core/public-api.ts",
     "./icon": "./icon/public-api.ts",
+    "./mobile-navigation": "./mobile-navigation/public-api.ts",
     "./numeric-badge": "./numeric-badge/public-api.ts",
     "./skeleton": "./skeleton/public-api.ts",
     "./tag": "./tag/public-api.ts",

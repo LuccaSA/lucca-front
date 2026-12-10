@@ -1,0 +1,11 @@
+<button type="button" class="navSide-item-link" [class.is-active]="active() && !open()" [attr.aria-expanded]="open()" (click)="toggle()">
+	@if (icon(); as icon) {
+		<lu-icon [icon]="icon" />
+	}
+	<span class="navSide-item-link-title">{{ label() }}</span>
+	<span class="navSide-item-link-badgesOptional"><ng-content select="[navSideBadge]" /></span>
+	<lu-icon class="navSide-item-arrow" icon="arrowChevronRight" />
+</button>
+<ul class="navSide-item-subMenu">
+	<ng-content />
+</ul>
