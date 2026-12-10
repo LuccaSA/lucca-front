@@ -391,6 +391,32 @@ describe(LuMultiSelectWithSelectAllDirective.name, () => {
 			expect(formControl.value).toEqual({ mode: 'none' });
 		});
 
+		it('should drop the results when the filters changed while they were loading', () => {
+			// Arrange
+			const results$ = new Subject<Entity[]>();
+			const paramsChange = new Subject<void>();
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions: () => results$, paramsChange });
+			directive.setSearchResultsSelected(true);
+			// Act
+			paramsChange.next();
+			results$.next(options.slice(0, 2));
+			// Assert
+			expect(formControl.value).toEqual({ mode: 'none' });
+			expect(directive.searchResultsLoading()).toBe(false);
+		});
+
+		it('should drop the results when the data source was replaced while they were loading', () => {
+			// Arrange
+			const results$ = new Subject<Entity[]>();
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions: () => results$ });
+			directive.setSearchResultsSelected(true);
+			// Act
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions: () => of(options) });
+			results$.next(options.slice(0, 2));
+			// Assert
+			expect(formControl.value).toEqual({ mode: 'none' });
+		});
+
 		it('should ignore a second request while the results are loading', () => {
 			// Arrange
 			const results$ = new Subject<Entity[]>();

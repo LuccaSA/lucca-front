@@ -2,7 +2,7 @@ import { computed, DestroyRef, Directive, effect, forwardRef, inject, input, sig
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { getIntlPluralLabel, isNil, LOCALE_PLURAL_RULES, LuPluralForms } from '@lucca-front/ng/core';
 import { CORE_SELECT_API_TOTAL_COUNT_PROVIDER, LuOptionComparer, ɵIsSelectedStrategy } from '@lucca-front/ng/core-select';
-import { finalize, Observable, of, take } from 'rxjs';
+import { EMPTY, finalize, Observable, of, take, takeUntil } from 'rxjs';
 import { LuMultiSelection, LuMultiSelectionMode } from '../../select.model';
 import { LuMultiSelectInputComponent } from '../select-input.component';
 import { LuMultiSelectAllDisplayerComponent } from './multi-select-all-displayer.component';
@@ -190,14 +190,15 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 		results$
 			.pipe(
 				take(1),
+				takeUntil(dataSource.paramsChange ?? EMPTY),
 				finalize(() => this.#searchResultsLoading.set(false)),
 				takeUntilDestroyed(this.#destroyRef),
 			)
 			// On error, the selection is left untouched rather than applied to a partial list of results
 			.subscribe({
 				next: (results) => {
-					// The user searched for something else in the meantime: these results are no longer the ones displayed
-					if (this.clue() === clue) {
+					// The search, the filters or the data source changed in the meantime: these results are no longer the ones displayed
+					if (this.clue() === clue && this.select.dataSource() === dataSource) {
 						this.#applySearchResults(results, selected);
 					}
 				},
