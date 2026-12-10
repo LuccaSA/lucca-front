@@ -1,5 +1,5 @@
 <!-- The click only moves the focus to the field: every chip and the clear button stay reachable with the keyboard -->
-<div class="chipsField" (click)="focusInput()">
+<div class="chipsField" (click)="focusInput()" (focusout)="onFocusout($event)">
 	<div class="chipsField-content">
 		@for (chip of chips(); track $index; let index = $index) {
 			<lu-chip
@@ -8,6 +8,7 @@
 				[state]="chip.invalid ? 'critical' : null"
 				[unkillable]="chip.unkillable"
 				[disabled]="disabledInternal()"
+				[intl]="{ delete: intl().deleteChip | intlParams: { value: chip.value } }"
 				withEllipsis
 				(kill)="removeAt(index)"
 				>{{ chip.value }}</lu-chip
@@ -23,11 +24,11 @@
 			[disabled]="disabledInternal()"
 			(keydown)="onKeydown($event)"
 			(input)="onInput($event)"
-			(blur)="onBlur()"
+			(blur)="selectedIndex.set(null)"
 		/>
 	</div>
 	@if (hasClearer() && hasRemovableChips() && !disabledInternal()) {
-		<lu-clear class="chipsField-clear" (onClear)="clearValues()">{{ intl().clear }}</lu-clear>
+		<lu-clear class="chipsField-clear" [intl]="{ clear: intl().clear }" (onClear)="clearValues()" />
 	}
 </div>
 <ng-container *luPresentationDisplayDefault>

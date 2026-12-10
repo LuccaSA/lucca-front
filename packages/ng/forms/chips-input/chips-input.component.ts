@@ -1,10 +1,12 @@
+import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, forwardRef, inject, input, LOCALE_ID, signal, viewChild, ViewEncapsulation } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ChipComponent } from '@lucca-front/ng/chip';
 import { ClearComponent } from '@lucca-front/ng/clear';
-import { intlInputOptions, luBooleanAttribute } from '@lucca-front/ng/core';
+import { IntlParamsPipe, intlInputOptions, luBooleanAttribute } from '@lucca-front/ng/core';
 import { InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
 import { LU_TEXTFIELD_TRANSLATIONS } from '../text-input/text-input.translate';
+import { LU_CHIPS_INPUT_TRANSLATIONS } from './chips-input.translate';
 
 /**
  * Keys validating the text typed in the field into a new chip.
@@ -18,7 +20,7 @@ const SEPARATOR = ',';
 
 @Component({
 	selector: 'lu-chips-input',
-	imports: [ChipComponent, ClearComponent, InputDirective, ɵPresentationDisplayDefaultDirective],
+	imports: [ChipComponent, ClearComponent, InputDirective, IntlParamsPipe, ɵPresentationDisplayDefaultDirective],
 	templateUrl: './chips-input.component.html',
 	styleUrl: './chips-input.component.scss',
 	providers: [
@@ -32,9 +34,12 @@ const SEPARATOR = ',';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChipsInputComponent implements ControlValueAccessor {
-	readonly intl = input(...intlInputOptions(LU_TEXTFIELD_TRANSLATIONS));
+	readonly intl = input(...intlInputOptions(LU_TEXTFIELD_TRANSLATIONS, LU_CHIPS_INPUT_TRANSLATIONS));
 
 	readonly inputElementRef = viewChild.required<ElementRef<HTMLInputElement>>('inputElement');
+
+	// Not required: writeValue is first called before the view is created
+	protected readonly optionalInputElementRef = viewChild<ElementRef<HTMLInputElement>>('inputElement');
 
 	/**
 	 * Placeholder of the text input, displayed while nothing is typed
@@ -84,6 +89,11 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	readonly #listFormat = new Intl.ListFormat(inject(LOCALE_ID));
 
+	// The focus stays in the text input: selecting and removing a chip is announced to screen readers
+	readonly #announcer = inject(LiveAnnouncer);
+
+	readonly #intlParams = new IntlParamsPipe();
+
 	/**
 	 * Values displayed in presentation mode, as a list formatted for the current locale
 	 */
@@ -96,6 +106,8 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	writeValue(value: readonly string[] | null | undefined): void {
 		this.values.set(value ?? []);
 		this.selectedIndex.set(null);
+		// A reset also drops the text typed but not added yet, so that it cannot come back with the next Enter
+		this.#setText('');
 	}
 
 	registerOnChange(fn: (value: string[]) => void): void {
@@ -123,12 +135,16 @@ export class ChipsInputComponent implements ControlValueAccessor {
 				event.preventDefault();
 				this.#addValues([text]);
 				this.#setText('');
+				this.selectedIndex.set(null);
 			}
 			return;
 		}
 
 		if (event.key === 'Backspace' && text === '') {
-			this.#handleBackspace();
+			// A held key only selects a chip, so that it cannot remove several chips at once
+			if (!event.repeat) {
+				this.#handleBackspace();
+			}
 			return;
 		}
 
@@ -137,7 +153,8 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	protected onInput(event: Event): void {
 		const text = (event.target as HTMLInputElement).value;
-		if (text.includes(SEPARATOR)) {
+		// During an IME composition, the text is not final yet: it is split once the composition ends
+		if (text.includes(SEPARATOR) && !(event as InputEvent).isComposing) {
 			// A pasted list is split into chips, the text after the last separator is kept in the field
 			const parts = text.split(SEPARATOR);
 			const rest = parts.pop() ?? '';
@@ -148,9 +165,12 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		this.text.set(text);
 	}
 
-	protected onBlur(): void {
-		this.selectedIndex.set(null);
-		this.#onTouched();
+	protected onFocusout(event: FocusEvent): void {
+		// Moving the focus to a chip or to the clear button does not leave the field
+		const field = event.currentTarget as HTMLElement;
+		if (!field.contains(event.relatedTarget as Node | null)) {
+			this.#onTouched();
+		}
 	}
 
 	protected removeAt(index: number): void {
@@ -161,6 +181,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		this.selectedIndex.set(null);
 		this.#updateValues(this.values().filter((_, i) => i !== index));
 		this.focusInput();
+		this.#announce(this.intl().chipDeleted, chip.value);
 	}
 
 	protected clearValues(): void {
@@ -179,9 +200,14 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		for (let index = chips.length - 1; index >= 0; index--) {
 			if (!chips[index].unkillable) {
 				this.selectedIndex.set(index);
+				this.#announce(this.intl().chipSelected, chips[index].value);
 				return;
 			}
 		}
+	}
+
+	#announce(label: string, value: string): void {
+		void this.#announcer.announce(this.#intlParams.transform(label, { value }), 'polite');
 	}
 
 	#addValues(texts: string[]): void {
@@ -206,6 +232,9 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	#setText(text: string): void {
 		this.text.set(text);
-		this.inputElementRef().nativeElement.value = text;
+		const inputElement = this.optionalInputElementRef()?.nativeElement;
+		if (inputElement) {
+			inputElement.value = text;
+		}
 	}
 }

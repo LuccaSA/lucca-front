@@ -13,7 +13,7 @@
 	cursor: text;
 
 	&:hover {
-		--components-chipsField-border: var(--components-chipsField-borderHover);
+		box-shadow: 0 0 0 1px var(--components-chipsField-borderHover);
 	}
 
 	&:has(.chipsField-input:focus-visible) {

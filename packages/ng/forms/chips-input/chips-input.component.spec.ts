@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ChipsInputComponent } from './chips-input.component';
@@ -203,12 +204,51 @@ describe(ChipsInputComponent.name, () => {
 		expect(host.querySelector('.chipsField-clear')).toBeNull();
 	});
 
-	it('should mark the control as touched on blur', () => {
+	it('should announce the chip selected then removed by Backspace', () => {
+		// Arrange
+		setup();
+		control.setValue(['a', 'b']);
+		fixture.detectChanges();
+		const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce').mockResolvedValue();
+		// Act
+		press('Backspace');
+		press('Backspace');
+		// Assert
+		expect(announce.mock.calls).toEqual([
+			['b selected. Press Backspace again to delete it.', 'polite'],
+			['b deleted', 'polite'],
+		]);
+	});
+
+	it('should name each delete button after its chip', () => {
 		// Arrange
 		setup();
 		// Act
-		inputElement.dispatchEvent(new Event('blur'));
+		control.setValue(['a@example.com', 'b@example.com']);
+		fixture.detectChanges();
+		// Assert
+		const labels = Array.from(host.querySelectorAll('.chip-kill')).map((button) => button.textContent?.trim());
+		expect(labels).toEqual(['Delete a@example.com', 'Delete b@example.com']);
+	});
+
+	it('should mark the control as touched when the focus leaves the field', () => {
+		// Arrange
+		setup();
+		// Act
+		inputElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
 		// Assert
 		expect(control.touched).toBe(true);
+	});
+
+	it('should not mark the control as touched when the focus moves to the clear button', () => {
+		// Arrange
+		setup();
+		control.setValue(['a']);
+		fixture.detectChanges();
+		const clearButton = host.querySelector<HTMLElement>('.chipsField-clear')!;
+		// Act
+		inputElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: clearButton }));
+		// Assert
+		expect(control.touched).toBe(false);
 	});
 });

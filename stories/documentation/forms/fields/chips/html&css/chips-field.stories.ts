@@ -16,7 +16,7 @@ export default {
 } as Meta;
 
 function chip(value: string, { critical = false, unkillable = false, disabled = false } = {}): string {
-	const kill = unkillable ? '' : `<button type="button" class="chip-kill"><span class="pr-u-mask">Supprimer</span></button>`;
+	const kill = unkillable ? '' : `<button type="button" class="chip-kill"><span class="pr-u-mask">Supprimer ${value}</span></button>`;
 	const icon = critical ? `<span aria-hidden="true" class="lucca-icon icon-signError"></span><span class="pr-u-mask">Erreur</span>` : '';
 	return `<span class="chipsField-chip chip${critical ? ' palette-critical' : ''}${disabled ? ' is-disabled' : ''}">${icon}<span class="chip-content pr-u-ellipsis">${value}</span>${kill}</span>`;
 }

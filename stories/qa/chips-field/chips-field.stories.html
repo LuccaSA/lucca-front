@@ -41,12 +41,14 @@
 							<div class="chipsField-content">
 								<span class="chipsField-chip chip"
 									><span class="chip-content pr-u-ellipsis">marie.dupont&#64;example.com</span
-									><button type="button" class="chip-kill"><span class="pr-u-mask">Supprimer</span></button></span
+									><button type="button" class="chip-kill">
+										<span class="pr-u-mask">Supprimer marie.dupont&#64;example.com</span>
+									</button></span
 								>
 								<span class="chipsField-chip chip palette-critical"
 									><span aria-hidden="true" class="lucca-icon icon-signError"></span
 									><span class="chip-content pr-u-ellipsis">paul.martin&#64;example</span
-									><button type="button" class="chip-kill"><span class="pr-u-mask">Supprimer</span></button></span
+									><button type="button" class="chip-kill"><span class="pr-u-mask">Supprimer paul.martin&#64;example</span></button></span
 								>
 								<span class="chipsField-chip chip"><span class="chip-content pr-u-ellipsis">contact&#64;example.com</span></span>
 								<input type="text" id="html-filled-{{ size }}" class="chipsField-input" />
@@ -98,6 +100,9 @@
 									><span class="chip-content pr-u-ellipsis">marie.dupont&#64;example.com</span></span
 								>
 								<span class="chipsField-chip chip is-disabled"
+									><span class="chip-content pr-u-ellipsis">paul.martin&#64;example</span></span
+								>
+								<span class="chipsField-chip chip is-disabled"
 									><span class="chip-content pr-u-ellipsis">contact&#64;example.com</span></span
 								>
 								<input type="text" id="html-disabled-{{ size }}" class="chipsField-input" disabled />
@@ -122,3 +127,6 @@
 		</tr>
 	</tbody>
 </table>
+
+<!-- To tell the ui-diff tool that the page has finished rendering -->
+<span id="ready"></span>
