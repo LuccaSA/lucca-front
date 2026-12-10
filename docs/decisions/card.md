@@ -189,3 +189,15 @@ Status: accepted
 **Rejected options** — A projected slot only: the whole `lu-bubble-icon` API would stay available with no pass-through input, but `card` and `box` would offer two APIs for the same pattern.
 
 **Revisit if** — More components show a bubble before their title, or one needs another bubble option: the bubble inputs could then be declared once and shared, instead of being forwarded by each component.
+
+## 2026-12-07 — Reorder handle displayed when the card carries `cdkDrag`
+
+Status: accepted · PR #5850
+
+**Context** — `card` replaces `resourceCard`, whose cards can be moved with drag and drop. Moving them must also work without dragging, with the keyboard and with a menu, which `lu-reorder-handle` provides.
+
+**Decision** — A `lu-card` that carries `cdkDrag` displays a `lu-reorder-handle`, in its own grid column before the illustration, above the action stretched over the card and centered on the first line of the title. The handle follows the card size: `S`, or `XS` for an `S` card. A `cdkDropList` set on `lu-card-wrapper` sorts the cards in its list element. The drag preview stays in that list (`cdkDragPreviewContainer` defaults to `parent`), to keep the layout the wrapper gives to the cards, such as the grid.
+
+**Consequences** — No input: `cdkDrag` alone makes the card draggable, and only the `cdkDrag` of the card itself counts, not the one of an ancestor. Every app using `card` loads `@lucca-front/ng/reorder`, as with `resourceCard`.
+
+**Rejected options** — A `draggable` input, as on `resourceCard`: it would repeat what `cdkDrag` already says.

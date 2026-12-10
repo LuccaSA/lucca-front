@@ -5,6 +5,7 @@
 @mixin S {
 	--components-card2-heading-font: var(--pr-t-font-heading-4);
 	--components-card2-illustration-paddingBlock: calc((var(--pr-t-font-heading-4-lineHeight) + var(--pr-t-font-body-S-lineHeight) - var(--pr-t-spacings-400)) / 2);
+	--components-card2-handle-marginBlockStart: calc((var(--pr-t-font-heading-4-lineHeight) - var(--pr-t-spacings-300)) / 2);
 
 	.bubbleIcon {
 		@include bubbleIcon.S;
@@ -14,9 +15,10 @@
 @mixin grid {
 	--components-card2-alignItems: center;
 	--components-card2-gridTemplate:
-		'illustration heading' auto
-		'content      content' auto
-		/ auto        1fr;
+		'handle  illustration heading' auto
+		'content content      content' auto
+		/ auto   auto         1fr;
+	--components-card2-handle-marginBlockStart: 0;
 	--components-card2-illustration-paddingBlock: 0;
 }
 
@@ -24,11 +26,14 @@
 	--components-card2-rowGap: var(--pr-t-spacings-50);
 }
 
+// The title is centered on the illustration: the handle too
 @mixin headingAlignedIllustration {
+	--components-card2-handle-marginBlockStart: calc((var(--pr-t-spacings-500) - var(--pr-t-spacings-400)) / 2);
 	--components-card2-heading-paddingBlockStart: calc((var(--pr-t-spacings-500) - var(--pr-t-font-heading-3-lineHeight)) / 2);
 }
 
 @mixin headingAlignedIllustrationS {
+	--components-card2-handle-marginBlockStart: calc((var(--pr-t-spacings-400) - var(--pr-t-spacings-300)) / 2);
 	--components-card2-heading-paddingBlockStart: calc((var(--pr-t-spacings-400) - var(--pr-t-font-heading-4-lineHeight)) / 2);
 }
 
