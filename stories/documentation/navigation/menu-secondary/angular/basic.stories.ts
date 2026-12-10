@@ -56,7 +56,7 @@ export default {
 	render: (args: NavSideBasicStory) => {
 		return {
 			props: args,
-			styles: [':host ::ng-deep .navSide { position: relative; min-block-size: 500px; }'],
+			styles: [':host ::ng-deep .navSide { position: relative; }'],
 			template:
 				cleanupTemplate(`<lu-nav-side label="${args.label}"${args.compact ? ' compact' : ''}${args.banner ? ' banner' : ''}${args.loading ? ' loading' : ''} [(mobileOpen)]="mobileOpen" (mobileOpenChange)="mobileOpenChange($event)">
 	<lu-nav-side-group label="Section 1" icon="heart">
