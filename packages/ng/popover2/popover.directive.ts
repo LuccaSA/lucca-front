@@ -22,7 +22,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { getPushPanelViewportMargin, intlInputOptions, isNotNil, luBooleanAttribute, luNumberAttribute } from '@lucca-front/ng/core';
 import { combineLatest, debounce, filter, map, merge, Subject, switchMap, take, timer } from 'rxjs';
 import { PopoverContentComponent } from './content/popover-content/popover-content.component';
-import { POPOVER_CONFIG, PopoverConfig } from './popover-tokens';
+import { LU_POPOVER2_LOCATION, POPOVER_CONFIG, PopoverConfig, PopoverLocation } from './popover-tokens';
 import { LU_POPOVER2_TRANSLATIONS } from './popover2.translate';
 
 export type PopoverPosition = 'above' | 'below' | 'before' | 'after';
@@ -78,6 +78,7 @@ const defaultPositionPairs: Record<PopoverPosition, ConnectionPositionPair> = {
 		'(mouseenter)': 'onMouseEnter()',
 		'(keydown.Tab)': 'focusBackToContent($event)',
 		'(keydown.Shift.Tab)': 'focusOutBefore()',
+		'(focusout)': 'onFocusOut($event)',
 	},
 	exportAs: 'luPopover2',
 })
@@ -127,6 +128,12 @@ export class PopoverDirective implements OnDestroy {
 	 * also hit what's underneath): a description popover must stay non-blocking, see #5012.
 	 */
 	readonly luPopoverBackdrop = input(false, { transform: luBooleanAttribute });
+
+	/**
+	 * POC: where the popover is rendered in the DOM, see `PopoverLocation`.
+	 * Defaults to the `LU_POPOVER2_LOCATION` token, or `global`.
+	 */
+	readonly luPopoverLocation = input<PopoverLocation>(inject(LU_POPOVER2_LOCATION, { optional: true }) ?? 'global');
 
 	/**
 	 * Extra element(s) to treat as "inside" the popover for outside-pointer detection. Pointer events
@@ -193,14 +200,21 @@ export class PopoverDirective implements OnDestroy {
 				if (event === 'open') {
 					this.openPopover({ disableCloseButtonFocus: true, disableInitialTriggerFocus: type === 'hover' });
 					this.#listenToMouseLeave = type !== 'click';
-					if (type === 'focus' && !this.#screenReaderDescription) {
+					// POC: inline, the content follows the trigger in the DOM: no need to explain how to reach it.
+					if (type === 'focus' && !this.#screenReaderDescription && !this.#isInline()) {
 						this.#screenReaderDescription = this.#renderer.createElement('span') as HTMLSpanElement;
 						this.#screenReaderDescription.innerText = this.intl().screenReaderDescription;
 						this.#renderer.addClass(this.#screenReaderDescription, 'pr-u-mask');
 						this.#renderer.appendChild(this.elementRef.nativeElement, this.#screenReaderDescription);
 					}
 				} else if (this.opened()) {
-					this.#componentRef?.close();
+					// POC: focus already moved on (Tab out): don't pull it back to the trigger.
+					const focusMovedAway =
+						this.#isInline() &&
+						!this.elementRef.nativeElement.contains(document.activeElement) &&
+						!this.#overlayRef?.hostElement.contains(document.activeElement) &&
+						(document.activeElement !== document.body || !document.hasFocus());
+					this.#componentRef?.close({ restoreFocus: !focusMovedAway });
 					this.#listenToMouseEnter = true;
 				}
 			});
@@ -283,7 +297,10 @@ export class PopoverDirective implements OnDestroy {
 					.flexibleConnectedTo(this.luPopoverAnchor())
 					.withViewportMargin({ ...viewportMargin, bottom: 0, end: viewportMargin.end - 12 })
 					.withPositions(this.customPositions() || this.#buildPositions())
-					.withGrowAfterOpen(true),
+					.withGrowAfterOpen(true)
+					// POC: at runtime the CDK inserts the host right after an Element, but its public type only allows
+					// 'global' | 'inline' | { type: 'parent', element }: relying on it means relying on undocumented behavior.
+					.withPopoverLocation(this.luPopoverLocation() === 'inline' ? (this.#inlineInsertionPoint() as unknown as 'inline') : 'global'),
 				scrollStrategy: this.overlay.scrollStrategies[this.overlayScrollStrategy() ?? 'reposition'](),
 				// No blocking backdrop by default: outside interactions are handled via outsidePointerEvents() below.
 				hasBackdrop: this.luPopoverBackdrop(),
@@ -322,7 +339,9 @@ export class PopoverDirective implements OnDestroy {
 				disableCloseButtonFocus: disableCloseButtonFocus,
 				disableInitialTriggerFocus: disableInitialTriggerFocus,
 				noCloseButton: this.luPopoverNoCloseButton(),
+				location: this.#isInline() ? 'inline' : 'global',
 			};
+			this.#overlayRef.hostElement.addEventListener('focusout', (event) => this.onFocusOut(event));
 			this.#componentRef = this.#overlayRef.attach(
 				new ComponentPortal(
 					PopoverContentComponent,
@@ -354,10 +373,31 @@ export class PopoverDirective implements OnDestroy {
 	}
 
 	focusBackToContent(event: Event): void {
-		if (this.opened()) {
+		// Inline, the content follows the trigger in the DOM: the native Tab order already enters it.
+		if (this.opened() && !this.#isInline()) {
 			event.preventDefault();
 			this.#componentRef?.grabFocus();
 		}
+	}
+
+	/**
+	 * POC, inline `hover+focus` only: like interest invokers, interest is lost once neither the trigger nor
+	 * the popover has focus or hover. Goes through `close$`, so the close delay applies.
+	 */
+	onFocusOut(event: FocusEvent): void {
+		if (!this.opened() || !this.#isInline() || !this.luPopoverTrigger().includes('focus')) {
+			return;
+		}
+		const trigger = this.elementRef.nativeElement;
+		const host = this.#overlayRef?.hostElement;
+		const next = event.relatedTarget as Node | null;
+		if (next && (trigger.contains(next) || host?.contains(next))) {
+			return;
+		}
+		if (trigger.matches(':hover') || host?.matches(':hover')) {
+			return;
+		}
+		this.close$.next();
 	}
 
 	focusOutBefore(): void {
@@ -390,8 +430,44 @@ export class PopoverDirective implements OnDestroy {
 		if (!host || !overlayContainer) {
 			return false;
 		}
+		if (this.#isInline()) {
+			// POC: inline, the host's parent is the trigger's parent, not the overlay container, so DOM order
+			// tells nothing. Any other overlay host is treated as stacked above, unless it contains this
+			// popover (a dialog the popover was opened from): clicking there is a real outside click.
+			const element = target instanceof Element ? target : target.parentElement;
+			const targetHost = element?.closest('.cdk-overlay-popover, .cdk-overlay-container > *');
+			return !!targetHost && targetHost !== host && !targetHost.contains(host);
+		}
 		const targetOverlay = Array.from(overlayContainer.children).find((child) => child.contains(target));
 		return !!targetOverlay && targetOverlay !== host && !!(host.compareDocumentPosition(targetOverlay) & Node.DOCUMENT_POSITION_FOLLOWING);
+	}
+
+	/**
+	 * Whether the popover is actually rendered inline: the CDK falls back to the overlay container when the
+	 * browser doesn't support popovers, or when the app opts out of them (`usePopover: false`).
+	 */
+	#isInline(): boolean {
+		const host = this.#overlayRef?.hostElement;
+		return !!host?.parentElement && !host.parentElement.classList.contains('cdk-overlay-container');
+	}
+
+	/**
+	 * POC: the element the popover host is inserted after, when inline.
+	 * - The trigger, not the anchor: the content follows what the user interacted with.
+	 * - Outside any SVG: an HTML element inside an SVG isn't rendered (Firefox, WebKit).
+	 * - Outside any editable area: editors (Lexical…) remove nodes they don't own.
+	 */
+	#inlineInsertionPoint(): Element {
+		let point: Element = this.elementRef.nativeElement;
+		const editable = point.parentElement?.closest('[contenteditable]:not([contenteditable="false"])');
+		if (editable) {
+			point = editable;
+		}
+		let svg = point instanceof SVGElement ? point.ownerSVGElement : null;
+		while (svg?.ownerSVGElement) {
+			svg = svg.ownerSVGElement;
+		}
+		return svg ?? point;
 	}
 
 	#isIgnoredOutsidePointerTarget(target: Node): boolean {

@@ -29,6 +29,7 @@ import { PopoverDirective, PopoverContentComponent } from '@lucca-front/ng/popov
 | `luPopoverNoCloseButtonInput` | `luPopoverNoCloseButton` | `boolean` | `false` | — | `luBooleanAttribute` | Masque le bouton de fermeture du popover visible à la navigation clavier. |
 | `luPopoverAnchor` | `luPopoverAnchor` | `FlexibleConnectedPositionStrategyOrigin` | `this.elementRef` | — | — | — |
 | `luPopoverBackdrop` | `luPopoverBackdrop` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `luPopoverLocation` | `luPopoverLocation` | `'global' \| 'inline'` | `inject(LU_POPOVER2_LOCATION` | — | — | — |
 | `luPopoverIgnoredOutsidePointerTargets` | `luPopoverIgnoredOutsidePointerTargets` | `HTMLElement \| HTMLElement[] \| null` | `null` | — | — | — |
 | `luPopoverOpenDelay` | `luPopoverOpenDelay` | `number` | `300` | — | `luNumberAttribute` | Délai en millisecondes avant ouverture du popover, lorsque `luPopoverTrigger` inclut `hover` ou `focus`. |
 | `luPopoverCloseDelay` | `luPopoverCloseDelay` | `number` | `100` | — | `luNumberAttribute` | Délai en millisecondes avant fermeture du popover, lorsque `luPopoverTrigger` inclut `hover` ou `focus`. |
@@ -67,6 +68,7 @@ import { PopoverDirective, PopoverContentComponent } from '@lucca-front/ng/popov
 | Token | Type | Description |
 |-------|------|-------------|
 | `LU_POPOVER2_TRANSLATIONS` | `unknown` | — |
+| `LU_POPOVER2_LOCATION` | `PopoverLocation` | POC: default location of every popover2 below the injector that provides it. |
 | `POPOVER_CONFIG` | `PopoverConfig` | — |
 
 ## Related files
