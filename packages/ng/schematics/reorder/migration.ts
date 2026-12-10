@@ -627,9 +627,10 @@ function hasBinding(element: TmplAstElement, name: string): boolean {
 
 /** Whether the element, or one of its descendants, declares a template reference (`#name`). */
 function hasReference(element: TmplAstElement): boolean {
+	const { angularCompiler } = currentSchematicContext;
 	let found = false;
-	new HtmlAstVisitor(element).visitElements(/.*/, (node) => {
-		found ||= node.references.length > 0;
+	new HtmlAstVisitor(element).visitNodes((node) => {
+		found ||= (node instanceof angularCompiler.TmplAstElement || node instanceof angularCompiler.TmplAstTemplate) && node.references.length > 0;
 	});
 	return found;
 }

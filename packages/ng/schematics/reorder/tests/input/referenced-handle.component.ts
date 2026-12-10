@@ -1,4 +1,5 @@
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component } from '@angular/core';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -6,7 +7,7 @@ import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 
 @Component({
 	selector: 'app-referenced-handle',
-	imports: [CdkDropList, CdkDrag, CdkDragHandle, ButtonComponent, IconComponent, LuTooltipTriggerDirective],
+	imports: [CdkDropList, CdkDrag, CdkDragHandle, ButtonComponent, IconComponent, LuTooltipTriggerDirective, NgTemplateOutlet],
 	template: `
 		<ul cdkDropList (cdkDropListDropped)="drop($event)">
 			@for (item of items; track item) {
@@ -15,6 +16,18 @@ import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 					<button type="button" luButton="ghost" cdkDragHandle luTooltip="Move" #tooltip="luTooltip">
 						<lu-icon icon="dotsDrag" />
 					</button>
+				</li>
+			}
+		</ul>
+		<ul cdkDropList (cdkDropListDropped)="drop($event)">
+			@for (item of items; track item) {
+				<li cdkDrag [luReorderItemLabel]="item">
+					{{ item }}
+					<button type="button" luButton="ghost" cdkDragHandle>
+						<lu-icon icon="dotsDrag" />
+						<ng-template #moveHint>Move {{ item }}</ng-template>
+					</button>
+					<ng-container [ngTemplateOutlet]="moveHint" />
 				</li>
 			}
 		</ul>
