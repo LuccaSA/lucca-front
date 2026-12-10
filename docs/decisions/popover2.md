@@ -11,7 +11,7 @@ Status: accepted
 - in `hover+focus` mode, Shift+Tab from the trigger closes the popover;
 - in `click` mode, Shift+Tab leaves the popover, which stays open.
 
-It is not perfect, but it remains usable: standard keys always get out. This behavior is to be reworked as a priority, since the Angular CDK can render the popover right after its trigger (`inline` location).
+It is not perfect, but it remains usable: standard keys always get out. This behavior is to be reworked as a priority, since the Angular CDK can render the popover right after its trigger (`inline` location). The target is to rely on the native behavior, and only add what it lacks to be fully accessible.
 
 **Consequences** — Tab alone cannot move past an open popover. With a screen reader, the content is not read right after its trigger.
 
