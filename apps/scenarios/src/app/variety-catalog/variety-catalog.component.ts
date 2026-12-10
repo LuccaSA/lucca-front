@@ -1,9 +1,9 @@
 import { DecimalPipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, linkedSignal, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { ContainerComponent } from '@lucca-front/ng/container';
 import {
@@ -27,7 +27,7 @@ import { SegmentedControlComponent, SegmentedControlFilterComponent } from '@luc
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { SkeletonDataTableComponent } from '@lucca-front/ng/skeleton';
 import { LuUserDisplayPipe } from '@lucca-front/ng/user';
-import { debounceTime, Subject } from 'rxjs';
+import { EMPTY, filter, map, Subject, switchMap, timer } from 'rxjs';
 import { GardenersDirective } from '../harvest-planning/gardeners.directive';
 import { Gardener, VarietyKind } from '../harvest-planning/harvest-planning.data';
 import { gardenersUrl } from '../harvest-planning/harvest-planning.handlers';
@@ -132,7 +132,8 @@ export class VarietyCatalogComponent {
 
 	/** What is typed in the search field, sent to the URL once typing pauses */
 	readonly searchDraft = linkedSignal(() => this.filters().search ?? '');
-	readonly #searchInput = new Subject<string>();
+	/** A search typed and not sent yet, or `null` to drop it */
+	readonly #searchInput = new Subject<string | null>();
 
 	readonly nameSort = computed<DataTableSort>(() => {
 		const sort = this.filters().sort;
@@ -142,7 +143,32 @@ export class VarietyCatalogComponent {
 	private readonly searchField = viewChild.required(TextInputComponent);
 
 	constructor() {
-		this.#searchInput.pipe(debounceTime(300), takeUntilDestroyed()).subscribe((search) => this.#filter({ search: search || null }));
+		this.#searchInput
+			.pipe(
+				switchMap((search) => (search === null ? EMPTY : timer(300).pipe(map(() => search)))),
+				takeUntilDestroyed(),
+			)
+			.subscribe((search) => this.#filter({ search: search || null }));
+
+		// Back and forward restore a view: a search typed before must not overwrite it
+		this.#router.events
+			.pipe(
+				filter((event) => event instanceof NavigationStart && event.navigationTrigger === 'popstate'),
+				takeUntilDestroyed(),
+			)
+			.subscribe(() => this.#searchInput.next(null));
+
+		// A page past the last one, from an old link or after the catalog shrank, gives way to the last page
+		effect(() => {
+			if (!this.#catalog.hasValue()) {
+				return;
+			}
+			const { items, count } = this.#catalog.value();
+			const lastPage = Math.max(1, Math.ceil(count / catalogPageSize));
+			if (!items.length && this.page() > lastPage) {
+				void this.#router.navigate([], { relativeTo: this.#route, queryParams: toQueryParams(this.filters(), lastPage), replaceUrl: true });
+			}
+		});
 	}
 
 	setKind(kind: VarietyKind | 'all'): void {
@@ -171,12 +197,16 @@ export class VarietyCatalogComponent {
 
 	/** The reset button goes away with the empty state: focus moves to the search field, which led there most of the time. */
 	async resetFilters(): Promise<void> {
+		this.#searchInput.next(null);
 		await this.#router.navigate([], { relativeTo: this.#route, replaceUrl: true });
 		this.searchField().inputElementRef().nativeElement.focus();
 	}
 
-	/** A page of the pagination is a new history entry. */
+	/** A page of the pagination is a new history entry. Not while loading: the count may be the one of the previous filters. */
 	goToPage(page: number): void {
+		if (this.loading()) {
+			return;
+		}
 		void this.#router.navigate([], { relativeTo: this.#route, queryParams: toQueryParams(this.filters(), page) });
 	}
 

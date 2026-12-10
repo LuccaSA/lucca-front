@@ -35,7 +35,7 @@
 				</lu-form-field>
 			</lu-filter-bar>
 
-			@if (!loading() && !varieties().length) {
+			@if (!loading() && count() === 0) {
 				<!-- Prisme: a search without result offers to reset the filters -->
 				<lu-empty-state-section
 					hx="2"

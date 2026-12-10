@@ -82,6 +82,14 @@ test('A filter replaces the history entry, a page of the pagination adds one', a
 	});
 });
 
+test('A link to a page past the last one leads to the last page', async ({ page }) => {
+	await page.goto('/varieties?page=9');
+	await expect(page).toHaveURL('/varieties?page=8');
+	await expect(page).toHaveTitle(`${title}, page 8`);
+	await expect(page.getByText('Résultats de 141 à 148 sur 148')).toBeAttached();
+	await expect(varietyRows(page)).toHaveCount(8);
+});
+
 test('A link opens the very view it was copied from', async ({ page }) => {
 	const catalogRequest = page.waitForRequest((request) => new URL(request.url()).pathname === '/api/varieties');
 	await page.goto('/varieties?kind=vegetable&season=autumn&referent=42&search=po&sort=-name');
@@ -153,12 +161,16 @@ test('A search without result offers to reset the filters', async ({ page }) => 
 	});
 
 	await test.step('Resetting the filters lists the whole catalog and moves the focus to the search field', async () => {
+		// A search typed right before the reset is dropped, not applied after it
+		await search.fill('zzzz');
 		await resetButton.click();
 		await expect(page).toHaveURL('/varieties');
 		await expect(results(page)).toHaveText('148 résultats');
 		await expect(page.getByRole('radio', { name: 'Toutes' })).toBeChecked();
 		await expect(search).toHaveValue('');
 		await expect(search).toBeFocused();
+		await page.waitForTimeout(500);
+		await expect(page).toHaveURL('/varieties');
 	});
 });
 
