@@ -1,5 +1,7 @@
 # calendar2
 
+> Inline calendar to pick a day, month or year (`date2`).
+
 ## Import
 
 ```typescript

@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Calendar of the `date` package (`lu-calendar`); `calendar2` is the one of `date2`.
+
 ## Import
 
 ```typescript

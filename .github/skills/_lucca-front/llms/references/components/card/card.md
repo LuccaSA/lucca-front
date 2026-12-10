@@ -1,5 +1,7 @@
 # card
 
+> Card container (HTML/CSS only).
+
 ## Related files
 
 - 📝 [Code & implementation](./card.component.md)

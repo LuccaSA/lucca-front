@@ -17,6 +17,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Uploaded file entry (name, state, progress), with the drop zone and entry wrapper of `file-upload`.
+
 ## Import
 
 ```typescript

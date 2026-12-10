@@ -11,6 +11,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Time field in hours and minutes (`lu-time-picker`).
+
 ## Import
 
 ```typescript

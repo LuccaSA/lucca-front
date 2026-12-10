@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Temporary notification after an action, optionally with an undo.
+
 ## Import
 
 ```typescript

@@ -1,5 +1,7 @@
 # popover2
 
+> Popover opened from a trigger (`luPopover2`), on click or hover.
+
 ## Import
 
 ```typescript

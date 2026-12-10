@@ -1,5 +1,7 @@
 # color-picker
 
+> Design guidelines and examples of the color field (`lu-color-input`), configured with a list of colors.
+
 ## Related files
 
 - 📝 [Code & implementation](./color-picker.component.md)

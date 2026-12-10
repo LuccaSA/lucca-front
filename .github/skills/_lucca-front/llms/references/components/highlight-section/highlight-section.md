@@ -1,5 +1,7 @@
 # highlight-section
 
+> Deprecated highlighted section with an illustration; an evolution of `box` replaces it.
+
 ## Import
 
 ```typescript

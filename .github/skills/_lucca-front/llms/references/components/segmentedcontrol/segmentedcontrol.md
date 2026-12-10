@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Segmented control to switch a view or filter a list.
+
 ## Import
 
 ```typescript

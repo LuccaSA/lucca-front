@@ -1,5 +1,7 @@
 # input-framed
 
+> Radio or checkbox in a large frame, for a choice with a strong impact.
+
 ## Import
 
 ```typescript

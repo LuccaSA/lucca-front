@@ -1,5 +1,7 @@
 # color-input
 
+> Field to pick a color from a given list (`lu-color-input`).
+
 ## Import
 
 ```typescript

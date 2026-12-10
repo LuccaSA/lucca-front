@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Card that represents a resource, with actions, draggable in a list.
+
 ## Import
 
 ```typescript

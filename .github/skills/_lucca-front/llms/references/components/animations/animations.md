@@ -1,5 +1,7 @@
 # animations
 
+> CSS animation utilities (HTML/CSS only).
+
 ## Related files
 
 - 📝 [Code & implementation](./animations.component.md)

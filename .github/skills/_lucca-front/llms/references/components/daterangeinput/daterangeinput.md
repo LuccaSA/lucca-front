@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Date range field with a calendar popup (`lu-date-range-input`, `date2`).
+
 ## Import
 
 ```typescript
