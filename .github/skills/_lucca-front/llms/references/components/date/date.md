@@ -18,7 +18,7 @@
   - 22.0.5
   - 22.0.0
 
-> Legacy date package (`lu-date-picker` deprecated, `luDateInput`, `lu-calendar`); prefer `dateinput` and `daterangeinput`.
+> Date package (`lu-date-picker` deprecated, `luDateInput`, `lu-calendar`); prefer `dateinput` and `daterangeinput`.
 
 ## Import
 

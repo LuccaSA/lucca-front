@@ -1,6 +1,6 @@
 # color-input
 
-> Field to pick a color from a given list (`lu-color-input`).
+> API of the color field (`lu-color-input`), which picks a color from a given list; its guidelines are on the `color-picker` page.
 
 ## Import
 

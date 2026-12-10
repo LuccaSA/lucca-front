@@ -6,7 +6,7 @@
 	"animations": {
 		"zeroheightPagePath": "85c178",
 		"scssComponent": "",
-		"description": "CSS animation utilities (HTML/CSS only)."
+		"description": "Animations: CSS utility classes, and Angular animations (fade, scale, slide) in `@lucca-front/ng/animations`."
 	},
 	"api-select": {
 		"ngPackageOverride": "api",
@@ -57,14 +57,14 @@
 		"ngSelectors": [
 			"lu-calendar"
 		],
-		"description": "Calendar of the `date` package (`lu-calendar`); `calendar2` is the one of `date2`."
+		"description": "Guidelines of the calendar used by date fields; the API on this page is the older `lu-calendar` (`@lucca-front/ng/date`), the current one is on the `calendar2` page."
 	},
 	"calendar2": {
 		"ngPackageOverride": "date2",
 		"ngSelectors": [
 			"lu-calendar2"
 		],
-		"description": "Inline calendar to pick a day, month or year (`date2`)."
+		"description": "Inline calendar to pick a day, week, month or year (`lu-calendar2`, `@lucca-front/ng/date2`)."
 	},
 	"callout": {
 		"zeroheightPagePath": "64c8d8",
@@ -75,7 +75,7 @@
 			"lu-feedback-item-description",
 			"li[lu-callout-feedback-item]"
 		],
-		"description": "Status message in the page (neutral, info, success, warning, error), with an optional list of feedback items."
+		"description": "Status message in the page (success, warning or error state, or any palette), with an optional list of feedback items."
 	},
 	"callout-disclosure": {
 		"zeroheightPagePath": "64c8d8",
@@ -95,7 +95,7 @@
 	},
 	"card": {
 		"zeroheightPagePath": "878482",
-		"description": "Card container (HTML/CSS only)."
+		"description": "Card container: HTML/CSS only up to 22.1, `lu-card` from 22.2."
 	},
 	"checkbox": {
 		"zeroheightPagePath": "42c88e",
@@ -130,11 +130,11 @@
 		"ngSelectors": [
 			"lu-color-input"
 		],
-		"description": "Field to pick a color from a given list (`lu-color-input`)."
+		"description": "API of the color field (`lu-color-input`), which picks a color from a given list; its guidelines are on the `color-picker` page."
 	},
 	"color-picker": {
 		"zeroheightPagePath": "16e1d1",
-		"description": "Design guidelines and examples of the color field (`lu-color-input`), configured with a list of colors."
+		"description": "Guidelines and examples of the color field (`lu-color-input`); its API is on the `color-input` page."
 	},
 	"comment": {
 		"zeroheightPagePath": "08238a",
@@ -194,7 +194,7 @@
 		"description": "Data table with sortable columns and selectable, editable, draggable, grouped or nested rows."
 	},
 	"date": {
-		"description": "Legacy date package (`lu-date-picker` deprecated, `luDateInput`, `lu-calendar`); prefer `dateinput` and `daterangeinput`."
+		"description": "Date package (`lu-date-picker` deprecated, `luDateInput`, `lu-calendar`); prefer `dateinput` and `daterangeinput`."
 	},
 	"dateinput": {
 		"zeroheightPagePath": "87a48d",
@@ -203,7 +203,7 @@
 			"lu-date-input"
 		],
 		"scssComponent": "",
-		"description": "Date field with a calendar popup (`lu-date-input`, `date2`)."
+		"description": "Date field with a calendar popup (`lu-date-input`, `@lucca-front/ng/date2`)."
 	},
 	"daterangeinput": {
 		"zeroheightPagePath": "00bf9b",
@@ -212,7 +212,7 @@
 			"lu-date-range-input"
 		],
 		"scssComponent": "",
-		"description": "Date range field with a calendar popup (`lu-date-range-input`, `date2`)."
+		"description": "Date range field with a calendar popup (`lu-date-range-input`, `@lucca-front/ng/date2`)."
 	},
 	"departmentselect": {
 		"ngPackageOverride": "department",
@@ -268,7 +268,7 @@
 	"fancy-dialog": {
 		"zeroheightPagePath": "32b1a9",
 		"ngPackageOverride": "dialog",
-		"description": "Dialog with an illustrated header, in sizes M and L."
+		"description": "Dialog with an illustrated header; its guidelines allow sizes M and L only."
 	},
 	"fancybox": {
 		"zeroheightPagePath": "19c95b",
@@ -295,11 +295,11 @@
 	"fileentry": {
 		"zeroheightPagePath": "8282a5",
 		"ngPackageOverride": "file-upload",
-		"description": "Uploaded file entry (name, state, progress), with the drop zone and entry wrapper of `file-upload`."
+		"description": "Uploaded file entry (name, state, progress), with the drop zone and entry wrapper of `@lucca-front/ng/file-upload`."
 	},
 	"fileupload": {
 		"zeroheightPagePath": "8282a5",
-		"description": "File upload: drop zone and list of uploaded files (`file-upload`)."
+		"description": "File upload: drop zone and list of uploaded files (`@lucca-front/ng/file-upload`)."
 	},
 	"filterbar": {
 		"zeroheightPagePath": "13044b",
@@ -548,7 +548,7 @@
 	},
 	"resource-card": {
 		"zeroheightPagePath": "44a682",
-		"description": "Card that represents a resource, with actions, draggable in a list."
+		"description": "Card that represents a resource, with actions, draggable in a list; deprecated from 22.2 in favor of `card`."
 	},
 	"richtextinput": {
 		"zeroheightPagePath": "92f33b",
@@ -716,7 +716,7 @@
 	"toasts": {
 		"zeroheightPagePath": "12eaab",
 		"ngPackageOverride": "toast",
-		"description": "Temporary notification after an action, optionally with an undo."
+		"description": "Temporary notification after an action."
 	},
 	"tooltip": {
 		"zeroheightPagePath": "9285d2",

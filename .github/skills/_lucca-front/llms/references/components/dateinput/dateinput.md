@@ -13,7 +13,7 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
-> Date field with a calendar popup (`lu-date-input`, `date2`).
+> Date field with a calendar popup (`lu-date-input`, `@lucca-front/ng/date2`).
 
 ## Import
 

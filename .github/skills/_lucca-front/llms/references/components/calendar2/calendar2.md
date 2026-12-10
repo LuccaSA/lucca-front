@@ -1,6 +1,6 @@
 # calendar2
 
-> Inline calendar to pick a day, month or year (`date2`).
+> Inline calendar to pick a day, week, month or year (`lu-calendar2`, `@lucca-front/ng/date2`).
 
 ## Import
 

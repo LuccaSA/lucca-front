@@ -14,7 +14,7 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
-> Calendar of the `date` package (`lu-calendar`); `calendar2` is the one of `date2`.
+> Guidelines of the calendar used by date fields; the API on this page is the older `lu-calendar` (`@lucca-front/ng/date`), the current one is on the `calendar2` page.
 
 ## Import
 

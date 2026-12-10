@@ -1,6 +1,6 @@
 # color-picker
 
-> Design guidelines and examples of the color field (`lu-color-input`), configured with a list of colors.
+> Guidelines and examples of the color field (`lu-color-input`); its API is on the `color-input` page.
 
 ## Related files
 
