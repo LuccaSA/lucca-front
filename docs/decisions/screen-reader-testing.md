@@ -2,7 +2,7 @@
 
 ## 2026-12-10 — Screen readers used for automated testing
 
-Status: proposed
+Status: accepted
 
 **Context** — Usual automated tests (unit, e2e, axe) never launch a screen reader: at best, they read the accessibility tree. A change that affects what assistive technologies announce also has to be heard. An automated screen-reader test drives a reader through a journey and records what it announces. Each extra screen reader costs setup and testing time.
 
