@@ -444,9 +444,9 @@ La liste des composants est **découverte dynamiquement** (`collectors/component
 | `ngSelectors` | Restreint l'API extraite à ces sélecteurs (isole un composant d'un package multi-composants) |
 | `scssComponent` | Dossier SCSS sous `packages/scss/src/components`. À renseigner seulement quand ni `ngPackage` ni le slug ne s'y résolvent (`date2` → `dateField`). `""` déclare l'absence de contrepartie SCSS et éteint l'avertissement |
 | `storybookFamily` | Titre Storybook de la famille de stories. **Opt-in** : ne le renseigner que si deux composants réellement différents se retrouvent dans le même groupe — `Documentation/Forms/FiltersPills/Checkbox` documentait un filter pill sur la page `checkbox`. Regrouper plusieurs familles d'un **même** composant est le comportement utile par défaut |
-| `description` | Une ligne, en anglais, sur ce à quoi sert le composant. Écrite en tête de `<slug>.md`, puis reprise à côté du lien dans `llms.txt`, où l'agent choisit ses composants avant d'ouvrir une page. **Obligatoire** : `publish-skill.spec.mjs` échoue sur une page de composant qui n'en a pas. Quand deux clés ne diffèrent que par leurs tirets (`departmentselect`, `department-select`), la poser sur les deux : `sync-metadata.ts` recopie l'entrée de la première qu'il trouve |
+| `description` | Une ligne, en anglais, sur ce à quoi sert le composant. Écrite en tête de `<slug>.md`, puis reprise à côté du lien dans `llms.txt`, où l'agent choisit ses composants avant d'ouvrir une page. **Obligatoire** : `publish-skill.spec.mjs` échoue sur une page de composant qui n'en a pas |
 
-> La résolution slug → clé tolère les écarts de tirets : `findMetadata` compare en forme compacte (sans tirets), donc `userpopover` retrouve une clé `user-popover` et inversement.
+> La résolution slug → clé tolère les écarts de tirets : `findMetadata` compare en forme compacte (sans tirets), donc `userpopover` retrouve une clé `user-popover` et inversement. Une seule clé par composant, donc : deux clés qui ne diffèrent que par leurs tirets se partageraient le slug, et `sync-metadata.ts` recopierait la première sur la seconde à chaque génération. `component-metadata.spec.ts` échoue sur un tel doublon.
 
 ### component-map.json (legacy)
 

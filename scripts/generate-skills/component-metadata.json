@@ -136,10 +136,6 @@
 		"zeroheightPagePath": "16e1d1",
 		"description": "Design guidelines and examples of the color field (`lu-color-input`), configured with a list of colors."
 	},
-	"colorpicker": {
-		"zeroheightPagePath": "16e1d1",
-		"description": "Design guidelines and examples of the color field (`lu-color-input`), configured with a list of colors."
-	},
 	"comment": {
 		"zeroheightPagePath": "08238a",
 		"description": "Comment or chat message with its author, alone or in a thread."
@@ -218,13 +214,6 @@
 		"scssComponent": "",
 		"description": "Date range field with a calendar popup (`lu-date-range-input`, `date2`)."
 	},
-	"department-select": {
-		"ngPackageOverride": "department",
-		"ngSelectors": [
-			"lu-department-select"
-		],
-		"description": "Deprecated department select; use `simple-select` or `multi-select` with `core-select-department`."
-	},
 	"departmentselect": {
 		"ngPackageOverride": "department",
 		"ngSelectors": [
@@ -269,13 +258,6 @@
 		"zeroheightPagePath": "1622d2",
 		"description": "Full-page error message with an illustration."
 	},
-	"establishment-select": {
-		"ngPackageOverride": "establishment",
-		"ngSelectors": [
-			"lu-establishment-select"
-		],
-		"description": "Deprecated establishment select; use `simple-select` or `multi-select` with `core-select-establishment`."
-	},
 	"establishmentselect": {
 		"ngPackageOverride": "establishment",
 		"ngSelectors": [
@@ -302,13 +284,6 @@
 			"lu-fieldset"
 		],
 		"description": "Group of fields under a legend, optionally collapsible."
-	},
-	"file-dropzone": {
-		"ngPackageOverride": "file-upload",
-		"ngSelectors": [
-			"lu-file-dropzone"
-		],
-		"description": "Drop zone to upload files."
 	},
 	"filedropzone": {
 		"ngPackageOverride": "file-upload",
