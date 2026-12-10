@@ -445,6 +445,23 @@ describe(LuMultiSelectWithSelectAllDirective.name, () => {
 			expect(directive.searchResultsSelection()).toBe('all');
 		});
 
+		it('should hide the header while the options of the previous search are still displayed', async () => {
+			// Arrange
+			setup();
+			const otherSearchResults$ = new Subject<Entity[]>();
+			select.dataSource.set({ getOptions: ({ clue }) => (clue === 'test' ? of(options) : otherSearchResults$), paginated: false });
+			TestBed.tick();
+			select.openPanel();
+			await vi.waitUntil(() => isNotNil(select.panelRef));
+			select.clueChanged('test');
+			TestBed.tick();
+			// Act
+			select.clueChanged('other');
+			TestBed.tick();
+			// Assert
+			expect(select.panelHeaderTpl()).toBeUndefined();
+		});
+
 		it('should hide the select all header while searching when the results are not loaded', () => {
 			// Arrange
 			setup();

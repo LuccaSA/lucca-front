@@ -1,4 +1,4 @@
-import { computed, DestroyRef, Directive, effect, forwardRef, inject, input, signal } from '@angular/core';
+import { computed, DestroyRef, Directive, effect, forwardRef, inject, input, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { getIntlPluralLabel, isNil, LOCALE_PLURAL_RULES, LuPluralForms } from '@lucca-front/ng/core';
 import { CORE_SELECT_API_TOTAL_COUNT_PROVIDER, LuOptionComparer, ɵIsSelectedStrategy } from '@lucca-front/ng/core-select';
@@ -60,7 +60,12 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 		const dataSource = this.select.dataSource();
 		return !!dataSource.getAllOptions || dataSource.paginated === false;
 	});
-	readonly #loadedSearchResults = computed<readonly TValue[]>(() => (this.clue() ? (this.select.dataSourceOptions() ?? []) : []));
+	// The options displayed while a new search is debounced or loading are still those of the previous one
+	readonly #loadedOptionsClue = signal<string | null>(null);
+	readonly #loadedSearchResults = computed<readonly TValue[]>(() => {
+		const clue = this.clue();
+		return clue && this.#loadedOptionsClue() === clue ? (this.select.dataSourceOptions() ?? []) : [];
+	});
 	readonly #searchResultsLoading = signal(false);
 	readonly searchResultsLoading = this.#searchResultsLoading.asReadonly();
 
@@ -127,6 +132,11 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 
 	constructor() {
 		super();
+
+		effect(() => {
+			this.select.dataSourceOptions();
+			this.#loadedOptionsClue.set(untracked(() => this.clue()));
+		});
 
 		effect(() => {
 			if (this.#showPanelHeader()) {
