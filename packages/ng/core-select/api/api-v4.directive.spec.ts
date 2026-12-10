@@ -125,6 +125,53 @@ describe('LuCoreSelectApiV4Directive', () => {
 			// Assert
 			expect(simpleSelect.dataSourceOptions()).toEqual(secondPage);
 		}));
+
+		it('should fetch every page of the search results', fakeAsync(() => {
+			// Arrange
+			const simpleSelect = openPanel(fixture);
+			httpTestingController.expectOne(`${url}?sort=%2Bname&page=1&limit=20`).flush(firstPage);
+			let results: readonly ILuApiItem[] | undefined;
+
+			// Act
+			simpleSelect.dataSource().getAllOptions!('légume').subscribe((options) => (results = options));
+			httpTestingController.expectOne(`${url}?sort=%2Bname&search=l%C3%A9gume&page=1&limit=20`).flush(firstPage);
+			httpTestingController.expectOne(`${url}?sort=%2Bname&search=l%C3%A9gume&page=2&limit=20`).flush(secondPage);
+
+			// Assert
+			expect(results).toEqual(legumes);
+		}));
+
+		it('should stop fetching the search results when the endpoint ignores the page', fakeAsync(() => {
+			// Arrange
+			const simpleSelect = openPanel(fixture);
+			httpTestingController.expectOne(`${url}?sort=%2Bname&page=1&limit=20`).flush(firstPage);
+			let results: readonly ILuApiItem[] | undefined;
+
+			// Act
+			simpleSelect.dataSource().getAllOptions!('légume').subscribe((options) => (results = options));
+			httpTestingController.expectOne(`${url}?sort=%2Bname&search=l%C3%A9gume&page=1&limit=20`).flush(firstPage);
+			httpTestingController.expectOne(`${url}?sort=%2Bname&search=l%C3%A9gume&page=2&limit=20`).flush(firstPage);
+
+			// Assert
+			expect(results).toEqual(firstPage);
+		}));
+
+		it('should fail rather than return partial search results when a page fails', fakeAsync(() => {
+			// Arrange
+			const simpleSelect = openPanel(fixture);
+			httpTestingController.expectOne(`${url}?sort=%2Bname&page=1&limit=20`).flush(firstPage);
+			const error = vi.fn();
+			const next = vi.fn();
+
+			// Act
+			simpleSelect.dataSource().getAllOptions!('légume').subscribe({ next, error });
+			httpTestingController.expectOne(`${url}?sort=%2Bname&search=l%C3%A9gume&page=1&limit=20`).flush(firstPage);
+			httpTestingController.expectOne(`${url}?sort=%2Bname&search=l%C3%A9gume&page=2&limit=20`).flush(null, { status: 500, statusText: 'Server Error' });
+
+			// Assert
+			expect(next).not.toHaveBeenCalled();
+			expect(error).toHaveBeenCalled();
+		}));
 	});
 
 	describe('with filters, a sort and a search delimiter', () => {

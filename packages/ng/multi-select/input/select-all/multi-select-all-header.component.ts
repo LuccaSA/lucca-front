@@ -13,15 +13,9 @@ import { MULTI_SELECT_WITH_SELECT_ALL_CONTEXT } from './select-all.models';
 	hostDirectives: [ɵCoreSelectPanelElement],
 	styleUrl: './multi-select-all-header.component.scss',
 	template: `
-		<div class="multiSelectAllDisplayer" role="option" [id]="id">
-			<lu-form-field [label]="intl().selectAll">
-				<lu-checkbox-input
-					class="multiSelectAllDisplayer-checkbox"
-					[ngModel]="isSelected()"
-					(ngModelChange)="selectAllContext.setSelectAll($event)"
-					[ngModelOptions]="{ standalone: true }"
-					[mixed]="mixed()"
-				/>
+		<div class="multiSelectAllDisplayer" role="option" [id]="id" [attr.aria-busy]="selectAllContext.searchResultsLoading()">
+			<lu-form-field [label]="isSearching() ? intl().selectSearchResults : intl().selectAll">
+				<lu-checkbox-input class="multiSelectAllDisplayer-checkbox" [ngModel]="isSelected()" (ngModelChange)="setSelected($event)" [ngModelOptions]="{ standalone: true }" [mixed]="mixed()" />
 			</lu-form-field>
 		</div>
 	`,
@@ -29,8 +23,11 @@ import { MULTI_SELECT_WITH_SELECT_ALL_CONTEXT } from './select-all.models';
 export class LuMultiSelectAllHeaderComponent {
 	readonly selectAllContext = inject(MULTI_SELECT_WITH_SELECT_ALL_CONTEXT);
 	readonly intl = this.selectAllContext.intl;
-	readonly mixed = computed(() => this.selectAllContext.mode() === 'exclude' || this.selectAllContext.mode() === 'include');
-	readonly isSelected = computed(() => this.selectAllContext.mode() === 'all' || this.mixed());
+	readonly isSearching = computed(() => !!this.selectAllContext.clue());
+	readonly mixed = computed(() =>
+		this.isSearching() ? this.selectAllContext.searchResultsSelection() === 'some' : this.selectAllContext.mode() === 'exclude' || this.selectAllContext.mode() === 'include',
+	);
+	readonly isSelected = computed(() => (this.isSearching() ? this.selectAllContext.searchResultsSelection() !== 'none' : this.selectAllContext.mode() === 'all' || this.mixed()));
 	readonly #selectableItem = inject(ɵCoreSelectPanelElement);
 	readonly #elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 	readonly #injector = inject(Injector);
@@ -50,8 +47,14 @@ export class LuMultiSelectAllHeaderComponent {
 		});
 		outputToObservable(this.#selectableItem.selected)
 			.pipe(takeUntilDestroyed())
-			.subscribe(() => {
-				this.selectAllContext.setSelectAll(!this.isSelected());
-			});
+			.subscribe(() => this.setSelected(!this.isSelected()));
+	}
+
+	setSelected(selected: boolean): void {
+		if (this.isSearching()) {
+			this.selectAllContext.setSearchResultsSelected(selected);
+		} else {
+			this.selectAllContext.setSelectAll(selected);
+		}
 	}
 }

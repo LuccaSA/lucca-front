@@ -75,6 +75,18 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 	 */
 	protected getGroupOptions?: (group: unknown) => Observable<TOption[]>;
 
+	/**
+	 * Return every option matching the clue, ignoring pagination, so the multi-select "select all" applied
+	 * to a search acts on every result. Set it to undefined in directives whose options aren't a flat list
+	 * of pages: the multi-select then hides its "select all" header while searching.
+	 */
+	protected getAllOptions?: (clue: string) => Observable<readonly TOption[]> = (clue) =>
+		this.buildParamsFromClue(clue).pipe(
+			take(1),
+			switchMap((params) => this.#getAllPages(params, 0)),
+			switchMap((options) => this.transformOptions(options)),
+		);
+
 	#lastClue?: string;
 	#lastPage?: number;
 
@@ -98,6 +110,7 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 		const dataSource: SelectDataSource<TOption, unknown> = {
 			paramsChange: this.buildParamsChange(),
 			...(this.getGroupOptions ? { getGroupOptions: (group: unknown) => this.getGroupOptions!(group) } : {}),
+			...(this.getAllOptions ? { getAllOptions: (clue: string) => this.getAllOptions!(clue) } : {}),
 			clueDebounceMs: this.debounceDuration,
 			...(totalCount$ ? { getTotalCount: () => totalCount$ } : {}),
 			reset: () => this.clearLastPageByClue(),
@@ -174,6 +187,21 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 	protected clearLastPageByClue() {
 		this.#lastClue = undefined;
 		this.#lastPage = undefined;
+	}
+
+	#getAllPages(params: TParams, page: number, previousPageFirstKey?: unknown): Observable<TOption[]> {
+		return this.getOptions(params, page).pipe(
+			switchMap((options) => {
+				// An endpoint ignoring the page answers the same options again: they are all there already
+				if (page > 0 && options.length && this.optionKey(options[0]) === previousPageFirstKey) {
+					return of([]);
+				}
+				if (options.length < this.pageSize) {
+					return of(options);
+				}
+				return this.#getAllPages(params, page + 1, this.optionKey(options[0])).pipe(map((nextOptions) => [...options, ...nextOptions]));
+			}),
+		);
 	}
 
 	protected getOptionsPage(params: TParams, page: number): Observable<{ items: TOption[]; isLastPage: boolean }> {

@@ -104,6 +104,14 @@ describe('LuCoreSelectDepartmentsDirective', () => {
 			expect(simpleSelect.dataSourceOptions()).toEqual(wideTree.children);
 		}));
 
+		it('should not offer to fetch every search result, as the options are a tree', () => {
+			// Act
+			fixture.detectChanges();
+
+			// Assert
+			expect(fixture.componentInstance.simpleSelect().dataSource().getAllOptions).toBeUndefined();
+		});
+
 		it('should filter the tree on the clue without sending it, keeping the ancestors of the matching departments', fakeAsync(() => {
 			// Arrange
 			const simpleSelect = openPanel(fixture);

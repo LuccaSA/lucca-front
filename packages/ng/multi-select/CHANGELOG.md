@@ -3,6 +3,7 @@
 #### Added
 
 - `multiSelectionRequired`: new signal forms validator, the counterpart of `LuMultiSelectionValidators.required`. It reports a `required` error when the multi-selection is empty, and marks the field as required.
+- `withSelectAll`: while searching, the header becomes "Select results" and (un)selects every result of the search, including the ones on pages not loaded yet. The API directives fetch them through the new `getAllOptions` hook of `SelectDataSource`; a custom paginated data source without it keeps hiding the header while searching.
 
 ### 22.1.3
 

@@ -34,6 +34,11 @@ export interface SelectDataSource<TOption, TGroup = never> {
 	transformOptions?(options: readonly TOption[]): Observable<readonly TOption[]>;
 	getTotalCount?(params: SelectDataSourceParams): Observable<number>;
 	getGroupOptions?: [TGroup] extends [never] ? never : (group: TGroup) => Observable<TOption[]>;
+	/**
+	 * Every option matching the clue, all pages included, so the multi-select "select all" applied to a
+	 * search covers the results that are not loaded yet.
+	 */
+	getAllOptions?(clue: string): Observable<readonly TOption[]>;
 	reset?(): void;
 }
 
