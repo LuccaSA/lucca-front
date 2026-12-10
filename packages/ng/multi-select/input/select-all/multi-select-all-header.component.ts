@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, viewChild } from '@angular/core';
 import { outputToObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgModel } from '@angular/forms';
+import { ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { SELECT_ID, ɵCoreSelectPanelElement, ɵscrollIntoViewOnceReady } from '@lucca-front/ng/core-select';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { CheckboxInputComponent } from '@lucca-front/ng/forms';
@@ -32,6 +33,7 @@ export class LuMultiSelectAllHeaderComponent {
 	readonly #elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 	readonly #injector = inject(Injector);
 	readonly id = `lu-select-${inject(SELECT_ID)}-select-all`;
+	protected readonly checkbox = viewChild.required(NgModel);
 
 	constructor() {
 		this.#selectableItem.id.set(this.id);
@@ -45,6 +47,14 @@ export class LuMultiSelectAllHeaderComponent {
 				this.#selectableItem.isSelected.set(true);
 			}
 		});
+		// A click checks the box before the search results are fetched: it must follow the actual selection once they are, or once they failed
+		let wasLoading = false;
+		ɵeffectWithDeps([this.selectAllContext.searchResultsLoading], (loading) => {
+			if (wasLoading && !loading) {
+				this.#syncCheckbox();
+			}
+			wasLoading = loading;
+		});
 		outputToObservable(this.#selectableItem.selected)
 			.pipe(takeUntilDestroyed())
 			.subscribe(() => this.setSelected(!this.isSelected()));
@@ -53,8 +63,15 @@ export class LuMultiSelectAllHeaderComponent {
 	setSelected(selected: boolean): void {
 		if (this.isSearching()) {
 			this.selectAllContext.setSearchResultsSelected(selected);
+			if (!this.selectAllContext.searchResultsLoading()) {
+				this.#syncCheckbox();
+			}
 		} else {
 			this.selectAllContext.setSelectAll(selected);
 		}
+	}
+
+	#syncCheckbox(): void {
+		this.checkbox().control.setValue(this.isSelected(), { emitViewToModelChange: false });
 	}
 }
