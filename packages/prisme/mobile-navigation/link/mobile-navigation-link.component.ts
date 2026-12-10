@@ -13,6 +13,7 @@ import { NumericBadgeComponent } from '@lucca/prisme/numeric-badge';
 	host: {
 		class: 'mobileNavigation-list-item-link',
 		'[attr.aria-current]': 'active() && isAnchor ? "page" : null',
+		'[class.is-active]': 'active()',
 	},
 })
 export class MobileNavigationLinkComponent {

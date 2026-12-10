@@ -43,9 +43,11 @@ describe(MobileNavigationComponent.name, () => {
 		expect(link?.getAttribute('aria-current')).toBe('page');
 	});
 
-	it('should not set aria-current on a button', () => {
+	it('should mark an active button without setting aria-current', () => {
 		// Assert
-		expect(element.querySelector('button')?.hasAttribute('aria-current')).toBe(false);
+		const button = element.querySelector('button');
+		expect(button?.hasAttribute('aria-current')).toBe(false);
+		expect(button?.classList).toContain('is-active');
 	});
 
 	it('should display the counter only when provided', () => {

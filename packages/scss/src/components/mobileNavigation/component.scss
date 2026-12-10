@@ -45,7 +45,7 @@
 				font-size: var(--pr-t-font-body-M-lineHeight);
 			}
 
-			&[aria-current='page'] {
+			&:is([aria-current='page'], .is-active) {
 				color: var(--palettes-product-700);
 				font-weight: var(--pr-t-font-fontWeight-semibold);
 			}
