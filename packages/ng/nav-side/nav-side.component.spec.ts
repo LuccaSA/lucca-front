@@ -123,6 +123,23 @@ describe(NavSideComponent.name, () => {
 		html.classList.remove('hasMenu');
 	});
 
+	it('should leave a hasMenu class it did not set when the menu closes', async () => {
+		// Arrange
+		const html = TestBed.inject(DOCUMENT).documentElement;
+		html.classList.add('hasMenu');
+		fixture.componentInstance.mobileOpen.set(true);
+		await fixture.whenStable();
+
+		// Act
+		fixture.componentInstance.mobileOpen.set(false);
+		await fixture.whenStable();
+		fixture.destroy();
+
+		// Assert
+		expect(html.classList).toContain('hasMenu');
+		html.classList.remove('hasMenu');
+	});
+
 	it('should remove the hasMenu class when destroyed', async () => {
 		// Arrange
 		const html = TestBed.inject(DOCUMENT).documentElement;

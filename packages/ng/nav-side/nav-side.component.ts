@@ -20,7 +20,7 @@ import { LU_NAV_SIDE_TRANSLATIONS } from './nav-side.translate';
 })
 export class NavSideComponent {
 	readonly #documentElement = inject(DOCUMENT).documentElement;
-	#overlayShown = false;
+	#ownsOverlay = false;
 
 	/**
 	 * Overrides the default translations
@@ -54,14 +54,19 @@ export class NavSideComponent {
 
 	constructor() {
 		effect(() => {
-			const open = this.mobileOpen();
-			if (open !== this.#overlayShown) {
-				this.#documentElement.classList.toggle('hasMenu', open);
-				this.#overlayShown = open;
+			const classList = this.#documentElement.classList;
+			if (this.mobileOpen()) {
+				if (!classList.contains('hasMenu')) {
+					classList.add('hasMenu');
+					this.#ownsOverlay = true;
+				}
+			} else if (this.#ownsOverlay) {
+				classList.remove('hasMenu');
+				this.#ownsOverlay = false;
 			}
 		});
 		inject(DestroyRef).onDestroy(() => {
-			if (this.#overlayShown) {
+			if (this.#ownsOverlay) {
 				this.#documentElement.classList.remove('hasMenu');
 			}
 		});
