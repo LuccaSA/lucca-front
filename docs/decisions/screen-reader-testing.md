@@ -14,7 +14,7 @@ Status: accepted
 
 - A single desktop reader: NVDA and VoiceOver diverge (for instance, an option’s “selected” state announced at different moments), and they are the pairs auditors use.
 - iOS VoiceOver: only its keyboard commands can be driven, not its gestures (double tap, rotor, touch exploration).
-- JAWS: it cannot be automated, it is costly (paid license and extra testing time) and hard to learn. This extra cost is not justified, given the effort already put into accessibility.
+- JAWS: the automation tools in use cannot drive it, it is costly (paid license and extra testing time) and hard to learn. This extra cost is not justified, given the effort already put into accessibility.
 - TalkBack: unreliable in the emulator, and outside the scope of Lucca’s accessibility audits, which cover desktop web only.
 
 **Revisit if** — Bugs went unnoticed with these two readers, for instance reported by an audit or by users of JAWS, TalkBack or iOS VoiceOver.
