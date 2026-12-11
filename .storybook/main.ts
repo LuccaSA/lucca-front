@@ -25,6 +25,7 @@ const config: StorybookConfig = {
 		// The `typescript` package stays on 6.x (Angular's compiler requires it), the docgen reads component types with the TypeScript 7.1 native API.
 		docgenSpecifier: '@typescript/native',
 	},
+	experimental_docgenProvider: async (existing: unknown[] = []) => [...existing, { moduleSpecifier: fileURLToPath(new URL('./docgen-input-types.mjs', import.meta.url)) }],
 	logLevel: process.env['CI'] ? 'error' : 'info',
 	staticDirs: ['./public'],
 	viteFinal: async (config) => {
