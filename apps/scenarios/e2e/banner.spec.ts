@@ -18,6 +18,9 @@ test('The banner names the app and the signed in user', async ({ page }) => {
 
 test('The skip links lead to the navigations and to the content', async ({ page }) => {
 	await page.goto('/harvests');
+	// The load event comes before Angular renders the app, and the page is lazy loaded: a Tab pressed earlier
+	// lands on an empty body, and the content link finds no content to focus
+	await expect(page.getByRole('main')).toBeAttached();
 	await test.step('They are the first links reached with the keyboard', async () => {
 		await page.keyboard.press('Tab');
 		await expect(page.getByRole('link', { name: 'Aller à la navigation principale' })).toBeFocused();
