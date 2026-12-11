@@ -172,7 +172,7 @@ export const Basic: StoryObj<DurationStoryArgs> = {
 			props: {
 				onDurationChange: (event: DurationChangeEvent) => durationChange?.(event),
 			},
-			template: `<lu-form-field [rolePresentationLabel]="true"${generateInputs(
+			template: `<lu-form-field${generateInputs(
 				{
 					label,
 					hiddenLabel,

@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, input, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import { vi } from 'vitest';
 import { MultilanguageTranslation } from './model/multilanguage-translation';
 import { MultilanguageInputComponent } from './multilanguage-input.component';
+import { invariantRequired } from './validators';
 
 @Component({
 	selector: 'lu-multilanguage-input-host',
@@ -194,5 +196,65 @@ describe(MultilanguageInputComponent.name, () => {
 			// Assert
 			expect(host.multilanguageInput().presentationValue()).toBe('Bonjour');
 		});
+	});
+});
+
+@Component({
+	selector: 'lu-multilanguage-input-signal-host',
+	imports: [FormField, MultilanguageInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: ` <lu-multilanguage-input [formField]="translationsForm" /> `,
+})
+class MultilanguageInputSignalHostComponent {
+	readonly translations = signal<MultilanguageTranslation[]>([
+		{ cultureCode: 'invariant', value: '' },
+		{ cultureCode: 'fr-FR', value: '' },
+	]);
+
+	readonly translationsForm = form(this.translations, (path) => invariantRequired(path));
+}
+
+describe(`${MultilanguageInputComponent.name} with signal forms`, () => {
+	let fixture: ComponentFixture<MultilanguageInputSignalHostComponent>;
+	let host: MultilanguageInputSignalHostComponent;
+
+	function type(text: string): void {
+		const mainInput = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+		mainInput.value = text;
+		mainInput.dispatchEvent(new Event('input'));
+		fixture.detectChanges();
+	}
+
+	function errorKinds(): string[] {
+		return host
+			.translationsForm()
+			.errors()
+			.map((error) => error.kind);
+	}
+
+	beforeEach(async () => {
+		TestBed.configureTestingModule({ imports: [MultilanguageInputSignalHostComponent] });
+		fixture = TestBed.createComponent(MultilanguageInputSignalHostComponent);
+		host = fixture.componentInstance;
+		fixture.detectChanges();
+		await fixture.whenStable();
+	});
+
+	it('should update the validation when the invariant is filled, then cleared', () => {
+		// Assert
+		expect(errorKinds()).toEqual(['missingInvariant']);
+
+		// Act
+		type('Hello');
+
+		// Assert
+		expect(host.translations()[0].value).toBe('Hello');
+		expect(errorKinds()).toEqual([]);
+
+		// Act
+		type('');
+
+		// Assert
+		expect(errorKinds()).toEqual(['missingInvariant']);
 	});
 });

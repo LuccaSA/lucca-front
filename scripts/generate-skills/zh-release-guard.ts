@@ -111,9 +111,7 @@ async function resolveAndPin(minor: string, interactive: boolean, flags: ZhGuard
 		return;
 	}
 	throw new Error(
-		`${ctx}\n` +
-			`  → Fournis son ID ZeroHeight : --zh-id ${minor}=<releaseId> ` +
-			`(ou lance en interactif). L'ID se lit dans l'URL du sélecteur de versions Prisme (/v/<id>/). Voir README.`,
+		`${ctx}\n` + `  → Fournis son ID ZeroHeight : --zh-id ${minor}=<releaseId> ` + `(ou lance en interactif). L'ID se lit dans l'URL du sélecteur de versions Prisme (/v/<id>/). Voir README.`,
 	);
 }
 

@@ -1,5 +1,5 @@
 import { CdkDialogContainer } from '@angular/cdk/dialog';
-import { afterRenderEffect, ChangeDetectionStrategy, Component, contentChild, Directive, ElementRef, inject, input, OnDestroy, Renderer2, ViewEncapsulation } from '@angular/core';
+import { afterEveryRender, ChangeDetectionStrategy, Component, contentChild, Directive, ElementRef, inject, input, OnDestroy, Renderer2, ViewEncapsulation } from '@angular/core';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { intlInputOptions } from '@lucca-front/ng/core';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -45,7 +45,8 @@ export class DialogHeaderComponent implements OnDestroy {
 	#registeredAriaLabelledById: string | undefined;
 
 	constructor() {
-		afterRenderEffect(() => this.#syncAriaLabelledBy());
+		// The title is projected HTML, not a signal: only a check after every render sees it change, appear or disappear (e.g. behind an @if).
+		afterEveryRender(() => this.#syncAriaLabelledBy());
 	}
 
 	close(): void {

@@ -11,8 +11,6 @@
   - Services
 - core-select/legal-entities (`@lucca-front/ng/core-select/legal-entities`)
   - Injection tokens
-- core-select/legal-entity-establishment (`@lucca-front/ng/core-select/legal-entity-establishment`)
-  - Injection tokens
 - department (`@lucca-front/ng/department`)
   - Services
 - dialog/testing (`@lucca-front/ng/dialog/testing`)
@@ -153,14 +151,6 @@ bind to a string with iso 26001 format YYYY-MM-DD
 | Token | Type | Description |
 |-------|------|-------------|
 | `ARCHIVED_LEGAL_ENTITIES_CONTEXT` | `ArchivedLegalEntitiesContext` | — |
-
-## core-select/legal-entity-establishment (`@lucca-front/ng/core-select/legal-entity-establishment`)
-
-### Injection tokens
-
-| Token | Type | Description |
-|-------|------|-------------|
-| `LU_CORE_SELECT_LEGAL_ENTITY_ESTABLISHMENT_TRANSLATIONS` | `unknown` | — |
 
 ## department (`@lucca-front/ng/department`)
 

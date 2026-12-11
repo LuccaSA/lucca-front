@@ -116,6 +116,7 @@ Bouton → API : `./references/components/button/button.md`, Design : `./referen
 - core-select-department
 - core-select-establishment
 - core-select-job-qualification
+- core-select-legal-entity-establishment
 - core-select-occupation-category
 - core-select-user
 - data-presentation

@@ -114,18 +114,13 @@ export function writeComponentPage(skillsDir: string, slug: string, content: str
  * `patches` records every published patch of the minor (its tag and patch-exact Storybook URL), so no
  * patch-level metadata is lost by the minor granularity.
  */
-export function writeSkillManifest(
-	skillsDir: string,
-	version: VersionConfig,
-	componentCount: number,
-	patchTags: string[],
-	technicalMinors: TechnicalMinorPatches[] = [],
-): void {
+export function writeSkillManifest(skillsDir: string, version: VersionConfig, componentCount: number, patchTags: string[], technicalMinors: TechnicalMinorPatches[] = []): void {
 	if (followsCode(version)) {
 		const manifest: SkillManifest = {
 			minor: `${version.major}.${version.minor}`,
 			followsCode: true,
 			lastTag: version.tag,
+			sinceTag: version.sinceTag ?? null,
 			zhReleaseId: version.zhReleaseId,
 			componentCount,
 		};
@@ -220,12 +215,7 @@ export function writeMigrationsPage(skillsDir: string, content: string): WriteRe
  * Writes a documentation page (tokens, content, guidelines, patterns, deprecated).
  * Output: lucca-front/references/documentation/<category>/<filename>.md
  */
-export function writeDocumentationPage(
-	skillsDir: string,
-	category: string,
-	filename: string,
-	content: string,
-): WriteResult {
+export function writeDocumentationPage(skillsDir: string, category: string, filename: string, content: string): WriteResult {
 	const dir = path.join(skillRoot(skillsDir), 'references', 'documentation', category);
 	return writeFile(dir, filename, content);
 }
@@ -234,11 +224,7 @@ export function writeDocumentationPage(
  * Writes a tools page (mixins, animations, utilities).
  * Output: lucca-front/references/tools/<filename>.md
  */
-export function writeToolsPage(
-	skillsDir: string,
-	filename: string,
-	content: string,
-): WriteResult {
+export function writeToolsPage(skillsDir: string, filename: string, content: string): WriteResult {
 	const dir = path.join(skillRoot(skillsDir), 'references', 'tools');
 	return writeFile(dir, filename, content);
 }

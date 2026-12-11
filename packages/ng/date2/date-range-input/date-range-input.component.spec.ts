@@ -5,6 +5,7 @@ import { By } from '@angular/platform-browser';
 import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { addMonths, startOfDay } from 'date-fns';
+import type { Mock } from 'vitest';
 import { DateRange } from '../calendar2/date-range';
 import { OpenDateRange } from '../calendar2/open-date-range';
 import { getLocalizedDateFormat } from '../date-format';
@@ -842,6 +843,55 @@ describe('DateRangeInputComponent', () => {
 
 			// Assert
 			expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('NG01354'));
+		});
+	});
+
+	describe('Escape', () => {
+		let pageListener: Mock<(event: Event) => void>;
+
+		beforeEach(() => {
+			pageListener = vi.fn();
+			document.addEventListener('keydown', pageListener);
+		});
+
+		afterEach(() => document.removeEventListener('keydown', pageListener));
+
+		function pressEscape(input: HTMLInputElement, fixture: ComponentFixture<unknown>): void {
+			input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+			fixture.detectChanges();
+		}
+
+		function getPopover(fixture: ComponentFixture<unknown>): PopoverDirective {
+			return fixture.debugElement.query(By.directive(PopoverDirective)).injector.get(PopoverDirective);
+		}
+
+		it.each(['start', 'end'] as const)('should close the calendar without letting Escape reach the page, so a dialog around the field stays open (%s input)', (field) => {
+			// Arrange
+			const fixture = createFormControlHost(new FormControl<DateRange | null>(null));
+			const input = getInput(fixture, field);
+			input.focus();
+			input.click();
+			fixture.detectChanges();
+
+			// Act
+			pressEscape(input, fixture);
+
+			// Assert
+			expect(getPopover(fixture).opened()).toBe(false);
+			expect(pageListener).not.toHaveBeenCalled();
+		});
+
+		it('should let Escape reach the page when the calendar is closed, so a dialog around the field can close', () => {
+			// Arrange
+			const fixture = createFormControlHost(new FormControl<DateRange | null>(null));
+			const input = getInput(fixture, 'start');
+			input.focus();
+
+			// Act
+			pressEscape(input, fixture);
+
+			// Assert
+			expect(pageListener).toHaveBeenCalledOnce();
 		});
 	});
 });

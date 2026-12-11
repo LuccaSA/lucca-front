@@ -83,6 +83,42 @@ get errorMessage(): string {
 }
 ```
 
+#### Exemple (Signal Forms)
+
+Les mêmes validateurs existent pour les signal forms, sous forme de fonctions à appeler dans le schéma : `allLanguagesRequired` et `invariantRequired`, exportées depuis `@lucca-front/ng/forms`. Elles remontent les mêmes erreurs, `missingLang` et `missingInvariant`, dans le `kind` de l’erreur.
+
+```ts
+import { computed, signal } from '@angular/core';
+import { form } from '@angular/forms/signals';
+import { invariantRequired, MultilanguageTranslation } from '@lucca-front/ng/forms';
+
+translations = signal<MultilanguageTranslation[]>([
+  { cultureCode: 'invariant', value: '' },
+  { cultureCode: 'fr-FR', value: '' },
+  { cultureCode: 'en-US', value: '' },
+]);
+
+translationsForm = form(this.translations, (path) => {
+  invariantRequired(path);
+  // allLanguagesRequired(path);
+});
+
+errorMessage = computed(() => {
+  const kinds = this.translationsForm()
+    .errors()
+    .map((error) => error.kind);
+  if (kinds.includes('missingInvariant')) return 'La valeur principale est obligatoire.';
+  if (kinds.includes('missingLang')) return 'Toutes les traductions sont obligatoires.';
+  return '';
+});
+```
+
+```html
+<lu-form-field label="Libellé" [errorInlineMessage]="errorMessage()">
+  <lu-multilanguage-input [formField]="translationsForm" />
+</lu-form-field>
+```
+
 #### Erreurs inline dans le popover
 
 Indépendamment des validateurs ci-dessus, le composant affiche une erreur inline sur chaque langue du panneau quand :

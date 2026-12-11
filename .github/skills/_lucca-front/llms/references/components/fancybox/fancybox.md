@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Box with a decorative background.
+
 ## Import
 
 ```typescript
