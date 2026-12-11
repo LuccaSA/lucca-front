@@ -1,7 +1,7 @@
 ---
 name: qa-luccasa
-description: 'Fait tourner la QA des principaux projets consommateurs sur une version de Lucca Front (`/qa-luccasa 22.2.0`, `/qa-luccasa 22.2.0-rc.1`) : ouvre une PR draft de montée de version dans Cleemy.Procurement, Poplee.Talent, Figgo, Poplee.Engagement et Talent.Training, lance la QA Webservice (🎮) une fois leur CI front verte, fait le rapport des runs, puis ferme les PR à la demande.'
-argument-hint: '<version> [status|close] (ex. 22.2.0, 22.2.0-rc.1)'
+description: 'Fait tourner la QA des principaux projets consommateurs sur une version de Lucca Front (`/qa-luccasa 22.2.0`, `/qa-luccasa 22.2.0-rc.1`) : ouvre une PR draft de montée de version dans Cleemy.Procurement, Poplee.Talent, Figgo, Poplee.Engagement et Talent.Training, un dépôt à la fois : lance la QA Webservice (🎮) une fois sa CI front verte, fait le rapport du run, ferme la PR, puis passe au dépôt suivant.'
+argument-hint: '<version> (ex. 22.2.0, 22.2.0-rc.1)'
 disable-model-invocation: true
 ---
 
@@ -15,7 +15,9 @@ Tout passe par un script :
 node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs (open|status|close) <version> [--repos A,B]
 ```
 
-Le travail se fait en trois temps, séparés par l'attente de la CI et de la QA. Ne jamais attendre en boucle : rendre la main avec l'état, et proposer de relancer plus tard.
+Les dépôts passent **un par un**, jamais en parallèle : une seule PR est ouverte à la fois, ce qui fait moins de bruit pour les équipes des BU. Pour chaque dépôt : ouvrir la PR, attendre la CI front, lancer la QA, faire le rapport, fermer la PR et supprimer sa branche, puis passer au suivant. Toutes les commandes du script prennent `--repos <dépôt>` pour ne viser que le dépôt en cours.
+
+L'attente (CI front, puis QA) ne se fait jamais au premier plan : lancer une commande en arrière-plan qui relance `status` toutes les 2 minutes et rend la main quand la QA est finie ou que la CI front échoue (voir l'étape 2), puis reprendre à sa fin.
 
 ## Prérequis
 
@@ -24,7 +26,7 @@ Le travail se fait en trois temps, séparés par l'attente de la CI et de la QA.
 - npm : le lockfile de chaque projet est recalculé avec `npm install --package-lock-only`. Les paquets déjà verrouillés ne sont pas retéléchargés, mais si npm doit relire un paquet privé `@lucca/*`, un `E404` veut dire que le token npm de `~/.npmrc` n'y donne pas accès.
 - Pour le rapport : `lucca dd api` (devtools ≥ 5.35.0) et WARP. Les devtools s'installent dans `~/.dotnet/tools`, que le shell de l'agent n'a pas toujours dans son `PATH` : si le rapport répond `cannot run lucca` alors que `lucca --version` marche dans un terminal, préfixer la commande par `PATH="$HOME/.dotnet/tools:$PATH"`.
 
-## 1. Ouvrir les PR (`open`)
+## 1. Préparer : dry-run et confirmation
 
 La version doit être publiée sur npm pour `@lucca-front/ng`, `scss`, `icons` et `@lucca/prisme` : la QA installe depuis le registre. Une pré-version (`22.2.0-rc.1`) convient.
 
@@ -40,47 +42,61 @@ Pour chaque dépôt, le script clone la branche par défaut, épingle les paquet
 - il est déjà sur la version ;
 - la branche `chore/lucca-front-<version>` existe déjà.
 
-**S'arrêter et demander confirmation** en montrant la sortie à blanc : la suite pousse une branche et ouvre une PR dans chaque dépôt, et les équipes des BU la voient. La même confirmation couvre le 🎮 de l'étape 2. Puis :
+**S'arrêter et demander confirmation** en montrant la sortie à blanc : la suite pousse une branche et ouvre une PR dans chaque dépôt, et les équipes des BU la voient. La même confirmation couvre toute la boucle de l'étape 2 : le 🎮, puis la fermeture de chaque PR une fois son rapport fait.
+
+## 2. Pour chaque dépôt, l'un après l'autre
+
+Dans l'ordre de la liste (Cleemy.Procurement, Poplee.Talent, Figgo, Poplee.Engagement, Talent.Training), sauter les dépôts écartés par le dry-run.
+
+### a. Ouvrir la PR (`open`)
 
 ```bash
-node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs open <version>
+node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs open <version> --repos <dépôt>
 ```
 
-Chaque PR est un draft labellisé `:hammer: Technical`, avec un commit signé `chore(deps): update lucca-front to <version>` et une description qui passe le contrôle c-3po des dépôts qui l'activent.
+Chaque PR est un draft labellisé `:hammer: Technical`, avec un commit signé `chore(deps): update lucca-front to <version>` et une description qui passe le contrôle c-3po des dépôts qui l'activent. Elle explique aux équipes que la PR est un test, à ne pas merger, et pourquoi la version est épinglée avec des `overrides`.
 
-## 2. Suivre et lancer la QA (`status`)
+Si GitHub refuse la création de la PR alors que la branche est poussée (erreur GraphQL, HTTP 500), ne pas réessayer `gh pr create` à la main : le hook `recette-pr-fix` le bloque. Donner à l'utilisateur le lien `https://github.com/LuccaSA/<dépôt>/compare/<branche par défaut>...chore/lucca-front-<version>?expand=1` pour qu'il l'ouvre en draft, puis reprendre au suivi. Les modifications de la PR passent alors par l'API REST (`gh api -X PATCH repos/LuccaSA/<dépôt>/pulls/<n>`).
+
+### b. Suivre et lancer la QA (`status`)
 
 ```bash
-node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs status <version> --trigger
+node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs status <version> --repos <dépôt> --trigger [--json]
 ```
 
-Le tableau donne, par dépôt, la PR, l'état de `front / ci` (build, lint et tests du front), l'état de la QA et le run dd. Avec `--trigger`, le script poste le 🎮 sur chaque PR dont `front / ci` est vert et qui n'en a pas encore : on ne lance jamais une QA sur un front qui ne builde pas.
+En arrière-plan, relancer cette commande toutes les 2 minutes tant qu'elle sort en code 3, et s'arrêter aussi dès que `front` vaut `fail` (la QA ne partira jamais). Le tableau donne la PR, l'état de `front / ci` (build, lint et tests du front), l'état de la QA et le run dd. Avec `--trigger`, le script poste le 🎮 sur chaque PR dont `front / ci` est vert et qui n'en a pas encore : on ne lance jamais une QA sur un front qui ne builde pas.
 
-- `front / ci` en échec : c'est le résultat le plus important, la version casse le build de ce projet. Donner le lien du job et lire son log (`gh run view --job <id> --log-failed --repo LuccaSA/<repo>`).
+- `front / ci` en échec : c'est le résultat le plus important. Lire le log du job (`gh run view --job <id> --log-failed --repo LuccaSA/<repo>`, ou `gh api repos/LuccaSA/<repo>/actions/jobs/<id>/logs` tant que le run complet n'est pas fini) et trouver l'étape qui casse :
+  - **build ou tests** : la version casse ce projet. Retrouver dans lucca-front le changement en cause (`git log origin/master..origin/release/<X.Y> -- <entrypoint>`) et le citer, puis fermer la PR sans QA (étape d) ;
+  - **lint seulement**, build et tests verts (typiquement des dépréciations de la version traitées en erreur par `no-deprecated`) : le front est déployable. **Demander à l'utilisateur** s'il veut quand même la QA ; si oui, poster le 🎮 à la main (`--trigger` ne le fait que sur un `front / ci` vert) avec `gh api -X POST repos/LuccaSA/<repo>/issues/<n>/comments -f body=🎮`, puis suivre sans `--trigger`.
 - `missing` : la CI n'a pas encore démarré.
 - `queued` : le 🎮 est posté, le run QA n'a pas encore commencé.
 - `running` puis `done` : le check `QA Webservice` de la PR suit le run dd.
 
-Code de sortie 3 tant qu'une QA n'est pas finie. Sur les 100 derniers runs mesurés le 2026-11-17, la QA a duré 9 min en médiane et 23 min au 90ᵉ percentile : proposer de relancer `status` dans un quart d'heure, après la CI front.
+Code de sortie 3 tant qu'une QA n'est pas finie. Sur les 100 derniers runs mesurés le 2026-11-17, la QA a duré 9 min en médiane et 23 min au 90ᵉ percentile, à quoi s'ajoutent quelques minutes de CI front.
 
-## 3. Faire le rapport
+### c. Faire le rapport du dépôt
 
-Une fois toutes les QA à `done`, faire le rapport de chaque run dd donné par `status`.
+Une fois la QA à `done`, faire le rapport du run dd donné par `status`, et le donner à l'utilisateur avant de passer à la suite.
 
-- Avec le skill `dd-qa-report` (ai-tools) : `node <dd-qa-report>/scripts/qa-report.mts --run <run>` pour chaque run. Il classe chaque échec en nouveau, déjà en échec sur la branche par défaut, ou corrigé, et dit combien d'autres branches échouent sur le même test.
+- Avec le skill `dd-qa-report` (ai-tools) : `node <dd-qa-report>/scripts/qa-report.mts --run <run>`. Il classe chaque échec en nouveau, déjà en échec sur la branche par défaut, ou corrigé, et dit combien d'autres branches échouent sur le même test.
 - Sans lui : `lucca dd api api/qa/v2/test-run/<run>` pour l'état et les compteurs, puis `api/qa/test-runs/<run>/e2e-results`, `…/ui-diff-results` et `…/swagger-diff-results` pour les tests ; un test échoue quand son `status` n'est ni `Passed` ni `Skipped`.
 
-Puis une synthèse en tête : par dépôt, CI front, nombre d'échecs nouveaux par suite, et ce qui pointe vers LF. Un UI diff qui échoue sur un écran qui utilise un composant changé dans cette version de LF est attendu : le dire, sans le classer en régression. Seul l'utilisateur tranche entre changement voulu et régression.
+Les captures des UI diff ne se lisent pas depuis l'agent : `lucca dd api` décode les images en texte, et dd demande une connexion GitHub dans le navigateur. Donner les liens de comparaison, du score le plus bas au plus haut, en signalant les écrans qui n'échouent sur aucune autre branche et les groupes d'écrans au score identique (un élément commun qui a changé). Un UI diff qui échoue sur un écran qui utilise un composant changé dans cette version de LF est attendu : le dire, sans le classer en régression. Seul l'utilisateur tranche entre changement voulu et régression.
 
-## 4. Fermer (`close`)
+### d. Fermer la PR (`close`) et passer au dépôt suivant
 
-Sur demande de l'utilisateur seulement, une fois le rapport fait :
+Une fois le rapport du dépôt fait (ou la CI front en échec diagnostiquée), sans attendre d'autre demande : la confirmation de l'étape 1 la couvre.
 
 ```bash
-node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs close <version>
+node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs close <version> --repos <dépôt>
 ```
 
-Ferme chaque PR ouverte sur `chore/lucca-front-<version>` et supprime sa branche.
+Ferme la PR ouverte sur `chore/lucca-front-<version>` et supprime sa branche. Puis reprendre en a avec le dépôt suivant.
+
+## 3. Synthèse
+
+Une fois le dernier dépôt fermé, `status <version>` sans `--repos` doit montrer `none` partout. Faire alors une synthèse en tête du rapport : par dépôt, CI front (et l'étape qui casse), run dd, nombre d'échecs nouveaux par suite, et ce qui pointe vers LF, avec les PR lucca-front en cause.
 
 ## Tests du script
 
