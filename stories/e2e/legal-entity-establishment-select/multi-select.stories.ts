@@ -162,12 +162,14 @@ export const LegalEntitiesEstablishmentsTEST = createTestStory(LegalEntitiesEsta
 		await waitForAngular();
 
 		// Every establishment of Lucca FR but Lucca Paris, picked one by one in the step above
-		const badge = rowContentOf(rowOf(tree, 'Lucca FR')).querySelector('lu-numeric-badge');
-		await expect(badge?.textContent?.trim()).toBe('9');
+		// A visual dot, with the count read out by the masked text next to it
+		const folded = rowContentOf(rowOf(tree, 'Lucca FR'));
+		await expect(folded.querySelector('.listboxOption-content-value-selectionDot')).not.toBeNull();
+		await expect(folded.querySelector('.listboxOption-content-value-selectionDot + .pr-u-mask')?.textContent?.trim()).toMatch(/^9 /);
 
 		await userEvent.click(disclosureOf(rowOf(tree, 'Lucca FR')));
 		await waitForAngular();
-		await expect(rowContentOf(rowOf(tree, 'Lucca FR')).querySelector('lu-numeric-badge')).toBeNull();
+		await expect(rowContentOf(rowOf(tree, 'Lucca FR')).querySelector('.listboxOption-content-value-selectionDot')).toBeNull();
 	});
 
 	await step('A search reaching an establishment highlights it, not the legal entity holding it', async () => {
