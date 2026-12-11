@@ -33,7 +33,7 @@
 	},
 	"box": {
 		"zeroheightPagePath": "1926ca",
-		"description": "Container that groups content on a background, optionally dismissible or with an arrow."
+		"description": "Container that groups content on a background: dismissible or with an arrow up to 22.1; from 22.2, with a heading, themes and an illustration, and collapsible as `lu-box-disclosure`."
 	},
 	"breadcrumbs": {
 		"zeroheightPagePath": "691d7f",
@@ -253,7 +253,7 @@
 			"lu-duration-picker"
 		],
 		"scssComponent": "",
-		"description": "Duration field in hours and minutes."
+		"description": "Duration field in hours and minutes, or in days from 22.2."
 	},
 	"empty-state": {
 		"zeroheightPagePath": "49b0ef",
