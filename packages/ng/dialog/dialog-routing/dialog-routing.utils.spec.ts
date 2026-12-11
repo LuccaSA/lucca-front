@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, Injectable } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ErrorHandler, inject, Injectable } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, Route, Router, RouterFeatures, RouterOutlet } from '@angular/router';
 import { injectDialogData, injectDialogRef, LuDialogRef } from '../model';
@@ -476,14 +476,14 @@ describe('dialog-routing.utils', () => {
 
 			describe('when a guard fails', () => {
 				const guardError = new Error('guard failed');
-				let consoleError: MockInstance<typeof console.error>;
+				let handleError: MockInstance<ErrorHandler['handleError']>;
 
 				beforeEach(() => {
-					consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+					handleError = vi.spyOn(ErrorHandler.prototype, 'handleError').mockImplementation(() => undefined);
 				});
 
 				afterEach(() => {
-					consoleError.mockRestore();
+					handleError.mockRestore();
 				});
 
 				it.each<{ failure: string; canClose: () => boolean | Observable<boolean> }>([
@@ -505,7 +505,7 @@ describe('dialog-routing.utils', () => {
 					// Assert
 					expect(dismissed).not.toHaveBeenCalled();
 					expect(router.url).toBe('/test/bar');
-					expect(consoleError).toHaveBeenCalledExactlyOnceWith(guardError);
+					expect(handleError).toHaveBeenCalledExactlyOnceWith(guardError);
 				});
 
 				it('should keep the dialog open and report the error when a canDeactivate guard throws', async () => {
@@ -523,7 +523,7 @@ describe('dialog-routing.utils', () => {
 					expect(failingGuard).toHaveBeenCalledOnce();
 					expect(dismissed).not.toHaveBeenCalled();
 					expect(router.url).toBe('/test/bar');
-					expect(consoleError).toHaveBeenCalledExactlyOnceWith(guardError);
+					expect(handleError).toHaveBeenCalledExactlyOnceWith(guardError);
 				});
 
 				it('should still listen to the escape key after canClose failed', async () => {

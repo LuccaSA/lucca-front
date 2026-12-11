@@ -1,7 +1,7 @@
 import { assertInInjectionContext, ChangeDetectionStrategy, Component, DestroyRef, inject, Injector, OnDestroy, OnInit, runInInjectionContext, signal, TemplateRef, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, CanDeactivateFn, DeprecatedGuard, GuardResult, Router, RouterOutlet } from '@angular/router';
-import { catchError, concat, defaultIfEmpty, defer, every, map, Observable, of, take } from 'rxjs';
+import { concat, defaultIfEmpty, defer, every, map, Observable, of, take } from 'rxjs';
 import { provideLuDialog } from '../dialog.providers';
 import { LuDialogService } from '../dialog.service';
 import { LuDialogData, LuDialogRef, LuDialogResult } from '../model';
@@ -129,7 +129,6 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 			content: this.dialogTemplate(),
 			data,
 			// The dialog renders a template, so `LuDialogRef` has no component instance to give `canClose`: `canDismiss` runs it on the routed component.
-			// It replaces the `canDismiss` of the config, which joins the same chain.
 			canDismiss: this.#getCanDismissFn(dialogConfig),
 		});
 
@@ -151,7 +150,6 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 				return of(true);
 			}
 
-			// `canClose` runs first, then `canDismiss`, then the guards of the route.
 			// Like the router, guards run one after the other and the first veto stops the chain.
 			// Each guard counts once, and the whole chain resolves to a single boolean.
 			// A guard that completes without a value is a veto: the router rejects it too (`EmptyError`).
@@ -161,16 +159,7 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 				...(canDismiss ? [() => deferrableToObservable(canDismiss())] : []),
 				...canDeactivate.map((cD) => () => this.callCanDeactivateFn(cD)),
 			];
-			const results$ = guards.map((guard) =>
-				defer(guard).pipe(
-					take(1),
-					defaultIfEmpty(false),
-					catchError((error: unknown) => {
-						console.error(error);
-						return of(false);
-					}),
-				),
-			);
+			const results$ = guards.map((guard) => defer(guard).pipe(take(1), defaultIfEmpty(false)));
 
 			return concat(...results$).pipe(
 				map((guardResult) => (typeof guardResult === 'boolean' ? guardResult : true)),

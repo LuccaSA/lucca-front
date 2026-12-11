@@ -1,10 +1,10 @@
 import { Overlay, OverlayContainer } from '@angular/cdk/overlay';
 import { Location } from '@angular/common';
 import { provideLocationMocks, SpyLocation } from '@angular/common/testing';
-import { ChangeDetectionStrategy, Component, inject, TemplateRef, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ErrorHandler, inject, TemplateRef, viewChild } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
-import { EMPTY, Observable, of, Subject } from 'rxjs';
+import { EMPTY, Observable, of, Subject, throwError } from 'rxjs';
 import { configureLuDialog, provideLuDialog } from './dialog.providers';
 import { LuDialogService } from './dialog.service';
 import { injectDialogRef, LuDialogConfig, LuDialogRef } from './model';
@@ -18,6 +18,8 @@ class GardenDialogComponent {
 	readonly ref = injectDialogRef<string>();
 	readyToLeave = true;
 }
+
+const wateringError = new Error('Watering schedule unavailable');
 
 @Component({
 	selector: 'lu-garden-template-host-test',
@@ -268,19 +270,26 @@ describe(LuDialogService.name, () => {
 			expect(canClose.mock.calls[0][0]).toBeInstanceOf(GardenDialogComponent);
 		});
 
-		it('should close when canClose throws', () => {
-			// Arrange
-			const ref = open({
+		it.each<{ failure: string; canClose: () => boolean | Observable<boolean> }>([
+			{
+				failure: 'throws',
 				canClose: () => {
-					throw new Error('Watering schedule unavailable');
+					throw wateringError;
 				},
-			});
+			},
+			{ failure: 'errors', canClose: () => throwError(() => wateringError) },
+		])('should keep the dialog open and report the error when canClose $failure', ({ canClose }) => {
+			// Arrange
+			const handleError = vi.spyOn(ErrorHandler.prototype, 'handleError').mockImplementation(() => undefined);
+			const ref = open({ canClose });
 
 			// Act
 			ref.dismiss();
 
 			// Assert
-			expect(dialogElement()).toBeNull();
+			expect(dialogElement()).not.toBeNull();
+			expect(handleError).toHaveBeenCalledExactlyOnceWith(wateringError);
+			handleError.mockRestore();
 		});
 
 		it('should ignore the call on an alert dialog, without asking canClose', () => {
@@ -379,6 +388,32 @@ describe(LuDialogService.name, () => {
 			// Assert
 			expect(dialogElement()).not.toBeNull();
 			expect(canClose).not.toHaveBeenCalled();
+		});
+
+		it.each<{ failure: string; fail: () => Observable<boolean> }>([
+			{
+				failure: 'throws',
+				fail: () => {
+					throw wateringError;
+				},
+			},
+			{ failure: 'errors', fail: () => throwError(() => wateringError) },
+		])('should keep listening after canClose $failure', ({ fail }) => {
+			// Arrange
+			const handleError = vi.spyOn(ErrorHandler.prototype, 'handleError').mockImplementation(() => undefined);
+			const canClose = vi.fn<() => boolean | Observable<boolean>>().mockImplementationOnce(fail).mockReturnValue(true);
+			open({ canClose });
+
+			// Act
+			act();
+			const openAfterFailure = dialogElement() !== null;
+			act();
+
+			// Assert
+			expect(openAfterFailure).toBe(true);
+			expect(dialogElement()).toBeNull();
+			expect(handleError).toHaveBeenCalledExactlyOnceWith(wateringError);
+			handleError.mockRestore();
 		});
 
 		it('should do nothing on an alert dialog', () => {
