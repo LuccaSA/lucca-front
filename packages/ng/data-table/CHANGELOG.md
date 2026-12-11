@@ -1,3 +1,10 @@
+### 22.2.0
+
+#### Added
+
+- `luDataTableBodyGroup` directive to project the group content of `tbody[luDataTableBody]`, as an alternative to its template input.
+- Rows of a `luReorder` list display a `lu-reorder-handle`, which also moves them with the keyboard or a menu.
+
 ### 22.1.0
 
 #### Added

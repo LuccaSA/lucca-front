@@ -15,6 +15,7 @@
   - Modules dépréciés
 - Related files
 - Changelog
+  - 22.1.4
   - 22.1.2
   - 22.0.0
   - Notes de release (ZeroHeight)
@@ -125,7 +126,12 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+
+### 22.1.4
+
+`LuDropdownTriggerDirective` :
+  + `luDropdownAlignment` : LuPopoverAlignment
 
 ### 22.1.2
 

@@ -21,7 +21,7 @@ Le composant reste masqué visuellement tant qu'il n'a pas le focus : il n'appar
 
 </callout>
 
-[Basic](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-navigation-skiplinks-angular-basic--basic)
+[Basic](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-navigation-skiplinks-angular-basic--basic)
 
 ## Mise en place
 

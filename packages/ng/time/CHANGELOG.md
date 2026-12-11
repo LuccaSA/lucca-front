@@ -9,6 +9,7 @@
 
 - `lu-duration-picker`: `max` now defaults to `P99D` in `days` unit, `PT99H` in `hoursMinutes` unit as before.
 - `lu-duration-picker`: the `part` of a `durationChange` event whose source is `control` can now be `days`.
+
 ### 22.1.4
 
 #### Fixed

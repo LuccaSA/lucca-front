@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- A field holding its `defaultValue` (date inputs, simple and multi-selects) keeps the pill neutral and has no clear button.
+
 ### 22.1.3
 
 #### Fixed

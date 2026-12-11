@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- `luSegmentedControlTabsPanelLabel` directive to project the label of `lu-segmented-control-tabs-panel`, and `numericBadge` input for a counter.
+
 ### 22.1.0
 
 #### Added

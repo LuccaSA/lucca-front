@@ -1,3 +1,10 @@
+### 22.2.0
+
+#### Added
+
+- `collapsable` input on `lu-listbox` and `lu-listbox-option`, with an `expanded` model and a decorative chevron on the option.
+- `checkbox` input on `lu-listbox-option` to show its checkbox outside a multiple listbox.
+
 ### 22.1.3
 
 #### Fixed

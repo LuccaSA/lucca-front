@@ -2,6 +2,11 @@
 
 | Description | Versions | Commande |
 | --- | --- | --- |
+| Remplacement du `.label` déprécié par Numeric badge, Status badge ou Tag, avec un rapport de migration. | Prochaine version | `ng g @lucca-front/ng:lu-label` |
+| Remplacement des classes dépréciées `.menu` par Horizontal navigation (`.horizontalNavigation`). | Prochaine version | `ng g @lucca-front/ng:menu` |
+| Remplacement des tirets saisis à la main dans les cellules vides des tableaux Lucca Front par `lu-no-value`. | Prochaine version | `ng g @lucca-front/ng:no-value` |
+| Accessibilité des listes `cdkDropList` avec `luReorder` : déplacement au clavier et par menu, annonces aux lecteurs d’écran. | Prochaine version | `ng g @lucca-front/ng:reorder` |
+| Remplacement des utilitaires dépréciés `.(pr-)u-textXS` à `XXXL` par les utilitaires body et heading, avec un rapport de migration. | Prochaine version | `ng g @lucca-front/ng:text-size` |
 | Migration du file upload : taille par défaut, affichage du `FileEntry` et `.fileEntryDisplayWrapper`. | 22.0.3+ | `ng g @lucca-front/ng:file-upload` |
 | Migration des NgModules, types et inputs/outputs dépréciés vers leurs équivalents standalone. | 21.3+ | `ng g @lucca-front/ng:deprecated-resolver` |
 | Remplacement des Grid HTML par `<lu-grid>` | 21.3+ | `ng g @lucca-front/ng:lu-grid` |

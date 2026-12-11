@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- `luFieldsetAction` directive to project the action, as an alternative to the `action` input.
+
 ### 21.3.0
 
 #### Added

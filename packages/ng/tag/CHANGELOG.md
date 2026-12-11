@@ -1,3 +1,13 @@
+### 22.2.0
+
+#### Added
+
+- `label` accepts a template or a component, in addition to a string.
+
+#### Changed
+
+- Boolean inputs no longer accept an uncalled signal or `null`, and number inputs no longer accept `null` or `undefined`.
+
 ### 22.1.0
 
 #### Added

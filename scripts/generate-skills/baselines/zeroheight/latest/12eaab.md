@@ -110,11 +110,11 @@ Si l’utilisateur clique à répétition sur un bouton qui entraine une erreur,
 ## Contenus associés
 
 <shortcut_tiles>
-<shortcut_tile url="https://prisme.lucca.io/94310e217/p/833f79" page-id="6380292">
+<shortcut_tile url="https://prisme.lucca.io/94310e217/p/833f79" page-id="9249634">
 **Feedback**
 </shortcut_tile>
 
-<shortcut_tile url="https://prisme.lucca.io/94310e217/p/64c8d8" page-id="2688423">
+<shortcut_tile url="https://prisme.lucca.io/94310e217/p/64c8d8" page-id="9249531">
 **Callout**
 </shortcut_tile>
 
@@ -169,7 +169,7 @@ N’employons pas de ton encourageant ni décontracté, restons très direct.
 
 Les toasts servent à afficher une information ou un callback dans un coin de l'application.
 
-[Basic](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-overlays-toasts--basic)
+[Basic](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-overlays-toasts--basic)
 
 # Changelog
 

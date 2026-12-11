@@ -1,3 +1,14 @@
+### 22.2.0
+
+#### Added
+
+- `headingLevel` input, typed with the new `CALLOUT_HEADING_LEVEL` constant and `CalloutHeadingLevel` type.
+
+#### Deprecated
+
+- `hx` input — use `headingLevel` instead.
+- `CALLOUT_HX` constant and `CalloutHx` type — use `CALLOUT_HEADING_LEVEL` and `CalloutHeadingLevel` instead.
+
 ### 22.1.2
 
 #### Fixed

@@ -29,7 +29,7 @@ import { TextFlowComponent } from '@lucca-front/ng/text-flow';
 
 ## Changelog
 
-_Aucun changement d'API entre v21.4.4 et v22.1.3._
+_Aucun changement d'API entre v21.4.4 et v22.1.4._
 
 ### Notes de release (ZeroHeight)
 

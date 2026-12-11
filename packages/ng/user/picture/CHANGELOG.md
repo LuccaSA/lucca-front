@@ -1,3 +1,23 @@
+### 22.2.0
+
+#### Changed
+
+- Initials are neutral 800 on shade 200 of a decorative palette picked from the user's name, to meet the 4.5:1 contrast ratio.
+
+#### Deprecated
+
+- Inline background color on `.avatar-picture` — use a `palette-*` class instead.
+
+#### Removed
+
+- `.lu-user-picture` class, deprecated since 18.2.0 — use `.avatar` instead.
+
+### 22.1.1
+
+#### Fixed
+
+- Decorative initials are hidden from assistive technologies.
+
 ### 21.3.0
 
 #### Added

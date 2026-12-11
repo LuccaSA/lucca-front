@@ -1,3 +1,19 @@
+### 22.2.0
+
+#### Removed
+
+- `--components-toasts-background` and `--components-toasts-padding` CSS variables, deprecated since 18.1.0 and no longer read.
+
+#### Fixed
+
+- The close button renders in apps that don't load the global button CSS.
+
+### 21.3.1
+
+#### Added
+
+- Polish translations.
+
 ### 21.3.0
 
 #### Changed

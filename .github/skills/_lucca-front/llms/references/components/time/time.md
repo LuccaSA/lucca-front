@@ -11,6 +11,7 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.1.4
   - 22.0.0
 
 > Time package: time, time range and duration fields.
@@ -125,7 +126,14 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+
+### 22.1.4
+
+`DurationPickerComponent` :
+  ~ `max` : `${string}P${string}` → ISO8601Duration, ISO8601Duration | undefined
+`TimePickerComponent` :
+  ~ `max` : `${string}:${string}:${string}` → ISO8601Time, ISO8601Time | undefined
 
 ### 22.0.0
 

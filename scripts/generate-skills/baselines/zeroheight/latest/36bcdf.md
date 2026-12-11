@@ -15,7 +15,7 @@ Component selector : `lu-new-badge`
 import { NewBadgeComponent } from "@lucca-front/ng/new-badge";
 ```
 
-[Template](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-texts-newbadge-angular-basic--template)
+[Template](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-texts-newbadge-angular-basic--template)
 
 # Content
 
@@ -49,7 +49,7 @@ Classe CSS : `.newBadge`
 @forward '@lucca-front/scss/src/components/newBadge';
 ```
 
-[Basic](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-texts-newbadge-html-css-basic--basic)
+[Basic](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-texts-newbadge-html-css-basic--basic)
 
 # Changelog
 
