@@ -19,6 +19,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Menu of actions opened from a button (`lu-dropdown-menu`).
+
 ## Import
 
 ```typescript

@@ -34,6 +34,9 @@ export interface ComponentMetadata {
 	 * stories of the other family. Leave unset: grouping several families of the *same* component together
 	 * is the useful default (`Documentation/Forms/Date2/DateInput` and `.../Fields/DateInput/Angular`). */
 	storybookFamily?: string;
+	/** One line, in English, on what the component is for. Rendered at the top of `<slug>.md` and next to
+	 * its link in `llms.txt`, where an agent picks a component before opening any page. */
+	description?: string;
 }
 
 export type MetadataMap = Record<string, ComponentMetadata>;
@@ -180,6 +183,7 @@ export function discoverComponents(storybookMap: Map<string, StorybookGroup>, ve
 			ngSelectors: meta?.ngSelectors,
 			scssComponent: meta?.scssComponent,
 			zeroheightPagePath: meta?.zeroheightPagePath,
+			description: meta?.description,
 		};
 
 		components.push({ slug: sbSlug, entry });
@@ -206,6 +210,7 @@ export function discoverComponents(storybookMap: Map<string, StorybookGroup>, ve
 			ngSelectors: meta.ngSelectors,
 			scssComponent: meta.scssComponent,
 			zeroheightPagePath: meta.zeroheightPagePath,
+			description: meta.description,
 		};
 
 		components.push({ slug, entry });

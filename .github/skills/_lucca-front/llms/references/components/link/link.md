@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Text link, internal (router) or external.
+
 ## Import
 
 ```typescript

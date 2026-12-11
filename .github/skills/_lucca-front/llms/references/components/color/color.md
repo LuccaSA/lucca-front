@@ -1,5 +1,7 @@
 # color
 
+> Color swatch showing a color value.
+
 ## Import
 
 ```typescript

@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Popover with a user's details, on hover of their name (`luUserPopover`).
+
 ## Import
 
 ```typescript
