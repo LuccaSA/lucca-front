@@ -1,3 +1,9 @@
+### 22.1.4
+
+#### Fixed
+
+- `lu-file-entry`: the loading state uses `lu-loading`, so it no longer needs the `loading` styles to be imported by the application.
+
 ### 22.0.6
 
 #### Fixed

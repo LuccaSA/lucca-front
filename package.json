@@ -45,7 +45,7 @@
     "test-scenarios": "playwright test --config apps/scenarios/playwright.config.ts",
     "lint": "npm run lint:es && npm run lint:style",
     "lint:fix": "npm run lint:es -- --fix && npm run lint:style:fix && npm run lint:ng:fix",
-    "lint:es": "eslint --quiet packages/ apps/ scripts/llms-skill/",
+    "lint:es": "eslint --quiet packages/ apps/ scripts/llms-skill/ scripts/generate-skills/",
     "lint:ng": "ng lint --quiet",
     "lint:ng:fix": "npm run lint:ng -- --fix",
     "lint:style": "stylelint \"packages/**/*.scss\" --report-needless-disables --report-unscoped-disables --report-invalid-scope-disables",

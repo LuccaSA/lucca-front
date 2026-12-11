@@ -71,6 +71,19 @@ class DropdownTriggerTestComponent {
 	closedCount = 0;
 }
 
+@Component({
+	selector: 'lu-dropdown-trigger-alignment-test',
+	imports: [LuDropdownTriggerDirective],
+	template: `
+		<button type="button" [luDropdown]="contentTpl" [luDropdownAlignment]="alignment()">Trigger</button>
+		<ng-template #contentTpl>Template content</ng-template>
+	`,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class DropdownTriggerAlignmentTestComponent {
+	readonly alignment = input<LuPopoverAlignment>('right');
+}
+
 describe(LuDropdownTriggerDirective.name, () => {
 	let fixture: ComponentFixture<DropdownTriggerTestComponent>;
 	let host: DropdownTriggerTestComponent;
@@ -257,6 +270,45 @@ describe(LuDropdownTriggerDirective.name, () => {
 			open();
 			// Assert
 			expect(getPositions()[0]).toEqual({ originX: 'end', originY: 'top', overlayX: 'start', overlayY: 'top' });
+		});
+
+		it.each<[LuPopoverAlignment, ConnectedPosition]>([
+			['left', { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' }],
+			['center', { originX: 'center', originY: 'bottom', overlayX: 'center', overlayY: 'top' }],
+		])('should align the panel on the %s of the trigger when luDropdownAlignment is bound', (alignment, expectedPreferredPosition) => {
+			// Arrange
+			const getPositions = spyOnPositions();
+			const alignedFixture = TestBed.createComponent(DropdownTriggerAlignmentTestComponent);
+			alignedFixture.componentRef.setInput('alignment', alignment);
+			alignedFixture.detectChanges();
+			// Act
+			alignedFixture.debugElement.query(By.directive(LuDropdownTriggerDirective)).nativeElement.click();
+			alignedFixture.detectChanges();
+			// Assert
+			expect(getPositions()[0]).toEqual(expectedPreferredPosition);
+		});
+
+		it('should open on the positions given with customPositions', () => {
+			// Arrange
+			const customPositions = [new ConnectionPositionPair({ originX: 'start', originY: 'bottom' }, { overlayX: 'start', overlayY: 'top' })];
+			const getPositions = spyOnPositions();
+			setup({ customPositions });
+			// Act
+			open();
+			// Assert
+			expect(getPositions()).toEqual(customPositions);
+		});
+
+		it('should go back to the default positions when customPositions is unset', () => {
+			// Arrange
+			const getPositions = spyOnPositions();
+			setup({ customPositions: [new ConnectionPositionPair({ originX: 'start', originY: 'bottom' }, { overlayX: 'start', overlayY: 'top' })] });
+			// Act
+			fixture.componentRef.setInput('customPositions', null);
+			fixture.detectChanges();
+			open();
+			// Assert
+			expect(getPositions()[0]).toEqual({ originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top' });
 		});
 	});
 });

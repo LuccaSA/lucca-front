@@ -1,5 +1,7 @@
 # data-presentation
 
+> Read-only label and value pair, to display data in a form layout.
+
 ## Import
 
 ```typescript

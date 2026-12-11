@@ -13,7 +13,7 @@ describe('extractTemplateLiterals', () => {
 		expect(extractTemplateLiterals('const s = { template: `<lu-box>Hello</lu-box>` };')).toEqual(['<lu-box>Hello</lu-box>']);
 	});
 
-	it('reads a template wrapped in a helper call — the repo\'s dominant shape', () => {
+	it("reads a template wrapped in a helper call — the repo's dominant shape", () => {
 		const src = 'render: () => ({ template: cleanupTemplate(`<lu-box>Hello</lu-box>`) })';
 
 		expect(extractTemplateLiterals(src)).toEqual(['<lu-box>Hello</lu-box>']);
@@ -24,9 +24,7 @@ describe('extractTemplateLiterals', () => {
 	});
 
 	it('reads a returned quoted string containing markup', () => {
-		expect(extractTemplateLiterals(`function getTemplate() { return '<span class="tag">Text</span>'; }`)).toEqual([
-			'<span class="tag">Text</span>',
-		]);
+		expect(extractTemplateLiterals(`function getTemplate() { return '<span class="tag">Text</span>'; }`)).toEqual(['<span class="tag">Text</span>']);
 	});
 
 	it('ignores a returned string that is not markup', () => {
@@ -38,9 +36,7 @@ describe('extractTemplateLiterals', () => {
 	});
 
 	it('collapses interpolations into a placeholder', () => {
-		expect(extractTemplateLiterals('template: cleanupTemplate(`<lu-box ${generateInputs(args, argTypes)} />`)')).toEqual([
-			'<lu-box ${…} />',
-		]);
+		expect(extractTemplateLiterals('template: cleanupTemplate(`<lu-box ${generateInputs(args, argTypes)} />`)')).toEqual(['<lu-box ${…} />']);
 	});
 
 	it('deduplicates a template matched by both patterns', () => {

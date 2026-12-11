@@ -181,6 +181,18 @@ describe(TimeRangePickerComponent.name, () => {
 			expect(start.label()).toBe('(start)');
 			expect(end.label()).toBe('(end)');
 		});
+
+		it('should not set an ARIA role on its labels, which a label element does not allow', () => {
+			// Arrange
+			setup();
+
+			// Act
+			const labels = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('label'));
+
+			// Assert
+			expect(labels.length).toBeGreaterThan(0);
+			expect(labels.filter((label) => label.hasAttribute('role'))).toEqual([]);
+		});
 	});
 });
 

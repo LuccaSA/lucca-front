@@ -1,5 +1,7 @@
 # treeselect
 
+> `simple-select` or `multi-select` over a tree of options.
+
 ## Import
 
 ```typescript

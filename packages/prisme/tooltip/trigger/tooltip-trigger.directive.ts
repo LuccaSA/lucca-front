@@ -148,6 +148,9 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 
 	#effectRef?: EffectRef;
 
+	// panel of the tooltip while it is attached, see onEscape
+	#panel?: LuTooltipPanelComponent;
+
 	// pane the focus moved into when it last left this trigger, or null
 	#focusLeftToPane: Element | null = null;
 
@@ -367,7 +370,12 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 	}
 
 	onEscape(event: Event) {
-		event.stopPropagation();
+		// CDK hands Escape to the topmost overlay once it reaches the body. Only a tooltip that displays
+		// something consumes it: otherwise a dialog, popover or dropdown around the trigger would never close on Escape.
+		// An empty tooltip (an optional label, such as on a calendar day) is attached but displays nothing.
+		if (this.#panel?.content()) {
+			event.stopPropagation();
+		}
 		this.#action.set(null);
 		this.closeTooltip();
 	}
@@ -405,6 +413,7 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 			.subscribe({
 				// every detachment, including the CDK's own (close on scroll, dispose on navigation)
 				next: () => {
+					this.#panel = undefined;
 					this.#triggerVisibilityObserver?.disconnect();
 					this.#triggerVisibilityObserver = undefined;
 				},
@@ -444,6 +453,7 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 		overlayRef.updatePositionStrategy(position);
 		const portal = new ComponentPortal(LuTooltipPanelComponent);
 		const ref = overlayRef.attach(portal);
+		this.#panel = ref.instance;
 		ref.instance.enterDelay.set(this.tooltipEnterDelay());
 		position.positionChanges
 			.pipe(

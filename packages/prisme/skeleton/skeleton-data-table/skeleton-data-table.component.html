@@ -22,7 +22,8 @@
 	</div>
 }
 <ng-template #tbody>
-	<tbody class="dataTable-body">
+	<!-- In body-only mode, no inert table wraps the body: it has to be inert itself -->
+	<tbody class="dataTable-body" [attr.inert]="dataTableBodyOnly() ? 'inert' : null">
 		@for (row of rowsNumber(); track row) {
 			<tr class="dataTable-body-row">
 				@for (col of colsNumber(); track col; let i = $index) {

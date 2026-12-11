@@ -87,14 +87,19 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 	}
 
 	close(): void {
-		if (!this.config.disableInitialTriggerFocus) {
-			// Focus initial trigger element
+		// Focus goes back to the trigger, unless something outside the popover took it first, such as a dialog opened from it
+		if (!this.config.disableInitialTriggerFocus && !this.#focusMovedElsewhere()) {
 			this.config.triggerElement.focus();
 		}
 		// Tell the directive we're closed now
 		this.#destroyEvents();
 		// Detach overlay
 		this.config.ref.dispose();
+	}
+
+	#focusMovedElsewhere(): boolean {
+		const focused = this.#elementRef.nativeElement.ownerDocument.activeElement;
+		return !!focused && focused !== focused.ownerDocument.body && !this.#elementRef.nativeElement.contains(focused) && focused !== this.config.triggerElement;
 	}
 
 	#destroyEvents(): void {

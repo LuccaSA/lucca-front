@@ -1,5 +1,7 @@
 # skiplinks
 
+> Skip links to jump to the main sections of the page from the keyboard.
+
 ## Import
 
 ```typescript

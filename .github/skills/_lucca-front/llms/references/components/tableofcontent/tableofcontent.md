@@ -1,5 +1,7 @@
 # tableofcontent
 
+> Table of contents with anchors to the sections of the page.
+
 ## Import
 
 ```typescript

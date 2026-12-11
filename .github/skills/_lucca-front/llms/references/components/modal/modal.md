@@ -1,5 +1,7 @@
 # modal
 
+> Modal or side panel opened with the `LuModal` service, which runs on the `dialog` service.
+
 ## Import
 
 ```typescript

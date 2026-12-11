@@ -19,6 +19,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Menu of actions opened from a button (`lu-dropdown-menu`).
+
 ## Import
 
 ```typescript
@@ -106,6 +108,7 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `inputPanel` | `luDropdown` | `TemplateRef<unknown> \| Type<unknown> \| ALuPopoverPanel` | `undefined` | — | — | — |
+| `alignmentInput` | `luDropdownAlignment` | `LuPopoverAlignment` | `'right'` | — | — | ⚠️ **Déprécié** : prefer using customPositions instead  |
 
 ### Modules dépréciés
 

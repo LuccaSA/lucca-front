@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Compact callout that shows its detail in a popover.
+
 ## Import
 
 ```typescript
