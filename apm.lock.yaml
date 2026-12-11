@@ -369,7 +369,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:e82da9b7c9254cc94e5bea3f98f6f41d8b556685697fa68260ae6b0aa4049391
+  content_hash: sha256:5c83aad04dfab1bc0b72f9ee8152d5be7f628f1a0ef101f2d5ed9c8500094d5e
 - kind: project-relative
   target: claude
   value: .claude/skills/qa-luccasa/scripts/lib.mjs
@@ -963,7 +963,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:e82da9b7c9254cc94e5bea3f98f6f41d8b556685697fa68260ae6b0aa4049391
+  content_hash: sha256:5c83aad04dfab1bc0b72f9ee8152d5be7f628f1a0ef101f2d5ed9c8500094d5e
 - kind: project-relative
   target: copilot
   value: .agents/skills/qa-luccasa/scripts/lib.mjs
@@ -1369,7 +1369,7 @@ local_deployed_file_hashes:
   .agents/skills/pr-todo/scripts/pr-todo.mjs: sha256:0013d70d2066ee2ce1c0ad195db005f9b195f136ff770a6cccb460ebd898fd05
   .agents/skills/pr-todo/scripts/recap.mjs: sha256:e7e5885a06edcd88631a387c22340c4c079a391832c3a5e9731ae83504f37317
   .agents/skills/pr-todo/scripts/review.mjs: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
-  .agents/skills/qa-luccasa/SKILL.md: sha256:e82da9b7c9254cc94e5bea3f98f6f41d8b556685697fa68260ae6b0aa4049391
+  .agents/skills/qa-luccasa/SKILL.md: sha256:5c83aad04dfab1bc0b72f9ee8152d5be7f628f1a0ef101f2d5ed9c8500094d5e
   .agents/skills/qa-luccasa/scripts/lib.mjs: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
   .agents/skills/qa-luccasa/scripts/qa-luccasa.mjs: sha256:a82c8d5d428b84f093abb2ec24edb1351b7da10d70784ec3c55d14d1f805ded7
   .agents/skills/qa-luccasa/scripts/qa-luccasa.test.mjs: sha256:e59464e9708d9f3fde8a891e3d32fcce83d07c82f7a0313a66562cbe959a3b60
@@ -1418,7 +1418,7 @@ local_deployed_file_hashes:
   .claude/skills/pr-todo/scripts/pr-todo.mjs: sha256:0013d70d2066ee2ce1c0ad195db005f9b195f136ff770a6cccb460ebd898fd05
   .claude/skills/pr-todo/scripts/recap.mjs: sha256:e7e5885a06edcd88631a387c22340c4c079a391832c3a5e9731ae83504f37317
   .claude/skills/pr-todo/scripts/review.mjs: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
-  .claude/skills/qa-luccasa/SKILL.md: sha256:e82da9b7c9254cc94e5bea3f98f6f41d8b556685697fa68260ae6b0aa4049391
+  .claude/skills/qa-luccasa/SKILL.md: sha256:5c83aad04dfab1bc0b72f9ee8152d5be7f628f1a0ef101f2d5ed9c8500094d5e
   .claude/skills/qa-luccasa/scripts/lib.mjs: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
   .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs: sha256:a82c8d5d428b84f093abb2ec24edb1351b7da10d70784ec3c55d14d1f805ded7
   .claude/skills/qa-luccasa/scripts/qa-luccasa.test.mjs: sha256:e59464e9708d9f3fde8a891e3d32fcce83d07c82f7a0313a66562cbe959a3b60

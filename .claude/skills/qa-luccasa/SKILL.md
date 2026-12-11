@@ -24,7 +24,7 @@ L'attente (CI front, puis QA) ne se fait jamais au premier plan : lancer une com
 - `gh` authentifié, avec les droits de push sur les cinq dépôts.
 - `git` configuré pour signer les commits (LuccaSA impose les commits signés).
 - npm : le lockfile de chaque projet est recalculé avec `npm install --package-lock-only`. Les paquets déjà verrouillés ne sont pas retéléchargés, mais si npm doit relire un paquet privé `@lucca/*`, un `E404` veut dire que le token npm de `~/.npmrc` n'y donne pas accès.
-- Pour le rapport : `lucca dd api` (devtools ≥ 5.35.0) et WARP. Les devtools s'installent dans `~/.dotnet/tools`, que le shell de l'agent n'a pas toujours dans son `PATH` : si le rapport répond `cannot run lucca` alors que `lucca --version` marche dans un terminal, préfixer la commande par `PATH="$HOME/.dotnet/tools:$PATH"`.
+- Pour le rapport : `lucca dd api` (devtools ≥ 6.10.0 : avant, les captures des UI diff sortent corrompues ; mettre à jour avec `dotnet tool update -g devtools`) et WARP. Les devtools s'installent dans `~/.dotnet/tools`, que le shell de l'agent n'a pas toujours dans son `PATH` : si le rapport répond `cannot run lucca` alors que `lucca --version` marche dans un terminal, préfixer la commande par `PATH="$HOME/.dotnet/tools:$PATH"`.
 
 ## 1. Préparer : dry-run et confirmation
 
@@ -82,7 +82,17 @@ Une fois la QA à `done`, faire le rapport du run dd donné par `status`, et le 
 - Avec le skill `dd-qa-report` (ai-tools) : `node <dd-qa-report>/scripts/qa-report.mts --run <run>`. Il classe chaque échec en nouveau, déjà en échec sur la branche par défaut, ou corrigé, et dit combien d'autres branches échouent sur le même test.
 - Sans lui : `lucca dd api api/qa/v2/test-run/<run>` pour l'état et les compteurs, puis `api/qa/test-runs/<run>/e2e-results`, `…/ui-diff-results` et `…/swagger-diff-results` pour les tests ; un test échoue quand son `status` n'est ni `Passed` ni `Skipped`.
 
-Les captures des UI diff ne se lisent pas depuis l'agent : `lucca dd api` décode les images en texte, et dd demande une connexion GitHub dans le navigateur. Donner les liens de comparaison, du score le plus bas au plus haut, en signalant les écrans qui n'échouent sur aucune autre branche et les groupes d'écrans au score identique (un élément commun qui a changé). Un UI diff qui échoue sur un écran qui utilise un composant changé dans cette version de LF est attendu : le dire, sans le classer en régression. Seul l'utilisateur tranche entre changement voulu et régression.
+Pour chaque UI diff en échec, regarder ses deux captures. L'`id` du résultat (dans `…/ui-diff-results`) les donne :
+
+```bash
+dir=$(mktemp -d)
+lucca dd api api/qa/ui-diff-results/<id>/reference-screenshot > "$dir/<id>-reference.jpg"
+lucca dd api api/qa/ui-diff-results/<id>/candidate-screenshot > "$dir/<id>-candidate.jpg"
+```
+
+Les écrire hors du dépôt, puis lire les deux images et décrire ce qui change entre la référence et le candidat (la PR) : quel élément, quel composant LF, et si le reste de l'écran est identique. Si `file` ne voit pas un JPEG, les devtools sont trop anciens (voir les prérequis). Pas de capture quand `referenceTimeout` ou `candidateTimeout` vaut `true` : le dire. Pour un groupe d'écrans au score identique (un élément commun qui a changé), une paire suffit.
+
+Donner, du score le plus bas au plus haut, le lien de comparaison de chaque écran avec cette description, en signalant les écrans qui n'échouent sur aucune autre branche et les groupes d'écrans au score identique. Un UI diff dont le changement vient d'un composant changé dans cette version de LF est attendu : le dire en nommant le composant, sans le classer en régression. Seul l'utilisateur tranche entre changement voulu et régression.
 
 ### d. Fermer la PR (`close`) et passer au dépôt suivant
 
