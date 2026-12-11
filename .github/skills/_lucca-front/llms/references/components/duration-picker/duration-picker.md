@@ -11,7 +11,7 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
-> Duration field in hours and minutes.
+> Duration field in hours and minutes, or in days from 22.2.
 
 ## Import
 

@@ -15,7 +15,7 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
-> Container that groups content on a background, optionally dismissible or with an arrow.
+> Container that groups content on a background: dismissible or with an arrow up to 22.1; from 22.2, with a heading, themes and an illustration, and collapsible as `lu-box-disclosure`.
 
 ## Import
 
