@@ -12,7 +12,7 @@ import { distinctUntilChanged, map, of, skip, startWith, switchMap, take } from 
  *
  * Returns a cancel function to abort the pending scroll (e.g. when the highlight moves elsewhere).
  */
-export function scrollIntoViewOnceReady(element: HTMLElement, injector: Injector, options?: () => ScrollIntoViewOptions | undefined): () => void {
+export function scrollIntoViewOnceReady(element: HTMLElement, injector: Injector, options?: () => Pick<ScrollIntoViewOptions, 'block'> | undefined): () => void {
 	let rafId: number | null = null;
 	let lastHeight = -1;
 
@@ -47,7 +47,7 @@ export function scrollIntoViewOnceReady(element: HTMLElement, injector: Injector
 /**
  * Scrolls only the closest scrollable ancestor, never the page, so a sheet still sliding in does not drag the viewport.
  */
-export function scrollIntoViewWithinList(element: HTMLElement, options?: ScrollIntoViewOptions): void {
+export function scrollIntoViewWithinList(element: HTMLElement, options?: Pick<ScrollIntoViewOptions, 'block'>): void {
 	let list = element.parentElement;
 	while (list && !/(auto|scroll)/.test(getComputedStyle(list).overflowY)) {
 		list = list.parentElement;

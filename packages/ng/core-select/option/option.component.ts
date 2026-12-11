@@ -80,7 +80,7 @@ export class LuOptionComponent<T> implements OnInit {
 
 	public readonly optionIndex = input.required({ transform: (value: string | number) => `${value}` });
 
-	readonly scrollIntoViewOptions = input<ScrollIntoViewOptions>({});
+	readonly scrollIntoViewOptions = input<Pick<ScrollIntoViewOptions, 'block'>>({});
 
 	readonly groupTemplateLocation = input<GroupTemplateLocation>();
 
