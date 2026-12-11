@@ -1,10 +1,16 @@
 <lu-listbox-option
 	[checked]="selectableItem.isSelected()"
+	[mixed]="selectableItem.isMixed()"
 	[hovered]="selectableItem.isHighlighted()"
 	[disabled]="selectableItem.disabled"
 	(click)="selectOption($event)"
 	[elementId]="selectableItem.idAttribute()"
 	[treeitemLevel]="treeitemContent() ? level : null"
+	[collapsable]="collapsable()"
+	[(expanded)]="expanded"
+	[attr.aria-level]="treeitemPosition() === null ? null : level"
+	[attr.aria-posinset]="treeitemPosition()"
+	[attr.aria-setsize]="treeitemPosition() === null ? null : treeitemSetSize()"
 >
 	<ng-container [ngTemplateOutlet]="optionContent" />
 	<!-- Re-projected into the option's own wrapper, so the tree rows are stacked by the listbox
@@ -15,6 +21,11 @@
 <ng-template #optionContent>
 	<div class="listboxOption-content-value">
 		<ng-container *luOptionOutlet="optionTpl(); value: selectableItem.option()" />
+		@if (selectedDescendantCount() > 0) {
+			<!-- The dot is visual only: the count is read out by the masked text next to it -->
+			<span class="listboxOption-content-value-selectionDot" aria-hidden="true"></span>
+			<span class="pr-u-mask">{{ intl().selectedDescendants | intlParams: { count: selectedDescendantCount() } }}</span>
+		}
 
 		@if (groupTemplateLocation() === "option") {
 			@if (grouping(); as grouping) {

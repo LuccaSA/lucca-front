@@ -41,7 +41,7 @@ export class CoreSelectKeyManager<T> {
 			});
 		});
 		this.#queryList$ = toObservable(this.#queryList, { injector: this.#injector });
-		this.#cdkKeyManager = new ActiveDescendantKeyManager(this.#queryList, this.#injector).withHomeAndEnd();
+		this.#cdkKeyManager = new ActiveDescendantKeyManager(this.#queryList, this.#injector).withHomeAndEnd().skipPredicate((item) => item.disabled || item.isHidden());
 		this.#bindClueChange(options.clueChange$);
 		this.#bindOptionsChange(options);
 		this.#bindActiveOptionIdChanged(options.activeOptionIdChanged$);
@@ -64,13 +64,23 @@ export class CoreSelectKeyManager<T> {
 		this.#cdkKeyManager?.setActiveItem(index);
 	}
 
+	/**
+	 * Moves the highlight onto a row the caller picked. Setting an item active by index is explicit
+	 * activation, which the CDK lets through whatever the skip predicate says, so the rows that
+	 * predicate rejects are refused here too: a hidden or disabled row must never become the active
+	 * descendant the combobox points at, nor the row Enter acts on.
+	 */
 	setActiveItemByElement(item: CoreSelectPanelElement<T>): void {
+		if (item.disabled || item.isHidden()) {
+			return;
+		}
 		const index = this.#queryList().indexOf(item);
 		if (index !== -1) {
 			this.#cdkKeyManager?.setActiveItem(index);
 		}
 	}
 
+	/** Highlights the row holding this option, leaving the current highlight alone if it is unreachable. */
 	highlightOption(option: T): void {
 		if (!this.#options) {
 			return;
@@ -84,7 +94,7 @@ export class CoreSelectKeyManager<T> {
 				map((options) =>
 					options.findIndex((el) => {
 						const elOption = el.option();
-						return isNotNil(elOption) && optionComparer(elOption, option);
+						return isNotNil(elOption) && !el.disabled && !el.isHidden() && optionComparer(elOption, option);
 					}),
 				),
 				filter((index) => index !== -1),
@@ -117,7 +127,7 @@ export class CoreSelectKeyManager<T> {
 	/**
 	 * Ensure always have the correct highlighted item:
 	 * 	- reset to null if no options
-	 * 	- set to first item if search has changed
+	 * 	- set to first match if search has changed
 	 * 	- set to first item if no active item
 	 */
 	#bindOptionsChange({ options }: CoreSelectKeyManagerOptions<T>): void {
@@ -134,8 +144,7 @@ export class CoreSelectKeyManager<T> {
 					if (this.#queryList().length === 0) {
 						keyManager.setActiveItem(-1);
 					} else if (this.#hasSearchChanged) {
-						this.#hasSearchChanged = false;
-						keyManager.setFirstItemActive();
+						this.#setFirstMatchActive(keyManager);
 					} else if (!keyManager.activeItem) {
 						keyManager.setFirstItemActive();
 					}
@@ -143,5 +152,23 @@ export class CoreSelectKeyManager<T> {
 			},
 			{ injector: this.#injector },
 		);
+	}
+
+	/**
+	 * The first row the search matched, passing over the parents it lists only to hold their matched
+	 * children: those come first in the tree, but are not what was searched for.
+	 *
+	 * Until a match is rendered the first reachable row stands in, and the search is not settled: a
+	 * tree can redraw the rows of the previous search, all of them parents, while its own matches are
+	 * on their way. Settling on that render would leave the highlight on a parent once they arrive.
+	 */
+	#setFirstMatchActive(keyManager: ActiveDescendantKeyManager<CoreSelectPanelElement<T>>): void {
+		const index = this.#queryList().findIndex((item) => !item.disabled && !item.isHidden() && !item.searchContext());
+		if (index === -1) {
+			keyManager.setFirstItemActive();
+			return;
+		}
+		this.#hasSearchChanged = false;
+		keyManager.setActiveItem(index);
 	}
 }

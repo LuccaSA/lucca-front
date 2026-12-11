@@ -1,6 +1,22 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, contentChild, ElementRef, inject, Injector, input, OnInit, output, TemplateRef, Type, untracked, viewChild } from '@angular/core';
-import { intlInputOptions, isNil, luBooleanAttribute, luOptionalNumberAttribute, PortalDirective, ɵeffectWithDeps } from '@lucca-front/ng/core';
+import {
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	Component,
+	contentChild,
+	ElementRef,
+	inject,
+	Injector,
+	input,
+	model,
+	OnInit,
+	output,
+	TemplateRef,
+	Type,
+	untracked,
+	viewChild,
+} from '@angular/core';
+import { intlInputOptions, IntlParamsPipe, isNil, luBooleanAttribute, luOptionalNumberAttribute, PortalDirective, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { OptionComponent as ListboxOptionComponent, Treeitem } from '@lucca-front/ng/listbox';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
@@ -19,7 +35,7 @@ import { LU_OPTION_TRANSLATIONS } from './option.translate';
 	templateUrl: './option.component.html',
 	styleUrl: './option.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [LuOptionOutletDirective, PortalDirective, LuOptionGroupPipe, LuTooltipTriggerDirective, NgTemplateOutlet, ListboxOptionComponent, IconComponent],
+	imports: [LuOptionOutletDirective, PortalDirective, LuOptionGroupPipe, LuTooltipTriggerDirective, NgTemplateOutlet, ListboxOptionComponent, IconComponent, IntlParamsPipe],
 	host: {
 		class: 'selectOption',
 	},
@@ -36,6 +52,25 @@ export class LuOptionComponent<T> implements OnInit {
 	readonly grouping = input<LuOptionGrouping<T, unknown>>();
 
 	readonly hasChildren = input(false, { transform: luBooleanAttribute });
+
+	/** Folds the projected `[treeitem]` children behind a chevron. See `lu-listbox-option`. */
+	readonly collapsable = input(false, { transform: luBooleanAttribute });
+
+	/** Whether the folded children are shown. The chevron of the listbox option toggles it. */
+	readonly expanded = model(false);
+
+	/** Selected rows held under this one, shown as a badge on the row when above zero. */
+	readonly selectedDescendantCount = input(0);
+
+	/**
+	 * Position of this row among its siblings in a tree, from 1. Set, the row also exposes its
+	 * depth and sibling count: a tree loaded page by page or unfolded on demand is not wholly in
+	 * the DOM, so assistive technologies cannot work them out from the nesting alone.
+	 */
+	readonly treeitemPosition = input<number | null>(null);
+
+	/** Number of siblings of this row in a tree, itself included. Read with `treeitemPosition`. */
+	readonly treeitemSetSize = input<number | null>(null);
 
 	readonly onlyParent = output<void>();
 
@@ -79,12 +114,22 @@ export class LuOptionComponent<T> implements OnInit {
 	protected elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 	protected selectId = inject(SELECT_ID);
 
+	/**
+	 * What the highlight scrolls into view. A tree row holds its children inside its host, so the host
+	 * can be taller than the panel: already in view through its children, it would not scroll, leaving
+	 * the row itself out of sight — climbing back to a parent with ArrowLeft did exactly that.
+	 */
+	#scrollTarget(): HTMLElement {
+		const host = this.elementRef.nativeElement;
+		return (this.treeitemContent() && host.querySelector<HTMLElement>(':scope > .listboxOption > .listboxOption-content')) || host;
+	}
+
 	constructor() {
 		ɵeffectWithDeps([this.selectableItem.isHighlighted], (isHighlighted, onCleanup) => {
 			if (isHighlighted && !untracked(this.#panelRef.pointerNavigation)) {
 				// Wait for the panel layout to settle (opening animation) before scrolling,
 				// otherwise the browser computes a bogus scroll position.
-				onCleanup(scrollIntoViewOnceReady(this.elementRef.nativeElement, this.#injector, () => this.scrollIntoViewOptions()));
+				onCleanup(scrollIntoViewOnceReady(this.#scrollTarget(), this.#injector, () => this.scrollIntoViewOptions()));
 			}
 		});
 
