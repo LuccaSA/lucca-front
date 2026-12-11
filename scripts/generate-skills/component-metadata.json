@@ -52,19 +52,21 @@
 		"description": "Button or button-styled link that triggers an action (`luButton`)."
 	},
 	"calendar": {
-		"zeroheightPagePath": "76c144",
 		"ngPackageOverride": "date",
 		"ngSelectors": [
 			"lu-calendar"
 		],
-		"description": "Guidelines of the calendar used by date fields; the API on this page is the older `lu-calendar` (`@lucca-front/ng/date`), the current one is on the `calendar2` page."
+		"description": "Inline calendar of the older `@lucca-front/ng/date` family (`lu-calendar`), bound with `ngModel`; the `date2` family uses `calendar2`.",
+		"storybookFamily": "Documentation/Forms/Date/Calendar"
 	},
 	"calendar2": {
+		"zeroheightPagePath": "76c144",
 		"ngPackageOverride": "date2",
 		"ngSelectors": [
 			"lu-calendar2"
 		],
-		"description": "Inline calendar to pick a day, week, month or year (`lu-calendar2`, `@lucca-front/ng/date2`)."
+		"storybookFamily": "Documentation/Forms/Date2/Calendar",
+		"description": "Inline calendar to pick a day, week, month or year (`lu-calendar2`, `@lucca-front/ng/date2`), with the calendar design guidelines."
 	},
 	"callout": {
 		"zeroheightPagePath": "64c8d8",
