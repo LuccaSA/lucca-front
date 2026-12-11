@@ -155,6 +155,18 @@ function normalizeName(name: string): string {
 		.replace(/^-|-$/g, '');
 }
 
+export function storyFamilyRoot(storybookFamily: string): string | null {
+	const parts = storybookFamily.split('/').map((p) => p.trim());
+	if (parts.length < 2) {
+		return null;
+	}
+	return parts.slice(0, componentSegmentIndex(parts) + 1).join('/') || null;
+}
+
+export function belongsToStoryFamily(title: string, familyRoot: string): boolean {
+	return title === familyRoot || title.startsWith(`${familyRoot}/`);
+}
+
 /**
  * Narrows a Storybook group to the story family the component map declares.
  *
@@ -178,12 +190,10 @@ function normalizeName(name: string): string {
 export function restrictToStoryFamily(group: StorybookGroup | null, storybookFamily: string | undefined, slug: string): StorybookGroup | null {
 	if (!group || !storybookFamily) return group;
 
-	const parts = storybookFamily.split('/').map((p) => p.trim());
-	if (parts.length < 2) return group;
-	const root = parts.slice(0, componentSegmentIndex(parts) + 1).join('/');
+	const root = storyFamilyRoot(storybookFamily);
 	if (!root) return group;
 
-	const belongs = (title: string) => title === root || title.startsWith(`${root}/`);
+	const belongs = (title: string) => belongsToStoryFamily(title, root);
 	const stories = group.stories.filter((s) => belongs(s.title));
 	if (stories.length === 0) {
 		if (group.stories.length > 0) {
