@@ -40,13 +40,15 @@ Pour chaque dépôt, le script clone la branche par défaut, épingle les paquet
 
 - ce dépôt est sur une autre majeure de LF (une majeure se migre, elle ne se bump pas) ;
 - il est déjà sur la version ;
-- la branche `chore/lucca-front-<version>` existe déjà.
+- la branche `chore/lucca-front-<version>` existe déjà : avec une PR ouverte (`already open`), c'est celle d'un passage interrompu, à reprendre (voir l'étape 2) ; sans PR ouverte, la supprimer ou rouvrir sa PR.
 
 **S'arrêter et demander confirmation** en montrant la sortie à blanc : la suite pousse une branche et ouvre une PR dans chaque dépôt, et les équipes des BU la voient. La même confirmation couvre toute la boucle de l'étape 2 : le 🎮, puis la fermeture de chaque PR une fois son rapport fait.
 
 ## 2. Pour chaque dépôt, l'un après l'autre
 
-Dans l'ordre de la liste (Cleemy.Procurement, Poplee.Talent, Figgo, Poplee.Engagement, Talent.Training), sauter les dépôts écartés par le dry-run.
+D'abord, si le dry-run a trouvé une PR déjà ouverte (`already open`, passage interrompu), la reprendre à l'étape b et la mener jusqu'à sa fermeture (étape d) avant d'ouvrir une autre PR : il ne doit y avoir qu'une PR ouverte à la fois.
+
+Puis, dans l'ordre de la liste (Cleemy.Procurement, Poplee.Talent, Figgo, Poplee.Engagement, Talent.Training), traiter les dépôts restants et sauter ceux que le dry-run a écartés pour une autre raison.
 
 ### a. Ouvrir la PR (`open`)
 
