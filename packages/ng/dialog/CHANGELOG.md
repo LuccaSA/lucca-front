@@ -1,3 +1,14 @@
+### 22.1.4
+
+#### Fixed
+
+- A routed dialog asks its `canClose` and `canDismiss` before being dismissed with its close button, Escape or a backdrop click.
+- When `canClose` or `canDismiss` fails, the dialog stays open and reports the error to the application `ErrorHandler`.
+- A dialog closed before the next render no longer leaves the page scroll locked.
+- A dialog opened with `modal: false` no longer hides the rest of the page from assistive technologies, and Tab can leave it.
+- A dialog opened from a dropdown item keeps the focus, and gives it back to the dropdown trigger when it closes.
+- The accessible name follows the `lu-dialog-header` title when it changes, appears or disappears.
+
 ### 22.1.2
 
 #### Fixed

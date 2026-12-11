@@ -14,6 +14,7 @@ import { listDirsAtTag } from './git-snapshot';
 import fs from 'fs';
 import path from 'path';
 import { ComponentEntry, StorybookGroup, VersionConfig } from '../types';
+import { belongsToStoryFamily, storyFamilyRoot } from './storybook';
 
 // ─── Optional metadata map ──────────────────────────────────────────────────
 
@@ -32,7 +33,9 @@ export interface ComponentMetadata {
 	/** Storybook title of the component's story family, e.g. "Documentation/Forms/Checkbox". Opt-in, and only
 	 * needed when two genuinely different components collapse into one group — stating it discards the
 	 * stories of the other family. Leave unset: grouping several families of the *same* component together
-	 * is the useful default (`Documentation/Forms/Date2/DateInput` and `.../Fields/DateInput/Angular`). */
+	 * is the useful default (`Documentation/Forms/Date2/DateInput` and `.../Fields/DateInput/Angular`).
+	 * On an entry with no Storybook group of its own but an Angular entrypoint, it also names the group to
+	 * take stories from: the first group holding a story of that family (`calendar2` in `calendar`). */
 	storybookFamily?: string;
 	/** One line, in English, on what the component is for. Rendered at the top of `<slug>.md` and next to
 	 * its link in `llms.txt`, where an agent picks a component before opening any page. */
@@ -204,8 +207,14 @@ export function discoverComponents(storybookMap: Map<string, StorybookGroup>, ve
 		}
 		seenCompact.add(compact);
 
+		// A component whose stories share a Storybook group with another one (calendar2 in the calendar
+		// group) borrows that group through its storybookFamily.
+		const familyRoot = meta.storybookFamily ? storyFamilyRoot(meta.storybookFamily) : null;
+		const borrowed = familyRoot ? [...storybookMap.values()].find(({ stories }) => stories.some(({ title }) => belongsToStoryFamily(title, familyRoot))) : undefined;
 		const entry: ComponentEntry = {
-			category: 'Unknown',
+			storybookSlug: borrowed?.slug,
+			storybookFamily: meta.storybookFamily,
+			category: borrowed?.category ?? 'Unknown',
 			ngPackage,
 			ngSelectors: meta.ngSelectors,
 			scssComponent: meta.scssComponent,

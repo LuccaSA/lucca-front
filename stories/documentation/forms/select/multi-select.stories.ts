@@ -266,7 +266,7 @@ export const WithMultiDisplayer = generateStory({
 	(clueChange)="clue = $event"
 >
 	<ng-container *luMultiDisplayer="let values; select: selectRef">
-		<lu-multi-select-counter-displayer [selected]="values" label="légumes sélectionnés" />
+		<lu-multi-select-counter-displayer [selected]="values" [labelFn]="legumesPluralFn" />
 	</ng-container>
 </lu-multi-select>`,
 	neededImports: {
@@ -276,6 +276,8 @@ export const WithMultiDisplayer = generateStory({
 		args: {
 			selectedLegumes: [],
 			keepSearchAfterSelection: false,
+			// Storybook drops function args from meta, story args are injected as props by the generator's render.
+			legumesPluralFn: (count: number) => ({ one: `${count} légume`, other: `${count} légumes` }),
 		},
 	},
 });

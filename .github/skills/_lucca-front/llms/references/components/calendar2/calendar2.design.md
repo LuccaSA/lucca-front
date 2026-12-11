@@ -1,4 +1,4 @@
-# calendar — Design Guidelines
+# calendar2 — Design Guidelines
 
 > Sourced from [Prisme / ZeroHeight](https://prisme.lucca.io/94310e217/p/76c144)
 
