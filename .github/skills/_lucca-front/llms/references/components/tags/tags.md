@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Tag that classifies an item, in several colors.
+
 ## Import
 
 ```typescript

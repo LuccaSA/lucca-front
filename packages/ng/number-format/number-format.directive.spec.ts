@@ -140,6 +140,41 @@ describe(NumberFormatDirective.name, () => {
 			expect(inputElement.value).toBe('1,234.5');
 		});
 
+		it('should keep the whole value selected on focus when it was selected', () => {
+			// Arrange
+			setup();
+			control.setValue(38000);
+			inputElement.select();
+			// Act
+			focusInput();
+			// Assert
+			expect(inputElement.value).toBe('38000');
+			expect(inputElement.selectionStart).toBe(0);
+			expect(inputElement.selectionEnd).toBe(5);
+		});
+
+		it('should not select the value on focus when it was not selected', () => {
+			// Arrange
+			setup();
+			control.setValue(38000);
+			inputElement.setSelectionRange(1, 1);
+			// Act
+			focusInput();
+			// Assert
+			expect(inputElement.selectionStart).toBe(inputElement.selectionEnd);
+		});
+
+		it('should not rewrite the value on focus when the focus format does not change it', () => {
+			// Arrange
+			setup();
+			control.setValue(38);
+			const valueSetter = vi.spyOn(inputElement, 'value', 'set');
+			// Act
+			focusInput();
+			// Assert
+			expect(valueSetter).not.toHaveBeenCalled();
+		});
+
 		it('should prefill a minus sign on focus when the range only allows negative values', () => {
 			// Arrange
 			setup({ locale: 'en-us', style: 'decimal', max: -1 });

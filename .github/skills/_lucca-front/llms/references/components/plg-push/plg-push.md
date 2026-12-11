@@ -1,5 +1,7 @@
 # plg-push
 
+> Banner that promotes another Lucca product, optionally dismissible.
+
 ## Import
 
 ```typescript

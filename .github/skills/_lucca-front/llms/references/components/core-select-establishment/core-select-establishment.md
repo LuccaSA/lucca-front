@@ -1,5 +1,7 @@
 # core-select-establishment
 
+> Establishment options for `simple-select` and `multi-select`, loaded from the Lucca API.
+
 ## Import
 
 ```typescript

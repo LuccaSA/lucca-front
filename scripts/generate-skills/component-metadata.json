@@ -1,57 +1,72 @@
 {
 	"activity-feed": {
-		"zeroheightPagePath": "3541ee"
+		"zeroheightPagePath": "3541ee",
+		"description": "Chronological feed of the steps and updates of a request (comments, status changes)."
 	},
 	"animations": {
 		"zeroheightPagePath": "85c178",
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Animations: CSS utility classes, and Angular animations (fade, scale, slide) in `@lucca-front/ng/animations`."
 	},
 	"api-select": {
 		"ngPackageOverride": "api",
 		"ngSelectors": [
 			"lu-api-select"
-		]
+		],
+		"description": "Deprecated select fed by a Lucca API endpoint (`lu-api-select`); use `simple-select` or `multi-select` with the `apiV3` or `apiV4` directive."
 	},
 	"app-layout": {
-		"zeroheightPagePath": "2615fa"
+		"zeroheightPagePath": "2615fa",
+		"description": "Base layout of a Lucca application: banner, navigation side and main areas."
 	},
 	"approbation-inbox": {
-		"zeroheightPagePath": "70ecf7"
+		"zeroheightPagePath": "70ecf7",
+		"description": "Inbox for approving requests: list with infinite scroll, detail header and main block."
 	},
 	"avatar": {
 		"zeroheightPagePath": "42b330",
 		"ngPackageOverride": "user",
 		"ngSelectors": [
 			"lu-user-picture"
-		]
+		],
+		"description": "User picture or initials (`lu-user-picture`), alone or in a group."
 	},
 	"box": {
-		"zeroheightPagePath": "1926ca"
+		"zeroheightPagePath": "1926ca",
+		"description": "Container that groups content on a background, optionally dismissible or with an arrow."
 	},
 	"breadcrumbs": {
-		"zeroheightPagePath": "691d7f"
+		"zeroheightPagePath": "691d7f",
+		"description": "Breadcrumb trail showing where the page sits in the navigation."
 	},
 	"bubble-icon": {
-		"zeroheightPagePath": "00d34a"
+		"zeroheightPagePath": "00d34a",
+		"description": "Icon inside a decorative bubble shape."
 	},
 	"bubble-illustration": {
-		"zeroheightPagePath": "30a66f"
+		"zeroheightPagePath": "30a66f",
+		"description": "Illustration inside a bubble that follows the product palette."
 	},
 	"button": {
-		"zeroheightPagePath": "098404"
+		"zeroheightPagePath": "098404",
+		"description": "Button or button-styled link that triggers an action (`luButton`)."
 	},
 	"calendar": {
-		"zeroheightPagePath": "76c144",
 		"ngPackageOverride": "date",
 		"ngSelectors": [
 			"lu-calendar"
-		]
+		],
+		"description": "Inline calendar of the older `@lucca-front/ng/date` family (`lu-calendar`), bound with `ngModel`; the `date2` family uses `calendar2`.",
+		"storybookFamily": "Documentation/Forms/Date/Calendar"
 	},
 	"calendar2": {
+		"zeroheightPagePath": "76c144",
 		"ngPackageOverride": "date2",
 		"ngSelectors": [
 			"lu-calendar2"
-		]
+		],
+		"storybookFamily": "Documentation/Forms/Date2/Calendar",
+		"description": "Inline calendar to pick a day, week, month or year (`lu-calendar2`, `@lucca-front/ng/date2`), with the calendar design guidelines."
 	},
 	"callout": {
 		"zeroheightPagePath": "64c8d8",
@@ -61,24 +76,28 @@
 			"ul[lu-callout-feedback-list]",
 			"lu-feedback-item-description",
 			"li[lu-callout-feedback-item]"
-		]
+		],
+		"description": "Status message in the page (success, warning or error state, or any palette), with an optional list of feedback items."
 	},
 	"callout-disclosure": {
 		"zeroheightPagePath": "64c8d8",
 		"ngPackageOverride": "callout",
 		"ngSelectors": [
 			"lu-callout-disclosure"
-		]
+		],
+		"description": "Callout whose detail expands on click."
 	},
 	"callout-popover": {
 		"zeroheightPagePath": "64c8d8",
 		"ngPackageOverride": "callout",
 		"ngSelectors": [
 			"lu-callout-popover"
-		]
+		],
+		"description": "Compact callout that shows its detail in a popover."
 	},
 	"card": {
-		"zeroheightPagePath": "878482"
+		"zeroheightPagePath": "878482",
+		"description": "Card container: HTML/CSS only up to 22.1, `lu-card` from 22.2."
 	},
 	"checkbox": {
 		"zeroheightPagePath": "42c88e",
@@ -87,70 +106,81 @@
 			"lu-checkbox-input"
 		],
 		"scssComponent": "checkboxField",
-		"storybookFamily": "Documentation/Forms/Checkbox"
+		"storybookFamily": "Documentation/Forms/Checkbox",
+		"description": "Checkbox field (`lu-checkbox-input`)."
 	},
 	"chip": {
-		"zeroheightPagePath": "3960bc"
+		"zeroheightPagePath": "3960bc",
+		"description": "Removable or clickable chip, for a selected value or a filter."
 	},
 	"clear": {
-		"zeroheightPagePath": "80fb2d"
+		"zeroheightPagePath": "80fb2d",
+		"description": "Button that clears the value of an optional field."
 	},
 	"code": {
-		"zeroheightPagePath": "85d53c"
+		"zeroheightPagePath": "85d53c",
+		"description": "Inline or block code snippet."
 	},
 	"color": {
 		"ngSelectors": [
 			"lu-color"
-		]
+		],
+		"description": "Color swatch showing a color value."
 	},
 	"color-input": {
 		"ngPackageOverride": "forms",
 		"ngSelectors": [
 			"lu-color-input"
-		]
+		],
+		"description": "API of the color field (`lu-color-input`), which picks a color from a given list; its guidelines are on the `color-picker` page."
 	},
 	"color-picker": {
-		"zeroheightPagePath": "16e1d1"
-	},
-	"colorpicker": {
-		"zeroheightPagePath": "16e1d1"
+		"zeroheightPagePath": "16e1d1",
+		"description": "Guidelines and examples of the color field (`lu-color-input`); its API is on the `color-input` page."
 	},
 	"comment": {
-		"zeroheightPagePath": "08238a"
+		"zeroheightPagePath": "08238a",
+		"description": "Comment or chat message with its author, alone or in a thread."
 	},
 	"container": {
-		"zeroheightPagePath": "453b4f"
+		"zeroheightPagePath": "453b4f",
+		"description": "Container that centers the content and caps its width."
 	},
 	"core-select-department": {
 		"ngPackageOverride": "core-select/department",
 		"ngSelectors": [
 			"lu-simple-select[departments]"
-		]
+		],
+		"description": "Department options for `simple-select` and `multi-select`, loaded from the Lucca API."
 	},
 	"core-select-establishment": {
 		"ngPackageOverride": "core-select/establishment",
 		"ngSelectors": [
 			"lu-simple-select[establishments]"
-		]
+		],
+		"description": "Establishment options for `simple-select` and `multi-select`, loaded from the Lucca API."
 	},
 	"core-select-job-qualification": {
 		"ngPackageOverride": "core-select/job-qualification",
 		"ngSelectors": [
 			"lu-simple-select[jobQualifications]"
-		]
+		],
+		"description": "Job qualification options for `simple-select` and `multi-select`, loaded from the Lucca API."
 	},
 	"core-select-occupation-category": {
 		"ngPackageOverride": "core-select/occupation-category",
 		"ngSelectors": [
 			"lu-simple-select[occupationCategories]"
-		]
+		],
+		"description": "Occupation category options for `simple-select` and `multi-select`, loaded from the Lucca API."
 	},
 	"core-select-user": {
 		"ngPackageOverride": "core-select/user",
 		"ngSelectors": [
 			"lu-simple-select[users]",
 			"[luUserOption]"
-		]
+		],
+		"description": "User options for `simple-select` and `multi-select`, loaded from the Lucca API, with a user option template."
 	},
 	"data-presentation": {
 		"zeroheightPagePath": "02bfb1",
@@ -158,10 +188,15 @@
 		"ngSelectors": [
 			"lu-data-presentation"
 		],
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Read-only label and value pair, to display data in a form layout."
 	},
 	"data-table": {
-		"zeroheightPagePath": "4263a5"
+		"zeroheightPagePath": "4263a5",
+		"description": "Data table with sortable columns and selectable, editable, draggable, grouped or nested rows."
+	},
+	"date": {
+		"description": "Date package (`lu-date-picker` deprecated, `luDateInput`, `lu-calendar`); prefer `dateinput` and `daterangeinput`."
 	},
 	"dateinput": {
 		"zeroheightPagePath": "87a48d",
@@ -169,7 +204,8 @@
 		"ngSelectors": [
 			"lu-date-input"
 		],
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Date field with a calendar popup (`lu-date-input`, `@lucca-front/ng/date2`)."
 	},
 	"daterangeinput": {
 		"zeroheightPagePath": "00bf9b",
@@ -177,32 +213,31 @@
 		"ngSelectors": [
 			"lu-date-range-input"
 		],
-		"scssComponent": ""
-	},
-	"department-select": {
-		"ngPackageOverride": "department",
-		"ngSelectors": [
-			"lu-department-select"
-		]
+		"scssComponent": "",
+		"description": "Date range field with a calendar popup (`lu-date-range-input`, `@lucca-front/ng/date2`)."
 	},
 	"departmentselect": {
 		"ngPackageOverride": "department",
 		"ngSelectors": [
 			"lu-department-select"
-		]
+		],
+		"description": "Deprecated department select; use `simple-select` or `multi-select` with `core-select-department`."
 	},
 	"dialog": {
-		"zeroheightPagePath": "841b0b"
+		"zeroheightPagePath": "841b0b",
+		"description": "Dialog window opened by a service or a directive, with header, content and footer, in several sizes or as a drawer."
 	},
 	"display-name": {
 		"zeroheightPagePath": "05750c",
 		"scssComponent": ""
 	},
 	"divider": {
-		"zeroheightPagePath": "22632c"
+		"zeroheightPagePath": "22632c",
+		"description": "Horizontal or vertical separator line."
 	},
 	"dropdown": {
-		"zeroheightPagePath": "557682"
+		"zeroheightPagePath": "557682",
+		"description": "Menu of actions opened from a button (`lu-dropdown-menu`)."
 	},
 	"duration-picker": {
 		"zeroheightPagePath": "2473a1",
@@ -210,78 +245,83 @@
 		"ngSelectors": [
 			"lu-duration-picker"
 		],
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Duration field in hours and minutes."
 	},
 	"empty-state": {
 		"zeroheightPagePath": "49b0ef",
 		"ngSelectors": [
 			"lu-empty-state-page",
 			"lu-empty-state-page-illustration"
-		]
+		],
+		"description": "Empty states for a page or a section, with illustration, title and actions."
 	},
 	"errorpage": {
-		"zeroheightPagePath": "1622d2"
-	},
-	"establishment-select": {
-		"ngPackageOverride": "establishment",
-		"ngSelectors": [
-			"lu-establishment-select"
-		]
+		"zeroheightPagePath": "1622d2",
+		"description": "Full-page error message with an illustration."
 	},
 	"establishmentselect": {
 		"ngPackageOverride": "establishment",
 		"ngSelectors": [
 			"lu-establishment-select"
-		]
+		],
+		"description": "Deprecated establishment select; use `simple-select` or `multi-select` with `core-select-establishment`."
 	},
 	"fancy-dialog": {
 		"zeroheightPagePath": "32b1a9",
-		"ngPackageOverride": "dialog"
+		"ngPackageOverride": "dialog",
+		"description": "Dialog with an illustrated header; its guidelines allow sizes M and L only."
 	},
 	"fancybox": {
-		"zeroheightPagePath": "19c95b"
+		"zeroheightPagePath": "19c95b",
+		"description": "Box with a decorative background."
+	},
+	"favorite": {
+		"description": "Star button that adds an item to favorites or removes it (`[(favorite)]`)."
 	},
 	"fieldset": {
 		"zeroheightPagePath": "431e99",
 		"ngPackageOverride": "forms",
 		"ngSelectors": [
 			"lu-fieldset"
-		]
-	},
-	"file-dropzone": {
-		"ngPackageOverride": "file-upload",
-		"ngSelectors": [
-			"lu-file-dropzone"
-		]
+		],
+		"description": "Group of fields under a legend, optionally collapsible."
 	},
 	"filedropzone": {
 		"ngPackageOverride": "file-upload",
 		"ngSelectors": [
 			"lu-file-dropzone"
-		]
+		],
+		"description": "Drop zone to upload files."
 	},
 	"fileentry": {
 		"zeroheightPagePath": "8282a5",
-		"ngPackageOverride": "file-upload"
+		"ngPackageOverride": "file-upload",
+		"description": "Uploaded file entry (name, state, progress), with the drop zone and entry wrapper of `@lucca-front/ng/file-upload`."
 	},
 	"fileupload": {
-		"zeroheightPagePath": "8282a5"
+		"zeroheightPagePath": "8282a5",
+		"description": "File upload: drop zone and list of uploaded files (`@lucca-front/ng/file-upload`)."
 	},
 	"filterbar": {
 		"zeroheightPagePath": "13044b",
-		"ngPackageOverride": "filter-pills"
+		"ngPackageOverride": "filter-pills",
+		"description": "Filter bar of a listing page: filter pills and view selector."
 	},
 	"filterpills": {
 		"zeroheightPagePath": "053be4",
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Filter pills to filter a listing, with single or multiple choice."
 	},
 	"footer": {
-		"zeroheightPagePath": "419504"
+		"zeroheightPagePath": "419504",
+		"description": "Footer bar holding the actions of a page or a form."
 	},
 	"form": {
 		"ngSelectors": [
 			"form[luForm]"
-		]
+		],
+		"description": "Form wrapper (`form[luForm]`): width, presentation mode, focus on the first invalid field."
 	},
 	"form-field": {
 		"zeroheightPagePath": "810797",
@@ -291,87 +331,119 @@
 			"[luPresentationDisplay]",
 			"[luPresentationDisplayDefault]"
 		],
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Field wrapper that adds label, help message, error and counter around any input."
 	},
 	"form-header": {
 		"ngSelectors": [
 			"lu-form-header"
-		]
+		],
+		"description": "Heading and description at the top of a form."
 	},
 	"form-label": {
-		"zeroheightPagePath": "3491a2"
+		"zeroheightPagePath": "3491a2",
+		"description": "Label or legend of a field, with required mark, counter and error state."
 	},
 	"form-layout": {
 		"zeroheightPagePath": "36780d",
 		"scssComponent": ""
 	},
 	"gauge": {
-		"zeroheightPagePath": "75e507"
+		"zeroheightPagePath": "75e507",
+		"description": "Circular or horizontal gauge showing a value against a maximum."
 	},
 	"grid": {
-		"zeroheightPagePath": "955d69"
+		"zeroheightPagePath": "955d69",
+		"description": "Layout grid with columns, for page or form layouts."
 	},
 	"highlight-data": {
-		"zeroheightPagePath": "1827fe"
+		"zeroheightPagePath": "1827fe",
+		"description": "Key figure with its label, on a colored background with an optional illustration."
+	},
+	"highlight-section": {
+		"description": "Deprecated highlighted section with an illustration; replaced by `box` with a `fancy*` theme from 22.2."
 	},
 	"highlight-text": {
-		"zeroheightPagePath": "49e41f"
+		"zeroheightPagePath": "49e41f",
+		"description": "Highlighted text."
 	},
 	"horizontalnavigation": {
-		"zeroheightPagePath": "29aaef"
+		"zeroheightPagePath": "29aaef",
+		"description": "Horizontal navigation tabs or links."
 	},
 	"icons": {
 		"zeroheightPagePath": "9826b3",
 		"ngPackageOverride": "icon",
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Interface icon (`lu-icon`), from the Lucca icon font."
 	},
 	"impersonation": {
-		"zeroheightPagePath": "76a264"
+		"zeroheightPagePath": "76a264",
+		"description": "Picker to view a page as another user (impersonation)."
 	},
 	"index-table": {
-		"zeroheightPagePath": "24fc14"
+		"zeroheightPagePath": "24fc14",
+		"description": "Table listing resources, with clickable rows, selection and row actions."
 	},
 	"inlinemessage": {
-		"zeroheightPagePath": "43a580"
+		"zeroheightPagePath": "43a580",
+		"description": "Short help, success or error message under a field or an element."
 	},
 	"input-framed": {
 		"zeroheightPagePath": "28896d",
 		"ngPackageOverride": "form-field",
 		"ngSelectors": [
 			"lu-input-framed"
-		]
+		],
+		"description": "Radio or checkbox in a large frame, for a choice with a strong impact."
 	},
 	"kbd": {
-		"zeroheightPagePath": "265738"
+		"zeroheightPagePath": "265738",
+		"description": "Keyboard key or shortcut."
 	},
 	"link": {
-		"zeroheightPagePath": "95303b"
+		"zeroheightPagePath": "95303b",
+		"description": "Text link, internal (router) or external."
 	},
 	"listbox": {
 		"zeroheightPagePath": "005487",
-		"scssComponent": "listboxOption"
+		"scssComponent": "listboxOption",
+		"description": "List of selectable options, flat or as a tree."
 	},
 	"listing": {
-		"zeroheightPagePath": "170797"
+		"zeroheightPagePath": "170797",
+		"description": "Bulleted, ordered or checklist list of items."
 	},
 	"loading": {
-		"zeroheightPagePath": "91e25d"
+		"zeroheightPagePath": "91e25d",
+		"description": "Loading spinner for a block, a page or a full screen."
+	},
+	"main-layout": {
+		"description": "Main layout of a page: header, sticky blocks, content and footer."
+	},
+	"markdown": {
+		"description": "Renders a Markdown string as HTML."
 	},
 	"mobile-push": {
-		"zeroheightPagePath": "268432"
+		"zeroheightPagePath": "268432",
+		"description": "Banner that promotes the Lucca mobile app with store links."
 	},
 	"mobileheader": {
-		"zeroheightPagePath": "6771ab"
+		"zeroheightPagePath": "6771ab",
+		"description": "Header of a mobile view (HTML/CSS only)."
 	},
 	"mobilenavigation": {
-		"zeroheightPagePath": "337b80"
+		"zeroheightPagePath": "337b80",
+		"description": "Bottom navigation of a mobile view (HTML/CSS only)."
 	},
 	"modal": {
 		"zeroheightPagePath": "4068ed",
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Modal or side panel opened with the `LuModal` service, which runs on the `dialog` service."
 	},
 	"multi-select": {
-		"zeroheightPagePath": "927519"
+		"zeroheightPagePath": "927519",
+		"description": "Select with several values, searchable and paged, fed by options or an API directive."
 	},
 	"multilanguagefield": {
 		"zeroheightPagePath": "5428d4",
@@ -379,62 +451,86 @@
 		"ngSelectors": [
 			"lu-multilanguage-input"
 		],
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Text field with one value per language."
 	},
 	"newbadge": {
-		"zeroheightPagePath": "36bcdf"
+		"zeroheightPagePath": "36bcdf",
+		"description": "Badge that flags a new feature."
+	},
+	"novalue": {
+		"description": "Dash shown in place of an empty value, read as \"not filled in\" by screen readers."
 	},
 	"number-format-input": {
 		"ngPackageOverride": "forms",
 		"ngSelectors": [
 			"lu-number-format-input"
-		]
+		],
+		"description": "Number field formatted as a decimal, a currency, a percentage or a unit."
 	},
 	"number-input": {
 		"ngPackageOverride": "forms",
 		"ngSelectors": [
 			"lu-number-input"
-		]
+		],
+		"description": "Number field."
 	},
 	"numbers": {
-		"zeroheightPagePath": "49fa5a"
+		"zeroheightPagePath": "49fa5a",
+		"description": "Formatting and alignment of numbers in tables, with the `luNumber` pipe (`@lucca-front/ng/number`)."
 	},
 	"numericbadge": {
-		"zeroheightPagePath": "0548ef"
+		"zeroheightPagePath": "0548ef",
+		"description": "Badge showing a count."
 	},
 	"onboarding-empty-state": {
 		"zeroheightPagePath": "9490c7",
 		"ngPackageOverride": "empty-state",
 		"ngSelectors": [
 			"lu-empty-state-page"
-		]
+		],
+		"description": "Empty state of a workspace the user discovers, with no data yet."
+	},
+	"ornament": {
+		"description": "Decorative illustration on a bubble (`lu-ornament`)."
 	},
 	"pageheader": {
-		"zeroheightPagePath": "6598e9"
+		"zeroheightPagePath": "6598e9",
+		"description": "Header of a page: title, back link, breadcrumbs and actions."
 	},
 	"pagination": {
-		"zeroheightPagePath": "093a9c"
+		"zeroheightPagePath": "093a9c",
+		"description": "Pagination of a list, default or compact."
 	},
 	"phonenumberfield": {
 		"zeroheightPagePath": "896abf",
 		"ngPackageOverride": "forms/phone-number-input",
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Phone number field with a country prefix."
 	},
 	"plg-push": {
-		"zeroheightPagePath": "6035eb"
+		"zeroheightPagePath": "6035eb",
+		"description": "Banner that promotes another Lucca product, optionally dismissible."
 	},
 	"popover": {
-		"zeroheightPagePath": "129fae"
+		"zeroheightPagePath": "129fae",
+		"description": "Deprecated popover (`lu-popover`, `luPopover`); use `popover2`."
+	},
+	"popover2": {
+		"description": "Popover opened from a trigger (`luPopover2`), on click or hover."
 	},
 	"priority-level": {
-		"zeroheightPagePath": "33674d"
+		"zeroheightPagePath": "33674d",
+		"description": "Priority level of an item (which order to handle it)."
 	},
 	"progress-bar": {
 		"zeroheightPagePath": "916abd",
-		"scssComponent": "progress"
+		"scssComponent": "progress",
+		"description": "Progress bar of an ongoing task, determinate or not."
 	},
 	"progress-stepper": {
-		"zeroheightPagePath": "8211e2"
+		"zeroheightPagePath": "8211e2",
+		"description": "Steps of a multi-step flow, with the current step."
 	},
 	"radiofield": {
 		"zeroheightPagePath": "45f82a",
@@ -442,26 +538,35 @@
 		"ngSelectors": [
 			"lu-radio-group-input",
 			"lu-radio"
-		]
+		],
+		"description": "Group of radio buttons (`lu-radio-group-input`)."
 	},
 	"readmore": {
-		"zeroheightPagePath": "5054f0"
+		"zeroheightPagePath": "5054f0",
+		"description": "Text cut after a few lines, with a link to show the rest."
+	},
+	"reorder": {
+		"description": "Drag-and-drop and keyboard reordering of a CDK drop list (`luReorder`, `lu-reorder-handle`)."
 	},
 	"resource-card": {
-		"zeroheightPagePath": "44a682"
+		"zeroheightPagePath": "44a682",
+		"description": "Card that represents a resource, with actions, draggable in a list; deprecated from 22.2 in favor of `card`."
 	},
 	"richtextinput": {
 		"zeroheightPagePath": "92f33b",
 		"ngPackageOverride": "forms/rich-text-input",
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Rich text field with formatting plugins (headings, lists, links…)."
 	},
 	"scroll": {
 		"ngSelectors": [
 			"[luScroll]"
-		]
+		],
+		"description": "Directive that emits on scroll, top and bottom reached (`luScroll`)."
 	},
 	"scrollbox": {
-		"zeroheightPagePath": "866ad0"
+		"zeroheightPagePath": "866ad0",
+		"description": "Scrollable box, horizontal or vertical."
 	},
 	"section": {
 		"zeroheightPagePath": "799d1e"
@@ -471,19 +576,23 @@
 		"ngPackageOverride": "empty-state",
 		"ngSelectors": [
 			"lu-empty-state-section"
-		]
+		],
+		"description": "Empty state of a section in a page."
 	},
 	"segmented-control-tabs": {
 		"ngSelectors": [
 			"lu-segmented-control-tabs",
 			"lu-segmented-control-tabs-panel"
-		]
+		],
+		"description": "Segmented control that switches between tab panels."
 	},
 	"segmentedcontrol": {
-		"zeroheightPagePath": "88f854"
+		"zeroheightPagePath": "88f854",
+		"description": "Segmented control to switch a view or filter a list."
 	},
 	"select": {
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Deprecated select (`lu-select`); use `simple-select` or `multi-select`."
 	},
 	"select-templating": {
 		"ngPackageOverride": "core-select",
@@ -494,47 +603,61 @@
 			"[luSelectPanelHeader]",
 			"lu-simple-select[totalCount]",
 			"lu-simple-select[noClue]"
-		]
+		],
+		"description": "Directives shared by `simple-select` and `multi-select`: option template, groups, disabled options, total count."
 	},
 	"side-navigation": {
 		"zeroheightPagePath": "160093",
 		"scssComponent": ""
 	},
+	"sidepanel": {
+		"description": "Deprecated `LuSidepanel` service; use `LuModal` (`modal`) with `{ mode: 'sidepanel' }`."
+	},
 	"simple-select": {
-		"zeroheightPagePath": "587833"
+		"zeroheightPagePath": "587833",
+		"description": "Select with one value, searchable and paged, fed by options or an API directive."
 	},
 	"skeleton": {
-		"zeroheightPagePath": "4819e2"
+		"zeroheightPagePath": "4819e2",
+		"description": "Placeholders that mimic the page while it loads."
 	},
 	"skiplinks": {
 		"zeroheightPagePath": "48aefc",
-		"ngPackageOverride": "a11y"
+		"ngPackageOverride": "a11y",
+		"description": "Skip links to jump to the main sections of the page from the keyboard."
 	},
 	"software-icon": {
-		"zeroheightPagePath": "37e39b"
+		"zeroheightPagePath": "37e39b",
+		"description": "Icon of a Lucca product."
 	},
 	"sortable-list": {
-		"zeroheightPagePath": "883e34"
+		"zeroheightPagePath": "883e34",
+		"description": "List whose items can be reordered by drag and drop."
 	},
 	"statusbadge": {
-		"zeroheightPagePath": "425d98"
+		"zeroheightPagePath": "425d98",
+		"description": "Badge showing the status of an item."
 	},
 	"switchfield": {
 		"zeroheightPagePath": "39c7b7",
 		"ngPackageOverride": "forms",
 		"ngSelectors": [
 			"lu-switch-input"
-		]
+		],
+		"description": "On/off switch field (`lu-switch-input`)."
 	},
 	"tableofcontent": {
-		"zeroheightPagePath": "05ca4d"
+		"zeroheightPagePath": "05ca4d",
+		"description": "Table of contents with anchors to the sections of the page."
 	},
 	"tags": {
 		"zeroheightPagePath": "6036ad",
-		"ngPackageOverride": "tag"
+		"ngPackageOverride": "tag",
+		"description": "Tag that classifies an item, in several colors."
 	},
 	"text-flow": {
-		"zeroheightPagePath": "51e878"
+		"zeroheightPagePath": "51e878",
+		"description": "Spacing between headings, paragraphs and lists in long text."
 	},
 	"textareafield": {
 		"zeroheightPagePath": "60990a",
@@ -542,14 +665,16 @@
 		"ngSelectors": [
 			"lu-textarea-input"
 		],
-		"scssComponent": ""
+		"scssComponent": "",
+		"description": "Multi-line text field (`lu-textarea-input`)."
 	},
 	"textfield": {
 		"zeroheightPagePath": "459eda",
 		"ngPackageOverride": "forms",
 		"ngSelectors": [
 			"lu-text-input"
-		]
+		],
+		"description": "Single-line text field (`lu-text-input`), with prefix, suffix and counter."
 	},
 	"tile": {
 		"zeroheightPagePath": "56d611",
@@ -557,50 +682,64 @@
 		"ngSelectors": [
 			"lu-user-tile"
 		],
-		"scssComponent": "userTile"
+		"scssComponent": "userTile",
+		"description": "User tile: picture, name and role (`lu-user-tile`)."
 	},
 	"time": {
-		"scssComponent": "timepicker"
+		"scssComponent": "timepicker",
+		"description": "Time package: time, time range and duration fields."
 	},
 	"time-picker": {
 		"zeroheightPagePath": "2473a1",
 		"ngPackageOverride": "time",
 		"ngSelectors": [
 			"lu-time-picker"
-		]
+		],
+		"description": "Time field in hours and minutes (`lu-time-picker`)."
 	},
 	"time-range-picker": {
 		"zeroheightPagePath": "8547fa",
 		"ngPackageOverride": "time",
 		"ngSelectors": [
 			"lu-time-range-picker"
-		]
+		],
+		"description": "Time range field (`lu-time-range-picker`)."
 	},
 	"timelines": {
 		"zeroheightPagePath": "288e66",
-		"scssComponent": "timeline"
+		"scssComponent": "timeline",
+		"description": "Vertical timeline of steps (HTML/CSS only)."
 	},
 	"title-and-text": {
 		"zeroheightPagePath": "021fef",
-		"ngPackageOverride": "title"
+		"ngPackageOverride": "title",
+		"description": "Heading and text styles, and spacing between them (HTML/CSS only)."
 	},
 	"toasts": {
 		"zeroheightPagePath": "12eaab",
-		"ngPackageOverride": "toast"
+		"ngPackageOverride": "toast",
+		"description": "Temporary notification after an action."
 	},
 	"tooltip": {
-		"zeroheightPagePath": "9285d2"
+		"zeroheightPagePath": "9285d2",
+		"description": "Tooltip on hover or focus (`luTooltip`)."
+	},
+	"treeselect": {
+		"description": "`simple-select` or `multi-select` over a tree of options."
 	},
 	"user-select": {
 		"ngPackageOverride": "user",
 		"ngSelectors": [
 			"lu-user-select"
-		]
+		],
+		"description": "Deprecated user select; use `simple-select` or `multi-select` with `core-select-user`."
 	},
 	"userpopover": {
-		"zeroheightPagePath": "85b183"
+		"zeroheightPagePath": "85b183",
+		"description": "Popover with a user's details, on hover of their name (`luUserPopover`)."
 	},
 	"verticalnavigation": {
-		"zeroheightPagePath": "205934"
+		"zeroheightPagePath": "205934",
+		"description": "Vertical navigation menu with groups of links."
 	}
 }

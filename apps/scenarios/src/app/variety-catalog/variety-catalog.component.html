@@ -1,0 +1,92 @@
+<lu-main-layout>
+	<ng-container mainLayoutHeader>
+		<lu-page-header
+			container
+			label="Catalogue des variétés"
+			description="Variétés cultivées au jardin partagé, avec leur stock de graines."
+		/>
+	</ng-container>
+
+	<lu-main-layout-block>
+		<lu-container>
+			<!-- Prisme: the filters apply as soon as they change, the results count ends the filter bar.
+			The filter bar has no margin of its own: a Lucca Front spacing utility sets it apart from the table. -->
+			<lu-filter-bar class="pr-u-marginBlockEnd200" [resultsCount]="resultsCount()">
+				<!-- Prisme: an important filter is a view, in a segmented control, rather than a filter pill -->
+				<lu-segmented-control *luFilterPillAddonBefore ariaLabel="Type de variété" [ngModel]="kindView()" (ngModelChange)="setKind($event)">
+					<lu-segmented-control-filter label="Toutes" value="all" />
+					<lu-segmented-control-filter label="Fruits" value="fruit" />
+					<lu-segmented-control-filter label="Légumes" value="vegetable" />
+				</lu-segmented-control>
+				<lu-filter-pill label="Saison de semis" name="sowingSeasons">
+					<lu-multi-select
+						[options]="seasonOptions"
+						[ngModel]="selectedSeasons()"
+						(ngModelChange)="setSowingSeasons($event)"
+						[filterPillLabelPluralFn]="seasonsPluralFn"
+					/>
+				</lu-filter-pill>
+				<lu-filter-pill label="Référent" name="referent">
+					<lu-simple-select appGardeners [ngModel]="referent()" (ngModelChange)="setReferent($event)" />
+				</lu-filter-pill>
+				<!-- Prisme: the search field ends the filters -->
+				<lu-form-field label="Rechercher une variété" hiddenLabel>
+					<lu-text-input [ngModel]="searchDraft()" (ngModelChange)="search($event)" placeholder="Rechercher" hasSearchIcon hasClearer />
+				</lu-form-field>
+			</lu-filter-bar>
+
+			@if (!loading() && count() === 0) {
+				<!-- Prisme: a search without result offers to reset the filters -->
+				<lu-empty-state-section
+					hx="2"
+					illustration="magnifyingGlass"
+					heading="Aucune variété ne correspond à vos filtres"
+					description="Modifiez ou réinitialisez les filtres pour retrouver des variétés."
+				>
+					<button type="button" luButton="outlined" (click)="resetFilters()">Réinitialiser les filtres</button>
+				</lu-empty-state-section>
+			} @else {
+				<lu-data-table>
+					<thead luDataTableHead>
+						<tr luDataTableRow>
+							<th luDataTableCell [sort]="nameSort()" (sortChange)="sortByName($event)">Variété</th>
+							<th luDataTableCell>Type</th>
+							<th luDataTableCell>Saison de semis</th>
+							<th luDataTableCell>Référent</th>
+							<th luDataTableCell align="end">Stock de graines (g)</th>
+						</tr>
+					</thead>
+					@if (loading()) {
+						<!-- Prisme: once the table is shown, only its rows turn into a skeleton while the next ones load -->
+						<lu-skeleton-data-table dataTableBodyOnly [cols]="5" [colsAlign]="skeletonColsAlign" />
+					} @else {
+						<tbody luDataTableBody>
+							@for (variety of varieties(); track variety.id) {
+								<tr luDataTableRow>
+									<td luDataTableCell>{{ variety.name }}</td>
+									<td luDataTableCell>{{ variety.kind === "fruit" ? "Fruit" : "Légume" }}</td>
+									<td luDataTableCell>{{ seasonNames(variety.sowingSeasons) }}</td>
+									<td luDataTableCell>{{ variety.referent | luUserDisplay }}</td>
+									<td luDataTableCell align="end">{{ variety.seedStock | number }}</td>
+								</tr>
+							}
+						</tbody>
+					}
+					<!-- LF has no skeleton of the pagination: it waits for the first count -->
+					@if (count(); as itemsCount) {
+						<lu-pagination
+							dataTablePagination
+							[from]="from()"
+							[to]="to()"
+							[itemsCount]="itemsCount"
+							[isFirstPage]="page() === 1"
+							[isLastPage]="to() >= itemsCount"
+							(previousPage)="goToPage(page() - 1)"
+							(nextPage)="goToPage(page() + 1)"
+						/>
+					}
+				</lu-data-table>
+			}
+		</lu-container>
+	</lu-main-layout-block>
+</lu-main-layout>

@@ -1,5 +1,7 @@
 # form
 
+> Form wrapper (`form[luForm]`): width, presentation mode, focus on the first invalid field.
+
 ## Import
 
 ```typescript

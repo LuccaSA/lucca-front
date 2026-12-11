@@ -1,7 +1,7 @@
 #!/bin/sh
 #
-# Regenerates the lucca-front LLM docs (.github/skills/_lucca-front/llms) when their sources are staged, or when a tag was cut since its last
-# generation (its changelogs stop at the last tag), then stages the result in the commit being made.
+# Regenerates the lucca-front LLM docs (.github/skills/_lucca-front/llms) when their sources are staged, then stages the result in the
+# commit being made. A new tag does not trigger it: the docs stop at the tag pinned in versions.json, which only a release PR moves.
 # The code is read from the index (`git write-tree`), so changes left unstaged stay out of the skill
 # as they stay out of the commit.
 #
@@ -26,7 +26,7 @@ if git diff --cached --name-only | grep -Eq '^(packages/ng/schematics/collection
 	git add docs/schematics.md
 fi
 
-sources_staged || new_tag || exit 0
+sources_staged || exit 0
 
 echo "Documentation LLM lucca-front à régénérer…"
 npm run --silent skills:generate -- --offline --ref "$(git write-tree)"

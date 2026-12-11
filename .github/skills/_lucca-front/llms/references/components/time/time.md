@@ -13,6 +13,8 @@
 - Changelog
   - 22.0.0
 
+> Time package: time, time range and duration fields.
+
 ## Import
 
 ```typescript
@@ -22,7 +24,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 ## Basic Usage
 
 ```html
-<lu-form-field [label]="labelID" [rolePresentationLabel]="true"> <lu-time-picker label="Label" required step="PT1M" max="23:59:59" [(ngModel)]="example" (timeChange)="onTimeChange($event)" /> <ng-template #labelID> <span aria-hidden="true">Label</span> </ng-template>
+<lu-form-field [label]="labelID"> <lu-time-picker label="Label" required step="PT1M" max="23:59:59" [(ngModel)]="example" (timeChange)="onTimeChange($event)" /> <ng-template #labelID> <span aria-hidden="true">Label</span> </ng-template>
 </lu-form-field> <pr-story-model-display>{{ example }}</pr-story-model-display>
 ```
 
@@ -39,7 +41,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ (appliquée à `lu-form-field` et à `lu-time-range-picker`). |
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `max` | `max` | ``${string}P${string}`` | `'PT99H'` | — | — | — |
+| `max` | `max` | `ISO8601Duration, ISO8601Duration \| undefined` | `'PT99H'` | — | — | — |
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les boutons d’incrémentation. |
 | `label` | `label` | `string` | — | — | — | Modifie le label de l’input. |
 | `hideZeroValue` | `hideZeroValue` | `boolean` | `false` | — | `luBooleanAttribute` | Masque le contenu du champ lorsque sa valeur est nulle. |
@@ -68,7 +70,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 | `step` | `step` | `ISO8601Duration \| null` | `null` | — | — | — |
 | `size` | `size` | `'S' \| 'M'` | — | — | — | Modifie la taille du champ (appliquée à `lu-form-field` et à `lu-time-range-picker`). |
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `max` | `max` | ``${string}:${string}:${string}`` | `MAX_TIME` | — | — | — |
+| `max` | `max` | `ISO8601Time, ISO8601Time \| undefined` | `MAX_TIME` | — | — | — |
 | `displayArrows` | `displayArrows` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les boutons d’incrémentation. |
 | `forceMeridiemDisplay` | `forceMeridiemDisplay` | `unknown` | `null` | — | `luNullableBooleanAttribute` | — |
 | `label` | `label` | `string` | — | — | — | Modifie le label de l’input. |

@@ -22,7 +22,7 @@
 			(nextPicker)="timePickerEnd.focusPart('hours')"
 			(nonDigitKeyPressed)="keyPressed.set(true)"
 		/>
-		<label role="presentation" [attr.for]="timePickerEnd?.firstTimePickerInputId" class="timePicker-arrow">
+		<label [attr.for]="timePickerEnd?.firstTimePickerInputId" class="timePicker-arrow">
 			<lu-icon class="timePicker-arrow-icon" icon="arrowRight" />
 		</label>
 		<lu-time-picker
