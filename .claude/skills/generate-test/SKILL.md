@@ -107,7 +107,7 @@ Notes composant :
 - Après une mutation : `fixture.detectChanges()`. Pour l'asynchrone : `await fixture.whenStable()`, `await vi.waitFor(() => …)`, ou `fakeAsync` + `tick()` quand il faut contrôler le temps (timers, debounce). Modèle `fakeAsync` : `packages/ng/date2/date-input/date-input.component.spec.ts`.
 - Formulaires : monter la cible avec un `FormControl` dans le host (`ReactiveFormsModule`) et asserter `formControl.value` / `formControl.errors` (voir `form-field.component.spec.ts`, `date-input.component.spec.ts`).
 - Pour des scénarios orientés interaction/accessibilité, `@testing-library/angular` (`render`, `screen`), `@testing-library/user-event` (`userEvent`) et `jest-axe` (`axe`) sont disponibles (voir `packages/ng/api/api.spec.ts`).
-- **Directive** : même principe, un host applique la directive et on vérifie son effet sur le DOM ou le host (`packages/ng/core/portal/portal.directive.spec.ts`).
+- **Directive** : même principe, un host applique la directive et on vérifie son effet sur le DOM ou le host (`packages/prisme/core/portal/portal.directive.spec.ts`).
 
 ---
 

@@ -26,7 +26,7 @@ import { InputFramedComponent } from '@lucca-front/ng/form-field';
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `framedPortal` | `framedPortal` | `PortalContent \| null` | `null` | — | — | — |
 | `center` | `center` | `boolean` | `false` | — | `luBooleanAttribute` | Aligne le champ et son illustration verticalement lorsque le label est trop court. |
-| `size` | `size` | `InputFramedSize \| null` | `null` | — | — | — |
+| `size` | `size` | `InputFramedSize \| null` | `null` | — | — | Modifie la taille du composant. |
 
 ### Injection tokens
 

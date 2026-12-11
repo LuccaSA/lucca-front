@@ -1,0 +1,10 @@
+@layer components {
+	:host {
+		display: block;
+		background-color: var(--palettes-neutral-0);
+		border-block-end: 1px solid var(--commons-border-200);
+		padding-block: 0 var(--pr-t-spacings-50);
+		padding-inline: var(--pr-t-spacings-50);
+		margin-inline: calc(-1 * var(--pr-t-spacings-50));
+	}
+}

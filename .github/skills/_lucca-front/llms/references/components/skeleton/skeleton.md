@@ -12,7 +12,9 @@
   - SkeletonHeaderComponent (component)
   - SkeletonHighlightDataComponent (component)
   - SkeletonIndexTableComponent (component)
+  - SkeletonShapeComponent (component)
   - SkeletonTableComponent (component)
+  - SkeletonTextComponent (component)
   - SkeletonUserPopoverComponent (component)
 - Related files
 - Changelog
@@ -24,7 +26,7 @@
 ## Import
 
 ```typescript
-import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableComponent, SkeletonFancyBoxComponent, SkeletonFieldComponent, SkeletonHeaderComponent, SkeletonHighlightDataComponent, SkeletonIndexTableComponent, SkeletonTableComponent, SkeletonUserPopoverComponent } from '@lucca-front/ng/skeleton';
+import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableComponent, SkeletonFancyBoxComponent, SkeletonFieldComponent, SkeletonHeaderComponent, SkeletonHighlightDataComponent, SkeletonIndexTableComponent, SkeletonShapeComponent, SkeletonTableComponent, SkeletonTextComponent, SkeletonUserPopoverComponent } from '@lucca-front/ng/skeleton';
 ```
 
 ## API Reference
@@ -37,7 +39,7 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dark` | `dark` | `boolean` | `false` | — | `booleanAttribute` | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `size` | `size` | `'XS' \| 'S' \| 'M'` | — | — | — | — |
 
 ### SkeletonCardComponent (component)
@@ -48,7 +50,7 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `descriptionLines` | `descriptionLines` | `number` | `1` | — | `numberAttribute` | — |
+| `descriptionLines` | `descriptionLines` | `number` | `1` | — | `luNumberAttribute` | — |
 
 ### SkeletonDataTableComponent (component)
 
@@ -58,10 +60,10 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dataTableBodyOnly` | `dataTableBodyOnly` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `cols` | `cols` | `number` | `5` | — | `numberAttribute` | — |
+| `dataTableBodyOnly` | `dataTableBodyOnly` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `cols` | `cols` | `number` | `5` | — | `luNumberAttribute` | — |
 | `colsAlign` | `colsAlign` | `Record<number, SkeletonColsAlign>` | — | — | — | — |
-| `rows` | `rows` | `number` | `8` | — | `numberAttribute` | — |
+| `rows` | `rows` | `number` | `8` | — | `luNumberAttribute` | — |
 
 ### SkeletonFancyBoxComponent (component)
 
@@ -75,10 +77,10 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dark` | `dark` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `hiddenLabel` | `hiddenLabel` | `boolean` | `false` | — | `booleanAttribute` | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `hiddenLabel` | `hiddenLabel` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `size` | `size` | `'XS' \| 'S' \| 'M'` | — | — | — | — |
-| `rows` | `rows` | `number` | `1` | — | `numberAttribute` | — |
+| `rows` | `rows` | `number` | `1` | — | `luNumberAttribute` | — |
 
 ### SkeletonHeaderComponent (component)
 
@@ -88,7 +90,7 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dark` | `dark` | `boolean` | `false` | — | `booleanAttribute` | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 ### SkeletonHighlightDataComponent (component)
 
@@ -98,7 +100,7 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dark` | `dark` | `boolean` | `false` | — | `booleanAttribute` | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 ### SkeletonIndexTableComponent (component)
 
@@ -108,10 +110,22 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `tableBodyOnly` | `tableBodyOnly` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `cols` | `cols` | `number` | `5` | — | `numberAttribute` | — |
+| `tableBodyOnly` | `tableBodyOnly` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `cols` | `cols` | `number` | `5` | — | `luNumberAttribute` | — |
 | `colsAlign` | `colsAlign` | `Record<number, SkeletonColsAlign>` | — | — | — | — |
-| `rows` | `rows` | `number` | `8` | — | `numberAttribute` | — |
+| `rows` | `rows` | `number` | `8` | — | `luNumberAttribute` | — |
+
+### SkeletonShapeComponent (component)
+
+**Selectors:** `lu-skeleton-shape`, `pr-skeleton-shape`
+
+#### Inputs
+
+| Property | Binding name | Type | Default | Required | Transform | Description |
+|----------|-------------|------|---------|----------|-----------|-------------|
+| `shape` | `shape` | `'square' \| 'circle'` | `'square'` | — | — | — |
+| `size` | `size` | `'XS' \| 'S' \| 'M' \| 'L' \| 'XL' \| 'XXL'` | `'M'` | — | — | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 ### SkeletonTableComponent (component)
 
@@ -121,10 +135,24 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `tableBodyOnly` | `tableBodyOnly` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `cols` | `cols` | `number` | `5` | — | `numberAttribute` | — |
+| `tableBodyOnly` | `tableBodyOnly` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `cols` | `cols` | `number` | `5` | — | `luNumberAttribute` | — |
 | `colsAlign` | `colsAlign` | `Record<number, SkeletonColsAlign>` | — | — | — | — |
-| `rows` | `rows` | `number` | `8` | — | `numberAttribute` | — |
+| `rows` | `rows` | `number` | `8` | — | `luNumberAttribute` | — |
+
+### SkeletonTextComponent (component)
+
+**Selectors:** `lu-skeleton-text`, `pr-skeleton-text`
+
+#### Inputs
+
+| Property | Binding name | Type | Default | Required | Transform | Description |
+|----------|-------------|------|---------|----------|-----------|-------------|
+| `lines` | `lines` | `number` | `1` | — | `luNumberAttribute` | — |
+| `textStyle` | `textStyle` | `'bodyXS' \| 'bodyS' \| 'bodyM' \| 'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'` | `'bodyM'` | — | — | — |
+| `width` | `width` | `'random' \| (string & {})` | — | — | — | — |
+| `align` | `align` | `'start' \| 'center' \| 'end'` | `'start'` | — | — | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 ### SkeletonUserPopoverComponent (component)
 

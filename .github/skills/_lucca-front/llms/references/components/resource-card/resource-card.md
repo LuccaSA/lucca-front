@@ -27,6 +27,8 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 
 **Selector:** `button[luResourceCardAction]`
 
+> ⚠️ **Déprécié** : since 22.2.0; use CardActionDirective on a `button`: `<button type="button" luCardAction>`. To disable it, set the native `disabled` attribute.
+
 #### Inputs
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
@@ -36,6 +38,8 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 ### ResourceCardLinkComponent (component)
 
 **Selector:** `a[luResourceCardAction]`
+
+> ⚠️ **Déprécié** : since 22.2.0; use CardActionDirective on an `a`: `<a href="…" luCardAction>`. To disable it, remove its `href` instead of setting `disabled`.
 
 #### Inputs
 
@@ -47,18 +51,22 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 
 **Selector:** `lu-resource-card`
 
+> ⚠️ **Déprécié** : since 22.2.0; use CardComponent. Drag and drop (`draggable`) has no equivalent yet: it will come to Card with the Reorder component.
+
 #### Inputs
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `draggable` | `draggable` | `boolean` | `false` | — | `luBooleanAttribute` | Rend la carte déplaçable. |
 | `grid` | `grid` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `headingLevel` | `headingLevel` | `'1' \| '2' \| '3' \| '4' \| '5' \| '6'` | `'3'` | — | — | Niveau sémantique du titre de la carte. |
+| `headingLevel` | `headingLevel` | `number` | `3` | — | `luNumberAttribute` | Niveau sémantique du titre de la carte. |
 | `size` | `size` | `ResourceCardSize \| null` | `null` | — | — | Modifie la taille de la carte. |
 
 ### ResourceCardWrapperComponent (component)
 
 **Selector:** `lu-resource-card-wrapper`
+
+> ⚠️ **Déprécié** : since 22.2.0; use CardWrapperComponent. Drag and drop (`draggable`) has no equivalent yet: it will come to Card with the Reorder component.
 
 #### Inputs
 

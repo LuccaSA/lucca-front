@@ -4,6 +4,8 @@
 @use '@lucca-front/scss/src/components/bubbleIllustration/exports' as bubbleIllustration;
 @use '@lucca-front/scss/src/components/bubbleIcon/exports' as bubbleIcon;
 
+// stylelint-disable selector-disallowed-list -- Selectors are all deprecated.
+
 @mixin gridWrapper {
 	--components-resourceCardWrapper-display: grid;
 }

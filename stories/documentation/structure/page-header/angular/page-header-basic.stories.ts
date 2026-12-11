@@ -38,6 +38,10 @@ const meta = {
 			description: '[v21.2] Applique un comportement sticky au Page Header quand celui ci n’est pas géré par le Main Layout',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
+		divider: {
+			description: '[v22.2] Affiche un divider sous le contenu du Page Header. À ne pas combiner avec une navigation horizontale, qui a déjà sa bordure.',
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
+		},
 		breadcrumbs: {
 			description: 'Exemple avec fil d’Ariane.',
 			table: { category: 'story' },
@@ -191,6 +195,7 @@ export const Basic = {
 		backAction: false,
 		container: false,
 		sticky: false,
+		divider: false,
 		trailingWithImpersonation: false,
 		trailing: '',
 		leading: '',

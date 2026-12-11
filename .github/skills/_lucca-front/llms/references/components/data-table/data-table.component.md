@@ -58,7 +58,7 @@ Dans un tableau, privilégiez l'attribut `external` sur vos liens. L'icône asso
 ```js
 import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { DATA_TABLE_ALIGN, DATA_TABLE_SORT, DATA_TABLE_VERTICAL_ALIGN, DataTableBodyComponent, DataTableComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent, luDataTableTranslations } from '@lucca-front/ng/data-table';
+import { DATA_TABLE_ALIGN, DATA_TABLE_SORT, DATA_TABLE_VERTICAL_ALIGN, DataTableBodyComponent, DataTableBodyGroupDirective, DataTableComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent, luDataTableTranslations } from '@lucca-front/ng/data-table';
 import { EmptyStateSectionComponent } from '@lucca-front/ng/empty-state';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TextInputComponent } from '@lucca-front/ng/forms';
@@ -93,9 +93,10 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 Le drag and drop est porté par Angular CDK [drag-drop](https://angular.dev/guide/drag-drop).
 
 ```js
-import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { CdkDrag, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import { ChangeDetectionStrategy, Component, input, LOCALE_ID } from '@angular/core';
 import { DataTableBodyComponent, DataTableComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
+import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucca-front/ng/reorder';
 ```
 
 ```html
@@ -106,9 +107,9 @@ import { DataTableBodyComponent, DataTableComponent, DataTableFootComponent, Dat
 			<th luDataTableCell>Cell</th>
 		</tr>
 	</thead>
-	<tbody luDataTableBody cdkDropList (cdkDropListDropped)="onDrop($event)">
+	<tbody luDataTableBody cdkDropList luReorder (luReorder)="onReorder($event)">
 		@for (item of listItem; track $index) {
-			<tr luDataTableRow selectedLabel="selectable" draggable cdkDrag>
+			<tr luDataTableRow selectedLabel="selectable" draggable cdkDrag [luReorderItemLabel]="item.header">
 				<th luDataTableCell>{{ item.header }}</th>
 				<td luDataTableCell>{{ item.cell }}</td>
 			</tr>

@@ -29,7 +29,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple>
 							<lu-listbox-option checked><div class="listboxOption-content-value">Carrot</div></lu-listbox-option>
 							<lu-listbox-option><div class="listboxOption-content-value">Potato</div></lu-listbox-option>
@@ -64,7 +64,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple>
 							<lu-listbox-option checked><div class="listboxOption-content-value">Carrot</div></lu-listbox-option>
 							<lu-listbox-option><div class="listboxOption-content-value">Potato</div></lu-listbox-option>
@@ -99,7 +99,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple>
 							<lu-listbox-option><div class="listboxOption-content-value">Carrot</div></lu-listbox-option>
 							<lu-listbox-option disabled><div class="listboxOption-content-value">Potato</div></lu-listbox-option>
@@ -135,7 +135,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple" style="max-block-size: 6rem">
+					<lu-select-panel-layout style="max-block-size: 6rem">
 						<lu-listbox multiple>
 							<lu-listbox-option checked><div class="listboxOption-content-value">Carrot</div></lu-listbox-option>
 							<lu-listbox-option><div class="listboxOption-content-value">Potato</div></lu-listbox-option>
@@ -186,7 +186,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple>
 							<lu-listbox-option group>
 								Root vegetables
@@ -221,7 +221,7 @@
 			<td></td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple>
 							<lu-listbox-option group>
 								Root vegetables
@@ -286,7 +286,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple tree>
 							<lu-listbox-option checked><div class="listboxOption-content-value">Carrot</div></lu-listbox-option>
 							<lu-listbox-option><div class="listboxOption-content-value">Potato</div></lu-listbox-option>
@@ -307,6 +307,144 @@
 								<div class="listboxOption-content-value">
 									Extra-fine green beans imported directly from a small family-run organic farm nestled in the Breton countryside
 								</div>
+							</lu-listbox-option>
+						</lu-listbox>
+					</lu-select-panel-layout>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Collapsable options</td>
+			<td>
+				<div class="selectPanel">
+					<lu-select-panel-layout>
+						<lu-listbox tree collapsable>
+							<lu-listbox-option><div class="listboxOption-content-value">Lucca Software Iberia</div></lu-listbox-option>
+							<lu-listbox-option collapsable>
+								<div class="listboxOption-content-value">Lucca SAS</div>
+								<ng-container treeitem>
+									<lu-listbox-option><div class="listboxOption-content-value">Lucca Brest</div></lu-listbox-option>
+									<lu-listbox-option collapsable>
+										<div class="listboxOption-content-value">Lucca Nantes</div>
+										<ng-container treeitem>
+											<lu-listbox-option><div class="listboxOption-content-value">Lucca Nantes Sud</div></lu-listbox-option>
+										</ng-container>
+									</lu-listbox-option>
+									<lu-listbox-option>
+										<div class="listboxOption-content-value">
+											Lucca Saint-Herblain, établissement secondaire rattaché au siège social de Nantes
+										</div>
+									</lu-listbox-option>
+								</ng-container>
+							</lu-listbox-option>
+							<lu-listbox-option collapsable checked>
+								<div class="listboxOption-content-value">Lucca Software GMBH</div>
+								<ng-container treeitem>
+									<lu-listbox-option><div class="listboxOption-content-value">Lucca Berlin</div></lu-listbox-option>
+									<lu-listbox-option><div class="listboxOption-content-value">Lucca Munich</div></lu-listbox-option>
+								</ng-container>
+							</lu-listbox-option>
+						</lu-listbox>
+					</lu-select-panel-layout>
+				</div>
+			</td>
+			<td>
+				<div class="selectPanel">
+					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+						<lu-listbox multiple tree collapsable>
+							<lu-listbox-option><div class="listboxOption-content-value">Lucca Software Iberia</div></lu-listbox-option>
+							<lu-listbox-option collapsable>
+								<div class="listboxOption-content-value">Lucca SAS</div>
+								<ng-container treeitem>
+									<lu-listbox-option checked><div class="listboxOption-content-value">Lucca Brest</div></lu-listbox-option>
+									<lu-listbox-option collapsable>
+										<div class="listboxOption-content-value">Lucca Nantes</div>
+										<ng-container treeitem>
+											<lu-listbox-option><div class="listboxOption-content-value">Lucca Nantes Sud</div></lu-listbox-option>
+										</ng-container>
+									</lu-listbox-option>
+									<lu-listbox-option>
+										<div class="listboxOption-content-value">
+											Lucca Saint-Herblain, établissement secondaire rattaché au siège social de Nantes
+										</div>
+									</lu-listbox-option>
+								</ng-container>
+							</lu-listbox-option>
+							<lu-listbox-option collapsable checked>
+								<div class="listboxOption-content-value">Lucca Software GMBH</div>
+								<ng-container treeitem>
+									<lu-listbox-option checked><div class="listboxOption-content-value">Lucca Berlin</div></lu-listbox-option>
+									<lu-listbox-option checked><div class="listboxOption-content-value">Lucca Munich</div></lu-listbox-option>
+								</ng-container>
+							</lu-listbox-option>
+						</lu-listbox>
+					</lu-select-panel-layout>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Collapsable options expanded</td>
+			<td>
+				<div class="selectPanel">
+					<lu-select-panel-layout>
+						<lu-listbox tree collapsable>
+							<lu-listbox-option><div class="listboxOption-content-value">Lucca Software Iberia</div></lu-listbox-option>
+							<lu-listbox-option collapsable [expanded]="true">
+								<div class="listboxOption-content-value">Lucca SAS</div>
+								<ng-container treeitem>
+									<lu-listbox-option><div class="listboxOption-content-value">Lucca Brest</div></lu-listbox-option>
+									<lu-listbox-option collapsable [expanded]="true">
+										<div class="listboxOption-content-value">Lucca Nantes</div>
+										<ng-container treeitem>
+											<lu-listbox-option><div class="listboxOption-content-value">Lucca Nantes Sud</div></lu-listbox-option>
+										</ng-container>
+									</lu-listbox-option>
+									<lu-listbox-option>
+										<div class="listboxOption-content-value">
+											Lucca Saint-Herblain, établissement secondaire rattaché au siège social de Nantes
+										</div>
+									</lu-listbox-option>
+								</ng-container>
+							</lu-listbox-option>
+							<lu-listbox-option collapsable checked [expanded]="true">
+								<div class="listboxOption-content-value">Lucca Software GMBH</div>
+								<ng-container treeitem>
+									<lu-listbox-option><div class="listboxOption-content-value">Lucca Berlin</div></lu-listbox-option>
+									<lu-listbox-option><div class="listboxOption-content-value">Lucca Munich</div></lu-listbox-option>
+								</ng-container>
+							</lu-listbox-option>
+						</lu-listbox>
+					</lu-select-panel-layout>
+				</div>
+			</td>
+			<td>
+				<div class="selectPanel">
+					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+						<lu-listbox multiple tree collapsable>
+							<lu-listbox-option><div class="listboxOption-content-value">Lucca Software Iberia</div></lu-listbox-option>
+							<lu-listbox-option collapsable [expanded]="true">
+								<div class="listboxOption-content-value">Lucca SAS</div>
+								<ng-container treeitem>
+									<lu-listbox-option checked><div class="listboxOption-content-value">Lucca Brest</div></lu-listbox-option>
+									<lu-listbox-option collapsable [expanded]="true">
+										<div class="listboxOption-content-value">Lucca Nantes</div>
+										<ng-container treeitem>
+											<lu-listbox-option><div class="listboxOption-content-value">Lucca Nantes Sud</div></lu-listbox-option>
+										</ng-container>
+									</lu-listbox-option>
+									<lu-listbox-option>
+										<div class="listboxOption-content-value">
+											Lucca Saint-Herblain, établissement secondaire rattaché au siège social de Nantes
+										</div>
+									</lu-listbox-option>
+								</ng-container>
+							</lu-listbox-option>
+							<lu-listbox-option collapsable checked [expanded]="true">
+								<div class="listboxOption-content-value">Lucca Software GMBH</div>
+								<ng-container treeitem>
+									<lu-listbox-option checked><div class="listboxOption-content-value">Lucca Berlin</div></lu-listbox-option>
+									<lu-listbox-option checked><div class="listboxOption-content-value">Lucca Munich</div></lu-listbox-option>
+								</ng-container>
 							</lu-listbox-option>
 						</lu-listbox>
 					</lu-select-panel-layout>
@@ -363,7 +501,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple>
 							<lu-listbox-option checked>
 								<div class="listboxOption-content-value">
@@ -419,7 +557,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox
 							multiple
 							state="empty"
@@ -440,7 +578,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple state="empty" statusMsg="We couldn't find any results that match your search." />
 					</lu-select-panel-layout>
 				</div>
@@ -457,7 +595,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple state="loading" />
 					</lu-select-panel-layout>
 				</div>
@@ -483,7 +621,7 @@
 			</td>
 			<td>
 				<div class="selectPanel">
-					<lu-select-panel-layout class="lu-option-picker-panel mod-multiple">
+					<lu-select-panel-layout>
 						<lu-listbox multiple state="loading">
 							<lu-listbox-option checked><div class="listboxOption-content-value">Carrot</div></lu-listbox-option>
 							<lu-listbox-option><div class="listboxOption-content-value">Potato</div></lu-listbox-option>

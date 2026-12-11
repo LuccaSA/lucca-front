@@ -56,7 +56,12 @@
 </ng-template>
 
 <ng-template #panelContent>
-	<lu-listbox [tree]="!!treeGenerator" [state]="listboxState()" [statusMsg]="listboxStatusMsg()">
+	<lu-listbox
+		[tree]="!!treeGenerator"
+		[collapsable]="!!treeGenerator?.collapsable"
+		[state]="listboxState()"
+		[statusMsg]="listboxStatusMsg()"
+	>
 		<!-- The header is projected inside the listbox because it can contain selectable elements
 		that are referenced by aria-activedescendant -->
 		<ng-container ngProjectAs="[listbox-header]">
@@ -68,15 +73,19 @@
 		</ng-container>
 		@if (groupTemplateLocation() === "group-header" && grouping(); as groupingConfig) {
 			@for (group of dataSourceOptions() | luOptionGroup: groupingConfig.selector; track group.key; let groupIndex = $index) {
-				<lu-listbox-option group [groupId]="selectId + '-group-label-' + groupIndex" [elementId]="selectId + '-group-' + group.key">
-					<ng-container *luPortal="groupingConfig.content; context: { $implicit: group }" />
-					<div optgroup class="listboxOptionWrapper">
-						<ng-template
-							[ngTemplateOutlet]="optionsList"
-							[ngTemplateOutletContext]="{ $implicit: group.options, groupIndex: groupIndex }"
-						/>
-					</div>
-				</lu-listbox-option>
+				@if (group.key === ungroupedOptions) {
+					<ng-template [ngTemplateOutlet]="optionsList" [ngTemplateOutletContext]="{ $implicit: group.options, groupIndex: groupIndex }" />
+				} @else {
+					<lu-listbox-option group [groupId]="selectId + '-group-label-' + groupIndex" [elementId]="selectId + '-group-' + group.key">
+						<ng-container *luPortal="groupingConfig.content; context: { $implicit: group }" />
+						<div optgroup class="listboxOptionWrapper">
+							<ng-template
+								[ngTemplateOutlet]="optionsList"
+								[ngTemplateOutletContext]="{ $implicit: group.options, groupIndex: groupIndex }"
+							/>
+						</div>
+					</lu-listbox-option>
+				}
 			}
 		}
 		@if (!grouping() || groupTemplateLocation() !== "group-header") {
@@ -91,6 +100,7 @@
 						[optionComparer]="optionComparer()"
 						[selectedOptions]="selectedOptions()"
 						[optionIndex]="index"
+						[collapsable]="!!treeGenerator.collapsable"
 						(toggleOne)="panelRef.emitValue($event)"
 						simpleMode
 					/>
@@ -107,7 +117,7 @@
 						[grouping]="grouping()"
 						[scrollIntoViewOptions]="{ block: 'nearest' }"
 						[isSelected]="option | luIsOptionSelected: optionComparer() : selected()"
-						[class.withAddOption]="shouldDisplayAddOption()"
+						[class.mod-withAddOption]="shouldDisplayAddOption()"
 						(selected)="panelRef.emitValue(option)"
 						(click)="panelRef.emitValue(option)"
 					/>

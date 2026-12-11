@@ -1,7 +1,8 @@
+@use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/function';
+
 @use 'exports' as *;
 
-// stylelint-disable-next-line selector-disallowed-list -- Deprecated: .lu-user-picture.
-.lu-user-picture,
 .avatar {
 	@layer components {
 		@include vars;
@@ -9,6 +10,12 @@
 	}
 
 	@layer mods {
+		@each $palette in function.flatMap(config.$palettesDecorativeOptional, config.$palettesDecorativeMandatory) {
+			.avatar-picture.palette-#{$palette} {
+				@include palette($palette);
+			}
+		}
+
 		&.mod-XS {
 			@include XS;
 		}

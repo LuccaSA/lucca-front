@@ -1,82 +1,121 @@
-<table class="demo-QAtable skeleton is-loading">
+<table class="demo-QAtable">
 	<tbody>
 		<tr>
 			<td></td>
 			<td style="inline-size: 50%">
-				<div class="demo-QAtable-list">Light</div>
+				<div class="demo-QAtable-list">HTML</div>
 			</td>
 			<td style="inline-size: 50%">
-				<div class="demo-QAtable-list">Dark</div>
+				<div class="demo-QAtable-list">Angular</div>
 			</td>
 		</tr>
 		<tr>
-			<td>Default</td>
+			<td>Body sizes</td>
 			<td>
-				<div class="demo-QAtable-list">
+				<div class="skeleton is-loading">
 					<span class="skeleton-item" style="--components-skeleton-text-width: 50%"></span>
 					<span class="skeleton-item pr-u-bodyS"></span>
 					<span class="skeleton-item pr-u-bodyXS"></span>
 				</div>
 			</td>
 			<td>
-				<div class="demo-QAtable-list">
-					<span class="skeleton-item mod-dark" style="--components-skeleton-text-width: 50%"></span>
-					<span class="skeleton-item mod-dark pr-u-bodyS"></span>
-					<span class="skeleton-item mod-dark pr-u-bodyXS"></span>
+				<div>
+					<lu-skeleton-text width="50%" />
+					<lu-skeleton-text textStyle="bodyS" />
+					<lu-skeleton-text textStyle="bodyXS" />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Several lines</td>
+			<td>
+				<div class="skeleton is-loading">
+					<span class="skeleton-item" style="--components-skeleton-text-width: 99%"></span>
+					<span class="skeleton-item" style="--components-skeleton-text-width: 99%"></span>
+					<span class="skeleton-item" style="--components-skeleton-text-width: 49.5%"></span>
+				</div>
+			</td>
+			<td>
+				<div>
+					<lu-skeleton-text lines="3" />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Random width</td>
+			<td>
+				<div class="skeleton is-loading">
+					<span class="skeleton-item" style="--components-skeleton-text-width: 49.5%"></span>
+				</div>
+			</td>
+			<td>
+				<div>
+					<lu-skeleton-text width="random" />
 				</div>
 			</td>
 		</tr>
 		<tr>
 			<td>Headings</td>
 			<td>
-				<div class="demo-QAtable-list">
-					<h1 class="skeleton-item" style="--components-skeleton-text-width: 50%"></h1>
-					<h2 class="skeleton-item"></h2>
-					<h3 class="skeleton-item"></h3>
-					<h4 class="skeleton-item"></h4>
-					<h5 class="skeleton-item"></h5>
-					<h6 class="skeleton-item"></h6>
+				<div class="skeleton is-loading">
+					<span class="skeleton-item pr-u-h1" style="--components-skeleton-text-width: 50%"></span>
+					<span class="skeleton-item pr-u-h2"></span>
+					<span class="skeleton-item pr-u-h3"></span>
+					<span class="skeleton-item pr-u-h4"></span>
+					<span class="skeleton-item pr-u-h5"></span>
+					<span class="skeleton-item pr-u-h6"></span>
 				</div>
 			</td>
 			<td>
-				<div class="demo-QAtable-list">
-					<h1 class="skeleton-item mod-dark" style="--components-skeleton-text-width: 50%"></h1>
-					<h2 class="skeleton-item mod-dark"></h2>
-					<h3 class="skeleton-item mod-dark"></h3>
-					<h4 class="skeleton-item mod-dark"></h4>
-					<h5 class="skeleton-item mod-dark"></h5>
-					<h6 class="skeleton-item mod-dark"></h6>
+				<div>
+					<lu-skeleton-text textStyle="h1" width="50%" />
+					<lu-skeleton-text textStyle="h2" />
+					<lu-skeleton-text textStyle="h3" />
+					<lu-skeleton-text textStyle="h4" />
+					<lu-skeleton-text textStyle="h5" />
+					<lu-skeleton-text textStyle="h6" />
 				</div>
 			</td>
 		</tr>
 		<tr>
-			<td>Headings utilities</td>
+			<td>Align</td>
 			<td>
-				<div class="demo-QAtable-list">
-					<span class="pr-u-h1 skeleton-item" style="--components-skeleton-text-width: 50%"></span>
-					<span class="pr-u-h2 skeleton-item"></span>
-					<span class="pr-u-h3 skeleton-item"></span>
-					<span class="pr-u-h4 skeleton-item"></span>
-					<span class="pr-u-h5 skeleton-item"></span>
-					<span class="pr-u-h6 skeleton-item"></span>
+				<div class="skeleton is-loading">
+					<span class="skeleton-item" style="--components-skeleton-text-width: 50%"></span>
+					<span class="skeleton-item mod-alignCenter" style="--components-skeleton-text-width: 50%"></span>
+					<span class="skeleton-item mod-alignRight" style="--components-skeleton-text-width: 50%"></span>
 				</div>
 			</td>
 			<td>
-				<div class="demo-QAtable-list">
-					<span class="pr-u-h1 skeleton-item mod-dark" style="--components-skeleton-text-width: 50%"></span>
-					<span class="pr-u-h2 skeleton-item mod-dark"></span>
-					<span class="pr-u-h3 skeleton-item mod-dark"></span>
-					<span class="pr-u-h4 skeleton-item mod-dark"></span>
-					<span class="pr-u-h5 skeleton-item mod-dark"></span>
-					<span class="pr-u-h6 skeleton-item mod-dark"></span>
+				<div>
+					<lu-skeleton-text width="50%" />
+					<lu-skeleton-text width="50%" align="center" />
+					<lu-skeleton-text width="50%" align="end" />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Lines dark</td>
+			<td>
+				<div class="skeleton is-loading mod-dark">
+					<span class="skeleton-item" style="--components-skeleton-text-width: 50%"></span>
+					<span class="skeleton-item pr-u-bodyS"></span>
+					<span class="skeleton-item pr-u-h2"></span>
+				</div>
+			</td>
+			<td>
+				<div>
+					<lu-skeleton-text width="50%" dark />
+					<lu-skeleton-text textStyle="bodyS" dark />
+					<lu-skeleton-text textStyle="h2" dark />
 				</div>
 			</td>
 		</tr>
 		<tr>
 			<td>Squares</td>
 			<td>
-				<div class="demo-QAtable-list">
-					<span class="skeleton-item mod-square mod-XS" style="--components-skeleton-text-width: 50%"></span>
+				<div class="demo-QAtable-list skeleton is-loading">
+					<span class="skeleton-item mod-square mod-XS"></span>
 					<span class="skeleton-item mod-square mod-S"></span>
 					<span class="skeleton-item mod-square"></span>
 					<span class="skeleton-item mod-square mod-L"></span>
@@ -86,19 +125,19 @@
 			</td>
 			<td>
 				<div class="demo-QAtable-list">
-					<span class="skeleton-item mod-square mod-dark mod-XS" style="--components-skeleton-text-width: 50%"></span>
-					<span class="skeleton-item mod-square mod-dark mod-S"></span>
-					<span class="skeleton-item mod-square mod-dark"></span>
-					<span class="skeleton-item mod-square mod-dark mod-L"></span>
-					<span class="skeleton-item mod-square mod-dark mod-XL"></span>
-					<span class="skeleton-item mod-square mod-dark mod-XXL"></span>
+					<lu-skeleton-shape shape="square" size="XS" />
+					<lu-skeleton-shape shape="square" size="S" />
+					<lu-skeleton-shape shape="square" />
+					<lu-skeleton-shape shape="square" size="L" />
+					<lu-skeleton-shape shape="square" size="XL" />
+					<lu-skeleton-shape shape="square" size="XXL" />
 				</div>
 			</td>
 		</tr>
 		<tr>
 			<td>Circles</td>
 			<td>
-				<div class="demo-QAtable-list">
+				<div class="demo-QAtable-list skeleton is-loading">
 					<span class="skeleton-item mod-circle mod-XS"></span>
 					<span class="skeleton-item mod-circle mod-S"></span>
 					<span class="skeleton-item mod-circle"></span>
@@ -109,12 +148,58 @@
 			</td>
 			<td>
 				<div class="demo-QAtable-list">
-					<span class="skeleton-item mod-circle mod-dark mod-XS"></span>
-					<span class="skeleton-item mod-circle mod-dark mod-S"></span>
-					<span class="skeleton-item mod-circle mod-dark"></span>
-					<span class="skeleton-item mod-circle mod-dark mod-L"></span>
-					<span class="skeleton-item mod-circle mod-dark mod-XL"></span>
-					<span class="skeleton-item mod-circle mod-dark mod-XXL"></span>
+					<lu-skeleton-shape shape="circle" size="XS" />
+					<lu-skeleton-shape shape="circle" size="S" />
+					<lu-skeleton-shape shape="circle" />
+					<lu-skeleton-shape shape="circle" size="L" />
+					<lu-skeleton-shape shape="circle" size="XL" />
+					<lu-skeleton-shape shape="circle" size="XXL" />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Squares dark</td>
+			<td>
+				<div class="demo-QAtable-list skeleton is-loading mod-dark">
+					<span class="skeleton-item mod-square mod-XS"></span>
+					<span class="skeleton-item mod-square mod-S"></span>
+					<span class="skeleton-item mod-square"></span>
+					<span class="skeleton-item mod-square mod-L"></span>
+					<span class="skeleton-item mod-square mod-XL"></span>
+					<span class="skeleton-item mod-square mod-XXL"></span>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-skeleton-shape shape="square" size="XS" dark />
+					<lu-skeleton-shape shape="square" size="S" dark />
+					<lu-skeleton-shape shape="square" dark />
+					<lu-skeleton-shape shape="square" size="L" dark />
+					<lu-skeleton-shape shape="square" size="XL" dark />
+					<lu-skeleton-shape shape="square" size="XXL" dark />
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Circles dark</td>
+			<td>
+				<div class="demo-QAtable-list skeleton is-loading mod-dark">
+					<span class="skeleton-item mod-circle mod-XS"></span>
+					<span class="skeleton-item mod-circle mod-S"></span>
+					<span class="skeleton-item mod-circle"></span>
+					<span class="skeleton-item mod-circle mod-L"></span>
+					<span class="skeleton-item mod-circle mod-XL"></span>
+					<span class="skeleton-item mod-circle mod-XXL"></span>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-skeleton-shape shape="circle" size="XS" dark />
+					<lu-skeleton-shape shape="circle" size="S" dark />
+					<lu-skeleton-shape shape="circle" dark />
+					<lu-skeleton-shape shape="circle" size="L" dark />
+					<lu-skeleton-shape shape="circle" size="XL" dark />
+					<lu-skeleton-shape shape="circle" size="XXL" dark />
 				</div>
 			</td>
 		</tr>

@@ -19,10 +19,11 @@ import {
 	luCoreSelectTranslations,
 } from '@lucca-front/ng/core-select';
 import { LuCoreSelectApiV3Directive, LuCoreSelectApiV4Directive } from '@lucca-front/ng/core-select/api';
-import { LuCoreSelectDepartmentsDirective } from '@lucca-front/ng/core-select/department';
-import { LuCoreSelectEstablishmentsDirective } from '@lucca-front/ng/core-select/establishment';
+import { LuCoreSelectDepartmentsDirective, provideCoreSelectCurrentDepartmentId } from '@lucca-front/ng/core-select/department';
+import { LuCoreSelectEstablishmentsDirective, provideCoreSelectCurrentEstablishmentId } from '@lucca-front/ng/core-select/establishment';
 import { LuCoreSelectJobQualificationsDirective } from '@lucca-front/ng/core-select/job-qualification';
-import { LuCoreSelectArchivedLegalUnitsComponent, LuCoreSelectLegalUnitsDirective } from '@lucca-front/ng/core-select/legal-units';
+import { LuCoreSelectLegalEntitiesEstablishmentsDirective, LuLegalEntityEstablishmentSelection } from '@lucca-front/ng/core-select/legal-entity-establishment';
+import { LuCoreSelectArchivedLegalEntitiesComponent, LuCoreSelectLegalEntitiesDirective } from '@lucca-front/ng/core-select/legal-entities';
 import { LuCoreSelectOccupationCategoriesDirective } from '@lucca-front/ng/core-select/occupation-category';
 import { LuCoreSelectUsersDirective, provideCoreSelectCurrentUserId } from '@lucca-front/ng/core-select/user';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
@@ -54,7 +55,8 @@ type LuMultiSelectInputStoryComponent = LuCoreSelectInputStoryComponent & {
 	selectedAxisSection: LuMultiSelection<{ id: number; name: string }>;
 	selectedEstablishment: LuMultiSelection<{ id: number; name: string }>;
 	selectedDepartments: LuMultiSelection<{ id: number; name: string }>;
-	selectedLegalUnits: { id: number; name: string }[];
+	selectedLegalEntitiesEstablishments: LuLegalEntityEstablishmentSelection;
+	selectedLegalEntities: { id: number; name: string }[];
 	selectLegume(legume: ILegume, legumes: ILegume[]): ILegume[];
 	groupingFn?: TreeGroupingFn<ILegume>;
 	legumesPluralFn: (count: number) => LuPluralForms;
@@ -484,6 +486,28 @@ export const Establishment = generateStory({
 	},
 });
 
+export const MyEstablishment = generateStory({
+	name: 'Establishment Select with my establishment',
+	description: `Avec \`displayMyEstablishmentOption\`, l’établissement de l’utilisateur connecté est proposé en premier, hors des groupes par unité légale, tant que la recherche est vide.
+
+L’application doit le fournir avec \`provideCoreSelectCurrentEstablishmentId(() => …)\` dans son AppModule ou son app.config.ts, sinon l’option n’est pas affichée.`,
+	template: `<lu-multi-select
+	establishments
+	displayMyEstablishmentOption
+	[(ngModel)]="selectedEstablishments"
+/>
+<pr-story-model-display>{{ selectedEstablishments | json }}</pr-story-model-display>`,
+	neededImports: {
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
+		'@lucca-front/ng/core-select/establishment': ['LuCoreSelectEstablishmentsDirective', 'provideCoreSelectCurrentEstablishmentId'],
+	},
+	storyPartial: {
+		args: {
+			selectedEstablishment: { mode: 'none' },
+		},
+	},
+});
+
 export const EstablishmentCustomUrl = generateStory({
 	name: 'Establishment Select with custom url',
 	description: 'Une `url` personnalisée qui ignore `legalUnitId` : « Tout sélectionner » sur une unité légale ne doit cocher que ses établissements.',
@@ -515,6 +539,30 @@ export const Department = generateStory({
 	neededImports: {
 		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
 		'@lucca-front/ng/core-select/departments': ['LuCoreSelectDepartmentsDirective'],
+	},
+	storyPartial: {
+		args: {
+			selectedDepartments: { mode: 'none' },
+		},
+	},
+});
+
+export const MyDepartment = generateStory({
+	name: 'Department Select with my department',
+	description: `Avec \`displayMyDepartmentOption\`, le département de l’utilisateur connecté est proposé en premier tant que la recherche est vide. Il reste aussi à sa place dans l’arbre.
+
+Comme les autres départements parents, il sélectionne au clic ses sous-départements, qui ne sont pas réaffichés, et ses actions permettent de ne sélectionner que lui ou que ses sous-départements.
+
+L’application doit le fournir avec \`provideCoreSelectCurrentDepartmentId(() => …)\` dans son AppModule ou son app.config.ts, sinon l’option n’est pas affichée.`,
+	template: `<lu-multi-select
+	departments
+	displayMyDepartmentOption
+	[(ngModel)]="selectedDepartements"
+/>
+<pr-story-model-display>{{ selectedDepartements | json }}</pr-story-model-display>`,
+	neededImports: {
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
+		'@lucca-front/ng/core-select/department': ['LuCoreSelectDepartmentsDirective', 'provideCoreSelectCurrentDepartmentId'],
 	},
 	storyPartial: {
 		args: {
@@ -642,43 +690,65 @@ export const OccupationCategory = generateStory({
 	},
 });
 
-export const LegalUnits = generateStory({
-	name: 'LegalUnit Select',
-	description: 'Pour saisir une entité légale, il suffit d’utiliser la directive `legalUnits`',
+export const LegalEntities = generateStory({
+	name: 'LegalEntity Select',
+	description: 'Pour saisir une entité légale, il suffit d’utiliser la directive `legalEntities`',
 	template: `<lu-multi-select
-	legalUnits
-	[(ngModel)]="selectedLegalUnits"
+	legalEntities
+	[(ngModel)]="selectedLegalEntities"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />
-<pr-story-model-display>{{ selectedLegalUnits | json }}</pr-story-model-display>`,
+<pr-story-model-display>{{ selectedLegalEntities | json }}</pr-story-model-display>`,
 	neededImports: {
 		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
-		'@lucca-front/ng/core-select/legal-units': ['LuCoreSelectLegalUnitsDirective'],
+		'@lucca-front/ng/core-select/legal-entities': ['LuCoreSelectLegalEntitiesDirective'],
 	},
 	storyPartial: {
 		args: {
-			selectedLegalUnits: [],
+			selectedLegalEntities: [],
 		},
 	},
 });
 
-export const LegalUnitsWithArchived = generateStory({
-	name: 'LegalUnit Select with Archived',
-	description: 'Utiliser l’input `enableArchivedLegalUnits` pour afficher un bouton dans le panel permettant d’inclure les entités légales archivées.',
+export const LegalEntitiesWithArchived = generateStory({
+	name: 'LegalEntity Select with Archived',
+	description: 'Utiliser l’input `enableArchivedLegalEntities` pour afficher un bouton dans le panel permettant d’inclure les entités légales archivées.',
 	template: `<lu-multi-select
-	legalUnits
-	[enableArchivedLegalUnits]="true"
-	[(ngModel)]="selectedLegalUnits"
+	legalEntities
+	[enableArchivedLegalEntities]="true"
+	[(ngModel)]="selectedLegalEntities"
 	[keepSearchAfterSelection]="keepSearchAfterSelection"
 />
-<pr-story-model-display>{{ selectedLegalUnits | json }}</pr-story-model-display>`,
+<pr-story-model-display>{{ selectedLegalEntities | json }}</pr-story-model-display>`,
 	neededImports: {
 		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
-		'@lucca-front/ng/core-select/legal-units': ['LuCoreSelectLegalUnitsDirective', 'LuCoreSelectArchivedLegalUnitsComponent'],
+		'@lucca-front/ng/core-select/legal-entities': ['LuCoreSelectLegalEntitiesDirective', 'LuCoreSelectArchivedLegalEntitiesComponent'],
 	},
 	storyPartial: {
 		args: {
-			selectedLegalUnits: [],
+			selectedLegalEntities: [],
+		},
+	},
+});
+
+export const LegalEntitiesEstablishments = generateStory({
+	name: 'LegalEntity and Establishment Select',
+	description: `Pour saisir des entités légales et leurs établissements dans un même champ, il suffit d’utiliser la directive \`legalEntitiesEstablishments\`.
+
+Une entité légale sélectionnée est une règle : elle couvre ses établissements, y compris ceux créés plus tard. La valeur publiée sépare donc les deux niveaux, \`{ legalEntities, establishments }\`, et un champ obligatoire utilise le validateur \`luLegalEntityEstablishmentRequired\`.`,
+	template: `<lu-multi-select
+	legalEntitiesEstablishments
+	[maxValuesShown]="20"
+	[(ngModel)]="selectedLegalEntitiesEstablishments"
+/>
+<pr-story-model-display>{{ selectedLegalEntitiesEstablishments | json }}</pr-story-model-display>`,
+	neededImports: {
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
+		'@lucca-front/ng/core-select/legal-entity-establishment': ['LuCoreSelectLegalEntitiesEstablishmentsDirective'],
+	},
+	storyPartial: {
+		args: {
+			selectedLegalEntitiesEstablishments: { legalEntities: [], establishments: [] },
 		},
 	},
 });
@@ -907,8 +977,9 @@ const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasI
 				LuCoreSelectDepartmentsDirective,
 				LuCoreSelectUsersDirective,
 				LuCoreSelectJobQualificationsDirective,
-				LuCoreSelectLegalUnitsDirective,
-				LuCoreSelectArchivedLegalUnitsComponent,
+				LuCoreSelectLegalEntitiesEstablishmentsDirective,
+				LuCoreSelectLegalEntitiesDirective,
+				LuCoreSelectArchivedLegalEntitiesComponent,
 				LuCoreSelectOccupationCategoriesDirective,
 				LuCoreSelectPanelHeaderDirective,
 				LuDisabledOptionDirective,
@@ -922,7 +993,13 @@ const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasI
 			],
 		}),
 		applicationConfig({
-			providers: [provideAnimations(), provideHttpClient(), provideCoreSelectCurrentUserId(() => 66)],
+			providers: [
+				provideAnimations(),
+				provideHttpClient(),
+				provideCoreSelectCurrentUserId(() => 66),
+				provideCoreSelectCurrentEstablishmentId(() => 13),
+				provideCoreSelectCurrentDepartmentId(() => 11),
+			],
 		}),
 	],
 	args: {

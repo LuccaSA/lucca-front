@@ -39,6 +39,7 @@ import { PageHeaderComponent } from '@lucca-front/ng/page-header';
 | `label` | `label` | `PortalContent \| null` | `null` | — | — | Titre du composant. [PortalContent] |
 | `container` | `container` | `boolean` | `false` | — | `luBooleanAttribute` | [v20.1] Applique un container autour du contenu de Page Header. |
 | `sticky` | `sticky` | `boolean` | `false` | — | `luBooleanAttribute` | [v21.2] Applique un comportement sticky au Page Header quand celui ci n’est pas géré par le Main Layout |
+| `divider` | `divider` | `boolean` | `false` | — | `luBooleanAttribute` | [v22.2] Affiche un divider sous le contenu du Page Header. À ne pas combiner avec une navigation horizontale, qui a déjà… |
 
 ## Related files
 

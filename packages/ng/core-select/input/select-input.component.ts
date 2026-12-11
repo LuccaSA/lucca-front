@@ -95,6 +95,18 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 	public selectParent$?: Subject<void>;
 	public selectChildren$?: Subject<void>;
 
+	/** Unfolds the highlighted row, for a panel whose rows can be collapsed. */
+	public expandOption$?: Subject<void>;
+	/** Folds the highlighted row back. */
+	public collapseOption$?: Subject<void>;
+
+	/**
+	 * A row was folded or unfolded. The panel is rebuilt on every opening, so the state cannot live
+	 * there: the tree generator owns it and listens here, which is also what lets an unfolded row
+	 * stay unfolded when the panel is closed and opened again.
+	 */
+	public readonly optionExpandedChange$ = new Subject<{ option: TOption; expanded: boolean }>();
+
 	public readonly panelClosed = output<void>();
 	public readonly panelOpened = output<void>();
 
@@ -253,6 +265,18 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 	public readonly valueSignal = signal<TValue | null>(null);
 	readonly isFilterPillEmpty = computed(() => this.valueSignal() === null);
 	readonly isFilterPillClearable = computed(() => this.isClearable());
+	// Overridden by the selects supporting `defaultValue`; concrete so that external subclasses keep compiling
+	readonly isFilterPillDefault: Signal<boolean> = signal(false);
+
+	/**
+	 * Value restored by the clear button, which only shows once the value differs from it.
+	 * It isn't applied on init: initialize the form control with the same value.
+	 * Clearing writes it as is in the form, so it must have the same shape as the form value: with an API select
+	 * (`users`, `departments`, `apiV3`…), the whole option returned by the API, not only its id, or the pill displays it wrong.
+	 * It isn't checked against the options, and matches the selected option through `optionComparer`.
+	 * It isn't supported by a multi-select with `withSelectAll`, which keeps clearing to an empty selection.
+	 */
+	readonly defaultValue = input<NoInfer<TValue> | null>(null);
 
 	public get value(): TValue | null {
 		return this._value;
@@ -415,6 +439,17 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 					this.panelRef?.handleKeyManagerEvent($event);
 				}
 				break;
+			case 'ArrowRight':
+			case 'ArrowLeft':
+				// Folding a row with the arrow keys is what the tree pattern asks for, but this combobox
+				// owns a text field: while a clue is typed they have to keep moving the caret. With no
+				// clue there is no caret to move, so they fold the highlighted row instead.
+				if (!this.isPanelOpen || (this.clue?.length ?? 0) > 0) {
+					break;
+				}
+				$event.preventDefault();
+				($event.key === 'ArrowRight' ? this.expandOption$ : this.collapseOption$)?.next();
+				break;
 			case ' ':
 			case 'ArrowDown':
 			case 'ArrowUp':
@@ -475,7 +510,7 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 		if (event) {
 			event.stopPropagation();
 		}
-		this.updateValue(null, true);
+		this.updateValue(this.defaultValue(), true);
 		this.inputElementRef()?.nativeElement.focus();
 	}
 

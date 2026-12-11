@@ -9,8 +9,6 @@
   - Injection tokens
   - Pipes
   - Services
-- core-select/legal-units (`@lucca-front/ng/core-select/legal-units`)
-  - Injection tokens
 - department (`@lucca-front/ng/department`)
   - Services
 - dialog/testing (`@lucca-front/ng/dialog/testing`)
@@ -19,9 +17,6 @@
   - Services
 - filter-pills/core (`@lucca-front/ng/filter-pills/core`)
   - Injection tokens
-- formly (`@lucca-front/ng/formly`)
-  - Providers
-  - Modules dépréciés
 - forms/rich-text-input/formatters/html (`@lucca-front/ng/forms/rich-text-input/formatters/html`)
   - Providers
 - forms/rich-text-input/formatters/markdown (`@lucca-front/ng/forms/rich-text-input/formatters/markdown`)
@@ -100,7 +95,6 @@
 | Token | Type | Description |
 |-------|------|-------------|
 | `LU_NATIVE_DATE_ADAPTER_OPTIONS` | `ILuNativeDateAdapterOptions` | — |
-| `PORTAL_CONTEXT` | `unknown` | — |
 | `LOCALE_PLURAL_RULES` | `unknown` | — |
 
 ### Pipes
@@ -148,14 +142,6 @@ bind to a string with iso 26001 format YYYY-MM-DD
 - `getDay(d: string): number`
 - `add(d: string, count: number, granularity: LuDateGranularity): string`
 
-## core-select/legal-units (`@lucca-front/ng/core-select/legal-units`)
-
-### Injection tokens
-
-| Token | Type | Description |
-|-------|------|-------------|
-| `ARCHIVED_LEGAL_UNITS_CONTEXT` | `ArchivedLegalUnitsContext` | — |
-
 ## department (`@lucca-front/ng/department`)
 
 ### Services
@@ -192,18 +178,6 @@ bind to a string with iso 26001 format YYYY-MM-DD
 |-------|------|-------------|
 | `FILTER_PILL_INPUT_COMPONENT` | `FilterPillInputComponent` | — |
 | `FILTER_PILL_HOST_COMPONENT` | `FilterPillHostComponent` | — |
-
-## formly (`@lucca-front/ng/formly`)
-
-### Providers
-
-| Fonction | Signature | Description |
-|----------|-----------|-------------|
-| `provideLuFormly` | `(): EnvironmentProviders` | — |
-
-### Modules dépréciés
-
-- ⚠️ `LuFormlyModule` — use provideLuFormly() in a lazy loaded route (and stop using formly please)
 
 ## forms/rich-text-input/formatters/html (`@lucca-front/ng/forms/rich-text-input/formatters/html`)
 

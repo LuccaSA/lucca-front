@@ -1,6 +1,15 @@
 import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { FORM_FIELD_LAYOUT, FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent, InputDirective, luFormFieldTranslations } from '@lucca-front/ng/form-field';
+import {
+	FORM_FIELD_LAYOUT,
+	FORM_FIELD_SIZE,
+	FORM_FIELD_WIDTH,
+	FormFieldComponent,
+	FormFieldErrorInlineMessageDirective,
+	FormFieldInlineMessageDirective,
+	InputDirective,
+	luFormFieldTranslations,
+} from '@lucca-front/ng/form-field';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { useStoryModel, generateInputs, setStoryOptions, intlArgType } from '../../../helpers/stories';
@@ -10,7 +19,7 @@ const meta = {
 	component: FormFieldComponent,
 	decorators: [
 		moduleMetadata({
-			imports: [FormFieldComponent, InputDirective, BrowserAnimationsModule, FormsModule],
+			imports: [FormFieldComponent, FormFieldInlineMessageDirective, FormFieldErrorInlineMessageDirective, InputDirective, BrowserAnimationsModule, FormsModule],
 		}),
 	],
 	argTypes: {
@@ -33,10 +42,11 @@ const meta = {
 			table: { category: 'inputs' },
 		},
 		inlineMessage: {
+			if: { arg: 'richContent', truthy: false },
 			control: {
 				type: 'text',
 			},
-			description: 'Ajoute un texte indicatif sous le champ de formulaire. [PortalContent]',
+			description: 'Texte indicatif sous le champ. Contenu riche : directive <code>luFormFieldInlineMessage</code> (l’input prévaut).',
 			table: { category: 'inputs' },
 		},
 		inlineMessageState: {
@@ -48,8 +58,13 @@ const meta = {
 			table: { category: 'inputs', defaultValue: { summary: 'null' } },
 		},
 		errorInlineMessage: {
-			description: 'Ajoute un texte d’erreur sous le champ de formulaire lorsque celui-ci est en erreur. [PortalContent]',
+			if: { arg: 'richContent', truthy: false },
+			description: 'Texte d’erreur sous le champ invalide. Contenu riche : directive <code>luFormFieldErrorInlineMessage</code> (l’input prévaut).',
 			table: { category: 'inputs' },
+		},
+		richContent: {
+			description: 'Remplace les deux messages par des contenus riches, projetés avec leurs directives.',
+			table: { category: 'story' },
 		},
 		tooltip: {
 			if: { arg: 'hiddenLabel', truthy: false },
@@ -145,23 +160,30 @@ const meta = {
 		intl: intlArgType(luFormFieldTranslations, 'LuFormFieldTranslations'),
 	},
 	render: (args) => {
-		const { required, ...fieldArgs } = args;
+		const { required, richContent, ...allFieldArgs } = args as typeof args & { richContent: boolean };
+		const { inlineMessage, errorInlineMessage, ...otherFieldArgs } = allFieldArgs;
+		const fieldArgs = richContent ? otherFieldArgs : allFieldArgs;
+		const projectedMessages = richContent
+			? `
+	<span luFormFieldInlineMessage>Describe your request in <strong>a few lines</strong>.</span>
+	<span luFormFieldErrorInlineMessage>This field is <strong>required</strong>.</span>`
+			: ``;
+		const requiredAttr = required ? `\n\t\t\t\trequired` : ``;
 		const model = useStoryModel('');
 		return {
 			props: { model },
-			template: `<lu-form-field ${generateInputs(fieldArgs, meta.argTypes)}>
+			template: `<lu-form-field${generateInputs(fieldArgs, meta.argTypes)}>
 	<div class="textField">
 		<div class="textField-input">
 			<textarea
 				type="text"
 				luInput
-				class="textField-input-value"
-				${required ? 'required' : ''}
+				class="textField-input-value"${requiredAttr}
 				[(ngModel)]="model.example"
 				placeholder="Placeholder">
 			</textarea>
 		</div>
-	</div>
+	</div>${projectedMessages}
 </lu-form-field>`,
 		};
 	},
@@ -169,12 +191,12 @@ const meta = {
 
 export default meta;
 
-export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
+export const Template: StoryObj<FormFieldComponent & { required: boolean; richContent: boolean }> = {
 	args: {
+		inlineMessage: 'Helper text',
 		label: 'Label',
 		required: true,
 		hiddenLabel: false,
-		inlineMessage: 'Helper text',
 		errorInlineMessage: 'Error helper text',
 		inlineMessageState: null,
 		tooltip: 'You expected me to be helpful but this is a story!',
@@ -190,5 +212,6 @@ export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
 		presentation: false,
 		extraDescribedBy: '',
 		layout: 'default',
+		richContent: false,
 	},
 };

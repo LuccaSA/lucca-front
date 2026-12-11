@@ -20,7 +20,7 @@ import { HighlightSectionComponent } from '@lucca-front/ng/highlight-section';
 
 **Selector:** `lu-highlight-section`
 
-> ⚠️ **Déprécié** : since 22.1.1; an evolution of BoxComponent will replace it in 22.2.
+> ⚠️ **Déprécié** : since 22.1.1; use BoxComponent with a `fancy*` theme.
 
 #### Inputs
 

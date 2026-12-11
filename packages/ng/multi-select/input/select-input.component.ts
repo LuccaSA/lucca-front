@@ -85,7 +85,7 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 
 	readonly valuesTpl = model<TemplateRef<LuOptionContext<T[]>> | Type<unknown>>(LuMultiSelectDefaultDisplayerComponent);
 
-	readonly maxValuesShown = input(500, { transform: luNumberAttribute });
+	readonly maxValuesShown = input(50, { transform: luNumberAttribute });
 
 	readonly keepSearchAfterSelection = input(false, { transform: luBooleanAttribute });
 
@@ -110,6 +110,8 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 
 	override readonly selectParent$ = new Subject<void>();
 	override readonly selectChildren$ = new Subject<void>();
+	override readonly expandOption$ = new Subject<void>();
+	override readonly collapseOption$ = new Subject<void>();
 
 	public get filterPillClass() {
 		return this.filterPillMode;
@@ -124,6 +126,25 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 		const valueSignal = this.valueSignal();
 		return !valueSignal || valueSignal.length === 0;
 	});
+
+	// Not readonly: `withSelectAll` replaces it, the default value not being supported in that mode
+	override isFilterPillDefault: Signal<boolean> = computed(() => {
+		const defaultValue = this.defaultValue();
+		const value = this.valueSignal();
+		if (!defaultValue || !value || defaultValue.length !== value.length) {
+			return false;
+		}
+		const comparer = this.optionComparer();
+		// Each default option matches a single selected one, so duplicates are counted
+		const unmatchedDefaults = [...defaultValue];
+		return value.every((option) => {
+			const index = unmatchedDefaults.findIndex((defaultOption) => comparer(option, defaultOption));
+			return index !== -1 && unmatchedDefaults.splice(index, 1).length > 0;
+		});
+	});
+
+	// Not readonly: `withSelectAll` replaces it, the default value not being supported in that mode
+	getClearedValue: () => T[] = () => this.defaultValue() ?? [];
 
 	// eslint-disable-next-line @angular-eslint/prefer-signals
 	public valueLength = computed(() => this.valueSignal()?.length ?? 0);
@@ -216,10 +237,11 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 
 	override clearValue(event?: Event): void {
 		event?.stopPropagation();
-		this.onChange?.([]);
-		this.value = [];
+		const value = this.getClearedValue();
+		this.onChange?.(value);
+		this.value = value;
 		this.focusInput$.next({ keepClue: true });
-		this.panelRef?.updateSelectedOptions([]);
+		this.panelRef?.updateSelectedOptions(value);
 	}
 
 	override ngOnDestroy() {
