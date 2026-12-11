@@ -407,6 +407,7 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 			this.dateFromWriteValue.set(normalized);
 			this.selectedDate.set(normalized);
 			this.currentDate.set(normalized);
+			this.tabbableDate.set(normalized);
 		} else {
 			this.reset();
 		}
@@ -437,7 +438,9 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	}
 
 	currentDateChangeFromCalendar(date: Date): void {
-		this.tabbableDate.set(date);
+		// Zooming in shows a period from its start, which can be before min: cells before min are disabled and take no focus
+		const min = this.min();
+		this.tabbableDate.set(min && date < min ? min : date);
 		this.currentDate.set(date);
 	}
 
