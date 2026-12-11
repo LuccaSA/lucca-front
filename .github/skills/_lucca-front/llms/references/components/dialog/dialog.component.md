@@ -197,7 +197,11 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 		</lu-dialog-header>
 		<lu-dialog-content>
 			<lu-form-field label="Legume">
-				<lu-simple-select [(ngModel)]="legume" [options]="legumes" />
+				<lu-simple-select
+					[(ngModel)]="legume"
+					[options]="legumes | filterLegumes: legumeClue"
+					(clueChange)="legumeClue = $event"
+				/>
 			</lu-form-field>
 			<button
 				class="open pr-u-marginBlockStart200"
@@ -224,7 +228,11 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 		</lu-dialog-header>
 		<lu-dialog-content>
 			<lu-form-field label="Legumes">
-				<lu-multi-select [(ngModel)]="legumesSelection" [options]="legumes" />
+				<lu-multi-select
+					[(ngModel)]="legumesSelection"
+					[options]="legumes | filterLegumes: legumesClue"
+					(clueChange)="legumesClue = $event"
+				/>
 			</lu-form-field>
 		</lu-dialog-content>
 		<lu-dialog-footer>

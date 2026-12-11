@@ -570,6 +570,21 @@ describe(`${LuSimpleSelectInputComponent.name} bottom sheet`, () => {
 			expect(document.activeElement).toBe(searchInput);
 		});
 
+		it('should focus its search input without scrolling the page, which Safari iOS would otherwise keep behind the keyboard once the sheet has slid in', () => {
+			// Arrange
+			const focus = vi.spyOn(HTMLElement.prototype, 'focus');
+
+			// Act
+			openSheet();
+			const calls = [...focus.mock.calls];
+			const contexts = [...focus.mock.contexts];
+			focus.mockRestore();
+
+			// Assert
+			const searchInput = sheet()?.querySelector('.textField-input-value') as HTMLElement;
+			expect(calls[contexts.indexOf(searchInput)]).toEqual([{ preventScroll: true }]);
+		});
+
 		it('should mask its search field when the select has no search, there being nothing to type into', () => {
 			// Act
 			openSheet();
@@ -724,7 +739,7 @@ describe(`${LuSimpleSelectInputComponent.name} bottom sheet`, () => {
 			vi.unstubAllGlobals();
 		});
 
-		it('should re-scroll the highlighted option into view once the visual viewport settles, since resizing the sheet down for the keyboard can scroll it back out of view', () => {
+		it('should re-scroll the highlighted option into view within its list once the visual viewport settles, since resizing the sheet down for the keyboard can scroll it back out of view', () => {
 			// Arrange
 			const listeners = new Set<() => void>();
 			const viewport = {
@@ -740,14 +755,76 @@ describe(`${LuSimpleSelectInputComponent.name} bottom sheet`, () => {
 			selectOf(fixture).writeValue(options[1]);
 			fixture.detectChanges();
 
-			// Act
 			selectOf(fixture).openPanel();
-			scrollIntoView.mockClear(); // ignore whatever scrolled synchronously while the sheet was opening
+			const highlighted = document.querySelector('.is-highlighted') as HTMLElement;
+			const list = highlighted.parentElement as HTMLElement;
+			list.style.overflowY = 'auto';
+			vi.spyOn(list, 'getBoundingClientRect').mockReturnValue({ top: 0, bottom: 300 } as DOMRect);
+			vi.spyOn(highlighted, 'getBoundingClientRect').mockReturnValue({ top: 350, bottom: 390 } as DOMRect);
+
+			// Act
 			viewport.height = 400; // the keyboard just finished opening
 			listeners.forEach((listener) => listener());
 
 			// Assert
-			expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
+			expect(list.scrollTop).toBe(90);
+			expect(scrollIntoView).not.toHaveBeenCalled();
+		});
+
+		it('should keep the scroll margin of the highlighted option visible, as the native scrollIntoView does', () => {
+			// Arrange
+			const listeners = new Set<() => void>();
+			const viewport = {
+				height: 800,
+				offsetTop: 0,
+				addEventListener: (_type: string, listener: () => void) => listeners.add(listener),
+				removeEventListener: (_type: string, listener: () => void) => listeners.delete(listener),
+			};
+			vi.stubGlobal('visualViewport', viewport);
+			vi.stubGlobal('innerHeight', 800);
+			const fixture = createHost(FormFieldHostComponent, true);
+			selectOf(fixture).writeValue(options[1]);
+			fixture.detectChanges();
+
+			selectOf(fixture).openPanel();
+			const highlighted = document.querySelector('.is-highlighted') as HTMLElement;
+			const list = highlighted.parentElement as HTMLElement;
+			list.style.overflowY = 'auto';
+			highlighted.style.scrollMarginBottom = '4px';
+			vi.spyOn(list, 'getBoundingClientRect').mockReturnValue({ top: 0, bottom: 300 } as DOMRect);
+			vi.spyOn(highlighted, 'getBoundingClientRect').mockReturnValue({ top: 350, bottom: 390 } as DOMRect);
+
+			// Act
+			viewport.height = 400; // the keyboard just finished opening
+			listeners.forEach((listener) => listener());
+
+			// Assert
+			expect(list.scrollTop).toBe(94);
+		});
+
+		it('should re-scroll the highlighted option once the sheet has finished shrinking, the list being shorter than when the keyboard settled', () => {
+			// Arrange
+			const viewport = { height: 800, offsetTop: 0, addEventListener: () => {}, removeEventListener: () => {} };
+			vi.stubGlobal('visualViewport', viewport);
+			vi.stubGlobal('innerHeight', 800);
+			const fixture = createHost(FormFieldHostComponent, true);
+			selectOf(fixture).writeValue(options[1]);
+			fixture.detectChanges();
+
+			selectOf(fixture).openPanel();
+			const highlighted = document.querySelector('.is-highlighted') as HTMLElement;
+			const list = highlighted.parentElement as HTMLElement;
+			list.style.overflowY = 'auto';
+			vi.spyOn(list, 'getBoundingClientRect').mockReturnValue({ top: 0, bottom: 300 } as DOMRect);
+			vi.spyOn(highlighted, 'getBoundingClientRect').mockReturnValue({ top: 350, bottom: 390 } as DOMRect);
+
+			// Act
+			const transitionEnd = new Event('transitionend', { bubbles: true });
+			Object.assign(transitionEnd, { propertyName: 'max-height' });
+			highlighted.dispatchEvent(transitionEnd);
+
+			// Assert
+			expect(list.scrollTop).toBe(90);
 		});
 	});
 	describe('pagination', () => {

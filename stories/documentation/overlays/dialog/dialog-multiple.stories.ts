@@ -19,7 +19,7 @@ import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { HiddenArgType } from '@/helpers/common-arg-types';
-import { allLegumes } from '@/stories/forms/select/select.utils';
+import { allLegumes, FilterLegumesPipe } from '@/stories/forms/select/select.utils';
 
 export default {
 	title: 'Documentation/Overlays/Dialog/Angular/Multiple',
@@ -46,6 +46,7 @@ export default {
 				DialogHeaderAction,
 				LuSimpleSelectInputComponent,
 				LuMultiSelectInputComponent,
+				FilterLegumesPipe,
 			],
 		}),
 	],
@@ -211,7 +212,7 @@ export const WithSelect: StoryObj = {
 		</lu-dialog-header>
 		<lu-dialog-content>
 			<lu-form-field label="Legume">
-				<lu-simple-select [(ngModel)]="legume" [options]="legumes" />
+				<lu-simple-select [(ngModel)]="legume" [options]="legumes | filterLegumes: legumeClue" (clueChange)="legumeClue = $event" />
 			</lu-form-field>
 			<button class="open pr-u-marginBlockStart200" luButton="outlined" [luDialogOpen]="dialogTpl2" [luDialogConfig]="config">Open Dialog</button>
 		</lu-dialog-content>
@@ -231,7 +232,7 @@ export const WithSelect: StoryObj = {
 		</lu-dialog-header>
 		<lu-dialog-content>
 			<lu-form-field label="Legumes">
-				<lu-multi-select [(ngModel)]="legumesSelection" [options]="legumes" />
+				<lu-multi-select [(ngModel)]="legumesSelection" [options]="legumes | filterLegumes: legumesClue" (clueChange)="legumesClue = $event" />
 			</lu-form-field>
 		</lu-dialog-content>
 		<lu-dialog-footer>
