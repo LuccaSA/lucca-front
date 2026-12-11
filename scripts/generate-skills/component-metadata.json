@@ -167,6 +167,13 @@
 		],
 		"description": "Job qualification options for `simple-select` and `multi-select`, loaded from the Lucca API."
 	},
+	"core-select-legal-entities": {
+		"ngPackageOverride": "core-select/legal-entities",
+		"ngSelectors": [
+			"lu-simple-select[legalEntities]"
+		],
+		"description": "Legal entity options for `simple-select` and `multi-select`, loaded from the Lucca API, optionally with archived legal entities."
+	},
 	"core-select-legal-entity-establishment": {
 		"ngPackageOverride": "core-select/legal-entity-establishment",
 		"ngSelectors": [
