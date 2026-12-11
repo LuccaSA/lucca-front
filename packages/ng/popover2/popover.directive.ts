@@ -338,7 +338,9 @@ export class PopoverDirective implements OnDestroy {
 				maxInlineSize: this.luPopoverMaxInlineSize(),
 				disableCloseButtonFocus: disableCloseButtonFocus,
 				disableInitialTriggerFocus: disableInitialTriggerFocus,
-				noCloseButton: this.luPopoverNoCloseButton(),
+				// POC: the close button let keyboard users get back from a content rendered far from its trigger.
+				// Inline, the trigger is right before the content and already closes it.
+				noCloseButton: this.luPopoverNoCloseButton() || this.#isInline(),
 				location: this.#isInline() ? 'inline' : 'global',
 			};
 			this.#overlayRef.hostElement.addEventListener('focusout', (event) => this.onFocusOut(event));
