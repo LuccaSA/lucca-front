@@ -17,6 +17,7 @@ export interface ILuMultiSelectLabel {
 	expand: string;
 	reduce: string;
 	selectAll: string;
+	selectSearchResults: string;
 	unselectAll: string;
 	loading: string;
 }

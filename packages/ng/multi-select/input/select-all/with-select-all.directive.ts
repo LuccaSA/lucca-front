@@ -1,12 +1,13 @@
-import { computed, Directive, effect, forwardRef, inject, input, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { computed, DestroyRef, Directive, effect, forwardRef, inject, input, signal, untracked } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { getIntlPluralLabel, isNil, LOCALE_PLURAL_RULES, LuPluralForms } from '@lucca-front/ng/core';
 import { CORE_SELECT_API_TOTAL_COUNT_PROVIDER, LuOptionComparer, ɵIsSelectedStrategy } from '@lucca-front/ng/core-select';
+import { EMPTY, finalize, Observable, of, take, takeUntil } from 'rxjs';
 import { LuMultiSelection, LuMultiSelectionMode } from '../../select.model';
 import { LuMultiSelectInputComponent } from '../select-input.component';
 import { LuMultiSelectAllDisplayerComponent } from './multi-select-all-displayer.component';
 import { LuMultiSelectAllHeaderComponent } from './multi-select-all-header.component';
-import { LuMultiSelectWithSelectAllContext, MULTI_SELECT_WITH_SELECT_ALL_CONTEXT } from './select-all.models';
+import { LuMultiSelectSearchResultsSelection, LuMultiSelectWithSelectAllContext, MULTI_SELECT_WITH_SELECT_ALL_CONTEXT } from './select-all.models';
 
 @Directive({
 	// eslint-disable-next-line @angular-eslint/directive-selector
@@ -27,6 +28,7 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 	readonly intl = this.select.intl;
 
 	private readonly pluralRules = inject(LOCALE_PLURAL_RULES);
+	readonly #destroyRef = inject(DestroyRef);
 
 	/**
 	 * @deprecated use withSelectAllDisplayerLabelFn
@@ -51,7 +53,35 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 	readonly values = this.#values.asReadonly();
 	readonly totalCount = toSignal(inject(CORE_SELECT_API_TOTAL_COUNT_PROVIDER).totalCount$, { initialValue: 0 });
 	readonly clueChange = toSignal(this.select.clue$);
+	readonly clue = computed(() => this.clueChange() ?? '');
 	readonly #options = computed<readonly TValue[]>(() => this.select.options() ?? []);
+
+	readonly #canSelectSearchResults = computed(() => {
+		const dataSource = this.select.dataSource();
+		return !!dataSource.getAllOptions || dataSource.paginated === false;
+	});
+	// The options displayed while a new search is debounced or loading are still those of the previous one
+	readonly #loadedOptionsClue = signal<string | null>(null);
+	readonly #loadedSearchResults = computed<readonly TValue[]>(() => {
+		const clue = this.clue();
+		return clue && this.#loadedOptionsClue() === clue ? (this.select.dataSourceOptions() ?? []) : [];
+	});
+	readonly #searchResultsLoading = signal(false);
+	readonly searchResultsLoading = this.#searchResultsLoading.asReadonly();
+
+	readonly searchResultsSelection = computed<LuMultiSelectSearchResultsSelection>(() => {
+		if (this.#mode() === 'all') {
+			return 'all';
+		}
+		const results = this.#loadedSearchResults();
+		const selectedValues = this.select.valueSignal() ?? [];
+		const optionComparer = this.select.optionComparer();
+		const selectedCount = results.filter((option) => this.isSelected(option, selectedValues, optionComparer)).length;
+		if (selectedCount === 0) {
+			return 'none';
+		}
+		return selectedCount === results.length ? 'all' : 'some';
+	});
 
 	readonly singleRemainingOption = computed<TValue | undefined>(() => {
 		const options = this.#options();
@@ -65,8 +95,13 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 		return options.find((option) => !excludedValues.some((excluded) => this.select.optionComparer()(excluded, option)));
 	});
 
-	// only show panel header when no clue && values not empty
-	readonly #showPanelHeader = computed(() => isNil(this.clueChange()) || (this.clueChange()?.length === 0 && this.totalCount() !== 0));
+	// When searching, the header selects the search results, so it needs some to act on
+	readonly #showPanelHeader = computed(() => {
+		if (isNil(this.clueChange())) {
+			return true;
+		}
+		return this.clue() ? this.#canSelectSearchResults() && this.#loadedSearchResults().length > 0 : this.totalCount() !== 0;
+	});
 	readonly #hasValue = computed(() => this.mode() !== 'none');
 
 	readonly #valuesCount = computed(() => this.values().length);
@@ -97,6 +132,11 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 
 	constructor() {
 		super();
+
+		effect(() => {
+			this.select.dataSourceOptions();
+			this.#loadedOptionsClue.set(untracked(() => this.clue()));
+		});
 
 		effect(() => {
 			if (this.#showPanelHeader()) {
@@ -137,6 +177,53 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 		this.#onChange?.(this.#selectAllValue());
 	}
 
+	setSearchResultsSelected(selected: boolean): void {
+		if (this.#searchResultsLoading()) {
+			return;
+		}
+
+		const clue = this.clue();
+		const dataSource = this.select.dataSource();
+		const results$: Observable<readonly TValue[]> = dataSource.getAllOptions ? dataSource.getAllOptions(clue) : of(this.#loadedSearchResults());
+
+		this.#searchResultsLoading.set(true);
+		results$
+			.pipe(
+				take(1),
+				takeUntil(dataSource.paramsChange ?? EMPTY),
+				finalize(() => this.#searchResultsLoading.set(false)),
+				takeUntilDestroyed(this.#destroyRef),
+			)
+			// On error, the selection is left untouched rather than applied to a partial list of results
+			.subscribe({
+				next: (results) => {
+					// The search, the filters or the data source changed in the meantime: these results are no longer the ones displayed
+					if (this.clue() === clue && this.select.dataSource() === dataSource) {
+						this.#applySearchResults(results, selected);
+					}
+				},
+				error: () => undefined,
+			});
+	}
+
+	#applySearchResults(results: readonly TValue[], selected: boolean): void {
+		const mode = this.#mode();
+		if (selected ? mode === 'all' : mode === 'none') {
+			return;
+		}
+
+		// Values are the selected options in "include" mode, the unselected ones in "exclude" mode
+		const values = mode === 'include' || mode === 'exclude' ? this.#values() : [];
+		const optionComparer = this.select.optionComparer();
+		const isResult = (value: TValue) => results.some((result) => optionComparer(result, value));
+		const addResultsToValues = selected ? mode !== 'exclude' : mode !== 'include';
+		const nextValues = addResultsToValues ? [...values, ...results.filter((result) => !values.some((value) => optionComparer(value, result)))] : values.filter((value) => !isResult(value));
+
+		this.#selectWriteValue(nextValues);
+		this.#onSelectValuesChange(nextValues);
+		this.select.focusInput();
+	}
+
 	override isSelected(option: TValue, selectedOptions: TValue[], optionComparer: LuOptionComparer<TValue>): boolean {
 		switch (this.#mode()) {
 			case 'all':
@@ -166,17 +253,19 @@ export class LuMultiSelectWithSelectAllDirective<TValue> extends ɵIsSelectedStr
 	registerOnChange(fn: (value: TValue[] | LuMultiSelection<TValue>) => void): void {
 		this.#onChange = fn;
 
-		this.#selectRegisterOnChange((values: TValue[]) => {
-			this.#values.set(values);
-			const oldMode = this.#mode();
-			this.#mode.set(this.#getNextMode(oldMode, values));
-			this.#onChange?.(this.#selectAllValue());
+		this.#selectRegisterOnChange((values: TValue[]) => this.#onSelectValuesChange(values));
+	}
 
-			// When all values are selected/unselected one by one, we should reset internal select value to avoid weird behavior when selecting/unselecting after that
-			if (values.length && (this.#mode() === 'all' || this.#mode() === 'none')) {
-				this.#selectWriteValue([]);
-			}
-		});
+	#onSelectValuesChange(values: TValue[]): void {
+		this.#values.set(values);
+		const oldMode = this.#mode();
+		this.#mode.set(this.#getNextMode(oldMode, values));
+		this.#onChange?.(this.#selectAllValue());
+
+		// When all values are selected/unselected one by one, we should reset internal select value to avoid weird behavior when selecting/unselecting after that
+		if (values.length && (this.#mode() === 'all' || this.#mode() === 'none')) {
+			this.#selectWriteValue([]);
+		}
 	}
 
 	writeValue(value: TValue[] | LuMultiSelection<TValue>): void {

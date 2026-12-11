@@ -64,6 +64,9 @@ export class LuCoreSelectDepartmentsDirective<T extends ILuDepartment = ILuDepar
 		super.ngOnInit();
 	}
 
+	// Options are a tree, not a flat list of results to select
+	protected override getAllOptions = undefined;
+
 	protected override getOptionsPage(params: Record<string, string | number | boolean> | null, page: number): Observable<{ items: TreeNode<T>[]; isLastPage: boolean }> {
 		if (page > 0) {
 			return of({ items: [], isLastPage: true });

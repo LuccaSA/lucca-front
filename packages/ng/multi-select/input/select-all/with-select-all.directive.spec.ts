@@ -5,6 +5,7 @@ import { By } from '@angular/platform-browser';
 import { isNotNil } from '@lucca-front/ng/core';
 import { LuCoreSelectTotalCountDirective } from '@lucca-front/ng/core-select';
 import { LuOptionComparer } from '@lucca-front/ng/option';
+import { of, Subject, throwError } from 'rxjs';
 import { LuMultiSelection } from '../../select.model';
 import { LuMultiSelectInputComponent } from '../select-input.component';
 import { LuMultiSelectAllHeaderComponent } from './multi-select-all-header.component';
@@ -316,6 +317,122 @@ describe(LuMultiSelectWithSelectAllDirective.name, () => {
 		});
 	});
 
+	describe('setSearchResultsSelected', () => {
+		const searchResults = (results: Entity[]) => select.dataSource.set({ getOptions: () => of(options), paginated: false, getAllOptions: () => of(results) });
+
+		beforeEach(() => {
+			setup();
+			select.clueChanged('test', true);
+		});
+
+		it.each<[LuMultiSelection<Entity>, boolean, Entity[], LuMultiSelection<Entity>]>([
+			[{ mode: 'none' }, true, options.slice(0, 2), { mode: 'include', values: options.slice(0, 2) }],
+			[{ mode: 'include', values: [options[0]] }, true, options.slice(0, 3), { mode: 'include', values: options.slice(0, 3) }],
+			[{ mode: 'include', values: options.slice(0, 4) }, true, [options[4]], { mode: 'all' }],
+			[{ mode: 'exclude', values: options.slice(0, 2) }, true, [options[1]], { mode: 'exclude', values: [options[0]] }],
+			[{ mode: 'exclude', values: [options[0]] }, true, [options[0]], { mode: 'all' }],
+			[{ mode: 'all' }, false, options.slice(0, 2), { mode: 'exclude', values: options.slice(0, 2) }],
+			[{ mode: 'all' }, false, options, { mode: 'none' }],
+			[{ mode: 'include', values: options.slice(0, 3) }, false, [options[1]], { mode: 'include', values: [options[0], options[2]] }],
+			[{ mode: 'include', values: [options[0]] }, false, [options[0]], { mode: 'none' }],
+			[{ mode: 'exclude', values: [options[0]] }, false, [options[1]], { mode: 'exclude', values: options.slice(0, 2) }],
+		])('should turn %j into the expected selection when (un)selecting (%s) the results %j', (selection, selected, results, expected) => {
+			// Arrange
+			formControl.setValue(selection);
+			searchResults(results);
+			// Act
+			directive.setSearchResultsSelected(selected);
+			// Assert
+			expect(formControl.value).toEqual(expected);
+		});
+
+		it('should keep the search once the results are selected', () => {
+			// Arrange
+			searchResults(options.slice(0, 2));
+			const focusRequests: unknown[] = [];
+			select.focusInput$.subscribe((request) => focusRequests.push(request));
+			// Act
+			directive.setSearchResultsSelected(true);
+			// Assert
+			expect(focusRequests).toEqual([{ keepClue: true }]);
+			expect(directive.clue()).toBe('test');
+		});
+
+		it('should fetch the results of the current search', () => {
+			// Arrange
+			const getAllOptions = vi.fn(() => of(options));
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions });
+			// Act
+			directive.setSearchResultsSelected(true);
+			// Assert
+			expect(getAllOptions).toHaveBeenCalledWith('test');
+		});
+
+		it('should leave the selection untouched when the results cannot be fetched', () => {
+			// Arrange
+			formControl.setValue({ mode: 'include', values: [options[0]] });
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions: () => throwError(() => new Error('500')) });
+			// Act
+			directive.setSearchResultsSelected(true);
+			// Assert
+			expect(formControl.value).toEqual({ mode: 'include', values: [options[0]] });
+			expect(directive.searchResultsLoading()).toBe(false);
+		});
+
+		it('should drop the results when the search changed while they were loading', () => {
+			// Arrange
+			const results$ = new Subject<Entity[]>();
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions: () => results$ });
+			directive.setSearchResultsSelected(true);
+			// Act
+			select.clueChanged('other', true);
+			results$.next(options.slice(0, 2));
+			// Assert
+			expect(formControl.value).toEqual({ mode: 'none' });
+		});
+
+		it('should drop the results when the filters changed while they were loading', () => {
+			// Arrange
+			const results$ = new Subject<Entity[]>();
+			const paramsChange = new Subject<void>();
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions: () => results$, paramsChange });
+			directive.setSearchResultsSelected(true);
+			// Act
+			paramsChange.next();
+			results$.next(options.slice(0, 2));
+			// Assert
+			expect(formControl.value).toEqual({ mode: 'none' });
+			expect(directive.searchResultsLoading()).toBe(false);
+		});
+
+		it('should drop the results when the data source was replaced while they were loading', () => {
+			// Arrange
+			const results$ = new Subject<Entity[]>();
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions: () => results$ });
+			directive.setSearchResultsSelected(true);
+			// Act
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions: () => of(options) });
+			results$.next(options.slice(0, 2));
+			// Assert
+			expect(formControl.value).toEqual({ mode: 'none' });
+		});
+
+		it('should ignore a second request while the results are loading', () => {
+			// Arrange
+			const results$ = new Subject<Entity[]>();
+			const getAllOptions = vi.fn(() => results$);
+			select.dataSource.set({ getOptions: () => of(options), getAllOptions });
+			// Act
+			directive.setSearchResultsSelected(true);
+			directive.setSearchResultsSelected(true);
+			results$.next(options.slice(0, 2));
+			// Assert
+			expect(getAllOptions).toHaveBeenCalledTimes(1);
+			expect(formControl.value).toEqual({ mode: 'include', values: options.slice(0, 2) });
+			expect(directive.searchResultsLoading()).toBe(false);
+		});
+	});
+
 	describe('panel header', () => {
 		it('should display the select all header when there is no search', () => {
 			// Act
@@ -325,7 +442,53 @@ describe(LuMultiSelectWithSelectAllDirective.name, () => {
 			expect(select.panelHeaderTpl()).toBe(LuMultiSelectAllHeaderComponent);
 		});
 
-		it('should hide the select all header while searching', () => {
+		it('should display the header while searching when the search has results', async () => {
+			// Arrange
+			setup();
+			TestBed.tick();
+			select.openPanel();
+			await vi.waitUntil(() => isNotNil(select.panelRef));
+			// Act
+			select.clueChanged('test');
+			fixture.detectChanges();
+			TestBed.tick();
+			// Assert
+			expect(select.panelHeaderTpl()).toBe(LuMultiSelectAllHeaderComponent);
+			expect(document.querySelector('.multiSelectAllDisplayer')?.textContent).toContain('Select results');
+		});
+
+		it('should check the header when every result of the search is selected', async () => {
+			// Arrange
+			setup();
+			formControl.setValue({ mode: 'include', values: options });
+			TestBed.tick();
+			select.openPanel();
+			await vi.waitUntil(() => isNotNil(select.panelRef));
+			// Act
+			select.clueChanged('test');
+			TestBed.tick();
+			// Assert
+			expect(directive.searchResultsSelection()).toBe('all');
+		});
+
+		it('should hide the header while the options of the previous search are still displayed', async () => {
+			// Arrange
+			setup();
+			const otherSearchResults$ = new Subject<Entity[]>();
+			select.dataSource.set({ getOptions: ({ clue }) => (clue === 'test' ? of(options) : otherSearchResults$), paginated: false });
+			TestBed.tick();
+			select.openPanel();
+			await vi.waitUntil(() => isNotNil(select.panelRef));
+			select.clueChanged('test');
+			TestBed.tick();
+			// Act
+			select.clueChanged('other');
+			TestBed.tick();
+			// Assert
+			expect(select.panelHeaderTpl()).toBeUndefined();
+		});
+
+		it('should hide the select all header while searching when the results are not loaded', () => {
 			// Arrange
 			setup();
 			// Act
