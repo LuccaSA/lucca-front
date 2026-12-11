@@ -33,6 +33,8 @@ Directory of the names shared across components. Before naming a new input, chec
 | `headingLevel` | number union (`1` … `6`)    | Aria level of the title, exposed as a heading. Defaults to `<n>`: set it when the title is not an `h<n>` in the page outline. | `hx`, `level`, `titleLevel`                    |
 | `headingStyle` | number union (`1`, `2`…)    | Applies the visual style of an `h<n>` to the title, regardless of its `headingLevel`.                                         | `hxStyle`, `titleStyle`                        |
 | `textStyle`    | union (`'bodyM'`, `'h2'`…)  | Applies the typography of a body size or a heading to the `<component>`, like the `pr-u-body*` and `pr-u-h*` utilities.       | `size` + `headingStyle` together, `typography` |
+| `subheading`   | `string` or `PortalContent` | Changes the subtitle displayed below the title of the `<component>`.                                                          | `subtitle`, `description`                      |
+| `bubbleIcon`   | `LuccaIcon`                 | Displays a decorative bubble icon before the title of the `<component>`.                                                      | `icon` (inline icon)                           |
 | `lines`        | `number`                    | Defines the number of lines displayed by the `<component>`.                                                                   | `count`                                        |
 | `hiddenLabel`  | `boolean`                   | Hides the label while keeping it in the DOM for screen readers.                                                               | `showLabel`, `hideLabel`, `labelHidden`        |
 | `icon`         | `LuccaIcon`                 | Adds an icon to the `<component>`.                                                                                            | `iconName`, `glyph`                            |
@@ -70,6 +72,7 @@ Directory of the names shared across components. Before naming a new input, chec
 | `inlineMessageState` | `InlineMessageState`           | Changes the state of the inline message.                                                                                                                              | `messageState`                 |
 | `mixed`              | `boolean`                      | Applies a mixed (indeterminate) selection state (-) to the checkbox.                                                                                                  | `indeterminate`                |
 | `checkbox`           | `boolean`                      | Displays a checkbox in the `<component>`, even outside a multiple selection.                                                                                          | `selected`, `withCheckbox`     |
+| `defaultValue`       | same type as the field value   | Value the field falls back to: in a filter pill, the field keeps a neutral look and has no clear button while it holds it, and clearing the field restores it.        | `initialValue`, `resetValue`   |
 | `presentation`       | `boolean`                      | Turns the form field into non-editable text.                                                                                                                          | `readonly` (native attribute)  |
 
 ### Tables
@@ -89,8 +92,4 @@ Directory of the names shared across components. Before naming a new input, chec
 
 Existing inputs that do not follow this directory yet. Renaming them is a breaking change: deprecate the old name and add the new one.
 
-- `hx` instead of `headingLevel`: `lu-callout`, `lu-empty-state-page`, `lu-empty-state-section`.
-- `hxStyle` instead of `headingStyle`: `lu-empty-state-page`.
-- `level` instead of `headingLevel`: `lu-vertical-navigation`.
-- `headingLevel` typed as a string (`'3'`) instead of a number: `lu-resource-card`.
 - `small` instead of `size="S"`: `lu-sortable-list`, `lu-sortable-list-item`, `lu-segmented-control`, `lu-segmented-control-tabs`, `lu-comment-block`.
