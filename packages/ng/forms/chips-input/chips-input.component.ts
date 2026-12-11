@@ -154,11 +154,9 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		const text = (event.target as HTMLInputElement).value;
 		// During an IME composition, the text is not final yet: it is split once the composition ends
 		if (text.includes(SEPARATOR) && !(event as InputEvent).isComposing) {
-			// A pasted list is split into chips, the text after the last separator is kept in the field
-			const parts = text.split(SEPARATOR);
-			const rest = parts.pop() ?? '';
-			this.#addValues(parts);
-			this.#setText(rest);
+			// A typed comma never gets here (see onKeydown): this text was pasted, and every entry of the list becomes a chip
+			this.#addValues(text.split(SEPARATOR));
+			this.#setText('');
 			return;
 		}
 		this.text.set(text);

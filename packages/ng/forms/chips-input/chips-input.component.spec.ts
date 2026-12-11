@@ -115,14 +115,14 @@ describe(ChipsInputComponent.name, () => {
 		expect(inputElement.value).toBe('');
 	});
 
-	it('should split a pasted list into chips and keep the text after the last comma', () => {
+	it('should turn every entry of a pasted list into a chip, the last one included', () => {
 		// Arrange
 		setup();
 		// Act
 		type('a, b,, c');
 		// Assert
-		expect(control.value).toEqual(['a', 'b']);
-		expect(inputElement.value).toBe(' c');
+		expect(control.value).toEqual(['a', 'b', 'c']);
+		expect(inputElement.value).toBe('');
 	});
 
 	it('should display the value written by the form', () => {
