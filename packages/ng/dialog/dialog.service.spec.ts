@@ -674,5 +674,22 @@ describe(LuDialogService.name, () => {
 			// Assert
 			expect(isPageScrollLocked()).toBe(false);
 		});
+
+		it.each<{ closing: string; close: (ref: LuDialogRef<GardenDialogComponent>) => void }>([
+			{ closing: 'dismissed', close: (ref) => ref.dismiss() },
+			{ closing: 'closed', close: (ref) => ref.close('Carrot') },
+		])('should release the page scroll when the dialog is $closing before the next render', ({ close }) => {
+			// Arrange
+			pageHeight = 5000;
+			const ref = service.open({ content: GardenDialogComponent });
+
+			// Act
+			close(ref);
+			TestBed.tick();
+
+			// Assert
+			expect(dialogElement()).toBeNull();
+			expect(isPageScrollLocked()).toBe(false);
+		});
 	});
 });
