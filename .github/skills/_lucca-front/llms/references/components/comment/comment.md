@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Comment or chat message with its author, alone or in a thread.
+
 ## Import
 
 ```typescript

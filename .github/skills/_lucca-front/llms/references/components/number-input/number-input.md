@@ -1,5 +1,7 @@
 # number-input
 
+> Number field.
+
 ## Import
 
 ```typescript

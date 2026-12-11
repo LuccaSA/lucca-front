@@ -117,7 +117,7 @@ export function resolveMinorVersion(minorStr: string): MinorResolution {
 		throw new Error(`Invalid minor version format: "${minorStr}". Expected "M.m" (e.g. "21.2") — the pipeline generates one skill per minor.`);
 	}
 	const { major, minor } = parsed;
-	const patchTags = listStableTags(major).filter((t) => parseVersion(t)!.minor === minor);
+	const patchTags = listStableTags(major).filter((t) => parseVersion(t).minor === minor);
 	if (patchTags.length === 0) {
 		throw new Error(`No stable git tag found for minor ${major}.${minor} (expected tags like v${major}.${minor}.0).`);
 	}
@@ -129,7 +129,7 @@ export function resolveMinorVersion(minorStr: string): MinorResolution {
 		patchTags,
 		technicalMinors: technicalMinorsCoveredBy(minorKey).map((t) => ({
 			...t,
-			patchTags: listStableTags(major).filter((tag) => parseVersion(tag)!.minor === parseMinor(t.minorKey)!.minor),
+			patchTags: listStableTags(major).filter((tag) => parseVersion(tag).minor === parseMinor(t.minorKey).minor),
 		})),
 	};
 }
@@ -261,9 +261,9 @@ export function resolveSourceVersion(ref: string, preparedMinor: string | null =
 	const minorKey = documentedMinor(taggedMinor, preparedMinor);
 	// A prepared minor has no tag yet: `tag` stays the last published one, where the changelogs stop.
 	const isPrepared = minorKey !== taggedMinor;
-	const { major, minor } = parseMinor(minorKey)!;
+	const { major, minor } = parseMinor(minorKey);
 	const sinceTag = pinnedSince === undefined ? previousMajorLastStableTag(major) : pinnedSince;
-	if (sinceTag && !(isStableTag(sinceTag) && parseVersion(sinceTag)!.major < major)) {
+	if (sinceTag && !(isStableTag(sinceTag) && parseVersion(sinceTag).major < major)) {
 		throw new Error(`${sinceTag} (sinceTag de versions.json) n'est pas un tag publié d'une majeure antérieure à la ${major}.`);
 	}
 	// A technical minor has no ZeroHeight release of its own: its design content is its covering minor's.
@@ -413,7 +413,7 @@ function listStableMajors(): number[] {
 					.map((t) => t.trim())
 					.filter((t) => /^v\d+\.\d+\.\d+$/.test(t))
 					.filter((t) => !UNPUBLISHED_TAGS.has(t))
-					.map((t) => parseVersion(t)!.major),
+					.map((t) => parseVersion(t).major),
 			),
 		].sort((a, b) => b - a);
 	} catch {

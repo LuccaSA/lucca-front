@@ -1,4 +1,4 @@
-// Pure helpers of bump-qa.mjs, kept apart so that the tests drive them without git, gh or npm.
+// Pure helpers of qa-luccasa.mjs, kept apart so that the tests drive them without git, gh or npm.
 
 /** The packages a Lucca Front release publishes, bumped together. */
 export const LF_PACKAGES = ['@lucca-front/ng', '@lucca-front/scss', '@lucca-front/icons', '@lucca/prisme'];
@@ -38,6 +38,27 @@ export function bumpPackageJson(text, version) {
 		});
 	}
 	return { text: next, changed };
+}
+
+/**
+ * Adds an `overrides` entry pinning every Lucca Front package to `version` in the package.json that owns a lockfile,
+ * the only one whose `overrides` npm reads. The packages of the repo that declare Lucca Front as a peer
+ * (`@lucca/integrations-front` wants `@lucca-front/ng@^21.2.0 || ^22.0.0`) would otherwise answer ERESOLVE: a range
+ * excludes pre-releases (`22.2.0-rc.5` does not satisfy `^22.0.0`), and a minor bump can leave a `~` peer behind.
+ * The QA tests whether the repo works on `version`, not whether its dependencies already declare it.
+ * An existing override object (`"@lucca-front/ng": { "date-fns": "$date-fns" }`) keeps its nested overrides and gets
+ * the version as its `"."` key. The file is re-serialised with its own indentation.
+ */
+export function addOverrides(text, version) {
+	const json = JSON.parse(text);
+	const indent = /^([ \t]+)"/m.exec(text)?.[1] ?? 2;
+	const overrides = { ...json.overrides };
+	for (const name of LF_PACKAGES) {
+		const current = overrides[name];
+		overrides[name] = current && typeof current === 'object' ? { ...current, '.': version } : version;
+	}
+	json.overrides = overrides;
+	return JSON.stringify(json, null, indent) + (text.endsWith('\n') ? '\n' : '');
 }
 
 /**

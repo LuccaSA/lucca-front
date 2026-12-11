@@ -34,6 +34,9 @@ export interface ComponentMetadata {
 	 * stories of the other family. Leave unset: grouping several families of the *same* component together
 	 * is the useful default (`Documentation/Forms/Date2/DateInput` and `.../Fields/DateInput/Angular`). */
 	storybookFamily?: string;
+	/** One line, in English, on what the component is for. Rendered at the top of `<slug>.md` and next to
+	 * its link in `llms.txt`, where an agent picks a component before opening any page. */
+	description?: string;
 }
 
 export type MetadataMap = Record<string, ComponentMetadata>;
@@ -128,10 +131,7 @@ export interface DiscoveredComponent {
  * @param version - Version config for git tag access
  * @returns Array of discovered components with their entries
  */
-export function discoverComponents(
-	storybookMap: Map<string, StorybookGroup>,
-	version: VersionConfig,
-): DiscoveredComponent[] {
+export function discoverComponents(storybookMap: Map<string, StorybookGroup>, version: VersionConfig): DiscoveredComponent[] {
 	const metadata = loadMetadataMap();
 	const ngPackages = listNgPackages(version.source);
 
@@ -144,9 +144,9 @@ export function discoverComponents(
 	// Storybook slugs that are legacy or contextual stories, not standalone components.
 	// They duplicate a real component under a different slug.
 	const EXCLUDED_SLUGS = new Set([
-		'radio',  // Legacy "Textfield Legacy/Radio" — use radiofield instead
+		'radio', // Legacy "Textfield Legacy/Radio" — use radiofield instead
 		'switch', // Isolated "Forms/Switch/Basic" — use switchfield instead
-		'icon',   // Contextual "Texts/Label/Icon" — use icons instead
+		'icon', // Contextual "Texts/Label/Icon" — use icons instead
 	]);
 
 	// Phase 1: Discover from Storybook groups
@@ -183,6 +183,7 @@ export function discoverComponents(
 			ngSelectors: meta?.ngSelectors,
 			scssComponent: meta?.scssComponent,
 			zeroheightPagePath: meta?.zeroheightPagePath,
+			description: meta?.description,
 		};
 
 		components.push({ slug: sbSlug, entry });
@@ -209,6 +210,7 @@ export function discoverComponents(
 			ngSelectors: meta.ngSelectors,
 			scssComponent: meta.scssComponent,
 			zeroheightPagePath: meta.zeroheightPagePath,
+			description: meta.description,
 		};
 
 		components.push({ slug, entry });
@@ -218,8 +220,8 @@ export function discoverComponents(
 	components.sort((a, b) => a.slug.localeCompare(b.slug));
 
 	// Stats
-	const withNg = components.filter(c => c.entry.ngPackage).length;
-	const withZh = components.filter(c => c.entry.zeroheightPagePath).length;
+	const withNg = components.filter((c) => c.entry.ngPackage).length;
+	const withZh = components.filter((c) => c.entry.zeroheightPagePath).length;
 	if (metadataSkipped > 0) {
 		console.log(`  🚫 ${metadataSkipped} metadata-only entries sans ngPackage ignorées (composant absent de cette version)`);
 	}

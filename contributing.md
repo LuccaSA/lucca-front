@@ -82,6 +82,15 @@ Overall, ask yourself: would I want to use this component, that input? Before de
 
 Finally, make sure you provide the right inputs and outputs for your component before releasing it, because once it's released, any change to its interface contract will result in a breaking change and nobody likes breaking changes.
 
+## <a name="browser-support"></a> Browser support
+
+Lucca Front follows [Angular's browser support](https://angular.dev/reference/versions#browser-support): the browsers in the *Baseline widely available* set. Lucca's commitment to its customers, [Quels sont les navigateurs et OS mobiles compatibles avec les applications Lucca ?](https://support.luccasoftware.com/s/article/quels-sont-les-navigateurs-et-os-mobiles-compatibles-avec-les-applications-lucca?language=fr) (in French), is based on the same policy.
+
+- A CSS or JavaScript feature that is *Baseline widely available* can be used freely.
+- A feature that is only *Baseline newly available*, or not Baseline at all, is allowed as a progressive enhancement only: the component must stay usable and fully styled without it.
+- A browser ignores a whole at-rule it does not know (`@scope`, for instance): a component whose base style lives in such a block shows up unstyled.
+- Check the status on the feature's MDN page or on [webstatus.dev](https://webstatus.dev), and say so in the pull request when you rely on a recent feature.
+
 ## <a name="pull-requests"></a> Pull requests
 
 Many contributions are now written with the help of AI agents. That is fine, but it changes what we need from you by the time the pull request reaches us.
@@ -90,6 +99,7 @@ Many contributions are now written with the help of AI agents. That is fine, but
 - **Understand what you are sending.** You should be able to explain every change in your pull request, and why it is there. Understanding the context you are working in often unlocks a better approach than the first one an agent finds.
 - **Review your own diff first.** Read the "Files changed" tab and leave an inline comment wherever a reviewer would ask "why?". Two or three are enough, and they beat a paragraph in the description because they sit where the question arises. It is also the cheapest way to catch what an agent did on the side, and if you cannot annotate a passage you probably should not send it yet.
 - **Check a fix before opening it.** Run `/recette-pr-fix` in Claude Code: in about 30 seconds it lints and tests what you changed, checks that your test fails without the fix, and lists what to watch. Once the PR is open, it posts before/after captures from the Storybook previews. In Claude Code, opening a fix PR is refused until the recette has run on the branch; to waive it on purpose (urgent hotfix, broken CI), ask Claude to skip it and say why. Without Claude Code, the main checks run by hand: `node .claude/skills/recette-pr-fix/scripts/branch-context.mjs`, then `node .claude/skills/recette-pr-fix/scripts/regression-check.mjs --base origin/master` (or the base the first script reports). Then open the PR with the bugfix template, which holds the recette checklist: GitHub only applies it when you add `&template=bugfix.md` to the URL of the "Open a pull request" page (`…/compare/master...<branch>?expand=1`), or with `gh pr create --template bugfix.md`.
+- **Check a feature before marking it as ready.** A feature pull request can be opened as a draft early, to move forward step by step. Before marking it as ready, run `/recette-pr-feature` in Claude Code: it checks the public API contract (JSDoc, transforms, naming against the [property names glossary](docs/property-names.md)), the wiring of a new component, and whether LuccaSA applications use what changes. Once the PR is open, it posts captures of each new variant from the Storybook preview. Without Claude Code, the contract and wiring checks run by hand: `node .claude/skills/recette-pr-feature/scripts/feature-context.mjs`. Open the PR with the feature template (`&template=feature.md`, or `gh pr create --template feature.md`).
 
 ### Draft or ready for review
 

@@ -1,4 +1,4 @@
-import { Overlay, OverlayContainer, OverlayRef } from '@angular/cdk/overlay';
+import { Overlay, OverlayContainer, OverlayPositionBuilder, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { Location } from '@angular/common';
 import { provideLocationMocks, SpyLocation } from '@angular/common/testing';
@@ -7,7 +7,7 @@ import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testin
 import { By, DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { config } from 'rxjs';
 import { TooltipPosition } from './tooltip-position';
-import { LuTooltipTriggerDirective } from './tooltip-trigger.directive';
+import { LuTooltipAnchorRef, LuTooltipTriggerDirective } from './tooltip-trigger.directive';
 
 @Component({
 	selector: 'lu-tooltip-late-host',
@@ -884,4 +884,168 @@ describe(`${LuTooltipTriggerDirective.name}: hovering the tooltip`, () => {
 			expect(bubble()?.style.getPropertyValue('--components-tooltip-animationDelay')).toBe(animationDelay);
 		}),
 	);
+});
+
+/** An anchor reference, the way an index table row hands its element over */
+@Component({
+	selector: 'lu-tooltip-garden-bed-test',
+	template: 'Garden bed',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class GardenBedComponent implements LuTooltipAnchorRef {
+	readonly elementRef = inject(ElementRef);
+
+	getElementRef(): ElementRef {
+		return this.elementRef;
+	}
+}
+
+@Component({
+	selector: 'lu-tooltip-anchored-host',
+	template: `
+		<lu-tooltip-garden-bed-test #bed />
+		<span #sign>Sign</span>
+		<span luTooltip="Water the leeks" [luTooltipAnchor]="anchor() === 'bed' ? bed : anchor() === 'sign' ? sign : null">Leeks</span>
+	`,
+	imports: [LuTooltipTriggerDirective, GardenBedComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class AnchoredHostComponent {
+	readonly anchor = signal<'bed' | 'sign' | null>(null);
+}
+
+describe(`${LuTooltipTriggerDirective.name}: anchor`, () => {
+	afterEach(() => {
+		overlayContainer().remove();
+	});
+
+	function originOf(anchor: 'bed' | 'sign' | null): { origin: unknown; fixture: ComponentFixture<AnchoredHostComponent> } {
+		const connectedTo = vi.spyOn(OverlayPositionBuilder.prototype, 'flexibleConnectedTo');
+		const fixture = TestBed.createComponent(AnchoredHostComponent);
+		fixture.componentInstance.anchor.set(anchor);
+		fixture.detectChanges();
+
+		hoverOver(triggerOf(fixture, 'Leeks'));
+
+		return { origin: connectedTo.mock.lastCall?.[0], fixture };
+	}
+
+	it('positions its tooltip next to its trigger without an anchor', fakeAsync(() => {
+		const { origin, fixture } = originOf(null);
+
+		expect((origin as ElementRef).nativeElement).toBe(triggerOf(fixture, 'Leeks'));
+	}));
+
+	it('positions its tooltip next to the element given as anchor', fakeAsync(() => {
+		const { origin, fixture } = originOf('sign');
+
+		expect(origin).toBe(triggerOf(fixture, 'Sign'));
+	}));
+
+	it('positions its tooltip next to the element of an anchor reference', fakeAsync(() => {
+		const { origin, fixture } = originOf('bed');
+
+		expect((origin as ElementRef).nativeElement).toBe(fixture.nativeElement.querySelector('lu-tooltip-garden-bed-test'));
+	}));
+});
+
+@Component({
+	selector: 'lu-tooltip-ellipsis-host',
+	template: `<span luTooltip luTooltipWhenEllipsis>Water the leeks, then the carrots</span>`,
+	imports: [LuTooltipTriggerDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class EllipsisHostComponent {}
+
+describe(`${LuTooltipTriggerDirective.name}: ellipsis measurement`, () => {
+	// happy-dom lays nothing out: the observers notify at once and the widths are set by each test
+	class NotifyingObserver {
+		constructor(private readonly callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {}
+
+		observe(target: Element): void {
+			setTimeout(() => this.callback([{ isIntersecting: true, target }]));
+		}
+
+		unobserve(): void {}
+
+		disconnect(): void {}
+	}
+
+	beforeEach(() => {
+		vi.stubGlobal('IntersectionObserver', NotifyingObserver);
+		vi.stubGlobal('ResizeObserver', NotifyingObserver);
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		overlayContainer().remove();
+	});
+
+	/** The computed style of an element, with some of its properties replaced */
+	function styleWith(style: CSSStyleDeclaration, overrides: Partial<Record<keyof CSSStyleDeclaration, string>>): CSSStyleDeclaration {
+		return new Proxy(style, {
+			get: (target, property) => {
+				if (property in overrides) {
+					return overrides[property as keyof CSSStyleDeclaration];
+				}
+				const value: unknown = Reflect.get(target, property, target);
+				return typeof value === 'function' ? (value as (...args: unknown[]) => unknown).bind(target) : value;
+			},
+		});
+	}
+
+	/** Measures a truncated trigger of `triggerWidth` whose text alone takes `textWidth` */
+	function measure(triggerWidth: string, textWidth: string): HTMLElement {
+		const fixture = TestBed.createComponent(EllipsisHostComponent);
+		const trigger = triggerOf(fixture, 'Water the leeks, then the carrots');
+		const getComputedStyle = globalThis.getComputedStyle.bind(globalThis);
+		vi.spyOn(globalThis, 'getComputedStyle').mockImplementation((element) => {
+			if (element === trigger) {
+				return styleWith(getComputedStyle(element), { textOverflow: 'ellipsis', display: 'block', width: triggerWidth });
+			}
+			// the hidden clone the directive measures the text with
+			if (element.getAttribute('aria-hidden') === 'true' && element.parentElement === document.body) {
+				return styleWith(getComputedStyle(element), { width: textWidth });
+			}
+			return getComputedStyle(element);
+		});
+
+		// visibility, then resize notification, then the after-render phases, then the accessibility effect
+		fixture.detectChanges();
+		for (let pass = 0; pass < 3; pass++) {
+			tick();
+			TestBed.tick();
+		}
+		return trigger;
+	}
+
+	it('makes a trigger whose text is wider focusable, and shows the text on hover', fakeAsync(() => {
+		const trigger = measure('100px', '120px');
+
+		expect(trigger.getAttribute('tabindex')).toBe('0');
+
+		hoverOver(trigger);
+		expect(bubble()?.textContent).toBe('Water the leeks, then the carrots');
+	}));
+
+	it('leaves a trigger whose text fits out of the tab order and closed', fakeAsync(() => {
+		const trigger = measure('100px', '80px');
+
+		expect(trigger.hasAttribute('tabindex')).toBe(false);
+
+		hoverOver(trigger);
+		expect(tooltipPanel()).toBeNull();
+	}));
+
+	it('ignores a difference of less than a thousandth of a pixel between the text and its trigger', fakeAsync(() => {
+		const trigger = measure('100px', '100.0004px');
+
+		expect(trigger.hasAttribute('tabindex')).toBe(false);
+	}));
+
+	it('counts a text a thousandth of a pixel wider than its trigger as truncated', fakeAsync(() => {
+		const trigger = measure('100px', '100.001px');
+
+		expect(trigger.getAttribute('tabindex')).toBe('0');
+	}));
 });

@@ -87,7 +87,7 @@ function groupStoriesByComponent(entries: any[], baseUrl: string): Map<string, S
 			});
 		}
 
-		const group = groups.get(key)!;
+		const group = groups.get(key);
 
 		if (type === 'docs') {
 			if (!group.docsEntry) {
@@ -124,10 +124,7 @@ function groupStoriesByComponent(entries: any[], baseUrl: string): Map<string, S
  * the SCSS block. Such a story is returned as `confident: false` so that `resolveStoryFrameworks()`
  * (story-source.ts) can settle it from the file contents.
  */
-export function classifyFramework(
-	importPath: string | undefined,
-	titleParts: string[],
-): { framework: 'angular' | 'html-css'; confident: boolean } {
+export function classifyFramework(importPath: string | undefined, titleParts: string[]): { framework: 'angular' | 'html-css'; confident: boolean } {
 	// Tier 1 — story folder layout. Authoritative whenever the split is in place.
 	if (importPath) {
 		if (importPath.includes('/angular/')) return { framework: 'angular', confident: true };

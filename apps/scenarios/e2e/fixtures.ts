@@ -47,6 +47,19 @@ export const mainLayoutBannerFalsePositive: KnownAxeViolation = {
 };
 
 /**
+ * The initials of `lu-user-picture` lack contrast on most of the backgrounds generated from the name of the
+ * user. Every page gets it, through the avatar of the banner.
+ */
+export const userPictureInitialsContrast: KnownAxeViolation = {
+	rule: 'color-contrast',
+	selector: 'lu-user-picture .avatar-picture-initials',
+	reason: 'the initials of lu-user-picture fail the WCAG AA contrast ratio on most generated backgrounds (#5791)',
+};
+
+/** Known violations of the shell of the app, which every page gets: to pass to an audit of a whole page */
+export const shellKnownViolations: readonly KnownAxeViolation[] = [mainLayoutBannerFalsePositive, userPictureInitialsContrast];
+
+/**
  * Runs axe on the page, or on part of it, at any step of a journey: a dialog or a panel closed by the end
  * of the journey would never be audited otherwise.
  */

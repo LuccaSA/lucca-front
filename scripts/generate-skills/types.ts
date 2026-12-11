@@ -68,6 +68,8 @@ export interface ComponentEntry {
 	since?: string;
 	/** Maximum LF version where this component exists (exclusive). */
 	until?: string;
+	/** What the component is for, in one line (from component-metadata.json). */
+	description?: string;
 }
 
 export interface ComponentMap {

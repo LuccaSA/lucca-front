@@ -1,5 +1,7 @@
 # calendar2
 
+> Inline calendar to pick a day, week, month or year (`lu-calendar2`, `@lucca-front/ng/date2`).
+
 ## Import
 
 ```typescript

@@ -1,5 +1,7 @@
 # core-select-occupation-category
 
+> Occupation category options for `simple-select` and `multi-select`, loaded from the Lucca API.
+
 ## Import
 
 ```typescript

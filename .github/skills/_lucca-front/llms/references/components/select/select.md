@@ -1,5 +1,7 @@
 # select
 
+> Deprecated select (`lu-select`); use `simple-select` or `multi-select`.
+
 ## Import
 
 ```typescript
