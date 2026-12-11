@@ -18,7 +18,7 @@ Component selector : `lu-horizontal-navigation`
 import { HorizontalNavigationComponent, HorizontalNavigationLinkDirective } from '@lucca-front/ng/horizontal-navigation';
 ```
 
-[Basic](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-angular-basic--basic)
+[Basic](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-angular-basic--basic)
 
 </tab>
 <tab>
@@ -29,7 +29,7 @@ import { HorizontalNavigationComponent, HorizontalNavigationLinkDirective } from
 import { HorizontalNavigationComponent, HorizontalNavigationTabComponent } from '@lucca-front/ng/horizontal-navigation';
 ```
 
-[Basic](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-angular-tabs--basic)
+[Basic](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-angular-tabs--basic)
 
 </tab>
 </tabs>
@@ -51,14 +51,14 @@ Classe CSS : `.horizontalNavigation`
 
 <tab-title>**Base**</tab-title>
 
-[Basic](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-html-css-basic--basic)
+[Basic](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-html-css-basic--basic)
 
 </tab>
 <tab>
 
 <tab-title>**Compteur**</tab-title>
 
-[Count](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-html-css-count--count)
+[Count](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-html-css-count--count)
 
 </tab>
 <tab>
@@ -67,14 +67,14 @@ Classe CSS : `.horizontalNavigation`
 
 Ce menu intègre un `container` pour s'aligner horizontalement au contenu de la page.
 
-[Container](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-html-css-container--container)
+[Container](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-html-css-container--container)
 
 </tab>
 <tab>
 
 <tab-title>**Scrollbox**</tab-title>
 
-[Scrollbox](https://lucca-front.lucca.io/master/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-html-css-scrollbox--scrollbox)
+[Scrollbox](https://lucca-front.lucca.io/v22.1/storybook/iframe.html?id=documentation-navigation-horizontalnavigation-html-css-scrollbox--scrollbox)
 
 </tab>
 </tabs>
