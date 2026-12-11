@@ -1,3 +1,10 @@
+### 22.2.0
+
+#### Changed
+
+- Boolean inputs accept `undefined`, read as `false`.
+- The `AI` gradient uses the `grape` palette instead of `orchid`.
+
 ### 22.1.3
 
 #### Fixed

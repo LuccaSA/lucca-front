@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Changed
+
+- Boolean inputs (`luTooltipDisabled`…) no longer accept an uncalled signal or `null`.
+
 ### 22.1.4
 
 #### Fixed

@@ -1,3 +1,15 @@
+### 22.2.0
+
+#### Added
+
+- `headingLevel` input on `lu-empty-state-page` and `lu-empty-state-section`, and `headingStyle` input on `lu-empty-state-page`, typed with the new `EMPTY_STATE_HEADING_LEVEL` / `EMPTY_STATE_HEADING_STYLE` constants and `EmptyStateHeadingLevel` / `EmptyStateHeadingStyle` types.
+- `luEmptyStateDescription` and `luEmptyStateSlotTop` directives to project the description and the top slot, as an alternative to their template inputs.
+
+#### Deprecated
+
+- `hx` and `hxStyle` inputs — use `headingLevel` and `headingStyle` instead.
+- `EMPTY_STATE_HX` and `EMPTY_STATE_HX_STYLE` constants, `Hx` and `HxStyle` types — use `EMPTY_STATE_HEADING_LEVEL`, `EMPTY_STATE_HEADING_STYLE`, `EmptyStateHeadingLevel` and `EmptyStateHeadingStyle` instead.
+
 ### 22.0.0
 
 #### Changed

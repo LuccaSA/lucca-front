@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Changed
+
+- On devices that can hover, the keyboard shortcuts of the options are revealed on hover and focus.
+
 ### 22.1.4
 
 #### Fixed

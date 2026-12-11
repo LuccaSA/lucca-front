@@ -1,3 +1,13 @@
+### 22.2.0
+
+#### Added
+
+- `luIndexTableBodyGroup` directive to project the group content of `tbody[luIndexTableBody]`, as an alternative to its template input.
+
+#### Deprecated
+
+- Mass selection row (`.indexTable-head-row.mod-massSelection`, `.indexTable-head-row-cell-massSelection` and the `massSelection` mixin), without replacement.
+
 ### 22.1.0
 
 #### Changed
