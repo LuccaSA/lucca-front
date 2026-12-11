@@ -19,7 +19,7 @@ const config: StorybookConfig = {
 	addons: [getAbsolutePath('@storybook/addon-a11y'), getAbsolutePath('@storybook/addon-docs'), getAbsolutePath('@storybook/addon-mcp'), getAbsolutePath('@storybook/addon-vitest')],
 	framework: {
 		name: getAbsolutePath('@storybook/angular-vite'),
-		options: {},
+		options: { propsTable: 'inputs' },
 	},
 	typescript: {
 		// The `typescript` package stays on 6.x (Angular's compiler requires it), the docgen reads component types with the TypeScript 7.1 native API.
