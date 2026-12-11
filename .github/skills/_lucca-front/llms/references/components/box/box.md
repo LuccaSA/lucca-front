@@ -15,6 +15,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Container that groups content on a background, optionally dismissible or with an arrow.
+
 ## Import
 
 ```typescript

@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Field wrapper that adds label, help message, error and counter around any input.
+
 ## Import
 
 ```typescript
@@ -54,7 +56,7 @@ import { FormFieldComponent, InputDirective, PresentationDisplayDirective } from
 
 | Property | Type | Required | Notes |
 |----------|------|----------|-------|
-| `rolePresentationLabel` | `unknown` | — | — |
+| `rolePresentationLabel` | `unknown` | — | ⚠️ **Déprécié** : since 22.1.4; remove it, without replacement: it no longer has any effect, a `label` element allows no role. |
 | `layout` | `FormFieldLayout` | — | — |
 
 ### InputDirective (directive)

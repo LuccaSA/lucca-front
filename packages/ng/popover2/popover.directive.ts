@@ -237,6 +237,10 @@ export class PopoverDirective implements OnDestroy {
 	}
 
 	onMouseClick(): void {
+		// Enter and Space on a button fire a click too: without the click trigger, it belongs to the trigger's own action
+		if (!this.luPopoverTrigger().includes('click')) {
+			return;
+		}
 		if (this.opened()) {
 			this.#componentRef?.close();
 			this.#listenToMouseLeave = true;

@@ -78,12 +78,6 @@ export class TimeRangePickerComponent implements ControlValueAccessor, OnInit, V
 
 	DEFAULT_TIME_VALUE = DEFAULT_TIME_VALUE;
 
-	constructor() {
-		if (this.#formFieldRef) {
-			this.#formFieldRef.rolePresentationLabel.set(true);
-		}
-	}
-
 	ngOnInit() {
 		this.#ngControl = this.#injector.get(NgControl);
 	}

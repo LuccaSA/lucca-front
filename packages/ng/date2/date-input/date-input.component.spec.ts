@@ -6,6 +6,7 @@ import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { By } from '@angular/platform-browser';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { addDays } from 'date-fns';
+import type { Mock } from 'vitest';
 import { CalendarMode } from '../calendar2/calendar-mode';
 import { DATE_FORMAT, DateFormat } from '../date2.type';
 import { DateInputComponent } from './date-input.component';
@@ -534,6 +535,106 @@ describe('DateInputComponent', () => {
 
 				expect(formControl.value).toEqual(new Date(2024, 0, 15));
 			});
+		});
+	});
+
+	describe('Escape', () => {
+		let pageListener: Mock<(event: Event) => void>;
+
+		beforeEach(() => {
+			pageListener = vi.fn();
+			document.addEventListener('keydown', pageListener);
+		});
+
+		afterEach(() => document.removeEventListener('keydown', pageListener));
+
+		function pressEscape(input: HTMLInputElement): void {
+			input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+			fixture.detectChanges();
+		}
+
+		function getPopover(): PopoverDirective {
+			return fixture.debugElement.query(By.directive(PopoverDirective)).injector.get(PopoverDirective);
+		}
+
+		it('should close the calendar without letting Escape reach the page, so a dialog around the field stays open', () => {
+			// Arrange
+			const input = createHost(new FormControl<Date | null>(null));
+			input.focus();
+			input.click();
+			fixture.detectChanges();
+
+			// Act
+			pressEscape(input);
+
+			// Assert
+			expect(getPopover().opened()).toBe(false);
+			expect(pageListener).not.toHaveBeenCalled();
+		});
+
+		it('should let Escape reach the page when the calendar is closed, so a dialog around the field can close', () => {
+			// Arrange
+			const input = createHost(new FormControl<Date | null>(null));
+			input.focus();
+
+			// Act
+			pressEscape(input);
+
+			// Assert
+			expect(pageListener).toHaveBeenCalledOnce();
+		});
+	});
+
+	describe('day reachable by Tab', () => {
+		function openCalendar(input: HTMLInputElement): void {
+			input.focus();
+			input.click();
+			fixture.detectChanges();
+		}
+
+		function closeCalendar(): void {
+			fixture.debugElement.query(By.directive(PopoverDirective)).injector.get(PopoverDirective).close();
+			fixture.detectChanges();
+		}
+
+		// The calendar is rendered in the overlay container, outside of the fixture
+		function getTabbableCell(): HTMLButtonElement | null {
+			return document.querySelector('.calendar-table-body-row-cell-action[tabindex="0"]');
+		}
+
+		it('should give the Tab to the written day when a value is written after the calendar was opened', () => {
+			// Arrange
+			const formControl = new FormControl<Date | null>(new Date(2026, 9, 20));
+			const input = createHost(formControl);
+			openCalendar(input);
+			closeCalendar();
+
+			// Act
+			formControl.setValue(new Date(2026, 1, 10));
+			fixture.detectChanges();
+			openCalendar(input);
+
+			// Assert
+			expect(getTabbableCell()?.textContent).toContain('10');
+		});
+
+		it('should give the Tab to the first month after min when zooming in on a year', () => {
+			// Arrange
+			const input = createHost(new FormControl<Date | null>(new Date(2026, 11, 1)), new Date(2026, 10, 20));
+			openCalendar(input);
+			const dateInput = fixture.debugElement.query(By.directive(DateInputComponent)).componentInstance as DateInputComponent & { changeCalendarMode(calendarMode: CalendarMode | null): void };
+			dateInput.changeCalendarMode('year');
+			fixture.detectChanges();
+			const year2026 = [...document.querySelectorAll<HTMLButtonElement>('[luCalendar2Mode="year"]')].find((button) => button.textContent?.includes('2026'));
+
+			// Act
+			year2026?.click();
+			fixture.detectChanges();
+
+			// Assert
+			const tabbableCell = getTabbableCell();
+			expect(tabbableCell?.getAttribute('lucalendar2mode')).toBe('month');
+			expect(tabbableCell?.disabled).toBe(false);
 		});
 	});
 

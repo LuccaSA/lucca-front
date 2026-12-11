@@ -17,6 +17,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Status message in the page (success, warning or error state, or any palette), with an optional list of feedback items.
+
 ## Import
 
 ```typescript

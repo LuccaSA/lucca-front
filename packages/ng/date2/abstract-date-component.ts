@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, isDevMode, linkedSignal, LOCALE_ID, output, signal } from '@angular/core';
 import { intlInputOptions, isNotNil, luBooleanAttribute, luNullableBooleanAttribute } from '@lucca-front/ng/core';
+import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { addMonths, addYears, FirstWeekContainsDateOptions, isAfter, isBefore, isSameMonth, startOfDay, startOfMonth, startOfWeek, WeekOptions } from 'date-fns';
 import { WEEK_INFO } from './calendar.token';
 import { CalendarMode } from './calendar2/calendar-mode';
@@ -178,6 +179,15 @@ export abstract class AbstractDateComponent {
 				this.currentDate.set(addMonths(this.currentDate(), direction));
 				this.tabbableDate.set(addMonths(this.tabbableDate() ?? 0, direction));
 				break;
+		}
+	}
+
+	escapeDown(event: Event, popoverRef: PopoverDirective): void {
+		if (popoverRef.opened()) {
+			// CDK hands Escape to the topmost overlay once it reaches the body. The calendar is already closed by
+			// then, so a dialog or popover around the field would get it and close as well.
+			event.stopPropagation();
+			popoverRef.close();
 		}
 	}
 }

@@ -1,5 +1,7 @@
 # sortable-list
 
+> List whose items can be reordered by drag and drop.
+
 ## Import
 
 ```typescript

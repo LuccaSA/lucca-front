@@ -1,3 +1,9 @@
+### 22.1.4
+
+#### Fixed
+
+- A trailing disclosure button no longer touches the edge of its tab.
+
 ### 22.1.1
 
 #### Changed

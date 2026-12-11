@@ -1,5 +1,7 @@
 # card
 
+> Card container: HTML/CSS only up to 22.1, `lu-card` from 22.2.
+
 ## Import
 
 ```typescript

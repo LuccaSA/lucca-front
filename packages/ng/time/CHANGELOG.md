@@ -9,6 +9,12 @@
 
 - `lu-duration-picker`: `max` now defaults to `P99D` in `days` unit, `PT99H` in `hoursMinutes` unit as before.
 - `lu-duration-picker`: the `part` of a `durationChange` event whose source is `control` can now be `days`.
+### 22.1.4
+
+#### Fixed
+
+- `lu-time-picker` and `lu-duration-picker` compile when bound with signal forms (`[formField]`) to a field without a `min()` or `max()` rule.
+- `lu-time-range-picker`: the label and the arrow between start and end no longer get `role="presentation"`.
 
 ### 22.1.3
 

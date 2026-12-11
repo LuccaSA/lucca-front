@@ -11,6 +11,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Duration field in hours and minutes.
+
 ## Import
 
 ```typescript

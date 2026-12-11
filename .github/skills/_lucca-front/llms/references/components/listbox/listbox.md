@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> List of selectable options, flat or as a tree.
+
 ## Import
 
 ```typescript

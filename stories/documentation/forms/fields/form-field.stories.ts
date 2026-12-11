@@ -154,7 +154,7 @@ export default {
 			table: { category: 'models', type: { summary: 'FormFieldLayout' }, defaultValue: { summary: 'default' } },
 		},
 		rolePresentationLabel: {
-			description: "Applique role='presentation' au label du champ dans le cas où celui-ci ne doit pas être lu par le lecteur d’écran.",
+			description: '[Deprecated] Sans remplacement : n’a plus d’effet, un élément <code>label</code> n’accepte aucun rôle.',
 			table: { category: 'models' },
 		},
 		intl: intlArgType(luFormFieldTranslations, 'LuFormFieldTranslations'),

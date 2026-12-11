@@ -1,5 +1,7 @@
 # highlight-text
 
+> Highlighted text.
+
 ## Import
 
 ```typescript

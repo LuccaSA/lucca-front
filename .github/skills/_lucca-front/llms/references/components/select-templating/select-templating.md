@@ -19,6 +19,8 @@
   - 22.1.0
   - 22.0.0
 
+> Directives shared by `simple-select` and `multi-select`: option template, groups, disabled options, total count.
+
 ## Import
 
 ```typescript

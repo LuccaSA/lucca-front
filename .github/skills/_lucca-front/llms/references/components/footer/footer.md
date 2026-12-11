@@ -11,6 +11,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Footer bar holding the actions of a page or a form.
+
 ## Import
 
 ```typescript

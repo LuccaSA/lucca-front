@@ -74,7 +74,7 @@ export function writeAngularApiPage(skillsDir: string, version: VersionConfig, a
 	// A file can be re-exported by several entrypoints (a secondary entrypoint and its parent
 	// barrel): each symbol is kept once, under the first package that surfaces it.
 	const seen = new Set<string>();
-	const keep = <T,>(kind: string, list: T[], name: (s: T) => string, file: (s: T) => string | undefined): T[] =>
+	const keep = <T>(kind: string, list: T[], name: (s: T) => string, file: (s: T) => string | undefined): T[] =>
 		list.filter((s) => {
 			const key = symbolKey(kind, name(s), file(s));
 			if (attached.has(key) || seen.has(key)) return false;
@@ -87,11 +87,36 @@ export function writeAngularApiPage(skillsDir: string, version: VersionConfig, a
 		const raw = extractPackageSymbols(pkg, version);
 		if (!raw) continue;
 		const symbols = {
-			providers: keep('provider', raw.providers, (s) => s.name, (s) => s.sourceFile),
-			tokens: keep('token', raw.tokens, (s) => s.name, (s) => s.sourceFile),
-			pipes: keep('pipe', raw.pipes, (s) => s.name, (s) => s.sourceFile),
-			services: keep('service', raw.services, (s) => s.className, (s) => s.sourceFile),
-			deprecatedModules: keep('module', raw.deprecatedModules, (s) => s.className, (s) => s.sourceFile),
+			providers: keep(
+				'provider',
+				raw.providers,
+				(s) => s.name,
+				(s) => s.sourceFile,
+			),
+			tokens: keep(
+				'token',
+				raw.tokens,
+				(s) => s.name,
+				(s) => s.sourceFile,
+			),
+			pipes: keep(
+				'pipe',
+				raw.pipes,
+				(s) => s.name,
+				(s) => s.sourceFile,
+			),
+			services: keep(
+				'service',
+				raw.services,
+				(s) => s.className,
+				(s) => s.sourceFile,
+			),
+			deprecatedModules: keep(
+				'module',
+				raw.deprecatedModules,
+				(s) => s.className,
+				(s) => s.sourceFile,
+			),
 		};
 		const total = symbols.providers.length + symbols.tokens.length + symbols.pipes.length + symbols.services.length + symbols.deprecatedModules.length;
 		if (total === 0) continue;
