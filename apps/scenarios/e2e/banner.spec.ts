@@ -22,6 +22,8 @@ test('The skip links lead to the navigations and to the content', async ({ page 
 	// lands on an empty body, and the content link finds no content to focus
 	await expect(page.getByRole('main')).toBeAttached();
 	await test.step('They are the first links reached with the keyboard', async () => {
+		// The app starts its mocked API before it renders: Tab only once the page shows
+		await expect(page.getByRole('heading', { name: 'Planning des récoltes', level: 1 })).toBeVisible();
 		await page.keyboard.press('Tab');
 		await expect(page.getByRole('link', { name: 'Aller à la navigation principale' })).toBeFocused();
 	});
