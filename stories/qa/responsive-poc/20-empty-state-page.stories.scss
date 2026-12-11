@@ -1,0 +1,4 @@
+@use '@lucca-front/scss/src/components/emptyState/exports' as emptyState;
+
+// What an application writes, scoped to this story
+@include emptyState.responsive('container', $scope: '.pocEmptyStatePageStory');

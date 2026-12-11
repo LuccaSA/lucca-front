@@ -1,0 +1,73 @@
+@use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods';
+
+$narrowMaxDefault: 'S';
+$wideMinDefault: 'S';
+
+// The layout cannot query its own width: it follows its parent, the zone named main, and not the nearest zone.
+// The wideM layouts too: in a zone, the application sets the breakpoint where it calls the mixin, with $scope if needed.
+@mixin responsive(
+	$at: 'container',
+	$containerName: 'main',
+	$narrowMin: null,
+	$narrowMax: null,
+	$narrowInverted: false,
+	$wideMin: null,
+	$wideMax: null,
+	$wideInverted: false,
+	$scope: null
+) {
+	@if not $narrowMin and not $narrowMax {
+		$narrowMax: $narrowMaxDefault;
+	}
+
+	@if not $wideMin and not $wideMax {
+		$wideMin: $wideMinDefault;
+	}
+
+	$selector: '.mainLayout';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .mainLayout';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .mainLayout';
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	// Out of any layer the call is written in: the output belongs to the layers of Lucca Front
+	@at-root (without: layer) {
+		// stylelint-disable-next-line layer-name-pattern
+		@layer #{config.$layers};
+
+		@layer responsive {
+			#{$selector} {
+				@if $at == none {
+					@include mods.notNarrow;
+					@include mods.notWide;
+				} @else {
+					@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
+						@include mods.narrow;
+					}
+
+					@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
+						@include mods.notNarrow;
+					}
+
+					@include media.query(($wideMin, $wideMax), $inverted: $wideInverted, $at: $at, $name: $name) {
+						@include mods.wide;
+					}
+
+					@include media.query(($wideMin, $wideMax), $inverted: not $wideInverted, $at: $at, $name: $name) {
+						@include mods.notWide;
+					}
+				}
+			}
+		}
+	}
+}

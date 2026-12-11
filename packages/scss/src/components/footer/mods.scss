@@ -10,6 +10,12 @@
 	--components-footer-actions-margin: 0;
 }
 
+@mixin notNarrow {
+	--components-footer-direction: row;
+	--components-footer-alignItems: center;
+	--components-footer-actions-margin: auto;
+}
+
 @mixin insideDialog {
 	--components-footer-paddingInline: var(--pr-t-spacings-300);
 	--commons-container-padding: 0;
@@ -17,6 +23,7 @@
 	--components-footer-isolation: isolate;
 }
 
+// deprecated: the margins follow --commons-container-paddingInline
 @mixin wide {
 	--components-footer-paddingInline: var(--pr-t-spacings-400);
 }

@@ -30,3 +30,15 @@
 @mixin overflow {
 	--components-container-minInlineSize: fit-content;
 }
+
+// Page spacing, from S: in the root variables by default (on the screen), on the components that read it when the application calls the mixin.
+// Not in the variables of the container: its default comes from the root.
+@mixin wide {
+	--commons-container-paddingInline: var(--pr-t-spacings-400);
+	--commons-container-padding: 0 var(--commons-container-paddingInline);
+}
+
+@mixin notWide {
+	--commons-container-paddingInline: var(--pr-t-spacings-200);
+	--commons-container-padding: 0 var(--commons-container-paddingInline);
+}

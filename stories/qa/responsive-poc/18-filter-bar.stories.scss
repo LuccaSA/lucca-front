@@ -1,0 +1,6 @@
+@use '@lucca-front/scss/src/components/filterBar/exports' as filterBar;
+@use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
+
+// What an application writes, scoped to this story
+@include filterBar.responsive('container', $scope: '.pocFilterBarStory');
+@include segmentedControl.responsive('container', $scope: '.pocFilterBarStory');

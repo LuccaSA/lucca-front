@@ -99,6 +99,11 @@ type BaseLuDialogConfig<C, TData = LuDialogData<C>> = {
 	 * Should the dialog have a neutral background?
 	 */
 	surfaceDefault?: boolean;
+
+	/**
+	 * Declares the dialog as a zone followed by the components switched to container queries (ignored with the fitContent size)
+	 */
+	zone?: boolean;
 };
 
 export type LuDialogConfig<T, TData = LuDialogData<T>> = [TData] extends [never] ? Omit<BaseLuDialogConfig<T, TData>, 'data'> : BaseLuDialogConfig<T, TData>;

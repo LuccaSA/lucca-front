@@ -1,3 +1,8 @@
+@use 'mods' as defaults;
+
 @mixin vars {
+	@include defaults.notCompact;
+	@include defaults.notNarrow;
+
 	--components-errorPage-background: var(--pr-t-elevation-surface-raised);
 }

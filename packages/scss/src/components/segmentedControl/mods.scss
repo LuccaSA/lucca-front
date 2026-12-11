@@ -17,3 +17,8 @@
 	--components-segmentedControl-direction: column;
 	--components-segmentedControl-width: auto;
 }
+
+@mixin notVertical {
+	--components-segmentedControl-direction: row;
+	--components-segmentedControl-width: fit-content;
+}

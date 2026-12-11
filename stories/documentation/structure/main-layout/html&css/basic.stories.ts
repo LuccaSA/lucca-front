@@ -20,6 +20,8 @@ interface MainLayoutHTMLBasicStory {
 	illustrationEndStart: string;
 	palette: string;
 	responsive: 'wideM' | '';
+	contentZone: boolean;
+	sidebarZone: boolean;
 }
 
 export default {
@@ -87,6 +89,15 @@ export default {
 			},
 			description: 'Modifie le comportement responsive du layout.',
 		},
+		sidebarZone: {
+			if: { arg: 'sidebar', truthy: true },
+			description:
+				'Déclare le panneau latéral comme zone (`container-name: zone`, `container-type: inline-size`) et lui donne une largeur de 20rem quand le layout est en ligne (`--components-mainLayout-sidebar-inlineSizeWide`).',
+		},
+		contentZone: {
+			description:
+				'Déclare le contenu comme zone (`container-name: zone`, `container-type: inline-size`) : les composants dont l’application appelle la mixin `responsive` suivent sa largeur plutôt que celle de l’écran.',
+		},
 	},
 	render: (args: MainLayoutHTMLBasicStory) => {
 		const domain = CDN_URL;
@@ -142,6 +153,8 @@ export default {
 
 		const paletteClass = args.palette && args.palette !== 'none' ? ` palette-${args.palette}` : ``;
 		const responsiveClass = args.responsive ? ` mod-${args.responsive}` : ``;
+		const contentZoneClass = args.contentZone ? ` mod-contentZone` : ``;
+		const sidebarZoneClass = args.sidebar && args.sidebarZone ? ` mod-sidebarZone` : ``;
 
 		const sidebarContainer = args.sidebar
 			? `
@@ -243,7 +256,7 @@ export default {
 				`,
 			],
 			template: `
-		<main role="main" class="mainLayout${paletteClass}${responsiveClass}">${bubblesStartEndContainer}${bubblesEndStartContainer}${sidebarContainer}
+		<main role="main" class="mainLayout${paletteClass}${responsiveClass}${contentZoneClass}${sidebarZoneClass}">${bubblesStartEndContainer}${bubblesEndStartContainer}${sidebarContainer}
 			<div class="mainLayout-content">
 				<div class="mainLayout-content-inside">${headerContainer}${content}${footerContainer}
 				</div>
@@ -270,5 +283,7 @@ export const Basic = {
 		illustrationEndStart: '',
 		palette: 'none',
 		responsive: '',
+		contentZone: false,
+		sidebarZone: false,
 	},
 };

@@ -33,15 +33,15 @@ export default {
 		// SCSS specific
 		// ============================================================================================
 		'scss/at-function-pattern': [
-			'^(([a-z][a-zA-Z0-9]*)((-(([a-z0-9]+[a-zA-Z0-9]*)|([A-Z]+))+)*)|[A-Z]+)$',
+			'^_?(([a-z][a-zA-Z0-9]*)((-(([a-z0-9]+[a-zA-Z0-9]*)|([A-Z]+))+)*)|[A-Z]+)$',
 			{
-				message: (functionName) => `Expected "${functionName}" to match pattern foo(-bar(Baz)*)*`,
+				message: (functionName) => `Expected "${functionName}" to match pattern (_)foo(-bar(Baz)*)*`,
 			},
 		],
 		'scss/at-mixin-pattern': [
-			'^(([a-z][a-zA-Z0-9]*)((-(([a-z0-9]+[a-zA-Z0-9]*)|([A-Z]+))+)*)|[A-Z]+)$',
+			'^_?(([a-z][a-zA-Z0-9]*)((-(([a-z0-9]+[a-zA-Z0-9]*)|([A-Z]+))+)*)|[A-Z]+)$',
 			{
-				message: `Expected @mixin name to match pattern foo(-bar(Baz)*)*`,
+				message: `Expected @mixin name to match pattern (_)foo(-bar(Baz)*)*`,
 			},
 		],
 		'scss/at-rule-conditional-no-parentheses': null,
@@ -54,9 +54,9 @@ export default {
 			},
 		],
 		'scss/dollar-variable-pattern': [
-			'^([a-z][a-zA-Z0-9]*)((-(([a-z0-9]+[a-zA-Z0-9]*)|([A-Z]+))+)*)$',
+			'^_?([a-z][a-zA-Z0-9]*)((-(([a-z0-9]+[a-zA-Z0-9]*)|([A-Z]+))+)*)$',
 			{
-				message: (variable) => `Expected "${variable}" to match pattern $foo(-bar(Baz)*)*`,
+				message: (variable) => `Expected "${variable}" to match pattern $(_)foo(-bar(Baz)*)*`,
 			},
 		],
 		'scss/operator-no-newline-before': null,

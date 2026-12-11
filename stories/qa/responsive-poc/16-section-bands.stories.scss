@@ -1,0 +1,4 @@
+@use '@lucca-front/scss/src/components/section/exports' as section;
+
+// What an application writes, scoped to this story
+@include section.responsive('container', $scope: '.pocSectionBandsStory');

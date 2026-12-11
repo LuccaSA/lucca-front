@@ -26,35 +26,72 @@
 	}
 }
 
-@mixin outsideDialogMediaMaxM {
-	display: none;
-}
-
-@mixin listMediaMinS {
-	--components-approbationInbox-list-marginInlineEnd: var(--pr-t-spacings-400);
-	--components-approbationInbox-list-marginInlineStart: var(--pr-t-spacings-400);
-}
-
-@mixin listMediaMinM {
-	--components-approbationInbox-list-inlineSize: 17rem;
-	--components-approbationInbox-list-marginInlineEnd: 0;
-}
-
-@mixin listMediaMinL {
-	--components-approbationInbox-list-inlineSize: 22.5rem;
-}
-
-@mixin listMediaMaxM {
+@mixin listAlone {
+	--components-approbationInbox-list-inlineSize: auto;
+	--components-approbationInbox-list-marginInlineEnd: var(--components-approbationInbox-list-aloneMarginInline);
+	--components-approbationInbox-list-marginInlineStart: var(--components-approbationInbox-list-aloneMarginInline);
+	--components-approbationInbox-list-marginBlockEnd: var(--components-approbationInbox-list-aloneMarginInline);
 	--components-approbationInbox-list-footer-backgroundColor: var(--pr-t-elevation-surface-raised);
 	--components-approbationInbox-list-footer-borderRadius: 0;
-	--components-approbationInbox-list-footer-marginBlock: var(--pr-t-spacings-150) calc(var(--pr-t-spacings-300) * -1);
+	--components-approbationInbox-list-footer-marginBlock: var(--pr-t-spacings-150) calc(var(--components-approbationInbox-list-marginBlockEnd) * -1);
 	--components-approbationInbox-list-footer-paddingBlock: var(--pr-t-spacings-100) var(--pr-t-spacings-200);
-	--components-approbationInbox-list-footer-paddingInline: var(--pr-t-spacings-400);
+
+	// POC — fix to bring from master: from edge to edge, like the margins of the list
+	--components-approbationInbox-list-footer-paddingInline: var(--components-approbationInbox-list-aloneMarginInline);
 	--components-approbationInbox-list-footer-marginInline: calc(var(--components-approbationInbox-list-footer-paddingInline) * -1);
 }
 
-@mixin listMediaMaxS {
-	--components-approbationInbox-list-footer-paddingInline: var(--pr-t-spacings-300);
+@mixin notListAlone {
+	--components-approbationInbox-list-inlineSize: var(--components-approbationInbox-list-sideInlineSize);
+	--components-approbationInbox-list-marginInlineEnd: 0;
+	--components-approbationInbox-list-marginInlineStart: var(--pr-t-spacings-400);
+	--components-approbationInbox-list-marginBlockEnd: var(--pr-t-spacings-300);
+	--components-approbationInbox-list-footer-backgroundColor: var(--pr-t-elevation-surface-sunken);
+	--components-approbationInbox-list-footer-borderRadius: var(--pr-t-border-radius-structure);
+	--components-approbationInbox-list-footer-marginBlock: 0;
+	--components-approbationInbox-list-footer-paddingBlock: var(--pr-t-spacings-100);
+	--components-approbationInbox-list-footer-paddingInline: var(--pr-t-spacings-100);
+	--components-approbationInbox-list-footer-marginInline: 0;
+}
+
+@mixin detailListAlone {
+	--components-approbationInbox-detail-display: none;
+}
+
+@mixin notDetailListAlone {
+	--components-approbationInbox-detail-display: flex;
+}
+
+@mixin mainLayoutSidebarListAlone {
+	--components-approbationInbox-mainLayoutSidebar-blockSize: 100%;
+}
+
+@mixin notMainLayoutSidebarListAlone {
+	--components-approbationInbox-mainLayoutSidebar-blockSize: auto;
+}
+
+@mixin wideMargins {
+	--components-approbationInbox-list-aloneMarginInline: var(--pr-t-spacings-400);
+}
+
+@mixin notWideMargins {
+	--components-approbationInbox-list-aloneMarginInline: var(--pr-t-spacings-200);
+}
+
+@mixin wideList {
+	--components-approbationInbox-list-sideInlineSize: 22.5rem;
+}
+
+@mixin notWideList {
+	--components-approbationInbox-list-sideInlineSize: 17rem;
+}
+
+@mixin wrappedHeader {
+	--components-approbationInbox-detail-header-main-flexWrap: wrap;
+}
+
+@mixin notWrappedHeader {
+	--components-approbationInbox-detail-header-main-flexWrap: nowrap;
 }
 
 @mixin blockLastChild {
@@ -66,13 +103,15 @@
 }
 
 @mixin mainLayoutSidebar {
+	block-size: var(--components-approbationInbox-mainLayoutSidebar-blockSize);
 	overflow: visible;
 }
 
-@mixin mainLayoutSidebarMediaMaxM {
-	block-size: 100%;
-}
+@mixin mainLayoutContentInsideBlock {
+	// The container of the detail already has its own vertical margins: the ones of the block would add up
+	--components-mainLayout-content-inside-block-firstLastOfType-marginBlock: 0;
 
-@mixin detailMediaMaxL {
-	--components-approbationInbox-detail-header-main-flexWrap: wrap;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
 }

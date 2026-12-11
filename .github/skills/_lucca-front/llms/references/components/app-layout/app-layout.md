@@ -24,6 +24,7 @@ import { AppLayoutComponent } from '@lucca-front/ng/app-layout';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `mobileNavSideBottom` | `mobileNavSideBottom` | `boolean` | `false` | — | `luBooleanAttribute` | Déplace la navigation latérale en bas de l’écran sur mobile. |
+| `mainZone` | `mainZone` | `boolean` | `false` | — | `luBooleanAttribute` | Déclare la zone principale comme zone nommée `main` (`container-name: main`, `container-type: inline-size`) : les layout… |
 
 ## Related files
 

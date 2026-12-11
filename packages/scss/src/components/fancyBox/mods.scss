@@ -5,6 +5,13 @@
 	--components-fancyBox-content-foregroundStartEnd-insetBlockStart: -0.5rem;
 }
 
+@mixin notNarrow {
+	--components-fancyBox-content-foregroundStartEnd-insetBlockStart: -1.5rem;
+	--components-fancyBox-content-foregroundStartEnd-insetInlineEnd: -10rem;
+	--components-fancyBox-content-foregroundStartEnd-inlineSize: 12.5rem;
+	--components-fancyBox-content-foregroundStartEnd-blockSize: 10rem;
+}
+
 @mixin S {
 	--components-fancyBox-contentMinInlineSize: min(17rem, 100%);
 	--components-fancyBox-contentPaddingBlock: var(--pr-t-spacings-150);

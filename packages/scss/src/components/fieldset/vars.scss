@@ -1,7 +1,10 @@
+@use 'mods' as defaults;
+
 @mixin vars {
+	@include defaults.notNarrow;
+
 	--components-fieldset-title: var(--pr-t-font-heading-3);
 	--components-fieldset-gap: var(--pr-t-spacings-100);
 	--components-fieldset-contentMaxWidth: var(--components-form-maxWidth, 50rem);
 	--components-fieldset-title-iconRotation: 0deg;
-	--components-fieldset-title-content-flexWrap: nowrap;
 }

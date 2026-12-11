@@ -1,8 +1,10 @@
 // All component mixins are exported to this file.
-// This file is always present and is never modified.
+// This file is always present.
+// The `responsive` line only exists for a component that can follow the width of a zone.
 // Calling only this file generates no additional CSS weight.
 
 @forward 'vars';
 @forward 'mods';
 @forward 'states';
 @forward 'component';
+@forward 'responsive' hide $narrowMaxDefault;

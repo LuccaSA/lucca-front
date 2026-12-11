@@ -1,0 +1,17 @@
+@use '@lucca-front/scss/src/components/footer/exports' as footer;
+
+// What an application writes: a call whose scope holds the whole application, overlays included
+@include footer.responsive('media', $scope: '.pocFooterDialogStory');
+
+// The dialog and its backdrop are fixed to the viewport: in this story, they open over the simulated application only,
+// and over the measure lines, like any overlay
+.pocFooterDialogStory-app {
+	contain: layout;
+	position: relative;
+	z-index: 2;
+}
+
+// The shell sticks to the edges of the Storybook canvas, whose padding is 1rem: so does the backdrop
+.pocFooterDialogStory-app .dialog_backdrop {
+	inset: -1rem -1rem 0;
+}

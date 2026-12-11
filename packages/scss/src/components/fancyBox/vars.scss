@@ -1,15 +1,14 @@
+@use 'mods' as defaults;
+
 @mixin vars {
+	@include defaults.notNarrow;
+
 	--components-fancyBox-paddingInline: var(--pr-t-spacings-200);
 	--components-fancyBox-marginInline: auto;
 	--components-fancyBox-contentMinBlockSize: 7rem;
 	--components-fancyBox-contentMinInlineSize: min(22rem, 100%);
 	--components-fancyBox-contentPaddingBlock: var(--pr-t-spacings-300);
 	--components-fancyBox-contentPaddingInline: var(--pr-t-spacings-700);
-
-	--components-fancyBox-content-foregroundStartEnd-insetBlockStart: -1.5rem;
-	--components-fancyBox-content-foregroundStartEnd-insetInlineEnd: -10rem;
-	--components-fancyBox-content-foregroundStartEnd-inlineSize: 12.5rem;
-	--components-fancyBox-content-foregroundStartEnd-blockSize: 10rem;
 
 	--components-fancyBox-content-backgroundStartEnd-insetBlockStart: var(--components-fancyBox-content-foregroundStartEnd-insetBlockStart);
 	--components-fancyBox-content-backgroundStartEnd-insetInlineEnd: var(--components-fancyBox-content-foregroundStartEnd-insetInlineEnd);

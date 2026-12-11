@@ -70,6 +70,11 @@
 			@include fullScreen;
 		}
 
+		// A zone measures its own width: not with fitContent, whose width comes from the content
+		&.mod-zone:not(.mod-fitContent) {
+			@include zone;
+		}
+
 		&:has(.dialog-inside-header-actionOptional:not(:empty)) {
 			@include withAction;
 		}

@@ -14,6 +14,11 @@
 	--components-appLayout-navSide-overflowY: visible;
 }
 
+@mixin mainZone {
+	--components-appLayout-main-containerName: main;
+	--components-appLayout-main-containerType: inline-size;
+}
+
 @mixin withNoBanner {
 	--commons-banner-height: 0px;
 }

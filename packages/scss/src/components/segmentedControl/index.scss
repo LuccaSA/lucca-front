@@ -1,4 +1,5 @@
 @use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
 @use 'exports' as *;
 
 // stylelint-disable-next-line selector-disallowed-list -- Deprecated: .viewTabs.
@@ -7,6 +8,10 @@
 	@layer components {
 		@include vars;
 		@include component;
+
+		@include media.max(responsive.$verticalMaxDefault) {
+			@include vertical;
+		}
 	}
 
 	@layer mods {
@@ -15,10 +20,6 @@
 		}
 
 		&.mod-vertical {
-			@include vertical;
-		}
-
-		@include media.max('XXS') {
 			@include vertical;
 		}
 	}

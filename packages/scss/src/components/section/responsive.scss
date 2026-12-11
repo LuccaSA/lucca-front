@@ -1,0 +1,48 @@
+@use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods';
+
+$compactMaxDefault: 'S';
+$narrowMaxDefault: 'XS';
+
+@mixin responsive($at: 'container', $containerName: 'zone', $narrowMax: $narrowMaxDefault, $compactMax: $compactMaxDefault, $scope: null) {
+	$selector: '.section';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .section';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .section';
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	// Out of any layer the call is written in: the output belongs to the layers of Lucca Front
+	@at-root (without: layer) {
+		// stylelint-disable-next-line layer-name-pattern
+		@layer #{config.$layers};
+
+		@layer responsive {
+			#{$selector} {
+				@if $at == none {
+					@include mods.notS;
+				} @else {
+					@include media.query((null, $narrowMax), $at: $at, $name: $name) {
+						@include mods.XS;
+					}
+
+					@include media.query(($narrowMax, $compactMax), $at: $at, $name: $name) {
+						@include mods.S;
+					}
+
+					@include media.query(($compactMax, null), $at: $at, $name: $name) {
+						@include mods.notS;
+					}
+				}
+			}
+		}
+	}
+}
