@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Vertical navigation menu with groups of links.
+
 ## Import
 
 ```typescript

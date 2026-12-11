@@ -49,6 +49,17 @@ class GardenTriggerComponent {
 	readonly dialog = inject(LuDialogService);
 }
 
+/** Dialog content that opens its own dialogs, through a trigger rendered inside it */
+@Component({
+	selector: 'lu-garden-shed-dialog-test',
+	template: '<lu-garden-trigger-test />',
+	imports: [GardenTriggerComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class GardenShedDialogComponent {
+	readonly trigger = viewChild.required(GardenTriggerComponent);
+}
+
 type GardenDialogConfig = Omit<LuDialogConfig<GardenDialogComponent>, 'content'>;
 
 describe(LuDialogService.name, () => {
@@ -136,6 +147,91 @@ describe(LuDialogService.name, () => {
 
 			// Assert
 			expect(dialogElement()?.getAttribute('role')).toBe('alertdialog');
+		});
+	});
+
+	describe('modal', () => {
+		let page: HTMLElement;
+
+		/** The Tab stops the focus trap puts around the dialog */
+		function focusTrapAnchors(): HTMLElement[] {
+			return [...overlay().querySelectorAll<HTMLElement>('.cdk-focus-trap-anchor')];
+		}
+
+		beforeEach(() => {
+			// The page content next to the overlay container
+			page = document.createElement('main');
+			document.body.append(page);
+		});
+
+		afterEach(() => page.remove());
+
+		it('should hide the rest of the page from assistive technologies by default', () => {
+			// Act
+			open();
+			TestBed.tick();
+
+			// Assert
+			expect(page.getAttribute('aria-hidden')).toBe('true');
+		});
+
+		it('should trap the focus by default', () => {
+			// Act
+			open();
+
+			// Assert
+			expect(focusTrapAnchors().length).toBeGreaterThan(0);
+			expect(focusTrapAnchors().every((anchor) => anchor.getAttribute('tabindex') === '0')).toBe(true);
+		});
+
+		it('should leave the rest of the page to assistive technologies when modal is false', () => {
+			// Act
+			open({ modal: false });
+			TestBed.tick();
+
+			// Assert
+			expect(page.hasAttribute('aria-hidden')).toBe(false);
+		});
+
+		it('should let the focus leave the dialog when modal is false', () => {
+			// Act
+			open({ modal: false });
+
+			// Assert
+			expect(focusTrapAnchors().some((anchor) => anchor.hasAttribute('tabindex'))).toBe(false);
+		});
+
+		it('should keep the class the dialog layout relies on when modal is false', () => {
+			// Act
+			open({ modal: false });
+
+			// Assert
+			expect(dialogElement()?.classList).toContain('cdk-dialog-container');
+		});
+
+		it('should still trap the focus of a dialog opened from a non-modal one', () => {
+			// Arrange
+			const shed = service.open({ content: GardenShedDialogComponent, modal: false });
+			TestBed.tick();
+
+			// Act
+			shed.instance!.trigger().dialog.open({ content: GardenDialogComponent });
+			TestBed.tick();
+
+			// Assert
+			const dialogs = overlay().querySelectorAll<HTMLElement>('[role="dialog"]');
+			const anchors = [...dialogs[1].parentElement!.querySelectorAll<HTMLElement>('.cdk-focus-trap-anchor')];
+			expect(anchors.length).toBeGreaterThan(0);
+			expect(anchors.every((anchor) => anchor.getAttribute('tabindex') === '0')).toBe(true);
+		});
+
+		it('should still focus the dialog content when modal is false', () => {
+			// Act
+			open({ modal: false });
+			TestBed.tick();
+
+			// Assert
+			expect(dialogElement()?.contains(document.activeElement)).toBe(true);
 		});
 	});
 
@@ -510,6 +606,54 @@ describe(LuDialogService.name, () => {
 		expect(dialogElement()).toBeNull();
 	});
 
+	describe('opened from a popover', () => {
+		let popoverTrigger: HTMLButtonElement;
+		let popover: HTMLElement;
+		let popoverButton: HTMLButtonElement;
+
+		beforeEach(() => {
+			// The markup a popover2 trigger and its content leave in the page
+			popoverTrigger = document.createElement('button');
+			popoverTrigger.setAttribute('aria-controls', 'popover-content-garden');
+			popover = document.createElement('lu-popover-content');
+			popover.id = 'popover-content-garden';
+			popoverButton = document.createElement('button');
+			popover.append(popoverButton);
+			document.body.append(popoverTrigger, popover);
+			popoverButton.focus();
+		});
+
+		afterEach(() => {
+			popoverTrigger.remove();
+			popover.remove();
+		});
+
+		it('should give the focus back to the trigger of the popover once the popover has closed', () => {
+			// Arrange
+			const ref = open();
+			popover.remove();
+
+			// Act
+			ref.dismiss();
+			TestBed.tick();
+
+			// Assert
+			expect(document.activeElement).toBe(popoverTrigger);
+		});
+
+		it('should give the focus back to the element of the popover while the popover is still open', () => {
+			// Arrange
+			const ref = open();
+
+			// Act
+			ref.dismiss();
+			TestBed.tick();
+
+			// Assert
+			expect(document.activeElement).toBe(popoverButton);
+		});
+	});
+
 	describe('page scroll', () => {
 		// happy-dom lays nothing out: the height of the page is set by each test
 		let pageHeight = 0;
@@ -563,6 +707,23 @@ describe(LuDialogService.name, () => {
 			open({ cdkConfigOverride: { scrollStrategy: TestBed.inject(Overlay).scrollStrategies.noop() } });
 
 			// Assert
+			expect(isPageScrollLocked()).toBe(false);
+		});
+
+		it.each<{ closing: string; close: (ref: LuDialogRef<GardenDialogComponent>) => void }>([
+			{ closing: 'dismissed', close: (ref) => ref.dismiss() },
+			{ closing: 'closed', close: (ref) => ref.close('Carrot') },
+		])('should release the page scroll when the dialog is $closing before the next render', ({ close }) => {
+			// Arrange
+			pageHeight = 5000;
+			const ref = service.open({ content: GardenDialogComponent });
+
+			// Act
+			close(ref);
+			TestBed.tick();
+
+			// Assert
+			expect(dialogElement()).toBeNull();
 			expect(isPageScrollLocked()).toBe(false);
 		});
 	});

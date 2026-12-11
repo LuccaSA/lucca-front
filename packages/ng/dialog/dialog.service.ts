@@ -1,10 +1,11 @@
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { Overlay } from '@angular/cdk/overlay';
-import { afterNextRender, EnvironmentInjector, ErrorHandler, inject, Injectable, Injector, Renderer2 } from '@angular/core';
+import { afterNextRender, DOCUMENT, EnvironmentInjector, ErrorHandler, inject, Injectable, Injector, Renderer2 } from '@angular/core';
 import { merge, take } from 'rxjs';
 import { filter, switchMap, takeUntil } from 'rxjs/operators';
 import { LuDialogConfig, LuDialogData, LuDialogRef, LuDialogResult } from './model';
 import { DISMISSED_VALUE } from './model/dialog-ref';
+import { NonModalDialogContainerComponent } from './non-modal-dialog-container.component';
 
 @Injectable()
 export class LuDialogService {
@@ -15,6 +16,8 @@ export class LuDialogService {
 	#injector = inject(Injector);
 
 	#environmentInjector = inject(EnvironmentInjector);
+
+	#document = inject(DOCUMENT);
 
 	#errorHandler = inject(ErrorHandler);
 
@@ -36,12 +39,16 @@ export class LuDialogService {
 				modeClasses = ['mod-drawer', 'mod-fromBottom'];
 				break;
 		}
+		const focusFallback = this.#popoverTriggerOfFocusedElement();
+
 		// Built explicitly (rather than left to CDK's default) so we can force a re-check below.
 		const scrollStrategy = config.cdkConfigOverride?.scrollStrategy ?? this.#overlay.scrollStrategies.block();
 
 		const cdkRef = this.#cdkDialog.open(config.content, {
 			ariaModal: config.modal ?? true,
 			hasBackdrop: config.modal ?? true,
+			// Without a backdrop, the page stays usable: Tab and assistive technologies have to reach it too
+			...(config.modal === false ? { container: NonModalDialogContainerComponent } : {}),
 			data: 'data' in config ? config.data : null,
 			disableClose: true,
 			closeOnDestroy: true,
@@ -75,7 +82,15 @@ export class LuDialogService {
 		// overflows at attach time, which can miss for dialogs opened asynchronously (e.g. via a route).
 		// With `provideLuDialog()` on a directive, `#injector` is the trigger's node injector.
 		// A `lu-dropdown-action` trigger is already destroyed by this click: `afterNextRender` on it would throw `NG0911`.
-		afterNextRender(() => scrollStrategy.enable(), { injector: this.#environmentInjector });
+		afterNextRender(
+			() => {
+				// A dialog closed in between has already released the scroll: enabling it again would lock the page.
+				if (cdkRef.overlayRef.hasAttached()) {
+					scrollStrategy.enable();
+				}
+			},
+			{ injector: this.#environmentInjector },
+		);
 
 		if (cdkRef.componentRef) {
 			const renderer = cdkRef.componentRef.injector.get(Renderer2);
@@ -98,6 +113,26 @@ export class LuDialogService {
 				});
 		}
 
+		if (focusFallback) {
+			// The popover the dialog was opened from has closed meanwhile, taking the element that had the focus with it:
+			// the focus goes back to the popover's trigger instead of being lost.
+			cdkRef.closed.pipe(take(1)).subscribe(() => {
+				const focused = this.#document.activeElement;
+				if ((!focused || focused === this.#document.body) && !focusFallback.focusedElement.isConnected && focusFallback.trigger.isConnected) {
+					focusFallback.trigger.focus();
+				}
+			});
+		}
+
 		return luDialogRef;
+	}
+
+	/** The focused element, when it is inside a popover, and the trigger of that popover */
+	#popoverTriggerOfFocusedElement(): { focusedElement: Element; trigger: HTMLElement } | null {
+		const focusedElement = this.#document.activeElement;
+		// Matched through the DOM rather than an import, to keep the popover out of the dialog bundle
+		const popoverId = focusedElement?.closest('lu-popover-content')?.id;
+		const trigger = popoverId ? this.#document.querySelector<HTMLElement>(`[aria-controls="${popoverId}"]`) : null;
+		return focusedElement && trigger ? { focusedElement, trigger } : null;
 	}
 }

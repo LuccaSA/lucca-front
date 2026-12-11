@@ -22,6 +22,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Table listing resources, with clickable rows, selection and row actions.
+
 ## Import
 
 ```typescript

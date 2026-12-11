@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Field wrapper that adds label, help message, error and counter around any input.
+
 ## Import
 
 ```typescript

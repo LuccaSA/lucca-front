@@ -5,8 +5,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	checkShippable,
+	COMPONENT_PAGE,
 	deployedSkillUrl,
 	isRemoteOnly,
+	readDescription,
 	RELATIVE_MD_PATH,
 	renderIndex,
 	rewriteRemoteLinks,
@@ -89,6 +91,17 @@ describe('renderIndex', () => {
 		expect(new Set(links).size).toBe(links.length);
 	});
 
+	it('names each component by its slug, followed by its description', () => {
+		const index = renderIndex(manifest.minor, files, {
+			ref: 'master',
+			linkRemoteOnly: false,
+			descriptions: { 'references/components/button/button.md': 'Triggers an action.' },
+		});
+
+		expect(index).toContain('- [button](llms/references/components/button/button.md): Triggers an action.\n');
+		expect(index).toContain('- [callout](llms/references/components/callout/callout.md)\n');
+	});
+
 	it('links remote-only files on the deploy of the ref when they are not shipped', () => {
 		const index = renderIndex(manifest.minor, files, { ref: 'v22.0.5', linkRemoteOnly: true });
 
@@ -96,6 +109,24 @@ describe('renderIndex', () => {
 		expect(index).toContain(`](${remote}/references/documentation/`);
 		expect(index).toContain('](https://lucca-front.lucca.io/v22.0.5/storybook/)');
 		expect(index).toContain('](https://prisme.lucca.io)');
+	});
+});
+
+describe('readDescription', () => {
+	it('reads the description above the first section, after the table of contents', () => {
+		expect(readDescription('# button\n\n**Sommaire**\n\n- Import\n\n> Triggers an action.\n\n## Import\n\n> Not this one.\n')).toBe(
+			'Triggers an action.',
+		);
+	});
+
+	it('finds none on a page without one', () => {
+		expect(readDescription('# button\n\n## Import\n\n> Not this one.\n')).toBeNull();
+	});
+
+	it('finds one on every component page of the committed skill, which llms.txt lists it with', () => {
+		const missing = files.filter((f) => COMPONENT_PAGE.test(f)).filter((f) => !readDescription(readFileSync(join(skillDir, f), 'utf8')));
+
+		expect(missing).toEqual([]);
 	});
 });
 

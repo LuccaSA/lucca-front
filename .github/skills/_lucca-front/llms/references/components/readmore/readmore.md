@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Text cut after a few lines, with a link to show the rest.
+
 ## Import
 
 ```typescript

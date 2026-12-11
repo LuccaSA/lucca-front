@@ -1,5 +1,7 @@
 # text-flow
 
+> Spacing between headings, paragraphs and lists in long text.
+
 ## Import
 
 ```typescript

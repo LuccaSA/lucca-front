@@ -1,5 +1,7 @@
 # number-format-input
 
+> Number field formatted as a decimal, a currency, a percentage or a unit.
+
 ## Import
 
 ```typescript

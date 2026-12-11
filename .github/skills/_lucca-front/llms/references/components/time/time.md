@@ -13,6 +13,8 @@
 - Changelog
   - 22.0.0
 
+> Time package: time, time range and duration fields.
+
 ## Import
 
 ```typescript

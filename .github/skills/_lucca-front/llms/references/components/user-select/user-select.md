@@ -1,5 +1,7 @@
 # user-select
 
+> Deprecated user select; use `simple-select` or `multi-select` with `core-select-user`.
+
 ## Import
 
 ```typescript
