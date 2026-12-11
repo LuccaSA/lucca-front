@@ -1,5 +1,5 @@
 import { CdkObserveContent } from '@angular/cdk/observers';
-import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, Injector, input, OnDestroy, ViewEncapsulation } from '@angular/core';
+import { afterNextRender, AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, Injector, input, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { intlInputOptions, PortalDirective } from '@lucca-front/ng/core';
@@ -27,6 +27,8 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 
 	#elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
+	#injector = inject(Injector);
+
 	readonly config = inject(POPOVER_CONFIG);
 
 	readonly destroyRef = inject(DestroyRef);
@@ -35,7 +37,7 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 
 	content = this.config.content;
 
-	#focusManager = new PopoverFocusTrap(this.#elementRef.nativeElement, this.config.triggerElement, inject(Injector));
+	#focusManager = new PopoverFocusTrap(this.#elementRef.nativeElement, this.config.triggerElement, this.#injector);
 
 	readonly closed$ = new Subject<void>();
 
@@ -76,8 +78,17 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 	}
 
 	ngAfterViewInit(): void {
-		this.#focusManager.attachAnchors();
-		if (!this.config.disableCloseButtonFocus) {
+		// Inline, the native Tab order goes from the trigger into the content, then on to what follows: no anchors needed.
+		if (this.config.location !== 'inline') {
+			this.#focusManager.attachAnchors();
+		}
+		if (this.config.location === 'inline') {
+			// Native behavior: the focus stays on the trigger, Tab enters the content. Unless the content
+			// explicitly asks for a starting point (`cdkFocusInitial`, e.g. the missing date of a range filter).
+			if (!this.config.disableCloseButtonFocus) {
+				afterNextRender(() => this.#elementRef.nativeElement.querySelector<HTMLElement>('[cdkFocusInitial]')?.focus(), { injector: this.#injector });
+			}
+		} else if (!this.config.disableCloseButtonFocus) {
 			void this.#focusManager.focusInitialElementWhenReady();
 		}
 	}
@@ -86,8 +97,8 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 		this.#focusManager.focusInitialElement();
 	}
 
-	close(): void {
-		if (!this.config.disableInitialTriggerFocus) {
+	close(options?: { restoreFocus?: boolean }): void {
+		if (!this.config.disableInitialTriggerFocus && options?.restoreFocus !== false) {
 			// Focus initial trigger element
 			this.config.triggerElement.focus();
 		}
