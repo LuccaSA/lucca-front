@@ -97,6 +97,7 @@
 | Token | Type | Description |
 |-------|------|-------------|
 | `LU_NATIVE_DATE_ADAPTER_OPTIONS` | `ILuNativeDateAdapterOptions` | — |
+| `LU_RANGE_SELECTION_TRANSLATIONS` | `unknown` | — |
 | `LOCALE_PLURAL_RULES` | `unknown` | — |
 
 ### Pipes
