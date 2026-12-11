@@ -1,5 +1,5 @@
-// Tests of bump-qa: the pure helpers directly, `status` and `close` from outside with a stub `gh` on PATH.
-// Run: node --test .claude/skills/bump-qa/scripts/bump-qa.test.mjs
+// Tests of qa-luccasa: the pure helpers directly, `status` and `close` from outside with a stub `gh` on PATH.
+// Run: node --test .claude/skills/qa-luccasa/scripts/qa-luccasa.test.mjs
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import {
+	addOverrides,
 	bumpPackageJson,
 	classify,
 	declaredPackages,
@@ -19,7 +20,7 @@ import {
 	qaRunId,
 } from './lib.mjs';
 
-const SCRIPT = path.join(import.meta.dirname, 'bump-qa.mjs');
+const SCRIPT = path.join(import.meta.dirname, 'qa-luccasa.mjs');
 
 describe('bumpPackageJson', () => {
 	const procurement =
@@ -98,6 +99,33 @@ describe('owningLockFolder', () => {
 
 	it('answers undefined when no lockfile governs the manifest', () => {
 		assert.equal(owningLockFolder('front/package.json', locks()), undefined);
+	});
+});
+
+describe('addOverrides', () => {
+	const all = (version) => ({
+		'@lucca-front/ng': version,
+		'@lucca-front/scss': version,
+		'@lucca-front/icons': version,
+		'@lucca/prisme': version,
+	});
+
+	it('pins every Lucca Front package in overrides, with the indentation of the file', () => {
+		const text = addOverrides('{\n\t"name": "front",\n\t"dependencies": { "@lucca-front/ng": "22.2.0-rc.5" }\n}\n', '22.2.0-rc.5');
+		assert.deepEqual(JSON.parse(text).overrides, all('22.2.0-rc.5'));
+		assert.match(text, /^\t"name"/m);
+		assert.ok(text.endsWith('}\n'));
+	});
+
+	it('keeps the other overrides and nests the version in an existing override object', () => {
+		const engagement = JSON.stringify({
+			overrides: { 'date-fns': '3.6.0', '@lucca-front/ng': { 'date-fns': '$date-fns' }, '@lucca/prisme': '22.1.0' },
+		});
+		assert.deepEqual(JSON.parse(addOverrides(engagement, '22.2.0')).overrides, {
+			...all('22.2.0'),
+			'date-fns': '3.6.0',
+			'@lucca-front/ng': { 'date-fns': '$date-fns', '.': '22.2.0' },
+		});
 	});
 });
 
@@ -180,7 +208,7 @@ describe('classify', () => {
 
 /** Runs the script with a stub `gh` answering from `answers` (first matching prefix wins) and logging its calls. */
 function runScript(args, answers) {
-	const dir = mkdtempSync(path.join(tmpdir(), 'bump-qa-test-'));
+	const dir = mkdtempSync(path.join(tmpdir(), 'qa-luccasa-test-'));
 	const log = path.join(dir, 'calls.log');
 	writeFileSync(path.join(dir, 'answers.json'), JSON.stringify(answers));
 	const stub = `#!/usr/bin/env node

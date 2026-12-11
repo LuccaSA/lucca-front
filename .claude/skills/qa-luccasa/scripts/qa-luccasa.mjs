@@ -3,9 +3,9 @@
 // their front CI is green, and closes them once the report is done.
 //
 // Usage:
-//   node .claude/skills/bump-qa/scripts/bump-qa.mjs open <version> [--repos A,B] [--dry-run]
-//   node .claude/skills/bump-qa/scripts/bump-qa.mjs status <version> [--repos A,B] [--trigger] [--json]
-//   node .claude/skills/bump-qa/scripts/bump-qa.mjs close <version> [--repos A,B]
+//   node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs open <version> [--repos A,B] [--dry-run]
+//   node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs status <version> [--repos A,B] [--trigger] [--json]
+//   node .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs close <version> [--repos A,B]
 //
 // Exit codes: 0 done; 3 (status only) a QA run is not finished yet; 1 usage error or a repo failed.
 // Needs `gh` authenticated with push rights on the repos, `git` set to sign commits, and npm access to
@@ -18,6 +18,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import {
 	DEFAULT_REPOS,
+	addOverrides,
 	branchName,
 	bumpPackageJson,
 	classify,
@@ -44,7 +45,7 @@ const { values, positionals } = parseArgs({
 const [command, version] = positionals;
 
 if (!['open', 'status', 'close'].includes(command) || !isVersion(version ?? '')) {
-	console.error('Usage: bump-qa.mjs (open|status|close) <version> [--repos A,B] [--dry-run] [--trigger] [--json]');
+	console.error('Usage: qa-luccasa.mjs (open|status|close) <version> [--repos A,B] [--dry-run] [--trigger] [--json]');
 	console.error('<version> is a published version of @lucca-front/ng, such as 22.2.0 or 22.2.0-rc.1.');
 	process.exit(1);
 }
@@ -101,7 +102,7 @@ function openOne(repo) {
 		return `⏭️  branch ${branch} exists without an open pull request: delete it or reopen its pull request`;
 	}
 	const base = gh('repo', 'view', `${ORG}/${repo}`, '--json', 'defaultBranchRef', '-q', '.defaultBranchRef.name');
-	const dir = mkdtempSync(path.join(tmpdir(), `bump-qa-${repo}-`));
+	const dir = mkdtempSync(path.join(tmpdir(), `qa-luccasa-${repo}-`));
 	try {
 		run('gh', ['repo', 'clone', `${ORG}/${repo}`, dir, '--', '--depth', '1', '--branch', base, '--quiet']);
 		const files = run('git', ['ls-files', '*package.json'], { cwd: dir }).stdout.split('\n').filter(Boolean);
@@ -128,8 +129,11 @@ function openOne(repo) {
 		const lockFolders = new Set(changed.map((file) => owningLockFolder(file, hasLock)).filter(Boolean));
 		for (const folder of lockFolders) {
 			const lock = path.join(dir, folder, 'package-lock.json');
+			const manifest = path.join(dir, folder, 'package.json');
+			writeFileSync(manifest, addOverrides(readFileSync(manifest, 'utf8'), version));
 			writeFileSync(lock, dropFromLock(readFileSync(lock, 'utf8')).text);
-			// Peer conflicts with the repo's other dependencies surface here, before anything is pushed.
+			// The overrides lift the Lucca Front peer ranges of the repo's dependencies: any other peer conflict
+			// surfaces here, before anything is pushed.
 			run('npm', ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: path.join(dir, folder) });
 			const wrong = Object.entries(lockedVersions(readFileSync(lock, 'utf8'))).filter(([, versions]) =>
 				versions.some((v) => v !== version),
@@ -150,7 +154,13 @@ function openOne(repo) {
 		const body = [
 			'## Description',
 			'',
-			`Montée de Lucca Front en ${version} pour faire tourner la QA de ce dépôt sur cette version avant sa diffusion. Cette PR draft est ouverte par le skill \`bump-qa\` de lucca-front, et fermée une fois le rapport de QA fait.`,
+			`PR de test, **à ne pas merger** : elle monte Lucca Front en \`${version}\` pour faire tourner la QA de ${repo} sur cette version avant sa diffusion. L'équipe Prisme vérifie ainsi qu'elle ne casse ni le build, ni les E2E, ni les UI diff des projets qui utilisent le plus Lucca Front. La PR est ouverte par le skill \`qa-luccasa\` de lucca-front et sera fermée, avec sa branche, une fois le rapport de QA fait.`,
+			'',
+			'-----',
+			'',
+			'- Les paquets `@lucca-front/ng`, `scss`, `icons` et `@lucca/prisme` sont épinglés sur la version exacte, sans `~` ni `^`, pour que la QA teste exactement cette version.',
+			"- Des `overrides` npm forcent la même version pour les dépendances qui déclarent Lucca Front en peer avec une plage qui l'exclurait (une plage comme `^22.0.0` exclut les pré-versions).",
+			"- Aucune action n'est attendue de votre part. Un UI diff sur un écran qui utilise un composant modifié dans cette version peut être un changement voulu : l'équipe Prisme fait le tri dans son rapport.",
 			'',
 			'-----',
 			'',
@@ -244,7 +254,7 @@ function close() {
 				`${ORG}/${repo}`,
 				'--delete-branch',
 				'--comment',
-				'QA report done: closed by bump-qa.',
+				'QA report done: closed by qa-luccasa.',
 			);
 			console.log(`${repo}: ✅ closed ${pr.url} and deleted ${branch}`);
 		} catch (error) {
