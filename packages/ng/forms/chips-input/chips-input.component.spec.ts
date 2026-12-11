@@ -47,7 +47,7 @@ describe(ChipsInputComponent.name, () => {
 
 	const chips = () => Array.from(host.querySelectorAll<HTMLElement>('.chipsField-chip'));
 
-	it.each(['Enter', 'Tab', ','])('should add the typed value as a chip on %s', (key) => {
+	it.each(['Enter', ','])('should add the typed value as a chip on %s', (key) => {
 		// Arrange
 		setup();
 		type('  marie@example.com ');
@@ -60,14 +60,47 @@ describe(ChipsInputComponent.name, () => {
 		expect(chips().map((chip) => chip.querySelector('.chip-content')?.textContent?.trim())).toEqual(['marie@example.com']);
 	});
 
-	it('should let Tab move the focus when nothing is typed', () => {
+	it('should let Tab move the focus, even with typed text', () => {
 		// Arrange
 		setup();
+		type('marie@example.com');
 		// Act
 		const event = press('Tab');
 		// Assert
 		expect(event.defaultPrevented).toBe(false);
-		expect(control.value).toEqual([]);
+	});
+
+	it('should add the typed value as a chip when the input loses the focus', () => {
+		// Arrange
+		setup();
+		type(' marie@example.com ');
+		// Act
+		inputElement.dispatchEvent(new Event('blur'));
+		fixture.detectChanges();
+		// Assert
+		expect(control.value).toEqual(['marie@example.com']);
+		expect(inputElement.value).toBe('');
+	});
+
+	it('should list the chips before the input, so that the focus order follows the visual order', () => {
+		// Arrange
+		setup();
+		// Act
+		control.setValue(['a', 'b']);
+		fixture.detectChanges();
+		// Assert
+		const list = host.querySelector('ul.chipsField-list')!;
+		expect(list.querySelectorAll(':scope > li .chipsField-chip')).toHaveLength(2);
+		expect(inputElement.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+	});
+
+	it('should not render an empty list', () => {
+		// Arrange
+		setup();
+		// Act
+		fixture.detectChanges();
+		// Assert
+		expect(host.querySelector('.chipsField-list')).toBeNull();
 	});
 
 	it('should not add a value twice', () => {

@@ -9,9 +9,10 @@ import { LU_TEXTFIELD_TRANSLATIONS } from '../text-input/text-input.translate';
 import { LU_CHIPS_INPUT_TRANSLATIONS } from './chips-input.translate';
 
 /**
- * Keys validating the text typed in the field into a new chip.
+ * Keys validating the text typed in the field into a new chip without leaving it.
+ * Tab is not one of them: leaving the field validates the text, so Tab validates and moves the focus at once.
  */
-const VALIDATION_KEYS = ['Enter', 'Tab', ','];
+const VALIDATION_KEYS = ['Enter', ','];
 
 /**
  * Separator splitting a pasted text into several chips.
@@ -130,12 +131,10 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		const text = this.text();
 
 		if (VALIDATION_KEYS.includes(event.key) && !event.shiftKey && !event.isComposing) {
-			// Without text, Enter submits the form and Tab moves the focus, as in any field
+			// Without text, Enter submits the form, as in any field
 			if (text.trim() || event.key === SEPARATOR) {
 				event.preventDefault();
-				this.#addValues([text]);
-				this.#setText('');
-				this.selectedIndex.set(null);
+				this.#commitText();
 			}
 			return;
 		}
@@ -163,6 +162,11 @@ export class ChipsInputComponent implements ControlValueAccessor {
 			return;
 		}
 		this.text.set(text);
+	}
+
+	protected onInputBlur(): void {
+		// Tab, a click elsewhere or on the submit button validates the text instead of losing it
+		this.#commitText();
 	}
 
 	protected onFocusout(event: FocusEvent): void {
@@ -208,6 +212,14 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	#announce(label: string, value: string): void {
 		void this.#announcer.announce(this.#intlParams.transform(label, { value }), 'polite');
+	}
+
+	#commitText(): void {
+		this.selectedIndex.set(null);
+		if (this.text().trim()) {
+			this.#addValues([this.text()]);
+		}
+		this.#setText('');
 	}
 
 	#addValues(texts: string[]): void {

@@ -5,9 +5,9 @@
 @mixin component($atRoot: namespace.$defaultAtRoot) {
 	display: flex;
 	align-items: flex-end;
-	gap: var(--components-chipsField-gap);
+	gap: var(--pr-t-spacings-100);
 	padding: var(--components-chipsField-padding);
-	border-radius: var(--components-chipsField-borderRadius);
+	border-radius: var(--pr-t-border-radius-input);
 	background-color: var(--components-chipsField-background);
 	box-shadow: 0 0 0 1px var(--components-chipsField-border);
 	cursor: text;
@@ -30,6 +30,17 @@
 			min-inline-size: 0;
 		}
 
+		// The list only gives the chips their semantics: its items wrap with the input as if it were not there
+		.chipsField-list {
+			display: contents;
+		}
+
+		.chipsField-listItem {
+			display: flex;
+			min-inline-size: 0;
+			max-inline-size: 100%;
+		}
+
 		.chipsField-chip.chip {
 			@include chip.product;
 
@@ -38,8 +49,9 @@
 			cursor: default;
 		}
 
+		// As in Figma, the max size applies to the content of the chip, whether it has a delete button or not
 		.chipsField-chip .chip-content {
-			max-inline-size: var(--components-chipsField-chip-maxWidth);
+			max-inline-size: 8.75rem;
 		}
 
 		.chipsField-input {

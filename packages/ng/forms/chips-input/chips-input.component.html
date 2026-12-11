@@ -1,18 +1,26 @@
 <!-- The click only moves the focus to the field: every chip and the clear button stay reachable with the keyboard -->
 <div class="chipsField" (click)="focusInput()" (focusout)="onFocusout($event)">
 	<div class="chipsField-content">
-		@for (chip of chips(); track $index; let index = $index) {
-			<lu-chip
-				class="chipsField-chip"
-				[class.is-selected]="selectedIndex() === index"
-				[state]="chip.invalid ? 'critical' : null"
-				[unkillable]="chip.unkillable"
-				[disabled]="disabledInternal()"
-				[intl]="{ delete: intl().deleteChip | intlParams: { value: chip.value } }"
-				withEllipsis
-				(kill)="removeAt(index)"
-				>{{ chip.value }}</lu-chip
-			>
+		<!-- The list comes before the input, as displayed, so that the focus order follows the visual order -->
+		@if (chips().length > 0) {
+			<!-- role="list" keeps the list semantics that some screen readers drop without list styles -->
+			<ul class="chipsField-list" role="list">
+				@for (chip of chips(); track $index; let index = $index) {
+					<li class="chipsField-listItem">
+						<lu-chip
+							class="chipsField-chip"
+							[class.is-selected]="selectedIndex() === index"
+							[state]="chip.invalid ? 'critical' : null"
+							[unkillable]="chip.unkillable"
+							[disabled]="disabledInternal()"
+							[intl]="{ delete: intl().deleteChip | intlParams: { value: chip.value } }"
+							withEllipsis
+							(kill)="removeAt(index)"
+							>{{ chip.value }}</lu-chip
+						>
+					</li>
+				}
+			</ul>
 		}
 		<input
 			luInput
@@ -24,7 +32,7 @@
 			[disabled]="disabledInternal()"
 			(keydown)="onKeydown($event)"
 			(input)="onInput($event)"
-			(blur)="selectedIndex.set(null)"
+			(blur)="onInputBlur()"
 		/>
 	</div>
 	@if (hasClearer() && hasRemovableChips() && !disabledInternal()) {

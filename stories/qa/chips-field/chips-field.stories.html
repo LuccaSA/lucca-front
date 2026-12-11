@@ -39,18 +39,28 @@
 						<label class="formLabel" for="html-filled-{{ size }}">Destinataires</label>
 						<div class="chipsField">
 							<div class="chipsField-content">
-								<span class="chipsField-chip chip"
-									><span class="chip-content pr-u-ellipsis">marie.dupont&#64;example.com</span
-									><button type="button" class="chip-kill">
-										<span class="pr-u-mask">Supprimer marie.dupont&#64;example.com</span>
-									</button></span
-								>
-								<span class="chipsField-chip chip palette-critical"
-									><span aria-hidden="true" class="lucca-icon icon-signError"></span
-									><span class="chip-content pr-u-ellipsis">paul.martin&#64;example</span
-									><button type="button" class="chip-kill"><span class="pr-u-mask">Supprimer paul.martin&#64;example</span></button></span
-								>
-								<span class="chipsField-chip chip"><span class="chip-content pr-u-ellipsis">contact&#64;example.com</span></span>
+								<ul class="chipsField-list" role="list">
+									<li class="chipsField-listItem">
+										<span class="chipsField-chip chip"
+											><span class="chip-content pr-u-ellipsis">marie.dupont&#64;example.com</span
+											><button type="button" class="chip-kill">
+												<span class="pr-u-mask">Supprimer marie.dupont&#64;example.com</span>
+											</button></span
+										>
+									</li>
+									<li class="chipsField-listItem">
+										<span class="chipsField-chip chip palette-critical"
+											><span aria-hidden="true" class="lucca-icon icon-signError"></span
+											><span class="chip-content pr-u-ellipsis">paul.martin&#64;example</span
+											><button type="button" class="chip-kill">
+												<span class="pr-u-mask">Supprimer paul.martin&#64;example</span>
+											</button></span
+										>
+									</li>
+									<li class="chipsField-listItem">
+										<span class="chipsField-chip chip"><span class="chip-content pr-u-ellipsis">contact&#64;example.com</span></span>
+									</li>
+								</ul>
 								<input type="text" id="html-filled-{{ size }}" class="chipsField-input" />
 							</div>
 							<button type="button" class="chipsField-clear clear"><span class="pr-u-mask">Effacer</span></button>
@@ -96,15 +106,23 @@
 						<label class="formLabel" for="html-disabled-{{ size }}">Destinataires</label>
 						<div class="chipsField">
 							<div class="chipsField-content">
-								<span class="chipsField-chip chip is-disabled"
-									><span class="chip-content pr-u-ellipsis">marie.dupont&#64;example.com</span></span
-								>
-								<span class="chipsField-chip chip is-disabled"
-									><span class="chip-content pr-u-ellipsis">paul.martin&#64;example</span></span
-								>
-								<span class="chipsField-chip chip is-disabled"
-									><span class="chip-content pr-u-ellipsis">contact&#64;example.com</span></span
-								>
+								<ul class="chipsField-list" role="list">
+									<li class="chipsField-listItem">
+										<span class="chipsField-chip chip is-disabled"
+											><span class="chip-content pr-u-ellipsis">marie.dupont&#64;example.com</span></span
+										>
+									</li>
+									<li class="chipsField-listItem">
+										<span class="chipsField-chip chip is-disabled"
+											><span class="chip-content pr-u-ellipsis">paul.martin&#64;example</span></span
+										>
+									</li>
+									<li class="chipsField-listItem">
+										<span class="chipsField-chip chip is-disabled"
+											><span class="chip-content pr-u-ellipsis">contact&#64;example.com</span></span
+										>
+									</li>
+								</ul>
 								<input type="text" id="html-disabled-{{ size }}" class="chipsField-input" disabled />
 							</div>
 						</div>
