@@ -82,16 +82,18 @@ jobs:
             echo "Publish mode: staged (tag: $TAG, dist-tag: latest)"
           fi
 
-      - run: $NPM_PUBLISH_COMMAND
+      # Each step skips a version that an earlier attempt already published or staged: re-running a
+      # publish that failed halfway resumes at the first package left to publish
+      - run: bash "$GITHUB_WORKSPACE/scripts/publish-package.sh"
         working-directory: dist/icons
 
-      - run: $NPM_PUBLISH_COMMAND
+      - run: bash "$GITHUB_WORKSPACE/scripts/publish-package.sh"
         working-directory: dist/scss
 
-      - run: $NPM_PUBLISH_COMMAND
+      - run: bash "$GITHUB_WORKSPACE/scripts/publish-package.sh"
         working-directory: dist/ng
 
-      - run: $NPM_PUBLISH_COMMAND
+      - run: bash "$GITHUB_WORKSPACE/scripts/publish-package.sh"
         working-directory: dist/prisme
 
       # Refreshes the milestone dates shipped with the config; on failure, the committed file is published
@@ -101,5 +103,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      - run: $NPM_PUBLISH_COMMAND
+      - run: bash "$GITHUB_WORKSPACE/scripts/publish-package.sh"
         working-directory: packages/stylelint-config
