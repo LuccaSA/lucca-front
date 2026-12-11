@@ -21,6 +21,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Rich text field with formatting plugins (headings, lists, links…).
+
 ## Import
 
 ```typescript

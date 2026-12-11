@@ -24,7 +24,8 @@ export const harvestPlanningRoutes: Routes = [
 		// Provided at the feature level, as an application does for the pages that need it
 		providers: [provideCoreSelectCurrentUserId(() => currentGardenerId)],
 		children: [
-			{ path: '', title: 'Planning des récoltes', component: HarvestPlanningComponent },
+			// Titled by its route in the app routes, which lists it in the navigation
+			{ path: '', component: HarvestPlanningComponent },
 			{
 				path: ':id',
 				title: harvestTitle,

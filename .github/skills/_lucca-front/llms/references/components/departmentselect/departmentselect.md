@@ -1,5 +1,7 @@
 # departmentselect
 
+> Deprecated department select; use `simple-select` or `multi-select` with `core-select-department`.
+
 ## Import
 
 ```typescript

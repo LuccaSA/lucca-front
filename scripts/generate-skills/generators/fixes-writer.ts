@@ -184,11 +184,7 @@ function renderNewCodemods(prevTag: string, currTag: string): string | null {
 
 // ─── API structural diff ──────────────────────────────────────────────────────
 
-function renderApiDiffs(
-	prevTag: string,
-	currTag: string,
-	components: FixesComponent[],
-): { apiSection: string | null; prevApis: (PackageAPI | null)[]; currApis: (PackageAPI | null)[] } {
+function renderApiDiffs(prevTag: string, currTag: string, components: FixesComponent[]): { apiSection: string | null; prevApis: (PackageAPI | null)[]; currApis: (PackageAPI | null)[] } {
 	const prevApis: (PackageAPI | null)[] = [];
 	const currApis: (PackageAPI | null)[] = [];
 	const blocks: string[] = [];

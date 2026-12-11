@@ -20,7 +20,8 @@
 	</table>
 }
 <ng-template #tbody>
-	<tbody class="table-body">
+	<!-- In body-only mode, no inert table wraps the body: it has to be inert itself -->
+	<tbody class="table-body" [attr.inert]="tableBodyOnly() ? 'inert' : null">
 		@for (row of rowsNumber(); track row) {
 			<tr class="table-body-row">
 				@for (col of colsNumber(); track col) {

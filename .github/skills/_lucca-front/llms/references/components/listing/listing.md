@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Bulleted, ordered or checklist list of items.
+
 ## Import
 
 ```typescript

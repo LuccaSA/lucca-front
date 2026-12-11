@@ -1,5 +1,7 @@
 # code
 
+> Inline or block code snippet.
+
 ## Import
 
 ```typescript

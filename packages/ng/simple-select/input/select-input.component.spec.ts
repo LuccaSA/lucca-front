@@ -1,3 +1,4 @@
+import { OverlayRef } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -350,6 +351,68 @@ describe('LuSimpleSelectInputComponent', () => {
 
 			// Assert
 			expect(host.querySelector('lu-presentation-no-value')).not.toBeNull();
+		});
+	});
+
+	describe('panel position', () => {
+		const moreOptions: Entity[] = [...options, { id: 4, name: 'test 4' }];
+
+		/** Opens the panel with the given height, in an overlay bounding box with the given height (happy-dom lays nothing out) */
+		async function openPanel(paneHeight: number, boxHeight: number): Promise<ReturnType<typeof vi.spyOn<OverlayRef, 'updatePosition'>>> {
+			const component = fixture.componentInstance;
+			fixture.componentRef.setInput('options', options);
+			component.openPanel();
+			await waitForPanel(component);
+			TestBed.tick();
+			resizePane(paneHeight);
+			vi.spyOn(document.querySelector<HTMLElement>('.cdk-overlay-connected-position-bounding-box')!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 40, 200, boxHeight));
+			// Lets the panel take note of this layout
+			fixture.componentRef.setInput('options', [...options]);
+			TestBed.tick();
+			return vi.spyOn(OverlayRef.prototype, 'updatePosition');
+		}
+
+		function resizePane(height: number): void {
+			vi.spyOn(document.querySelector<HTMLElement>('.cdk-overlay-pane')!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 40, 200, height));
+		}
+
+		afterEach(() => vi.restoreAllMocks());
+
+		it('should not position the panel again when new options leave it and its field in place', async () => {
+			// Arrange
+			const updatePosition = await openPanel(100, 500);
+
+			// Act
+			fixture.componentRef.setInput('options', moreOptions);
+			TestBed.tick();
+
+			// Assert
+			expect(updatePosition).not.toHaveBeenCalled();
+		});
+
+		it('should position the panel again when new options resize it', async () => {
+			// Arrange
+			const updatePosition = await openPanel(100, 500);
+			resizePane(160);
+
+			// Act
+			fixture.componentRef.setInput('options', moreOptions);
+			TestBed.tick();
+
+			// Assert
+			expect(updatePosition).toHaveBeenCalledOnce();
+		});
+
+		it('should position the panel again when it fills the space left below its field, so that it can flip above', async () => {
+			// Arrange
+			const updatePosition = await openPanel(160, 160);
+
+			// Act
+			fixture.componentRef.setInput('options', moreOptions);
+			TestBed.tick();
+
+			// Assert
+			expect(updatePosition).toHaveBeenCalledOnce();
 		});
 	});
 });

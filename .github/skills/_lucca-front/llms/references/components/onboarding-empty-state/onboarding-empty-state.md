@@ -1,5 +1,7 @@
 # onboarding-empty-state
 
+> Empty state of a workspace the user discovers, with no data yet.
+
 ## Import
 
 ```typescript

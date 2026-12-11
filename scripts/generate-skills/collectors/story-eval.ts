@@ -19,6 +19,8 @@
 
 import vm from 'vm';
 import * as ts from 'typescript';
+// ts-node runs this script without the workspace path aliases, so @lucca-front/ng/core does not resolve here.
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports
 import { CDN_URL } from '../../../packages/ng/core/cdn';
 
 /** Strip a single layer of matching surrounding quotes from an AST default literal. */

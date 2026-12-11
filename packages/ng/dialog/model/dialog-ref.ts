@@ -1,6 +1,7 @@
 import { DialogRef } from '@angular/cdk/dialog';
+import { ErrorHandler } from '@angular/core';
 import { isNotNil } from '@lucca-front/ng/core';
-import { isObservable, Observable, of, Subscription, take } from 'rxjs';
+import { catchError, defer, isObservable, Observable, of, Subscription, take } from 'rxjs';
 import { filter, map, takeUntil } from 'rxjs/operators';
 import { LuDialogConfig, LuDialogData, LuDialogResult, LuDialogSize } from './dialog-config';
 
@@ -47,6 +48,7 @@ export class LuDialogRef<C = unknown, TData = LuDialogData<C>> {
 	constructor(
 		public readonly cdkRef: DialogRef<LuDialogResult<C> | typeof DISMISSED_VALUE, C>,
 		public readonly config: LuDialogConfig<C, TData>,
+		private readonly errorHandler: ErrorHandler = new ErrorHandler(),
 	) {
 		this.detachSubscription = cdkRef.overlayRef
 			.detachments()
@@ -76,21 +78,25 @@ export class LuDialogRef<C = unknown, TData = LuDialogData<C>> {
 	 * @internal
 	 * Resolves whether the dialog can be dismissed, shared by every dismiss trigger (header button, escape key, backdrop click).
 	 * A dialog rendering a template (e.g. a routed dialog) has no component instance, so it relies on `canDismiss`.
+	 * A guard that fails, by throwing or with an error, is a veto: the error goes to the `ErrorHandler` and the dialog stays open.
 	 */
 	canDismiss$(): Observable<boolean> {
-		let canClose: boolean | Observable<boolean> = true;
+		return defer(() => {
+			let canClose: boolean | Observable<boolean> = true;
 
-		try {
 			if (isNotNil(this.instance)) {
 				canClose = this.config.canClose?.(this.instance) ?? true;
 			} else if (this.config.canDismiss) {
 				canClose = this.config.canDismiss();
 			}
-		} catch {
-			canClose = true;
-		}
 
-		return isObservable(canClose) ? canClose : of(canClose);
+			return isObservable(canClose) ? canClose : of(canClose);
+		}).pipe(
+			catchError((error: unknown) => {
+				this.errorHandler.handleError(error);
+				return of(false);
+			}),
+		);
 	}
 
 	close(res: LuDialogResult<C>): void {

@@ -19,6 +19,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Placeholders that mimic the page while it loads.
+
 ## Import
 
 ```typescript

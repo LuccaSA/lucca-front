@@ -1,5 +1,7 @@
 # highlight-section
 
+> Deprecated highlighted section with an illustration; replaced by `box` with a `fancy*` theme from 22.2.
+
 ## Import
 
 ```typescript
