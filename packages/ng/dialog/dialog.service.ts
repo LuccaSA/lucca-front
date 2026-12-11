@@ -1,6 +1,6 @@
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { Overlay } from '@angular/cdk/overlay';
-import { afterNextRender, DOCUMENT, EnvironmentInjector, inject, Injectable, Injector, Renderer2 } from '@angular/core';
+import { afterNextRender, DOCUMENT, EnvironmentInjector, ErrorHandler, inject, Injectable, Injector, Renderer2 } from '@angular/core';
 import { merge, take } from 'rxjs';
 import { filter, switchMap, takeUntil } from 'rxjs/operators';
 import { LuDialogConfig, LuDialogData, LuDialogRef, LuDialogResult } from './model';
@@ -18,6 +18,8 @@ export class LuDialogService {
 	#environmentInjector = inject(EnvironmentInjector);
 
 	#document = inject(DOCUMENT);
+
+	#errorHandler = inject(ErrorHandler);
 
 	open<C, TData = LuDialogData<C>>(config: LuDialogConfig<C, NoInfer<TData>>): LuDialogRef<C, TData> {
 		// Assigned synchronously inside the `providers` callback below, which CDK calls during `Dialog.open()`.
@@ -65,7 +67,7 @@ export class LuDialogService {
 			injector: this.#injector,
 			scrollStrategy,
 			providers: (ref: DialogRef<LuDialogResult<C>, C>) => {
-				luDialogRef = new LuDialogRef(ref, config);
+				luDialogRef = new LuDialogRef(ref, config, this.#errorHandler);
 				return [
 					{
 						provide: LuDialogRef,
