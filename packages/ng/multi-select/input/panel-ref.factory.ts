@@ -42,8 +42,9 @@ abstract class BaseMultiSelectPanelRef<T> extends LuMultiSelectPanelRef<T> {
 		this.instance.keyManager.activeItem?.selected.emit();
 	}
 
-	updateSelectedOptions(selectedOptions: T[]): void {
-		this.instance.selectedOptions = selectedOptions;
+	updateSelectedOptions(selectedOptions: T[] | null): void {
+		// Angular forms write `null` into the select on reset(): the panel then has nothing selected
+		this.instance.selectedOptions = selectedOptions ?? [];
 		// Run change detection on the panel component
 		this.panelRef.injector.get(ChangeDetectorRef).markForCheck();
 	}

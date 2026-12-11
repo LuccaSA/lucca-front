@@ -103,8 +103,8 @@ export const ActiveTEST: StoryObj = {
 			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
 		}),
 	],
-	render: (args, { argTypes }) => ({
-		template: `<lu-impersonation [(selectedUser)]="example" ${generateInputs(args, argTypes)} (clear)="example = me" />`,
+	render: (args) => ({
+		template: `<lu-impersonation [(selectedUser)]="example" ${generateInputs(args, meta.argTypes)} (clear)="example = me" />`,
 		props: { example: chloe, me },
 	}),
 	play: async ({ canvasElement, step }) => {

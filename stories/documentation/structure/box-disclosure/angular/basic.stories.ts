@@ -1,9 +1,9 @@
 import { BOX_THEME, BoxDisclosureComponent } from '@lucca-front/ng/box';
 import { StatusBadgeComponent } from '@lucca-front/ng/status-badge';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
-import { cleanupTemplate, generateInputs, setStoryOptions } from '@/helpers/stories';
+import { cleanupTemplate, generateInputs, mergeArgTypes, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/BoxDisclosure/Angular/Basic',
 	component: BoxDisclosureComponent,
 	argTypes: {
@@ -45,17 +45,19 @@ export default {
 			imports: [BoxDisclosureComponent, StatusBadgeComponent],
 		}),
 	],
-	render: ({ openChange, metadata, ...args }, { argTypes }) => {
+	render: ({ openChange, metadata, ...args }) => {
 		return {
 			props: {
 				...args,
 				metadata,
 				onOpenChange: (open: boolean) => openChange?.(open),
 			},
-			template: cleanupTemplate(`<lu-box-disclosure ${generateInputs(args, argTypes)} [metadata]="metadata" (openChange)="onOpenChange($event)">Custom content</lu-box-disclosure>`),
+			template: cleanupTemplate(`<lu-box-disclosure ${generateInputs(args, meta.argTypes)} [metadata]="metadata" (openChange)="onOpenChange($event)">Custom content</lu-box-disclosure>`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<BoxDisclosureComponent> = {
 	args: {
@@ -77,13 +79,14 @@ export const CustomMetadata: StoryObj<BoxDisclosureComponent> = {
 	argTypes: {
 		metadata: { control: false },
 	},
-	render: ({ openChange, metadata, ...args }, { argTypes }) => {
+	render: ({ openChange, metadata, ...args }) => {
 		return {
 			props: {
 				...args,
 				onOpenChange: (open: boolean) => openChange?.(open),
 			},
-			template: cleanupTemplate(`<lu-box-disclosure ${generateInputs(args, argTypes)} [metadata]="customMetadata" (openChange)="onOpenChange($event)">Custom content</lu-box-disclosure>
+			template:
+				cleanupTemplate(`<lu-box-disclosure ${generateInputs(args, mergeArgTypes(meta.argTypes, CustomMetadata.argTypes))} [metadata]="customMetadata" (openChange)="onOpenChange($event)">Custom content</lu-box-disclosure>
 <ng-template #customMetadata>
 	<lu-status-badge label="Status" palette="success" />
 </ng-template>`),

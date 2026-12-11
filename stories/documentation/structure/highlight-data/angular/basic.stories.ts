@@ -16,7 +16,8 @@ export default {
 			providers: [provideRouter([])],
 		}),
 	],
-	render: (args: HighlightDataComponent & { action: string }, context) => {
+	render: (args: HighlightDataComponent & { action: string }) => {
+		const argTypes = Template.argTypes;
 		const { action, ...inputs } = args;
 
 		let actionContent = '';
@@ -27,9 +28,7 @@ export default {
 		}
 
 		return {
-			template: actionContent
-				? `<lu-highlight-data${generateInputs(inputs, context.argTypes)}>${actionContent}</lu-highlight-data>`
-				: `<lu-highlight-data${generateInputs(inputs, context.argTypes)} />`,
+			template: actionContent ? `<lu-highlight-data${generateInputs(inputs, argTypes)}>${actionContent}</lu-highlight-data>` : `<lu-highlight-data${generateInputs(inputs, argTypes)} />`,
 		};
 	},
 } as Meta;

@@ -27,7 +27,8 @@ export default {
 		}),
 	],
 
-	render: (args: ListingBasicStory, context) => {
+	render: (args: ListingBasicStory) => {
+		const argTypes = Template.argTypes;
 		const { type, checklist, ordered, orderedFancy, icons, defaultIcon, icon, start, reversed, palette, ...inputs } = args;
 		const checklistParam = args.type === 'checklist' ? ` checklist` : ``;
 		const orderedParam = args.type === 'ordered' ? ` ordered` : ``;
@@ -39,7 +40,7 @@ export default {
 		const reversedParam = args.reversed ? ` reversed` : ``;
 		const paletteParam = palette ? ` palette="${palette}"` : ``;
 		return {
-			template: `<lu-listing${checklistParam}${orderedParam}${orderedFancyParam}${startParam}${reversedParam}${iconsParam}${defaultIconParam}${paletteParam}${generateInputs(inputs, context.argTypes)}>
+			template: `<lu-listing${checklistParam}${orderedParam}${orderedFancyParam}${startParam}${reversedParam}${iconsParam}${defaultIconParam}${paletteParam}${generateInputs(inputs, argTypes)}>
 	<lu-listing-item>item</lu-listing-item>
 	<lu-listing-item${iconParam}>item</lu-listing-item>
 	<lu-listing-item>

@@ -11,7 +11,7 @@ import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { HiddenArgType } from '../../../../../helpers/common-arg-types';
 import { generateInputs, InputAlias, intlArgType, SelectCommonAliasInput, setStoryOptions, useStoryModel } from '../../../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/Multi Select/Angular',
 	decorators: [
 		moduleMetadata({
@@ -198,8 +198,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<InputAlias<LuMultiSelectInputComponent<unknown> & FormFieldComponent & { required: boolean }, SelectCommonAliasInput>> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, ...inputArgs } = args;
 		const model = useStoryModel<ILegume[]>([]);
 		return {
@@ -215,9 +217,9 @@ export const Basic: StoryObj<InputAlias<LuMultiSelectInputComponent<unknown> & F
 					width,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-multi-select [(ngModel)]="model.example" [options]="legumes | filterLegumes:clue" (clueChange)="clue = $event"${generateInputs(inputArgs, argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" (highlightedOption)="highlightedOption($event)" (addOption)="addOption($event)" />
+	<lu-multi-select [(ngModel)]="model.example" [options]="legumes | filterLegumes:clue" (clueChange)="clue = $event"${generateInputs(inputArgs, meta.argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" (highlightedOption)="highlightedOption($event)" (addOption)="addOption($event)" />
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`,
 			moduleMetadata: {

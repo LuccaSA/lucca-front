@@ -91,8 +91,8 @@ export const KBD_ARG_TYPES: ArgTypes = {
 	},
 };
 
-export const renderKbd = ({ modifiers, key, otherKey, inDropdown, ...inputs }: KbdStory, { argTypes }) => {
-	const kbdInputs = generateInputs(inputs, argTypes);
+export const renderKbd = ({ modifiers, key, otherKey, inDropdown, ...inputs }: KbdStory) => {
+	const kbdInputs = generateInputs(inputs, KBD_ARG_TYPES);
 	const keys = keysInput(modifiers, key === OTHER ? otherKey || 'S' : key);
 	const kbd = keys ? `<lu-kbd ${keys}${kbdInputs} />` : '';
 	if (!inDropdown) {

@@ -3,7 +3,7 @@ import { ButtonComponent } from '@lucca-front/ng/button';
 import { FOOTER_CONTAINER_MAX, FOOTER_NARROW_AT_MEDIA_MAX, FooterComponent } from '@lucca-front/ng/footer';
 import { Meta, moduleMetadata } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Footer/Angular/Basic',
 	argTypes: {
 		narrowAtMediaMax: {
@@ -46,13 +46,13 @@ export default {
 			imports: [FooterComponent, ButtonComponent],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { narrowAtMediaMax, forceNarrow, ...otherArgs } = args;
 		const narrow = forceNarrow || narrowAtMediaMax === 'XXS' ? `` : ` narrowAtMediaMax="${narrowAtMediaMax}"`;
 		const force = forceNarrow ? ` forceNarrow` : ``;
 
 		return {
-			template: `<lu-footer${narrow}${force}${generateInputs(otherArgs, argTypes)}>
+			template: `<lu-footer${narrow}${force}${generateInputs(otherArgs, meta.argTypes)}>
 	<ng-container footerContent>
 		Content
 	</ng-container>
@@ -62,6 +62,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

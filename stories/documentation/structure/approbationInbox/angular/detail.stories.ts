@@ -9,7 +9,7 @@ import { ButtonComponent } from '@lucca/prisme/button';
 import { IconComponent } from '@lucca/prisme/icon';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Approbation Inbox/Angular/Detail',
 	argTypes: {
 		insideDialog: {
@@ -85,7 +85,7 @@ export default {
 			],
 		}),
 	],
-	render: ({ insideDialog, headerContent, titleTrailing, callout, calloutLabel, blockLabel, blockCount, moreActions, illustration, ...args }, { argTypes }) => {
+	render: ({ insideDialog, headerContent, titleTrailing, callout, calloutLabel, blockLabel, blockCount, moreActions, illustration, ...args }) => {
 		const insideDialogParam = insideDialog ? ` insideDialog` : ``;
 		const contentTpl = `
 	<lu-approbation-inbox-detail-main-block label="${blockLabel}">
@@ -128,7 +128,7 @@ export default {
 		const headerTpl =
 			blockCount != 0
 				? `
-	<lu-approbation-inbox-detail-header approbationInboxDetailHeader${generateInputs(args, argTypes)}>${headerIllustrationTpl}${titleTrailingTpl}${headerContentTpl}
+	<lu-approbation-inbox-detail-header approbationInboxDetailHeader${generateInputs(args, meta.argTypes)}>${headerIllustrationTpl}${titleTrailingTpl}${headerContentTpl}
 		<ng-container approbationInboxDetailActions>
 			<button luButton type="button">Approve</button>
 			<button luButton type="button">Reject</button>${moreActionsTpl}
@@ -158,6 +158,8 @@ Force l'affichage du composant pour le rendre visible dans la documentation
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<
 	ApprobationInboxHeaderComponent & {

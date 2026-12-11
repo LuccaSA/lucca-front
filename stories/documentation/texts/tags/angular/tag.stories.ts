@@ -13,9 +13,10 @@ export default {
 			providers: [provideRouter([{ path: '**', children: [] }], withHashLocation())],
 		}),
 	],
-	render: (args, context) => {
+	render: (args) => {
+		const argTypes = Template.argTypes;
 		return {
-			template: `<lu-tag${generateInputs(args, context.argTypes)} />`,
+			template: `<lu-tag${generateInputs(args, argTypes)} />`,
 		};
 	},
 } as Meta;
