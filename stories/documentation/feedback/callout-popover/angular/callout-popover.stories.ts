@@ -15,7 +15,7 @@ import { generateInputs, setStoryOptions } from '@/helpers/stories';
 
 const POPOVER_POSITIONS: PopoverPosition[] = ['above', 'below', 'before', 'after'];
 
-export default {
+const meta = {
 	title: 'Documentation/Feedback/Callout Popover/Angular/Basic',
 	component: CalloutPopoverComponent,
 	decorators: [
@@ -23,7 +23,7 @@ export default {
 			imports: [CalloutFeedbackItemComponent, CalloutFeedbackListComponent, CalloutFeedbackItemComponent, CalloutFeedbackItemDescriptionDirective, ButtonComponent, BrowserAnimationsModule],
 		}),
 	],
-	render: ({ items, customText, ...args }, { argTypes }) => {
+	render: ({ items, customText, ...args }) => {
 		const itemsContent = `
 			<li lu-callout-feedback-item>
 				<lu-feedback-item-description>Feedback description</lu-feedback-item-description>
@@ -32,13 +32,13 @@ export default {
 			</li>`.repeat(items);
 		if (customText !== '') {
 			return {
-				template: `<lu-callout-popover${generateInputs(args, argTypes)}>
+				template: `<lu-callout-popover${generateInputs(args, meta.argTypes)}>
 		${customText}
 	</lu-callout-popover>`,
 			};
 		} else {
 			return {
-				template: `<lu-callout-popover${generateInputs(args, argTypes)}>
+				template: `<lu-callout-popover${generateInputs(args, meta.argTypes)}>
 		<ul lu-callout-feedback-list palette="neutral">${itemsContent}
 		</ul>
 	</lu-callout-popover>`,
@@ -153,6 +153,8 @@ export default {
 		},
 	},
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<CalloutPopoverComponent & { items: number; customText: string; popoverTrigger: 'click' | 'click+hover' | 'hover+focus' }> = {
 	name: 'Basic',

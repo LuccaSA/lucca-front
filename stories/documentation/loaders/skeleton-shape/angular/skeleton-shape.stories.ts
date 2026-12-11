@@ -2,7 +2,7 @@ import { SKELETON_SHAPE, SKELETON_SHAPE_SIZE, SkeletonShapeComponent } from '@lu
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { generateInputs } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Loaders/Skeleton/Skeleton Shape',
 	component: SkeletonShapeComponent,
 	argTypes: {
@@ -31,11 +31,13 @@ export default {
 		},
 	},
 	// Boolean inputs are written as bare attributes (`dark`), and default values are left out
-	render: (args, { argTypes }) => ({
+	render: (args) => ({
 		props: args,
-		template: `<lu-skeleton-shape${generateInputs(args, argTypes)} />`,
+		template: `<lu-skeleton-shape${generateInputs(args, meta.argTypes)} />`,
 	}),
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<SkeletonShapeComponent & { dark: boolean }> = {
 	args: {

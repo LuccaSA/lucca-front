@@ -22,7 +22,7 @@ type DurationStoryArgs = DurationPickerComponent &
 		maxDays: string;
 	};
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Time/Angular/Duration',
 	decorators: [
 		moduleMetadata({
@@ -131,7 +131,8 @@ export default {
 			control: {
 				type: 'text',
 			},
-			description: '[v21.1] Définit une valeur maximale. Dépend de `unit` : en `hoursMinutes`, `PT99H` par défaut. En unité `days`, les pas prévus sont `P1D`, `P0.5D`, `P0.25D`, `P0.125D` et `P0.1D`.',
+			description:
+				'[v21.1] Définit une valeur maximale. Dépend de `unit` : en `hoursMinutes`, `PT99H` par défaut. En unité `days`, les pas prévus sont `P1D`, `P0.5D`, `P0.25D`, `P0.125D` et `P0.1D`.',
 			table: { category: 'inputs' },
 		},
 		maxDays: {
@@ -157,8 +158,11 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<DurationStoryArgs> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
+		const argTypes = meta.argTypes;
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, presentation, durationChange, stepHoursMinutes, stepDays, maxHoursMinutes, maxDays, ...pickerArgs } = args;
 		// Only the `step` and `max` controls of the selected unit are rendered, under their input name
 		const isDays = pickerArgs.unit === 'days';
@@ -182,7 +186,7 @@ export const Basic: StoryObj<DurationStoryArgs> = {
 					size,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
 	<lu-duration-picker label="${label}"${generateInputs(inputArgs, inputArgTypes)} [(ngModel)]="example" (durationChange)="onDurationChange($event)" />
 </lu-form-field>

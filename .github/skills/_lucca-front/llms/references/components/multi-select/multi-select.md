@@ -40,7 +40,8 @@ import { LuMultiSelectContentDisplayerComponent, LuMultiSelectCounterDisplayerCo
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `selected` | `selected` | `T[]` | `[]` | — | — | — |
-| `label` | `label` | `string` | — | ✅ | — | — |
+| `label` | `label` | `string` | — | — | — | ⚠️ **Déprécié** : use labelFn  |
+| `labelFn` | `labelFn` | `(count: number) => string \| LuPluralForms` | — | — | — | — |
 
 ### LuMultiSelectDefaultDisplayerComponent (component)
 

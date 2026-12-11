@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { FILE_ENTRY_SIZE, FILE_ENTRY_STATE, FileEntryComponent, luFileUploadTranslations } from '@lucca-front/ng/file-upload';
 import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/File/FileEntry/Angular/Basic',
 	argTypes: {
 		size: {
@@ -112,7 +112,7 @@ export default {
 		}),
 		applicationConfig({ providers: [provideHttpClient()] }),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { fileName, fileSize, fileType, deletable, withPassword, structure, ...otherArgs } = args;
 
 		const deletableParam = deletable ? ` (deleteFile)="deleteFile()"` : ``;
@@ -127,10 +127,12 @@ export default {
 			name: '${fileName}',
 			size: ${fileSize},
 			type: ${fileType && `'${fileType}'`},
-		}"  ${generateInputs(otherArgs, argTypes)} />`,
+		}"  ${generateInputs(otherArgs, meta.argTypes)} />`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

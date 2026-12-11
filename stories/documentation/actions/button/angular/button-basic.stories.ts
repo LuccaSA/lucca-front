@@ -6,7 +6,8 @@ import { generateInputs, setStoryOptions } from '@/helpers/stories';
 export default {
 	title: 'Documentation/Actions/Button/Angular/Basic',
 	component: ButtonComponent,
-	render: ({ luButton, ...inputs }, { argTypes }) => {
+	render: ({ luButton, ...inputs }) => {
+		const argTypes = Basic.argTypes;
 		const disclosureIcon = '<lu-icon icon="arrowChevronBottom" />';
 		return {
 			template: `<button type="button" luButton${luButton !== '' ? `="${luButton}"` : ''}${generateInputs(inputs, argTypes)}

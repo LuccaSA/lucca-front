@@ -4,7 +4,7 @@ import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite
 import { PaletteAllArgType } from '@/helpers/common-arg-types';
 import { generateInputs, useControlledStoryModel } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Navigation/HorizontalNavigation/Angular/Tabs',
 	argTypes: {
 		size: {
@@ -64,7 +64,7 @@ export default {
 			providers: [provideRouter([])],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, disabled, currentIndex, currentIndexChange, ...otherArgs } = args;
 		const disabledParam = disabled ? ` disabled` : ``;
 		const model = useControlledStoryModel<number>(currentIndex);
@@ -74,7 +74,7 @@ export default {
 				model,
 				onCurrentIndexChange: (index: number) => currentIndexChange?.(index),
 			},
-			template: `<lu-horizontal-navigation [(currentIndex)]="model.example" (currentIndexChange)="onCurrentIndexChange($event)"${generateInputs(otherArgs, argTypes)}>
+			template: `<lu-horizontal-navigation [(currentIndex)]="model.example" (currentIndexChange)="onCurrentIndexChange($event)"${generateInputs(otherArgs, meta.argTypes)}>
 	<lu-horizontal-navigation-tab label="Tab 1">Content 1</lu-horizontal-navigation-tab>
 	<lu-horizontal-navigation-tab label="Tab 2">Content 2</lu-horizontal-navigation-tab>
 	<lu-horizontal-navigation-tab label="Tab 3">Content 3</lu-horizontal-navigation-tab>
@@ -84,6 +84,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

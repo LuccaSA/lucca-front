@@ -4,7 +4,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Feedback/Callout/Angular/AI',
 	decorators: [
 		moduleMetadata({
@@ -21,7 +21,7 @@ export default {
 			: ``;
 
 		return {
-			template: `<lu-callout AI${generateInputs(inputs, context.argTypes)}>
+			template: `<lu-callout AI${generateInputs(inputs, meta.argTypes)}>
 	<p>${description}</p>
 	${actionsTemplate}
 </lu-callout>`,
@@ -51,6 +51,8 @@ export default {
 		intl: intlArgType(luCalloutTranslations, 'LuCalloutLabel'),
 	},
 } as Meta;
+
+export default meta;
 
 export const Event: StoryObj<CalloutComponent & { description: string; actions: boolean }> = {
 	args: {

@@ -8,7 +8,7 @@ import { cleanupTemplate, useStoryModel, generateInputs, setStoryOptions } from 
 
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/SwitchField/Angular',
 	decorators: [
 		moduleMetadata({
@@ -69,8 +69,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<SwitchInputComponent & FormFieldComponent & { required: boolean }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, presentation, ...inputArgs } = args;
 		const model = useStoryModel(false);
 		return {
@@ -85,9 +87,9 @@ export const Basic: StoryObj<SwitchInputComponent & FormFieldComponent & { requi
 					size,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-switch-input [(ngModel)]="model.example"${generateInputs(inputArgs, argTypes)} />
+	<lu-switch-input [(ngModel)]="model.example"${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {

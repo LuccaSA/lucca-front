@@ -25,7 +25,7 @@ export default {
 			],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { required, ...fieldArgs } = args;
 		return {
 			props: {

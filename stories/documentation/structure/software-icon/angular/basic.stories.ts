@@ -2,7 +2,7 @@ import { SOFTWARE_ICON, SOFTWARE_ICON_SIZE, SoftwareIconComponent } from '@lucca
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Software icon/Angular/Basic',
 	argTypes: {
 		icon: {
@@ -48,15 +48,17 @@ export default {
 			imports: [SoftwareIconComponent],
 		}),
 	],
-	render: ({ disabled, size, withTooltip, ...args }, { argTypes }) => {
+	render: ({ disabled, size, withTooltip, ...args }) => {
 		const disabledArg = disabled ? ` disabled` : ``;
 		const sizeArg = size !== '' ? ` size="${size}"` : ``;
 		const tooltipArg = withTooltip ? ` withTooltip` : ``;
 		return {
-			template: `<lu-software-icon${tooltipArg}${sizeArg}${disabledArg}${generateInputs(args, argTypes)} />`,
+			template: `<lu-software-icon${tooltipArg}${sizeArg}${disabledArg}${generateInputs(args, meta.argTypes)} />`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<SoftwareIconComponent> = {
 	args: {

@@ -9,7 +9,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions, useStoryModel } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/Color Picker/Angular',
 	decorators: [
 		moduleMetadata({
@@ -80,8 +80,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<ColorInputComponent & FormFieldComponent & { required: boolean }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, ...inputArgs } = args;
 		const model = useStoryModel<string | null>(null);
 		return {
@@ -96,9 +98,9 @@ export const Basic: StoryObj<ColorInputComponent & FormFieldComponent & { requir
 					size,
 					width,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-color-input [(ngModel)]="model.example" [colors]="colors"${generateInputs(inputArgs, argTypes)} />
+	<lu-color-input [(ngModel)]="model.example" [colors]="colors"${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`),
 			moduleMetadata: {

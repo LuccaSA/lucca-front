@@ -7,7 +7,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 
 import { generateInputs } from '../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Overlays/Tooltip/Basic',
 	argTypes: {
 		luTooltipEnterDelay: {
@@ -91,7 +91,7 @@ export default {
 			imports: [LuTooltipTriggerDirective, OverlayModule, LuTooltipPanelComponent, IconComponent, ButtonComponent],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const filteredArgs = { ...args };
 		if (filteredArgs['luTooltipEnterDelay'] === 300) {
 			delete filteredArgs['luTooltipEnterDelay'];
@@ -99,7 +99,7 @@ export default {
 		if (filteredArgs['luTooltipLeaveDelay'] === 100) {
 			delete filteredArgs['luTooltipLeaveDelay'];
 		}
-		const inputs = generateInputs(filteredArgs, argTypes);
+		const inputs = generateInputs(filteredArgs, meta.argTypes);
 		return {
 			styles: [
 				`
@@ -133,14 +133,14 @@ export default {
 	style="inline-size: 10rem;"
 	tabindex="0"
 	luTooltip="Ce texte est trop long pour être affiché entièrement. Le tooltip apparait au survol ou au focus."
-	${generateInputs(filteredArgs, argTypes)}
+	${generateInputs(filteredArgs, meta.argTypes)}
 	[luTooltipWhenEllipsis]="true"
 >Ce texte est trop long pour être affiché entièrement. Le tooltip apparait au survol ou au focus.</div>
 <div
 	data-testid="ellipsis-not-truncated"
 	class="pr-u-ellipsis pr-u-focusVisible pr-u-borderRadiusSmall"
 	luTooltip="Ce texte est affiché entièrement. Le tooltip n'apparait ni au survol ni au focus."
-	${generateInputs(filteredArgs, argTypes)}
+	${generateInputs(filteredArgs, meta.argTypes)}
 	[luTooltipWhenEllipsis]="true"
 >Ce texte est affiché entièrement. Le tooltip n'apparait ni au survol, ni au focus.</div>
 <h3>Tooltip et icône (avec alternative)</h3>
@@ -152,6 +152,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<LuTooltipTriggerDirective> = {
 	args: {
