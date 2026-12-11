@@ -25,7 +25,7 @@ import { intlArgType, setStoryOptions } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Listings/Data table/Angular/Basic',
 	argTypes: {
 		empty: {
@@ -226,7 +226,7 @@ export default {
 			],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const {
 			cols,
 			actions,
@@ -380,6 +380,8 @@ ${samplePortalContentTpl}${modelEditableDisplayer}`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj = {
 	args: {

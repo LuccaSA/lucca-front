@@ -8,7 +8,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 import { generateInputs, intlArgType, setStoryOptions } from '../../../helpers/stories';
 import { StoryModelDisplayComponent } from '../../../helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Date2/DateInput',
 	decorators: [
 		moduleMetadata({
@@ -141,7 +141,7 @@ export default {
 		},
 		intl: intlArgType(luDate2Translations, 'Date2Translate'),
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		// `selected` is the ngModel value: keep it out of the generated inputs
 		const { min, max, focusedDate, presentation, selected: _selected, ...flags } = args;
 		const selected = args['selected'] ? new Date(args['selected']) : null;
@@ -158,8 +158,8 @@ export default {
 				focusedDate: args['focusedDate'] ? focusedDateValue : null,
 			},
 			template: `
-			<lu-form-field label="Date input example" inlineMessage="Inline message example"${generateInputs({ presentation }, argTypes)}>
-				<lu-date-input [(ngModel)]="selected" [min]="min" [max]="max" [focusedDate]="focusedDate"${generateInputs(flags, argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" />
+			<lu-form-field label="Date input example" inlineMessage="Inline message example"${generateInputs({ presentation }, meta.argTypes)}>
+				<lu-date-input [(ngModel)]="selected" [min]="min" [max]="max" [focusedDate]="focusedDate"${generateInputs(flags, meta.argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" />
 			</lu-form-field>
 
 			<pr-story-model-display>{{ selected }}</pr-story-model-display>
@@ -167,6 +167,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<DateInputComponent & { selected: Date; presentation: boolean }> = {
 	args: {

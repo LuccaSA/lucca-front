@@ -2,7 +2,7 @@ import { generateInputs, setStoryOptions } from '@/helpers/stories';
 import { HIGHLIGHT_SECTION_BUBBLE, HIGHLIGHT_SECTION_ILLUSTRATION, HIGHLIGHT_SECTION_PALETTE, HIGHLIGHT_SECTION_THEME, HighlightSectionComponent } from '@lucca-front/ng/highlight-section';
 import { Meta, moduleMetadata } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Highlight section/Angular/Basic',
 	argTypes: {
 		theme: {
@@ -50,14 +50,16 @@ export default {
 			imports: [HighlightSectionComponent],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { theme, ...otherArgs } = args;
 		const themeParam = theme !== 'white' && theme !== '' && theme !== undefined ? ` theme="${theme}"` : ``;
 		return {
-			template: `<lu-highlight-section${themeParam}${generateInputs(otherArgs, argTypes)}>Content</lu-highlight-section>`,
+			template: `<lu-highlight-section${themeParam}${generateInputs(otherArgs, meta.argTypes)}>Content</lu-highlight-section>`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

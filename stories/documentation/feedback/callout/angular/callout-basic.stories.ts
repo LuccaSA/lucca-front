@@ -15,7 +15,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Feedback/Callout/Angular/Basic',
 	component: CalloutComponent,
 	decorators: [
@@ -42,7 +42,7 @@ export default {
 			props: {
 				...args,
 			},
-			template: `<lu-callout${headingArg}${hxArg}${paletteArg}${generateInputs(inputs, context.argTypes)} (removedChange)="removedChange($event)">
+			template: `<lu-callout${headingArg}${hxArg}${paletteArg}${generateInputs(inputs, meta.argTypes)} (removedChange)="removedChange($event)">
 	<p>Feedback description</p>${actionsTemplate}
 </lu-callout>`,
 		};
@@ -136,6 +136,8 @@ export default {
 		intl: intlArgType(luCalloutTranslations, 'LuCalloutLabel'),
 	},
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<CalloutComponent & { actions: boolean; actionsInline: boolean }> = {
 	name: 'Basic',

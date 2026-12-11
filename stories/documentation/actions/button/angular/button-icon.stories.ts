@@ -12,7 +12,8 @@ export default {
 			imports: [IconComponent],
 		}),
 	],
-	render: ({ luButton, label, ...inputs }, { argTypes }) => {
+	render: ({ luButton, label, ...inputs }) => {
+		const argTypes = Basic.argTypes;
 		let iconSign = 'signInfo';
 		const labelCopy = label;
 		if (inputs['disclosure'] === true) {

@@ -59,7 +59,7 @@ export default {
 } as Meta;
 
 export const Basic: StoryObj = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { tooltip, size, booleanValue, stringValue, dateValue, numberValue, phoneNumberValue, textAreaValue, richTextContent } = args;
 		return {
 			props: {
@@ -93,123 +93,87 @@ export const Basic: StoryObj = {
 			},
 			styles: [`:host { display: flex; flex-direction: column; gap: 1rem } :host > *:not(:first-child) { border-top: 1px solid var(--commons-divider-color);  padding-block-start: 1rem }`],
 			template: cleanupTemplate(`
-<lu-form-field presentation label="Checkbox input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Checkbox input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-checkbox-input [(ngModel)]="boolean" />
 </lu-form-field>
 
-<lu-form-field presentation label="Switch input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Switch input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-switch-input [(ngModel)]="boolean" />
 </lu-form-field>
 
-<lu-form-field presentation label="Text input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Text input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-text-input [(ngModel)]="text"/>
 </lu-form-field>
 
-<lu-form-field presentation label="Text Area input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Text Area input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-textarea-input [(ngModel)]="textAreaValue"/>
 </lu-form-field>
 
-<lu-form-field presentation label="Date input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Date input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-date-input [(ngModel)]="dateValue" />
 </lu-form-field>
 
-<lu-form-field presentation label="Multilanguage input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Multilanguage input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-multilanguage-input [(ngModel)]="multiLanguageValue" />
 </lu-form-field>
 
-<lu-form-field presentation label="Number input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Number input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-number-input [(ngModel)]="numberValue" />
 </lu-form-field>
 
-<lu-form-field presentation label="Number format input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Number format input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-number-format-input [(ngModel)]="numberValue" />
 </lu-form-field>
 
-<lu-form-field presentation label="Phone number input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Phone number input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-phone-number-input [(ngModel)]="phoneNumberValue" />
 </lu-form-field>
 
-<lu-form-field presentation label="Simple select input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Simple select input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-simple-select [options]="legumes" [(ngModel)]="legume" />
 </lu-form-field>
 
-<lu-form-field presentation label="Multiple select input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Multiple select input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-multi-select [options]="legumes" [(ngModel)]="legumes" />
 </lu-form-field>
 
-<lu-form-field presentation label="Radio input"${generateInputs(
-				{
-					tooltip,
-					size,
-				},
-				argTypes,
-			)}>
+<lu-form-field presentation label="Radio input"${generateInputs({
+				tooltip,
+				size,
+			})}>
 	<lu-radio-group-input	[ngModel]="2">
 		<lu-radio [value]="1" inlineMessage="Option text">Option A</lu-radio>
 		<lu-radio [value]="2" inlineMessage="Option text">Option B</lu-radio>
@@ -241,7 +205,7 @@ export const Basic: StoryObj = {
 };
 
 export const GlobalToForm: StoryObj = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { tooltip, size, booleanValue, stringValue, dateValue, numberValue, phoneNumberValue, textAreaValue } = args;
 		return {
 			props: {
@@ -275,123 +239,87 @@ export const GlobalToForm: StoryObj = {
 			styles: [`form { display: flex; flex-direction: column; gap: 1rem } form > *:not(:first-child) { border-top: 1px solid var(--commons-divider-color);  padding-block-start: 1rem }`],
 			template: cleanupTemplate(`
 <form luForm presentation>
-	<lu-form-field label="Checkbox input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Checkbox input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-checkbox-input [(ngModel)]="boolean" [ngModelOptions]="{standalone: true}" />
 	</lu-form-field>
 
-	<lu-form-field label="Switch input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Switch input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-switch-input [(ngModel)]="boolean" [ngModelOptions]="{standalone: true}" />
 	</lu-form-field>
 
-	<lu-form-field label="Text input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Text input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-text-input [(ngModel)]="text" [ngModelOptions]="{standalone: true}"/>
 	</lu-form-field>
 
-	<lu-form-field label="Text Area input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Text Area input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-textarea-input [(ngModel)]="textAreaValue" [ngModelOptions]="{standalone: true}"/>
 	</lu-form-field>
 
-	<lu-form-field label="Date input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Date input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-date-input [(ngModel)]="dateValue" [ngModelOptions]="{standalone: true}" />
 	</lu-form-field>
 
-	<lu-form-field label="Multilanguage input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Multilanguage input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-multilanguage-input [(ngModel)]="multiLanguageValue" [ngModelOptions]="{standalone: true}" />
 	</lu-form-field>
 
-	<lu-form-field label="Number input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Number input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-number-input [(ngModel)]="numberValue" [ngModelOptions]="{standalone: true}" />
 	</lu-form-field>
 
-	<lu-form-field label="Number format input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Number format input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-number-format-input [(ngModel)]="numberValue" [ngModelOptions]="{standalone: true}" />
 	</lu-form-field>
 
-	<lu-form-field label="Phone number input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Phone number input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-phone-number-input [(ngModel)]="phoneNumberValue" [ngModelOptions]="{standalone: true}" />
 	</lu-form-field>
 
-	<lu-form-field label="Simple select input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Simple select input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-simple-select [options]="legumes" [(ngModel)]="legume" [ngModelOptions]="{standalone: true}" />
 	</lu-form-field>
 
-	<lu-form-field label="Multiple select input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Multiple select input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-multi-select [options]="legumes" [(ngModel)]="legumes" [ngModelOptions]="{standalone: true}" />
 	</lu-form-field>
 
-	<lu-form-field label="Radio input"${generateInputs(
-		{
-			tooltip,
-			size,
-		},
-		argTypes,
-	)}>
+	<lu-form-field label="Radio input"${generateInputs({
+		tooltip,
+		size,
+	})}>
 		<lu-radio-group-input	[ngModel]="2" [ngModelOptions]="{standalone: true}">
 			<lu-radio [value]="1" inlineMessage="Option text">Option A</lu-radio>
 			<lu-radio [value]="2" inlineMessage="Option text">Option B</lu-radio>

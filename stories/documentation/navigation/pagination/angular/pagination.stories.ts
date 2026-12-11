@@ -2,7 +2,7 @@ import { luPaginationTranslations, PAGINATION_MOD, PaginationComponent } from '@
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Navigation/Pagination/Angular',
 	decorators: [
 		moduleMetadata({
@@ -59,11 +59,13 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<PaginationComponent & { isFirstPage: boolean; isLastPage: boolean; from: number; to: number; itemsCount: number; mod: string }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			props: { ...args },
-			template: cleanupTemplate(`<lu-pagination ${generateInputs(args, argTypes)} (previousPage)="previousPage($event)" (nextPage)="nextPage($event)" />`),
+			template: cleanupTemplate(`<lu-pagination ${generateInputs(args, meta.argTypes)} (previousPage)="previousPage($event)" (nextPage)="nextPage($event)" />`),
 		};
 	},
 	args: {

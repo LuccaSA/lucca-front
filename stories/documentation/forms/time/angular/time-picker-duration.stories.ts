@@ -10,7 +10,7 @@ import { StoryModelDisplayComponent } from '@/helpers/story-model-display.compon
 // `DurationChangeEvent` is not exported by `@lucca-front/ng/time`.
 type DurationChangeEvent = Parameters<DurationPickerComponent['durationChange']['emit']>[0];
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Time/Angular/Duration',
 	decorators: [
 		moduleMetadata({
@@ -113,8 +113,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<DurationPickerComponent & FormFieldComponent & { required: boolean; presentation: boolean }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, presentation, durationChange, ...inputArgs } = args;
 		return {
 			props: {
@@ -130,9 +132,9 @@ export const Basic: StoryObj<DurationPickerComponent & FormFieldComponent & { re
 					size,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-duration-picker label="${label}"${generateInputs(inputArgs, argTypes)} [(ngModel)]="example" (durationChange)="onDurationChange($event)" />
+	<lu-duration-picker label="${label}"${generateInputs(inputArgs, meta.argTypes)} [(ngModel)]="example" (durationChange)="onDurationChange($event)" />
 </lu-form-field>
 
 <pr-story-model-display>{{ example }}</pr-story-model-display>`,

@@ -7,7 +7,7 @@ import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate, useControlledStoryModel, generateInputs, setStoryOptions } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/TextAreaField/Angular',
 	decorators: [
 		moduleMetadata({
@@ -104,8 +104,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<TextareaInputComponent & { disabled: boolean; required: boolean; value: string } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, counter, value, presentation, ...inputArgs } = args;
 		return {
 			props: { model: useControlledStoryModel(value) },
@@ -120,10 +122,10 @@ export const Basic: StoryObj<TextareaInputComponent & { disabled: boolean; requi
 					counter,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
 	<lu-textarea-input
-	${generateInputs(inputArgs, argTypes)}
+	${generateInputs(inputArgs, meta.argTypes)}
 		[(ngModel)]="model.example" />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),

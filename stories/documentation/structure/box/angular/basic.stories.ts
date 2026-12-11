@@ -2,7 +2,7 @@ import { BoxComponent, luBoxTranslations } from '@lucca-front/ng/box';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate, generateInputs, intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Box/Angular/Basic',
 	argTypes: {
 		neutral: {
@@ -36,16 +36,18 @@ export default {
 			imports: [BoxComponent],
 		}),
 	],
-	render: ({ killed, ...args }, { argTypes }) => {
+	render: ({ killed, ...args }) => {
 		return {
 			props: {
 				...args,
 				onKilled: () => killed?.(),
 			},
-			template: cleanupTemplate(`<lu-box ${generateInputs(args, argTypes)} (killed)="onKilled()">Lorem ipsum dolor sit amet</lu-box>`),
+			template: cleanupTemplate(`<lu-box ${generateInputs(args, meta.argTypes)} (killed)="onKilled()">Lorem ipsum dolor sit amet</lu-box>`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<BoxComponent> = {
 	args: {

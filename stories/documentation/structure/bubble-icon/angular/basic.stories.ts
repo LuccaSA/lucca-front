@@ -5,7 +5,7 @@ import { DECORATIVE_PALETTE, PALETTE, PRODUCT_PALETTE } from '@lucca/prisme/core
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Bubble icon/Angular/Basic',
 	argTypes: {
 		bubbleDirection: {
@@ -50,13 +50,15 @@ export default {
 			imports: [BubbleIconComponent],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			styles: [`:host { display: flex; gap: var(--pr-t-spacings-50) }`],
-			template: `<lu-bubble-icon${generateInputs(args, argTypes)} />\n`.repeat(4),
+			template: `<lu-bubble-icon${generateInputs(args, meta.argTypes)} />\n`.repeat(4),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<BubbleIconComponent & { palette: string }> = {
 	args: {

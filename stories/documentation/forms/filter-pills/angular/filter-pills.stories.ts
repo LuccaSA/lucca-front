@@ -17,7 +17,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 import { StoryModelDisplayComponent } from '../../../../helpers/story-model-display.component';
 import { intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/FiltersPills/FilterPills/Angular',
 	decorators: [
 		moduleMetadata({
@@ -75,7 +75,7 @@ export default {
 		},
 		intl: intlArgType(luFilterPillsTranslations, 'LuFilterPillsLabel'),
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const clearableProperty = args['clearable'] ? '' : 'clearable="false" ';
 		const disabledPill = args['disabled'] ? 'disabled' : '';
 		const label = args['label'];
@@ -137,6 +137,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<FilterPillComponent & { clearable: boolean; filterPillLabelPlural: string }> = {
 	args: {
