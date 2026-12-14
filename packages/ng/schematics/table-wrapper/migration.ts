@@ -2,10 +2,14 @@
 // @ts-ignore
 import type { TmplAstElement, TmplAstTemplate } from '@angular/compiler';
 import { createSourceFile, forEachChild, Identifier, isIdentifier, isImportDeclaration, isNamedImports, isStringLiteral, ScriptTarget, SourceFile } from 'typescript';
-import { applyUpdates, FileUpdate, HtmlAst, TemplateNode, updateAngularTemplate } from '../lib';
+import type { Tree } from '@angular-devkit/schematics';
+import { applyToUpdateRecorder } from '@schematics/angular/utility/change';
+import { applyUpdates, extractNgTemplatesIncludingHtml, FileUpdate, HtmlAst, insertAngularImportIfNeeded, insertTSImportIfNeeded, TemplateNode, updateAngularTemplate } from '../lib';
 import { currentSchematicContext } from '../lib/lf-schematic-context';
 
 interface TableKind {
+	/** Class of the directive set on the native table. */
+	directiveClassName: string;
 	/** Former tag of the component. */
 	tag: string;
 	/** New tag of the component. */
@@ -23,6 +27,7 @@ interface TableKind {
 
 export const TABLE_KINDS: TableKind[] = [
 	{
+		directiveClassName: 'DataTableDirective',
 		tag: 'lu-data-table',
 		wrapperTag: 'lu-data-table-wrapper',
 		directive: 'luDataTable',
@@ -32,6 +37,7 @@ export const TABLE_KINDS: TableKind[] = [
 		wrapperClassName: 'DataTableWrapperComponent',
 	},
 	{
+		directiveClassName: 'IndexTableDirective',
 		tag: 'lu-index-table',
 		wrapperTag: 'lu-index-table-wrapper',
 		directive: 'luIndexTable',
@@ -66,15 +72,9 @@ export function migrateTableTemplate(template: string): string {
 function buildTemplateUpdates(template: string): FileUpdate[] {
 	const updates: FileUpdate[] = [];
 	const hosts: { element: TmplAstElement; kind: TableKind }[] = [];
+	collectOutermostHosts(new HtmlAst(template).nodes, hosts);
 
-	new HtmlAst(template).visitElements(new RegExp(`^(${TABLE_KINDS.map((k) => k.tag).join('|')})$`), (element) => {
-		const kind = TABLE_KINDS.find((k) => k.tag === element.name)!;
-		hosts.push({ element, kind });
-	});
-
-	const outermost = hosts.filter(({ element }) => !hosts.some((other) => other.element !== element && contains(other.element, element)));
-
-	for (const { element, kind } of outermost) {
+	for (const { element, kind } of hosts) {
 		const start = element.startSourceSpan.start.offset;
 		const end = (element.endSourceSpan ?? element.startSourceSpan).end.offset;
 		const oldContent = template.slice(start, end);
@@ -84,8 +84,26 @@ function buildTemplateUpdates(template: string): FileUpdate[] {
 	return updates;
 }
 
-function contains(parent: TmplAstElement, child: TmplAstElement): boolean {
-	return parent.sourceSpan.start.offset < child.sourceSpan.start.offset && child.sourceSpan.end.offset <= parent.sourceSpan.end.offset;
+/**
+ * Collects the outermost tables: nested ones (inside a cell) are migrated by the next passes.
+ * Unlike `HtmlAst.visitElements`, it also goes through the `@placeholder`, `@loading` and `@error` blocks of a `@defer`.
+ */
+function collectOutermostHosts(nodes: TemplateNode[], hosts: { element: TmplAstElement; kind: TableKind }[]): void {
+	const compiler = currentSchematicContext.angularCompiler;
+	for (const node of nodes) {
+		if (node instanceof compiler.TmplAstElement) {
+			const kind = TABLE_KINDS.find((k) => k.tag === node.name);
+			if (kind) {
+				hosts.push({ element: node, kind });
+			} else {
+				collectOutermostHosts(node.children, hosts);
+			}
+		} else if (node instanceof compiler.TmplAstTemplate) {
+			collectOutermostHosts(node.children, hosts);
+		} else {
+			(blockBranches(node) ?? []).forEach((branch) => collectOutermostHosts(branch, hosts));
+		}
+	}
 }
 
 function migrateHost(template: string, element: TmplAstElement, kind: TableKind): string {
@@ -103,15 +121,16 @@ function migrateHost(template: string, element: TmplAstElement, kind: TableKind)
 	});
 	openTagUpdates.push({ position: 1, oldContent: kind.tag, newContent: kind.wrapperTag });
 	const openTag = applyUpdates(template.slice(openStart, openEnd), openTagUpdates);
-
-	if (element.isSelfClosing || !element.endSourceSpan || element.endSourceSpan === element.startSourceSpan) {
-		return openTag;
-	}
-
-	const closeStart = element.endSourceSpan.start.offset;
 	const closeTag = `</${kind.wrapperTag}>`;
 	const tableAttributes = moved.map((attr) => ` ${template.slice(attr.sourceSpan.start.offset, attr.sourceSpan.end.offset)}`).join('');
 	const tableOpen = `<table ${kind.directive}${tableAttributes}>`;
+
+	if (element.isSelfClosing || !element.endSourceSpan || element.endSourceSpan === element.startSourceSpan) {
+		// `<lu-data-table />` rendered an empty table: the wrapper gets one too.
+		return `${openTag.replace(/\s*\/>$/, '>')}${tableOpen}</table>${closeTag}`;
+	}
+
+	const closeStart = element.endSourceSpan.start.offset;
 
 	const inner = template.slice(openEnd, closeStart);
 	const children = (element.children as TemplateNode[]).filter((child) => !isBlankText(child));
@@ -119,7 +138,7 @@ function migrateHost(template: string, element: TmplAstElement, kind: TableKind)
 
 	// Single line or empty: no reindentation.
 	if (!inner.includes('\n')) {
-		const pieces = splitInline(template, children, roles, openEnd, closeStart);
+		const pieces = splitInline(template, children, roles, openEnd, closeStart, kind);
 		return `${openTag}${pieces.lets}${tableOpen}${pieces.content}</table>${pieces.paginations}${closeTag}`;
 	}
 
@@ -143,8 +162,7 @@ function migrateHost(template: string, element: TmplAstElement, kind: TableKind)
 			extracted.push({ position: span.start, oldContent: inner.slice(span.start, span.end), newContent: '', role });
 		} else if (role === 'mixed') {
 			const indent = span.wholeLines ? inner.slice(span.start).match(/^[ \t]*/)![0] : childIndent;
-			extracted.push({ position: span.start, oldContent: '', newContent: `${indent}<!-- ${MIXED_PAGINATION_TODO} -->\n`, role });
-			currentSchematicContext.warn(`[${kind.tag}] A pagination shares its block with table content: it stays in the table. A TODO marks it.`);
+			extracted.push({ position: span.start, oldContent: '', newContent: `${indent}${mixedPaginationTodo(kind)}\n`, role });
 		}
 	});
 
@@ -168,12 +186,21 @@ function migrateHost(template: string, element: TmplAstElement, kind: TableKind)
 	].join('');
 }
 
-function splitInline(template: string, children: TemplateNode[], roles: NodeRole[], openEnd: number, closeStart: number): { lets: string; content: string; paginations: string } {
+function mixedPaginationTodo(kind: TableKind): string {
+	currentSchematicContext.warn(`[${kind.tag}] A pagination shares its block with table content: it stays in the table. A TODO marks it.`);
+	return `<!-- ${MIXED_PAGINATION_TODO} -->`;
+}
+
+function splitInline(template: string, children: TemplateNode[], roles: NodeRole[], openEnd: number, closeStart: number, kind: TableKind): { lets: string; content: string; paginations: string } {
 	let lets = '';
 	let paginations = '';
 	const removals: FileUpdate[] = [];
 	children.forEach((child, index) => {
 		const text = template.slice(child.sourceSpan.start.offset, child.sourceSpan.end.offset);
+		if (roles[index] === 'mixed') {
+			removals.push({ position: child.sourceSpan.start.offset - openEnd, oldContent: '', newContent: mixedPaginationTodo(kind) });
+			return;
+		}
 		if (roles[index] === 'let') {
 			lets += text;
 		} else if (roles[index] === 'pagination') {
@@ -345,4 +372,37 @@ export function migrateTableFile(path: string, content: string): string {
 		return renameTableTags(content);
 	}
 	return content;
+}
+
+/**
+ * Imports `DataTableDirective` / `IndexTableDirective` in the component of the file when its template, inline or not,
+ * holds a `<table luDataTable>` / `<table luIndexTable>`. Run it once every template is migrated.
+ */
+export function importTableDirectives(path: string, tree: Tree): void {
+	const content = tree.readText(path);
+	if (!content.includes('@Component')) {
+		return;
+	}
+	const sourceFile = createSourceFile(path, content, ScriptTarget.ESNext, true);
+	let templates: string[];
+	try {
+		templates = extractNgTemplatesIncludingHtml(sourceFile, tree, path).map((template) => template.content);
+	} catch {
+		currentSchematicContext.warn(`${path}: its template could not be read, check by hand that it imports DataTableDirective / IndexTableDirective if needed.`);
+		return;
+	}
+	const kinds = TABLE_KINDS.filter((kind) => templates.some((template) => new RegExp(`<table\\b[^>]*\\s${kind.directive}(?![\\w-])`).test(template)));
+	if (!kinds.length) {
+		return;
+	}
+	const update = tree.beginUpdate(path);
+	applyToUpdateRecorder(update, [
+		...kinds.map((kind) => insertTSImportIfNeeded(sourceFile, path, kind.directiveClassName, kind.entrypoint)),
+		...insertAngularImportIfNeeded(
+			sourceFile,
+			path,
+			kinds.map((kind) => kind.directiveClassName),
+		),
+	]);
+	tree.commitUpdate(update);
 }

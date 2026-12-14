@@ -43,6 +43,18 @@ class IndexTableHostComponent {
 })
 class IndexTableWithoutTableHostComponent {}
 
+@Component({
+	imports: [IndexTableWrapperComponent, IndexTableDirective],
+	template: `
+		<lu-index-table-wrapper [empty]="empty()">
+			<table luIndexTable role="grid"></table>
+		</lu-index-table-wrapper>
+	`,
+})
+class IndexTableWithRoleHostComponent {
+	readonly empty = signal(false);
+}
+
 describe(IndexTableWrapperComponent.name, () => {
 	function render() {
 		const fixture = TestBed.createComponent(IndexTableHostComponent);
@@ -74,6 +86,7 @@ describe(IndexTableWrapperComponent.name, () => {
 	});
 
 	it('should mark the table as presentational when empty', () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 		const { fixture, table } = render();
 		expect(table.hasAttribute('role')).toBe(false);
 
@@ -81,6 +94,36 @@ describe(IndexTableWrapperComponent.name, () => {
 		fixture.detectChanges();
 
 		expect(table.getAttribute('role')).toBe('presentation');
+		warn.mockRestore();
+	});
+
+	it('should give back the role written on the table once it is no longer empty', () => {
+		const fixture = TestBed.createComponent(IndexTableWithRoleHostComponent);
+		fixture.detectChanges();
+		const table = (fixture.nativeElement as HTMLElement).querySelector('table')!;
+		expect(table.getAttribute('role')).toBe('grid');
+
+		fixture.componentInstance.empty.set(true);
+		fixture.detectChanges();
+		expect(table.getAttribute('role')).toBe('presentation');
+
+		fixture.componentInstance.empty.set(false);
+		fixture.detectChanges();
+		expect(table.getAttribute('role')).toBe('grid');
+	});
+
+	it('should warn when an empty table keeps its accessible name', () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+		const { fixture } = render();
+		TestBed.tick();
+		expect(warn).not.toHaveBeenCalled();
+
+		fixture.componentInstance.empty.set(true);
+		fixture.detectChanges();
+		TestBed.tick();
+
+		expect(warn).toHaveBeenCalledWith(expect.stringContaining('role="presentation"'));
+		warn.mockRestore();
 	});
 
 	it('should still reach the rows inside the projected table', () => {

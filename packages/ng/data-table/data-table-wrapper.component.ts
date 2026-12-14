@@ -61,7 +61,7 @@ export class DataTableWrapperComponent {
 	readonly drag = input(false, { transform: luBooleanAttribute });
 	/** Disables horizontal scrolling: the table takes the space its whole content needs. */
 	readonly noOverflow = input(false, { transform: luBooleanAttribute });
-	/** Marks the table as empty: it gets `role="presentation"` and its header becomes `inert`. The empty state goes in a row of the body. */
+	/** Marks the table as empty: it gets `role="presentation"` and its header becomes `inert`. The empty state goes in a row of the body. Remove the `aria-label` / `aria-labelledby` of the table while it is empty: browsers ignore `role="presentation"` on a named table. */
 	readonly empty = input(false, { transform: luBooleanAttribute });
 
 	/** Applies modifiers depending on the screen size, e.g. `{ layoutFixedAtMediaMinS: true }`. */

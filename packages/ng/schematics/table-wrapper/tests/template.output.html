@@ -58,3 +58,17 @@
 		<thead luDataTableHead></thead>
 	</table>
 </lu-data-table-wrapper>
+
+<lu-index-table-wrapper empty><table luIndexTable aria-label="Empty"></table></lu-index-table-wrapper>
+
+<lu-index-table-wrapper><table luIndexTable><!-- TODO lucca-front: this pagination shares its block with table content, so it stays in the table. Give it a block of its own to project it out of the table. -->@if (rows()) {<tbody luIndexTableBody></tbody><lu-pagination indexTablePagination />}</table></lu-index-table-wrapper>
+
+@defer (on viewport) {
+	<p>Loaded</p>
+} @placeholder {
+	<lu-data-table-wrapper>
+		<table luDataTable>
+			<tbody luDataTableBody></tbody>
+		</table>
+	</lu-data-table-wrapper>
+}

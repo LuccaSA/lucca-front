@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { DataTableBodyComponent, DataTableWrapperComponent } from '@lucca-front/ng/data-table';
+import { DataTableDirective, DataTableBodyComponent, DataTableWrapperComponent } from '@lucca-front/ng/data-table';
 import { IndexTableWrapperComponent as LuIndexTable } from '@lucca-front/ng/index-table';
 
 @Component({
 	selector: 'app-tables',
-	imports: [DataTableWrapperComponent, DataTableBodyComponent, LuIndexTable],
+	imports: [DataTableWrapperComponent, DataTableBodyComponent, LuIndexTable, DataTableDirective],
 	styles: [`lu-data-table-wrapper { max-block-size: 10rem; }`],
 	template: `<lu-data-table-wrapper>
 		<table luDataTable>

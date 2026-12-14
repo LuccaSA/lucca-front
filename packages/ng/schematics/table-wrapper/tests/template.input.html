@@ -51,3 +51,15 @@
 		<thead luDataTableHead></thead>
 	</table>
 </lu-data-table-wrapper>
+
+<lu-index-table empty aria-label="Empty" />
+
+<lu-index-table>@if (rows()) {<tbody luIndexTableBody></tbody><lu-pagination indexTablePagination />}</lu-index-table>
+
+@defer (on viewport) {
+	<p>Loaded</p>
+} @placeholder {
+	<lu-data-table>
+		<tbody luDataTableBody></tbody>
+	</lu-data-table>
+}
