@@ -1,7 +1,7 @@
 import { $createLinkNode, $isLinkNode, $toggleLink, AutoLinkNode, LinkNode } from '@lexical/link';
 import { $getNearestNodeOfType } from '@lexical/utils';
 import { $getSelection, $isRangeSelection, COMMAND_PRIORITY_NORMAL, createCommand, LexicalEditor, SELECTION_CHANGE_COMMAND } from 'lexical';
-import { getSelectedNode } from '../../utils';
+import { $isValueWrite, getSelectedNode } from '../../utils';
 
 export const FORMAT_LINK = createCommand<string | undefined>('FORMAT_LINK');
 
@@ -41,7 +41,7 @@ export function registerLinkSelectionChange(editor: LexicalEditor, onselectionch
 		SELECTION_CHANGE_COMMAND,
 		() => {
 			const selection = $getSelection();
-			if ($isRangeSelection(selection)) {
+			if ($isRangeSelection(selection) && !$isValueWrite()) {
 				const node = getSelectedNode(selection);
 				const parent = node.getParent();
 				onselectionchange($isLinkNode(node) || $isLinkNode(parent));

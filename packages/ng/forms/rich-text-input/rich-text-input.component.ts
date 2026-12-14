@@ -27,8 +27,7 @@ import { isNil, luBooleanAttribute } from '@lucca-front/ng/core';
 import { FormFieldComponent, InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
 import { $getRoot, createEditor, Klass, LexicalEditor, LexicalNode, LexicalNodeReplacement, SKIP_DOM_SELECTION_TAG, UpdateListenerPayload } from 'lexical';
 import { RICH_TEXT_FORMATTER, RichTextFormatter } from './formatters';
-
-export const INITIAL_UPDATE_TAG = 'initial-update';
+import { INITIAL_UPDATE_TAG } from './utils';
 
 export interface RichTextPluginComponent {
 	setEditorInstance(editor: LexicalEditor): void;

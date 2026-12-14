@@ -1,9 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { HtmlFormatterDirective } from '@lucca-front/ng/forms/rich-text-input/formatters/html';
 import { MarkdownFormatterDirective } from '@lucca-front/ng/forms/rich-text-input/formatters/markdown';
+import { $getRoot, LexicalEditor } from 'lexical';
 import { vi } from 'vitest';
 import { RichTextInputComponent } from '../../rich-text-input.component';
 import { RichTextInputToolbarComponent } from '../toolbar';
@@ -25,6 +28,23 @@ import { LinkComponent } from './link.component';
 class LinkHostComponent {
 	readonly presentation = signal(false);
 	readonly formControl = new FormControl<string | null>('Buy [seeds](https://example.org/seeds)');
+}
+
+// The HTML formatter leaves the selection at the end of the value it writes, here inside a link
+@Component({
+	selector: 'lu-link-html-host',
+	imports: [ReactiveFormsModule, FormFieldComponent, RichTextInputComponent, HtmlFormatterDirective, RichTextInputToolbarComponent],
+	template: `
+		<lu-form-field label="Notes">
+			<lu-rich-text-input luWithHtmlFormatter [formControl]="formControl">
+				<lu-rich-text-input-toolbar />
+			</lu-rich-text-input>
+		</lu-form-field>
+	`,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class LinkHtmlHostComponent {
+	readonly formControl = new FormControl<string | null>(null);
 }
 
 describe(LinkComponent.name, () => {
@@ -63,5 +83,39 @@ describe(LinkComponent.name, () => {
 			expect(getLink()?.querySelector('.icon-arrowExternal')).not.toBeNull();
 			expect(getLink()?.textContent).toContain('seeds');
 		});
+	});
+
+	it('should not press the link button when a value ending with a link is written', async () => {
+		// Arrange
+		const htmlFixture = TestBed.createComponent(LinkHtmlHostComponent);
+		const element = htmlFixture.nativeElement as HTMLElement;
+
+		htmlFixture.detectChanges();
+
+		// Act
+		htmlFixture.componentInstance.formControl.setValue('Buy <a href="https://example.org/seeds">seeds</a>');
+		await vi.waitFor(() => expect(element.querySelector('a[href="https://example.org/seeds"]')).not.toBeNull());
+		htmlFixture.detectChanges();
+
+		// Assert
+		expect(element.querySelector('lu-rich-text-plugin-link button')?.getAttribute('aria-pressed')).toBe('false');
+	});
+
+	it('should release the link button when the link is deleted from its popover', () => {
+		// Arrange
+		const element = fixture.nativeElement as HTMLElement;
+		const editor = element.querySelector<HTMLElement & { __lexicalEditor: LexicalEditor }>('[contenteditable]')!.__lexicalEditor;
+		const linkButton = element.querySelector('lu-rich-text-plugin-link button')!;
+		editor.update(() => $getRoot().selectEnd(), { discrete: true });
+		fixture.detectChanges();
+		expect(linkButton.getAttribute('aria-pressed')).toBe('true');
+
+		// Act
+		fixture.debugElement.query(By.directive(LinkComponent)).componentInstance.deleteLink();
+		fixture.detectChanges();
+
+		// Assert
+		expect(getLink()).toBeNull();
+		expect(linkButton.getAttribute('aria-pressed')).toBe('false');
 	});
 });
