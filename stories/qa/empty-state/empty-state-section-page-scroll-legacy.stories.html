@@ -1,0 +1,81 @@
+<div class="navSide"></div>
+<div class="main-content" style="inline-size: fit-content">
+	<div class="container mod-overflow">
+		<div
+			class="divider"
+			style="
+				position: sticky;
+				inset-inline-start: calc(var(--commons-navSide-width) + var(--commons-container-paddingInline));
+				inline-size: calc(100vi - var(--commons-navSide-width) - var(--commons-container-paddingInline) * 2);
+			"
+		>
+			HTML
+		</div>
+		<table class="indexTable" role="presentation" style="inline-size: 200vw">
+			<thead class="indexTable-head" inert="inert">
+				<tr class="indexTable-head-row">
+					<th class="indexTable-head-row-cell" scope="col">Label</th>
+					<th class="indexTable-head-row-cell" scope="col">Label</th>
+					<th class="indexTable-head-row-cell" scope="col">Label</th>
+				</tr>
+			</thead>
+			<tbody class="indexTable-body">
+				<tr class="indexTable-body-row">
+					<td class="indexTable-body-row-cell" colspan="3">
+						<section class="emptyState">
+							<div class="emptyState-container">
+								<div class="emptyState-content">
+									<span
+										class="emptyState-content-icon bubbleIllustration mod-action mod-L"
+										aria-hidden="true"
+										[innerHtml]="cdnUrl + '/transverse/prisme/visuals/bubble-illustration/calendar.svg' | luSafeExternalSvg"
+									></span>
+									<div class="emptyState-content-text">
+										<h3 class="emptyState-content-heading">Empty State</h3>
+										<p class="emptyState-content-description">
+											Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate
+											flatus.
+										</p>
+									</div>
+								</div>
+							</div>
+						</section>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<div
+			class="divider"
+			style="
+				position: sticky;
+				inset-inline-start: calc(var(--commons-navSide-width) + var(--commons-container-paddingInline));
+				inline-size: calc(100vi - var(--commons-navSide-width) - var(--commons-container-paddingInline) * 2);
+			"
+		>
+			Angular
+		</div>
+		<table class="indexTable" role="presentation" style="inline-size: 200vw">
+			<thead class="indexTable-head" inert="inert">
+				<tr class="indexTable-head-row">
+					<th class="indexTable-head-row-cell" scope="col">Label</th>
+					<th class="indexTable-head-row-cell" scope="col">Label</th>
+					<th class="indexTable-head-row-cell" scope="col">Label</th>
+				</tr>
+			</thead>
+			<tbody class="indexTable-body">
+				<tr class="indexTable-body-row">
+					<td class="indexTable-body-row-cell" colspan="3">
+						<lu-empty-state-section
+							illustration="calendar"
+							heading="Empty State"
+							description="Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus."
+						/>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<!-- To tell the ui-diff tool that the page has finished rendering -->
+<span id="ready"></span>

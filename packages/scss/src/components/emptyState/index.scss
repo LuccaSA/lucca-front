@@ -24,15 +24,23 @@
 			@include center;
 		}
 
+		.container &:not(.mod-page) {
+			@include insideContainer;
+		}
+
+		// After .container, with the same specificity: a table keeps its sticky geometry inside a container.
 		// stylelint-disable-next-line selector-disallowed-list -- Deprecated: .table &. Kept for consumer overrides.
-		.table &,
-		.indexTable &,
-		.dataTable & {
+		.table &:not(.mod-page),
+		.indexTable &:not(.mod-page) {
 			@include insideTable;
 		}
 
-		.container & {
-			@include insideContainer;
+		.dataTableWrapper .dataTable & {
+			@include insideDataTable;
+		}
+
+		.dataTableWrapper.mod-noOverflow .dataTable & {
+			@include insideTable;
 		}
 
 		&:has(.emptyState-illustration:not(:empty)) {

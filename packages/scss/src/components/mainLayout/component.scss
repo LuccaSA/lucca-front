@@ -65,6 +65,7 @@
 			flex-direction: column;
 			overflow: auto;
 			outline: none;
+			container-type: inline-size; // Lets the empty state of a table measure the scrolling area
 		}
 
 		.mainLayout-content-inside-block {
