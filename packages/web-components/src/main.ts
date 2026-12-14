@@ -8,10 +8,12 @@ import localeIt from '@angular/common/locales/it';
 import localeNl from '@angular/common/locales/nl';
 import localePl from '@angular/common/locales/pl';
 import localePt from '@angular/common/locales/pt';
-import { LOCALE_ID, Type } from '@angular/core';
+import { booleanAttribute, LOCALE_ID, Type } from '@angular/core';
 import { createApplication } from '@angular/platform-browser';
 import { LuSkipLinksComponent } from '@lucca-front/ng/a11y';
+import { CalloutFeedbackItemComponent, CalloutFeedbackListComponent, CalloutPopoverComponent } from '@lucca-front/ng/callout';
 import { DateInputComponent, DateRangeInputComponent } from '@lucca-front/ng/date2';
+import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupComponent, DropdownItemComponent, DropdownMenuComponent, LuDropdownTriggerDirective } from '@lucca-front/ng/dropdown';
 import { configureLuDialog, DialogComponent, DialogContentComponent, DialogFooterComponent, provideLuDialog } from '@lucca-front/ng/dialog';
 import { EmptyStatePageComponent, EmptyStateSectionComponent } from '@lucca-front/ng/empty-state';
 import { FileEntryComponent, MultiFileUploadComponent, SingleFileUploadComponent } from '@lucca-front/ng/file-upload';
@@ -23,16 +25,21 @@ import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
 import { ListboxComponent, OptionComponent } from '@lucca-front/ng/listbox';
 import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
 import { ReadMoreComponent } from '@lucca-front/ng/read-more';
+import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { ScrollBoxComponent } from '@lucca-front/ng/scroll-box';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent } from '@lucca-front/ng/time';
 import { LuToastsComponent } from '@lucca-front/ng/toast';
+import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
+import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
+import { activateAttributeHosts, AttributeHost } from './attribute-hosts';
 import { defineElement } from './define-element';
 import { ColorInputElementComponent, RichTextInputElementComponent } from './ng-model-wrappers';
 import { createDialogApi, DialogHeaderElementComponent } from './dialog';
 import { createToastsApi } from './toasts';
 import { imagesInterceptor, resolveImages } from './images';
-import { activateUserPopovers, userPopoverInterceptor } from './user-popover';
+import { pageTemplateRef } from './page-template';
+import { userPopoverInterceptor, userPopoverUser } from './user-popover';
 import { impersonationInterceptor, ImpersonationElementComponent } from './impersonation';
 
 /**
@@ -70,14 +77,69 @@ const ELEMENTS: Record<string, { tagName: string; component: Type<unknown> }> = 
 	ScrollBox: { tagName: 'lu-scroll-box', component: ScrollBoxComponent },
 	SkipLinks: { tagName: 'lu-skip-links', component: LuSkipLinksComponent },
 	// Overlays: opened with `Prisme.dialog` and `Prisme.toasts`
+	CalloutPopover: { tagName: 'lu-callout-popover', component: CalloutPopoverComponent },
 	Dialog: { tagName: 'lu-dialog', component: DialogComponent },
 	DialogContent: { tagName: 'lu-dialog-content', component: DialogContentComponent },
 	DialogFooter: { tagName: 'lu-dialog-footer', component: DialogFooterComponent },
 	DialogHeader: { tagName: 'lu-dialog-header', component: DialogHeaderElementComponent },
 	Toasts: { tagName: 'lu-toasts', component: LuToastsComponent },
+	// Dropdown menu, in a `<template>` opened by `luDropdown`
+	DropdownDivider: { tagName: 'lu-dropdown-divider', component: DropdownDividerComponent },
+	DropdownGroup: { tagName: 'lu-dropdown-group', component: DropdownGroupComponent },
+	DropdownItem: { tagName: 'lu-dropdown-item', component: DropdownItemComponent },
+	DropdownMenu: { tagName: 'lu-dropdown-menu', component: DropdownMenuComponent },
 	// Navigation: users and current user given by the page, see `impersonation.ts`
 	Impersonation: { tagName: 'lu-impersonation', component: ImpersonationElementComponent },
 };
+
+// The id of a `<template>` of the page, given where Angular expects an `<ng-template>`
+const template = (name: string) => ({ name, transform: pageTemplateRef });
+
+/**
+ * Directives, and components with an attribute selector, applied to the elements of the page carrying their attribute.
+ * Inputs are read from the element's property of the same name, or else its attribute.
+ */
+const ATTRIBUTE_HOSTS: AttributeHost[] = [
+	{
+		attribute: 'luTooltip',
+		type: LuTooltipTriggerDirective,
+		inputs: ['luTooltip', 'id', 'luTooltipEnterDelay', 'luTooltipLeaveDelay', 'luTooltipDisabled', 'luTooltipOnlyForDisplay', 'luTooltipPosition', 'luTooltipWhenEllipsis'],
+	},
+	{
+		attribute: 'luDropdown',
+		type: LuDropdownTriggerDirective,
+		inputs: [template('luDropdown'), 'luDropdownPosition', 'luDropdownDisabled'],
+		outputs: ['luDropdownOnOpen', 'luDropdownOnClose'],
+	},
+	{ attribute: 'lu-dropdown-action', type: DropdownActionComponent, inputs: ['disabled', 'critical'] },
+	{
+		attribute: 'luPopover2',
+		type: PopoverDirective,
+		inputs: [
+			template('luPopover2'),
+			'luPopoverPosition',
+			'luPopoverTrigger',
+			'luPopoverOpenDelay',
+			'luPopoverCloseDelay',
+			'luPopoverDisabled',
+			'luPopoverNoCloseButton',
+			'luPopoverMaxBlockSize',
+			'luPopoverMaxInlineSize',
+			'luPopoverBackdrop',
+		],
+		outputs: ['luPopoverOpened', 'luPopoverClosed'],
+	},
+	{ attribute: 'lu-callout-feedback-list', type: CalloutFeedbackListComponent, inputs: ['palette', 'size'] },
+	{ attribute: 'lu-callout-feedback-item', type: CalloutFeedbackItemComponent },
+	{
+		attribute: 'luUserPopover',
+		type: LuUserPopoverDirective,
+		inputs: [
+			{ name: 'luUserPopover', transform: userPopoverUser },
+			{ name: 'luUserPopoverDisabled', transform: booleanAttribute },
+		],
+	},
+];
 
 declare global {
 	interface Window {
@@ -101,7 +163,7 @@ createApplication({
 })
 	.then(({ injector }) => {
 		window.Prisme = { version: PRISME_VERSION, dialog: createDialogApi(injector), toasts: createToastsApi(injector) };
-		activateUserPopovers(injector);
+		activateAttributeHosts(injector, ATTRIBUTE_HOSTS);
 		resolveImages();
 		for (const [name, { tagName, component }] of Object.entries(ELEMENTS)) {
 			if (!customElements.get(tagName)) {

@@ -39,7 +39,7 @@ npm run build:web-components   # → dist/web-components/bundle.{js,css}
 - Angular outputs are dispatched as `CustomEvent`s with the same name, once listened with `addEventListener`. As in a template, some components change when an output is listened: `clueChange` makes a select searchable, `deleteFile` shows the delete button of a file entry.
 - Elements render once the page is parsed, so properties set by page scripts are there from the first render.
 - Nested elements work as in a template (`lu-grid-column` in `lu-grid`, an input in `lu-filter-pill`), and classes set by the page (`pr-u-*`…) are kept.
-- Directives and formatters keep their Angular attribute: `luWithMarkdownFormatter` on `lu-rich-text-input`, `luUserPopover` on any element (see below).
+- Directives and formatters keep their Angular attribute: `luWithMarkdownFormatter` on `lu-rich-text-input`, `luTooltip`, `luDropdown`, `luPopover2` or `luUserPopover` on a native element (see below).
 - `<html lang>` sets the locale (translations, date formats).
 - `<html data-product>` sets the product range: `pagga`, `poplee`, `coreHR`, `timmi`, `cleemy` or `cc` (the Lucca brand without it). It replaces the product palette (`--palettes-product-*`) and the illustration colors, as the `$product` SCSS setting does at build time. It only works on the root element.
 - `window.Prisme` lists the available elements, the bundle `version`, and the `dialog` and `toasts` services.
@@ -71,9 +71,27 @@ Write the dialog in a `<template>`, with the same markup as the Angular template
 </script>
 ```
 
+## Directives
+
+`luTooltip`, `luDropdown`, `luPopover2` and `luUserPopover` apply to the native elements of the page carrying their attribute, as do the components with an attribute selector (`lu-dropdown-action`, `lu-callout-feedback-list`, `lu-callout-feedback-item`). Their inputs are attributes or properties with the Angular name (`luTooltipPosition="below"`), and their outputs are dispatched as `CustomEvent`s (`luDropdownOnOpen`, `luPopoverOpened`…). Changing an attribute updates the input. On a `lu-*` element, put the directive on an element inside.
+
+Where Angular expects an `<ng-template>` (`[luDropdown]`, `[luPopover2]`), give the id of a `<template>` of the page, with the same markup:
+
+```html
+<button type="button" class="button" luTooltip="More actions" luDropdown="actions">Actions</button>
+
+<template id="actions">
+  <lu-dropdown-menu>
+    <lu-dropdown-item><button type="button" lu-dropdown-action>Edit</button></lu-dropdown-item>
+    <lu-dropdown-divider></lu-dropdown-divider>
+    <lu-dropdown-item><button type="button" lu-dropdown-action critical>Delete</button></lu-dropdown-item>
+  </lu-dropdown-menu>
+</template>
+```
+
 ## User popover
 
-Prototypes have no API: the card shows the data of the user given to the trigger, as a property or as JSON in the attribute. The trigger must be a native element: on a `lu-*` element, put it on an element inside.
+Prototypes have no API: the card shows the data of the user given to the trigger, as a property or as JSON in the attribute.
 
 ```html
 <span class="link" tabindex="0" luUserPopover id="marie">Marie Durand</span>
@@ -109,7 +127,9 @@ Structure and content: `lu-empty-state-page`, `lu-empty-state-section`, `lu-grid
 
 Navigation: `lu-impersonation`.
 
-Overlays: `lu-dialog`, `lu-dialog-header`, `lu-dialog-content`, `lu-dialog-footer` (in a dialog template), `lu-toasts` (added by `Prisme.toasts` if missing).
+Overlays: `lu-callout-popover`, `lu-dialog`, `lu-dialog-header`, `lu-dialog-content`, `lu-dialog-footer` (in a dialog template), `lu-dropdown-menu`, `lu-dropdown-item`, `lu-dropdown-group`, `lu-dropdown-divider` (in a dropdown template), `lu-toasts` (added by `Prisme.toasts` if missing).
+
+Directives and attribute components: see [Directives](#directives). To add one, register it in `ATTRIBUTE_HOSTS` in [src/main.ts](src/main.ts).
 
 To add one, register it in `ELEMENTS` in [src/main.ts](src/main.ts).
 
@@ -122,4 +142,7 @@ On every stable tag (`vX.Y.Z`), [deploy.yml](../../.github/workflows/deploy.yml)
 - Relies on Angular internals (`injector`, `ngElementStrategy`, `ngElementEventsSubscription`, `__ngContext__`, see [src/define-element.ts](src/define-element.ts)): check them on each Angular major.
 - No `disabled` state on form components yet, and `required` is the only validation.
 - `lu-filter-bar` does not see `optional` pills, which it finds with a content query: they are not supported.
-- Not exposed: the deprecated modal.
+- Directive inputs are read when the element is activated: adding or removing an attribute later recreates the directives, while a property set later only updates an input given at activation.
+- `lu-*` elements are not void: write `<lu-dropdown-divider></lu-dropdown-divider>`, as `<lu-dropdown-divider />` would contain the elements after it.
+- `headingHiddenIfSingleItem` on `lu-callout-popover` counts its items with a content query, which does not see the page items.
+- Not exposed: the deprecated modal, `lu-select`, `lu-option-picker`, `luPopover` (use `luPopover2`) and the `lu-dropdown` panel (use `lu-dropdown-menu`).
