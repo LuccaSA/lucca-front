@@ -11,9 +11,9 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { IconComponent } from '@lucca/prisme/icon';
 import { $getNodeByKey, $getRoot, $getSelection, type Klass, type LexicalEditor, type LexicalNode, type NodeKey, SKIP_DOM_SELECTION_TAG } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
-import { INITIAL_UPDATE_TAG } from '../../utils';
+import { INITIAL_UPDATE_TAG, NodeViews } from '../../utils';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
-import { $createTagNode, $isTagNode, registerTagChipsCleanup, TagNode } from './tag-node';
+import { $createTagNode, $isTagNode, TagNode } from './tag-node';
 import type { Tag } from './tag.model';
 import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
 
@@ -26,6 +26,7 @@ const areSetsEqual = (a: Set<string>, b: Set<string>): boolean => a.size === b.s
 	styleUrl: './tag.component.scss',
 	imports: [ButtonComponent, ChipComponent, IconComponent, LuSimpleSelectInputComponent, LuOptionGroupDirective, LuOptionDirective, ReactiveFormsModule, FilterPillComponent],
 	providers: [
+		NodeViews,
 		{
 			provide: RICH_TEXT_PLUGIN_COMPONENT,
 			useExisting: forwardRef(() => RichTextPluginTagComponent),
@@ -34,6 +35,7 @@ const areSetsEqual = (a: Set<string>, b: Set<string>): boolean => a.size === b.s
 })
 export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDestroy {
 	readonly #viewContainerRef = inject(ViewContainerRef);
+	readonly #nodeViews = inject(NodeViews);
 	readonly intl = input(...intlInputOptions(LU_RICH_TEXT_INPUT_TRANSLATIONS));
 
 	readonly tags = input.required<Tag[]>();
@@ -107,7 +109,7 @@ export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDe
 		this.editor = editor;
 
 		this.#registeredCommands = mergeRegister(
-			registerTagChipsCleanup(this.editor),
+			this.#nodeViews.registerCleanup(this.editor, TagNode),
 			// listen for new partial tag nodes (coming from formatters)
 			this.editor.registerMutationListener(
 				TagNode,
