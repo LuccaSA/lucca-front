@@ -161,7 +161,7 @@ describe(RichTextInputComponent.name, () => {
 
 		it('should send the formatted value and mark the control dirty and touched when the user edits the content', () => {
 			// Act
-			edit(() => $getRoot().getFirstChildOrThrow<ParagraphNode>().append($createTextNode(' again')));
+			edit(() => ($getRoot().getFirstChildOrThrow() as ParagraphNode).append($createTextNode(' again')));
 
 			// Assert
 			expect(host.formControl.value).toBe('Hello world again');
