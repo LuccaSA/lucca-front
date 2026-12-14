@@ -32,7 +32,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 import { LuToastsComponent } from '@lucca-front/ng/toast';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
-import { VerticalNavigationGroupComponent, VerticalNavigationItemComponent, VerticalNavigationLinkComponent } from '@lucca-front/ng/vertical-navigation';
+import { VerticalNavigationItemComponent, VerticalNavigationLinkComponent } from '@lucca-front/ng/vertical-navigation';
 import { activateAttributeHosts, AttributeHost } from './attribute-hosts';
 import { defineElement } from './define-element';
 import { ColorInputElementComponent, RichTextInputElementComponent } from './ng-model-wrappers';
@@ -43,7 +43,7 @@ import { provideHostWritesTracking } from './host-writes';
 import { pageTemplateRef } from './page-template';
 import { userPopoverInterceptor, userPopoverUser } from './user-popover';
 import { impersonationInterceptor, ImpersonationElementComponent } from './impersonation';
-import { SegmentedControlTabsElementComponent, SortableListElementComponent, VerticalNavigationElementComponent } from './navigation';
+import { SegmentedControlTabsElementComponent, SortableListElementComponent, VerticalNavigationElementComponent, VerticalNavigationGroupElementComponent } from './navigation';
 
 /**
  * Components rendered by Angular at runtime, keyed by the name used in `window.Prisme`.
@@ -97,7 +97,7 @@ const ELEMENTS: Record<string, { tagName: string; component: Type<unknown> }> = 
 	SegmentedControlTabs: { tagName: 'lu-segmented-control-tabs', component: SegmentedControlTabsElementComponent },
 	SortableList: { tagName: 'lu-sortable-list', component: SortableListElementComponent },
 	VerticalNavigation: { tagName: 'lu-vertical-navigation', component: VerticalNavigationElementComponent },
-	VerticalNavigationGroup: { tagName: 'lu-vertical-navigation-group', component: VerticalNavigationGroupComponent },
+	VerticalNavigationGroup: { tagName: 'lu-vertical-navigation-group', component: VerticalNavigationGroupElementComponent },
 	VerticalNavigationItem: { tagName: 'lu-vertical-navigation-item', component: VerticalNavigationItemComponent },
 };
 

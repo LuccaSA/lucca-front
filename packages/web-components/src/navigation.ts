@@ -1,14 +1,18 @@
 import { CdkDrag, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, model, output, signal, WritableSignal } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, linkedSignal, model, output, signal, WritableSignal } from '@angular/core';
 import { LuccaIcon } from '@lucca-front/icons';
 import { luBooleanAttribute, luNullableNumberAttribute } from '@lucca-front/ng/core';
 import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucca-front/ng/reorder';
 import { SegmentedControlTabsComponent, SegmentedControlTabsPanelComponent, SegmentedControlTabsPanelLabelDirective } from '@lucca-front/ng/segmented-control-tabs';
 import { SortableListComponent, SortableListItemComponent } from '@lucca-front/ng/sortable-list';
-import { VerticalNavigationComponent } from '@lucca-front/ng/vertical-navigation';
+import { PortalContent } from '@lucca-front/ng/core';
+import { VerticalNavigationComponent, VerticalNavigationGroupComponent } from '@lucca-front/ng/vertical-navigation';
 import { isRenderedByAngular } from './define-element';
 import { NodesDirective } from './dialog';
 import { ELEMENT_PAGE_CONTENT } from './element-component';
+
+// Items of each host, kept when Angular Elements recreates its component (the element is moved, or removed then added)
+const hostItems = new WeakMap<HTMLElement, readonly HTMLElement[]>();
 
 /**
  * The child elements named `localName` the page wrote in the host, then the ones it appends to it later: a component
@@ -18,23 +22,28 @@ import { ELEMENT_PAGE_CONTENT } from './element-component';
 function injectPageItems(localName: string): WritableSignal<readonly HTMLElement[]> {
 	const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 	const isItem = (node: Node): node is HTMLElement => node instanceof HTMLElement && node.localName === localName && !isRenderedByAngular(node);
-	const items = signal(inject(ELEMENT_PAGE_CONTENT).filter(isItem));
+	const items = signal(hostItems.get(host) ?? inject(ELEMENT_PAGE_CONTENT).filter(isItem));
 	const observer = new MutationObserver((mutations) => {
-		const added = mutations.flatMap(({ addedNodes }) => [...addedNodes]).filter(isItem);
+		// Still in the host once the mutations are delivered: not removed or moved elsewhere since
+		const added = [...new Set(mutations.flatMap(({ addedNodes }) => [...addedNodes]))].filter((node) => isItem(node) && node.parentNode === host) as HTMLElement[];
 		if (added.length) {
 			added.forEach((item) => item.remove());
 			items.update((list) => [...list, ...added]);
 		}
 	});
 	observer.observe(host, { childList: true });
-	inject(DestroyRef).onDestroy(() => observer.disconnect());
+	inject(DestroyRef).onDestroy(() => {
+		observer.disconnect();
+		hostItems.set(host, items());
+	});
 	return items;
 }
 
 const flag = (element: Element, name: string) => booleanAttribute(element.getAttribute(name));
 
 /**
- * `read`, called once per page item: its content is moved into the template once rendered.
+ * `read`, called once per page item, for all the components rendering it: its content is moved into the template once
+ * rendered.
  */
 function readOnce<T>(read: (element: HTMLElement) => T): (element: HTMLElement) => T {
 	const values = new WeakMap<HTMLElement, T>();
@@ -56,6 +65,20 @@ interface TabsPanel {
 	labelNodes: readonly Node[];
 	content: readonly Node[];
 }
+
+const readPanel = readOnce((element): TabsPanel => {
+	const labelNodes = [...element.childNodes].filter((node) => node instanceof Element && node.hasAttribute('luSegmentedControlTabsPanelLabel'));
+	return {
+		element,
+		value: element.getAttribute('value') ?? '',
+		label: element.getAttribute('label') ?? undefined,
+		icon: (element.getAttribute('icon') as LuccaIcon | null) ?? undefined,
+		numericBadge: element.getAttribute('numeric-badge') as `${number}` | null,
+		hiddenLabel: flag(element, 'hidden-label'),
+		labelNodes,
+		content: [...element.childNodes].filter((node) => !labelNodes.includes(node)),
+	};
+});
 
 /**
  * `lu-segmented-control-tabs` finds its panels with a content query: renders the `lu-segmented-control-tabs-panel`
@@ -84,21 +107,7 @@ interface TabsPanel {
 export class SegmentedControlTabsElementComponent {
 	readonly #panelElements = injectPageItems('lu-segmented-control-tabs-panel');
 
-	protected readonly panels = computed(() => this.#panelElements().map(this.#readPanel));
-
-	readonly #readPanel = readOnce((element): TabsPanel => {
-		const labelNodes = [...element.childNodes].filter((node) => node instanceof Element && node.hasAttribute('luSegmentedControlTabsPanelLabel'));
-		return {
-			element,
-			value: element.getAttribute('value') ?? '',
-			label: element.getAttribute('label') ?? undefined,
-			icon: (element.getAttribute('icon') as LuccaIcon | null) ?? undefined,
-			numericBadge: element.getAttribute('numeric-badge') as `${number}` | null,
-			hiddenLabel: flag(element, 'hidden-label'),
-			labelNodes,
-			content: [...element.childNodes].filter((node) => !labelNodes.includes(node)),
-		};
-	});
+	protected readonly panels = computed(() => this.#panelElements().map(readPanel));
 
 	/**
 	 * Applies small size to segmented control tabs
@@ -130,6 +139,16 @@ interface SortableItem {
 	drag: boolean;
 	small: boolean;
 }
+
+const readItem = readOnce((element): SortableItem => ({
+	element,
+	label: element.getAttribute('label') ?? '',
+	helperMessage: element.getAttribute('helper-message') ?? undefined,
+	clickable: flag(element, 'clickable'),
+	unclearable: flag(element, 'unclearable'),
+	drag: flag(element, 'drag'),
+	small: flag(element, 'small'),
+}));
 
 /**
  * Item of the page moved or deleted, with its index in the list.
@@ -171,17 +190,7 @@ export interface SortableListItemEvent {
 export class SortableListElementComponent {
 	readonly #itemElements = injectPageItems('lu-sortable-list-item');
 
-	protected readonly items = computed(() => this.#itemElements().map(this.#readItem));
-
-	readonly #readItem = readOnce((element): SortableItem => ({
-		element,
-		label: element.getAttribute('label') ?? '',
-		helperMessage: element.getAttribute('helper-message') ?? undefined,
-		clickable: flag(element, 'clickable'),
-		unclearable: flag(element, 'unclearable'),
-		drag: flag(element, 'drag'),
-		small: flag(element, 'small'),
-	}));
+	protected readonly items = computed(() => this.#itemElements().map(readItem));
 
 	/**
 	 * Applies small size to sortable list
@@ -214,13 +223,13 @@ export class SortableListElementComponent {
 
 /**
  * `lu-vertical-navigation` hides the icons when its content queries find no group or no link with one, and they do not
- * see the page elements: tells it from the page content.
+ * see the page elements: tells it from the icons the groups and links render, whether given as attributes or properties.
  */
 @Component({
 	selector: 'lu-web-components-vertical-navigation',
 	imports: [VerticalNavigationComponent],
 	template: `
-		<lu-vertical-navigation [heading]="heading()" [headingLevel]="headingLevel()" [class.mod-iconless]="iconless">
+		<lu-vertical-navigation [heading]="heading()" [headingLevel]="headingLevel()" [class.mod-iconless]="iconless()">
 			<ng-content />
 		</lu-vertical-navigation>
 	`,
@@ -228,10 +237,10 @@ export class SortableListElementComponent {
 	host: { style: 'display: contents' },
 })
 export class VerticalNavigationElementComponent {
-	readonly #content = inject(ELEMENT_PAGE_CONTENT);
+	readonly #host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
 	// Same rule as the component: icons are shown when a group and a link have one
-	protected readonly iconless = !this.#contains('lu-vertical-navigation-group[icon]') || !this.#contains('[luVerticalNavigationLink][icon]');
+	protected readonly iconless = signal(true);
 
 	/**
 	 * Changes the heading title displayed by the vertical navigation
@@ -243,7 +252,64 @@ export class VerticalNavigationElementComponent {
 	 */
 	readonly headingLevel = input(null, { transform: luNullableNumberAttribute<1 | 2 | 3 | 4 | 5 | 6> });
 
-	#contains(selector: string): boolean {
-		return this.#content.some((node) => node instanceof Element && (node.matches(selector) || node.querySelector(selector) !== null));
+	constructor() {
+		const update = () => this.iconless.set(!this.#host.querySelector(GROUP_ICON) || !this.#host.querySelector(LINK_ICON));
+		// Groups and links render their icon once created, and again when the page changes it
+		const observer = new MutationObserver(update);
+		observer.observe(this.#host, { childList: true, subtree: true });
+		inject(DestroyRef).onDestroy(() => observer.disconnect());
+		update();
+	}
+}
+
+// The icon of a group's button, of a link
+const GROUP_ICON = 'lu-vertical-navigation-group > button > .verticalNavigation-list-item-link-icon';
+const LINK_ICON = '[luVerticalNavigationLink] > .verticalNavigation-list-item-link-icon';
+
+/**
+ * `lu-vertical-navigation-group` takes `expanded` as a model, which has no transform: turns the attribute into a boolean.
+ */
+@Component({
+	selector: 'lu-web-components-vertical-navigation-group',
+	imports: [VerticalNavigationGroupComponent],
+	template: `
+		<lu-vertical-navigation-group [label]="label()" [icon]="icon()" [disabled]="disabled()" [expanded]="isExpanded()" (expandedChange)="toggle($event)">
+			<ng-content />
+		</lu-vertical-navigation-group>
+	`,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: { style: 'display: contents' },
+})
+export class VerticalNavigationGroupElementComponent {
+	/**
+	 * Changes the text displayed by the vertical navigation group
+	 */
+	readonly label = input.required<PortalContent>();
+
+	/**
+	 * Adds an icon to the vertical navigation group
+	 */
+	readonly icon = input<LuccaIcon | null>(null);
+
+	/**
+	 * Disabled the vertical navigation group
+	 */
+	readonly disabled = input(false, { transform: luBooleanAttribute });
+
+	/**
+	 * Whether the group is expanded, as it is by default
+	 */
+	readonly expanded = input(true, { transform: booleanAttribute });
+
+	/**
+	 * Emits when the group is expanded or collapsed
+	 */
+	readonly expandedChange = output<boolean>();
+
+	protected readonly isExpanded = linkedSignal(() => this.expanded());
+
+	protected toggle(expanded: boolean): void {
+		this.isExpanded.set(expanded);
+		this.expandedChange.emit(expanded);
 	}
 }
