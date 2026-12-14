@@ -18,6 +18,8 @@ export interface Date2Translate {
 	clear: string;
 	weekNumber: string;
 	weekPrefix: string;
+	startDate: string;
+	endDate: string;
 }
 
 export const luDate2Translations: LuTranslation<Date2Translate> = Translations;
