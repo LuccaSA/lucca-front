@@ -30,17 +30,16 @@
 
 		// After .container, with the same specificity: a table keeps its sticky geometry inside a container.
 		// stylelint-disable-next-line selector-disallowed-list -- Deprecated: .table &. Kept for consumer overrides.
-		.table &:not(.mod-page),
+		.table &:not(.mod-page) {
+			@include insideTable('var(--pr-t-spacings-150)'); // Inline part of --components-table-padding
+		}
+
 		.indexTable &:not(.mod-page) {
-			@include insideTable;
+			@include insideTable('var(--components-indexTable-padding) + var(--components-indexTable-cell-paddingInline)');
 		}
 
 		.dataTableWrapper .dataTable & {
 			@include insideDataTable;
-		}
-
-		.dataTableWrapper.mod-noOverflow .dataTable & {
-			@include insideTable;
 		}
 
 		&:has(.emptyState-illustration:not(:empty)) {

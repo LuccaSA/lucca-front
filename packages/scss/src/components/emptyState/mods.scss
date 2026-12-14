@@ -55,10 +55,10 @@
 	}
 }
 
-// The page or the main layout scrolls (index table, deprecated table, data table without overflow): the container sticks from where it naturally sits (container gutter, table and cell paddings, empty state padding),
+// The page or the main layout scrolls (index table, deprecated table): the container sticks from where it naturally sits (container gutter, table and cell paddings, empty state padding),
 // so it never moves while scrolling, and keeps the same gutter on both sides. 100cqi is the scrolling main layout, or the viewport without one.
-@mixin insideTable {
-	$gutter: 'var(--commons-container-paddingInline) + var(--components-indexTable-padding, 0px) + var(--components-indexTable-cell-paddingInline, 0px) + var(--components-dataTable-cell-padding-inline, 0px) + var(--pr-t-spacings-200)';
+@mixin insideTable($tablePaddingInline) {
+	$gutter: 'var(--commons-container-paddingInline) + #{$tablePaddingInline} + var(--pr-t-spacings-200)';
 
 	--components-emptyState-container-maxWidth: calc(100cqi - var(--commons-navSide-width) - (#{$gutter}) * 2);
 	--components-emptyState-container-left: calc(var(--commons-navSide-width) + #{$gutter});
