@@ -11,6 +11,8 @@
 		clear: 'Clear this field',
 		weekNumber: 'Week number',
 		weekPrefix: 'W',
+		startDate: 'Start date',
+		endDate: 'End date',
 	},
 	'nl-BE': {
 		from: 'Van',
@@ -24,6 +26,8 @@
 		clear: 'Dit veld leegmaken',
 		weekNumber: 'Weeknummer',
 		weekPrefix: 'W',
+		startDate: 'Begindatum',
+		endDate: 'Einddatum',
 	},
 	fr: {
 		from: 'Du',
@@ -37,6 +41,8 @@
 		clear: 'Vider ce champ',
 		weekNumber: 'Numéro de semaine',
 		weekPrefix: 'S',
+		startDate: 'Date de début',
+		endDate: 'Date de fin',
 	},
 	de: {
 		from: 'Von',
@@ -50,6 +56,8 @@
 		clear: 'Inhalt aus diesem Feld entfernen',
 		weekNumber: 'Wochennummer',
 		weekPrefix: 'KW',
+		startDate: 'Startdatum',
+		endDate: 'Enddatum',
 	},
 	en: {
 		from: 'From',
@@ -63,6 +71,8 @@
 		clear: 'Clear this field',
 		weekNumber: 'Week number',
 		weekPrefix: 'W',
+		startDate: 'Start date',
+		endDate: 'End date',
 	},
 	es: {
 		from: 'Del',
@@ -76,6 +86,8 @@
 		clear: 'Dejar este campo en blanco',
 		weekNumber: 'Número de semana',
 		weekPrefix: 'S',
+		startDate: 'Fecha de inicio',
+		endDate: 'Fecha de finalización',
 	},
 	it: {
 		from: 'Dal giorno',
@@ -89,6 +101,8 @@
 		clear: 'Svuotare questo campo',
 		weekNumber: 'Numero di settimana',
 		weekPrefix: 'S',
+		startDate: 'Data di inizio',
+		endDate: 'Data di fine',
 	},
 	nl: {
 		from: 'Van',
@@ -102,6 +116,8 @@
 		clear: 'Dit veld leegmaken',
 		weekNumber: 'Weeknummer',
 		weekPrefix: 'W',
+		startDate: 'Begindatum',
+		endDate: 'Einddatum',
 	},
 	pt: {
 		from: 'De',
@@ -115,5 +131,7 @@
 		clear: 'Esvaziar este campo',
 		weekNumber: 'Número da semana',
 		weekPrefix: 'S',
+		startDate: 'Data de início',
+		endDate: 'Data de fim',
 	},
 };
