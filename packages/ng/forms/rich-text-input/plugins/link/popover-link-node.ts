@@ -41,7 +41,7 @@ export class PopoverLinkNode extends LinkNode {
 				href: this.sanitizeUrl(this.__url),
 				title: this.__title ?? undefined,
 				target: this.__target ?? undefined,
-				key: this.__key ?? undefined,
+				key: this.__key,
 				isAutoLink: false,
 			};
 			// if view already exists, destroy it. Can't reuse it since Lexical injects HTML content inside afterward (link text).
