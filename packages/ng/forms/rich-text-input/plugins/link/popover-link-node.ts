@@ -1,5 +1,5 @@
 import { EmbeddedViewRef, TemplateRef, ViewContainerRef } from '@angular/core';
-import { LinkAttributes, LinkNode, SerializedLinkNode } from '@lexical/link';
+import { LinkAttributes, LinkNode } from '@lexical/link';
 import { DOMExportOutput, EditorConfig, ElementDOMSlot, LexicalEditor, type NodeKey } from 'lexical';
 import { LinkTemplateContext } from './link-template-context';
 
@@ -25,14 +25,14 @@ export class PopoverLinkNode extends LinkNode {
 		return this.#templateRef;
 	}
 
-	static override getType(): string {
-		return 'popoverlink';
+	override $config() {
+		return this.config('popoverlink', { extends: LinkNode });
 	}
 
-	constructor(url?: string, attributes?: LinkAttributes & { viewContainerRef?: ViewContainerRef; templateRef?: TemplateRef<LinkTemplateContext> }, key?: NodeKey) {
+	constructor(url = '', attributes: LinkAttributes & { viewContainerRef?: ViewContainerRef; templateRef?: TemplateRef<LinkTemplateContext> } = {}, key?: NodeKey) {
 		super(url, attributes, key);
-		this.#viewContainerRef = attributes?.viewContainerRef;
-		this.#templateRef = attributes?.templateRef;
+		this.#viewContainerRef = attributes.viewContainerRef;
+		this.#templateRef = attributes.templateRef;
 	}
 
 	override createDOM(config: EditorConfig): HTMLElement {
@@ -78,21 +78,15 @@ export class PopoverLinkNode extends LinkNode {
 		};
 	}
 
-	static override importDOM() {
-		return LinkNode.importDOM();
-	}
-
 	override remove(preserveEmptyParent?: boolean) {
 		super.remove(preserveEmptyParent);
 		this.#view?.destroy();
 	}
 
-	static override importJSON(serializedNode: SerializedLinkNode): PopoverLinkNode {
-		return $createPopoverLinkNode().updateFromJSON(serializedNode);
-	}
-
-	static override clone(node: PopoverLinkNode): PopoverLinkNode {
-		return $createPopoverLinkNode(node.__url, { target: node.__target, rel: node.__rel, title: node.__title, templateRef: node.#templateRef, viewContainerRef: node.#viewContainerRef }, node.__key);
+	override afterCloneFrom(prevNode: this): void {
+		super.afterCloneFrom(prevNode);
+		this.#viewContainerRef = prevNode.#viewContainerRef;
+		this.#templateRef = prevNode.#templateRef;
 	}
 }
 

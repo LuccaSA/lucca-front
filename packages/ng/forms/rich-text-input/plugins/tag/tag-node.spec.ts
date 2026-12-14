@@ -1,7 +1,8 @@
 import { Component, inject, ViewContainerRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { $createParagraphNode, $getNodeByKey, $getRoot, createEditor, EditorState, LexicalEditor, NodeKey } from 'lexical';
-import { $createTagNode, registerTagChipsCleanup, TagNode } from './tag-node';
+import { $generateNodesFromDOM } from '@lexical/html';
+import { $cloneWithProperties, $createParagraphNode, $getNodeByKey, $getRoot, $isElementNode, createEditor, EditorState, LexicalEditor, NodeKey, ParagraphNode } from 'lexical';
+import { $createTagNode, $isTagNode, registerTagChipsCleanup, TagNode } from './tag-node';
 
 @Component({ template: '' })
 class HostComponent {
@@ -110,5 +111,75 @@ describe(TagNode.name, () => {
 		expect(getChips()).toHaveLength(1);
 		expect(getChips()[0].firstChild?.textContent).toBe('Tag one');
 		expect(getChips()[0].textContent).not.toContain('Tag 1');
+	});
+
+	it('should keep its fields when cloned', () => {
+		let clone: Pick<TagNode, 'getTagKey' | 'getTagDescription' | 'isDisabled' | 'getViewContainerRef'> | undefined;
+		editor.update(() => (clone = $cloneWithProperties($createTagNode('tag1', viewContainerRef, 'Tag 1').setDisabled(true))), { discrete: true });
+
+		expect(clone?.getTagKey()).toBe('tag1');
+		expect(clone?.getTagDescription()).toBe('Tag 1');
+		expect(clone?.isDisabled()).toBe(true);
+		expect(clone?.getViewContainerRef()).toBe(viewContainerRef);
+	});
+
+	it('should import a tag from HTML text', () => {
+		let tagKeys: string[] = [];
+		editor.update(
+			() => {
+				const dom = new DOMParser().parseFromString('<p>Hello {{name}}!</p>', 'text/html');
+				const nodes = $generateNodesFromDOM(editor, dom).flatMap((node) => ($isElementNode(node) ? node.getChildren() : [node]));
+				tagKeys = nodes.filter($isTagNode).map((tag) => tag.getTagKey());
+			},
+			{ discrete: true },
+		);
+
+		expect(tagKeys).toEqual(['name']);
+	});
+
+	describe('JSON', () => {
+		function exportTag(createTag: () => TagNode): unknown {
+			let tagJSON: unknown;
+			editor.update(() => (tagJSON = createTag().exportJSON()), { discrete: true });
+			return JSON.parse(JSON.stringify(tagJSON));
+		}
+
+		function importTag(serializedTag: object): Pick<TagNode, 'getTagKey' | 'getTagDescription' | 'isDisabled'> {
+			const state = editor.parseEditorState({
+				root: {
+					type: 'root',
+					version: 1,
+					children: [{ type: 'paragraph', version: 1, children: [serializedTag] }],
+				},
+			} as never);
+			return state.read(() => ($getRoot().getFirstChildOrThrow() as ParagraphNode).getFirstChildOrThrow() as TagNode);
+		}
+
+		it('should export the tag fields', () => {
+			expect(exportTag(() => $createTagNode('tag1', undefined, 'Tag 1').setDisabled(true))).toEqual({
+				type: 'tag',
+				version: 1,
+				tagKey: 'tag1',
+				tagDescription: 'Tag 1',
+				disabled: true,
+			});
+			expect(exportTag(() => $createTagNode('tag1'))).toEqual({ type: 'tag', version: 1, tagKey: 'tag1', disabled: false });
+		});
+
+		it('should import the tag fields', () => {
+			const tag = importTag({ type: 'tag', version: 1, tagKey: 'tag1', tagDescription: 'Tag 1', disabled: true });
+
+			expect(tag.getTagKey()).toBe('tag1');
+			expect(tag.getTagDescription()).toBe('Tag 1');
+			expect(tag.isDisabled()).toBe(true);
+		});
+
+		it('should import a tag without optional fields', () => {
+			const tag = importTag({ type: 'tag', version: 1, tagKey: 'tag1' });
+
+			expect(tag.getTagKey()).toBe('tag1');
+			expect(tag.getTagDescription()).toBe('');
+			expect(tag.isDisabled()).toBe(false);
+		});
 	});
 });

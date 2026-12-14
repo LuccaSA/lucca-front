@@ -1,19 +1,19 @@
 import {
 	$createTextNode,
 	$getNodeByKey,
+	booleanValue,
 	COMMAND_PRIORITY_NORMAL,
 	DecoratorNode,
 	type DOMConversion,
-	type DOMConversionMap,
 	type DOMExportOutput,
 	type EditorConfig,
 	type LexicalEditor,
 	type LexicalNode,
-	LexicalUpdateJSON,
 	type NodeKey,
+	nodeSchema,
 	SerializedLexicalNode,
 	Spread,
-	TextNode,
+	stringValue,
 } from 'lexical';
 
 import { ComponentRef, ViewContainerRef } from '@angular/core';
@@ -66,6 +66,12 @@ export function registerTagChipsCleanup(editor: LexicalEditor): () => void {
 	});
 }
 
+const tagNodeSchema = nodeSchema<TagNode>()({
+	tagKey: stringValue(),
+	tagDescription: stringValue(),
+	disabled: booleanValue(),
+});
+
 export class TagNode extends DecoratorNode<string> {
 	#tagKey: string;
 	#tagDescription?: string;
@@ -91,6 +97,10 @@ export class TagNode extends DecoratorNode<string> {
 	}
 
 	isDisabled(): boolean {
+		return this.#disabled;
+	}
+
+	getDisabled(): boolean {
 		return this.#disabled;
 	}
 
@@ -120,12 +130,22 @@ export class TagNode extends DecoratorNode<string> {
 		return self;
 	}
 
-	static override getType(): string {
-		return 'tag';
+	override $config() {
+		return this.config('tag', {
+			extends: DecoratorNode,
+			importDOM: {
+				'#text': (domNode: Node) => domConversionFunction(domNode),
+			},
+			json: tagNodeSchema,
+		});
 	}
 
-	static override clone(node: TagNode): TagNode {
-		return new TagNode(node.#tagKey, node.#viewContainerRef, node.#tagDescription, node.#disabled, node.__key);
+	override afterCloneFrom(prevNode: this): void {
+		super.afterCloneFrom(prevNode);
+		this.#tagKey = prevNode.#tagKey;
+		this.#tagDescription = prevNode.#tagDescription;
+		this.#disabled = prevNode.#disabled;
+		this.#viewContainerRef = prevNode.#viewContainerRef;
 	}
 
 	/**
@@ -185,33 +205,6 @@ export class TagNode extends DecoratorNode<string> {
 	override exportDOM(): DOMExportOutput {
 		const element = document.createTextNode(this.getTextContent());
 		return { element };
-	}
-
-	static override importDOM(): DOMConversionMap {
-		const importers = TextNode.importDOM();
-		return {
-			...importers,
-			'#text': (domNode: Node) => domConversionFunction(domNode),
-		};
-	}
-
-	static override importJSON(serializedNode: SerializedTagNode): TagNode {
-		return $createTagNode().updateFromJSON(serializedNode);
-	}
-
-	override updateFromJSON(serializedNode: LexicalUpdateJSON<SerializedTagNode>): this {
-		return super
-			.updateFromJSON(serializedNode)
-			.setTagDescription(serializedNode.tagDescription ?? '')
-			.setTagKey(serializedNode.tagKey ?? '')
-			.setDisabled(serializedNode.disabled ?? false);
-	}
-
-	override exportJSON(): SerializedTagNode {
-		return {
-			...super.exportJSON(),
-			...{ tagDescription: this.#tagDescription, tagKey: this.#tagKey, disabled: this.#disabled },
-		};
 	}
 
 	override getTextContent(): string {
