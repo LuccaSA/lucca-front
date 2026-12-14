@@ -16,8 +16,9 @@ import {
 	stringValue,
 } from 'lexical';
 
-import { ComponentRef, ViewContainerRef } from '@angular/core';
+import { ViewContainerRef } from '@angular/core';
 import { ChipComponent } from '@lucca-front/ng/chip';
+import { NodeViews } from '../../utils';
 
 export type SerializedTagNode = Spread<
 	{
@@ -27,44 +28,6 @@ export type SerializedTagNode = Spread<
 	},
 	SerializedLexicalNode
 >;
-
-// Chip components per editor and node key. Not stored on the nodes: Lexical clones them and reuses old instances on undo/redo.
-const tagChips = new WeakMap<LexicalEditor, Map<NodeKey, Set<ComponentRef<ChipComponent>>>>();
-
-function getTagChips(editor: LexicalEditor): Map<NodeKey, Set<ComponentRef<ChipComponent>>> {
-	let chips = tagChips.get(editor);
-	if (!chips) {
-		chips = new Map();
-		tagChips.set(editor, chips);
-	}
-	return chips;
-}
-
-/** Destroy the chip components of a tag node that are no longer in the editor DOM. */
-function destroyStaleTagChips(editor: LexicalEditor, nodeKey: NodeKey): void {
-	const chips = getTagChips(editor);
-	const refs = chips.get(nodeKey);
-	if (!refs) {
-		return;
-	}
-	const currentElement = editor.getElementByKey(nodeKey);
-	refs.forEach((ref) => {
-		if (ref.location.nativeElement !== currentElement) {
-			ref.destroy();
-			refs.delete(ref);
-		}
-	});
-	if (refs.size === 0) {
-		chips.delete(nodeKey);
-	}
-}
-
-/** Destroy stale chip components once Lexical has reconciled the DOM. */
-export function registerTagChipsCleanup(editor: LexicalEditor): () => void {
-	return editor.registerMutationListener(TagNode, (mutations) => {
-		mutations.forEach((_mutation, nodeKey) => destroyStaleTagChips(editor, nodeKey));
-	});
-}
 
 const tagNodeSchema = nodeSchema<TagNode>()({
 	tagKey: stringValue(),
@@ -158,14 +121,9 @@ export class TagNode extends DecoratorNode<string> {
 				span.textContent = this.#tagDescription ?? this.#tagKey;
 				return span;
 			}
-			// Always create a new component, stale ones are destroyed by `registerTagChipsCleanup`
+			// Always create a new component, stale ones are destroyed by `NodeViews`
 			const componentRef = this.#viewContainerRef.createComponent(ChipComponent);
-			const chips = getTagChips(editor);
 			const nodeKey = this.getKey();
-			if (!chips.has(nodeKey)) {
-				chips.set(nodeKey, new Set());
-			}
-			chips.get(nodeKey)?.add(componentRef);
 
 			// Set inputs on the component instance
 			componentRef.setInput('unkillable', false);
@@ -178,6 +136,7 @@ export class TagNode extends DecoratorNode<string> {
 			componentElement.insertBefore(textNode, componentElement.firstChild);
 			componentElement.classList.add('mod-S');
 			componentElement.classList.add('richTextField-content-chip');
+			this.#viewContainerRef.injector.get(NodeViews).track(nodeKey, componentElement, componentRef);
 
 			// Add click handler ONLY to the delete button, not the whole chip
 			componentRef.instance.kill.subscribe(() => {

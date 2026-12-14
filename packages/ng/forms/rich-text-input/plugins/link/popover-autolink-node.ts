@@ -1,8 +1,8 @@
 import { TemplateRef, ViewContainerRef } from '@angular/core';
 import { AutoLinkNode, LinkAttributes, LinkNode } from '@lexical/link';
-import { $getEditor, DOMExportOutput, EditorConfig, ElementDOMSlot, LexicalEditor, type NodeKey } from 'lexical';
+import { DOMExportOutput, EditorConfig, ElementDOMSlot, LexicalEditor, type NodeKey } from 'lexical';
+import { NodeViews } from '../../utils';
 import { LinkTemplateContext } from './link-template-context';
-import { trackLinkView } from './link-views';
 
 export class PopoverAutoLinkNode extends AutoLinkNode {
 	#viewContainerRef?: ViewContainerRef;
@@ -44,11 +44,12 @@ export class PopoverAutoLinkNode extends AutoLinkNode {
 				key: this.__key,
 				isAutoLink: true,
 			};
-			// Always create a new view, as Lexical injects the link text inside: stale ones are destroyed by `registerLinkViewsCleanup`
+			// Always create a new view, as Lexical injects the link text inside: stale ones are destroyed by `NodeViews`
 			const view = this.#viewContainerRef.createEmbeddedView(this.#templateRef, context);
 			view.detectChanges();
-			trackLinkView($getEditor(), this.__key, view);
-			return view.rootNodes[0] as HTMLElement;
+			const element = view.rootNodes[0] as HTMLElement;
+			this.#viewContainerRef.injector.get(NodeViews).track(this.__key, element, view);
+			return element;
 		}
 		return super.createDOM(config);
 	}

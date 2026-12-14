@@ -2,11 +2,13 @@ import { Component, inject, ViewContainerRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { $generateNodesFromDOM } from '@lexical/html';
 import { $cloneWithProperties, $createParagraphNode, $getNodeByKey, $getRoot, $isElementNode, createEditor, EditorState, LexicalEditor, NodeKey, ParagraphNode } from 'lexical';
-import { $createTagNode, $isTagNode, registerTagChipsCleanup, TagNode } from './tag-node';
+import { NodeViews } from '../../utils';
+import { $createTagNode, $isTagNode, TagNode } from './tag-node';
 
-@Component({ template: '' })
+@Component({ template: '', providers: [NodeViews] })
 class HostComponent {
 	readonly viewContainerRef = inject(ViewContainerRef);
+	readonly nodeViews = inject(NodeViews);
 }
 
 describe(TagNode.name, () => {
@@ -30,7 +32,7 @@ describe(TagNode.name, () => {
 			},
 		});
 		editor.setRootElement(container);
-		unregister = registerTagChipsCleanup(editor);
+		unregister = fixture.componentInstance.nodeViews.registerCleanup(editor, TagNode);
 	});
 
 	afterEach(() => {

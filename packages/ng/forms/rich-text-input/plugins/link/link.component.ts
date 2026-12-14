@@ -11,12 +11,11 @@ import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { $getSelection, $isRangeSelection, LexicalEditor, SELECTION_CHANGE_COMMAND } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
-import { getSelectedNode } from '../../utils';
+import { getSelectedNode, NodeViews } from '../../utils';
 import { LinkDialogComponent } from './link-dialog';
 import { FORMAT_LINK, registerLink, registerLinkSelectionChange } from './link.command';
 import { $createPopoverLinkNode, PopoverLinkNode } from './popover-link-node';
 import { $createPopoverAutoLinkNode, $isPopoverAutoLinkNode, PopoverAutoLinkNode } from './popover-autolink-node';
-import { registerLinkViewsCleanup } from './link-views';
 
 const URL_REGEX = /https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_+.~#?!&/=;,[\]]*)/;
 const EMAIL_REGEX = /(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))/;
@@ -32,6 +31,7 @@ const EMAIL_REGEX = /(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@
 	},
 	providers: [
 		provideLuDialog(),
+		NodeViews,
 		{
 			provide: RICH_TEXT_PLUGIN_COMPONENT,
 			useExisting: forwardRef(() => LinkComponent),
@@ -41,6 +41,7 @@ const EMAIL_REGEX = /(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@
 export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 	readonly #luDialogService = inject(LuDialogService);
 	readonly #viewContainerRef = inject(ViewContainerRef);
+	readonly #nodeViews = inject(NodeViews);
 
 	readonly linkNodeTemplate = viewChild.required('linkNodeTemplate', { read: TemplateRef });
 	readonly element = viewChild.required('element', { read: ElementRef<HTMLButtonElement> });
@@ -60,8 +61,8 @@ export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 		this.isEditable.set(editor.isEditable());
 		this.#registeredCommands = mergeRegister(
 			registerLink(editor),
-			registerLinkViewsCleanup(editor, PopoverLinkNode),
-			registerLinkViewsCleanup(editor, PopoverAutoLinkNode),
+			this.#nodeViews.registerCleanup(editor, PopoverLinkNode),
+			this.#nodeViews.registerCleanup(editor, PopoverAutoLinkNode),
 			registerLinkSelectionChange(editor, (isLink) => this.active.set(isLink)),
 			registerAutoLink(editor, {
 				matchers: [createLinkMatcherWithRegExp(URL_REGEX, (text) => (text.startsWith('http') ? text : `https://${text}`)), createLinkMatcherWithRegExp(EMAIL_REGEX, (text) => `mailto:${text}`)],
