@@ -134,8 +134,8 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 		const pill = canvas.getByRole('button', { name: /Période/ });
 		await userEvent.click(pill);
 		await waitForAngular();
-		const startInput = screen.getByLabelText('Start');
-		const endInput = screen.getByLabelText('End');
+		const startInput = screen.getByLabelText('Date de début', { selector: 'input' });
+		const endInput = screen.getByLabelText('Date de fin', { selector: 'input' });
 		// `multipleGrid`: the date range displays two calendars side by side.
 		await pickDay(startInput, 10, true);
 		await pickDay(endInput, 20, true);
