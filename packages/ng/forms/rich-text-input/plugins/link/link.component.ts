@@ -8,7 +8,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import { LinkComponent as LuLinkComponent } from '@lucca-front/ng/link';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
-import { $getSelection, $isRangeSelection, LexicalEditor, SELECTION_CHANGE_COMMAND } from 'lexical';
+import { $getSelection, $isRangeSelection, LexicalEditor } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
 import { getSelectedNode, NodeViews } from '../../utils';
@@ -137,14 +137,12 @@ export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 						newHref = `https://${href}`;
 					}
 					this.#editor?.dispatchCommand(FORMAT_LINK, newHref);
-					this.#editor?.dispatchCommand(SELECTION_CHANGE_COMMAND, undefined);
 				});
 		});
 	}
 
 	deleteLink() {
 		this.#editor?.dispatchCommand(FORMAT_LINK, undefined);
-		this.#editor?.dispatchCommand(SELECTION_CHANGE_COMMAND, undefined);
 	}
 
 	focus() {
