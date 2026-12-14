@@ -1,12 +1,58 @@
 import { createTestStory } from '@/helpers/stories';
 import { findPanelOptions, waitForAngular } from '@/helpers/test';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
-import meta, { Basic, DefaultValue } from '@/stories/forms/filter-pills/angular/select-filter-pill.stories';
+import meta, { Basic } from '@/stories/forms/filter-pills/angular/select-filter-pill.stories';
+import { StoryObj } from '@storybook/angular-vite';
+import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
+import { allLegumes } from '@/stories/forms/select/select.utils';
 
 export default {
 	...meta,
 	title: 'E2E/FilterPill/Select',
 	tags: ['!autodocs'],
+};
+
+// Variant kept for the tests only: the documentation shows the default value through the `defaultValue` control of the FilterPills story
+const defaultUser = { id: 1, firstName: 'Chloe', lastName: 'Alibert', picture: null, department: { id: 1, name: 'Direction' } };
+
+const DefaultValue: StoryObj<FilterPillComponent> = {
+	render: () => {
+		return {
+			props: {
+				legumes: allLegumes,
+				defaultLegume: allLegumes[0],
+				example: allLegumes[0],
+				defaultLegumes: allLegumes.slice(0, 2),
+				examples: allLegumes.slice(0, 2),
+				legumesPluralFn: (count: number) => ({ one: `${count} légume`, other: `${count} légumes` }),
+				// With an API select, use the whole option returned by the API for both the form and the default value, not only its id
+				defaultUser,
+				user: defaultUser,
+			},
+			template: `<lu-filter-pill label="Légume" name="legume">
+	<lu-simple-select [(ngModel)]="example" [defaultValue]="defaultLegume" [options]="legumes | filterLegumes:clue" (clueChange)="clue = $event" />
+</lu-filter-pill>
+
+<pr-story-model-display>{{ example | json }}</pr-story-model-display>
+
+<hr class="divider pr-u-marginBlock400" />
+
+<lu-filter-pill label="Légumes" name="legumes">
+	<lu-multi-select [(ngModel)]="examples" [defaultValue]="defaultLegumes" [options]="legumes | filterLegumes:clue" (clueChange)="clue = $event" [filterPillLabelPluralFn]="legumesPluralFn" />
+</lu-filter-pill>
+
+<pr-story-model-display>{{ examples | json }}</pr-story-model-display>
+
+<hr class="divider pr-u-marginBlock400" />
+
+<lu-filter-pill label="Utilisateur" name="user">
+	<lu-simple-select [(ngModel)]="user" [defaultValue]="defaultUser" users />
+</lu-filter-pill>
+
+<pr-story-model-display>{{ user | json }}</pr-story-model-display>
+`,
+		};
+	},
 };
 
 export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) => {

@@ -70,7 +70,7 @@ export const Template: StoryObj<TagComponent> = {
 			table: { category: 'inputs' },
 		},
 		label: {
-			description: 'Modifie le texte affiché par le composant.',
+			description: 'Modifie le texte affiché par le composant. [PortalContent]',
 			table: { category: 'inputs' },
 		},
 	},
