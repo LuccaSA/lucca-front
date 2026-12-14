@@ -69,7 +69,8 @@ import { Meta, StoryObj } from '@storybook/angular-vite';
 				.demo-anchorScope {
 					position: relative;
 					anchor-scope: all;
-					padding: var(--pr-t-spacings-300);
+					padding-block-end: var(--pr-t-spacings-300);
+					padding-inline-end: var(--pr-t-spacings-300);
 				}
 
 				.demo-anchorScope .appLayout-main {
