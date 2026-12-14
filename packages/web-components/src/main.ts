@@ -134,6 +134,7 @@ const ATTRIBUTE_HOSTS: AttributeHost[] = [
 	{
 		attribute: 'luUserPopover',
 		type: LuUserPopoverDirective,
+		requiredInput: 'luUserPopover',
 		inputs: [
 			{ name: 'luUserPopover', transform: userPopoverUser },
 			{ name: 'luUserPopoverDisabled', transform: booleanAttribute },

@@ -35,6 +35,11 @@ export interface AttributeHost {
 	inputs?: readonly (string | AttributeHostInput)[];
 	/** Outputs dispatched as `CustomEvent`s on the element */
 	outputs?: readonly string[];
+	/**
+	 * Input the directive cannot work without (`luUserPopover`): the directive is not applied while the page gives no
+	 * value for it, and is once the page sets the attribute
+	 */
+	requiredInput?: string;
 }
 
 /**
@@ -70,7 +75,7 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 	const hostAttributes = new Set(hosts.map(({ attribute }) => attribute.toLowerCase()));
 
 	const activate = (element: HTMLElement, force = false) => {
-		const applied = hosts.filter(({ attribute }) => element.hasAttribute(attribute));
+		const applied = hosts.filter((host) => element.hasAttribute(host.attribute) && hasRequiredInput(element, host, injector));
 		const key = applied.map(({ attribute }) => attribute).join(' ');
 		if (!force && activated.get(element)?.key === key) {
 			return;
@@ -216,6 +221,18 @@ function projectNodes(nodes: readonly Node[], selectors: readonly string[]): Nod
 		(slots[slot === -1 ? defaultSlot : slot] ?? []).push(node);
 	}
 	return slots;
+}
+
+/**
+ * Whether the page gives a value for the required input of `host`, if it has one, as a property or an attribute.
+ */
+function hasRequiredInput(element: HTMLElement, { requiredInput, inputs = [] }: AttributeHost, injector: EnvironmentInjector): boolean {
+	if (!requiredInput) {
+		return true;
+	}
+	const input = inputs.map((item) => (typeof item === 'string' ? { name: item } : item)).find(({ name }) => name === requiredInput) ?? { name: requiredInput };
+	const value = Object.hasOwn(element, requiredInput) ? (element as unknown as Record<string, unknown>)[requiredInput] : element.getAttribute(requiredInput);
+	return transformValue(input, value, injector) != null;
 }
 
 function transformValue(input: AttributeHostInput, value: unknown, injector: EnvironmentInjector): unknown {
