@@ -96,10 +96,6 @@ export class TagNode extends DecoratorNode<string> {
 		this.#viewContainerRef = viewContainerRef;
 	}
 
-	isDisabled(): boolean {
-		return this.#disabled;
-	}
-
 	getDisabled(): boolean {
 		return this.#disabled;
 	}
