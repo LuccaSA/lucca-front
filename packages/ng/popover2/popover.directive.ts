@@ -208,6 +208,10 @@ export class PopoverDirective implements OnDestroy {
 						this.#renderer.appendChild(this.elementRef.nativeElement, this.#screenReaderDescription);
 					}
 				} else if (this.opened()) {
+					// POC: focus came back during the close delay (Tab out, then Shift+Tab back in): interest regained.
+					if (this.#isInline() && this.luPopoverTrigger().includes('focus') && this.#keepsFocus(document.activeElement)) {
+						return;
+					}
 					// POC: focus already moved on (Tab out): don't pull it back to the trigger.
 					const focusMovedAway =
 						this.#isInline() &&
@@ -390,16 +394,26 @@ export class PopoverDirective implements OnDestroy {
 		if (!this.opened() || !this.#isInline() || !this.luPopoverTrigger().includes('focus')) {
 			return;
 		}
-		const trigger = this.elementRef.nativeElement;
-		const host = this.#overlayRef?.hostElement;
-		const next = event.relatedTarget as Node | null;
-		if (next && (trigger.contains(next) || host?.contains(next))) {
+		if (this.#keepsFocus(event.relatedTarget as Node | null)) {
 			return;
 		}
+		const trigger = this.elementRef.nativeElement;
+		const host = this.#overlayRef?.hostElement;
 		if (trigger.matches(':hover') || host?.matches(':hover')) {
 			return;
 		}
 		this.close$.next();
+	}
+
+	/**
+	 * POC: whether focus on this element keeps the popover's interest: inside the trigger, the popover,
+	 * or an overlay stacked above it (e.g. a dialog opened from the popover's content).
+	 */
+	#keepsFocus(element: Node | null): boolean {
+		if (!element) {
+			return false;
+		}
+		return this.elementRef.nativeElement.contains(element) || !!this.#overlayRef?.hostElement.contains(element) || this.#isInsideOverlayStackedAbove(element);
 	}
 
 	focusOutBefore(): void {
@@ -428,8 +442,7 @@ export class PopoverDirective implements OnDestroy {
 	 */
 	#isInsideOverlayStackedAbove(target: Node): boolean {
 		const host = this.#overlayRef?.hostElement;
-		const overlayContainer = host?.parentElement;
-		if (!host || !overlayContainer) {
+		if (!host) {
 			return false;
 		}
 		if (this.#isInline()) {
@@ -440,6 +453,10 @@ export class PopoverDirective implements OnDestroy {
 			const targetHost = element?.closest('.cdk-overlay-popover, .cdk-overlay-container > *');
 			return !!targetHost && targetHost !== host && !targetHost.contains(host);
 		}
+		const overlayContainer = host.parentElement;
+		if (!overlayContainer) {
+			return false;
+		}
 		const targetOverlay = Array.from(overlayContainer.children).find((child) => child.contains(target));
 		return !!targetOverlay && targetOverlay !== host && !!(host.compareDocumentPosition(targetOverlay) & Node.DOCUMENT_POSITION_FOLLOWING);
 	}
@@ -449,8 +466,9 @@ export class PopoverDirective implements OnDestroy {
 	 * browser doesn't support popovers, or when the app opts out of them (`usePopover: false`).
 	 */
 	#isInline(): boolean {
-		const host = this.#overlayRef?.hostElement;
-		return !!host?.parentElement && !host.parentElement.classList.contains('cdk-overlay-container');
+		// parentNode, not parentElement: right under a shadow root, the inline host's parent is the shadow root itself.
+		const parent = this.#overlayRef?.hostElement.parentNode;
+		return !!parent && !(parent instanceof Element && parent.classList.contains('cdk-overlay-container'));
 	}
 
 	/**
