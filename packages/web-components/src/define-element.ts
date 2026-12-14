@@ -5,7 +5,17 @@ import { FILTER_PILL_INPUT_COMPONENT, FilterPillComponent } from '@lucca-front/n
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { NEVER, Observable } from 'rxjs';
 import { ElementControl } from './element-control';
-import { closestComponent, ELEMENT_COMPONENT, ELEMENT_PAGE_CONTENT, ElementComponent, ElementComponentHost, LOGICAL_PARENT } from './element-component';
+import {
+	closestComponent,
+	ELEMENT_COMPONENT,
+	ELEMENT_PAGE_CONTENT,
+	ELEMENT_SIDECAR,
+	ElementComponent,
+	ElementComponentHost,
+	elementConnectedHooks,
+	ElementSidecarHost,
+	LOGICAL_PARENT,
+} from './element-component';
 
 // Fields of Angular Elements' `NgElementImpl` and `ComponentNgElementStrategy` used below
 interface NgElementInternals {
@@ -40,6 +50,8 @@ export function isRenderedByAngular(node: Node): boolean {
 type ElementProperties = Record<string, unknown>;
 
 const CONNECT_DETACHED = Symbol('connectDetached');
+
+const NOT_FOUND = Symbol('notFound');
 const DESTROY_DETACHED = Symbol('destroyDetached');
 
 interface DetachedElement {
@@ -109,8 +121,10 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			// Each element is its own Angular root: chain its injector to the parent element's component, resolved on each
 			// lookup since the parent is only known once connected
 			const parent = {
-				get: <T>(token: ProviderToken<T>, notFoundValue?: T, options?: InjectOptions): T =>
-					(closestComponent(this)?.injector ?? injector).get(token, notFoundValue, options as InjectOptions & { optional?: false }),
+				get: <T>(token: ProviderToken<T>, notFoundValue?: T, options?: InjectOptions): T => {
+					const sidecar = this.#sidecarLookup(token);
+					return sidecar !== NOT_FOUND ? (sidecar as T) : (closestComponent(this)?.injector ?? injector).get(token, notFoundValue, options as InjectOptions & { optional?: false });
+				},
 			};
 			// Must be set before anything creates the Angular Elements strategy, which reads it once
 			(this as unknown as NgElementInternals).injector = createEnvironmentInjector(
@@ -144,6 +158,25 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 		 * `lu-time-range-picker`): Angular already created its component, the custom element must not create a second one.
 		 */
 		#renderedByAngular: boolean | null = null;
+
+		#lookingUpSidecar = false;
+
+		/**
+		 * What the directives the page gave to this element provide, see `ELEMENT_SIDECAR`: only on their own element, as
+		 * the rest of their injector leads back here.
+		 */
+		#sidecarLookup(token: ProviderToken<unknown>): unknown {
+			const sidecar = (this as ElementSidecarHost)[ELEMENT_SIDECAR];
+			if (!sidecar || this.#lookingUpSidecar) {
+				return NOT_FOUND;
+			}
+			this.#lookingUpSidecar = true;
+			try {
+				return sidecar.get(token, NOT_FOUND, { self: true, optional: true });
+			} finally {
+				this.#lookingUpSidecar = false;
+			}
+		}
 
 		#pageClasses: string[] | null = null;
 
@@ -253,6 +286,8 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 				this.#destroyHooks.add(componentRef);
 				componentRef.onDestroy(() => detachedChildren.forEach((child) => child[DESTROY_DETACHED]()));
 			}
+
+			elementConnectedHooks.forEach((hook) => hook(this));
 		}
 
 		readonly #listenedOutputs = new Set<string>();

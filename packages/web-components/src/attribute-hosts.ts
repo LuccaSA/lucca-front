@@ -5,6 +5,7 @@ import {
 	Component,
 	ComponentRef,
 	createComponent,
+	DestroyRef,
 	DirectiveWithBindings,
 	EnvironmentInjector,
 	inputBinding,
@@ -15,7 +16,7 @@ import {
 	WritableSignal,
 } from '@angular/core';
 import { isRenderedByAngular } from './define-element';
-import { closestComponent, ELEMENT_COMPONENT, ElementComponentHost } from './element-component';
+import { closestComponent, ELEMENT_COMPONENT, ELEMENT_SIDECAR, ElementComponent, ElementComponentHost, elementConnectedHooks, ElementSidecarHost } from './element-component';
 import { isHostWrite, restoreHostWrites, trackHostWrites } from './host-writes';
 
 export interface AttributeHostInput {
@@ -45,6 +46,11 @@ export interface AttributeHost {
 	 * value for it, and is once the page sets the attribute
 	 */
 	requiredInput?: string;
+	/**
+	 * Applied to a registered custom element instead of a native one (`users` on `lu-simple-select`): the directive is
+	 * created next to the element's component and injects from it, see `ELEMENT_SIDECAR`
+	 */
+	sidecar?: boolean;
 }
 
 /**
@@ -64,6 +70,8 @@ interface ActivatedElement {
 	boundInputs: Map<string, BoundInput>;
 	// Inputs of the attribute hosts applied, bound or not
 	inputNames: Set<string>;
+	// Component of the custom element given sidecar directives, which Angular Elements recreates when it is moved
+	owner?: unknown;
 	destroy(): void;
 }
 
@@ -81,16 +89,21 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 	// Attribute names are lowercase in an HTML document
 	const hostAttributes = new Set(hosts.map(({ attribute }) => attribute.toLowerCase()));
 
-	const appliedHosts = (element: HTMLElement) => hosts.filter((host) => element.hasAttribute(host.attribute) && hasRequiredInput(element, host, injector));
+	const isCustomElement = (element: HTMLElement) => element.localName.includes('-');
+	const appliedHosts = (element: HTMLElement) =>
+		hosts.filter((host) => !!host.sidecar === isCustomElement(element) && element.hasAttribute(host.attribute) && hasRequiredInput(element, host, injector));
 	const keyOf = (applied: readonly AttributeHost[]) => applied.map(({ attribute }) => attribute).join(' ');
 
 	const activate = (element: HTMLElement, force = false) => {
+		// The component of a registered custom element of the page, once connected
+		const ownComponent = isCustomElement(element) ? ((element as Partial<ElementComponentHost>)[ELEMENT_COMPONENT]?.() ?? null) : null;
 		// The template of a component already applies its directives (the tooltips of `lu-file-entry`)
-		if (isRenderedByAngular(element) && !hostedElements.has(element)) {
+		if (isRenderedByAngular(element) && !hostedElements.has(element) && !ownComponent) {
 			return;
 		}
 		let applied = appliedHosts(element);
-		if (!force && activated.get(element)?.key === keyOf(applied)) {
+		const current = activated.get(element);
+		if (!force && current?.key === keyOf(applied) && current.owner === ownComponent?.instance) {
 			return;
 		}
 		if (activated.has(element)) {
@@ -99,16 +112,14 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 			applied = appliedHosts(element);
 		}
 		const key = keyOf(applied);
-		if (!applied.length) {
-			return;
-		}
 		// A custom element's host belongs to its own component (`lu-listbox-option` would lose its option)
 		const components = applied.filter(({ type }) => reflectComponentType(type));
-		if (element.localName.includes('-') || components.length > 1) {
-			if (!rejected.has(element)) {
-				rejected.add(element);
-				console.warn(`${key} is not supported on this element: put it on a native element, one component per element.`, element);
-			}
+		const misplaced = isCustomElement(element) ? keyOf(hosts.filter((host) => !host.sidecar && element.hasAttribute(host.attribute))) : components.length > 1 ? key : '';
+		if (misplaced && !rejected.has(element)) {
+			rejected.add(element);
+			console.warn(`${misplaced} is not supported on this element: put it on a native element, one component per element.`, element);
+		}
+		if (!applied.length || components.length > 1) {
 			return;
 		}
 
@@ -127,6 +138,14 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 			}),
 			...outputs.map((name) => outputBinding(name, (detail: unknown) => element.dispatchEvent(new CustomEvent(name, { detail })))),
 		];
+		const inputNames = new Set(applied.flatMap(({ inputs = [] }) => inputs.map((input) => (typeof input === 'string' ? input : input.name).toLowerCase())));
+		if (isCustomElement(element)) {
+			if (ownComponent) {
+				const directives = applied.map((host) => ({ type: host.type, bindings: bindingsOf(host) }));
+				activated.set(element, activateSidecar(element, ownComponent, directives, { key, boundInputs, inputNames }));
+			}
+			return;
+		}
 		const component = components[0];
 		const directives: DirectiveWithBindings<unknown>[] = applied.filter((host) => host !== component).map((host) => ({ type: host.type, bindings: bindingsOf(host) }));
 
@@ -162,7 +181,7 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		activated.set(element, {
 			key,
 			boundInputs,
-			inputNames: new Set(applied.flatMap(({ inputs = [] }) => inputs.map((input) => (typeof input === 'string' ? input : input.name).toLowerCase()))),
+			inputNames,
 			destroy: () => {
 				// Angular removes the host element along with its component: put it back where the page has it
 				const { parentNode, nextSibling } = element;
@@ -180,6 +199,37 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 				}
 			},
 		});
+	};
+
+	/**
+	 * Creates the directives next to the component of a custom element, see `ELEMENT_SIDECAR`. They are destroyed along
+	 * with it.
+	 */
+	const activateSidecar = (
+		element: HTMLElement & ElementSidecarHost,
+		ownComponent: ElementComponent,
+		directives: DirectiveWithBindings<unknown>[],
+		bound: Pick<ActivatedElement, 'key' | 'boundInputs' | 'inputNames'>,
+	): ActivatedElement => {
+		const sidecarRef = createComponent(DirectiveHostComponent, { environmentInjector: injector, elementInjector: ownComponent.injector, directives });
+		appRef.attachView(sidecarRef.hostView);
+		element[ELEMENT_SIDECAR] = sidecarRef.injector;
+		const entry: ActivatedElement = {
+			...bound,
+			owner: ownComponent.instance,
+			destroy: () => {
+				removeDestroyHook();
+				delete element[ELEMENT_SIDECAR];
+				sidecarRef.destroy();
+				entry.boundInputs.forEach((binding) => binding.release());
+			},
+		};
+		const removeDestroyHook = ownComponent.injector.get(DestroyRef).onDestroy(() => {
+			if (activated.get(element) === entry) {
+				deactivate(element);
+			}
+		});
+		return entry;
 	};
 
 	const deactivate = (element: HTMLElement) => {
@@ -222,6 +272,7 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 
 	const start = () => {
 		activateWithin(document.body);
+		elementConnectedHooks.add((element) => element.matches(selector) && activate(element));
 		new MutationObserver((mutations) => {
 			mutations.forEach((mutation) => {
 				if (mutation.type === 'attributes' && mutation.target instanceof HTMLElement) {

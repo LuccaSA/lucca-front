@@ -12,6 +12,9 @@ import { booleanAttribute, LOCALE_ID, Type } from '@angular/core';
 import { createApplication } from '@angular/platform-browser';
 import { LuSkipLinksComponent } from '@lucca-front/ng/a11y';
 import { CalloutFeedbackItemComponent, CalloutFeedbackListComponent, CalloutPopoverComponent } from '@lucca-front/ng/callout';
+import { LuCoreSelectDepartmentsDirective } from '@lucca-front/ng/core-select/department';
+import { LuCoreSelectEstablishmentsDirective } from '@lucca-front/ng/core-select/establishment';
+import { LuCoreSelectUsersDirective } from '@lucca-front/ng/core-select/user';
 import { DateInputComponent, DateRangeInputComponent } from '@lucca-front/ng/date2';
 import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupComponent, DropdownItemComponent, DropdownMenuComponent, LuDropdownTriggerDirective } from '@lucca-front/ng/dropdown';
 import { configureLuDialog, DialogComponent, DialogContentComponent, DialogFooterComponent, provideLuDialog } from '@lucca-front/ng/dialog';
@@ -31,6 +34,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent } from '@lucca-front/ng/time';
 import { LuToastsComponent } from '@lucca-front/ng/toast';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
+import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
 import { VerticalNavigationItemComponent, VerticalNavigationLinkComponent } from '@lucca-front/ng/vertical-navigation';
 import { activateAttributeHosts, AttributeHost } from './attribute-hosts';
@@ -42,7 +46,8 @@ import { imagesInterceptor, resolveImages } from './images';
 import { provideHostWritesTracking } from './host-writes';
 import { pageTemplateRef } from './page-template';
 import { userPopoverInterceptor, userPopoverUser } from './user-popover';
-import { impersonationInterceptor, ImpersonationElementComponent } from './impersonation';
+import { fakeApiInterceptor, prismeData, provideCurrentIds } from './fake-api';
+import { ImpersonationElementComponent } from './impersonation';
 import { SegmentedControlTabsElementComponent, SortableListElementComponent, VerticalNavigationElementComponent, VerticalNavigationGroupElementComponent } from './navigation';
 
 /**
@@ -141,6 +146,26 @@ const ATTRIBUTE_HOSTS: AttributeHost[] = [
 	{ attribute: 'luVerticalNavigationLink', type: VerticalNavigationLinkComponent, inputs: ['icon', 'disabled'] },
 	{ attribute: 'lu-callout-feedback-list', type: CalloutFeedbackListComponent, inputs: ['palette', 'size'] },
 	{ attribute: 'lu-callout-feedback-item', type: CalloutFeedbackItemComponent },
+	// Directives of the selects, created next to their component
+	{ attribute: 'treeSelect', type: TreeSelectDirective, sidecar: true, requiredInput: 'treeSelect', inputs: ['treeSelect', 'collapsable', 'parentStandsForChildren'] },
+	{
+		attribute: 'users',
+		type: LuCoreSelectUsersDirective,
+		sidecar: true,
+		inputs: ['displayFormat', 'filters', 'orderBy', 'uniqueOperationIds', 'enableFormerEmployees', 'displayMeOption', 'searchDelimiter'],
+	},
+	{
+		attribute: 'departments',
+		type: LuCoreSelectDepartmentsDirective,
+		sidecar: true,
+		inputs: ['filters', 'uniqueOperationIds', 'searchDelimiter', 'displayMyDepartmentOption'],
+	},
+	{
+		attribute: 'establishments',
+		type: LuCoreSelectEstablishmentsDirective,
+		sidecar: true,
+		inputs: ['filters', 'uniqueOperationIds', 'searchDelimiter', 'displayMyEstablishmentOption'],
+	},
 	{
 		attribute: 'luUserPopover',
 		type: LuUserPopoverDirective,
@@ -161,6 +186,9 @@ declare global {
 // Declared by build.js around the bundle
 declare const PRISME_VERSION: string;
 
+// Available to the page scripts right away, to set its data
+prismeData();
+
 [localeDe, localeEn, localeEs, localeFr, localeIt, localeNl, localePt, localePl].forEach((locale) => registerLocaleData(locale));
 
 createApplication({
@@ -170,11 +198,12 @@ createApplication({
 		configureLuDialog(),
 		provideLuDialog(),
 		provideHostWritesTracking(),
-		provideHttpClient(withInterceptors([imagesInterceptor, userPopoverInterceptor, impersonationInterceptor])),
+		provideHttpClient(withInterceptors([imagesInterceptor, userPopoverInterceptor, fakeApiInterceptor])),
+		provideCurrentIds(),
 	],
 })
 	.then(({ injector }) => {
-		window.Prisme = { version: PRISME_VERSION, dialog: createDialogApi(injector), toasts: createToastsApi(injector) };
+		Object.assign(window.Prisme, { version: PRISME_VERSION, dialog: createDialogApi(injector), toasts: createToastsApi(injector) });
 		activateAttributeHosts(injector, ATTRIBUTE_HOSTS);
 		resolveImages();
 		for (const [name, { tagName, component }] of Object.entries(ELEMENTS)) {

@@ -39,10 +39,10 @@ npm run build:web-components   # → dist/web-components/bundle.{js,css}
 - Angular outputs are dispatched as `CustomEvent`s with the same name, once listened with `addEventListener`. As in a template, some components change when an output is listened: `clueChange` makes a select searchable, `deleteFile` shows the delete button of a file entry.
 - Elements render once the page is parsed, so properties set by page scripts are there from the first render.
 - Nested elements work as in a template (`lu-grid-column` in `lu-grid`, an input in `lu-filter-pill`), and classes set by the page (`pr-u-*`…) are kept.
-- Directives and formatters keep their Angular attribute: `luWithMarkdownFormatter` on `lu-rich-text-input`, `luTooltip`, `luDropdown`, `luPopover2` or `luUserPopover` on a native element (see below).
+- Directives and formatters keep their Angular attribute: `luWithMarkdownFormatter` on `lu-rich-text-input`, `luTooltip`, `luDropdown`, `luPopover2` or `luUserPopover` on a native element, `users` or `treeSelect` on a select (see below).
 - `<html lang>` sets the locale (translations, date formats).
 - `<html data-product>` sets the product range: `pagga`, `poplee`, `coreHR`, `timmi`, `cleemy` or `cc` (the Lucca brand without it). It replaces the product palette (`--palettes-product-*`) and the illustration colors, as the `$product` SCSS setting does at build time. It only works on the root element.
-- `window.Prisme` lists the available elements, the bundle `version`, and the `dialog` and `toasts` services.
+- `window.Prisme` lists the available elements, the bundle `version`, and the `dialog` and `toasts` services. Its `data` stands for the APIs (see [Selects with API data](#selects-with-api-data)): it exists as soon as the bundle script runs, the services once the elements are defined.
 
 ## Dialogs and toasts
 
@@ -73,7 +73,7 @@ Write the dialog in a `<template>`, with the same markup as the Angular template
 
 ## Directives
 
-`luTooltip`, `luDropdown`, `luPopover2` and `luUserPopover` apply to the native elements of the page carrying their attribute, as do the components with an attribute selector (`lu-dropdown-action`, `lu-callout-feedback-list`, `lu-callout-feedback-item`, `luVerticalNavigationLink`). Their inputs are attributes or properties with the Angular name (`luTooltipPosition="below"`), and their outputs are dispatched as `CustomEvent`s (`luDropdownOnOpen`, `luPopoverOpened`…). Changing an attribute updates the input. On a `lu-*` element, put the directive on an element inside.
+`luTooltip`, `luDropdown`, `luPopover2` and `luUserPopover` apply to the native elements of the page carrying their attribute, as do the components with an attribute selector (`lu-dropdown-action`, `lu-callout-feedback-list`, `lu-callout-feedback-item`, `luVerticalNavigationLink`). Their inputs are attributes or properties with the Angular name (`luTooltipPosition="below"`), and their outputs are dispatched as `CustomEvent`s (`luDropdownOnOpen`, `luPopoverOpened`…). Changing an attribute updates the input. On a `lu-*` element, put the directive on an element inside: only the select directives apply to a `lu-*` element (see [Selects with API data](#selects-with-api-data)).
 
 Where Angular expects an `<ng-template>` (`[luDropdown]`, `[luPopover2]`), give the id of a `<template>` of the page, with the same markup:
 
@@ -128,19 +128,63 @@ Prototypes have no API: the card shows the data of the user given to the trigger
 
 Items with `drag` are moved with the pointer, or with their handle menu and keyboard shortcuts (Alt + arrows), as with `luReorder` in Angular.
 
+## Selects with API data
+
+Prototypes have no API: the users, departments and establishments selects, and `lu-impersonation`, are served `Prisme.data`, set by the page after loading the bundle (or as `window.Prisme = { data }` before). The current ids are read once, by the first select needing them; the lists on each request. A `department` tells homonym users apart.
+
+```html
+<script src="bundle.js"></script>
+<script>
+  Prisme.data = {
+    currentUserId: 1,
+    users: [
+      { id: 1, firstName: 'Marie', lastName: 'Durand' },
+      { id: 2, firstName: 'Jean', lastName: 'Martin', department: { name: 'Finance' } },
+      { id: 3, firstName: 'Jean', lastName: 'Martin', department: { name: 'Sales' } },
+    ],
+    currentDepartmentId: 11,
+    departments: [
+      {
+        id: 1,
+        name: 'Direction',
+        children: [
+          { id: 11, name: 'Finance' },
+          { id: 12, name: 'HR' },
+        ],
+      },
+    ],
+    currentEstablishmentId: 2,
+    establishments: [
+      { id: 1, name: 'Paris', legalUnit: { id: 1, name: 'Lucca SAS' } },
+      { id: 2, name: 'Genève', legalUnit: { id: 2, name: 'Lucca Suisse' } },
+    ],
+  };
+</script>
+
+<lu-simple-select users></lu-simple-select>
+<lu-multi-select departments displayMyDepartmentOption></lu-multi-select>
+<lu-simple-select establishments displayMyEstablishmentOption></lu-simple-select>
+<lu-multi-select treeSelect collapsable id="categories"></lu-multi-select>
+<lu-impersonation></lu-impersonation>
+<script>
+  categories.options = [
+    { id: 1, name: 'Fruits' },
+    { id: 2, name: 'Apple', parentId: 1 },
+  ];
+  // The parent of an item, null for a root
+  categories.treeSelect = (item, items) => items.find(({ id }) => id === item.parentId) ?? null;
+</script>
+```
+
+`users`, `departments`, `establishments` and `treeSelect` are the Angular directives, created next to the select's component: their inputs are attributes or properties with the Angular name (`displayMeOption="false"`, `enableFormerEmployees`, `filters`…). Their URLs are fixed, as `Prisme.data` only answers the default ones.
+
 ## Impersonation
 
-Prototypes have no API: `lu-impersonation` searches the `users` given by the page, and shows first the one whose id is `currentUserId`, which is read once. `selectedUser` defaults to that user, and changes are dispatched as `selectedUserChange`. A `department` tells homonyms apart.
+`lu-impersonation` searches `Prisme.data.users`, and shows first the one whose id is `Prisme.data.currentUserId`. Its own `users` and `currentUserId` properties still take precedence, and fill `Prisme.data.users`. `selectedUser` defaults to the current user, and changes are dispatched as `selectedUserChange`.
 
 ```html
 <lu-impersonation id="impersonation"></lu-impersonation>
 <script>
-  impersonation.currentUserId = 1;
-  impersonation.users = [
-    { id: 1, firstName: 'Marie', lastName: 'Durand' },
-    { id: 2, firstName: 'Jean', lastName: 'Martin', department: { name: 'Finance' } },
-    { id: 3, firstName: 'Jean', lastName: 'Martin', department: { name: 'Sales' } },
-  ];
   impersonation.addEventListener('selectedUserChange', (event) => console.log(event.detail));
 </script>
 ```
@@ -173,6 +217,7 @@ On every stable tag (`vX.Y.Z`), [deploy.yml](../../.github/workflows/deploy.yml)
 - No `disabled` state on form components yet, and `required` is the only validation.
 - `lu-filter-bar` does not see `optional` pills, which it finds with a content query: they are not supported.
 - Directive inputs are read when the element is activated: adding or removing an attribute later recreates the directives, while a property set later only updates an input given at activation.
+- A directive with a required input (`treeSelect`, `luUserPopover`) is only created once it has a value when its element renders, or when its attribute changes: set its property in a page script.
 - `lu-*` elements are not void: write `<lu-dropdown-divider></lu-dropdown-divider>`, as `<lu-dropdown-divider />` would contain the elements after it.
 - `headingHiddenIfSingleItem` on `lu-callout-popover` counts its items with a content query, which does not see the page items.
 - Not exposed: the deprecated modal, `lu-select`, `lu-option-picker`, `luPopover` (use `luPopover2`) and the `lu-dropdown` panel (use `lu-dropdown-menu`).
