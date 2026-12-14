@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Directive, effect, ElementRef, forwardRef, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, Directive, effect, ElementRef, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LuccaIcon } from '@lucca-front/icons';
 import { luBooleanAttribute, luNullableNumberAttribute, luNumberAttribute } from '@lucca-front/ng/core';
@@ -103,11 +103,11 @@ const FORMATTER_ATTRIBUTES: [string, RichTextFormatter][] = [
 					[placeholder]="placeholder()"
 					[disableSpellcheck]="disableSpellcheck()"
 					[autoResize]="autoResize()"
-					[hideToolbar]="hideToolbar() || !toolbar"
+					[hideToolbar]="toolbarHidden()"
 					[ngModel]="value()"
 					(ngModelChange)="modelChange($event)"
 				>
-					<lu-rich-text-input-toolbar />
+					<lu-rich-text-input-toolbar [class.pr-u-displayNone]="!toolbar" />
 				</lu-rich-text-input>
 			}
 			@case ('markdownTags') {
@@ -116,11 +116,11 @@ const FORMATTER_ATTRIBUTES: [string, RichTextFormatter][] = [
 					[placeholder]="placeholder()"
 					[disableSpellcheck]="disableSpellcheck()"
 					[autoResize]="autoResize()"
-					[hideToolbar]="hideToolbar() || !toolbar"
+					[hideToolbar]="toolbarHidden()"
 					[ngModel]="value()"
 					(ngModelChange)="modelChange($event)"
 				>
-					<lu-rich-text-input-toolbar />
+					<lu-rich-text-input-toolbar [class.pr-u-displayNone]="!toolbar" />
 					<lu-rich-text-plugin-tag [tags]="tags()" />
 				</lu-rich-text-input>
 			}
@@ -130,11 +130,11 @@ const FORMATTER_ATTRIBUTES: [string, RichTextFormatter][] = [
 					[placeholder]="placeholder()"
 					[disableSpellcheck]="disableSpellcheck()"
 					[autoResize]="autoResize()"
-					[hideToolbar]="hideToolbar() || !toolbar"
+					[hideToolbar]="toolbarHidden()"
 					[ngModel]="value()"
 					(ngModelChange)="modelChange($event)"
 				>
-					<lu-rich-text-input-toolbar />
+					<lu-rich-text-input-toolbar [class.pr-u-displayNone]="!toolbar" />
 					<lu-rich-text-plugin-tag [tags]="tags()" />
 				</lu-rich-text-input>
 			}
@@ -144,11 +144,11 @@ const FORMATTER_ATTRIBUTES: [string, RichTextFormatter][] = [
 					[placeholder]="placeholder()"
 					[disableSpellcheck]="disableSpellcheck()"
 					[autoResize]="autoResize()"
-					[hideToolbar]="hideToolbar() || !toolbar"
+					[hideToolbar]="toolbarHidden()"
 					[ngModel]="value()"
 					(ngModelChange)="modelChange($event)"
 				>
-					<lu-rich-text-input-toolbar />
+					<lu-rich-text-input-toolbar [class.pr-u-displayNone]="!toolbar" />
 					<lu-rich-text-plugin-tag [tags]="tags()" />
 				</lu-rich-text-input>
 			}
@@ -158,11 +158,11 @@ const FORMATTER_ATTRIBUTES: [string, RichTextFormatter][] = [
 					[placeholder]="placeholder()"
 					[disableSpellcheck]="disableSpellcheck()"
 					[autoResize]="autoResize()"
-					[hideToolbar]="hideToolbar() || !toolbar"
+					[hideToolbar]="toolbarHidden()"
 					[ngModel]="value()"
 					(ngModelChange)="modelChange($event)"
 				>
-					<lu-rich-text-input-toolbar />
+					<lu-rich-text-input-toolbar [class.pr-u-displayNone]="!toolbar" />
 				</lu-rich-text-input>
 			}
 		}
@@ -174,8 +174,8 @@ export class RichTextInputElementComponent extends NgModelWrapper<string> {
 	readonly #host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
 	/**
-	 * Whether the page put a `lu-rich-text-input-toolbar` in it, as in the Angular template. The toolbar is always
-	 * rendered, hidden otherwise: the editor, created on init, needs the nodes of its plugins.
+	 * Whether the page put a `lu-rich-text-input-toolbar` in it, as in the Angular template. The formatting toolbar is
+	 * always rendered, hidden otherwise: the editor, created on init, needs the nodes of its plugins.
 	 */
 	protected readonly toolbar = inject(ELEMENT_PAGE_CONTENT).some((node) => node.nodeName === 'LU-RICH-TEXT-INPUT-TOOLBAR');
 
@@ -186,6 +186,9 @@ export class RichTextInputElementComponent extends NgModelWrapper<string> {
 	protected readonly tagPlugin = inject(ELEMENT_PAGE_CONTENT).find((node): node is HTMLElement => node instanceof HTMLElement && node.localName === 'lu-rich-text-plugin-tag');
 
 	protected readonly tags = signal<Tag[]>(this.tagPlugin ? readTags(this.tagPlugin) : []);
+
+	// The toolbar holds the plugins: shown for the formatting toolbar or the tag plugin of the page
+	protected readonly toolbarHidden = computed(() => this.hideToolbar() || !(this.toolbar || this.tagPlugin));
 
 	/**
 	 * Static, as the attribute directive it stands for. Each formatter is a case of the template rather than an `@if`
@@ -260,6 +263,7 @@ function readTags(plugin: HTMLElement): Tag[] {
 			[width]="width()"
 			[ngModel]="value()"
 			(ngModelChange)="modelChange($event)"
+			(blur)="blur.emit($event)"
 		/>
 	`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -330,6 +334,12 @@ export class TextInputElementComponent extends NgModelWrapper<string> {
 	 * Width of the input itself, using the same scale as the form field width
 	 */
 	readonly width = input(null, { transform: luNullableNumberAttribute<FormFieldWidth> });
+
+	/**
+	 * Emits when the input loses focus
+	 */
+	// eslint-disable-next-line @angular-eslint/no-output-native
+	readonly blur = output<FocusEvent>();
 }
 
 @Component({
