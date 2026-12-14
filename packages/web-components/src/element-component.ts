@@ -32,6 +32,16 @@ export interface ElementSidecarHost {
 }
 
 /**
+ * Destroys the component of a registered custom element and creates it again, with the inputs the page set: its sidecar
+ * directives configured it (data source, templates), and their replacements start from a fresh component.
+ */
+export const ELEMENT_RECREATE = Symbol('elementRecreate');
+
+export interface ElementRecreateHost {
+	[ELEMENT_RECREATE](): void;
+}
+
+/**
  * Called each time a registered custom element creates its component, which Angular Elements recreates when the element
  * is moved.
  */

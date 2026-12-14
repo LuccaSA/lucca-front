@@ -147,24 +147,24 @@ export const fakeApiInterceptor: HttpInterceptorFn = (request, next) => {
 	const { users, departments, establishments } = prismeData();
 	const { url, params } = request;
 
-	if (users?.length && (url === '/api/v3/users/search' || url === '/api/v3/users/scopedsearch')) {
+	if (users && (url === '/api/v3/users/search' || url === '/api/v3/users/scopedsearch')) {
 		return respond(searchUsers(users, params));
 	}
-	if (users?.length && url === '/api/v3/users') {
+	if (users && url === '/api/v3/users') {
 		// Departments of homonyms
 		const userIds = ids(params) ?? [];
 		return respond({ data: { items: users.filter(({ id }) => userIds.includes(id)).map(({ id, department }) => ({ id, department })) } });
 	}
-	if (departments?.length && url === '/organization/structure/api/departments/tree') {
+	if (departments && url === '/organization/structure/api/departments/tree') {
 		return respond({ children: toDepartmentTree(departments) });
 	}
-	if (departments?.length && url === '/organization/structure/api/departments') {
+	if (departments && url === '/organization/structure/api/departments') {
 		return respond({ count: countDepartments(departments) });
 	}
-	if (establishments?.length && url === '/organization/structure/api/establishments') {
+	if (establishments && url === '/organization/structure/api/establishments') {
 		return respond(searchEstablishments(establishments, params));
 	}
-	if (establishments?.length && url === '/organization/structure/api/legal-units') {
+	if (establishments && url === '/organization/structure/api/legal-units') {
 		return respond({ count: new Set(establishments.map(({ legalUnit }) => legalUnit.id)).size });
 	}
 	return next(request);

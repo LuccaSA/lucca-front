@@ -16,7 +16,17 @@ import {
 	WritableSignal,
 } from '@angular/core';
 import { isRenderedByAngular } from './define-element';
-import { closestComponent, ELEMENT_COMPONENT, ELEMENT_SIDECAR, ElementComponent, ElementComponentHost, elementConnectedHooks, ElementSidecarHost } from './element-component';
+import {
+	closestComponent,
+	ELEMENT_COMPONENT,
+	ELEMENT_RECREATE,
+	ELEMENT_SIDECAR,
+	ElementComponent,
+	ElementComponentHost,
+	elementConnectedHooks,
+	ElementRecreateHost,
+	ElementSidecarHost,
+} from './element-component';
 import { isHostWrite, restoreHostWrites, trackHostWrites } from './host-writes';
 
 export interface AttributeHostInput {
@@ -104,6 +114,12 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		let applied = appliedHosts(element);
 		const current = activated.get(element);
 		if (!force && current?.key === keyOf(applied) && current.owner === ownComponent?.instance) {
+			return;
+		}
+		if (current?.owner && current.owner === ownComponent?.instance && ELEMENT_RECREATE in element) {
+			// The directives configured the component (data source, templates…), and the views they created inject them: the
+			// component is created again, then gets the directives the page gives now, see `elementConnectedHooks`
+			(element as HTMLElement & ElementRecreateHost)[ELEMENT_RECREATE]();
 			return;
 		}
 		if (activated.has(element)) {

@@ -147,7 +147,14 @@ const ATTRIBUTE_HOSTS: AttributeHost[] = [
 	{ attribute: 'lu-callout-feedback-list', type: CalloutFeedbackListComponent, inputs: ['palette', 'size'] },
 	{ attribute: 'lu-callout-feedback-item', type: CalloutFeedbackItemComponent },
 	// Directives of the selects, created next to their component
-	{ attribute: 'treeSelect', type: TreeSelectDirective, sidecar: true, requiredInput: 'treeSelect', inputs: ['treeSelect', 'collapsable', 'parentStandsForChildren'] },
+	{
+		attribute: 'treeSelect',
+		type: TreeSelectDirective,
+		sidecar: true,
+		requiredInput: 'treeSelect',
+		// A bare attribute gives no callback
+		inputs: [{ name: 'treeSelect', transform: (value) => (typeof value === 'function' ? value : null) }, 'collapsable', 'parentStandsForChildren'],
+	},
 	{
 		attribute: 'users',
 		type: LuCoreSelectUsersDirective,

@@ -9,10 +9,12 @@ import {
 	closestComponent,
 	ELEMENT_COMPONENT,
 	ELEMENT_PAGE_CONTENT,
+	ELEMENT_RECREATE,
 	ELEMENT_SIDECAR,
 	ElementComponent,
 	ElementComponentHost,
 	elementConnectedHooks,
+	ElementRecreateHost,
 	ElementSidecarHost,
 	LOGICAL_PARENT,
 } from './element-component';
@@ -113,7 +115,7 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 	// The accessor Angular Elements defines for a component with its own `value` input (`lu-duration-picker`)
 	const ngValueAccessor = exposesValue ? undefined : Object.getOwnPropertyDescriptor(NgElementClass.prototype, 'value');
 
-	class PrismeElement extends NgElementClass implements ElementComponentHost, DetachedElement {
+	class PrismeElement extends NgElementClass implements ElementComponentHost, ElementRecreateHost, DetachedElement {
 		readonly #control = new ElementControl(this, exposesValue);
 
 		constructor() {
@@ -327,6 +329,24 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 		[ELEMENT_COMPONENT](): ElementComponent | null {
 			const componentRef = this.#renderedByAngular === false ? (this as unknown as NgElementInternals).ngElementStrategy.componentRef : null;
 			return componentRef && { injector: componentRef.injector, instance: componentRef.instance };
+		}
+
+		[ELEMENT_RECREATE](): void {
+			const strategy = (this as unknown as NgElementInternals).ngElementStrategy;
+			const { componentRef } = strategy;
+			if (this.#renderedByAngular !== false || !componentRef) {
+				return;
+			}
+			const { parentNode, nextSibling } = this;
+			// Cleared first: Angular may remove the host along with its component, which must not schedule another destroy
+			strategy.componentRef = null;
+			componentRef.destroy();
+			if (parentNode && this.parentNode !== parentNode) {
+				// Connected again by `connectedCallback`
+				parentNode.insertBefore(this, nextSibling?.parentNode === parentNode ? nextSibling : null);
+			} else {
+				this.#connect();
+			}
 		}
 
 		get value(): unknown {
