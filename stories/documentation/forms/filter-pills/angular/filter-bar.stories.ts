@@ -185,7 +185,7 @@ const meta = {
 		<lu-date-input [(ngModel)]="exampleHireDate" />
 	</lu-filter-pill>
 	<lu-filter-pill label="Départements" optional name="optionalDepartments" grouping="Organisation">
-		<lu-multi-select [ngModel]="[]" departments filterPillLabelPlural="départements" />
+		<lu-multi-select [ngModel]="[]" departments [filterPillLabelPluralFn]="departmentsPluralFn" />
 	</lu-filter-pill>
 	<lu-filter-pill label="Établissement" optional name="optionalEstablishment" grouping="Organisation">
 		<lu-simple-select [ngModel]="null" apiV4="/organization/structure/api/establishments" />
