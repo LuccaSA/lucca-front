@@ -36,6 +36,7 @@
 		}
 
 		.appLayout-main {
+			anchor-name: var(--components-appLayout-main-anchorName);
 			grid-area: main;
 			overflow: auto;
 

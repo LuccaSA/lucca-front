@@ -30,6 +30,76 @@
 				</div>
 			</td>
 		</tr>
+		<tr>
+			<td>Anchors, sticky footer</td>
+			<td>
+				<div class="demo-QAtable-list demo-anchorScope">
+					<div class="appLayout">
+						<div class="appLayout-banner">banner</div>
+						<div class="appLayout-navSide">navSide</div>
+						<div class="appLayout-main">
+							<div class="demo-content">main</div>
+							<footer class="footer mod-sticky">
+								<div class="footer-content"></div>
+								<div class="footer-actions">footer</div>
+							</footer>
+						</div>
+					</div>
+					<div class="demo-anchored"></div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list demo-anchorScope">
+					<lu-app-layout>
+						<ng-container appLayoutBanner>banner</ng-container>
+						<ng-container appLayoutNavSide>navSide</ng-container>
+						<div class="demo-content">main</div>
+						<lu-footer sticky>footer</lu-footer>
+					</lu-app-layout>
+					<div class="demo-anchored"></div>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Anchors, main layout sticky footer</td>
+			<td>
+				<div class="demo-QAtable-list demo-anchorScope">
+					<div class="appLayout">
+						<div class="appLayout-banner">banner</div>
+						<div class="appLayout-navSide">navSide</div>
+						<div class="appLayout-main">
+							<div class="mainLayout">
+								<div class="mainLayout-content">
+									<div class="mainLayout-content-inside">
+										<div class="demo-content">main</div>
+										<div class="mainLayout-content-inside-footer mod-sticky">
+											<footer class="footer">
+												<div class="footer-content"></div>
+												<div class="footer-actions">footer</div>
+											</footer>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="demo-anchored"></div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list demo-anchorScope">
+					<lu-app-layout>
+						<ng-container appLayoutBanner>banner</ng-container>
+						<ng-container appLayoutNavSide>navSide</ng-container>
+						<lu-main-layout footerSticky>
+							<div class="demo-content">main</div>
+							<lu-footer mainLayoutFooter>footer</lu-footer>
+						</lu-main-layout>
+					</lu-app-layout>
+					<div class="demo-anchored"></div>
+				</div>
+			</td>
+		</tr>
 	</tbody>
 </table>
 

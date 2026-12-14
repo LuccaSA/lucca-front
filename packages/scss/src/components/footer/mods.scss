@@ -2,6 +2,7 @@
 
 @mixin sticky {
 	--components-footer-position: sticky;
+	--components-footer-anchorName: --footer-sticky;
 }
 
 @mixin narrow {
@@ -11,6 +12,7 @@
 }
 
 @mixin insideDialog {
+	--components-footer-anchorName: none;
 	--components-footer-paddingInline: var(--pr-t-spacings-300);
 	--commons-container-padding: 0;
 	--components-footer-overflow: hidden;
