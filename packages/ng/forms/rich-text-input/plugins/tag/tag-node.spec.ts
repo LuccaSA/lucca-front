@@ -114,12 +114,12 @@ describe(TagNode.name, () => {
 	});
 
 	it('should keep its fields when cloned', () => {
-		let clone: Pick<TagNode, 'getTagKey' | 'getTagDescription' | 'isDisabled' | 'getViewContainerRef'> | undefined;
+		let clone: Pick<TagNode, 'getTagKey' | 'getTagDescription' | 'getDisabled' | 'getViewContainerRef'> | undefined;
 		editor.update(() => (clone = $cloneWithProperties($createTagNode('tag1', viewContainerRef, 'Tag 1').setDisabled(true))), { discrete: true });
 
 		expect(clone?.getTagKey()).toBe('tag1');
 		expect(clone?.getTagDescription()).toBe('Tag 1');
-		expect(clone?.isDisabled()).toBe(true);
+		expect(clone?.getDisabled()).toBe(true);
 		expect(clone?.getViewContainerRef()).toBe(viewContainerRef);
 	});
 
@@ -144,7 +144,7 @@ describe(TagNode.name, () => {
 			return JSON.parse(JSON.stringify(tagJSON));
 		}
 
-		function importTag(serializedTag: object): Pick<TagNode, 'getTagKey' | 'getTagDescription' | 'isDisabled'> {
+		function importTag(serializedTag: object): Pick<TagNode, 'getTagKey' | 'getTagDescription' | 'getDisabled'> {
 			const state = editor.parseEditorState({
 				root: {
 					type: 'root',
@@ -171,7 +171,7 @@ describe(TagNode.name, () => {
 
 			expect(tag.getTagKey()).toBe('tag1');
 			expect(tag.getTagDescription()).toBe('Tag 1');
-			expect(tag.isDisabled()).toBe(true);
+			expect(tag.getDisabled()).toBe(true);
 		});
 
 		it('should import a tag without optional fields', () => {
@@ -179,7 +179,7 @@ describe(TagNode.name, () => {
 
 			expect(tag.getTagKey()).toBe('tag1');
 			expect(tag.getTagDescription()).toBe('');
-			expect(tag.isDisabled()).toBe(false);
+			expect(tag.getDisabled()).toBe(false);
 		});
 	});
 });
