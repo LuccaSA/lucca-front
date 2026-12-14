@@ -42,6 +42,10 @@
 			@include insideDataTable;
 		}
 
+		.dataTableWrapper.mod-noOverflow .dataTable & {
+			@include insideTable('var(--components-dataTable-cell-padding-inline)');
+		}
+
 		&:has(.emptyState-illustration:not(:empty)) {
 			@include hasIllustration;
 

@@ -39,6 +39,7 @@ class EmptyStateSectionLayoutStory {
 })
 class EmptyStateSectionPageScrollStory {
 	protected readonly cdnUrl = CDN_URL;
+	readonly table = input.required<'indexTable' | 'dataTableNoOverflow'>();
 }
 
 @Component({
@@ -91,7 +92,12 @@ export const PageInContainer: StoryObj<EmptyStateSectionLayoutStory> = {
 
 export const IndexTableInScrollingMainLayout: StoryObj<EmptyStateSectionPageScrollStory> = {
 	decorators: [moduleMetadata({ imports: [EmptyStateSectionPageScrollStory] })],
-	render: () => ({ template: '<empty-state-section-page-scroll-stories />' }),
+	render: () => ({ template: '<empty-state-section-page-scroll-stories table="indexTable" />' }),
+};
+
+export const DataTableNoOverflowInScrollingMainLayout: StoryObj<EmptyStateSectionPageScrollStory> = {
+	decorators: [moduleMetadata({ imports: [EmptyStateSectionPageScrollStory] })],
+	render: () => ({ template: '<empty-state-section-page-scroll-stories table="dataTableNoOverflow" />' }),
 };
 
 export const IndexTableInScrollingPageLegacy: StoryObj<EmptyStateSectionPageScrollLegacyStory> = {
