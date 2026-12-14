@@ -73,7 +73,7 @@ Write the dialog in a `<template>`, with the same markup as the Angular template
 
 ## Directives
 
-`luTooltip`, `luDropdown`, `luPopover2` and `luUserPopover` apply to the native elements of the page carrying their attribute, as do the components with an attribute selector (`lu-dropdown-action`, `lu-callout-feedback-list`, `lu-callout-feedback-item`). Their inputs are attributes or properties with the Angular name (`luTooltipPosition="below"`), and their outputs are dispatched as `CustomEvent`s (`luDropdownOnOpen`, `luPopoverOpened`…). Changing an attribute updates the input. On a `lu-*` element, put the directive on an element inside.
+`luTooltip`, `luDropdown`, `luPopover2` and `luUserPopover` apply to the native elements of the page carrying their attribute, as do the components with an attribute selector (`lu-dropdown-action`, `lu-callout-feedback-list`, `lu-callout-feedback-item`, `luVerticalNavigationLink`). Their inputs are attributes or properties with the Angular name (`luTooltipPosition="below"`), and their outputs are dispatched as `CustomEvent`s (`luDropdownOnOpen`, `luPopoverOpened`…). Changing an attribute updates the input. On a `lu-*` element, put the directive on an element inside.
 
 Where Angular expects an `<ng-template>` (`[luDropdown]`, `[luPopover2]`), give the id of a `<template>` of the page, with the same markup:
 
@@ -100,6 +100,34 @@ Prototypes have no API: the card shows the data of the user given to the trigger
 </script>
 ```
 
+## Tabs and sortable list
+
+`lu-segmented-control-tabs` and `lu-sortable-list` find their panels and items with a content query, which does not see page elements: they render the `lu-segmented-control-tabs-panel` and `lu-sortable-list-item` elements of the page in their own template, with the inputs as kebab-case attributes. These are read once, when the element is added: the page can append panels or items later, not change them.
+
+```html
+<lu-segmented-control-tabs aria-label="Views" active="requests" id="tabs">
+  <lu-segmented-control-tabs-panel value="overview" label="Overview" icon="dashboard">…</lu-segmented-control-tabs-panel>
+  <lu-segmented-control-tabs-panel value="requests" label="Requests" numeric-badge="3">…</lu-segmented-control-tabs-panel>
+  <lu-segmented-control-tabs-panel value="history">
+    <span luSegmentedControlTabsPanelLabel>History <strong>2026</strong></span>
+    …
+  </lu-segmented-control-tabs-panel>
+</lu-segmented-control-tabs>
+
+<lu-sortable-list id="steps">
+  <lu-sortable-list-item label="Draft" helper-message="Written by the employee" drag></lu-sortable-list-item>
+  <lu-sortable-list-item label="Approval" drag unclearable></lu-sortable-list-item>
+</lu-sortable-list>
+<script>
+  tabs.addEventListener('activeChange', (event) => console.log(event.detail));
+  // The list applies the move or the removal itself, then tells the page
+  steps.addEventListener('luReorder', ({ detail }) => console.log(detail.item, detail.previousIndex, detail.index));
+  steps.addEventListener('delete', ({ detail }) => console.log(detail.item, detail.index));
+</script>
+```
+
+Items with `drag` are moved with the pointer, or with their handle menu and keyboard shortcuts (Alt + arrows), as with `luReorder` in Angular.
+
 ## Impersonation
 
 Prototypes have no API: `lu-impersonation` searches the `users` given by the page, and shows first the one whose id is `currentUserId`, which is read once. `selectedUser` defaults to that user, and changes are dispatched as `selectedUserChange`. A `department` tells homonyms apart.
@@ -125,7 +153,9 @@ Files: `lu-file-entry`, `lu-multi-file-upload`, `lu-single-file-upload`.
 
 Structure and content: `lu-empty-state-page`, `lu-empty-state-section`, `lu-grid`, `lu-grid-column`, `lu-read-more`, `lu-scroll-box`, `lu-skip-links`.
 
-Navigation: `lu-impersonation`.
+Navigation: `lu-impersonation`, `lu-segmented-control-tabs` (see [Tabs and sortable list](#tabs-and-sortable-list)), `lu-vertical-navigation`, `lu-vertical-navigation-group`, `lu-vertical-navigation-item` (with `luVerticalNavigationLink` links). The table of content has no behavior: use its HTML markup (`nav.tableOfContent`).
+
+Listings: `lu-sortable-list` (see [Tabs and sortable list](#tabs-and-sortable-list)).
 
 Overlays: `lu-callout-popover`, `lu-dialog`, `lu-dialog-header`, `lu-dialog-content`, `lu-dialog-footer` (in a dialog template), `lu-dropdown-menu`, `lu-dropdown-item`, `lu-dropdown-group`, `lu-dropdown-divider` (in a dropdown template), `lu-toasts` (added by `Prisme.toasts` if missing).
 

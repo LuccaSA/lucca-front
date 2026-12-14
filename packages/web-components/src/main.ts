@@ -32,6 +32,7 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 import { LuToastsComponent } from '@lucca-front/ng/toast';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
+import { VerticalNavigationGroupComponent, VerticalNavigationItemComponent, VerticalNavigationLinkComponent } from '@lucca-front/ng/vertical-navigation';
 import { activateAttributeHosts, AttributeHost } from './attribute-hosts';
 import { defineElement } from './define-element';
 import { ColorInputElementComponent, RichTextInputElementComponent } from './ng-model-wrappers';
@@ -42,6 +43,7 @@ import { provideHostWritesTracking } from './host-writes';
 import { pageTemplateRef } from './page-template';
 import { userPopoverInterceptor, userPopoverUser } from './user-popover';
 import { impersonationInterceptor, ImpersonationElementComponent } from './impersonation';
+import { SegmentedControlTabsElementComponent, SortableListElementComponent, VerticalNavigationElementComponent } from './navigation';
 
 /**
  * Components rendered by Angular at runtime, keyed by the name used in `window.Prisme`.
@@ -91,6 +93,12 @@ const ELEMENTS: Record<string, { tagName: string; component: Type<unknown> }> = 
 	DropdownMenu: { tagName: 'lu-dropdown-menu', component: DropdownMenuComponent },
 	// Navigation: users and current user given by the page, see `impersonation.ts`
 	Impersonation: { tagName: 'lu-impersonation', component: ImpersonationElementComponent },
+	// Rendering their page children in their own template, see `navigation.ts`
+	SegmentedControlTabs: { tagName: 'lu-segmented-control-tabs', component: SegmentedControlTabsElementComponent },
+	SortableList: { tagName: 'lu-sortable-list', component: SortableListElementComponent },
+	VerticalNavigation: { tagName: 'lu-vertical-navigation', component: VerticalNavigationElementComponent },
+	VerticalNavigationGroup: { tagName: 'lu-vertical-navigation-group', component: VerticalNavigationGroupComponent },
+	VerticalNavigationItem: { tagName: 'lu-vertical-navigation-item', component: VerticalNavigationItemComponent },
 };
 
 // The id of a `<template>` of the page, given where Angular expects an `<ng-template>`
@@ -130,6 +138,7 @@ const ATTRIBUTE_HOSTS: AttributeHost[] = [
 		],
 		outputs: ['luPopoverOpened', 'luPopoverClosed'],
 	},
+	{ attribute: 'luVerticalNavigationLink', type: VerticalNavigationLinkComponent, inputs: ['icon', 'disabled'] },
 	{ attribute: 'lu-callout-feedback-list', type: CalloutFeedbackListComponent, inputs: ['palette', 'size'] },
 	{ attribute: 'lu-callout-feedback-item', type: CalloutFeedbackItemComponent },
 	{
