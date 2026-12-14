@@ -66,26 +66,21 @@ class PageTemplateRefComponent {
 	readonly content = viewChild.required<TemplateRef<unknown>>('content');
 }
 
-const templateRefs = new WeakMap<HTMLTemplateElement, TemplateRef<unknown>>();
-
 /**
  * The `TemplateRef` rendering a `<template>` of the page, given as an element or its id: what an Angular template gives
- * to `[luDropdown]` or `[luPopover2]`.
+ * to `[luDropdown]` or `[luPopover2]`. Its holder is destroyed through `onDestroy`, along with the directive using it.
  */
-export function pageTemplateRef(template: unknown, injector: EnvironmentInjector): TemplateRef<unknown> | undefined {
+export function pageTemplateRef(template: unknown, injector: EnvironmentInjector, onDestroy: (teardown: () => void) => void): TemplateRef<unknown> | undefined {
 	const element = typeof template === 'string' ? document.getElementById(template.replace(/^#/, '')) : template;
 	if (!(element instanceof HTMLTemplateElement)) {
 		console.warn(`No <template> matches ${String(template)}`);
 		return undefined;
 	}
-	let templateRef = templateRefs.get(element);
-	if (!templateRef) {
-		const componentRef = createComponent(PageTemplateRefComponent, { environmentInjector: injector });
-		componentRef.setInput('template', element);
-		injector.get(ApplicationRef).attachView(componentRef.hostView);
-		componentRef.changeDetectorRef.detectChanges();
-		templateRef = componentRef.instance.content();
-		templateRefs.set(element, templateRef);
-	}
-	return templateRef;
+	const componentRef = createComponent(PageTemplateRefComponent, { environmentInjector: injector });
+	componentRef.setInput('template', element);
+	injector.get(ApplicationRef).attachView(componentRef.hostView);
+	componentRef.changeDetectorRef.detectChanges();
+	// Also detaches it from the application
+	onDestroy(() => componentRef.destroy());
+	return componentRef.instance.content();
 }

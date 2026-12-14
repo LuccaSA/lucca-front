@@ -14,13 +14,17 @@ import {
 	Type,
 	WritableSignal,
 } from '@angular/core';
+import { isRenderedByAngular } from './define-element';
 import { closestComponent, ELEMENT_COMPONENT, ElementComponentHost } from './element-component';
 
 export interface AttributeHostInput {
 	/** Input name, as in an Angular template */
 	name: string;
-	/** Turns the attribute value, or the property set by the page, into the input value */
-	transform?: (value: unknown, injector: EnvironmentInjector) => unknown;
+	/**
+	 * Turns the attribute value, or the property set by the page, into the input value. What it creates for the value is
+	 * released through `onDestroy`, once the page gives another value or the directive is destroyed.
+	 */
+	transform?: (value: unknown, injector: EnvironmentInjector, onDestroy: (teardown: () => void) => void) => unknown;
 }
 
 /**
@@ -55,8 +59,8 @@ class DirectiveHostComponent {}
 interface ActivatedElement {
 	// Attributes of the attribute hosts applied, to recreate the component when the page adds or removes one
 	key: string;
-	// Inputs bound from an attribute, updated when the page changes it
-	attributeInputs: Map<string, { input: AttributeHostInput; value: WritableSignal<unknown> }>;
+	// Inputs given by the page, updated when it changes their attribute
+	boundInputs: Map<string, BoundInput>;
 	// Inputs of the attribute hosts applied, bound or not
 	inputNames: Set<string>;
 	destroy(): void;
@@ -70,17 +74,30 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 	const appRef = injector.get(ApplicationRef);
 	const activated = new Map<HTMLElement, ActivatedElement>();
 	const rejected = new WeakSet<HTMLElement>();
+	// Elements this function created a component on, which Angular marks as its own
+	const hostedElements = new WeakSet<HTMLElement>();
 	const selector = hosts.map(({ attribute }) => `[${attribute}]`).join(',');
 	// Attribute names are lowercase in an HTML document
 	const hostAttributes = new Set(hosts.map(({ attribute }) => attribute.toLowerCase()));
 
+	const appliedHosts = (element: HTMLElement) => hosts.filter((host) => element.hasAttribute(host.attribute) && hasRequiredInput(element, host, injector));
+	const keyOf = (applied: readonly AttributeHost[]) => applied.map(({ attribute }) => attribute).join(' ');
+
 	const activate = (element: HTMLElement, force = false) => {
-		const applied = hosts.filter((host) => element.hasAttribute(host.attribute) && hasRequiredInput(element, host, injector));
-		const key = applied.map(({ attribute }) => attribute).join(' ');
-		if (!force && activated.get(element)?.key === key) {
+		// The template of a component already applies its directives (the tooltips of `lu-file-entry`)
+		if (isRenderedByAngular(element) && !hostedElements.has(element)) {
 			return;
 		}
-		deactivate(element);
+		let applied = appliedHosts(element);
+		if (!force && activated.get(element)?.key === keyOf(applied)) {
+			return;
+		}
+		if (activated.has(element)) {
+			deactivate(element);
+			// Read again once the inputs are released: a removed attribute no longer gives a value
+			applied = appliedHosts(element);
+		}
+		const key = keyOf(applied);
 		if (!applied.length) {
 			return;
 		}
@@ -94,15 +111,16 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 			return;
 		}
 
-		const attributeInputs: ActivatedElement['attributeInputs'] = new Map();
+		const boundInputs: ActivatedElement['boundInputs'] = new Map();
 		const bindingsOf = ({ inputs = [], outputs = [] }: AttributeHost): Binding[] => [
 			...inputs.flatMap((input) => {
 				const hostInput = typeof input === 'string' ? { name: input } : input;
 				const binding = bindInput(element, hostInput, injector);
-				if (binding?.fromAttribute) {
-					attributeInputs.set(hostInput.name.toLowerCase(), { input: hostInput, value: binding.value });
+				if (!binding) {
+					return [];
 				}
-				return binding ? [inputBinding(hostInput.name, binding.value)] : [];
+				boundInputs.set(hostInput.name.toLowerCase(), binding);
+				return [inputBinding(hostInput.name, binding.value)];
 			}),
 			...outputs.map((name) => outputBinding(name, (detail: unknown) => element.dispatchEvent(new CustomEvent(name, { detail })))),
 		];
@@ -129,6 +147,7 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 			directives,
 		});
 		element.classList.add(...pageClasses);
+		hostedElements.add(element);
 		appRef.attachView(componentRef.hostView);
 		// Elements inside inject from it, as in a template
 		const elementComponent = { injector: componentRef.injector, instance: componentRef.instance };
@@ -136,15 +155,18 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 
 		activated.set(element, {
 			key,
-			attributeInputs,
+			boundInputs,
 			inputNames: new Set(applied.flatMap(({ inputs = [] }) => inputs.map((input) => (typeof input === 'string' ? input : input.name).toLowerCase()))),
 			destroy: () => {
 				// Angular removes the host element along with its component: put it back where the page has it
 				const { parentNode, nextSibling } = element;
+				// Without a component, the children are the page's, as it may have changed them since
+				const children = component ? content : [...element.childNodes];
 				delete (element as Partial<ElementComponentHost>)[ELEMENT_COMPONENT];
 				componentRef.destroy();
+				boundInputs.forEach((binding) => binding.release());
 				// Ready to be activated again
-				element.replaceChildren(...content);
+				element.replaceChildren(...children);
 				element.className = pageClasses.join(' ');
 				if (parentNode && element.parentNode !== parentNode) {
 					parentNode.insertBefore(element, nextSibling?.parentNode === parentNode ? nextSibling : null);
@@ -177,10 +199,10 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 
 	const onAttributeChange = (element: HTMLElement, name: string) => {
 		const entry = activated.get(element);
-		const attributeInput = entry?.attributeInputs.get(name);
+		const binding = entry?.boundInputs.get(name);
 		const value = element.getAttribute(name);
-		if (attributeInput && value !== null) {
-			attributeInput.value.set(transformValue(attributeInput.input, value, injector));
+		if (binding && value !== null) {
+			binding.setAttribute(value);
 		} else if (hostAttributes.has(name) || entry?.inputNames.has(name)) {
 			// An attribute host or an input added or removed: bindings are set once, the component is created again
 			activate(element, true);
@@ -232,37 +254,76 @@ function hasRequiredInput(element: HTMLElement, { requiredInput, inputs = [] }: 
 	}
 	const input = inputs.map((item) => (typeof item === 'string' ? { name: item } : item)).find(({ name }) => name === requiredInput) ?? { name: requiredInput };
 	const value = Object.hasOwn(element, requiredInput) ? (element as unknown as Record<string, unknown>)[requiredInput] : element.getAttribute(requiredInput);
-	return transformValue(input, value, injector) != null;
+	const teardowns: (() => void)[] = [];
+	const given = transformValue(input, value, injector, (teardown) => teardowns.push(teardown)) != null;
+	teardowns.forEach((teardown) => teardown());
+	return given;
 }
 
-function transformValue(input: AttributeHostInput, value: unknown, injector: EnvironmentInjector): unknown {
-	return input.transform ? input.transform(value, injector) : value;
+function transformValue(input: AttributeHostInput, value: unknown, injector: EnvironmentInjector, onDestroy: (teardown: () => void) => void): unknown {
+	return input.transform ? input.transform(value, injector, onDestroy) : value;
+}
+
+interface BoundInput {
+	value: WritableSignal<unknown>;
+	/** Sets the input to the new value of its attribute */
+	setAttribute(value: string): void;
+	/** Removes the property added to the element, leaving the value the page set as a plain property */
+	release(): void;
 }
 
 /**
  * The value of an input given by the page, as a property of the element or else as an attribute, kept in a signal.
  * The property stays settable by the page afterwards, unless it is a native one (`disabled`), set through the attribute.
+ * The last value given wins, from the property or the attribute.
  */
-function bindInput(element: HTMLElement, input: AttributeHostInput, injector: EnvironmentInjector): { value: WritableSignal<unknown>; fromAttribute: boolean } | null {
+function bindInput(element: HTMLElement, input: AttributeHostInput, injector: EnvironmentInjector): BoundInput | null {
 	const properties = element as unknown as Record<string, unknown>;
 	const isOwnProperty = Object.hasOwn(element, input.name);
 	if (!isOwnProperty && !element.hasAttribute(input.name)) {
 		// Not given: the input keeps its default value
 		return null;
 	}
-	// The value given by the page, read again if the element is activated again
 	let pageValue = isOwnProperty ? properties[input.name] : element.getAttribute(input.name);
-	const value = signal(transformValue(input, pageValue, injector));
-	if (isOwnProperty || !(input.name in element)) {
+	// Whether the page last set the property: it is kept when the element is activated again, unlike an attribute removed
+	let fromProperty = isOwnProperty;
+	let teardowns: (() => void)[] = [];
+	const transform = (newValue: unknown) => {
+		const previousTeardowns = teardowns;
+		teardowns = [];
+		const transformed = transformValue(input, newValue, injector, (teardown) => teardowns.push(teardown));
+		return { transformed, release: () => previousTeardowns.forEach((teardown) => teardown()) };
+	};
+	const value = signal(transform(pageValue).transformed);
+	const update = (newValue: unknown, property: boolean) => {
+		pageValue = newValue;
+		fromProperty = property;
+		const { transformed, release } = transform(newValue);
+		value.set(transformed);
+		release();
+	};
+
+	const hasAccessor = isOwnProperty || !(input.name in element);
+	if (hasAccessor) {
 		delete properties[input.name];
 		Object.defineProperty(element, input.name, {
 			get: () => pageValue,
-			set: (newValue: unknown) => {
-				pageValue = newValue;
-				value.set(transformValue(input, newValue, injector));
-			},
+			set: (newValue: unknown) => update(newValue, true),
 			configurable: true,
 		});
 	}
-	return { value, fromAttribute: !isOwnProperty };
+	return {
+		value,
+		setAttribute: (newValue) => update(newValue, false),
+		release: () => {
+			teardowns.forEach((teardown) => teardown());
+			teardowns = [];
+			if (hasAccessor) {
+				delete properties[input.name];
+				if (fromProperty) {
+					properties[input.name] = pageValue;
+				}
+			}
+		},
+	};
 }

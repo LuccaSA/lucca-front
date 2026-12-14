@@ -22,6 +22,13 @@ interface Subscribable {
 // Set by Angular on the elements it renders
 const NG_CONTEXT = '__ngContext__';
 
+/**
+ * Whether Angular rendered `node`, in the template of a component.
+ */
+export function isRenderedByAngular(node: Node): boolean {
+	return Object.hasOwn(node, NG_CONTEXT);
+}
+
 type ElementProperties = Record<string, unknown>;
 
 const CONNECT_DETACHED = Symbol('connectDetached');
