@@ -10,7 +10,14 @@ import { closestComponent, ELEMENT_COMPONENT, ELEMENT_PAGE_CONTENT, ElementCompo
 // Fields of Angular Elements' `NgElementImpl` and `ComponentNgElementStrategy` used below
 interface NgElementInternals {
 	injector: EnvironmentInjector | undefined;
-	ngElementStrategy: { componentRef: ComponentRef<unknown> | null; scheduledDestroyFn: (() => void) | null; events: Observable<unknown> };
+	ngElementStrategy: {
+		componentRef: ComponentRef<unknown> | null;
+		scheduledDestroyFn: (() => void) | null;
+		events: Observable<unknown>;
+		initialInputValues: Map<string, unknown>;
+		getInputValue(property: string): unknown;
+		setInputValue(property: string, value: unknown, ...rest: unknown[]): void;
+	};
 	ngElementEventsSubscription: { unsubscribe(): void } | null;
 	connectedCallback(): void;
 	disconnectedCallback(): void;
@@ -182,6 +189,24 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 		// Components already destroying their logical children with them
 		readonly #destroyHooks = new WeakSet<object>();
 
+		// Inputs the page set, as attributes or properties: Angular Elements drops them with the component
+		readonly #inputValues = new Map<string, unknown>();
+		#recordingInputs = false;
+
+		#recordInputs(strategy: NgElementInternals['ngElementStrategy']): void {
+			if (this.#recordingInputs) {
+				return;
+			}
+			this.#recordingInputs = true;
+			strategy.initialInputValues.forEach((value, property) => this.#inputValues.set(property, value));
+			const { getInputValue, setInputValue } = strategy;
+			strategy.setInputValue = (property, value, ...rest) => {
+				this.#inputValues.set(property, value);
+				setInputValue.call(strategy, property, value, ...rest);
+			};
+			strategy.getInputValue = (property) => (strategy.componentRef === null && !strategy.initialInputValues.has(property) ? this.#inputValues.get(property) : getInputValue.call(strategy, property));
+		}
+
 		#connect(): void {
 			const internals = this as unknown as NgElementInternals;
 			// Angular replaces the `class` attribute with the component's host class: keep the page's (`pr-u-*` utilities…)
@@ -189,10 +214,13 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			this.#pageContent ??= [...this.childNodes];
 			// An element added again once its component is destroyed: Angular Elements keeps the destroy it ran as scheduled,
 			// so it would only cancel it rather than create a component, and subscribes to the destroyed component's outputs,
-			// which throws (NG0953). Only the listened outputs are subscribed, below.
+			// which throws (NG0953). Only the listened outputs are subscribed, below. It also drops the inputs the page set:
+			// the new component gets them again.
 			const strategy = internals.ngElementStrategy;
+			this.#recordInputs(strategy);
 			if (strategy.componentRef === null) {
 				strategy.scheduledDestroyFn = null;
+				this.#inputValues.forEach((value, property) => strategy.initialInputValues.has(property) || strategy.initialInputValues.set(property, value));
 			}
 			strategy.events = NEVER;
 			(NgElementClass.prototype as unknown as NgElementInternals).connectedCallback.call(this);
