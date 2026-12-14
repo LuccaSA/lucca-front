@@ -16,6 +16,7 @@ import { LinkDialogComponent } from './link-dialog';
 import { FORMAT_LINK, registerLink, registerLinkSelectionChange } from './link.command';
 import { $createPopoverLinkNode, PopoverLinkNode } from './popover-link-node';
 import { $createPopoverAutoLinkNode, $isPopoverAutoLinkNode, PopoverAutoLinkNode } from './popover-autolink-node';
+import { registerLinkViewsCleanup } from './link-views';
 
 const URL_REGEX = /https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_+.~#?!&/=;,[\]]*)/;
 const EMAIL_REGEX = /(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))/;
@@ -59,6 +60,8 @@ export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 		this.isEditable.set(editor.isEditable());
 		this.#registeredCommands = mergeRegister(
 			registerLink(editor),
+			registerLinkViewsCleanup(editor, PopoverLinkNode),
+			registerLinkViewsCleanup(editor, PopoverAutoLinkNode),
 			registerLinkSelectionChange(editor, (isLink) => this.active.set(isLink)),
 			registerAutoLink(editor, {
 				matchers: [createLinkMatcherWithRegExp(URL_REGEX, (text) => (text.startsWith('http') ? text : `https://${text}`)), createLinkMatcherWithRegExp(EMAIL_REGEX, (text) => `mailto:${text}`)],
