@@ -86,7 +86,7 @@ const meta = {
 		},
 		filterViewSelector: {
 			name: '↳ filterViewSelector',
-			description: '[Story] Bascule la sélection de vue en dropdown (grand nombre de vues).',
+			description: '[Story] Bascule la sélection de vue en dropdown (grand nombre de vues). Pour des vues non modifiables, utilisez l’input `isViewEditable`.',
 			control: {
 				type: 'boolean',
 			},
