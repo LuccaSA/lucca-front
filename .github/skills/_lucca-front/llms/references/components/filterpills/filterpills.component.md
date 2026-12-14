@@ -32,7 +32,7 @@ import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 </lu-filter-pill>
 <lu-filter-pill label="Légume (multi)" name="legume">
 	<lu-multi-select
-		[ngModel]="[]"
+		[(ngModel)]="multiSelect"
 		[options]="legumes | filterLegumes: clue"
 		[totalCount]="legumes.length"
 		(clueChange)="clue = $event"
@@ -40,7 +40,7 @@ import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 	/>
 </lu-filter-pill>
 <lu-filter-pill label="Legume (simple)" name="department">
-	<lu-simple-select [ngModel]="null" [options]="legumes | filterLegumes: clue" />
+	<lu-simple-select [(ngModel)]="simpleSelect" [options]="legumes | filterLegumes: clue" />
 </lu-filter-pill>
 <lu-filter-pill label="Départements" name="departments">
 	<lu-multi-select [ngModel]="[]" [filterPillLabelPluralFn]="departmentsPluralFn" departments />
@@ -57,7 +57,7 @@ import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 	/>
 </lu-filter-pill>
 <lu-filter-pill label="Date de début">
-	<lu-date-input [ngModel]="null" />
+	<lu-date-input [(ngModel)]="date" />
 </lu-filter-pill>
 <lu-filter-pill label="Période">
 	<lu-date-range-input [(ngModel)]="dateRange" />

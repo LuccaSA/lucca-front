@@ -18,7 +18,6 @@ import {
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { CheckboxInputComponent, TextInputComponent } from '@lucca-front/ng/forms';
 import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
-import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 import { SegmentedControlComponent, SegmentedControlFilterComponent } from '@lucca-front/ng/segmented-control';
 import { SegmentedControlTabsComponent, SegmentedControlTabsPanelComponent } from '@lucca-front/ng/segmented-control-tabs';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
@@ -45,7 +44,6 @@ const meta = {
 				FilterPillAddonBeforeDirective,
 				FormFieldComponent,
 				TextInputComponent,
-				NumericBadgeComponent,
 				LuCoreSelectApiV4Directive,
 				LuCoreSelectDepartmentsDirective,
 				LuMultiSelectInputComponent,
@@ -258,10 +256,8 @@ const meta = {
 			(deleteView)="deleteView($event)"
 		/>`
 				: `<lu-segmented-control *luFilterPillAddonBefore [(ngModel)]="example">
-		<ng-template #label0>Tous <lu-numeric-badge [value]="12" /></ng-template>
-		<ng-template #label2>Approuvés <lu-numeric-badge [value]="3" /></ng-template>
-		<lu-segmented-control-filter [label]="label0" value="0" />
-		<lu-segmented-control-filter [label]="label2" value="2" />
+		<lu-segmented-control-filter label="Tous" [numericBadge]="12" value="0" />
+		<lu-segmented-control-filter label="Approuvés" [numericBadge]="3" value="2" />
 		${saveViewTab}
 	</lu-segmented-control>`
 			: '';

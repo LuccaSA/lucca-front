@@ -60,7 +60,7 @@ import { LuUserPopoverComponent, LuUserPopoverDirective } from '@lucca-front/ng/
 | `luPopoverCloseDelay` | `luPopoverCloseDelay` | `number` | `100` | — | `luNumberAttribute` | Délai de fermeture de la popover (en ms). |
 | `luUserPopover` | `luUserPopover` | `ILuUser` | — | ✅ | — | Utilisateur dont la fiche est affichée au survol ou au focus. |
 | `luUserPopoverDisabled` | `luUserPopoverDisabled` | `boolean` | `false` | — | — | Désactive l’ouverture de la popover. |
-| `luUserPopoverCustomContent` | `luUserPopoverCustomContent` | `TemplateRef<LuUserPopoverCustomContentContext> \| null` | `null` | — | — | — |
+| `luUserPopoverCustomContent` | `luUserPopoverCustomContent` | `TemplateRef<LuUserPopoverCustomContentContext> \| null` | `null` | — | — | Ajoute un contenu personnalisé en bas de la popover. Le collaborateur est disponible avec `let-user`. |
 
 #### Outputs
 

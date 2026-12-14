@@ -53,15 +53,7 @@ import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
 ```
 
 ```html
-<button
-	type="button"
-	class="userPopover_trigger"
-	[luUserPopover]="luUserPopover"
-	[luUserPopoverDisabled]="luUserPopoverDisabled"
-	[luPopoverOpenDelay]="luPopoverOpenDelay"
-	[luPopoverCloseDelay]="luPopoverCloseDelay"
-	translate="no"
->
+<button type="button" class="userPopover_trigger" [luUserPopover]="luUserPopover" translate="no">
 	{{ luUserPopover | luUserDisplay: "lf" }}
 </button>
 ```
