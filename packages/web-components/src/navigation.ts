@@ -1,5 +1,5 @@
 import { CdkDrag, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, linkedSignal, model, output, signal, WritableSignal } from '@angular/core';
+import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, Injector, input, model, output, signal, WritableSignal } from '@angular/core';
 import { LuccaIcon } from '@lucca-front/icons';
 import { luBooleanAttribute, luNullableNumberAttribute } from '@lucca-front/ng/core';
 import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucca-front/ng/reorder';
@@ -216,8 +216,36 @@ export class SortableListElementComponent {
 
 	protected remove(index: number): void {
 		const item = this.#itemElements()[index];
+		// Cleared with the keyboard: the focused control goes with its row
+		const hadFocus = this.#rows()[index]?.contains(document.activeElement) ?? false;
 		this.#itemElements.update((elements) => elements.filter((element) => element !== item));
 		this.delete.emit({ item, index });
+		if (hadFocus) {
+			afterNextRender(() => this.#focusNear(index), { injector: this.#injector });
+		}
+	}
+
+	readonly #host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+	readonly #injector = inject(Injector);
+
+	#rows(): HTMLElement[] {
+		return [...this.#host.querySelectorAll<HTMLElement>('lu-sortable-list-item')];
+	}
+
+	/**
+	 * Focuses the clear button of the row now at `index`, or else of the last row, or else the list: the handle of a lone
+	 * item gets disabled.
+	 */
+	#focusNear(index: number): void {
+		const rows = this.#rows();
+		const clear = rows[Math.min(index, rows.length - 1)]?.querySelector<HTMLElement>('.sortableList-clear');
+		if (clear) {
+			clear.focus();
+		} else {
+			const list = this.#host.querySelector<HTMLElement>('.sortableList');
+			list?.setAttribute('tabindex', '-1');
+			list?.focus();
+		}
 	}
 }
 
@@ -273,7 +301,7 @@ const LINK_ICON = '[luVerticalNavigationLink] > .verticalNavigation-list-item-li
 	selector: 'lu-web-components-vertical-navigation-group',
 	imports: [VerticalNavigationGroupComponent],
 	template: `
-		<lu-vertical-navigation-group [label]="label()" [icon]="icon()" [disabled]="disabled()" [expanded]="isExpanded()" (expandedChange)="toggle($event)">
+		<lu-vertical-navigation-group [label]="label()" [icon]="icon()" [disabled]="disabled()" [expanded]="isExpanded()" (expandedChange)="expanded.set($event)">
 			<ng-content />
 		</lu-vertical-navigation-group>
 	`,
@@ -297,19 +325,11 @@ export class VerticalNavigationGroupElementComponent {
 	readonly disabled = input(false, { transform: luBooleanAttribute });
 
 	/**
-	 * Whether the group is expanded, as it is by default
+	 * Whether the group is expanded, as it is by default. Set by the page, as an attribute or a property, and by the
+	 * group's button, which emits `expandedChange`.
 	 */
-	readonly expanded = input(true, { transform: booleanAttribute });
+	readonly expanded = model<boolean | 'true' | 'false' | ''>(true);
 
-	/**
-	 * Emits when the group is expanded or collapsed
-	 */
-	readonly expandedChange = output<boolean>();
-
-	protected readonly isExpanded = linkedSignal(() => this.expanded());
-
-	protected toggle(expanded: boolean): void {
-		this.isExpanded.set(expanded);
-		this.expandedChange.emit(expanded);
-	}
+	// A model has no transform: the attribute is a string
+	protected readonly isExpanded = computed(() => booleanAttribute(this.expanded()));
 }
