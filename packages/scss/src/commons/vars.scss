@@ -121,7 +121,7 @@
 	}
 
 	@supports not (anchor-name: --pr-a) {
-		&:has(.footer.mod-sticky:not(.dialog-inside-footer), .mainLayout-content-inside-footer.mod-sticky) {
+		&:has(:is(.footer, .mainLayout-content-inside-footer).mod-sticky:not(.dialog *, .lu-modal-panel *)) {
 			--pr-appLayout-main-insetBlockEnd: 4.5rem;
 		}
 	}
