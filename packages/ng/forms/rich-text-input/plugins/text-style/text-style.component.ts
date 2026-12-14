@@ -3,7 +3,7 @@ import { LuccaIcon } from '@lucca-front/icons';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
-import { FORMAT_TEXT_COMMAND, LexicalEditor, SELECTION_CHANGE_COMMAND, TextFormatType } from 'lexical';
+import { FORMAT_TEXT_COMMAND, LexicalEditor, TextFormatType } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
 import { registerFormatSelectionChange } from './text-style.command';
 
@@ -48,8 +48,6 @@ export class TextStyleComponent implements OnDestroy, RichTextPluginComponent {
 
 	dispatchCommand() {
 		this.#editor?.dispatchCommand(FORMAT_TEXT_COMMAND, this.format());
-		// force update selection
-		this.#editor?.dispatchCommand(SELECTION_CHANGE_COMMAND, undefined);
 	}
 
 	setDisabledState(isDisabled: boolean) {

@@ -2,7 +2,8 @@ import { $createListItemNode, $createListNode, ListItemNode, ListNode } from '@l
 import { registerRichText } from '@lexical/rich-text';
 import { mergeRegister } from '@lexical/utils';
 import { $createParagraphNode, $createTextNode, $getRoot, createEditor, KEY_ENTER_COMMAND, LexicalEditor } from 'lexical';
-import { registerListsGlobal } from './list-format.command';
+import { INITIAL_UPDATE_TAG } from '../../utils';
+import { FORMAT_LIST, registerListsGlobal, registerListsSelectionChange } from './list-format.command';
 
 describe('registerListsGlobal', () => {
 	// Do not mock LexicalEditor: the command handlers are the behaviour under test
@@ -75,6 +76,78 @@ describe('registerListsGlobal', () => {
 			// Assert
 			expect(root.querySelectorAll('p')).toHaveLength(1);
 			expect(root.querySelector('p br')).not.toBeNull();
+		});
+	});
+
+	describe('toolbar state', () => {
+		let isBulletList: boolean | undefined;
+		let unregisterState: () => void;
+
+		beforeEach(() => {
+			isBulletList = undefined;
+			unregisterState = registerListsSelectionChange(editor, 'bullet', (isList) => (isBulletList = isList));
+		});
+
+		afterEach(() => unregisterState());
+
+		function formatBulletList(): void {
+			editor.update(() => editor.dispatchCommand(FORMAT_LIST, 'bullet'), { discrete: true });
+		}
+
+		it('should press the button when a list is applied to a selection, which Lexical does not notify as a selection change', () => {
+			// Arrange
+			editor.update(
+				() => {
+					const text = $createTextNode('Carrots');
+					$getRoot().clear().append($createParagraphNode().append(text));
+					text.select(0, text.getTextContentSize());
+				},
+				{ discrete: true },
+			);
+			expect(isBulletList).toBe(false);
+
+			// Act
+			formatBulletList();
+
+			// Assert
+			expect(root.querySelector('ul')).not.toBeNull();
+			expect(isBulletList).toBe(true);
+		});
+
+		it('should release the button when the list is removed', () => {
+			// Arrange
+			editor.update(
+				() => {
+					const item = $createListItemNode().append($createTextNode('Carrots'));
+					$getRoot().clear().append($createListNode('bullet').append(item));
+					item.selectEnd();
+				},
+				{ discrete: true },
+			);
+			expect(isBulletList).toBe(true);
+
+			// Act
+			formatBulletList();
+
+			// Assert
+			expect(root.querySelector('ul')).toBeNull();
+			expect(isBulletList).toBe(false);
+		});
+
+		it('should not follow the selection when the field value is written', () => {
+			// Act
+			editor.update(
+				() => {
+					const item = $createListItemNode().append($createTextNode('Carrots'));
+					$getRoot().clear().append($createListNode('bullet').append(item));
+					item.selectEnd();
+				},
+				{ discrete: true, tag: INITIAL_UPDATE_TAG },
+			);
+
+			// Assert
+			expect(root.querySelector('ul')).not.toBeNull();
+			expect(isBulletList).toBeUndefined();
 		});
 	});
 });
