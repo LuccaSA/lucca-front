@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, ViewContainerRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -6,7 +6,8 @@ import { provideRouter } from '@angular/router';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { HtmlFormatterDirective } from '@lucca-front/ng/forms/rich-text-input/formatters/html';
 import { MarkdownFormatterDirective } from '@lucca-front/ng/forms/rich-text-input/formatters/markdown';
-import { $getRoot, LexicalEditor } from 'lexical';
+import { $isLinkNode, LinkNode } from '@lexical/link';
+import { $createTextNode, $getRoot, LexicalEditor } from 'lexical';
 import { vi } from 'vitest';
 import { RichTextInputComponent } from '../../rich-text-input.component';
 import { RichTextInputToolbarComponent } from '../toolbar';
@@ -101,7 +102,7 @@ describe(LinkComponent.name, () => {
 		expect(element.querySelector('lu-rich-text-plugin-link button')?.getAttribute('aria-pressed')).toBe('false');
 	});
 
-	it('should release the link button when the link is deleted from its popover', () => {
+	it('should release the link button when the link is deleted from its popover', async () => {
 		// Arrange
 		const element = fixture.nativeElement as HTMLElement;
 		const editor = element.querySelector<HTMLElement & { __lexicalEditor: LexicalEditor }>('[contenteditable]')!.__lexicalEditor;
@@ -112,10 +113,69 @@ describe(LinkComponent.name, () => {
 
 		// Act
 		fixture.debugElement.query(By.directive(LinkComponent)).componentInstance.deleteLink();
+		await vi.waitFor(() => expect(getLink()).toBeNull());
 		fixture.detectChanges();
 
 		// Assert
-		expect(getLink()).toBeNull();
 		expect(linkButton.getAttribute('aria-pressed')).toBe('false');
 	});
+
+	describe('link views', () => {
+		function getEditor(): LexicalEditor {
+			return (fixture.nativeElement as HTMLElement).querySelector<HTMLElement & { __lexicalEditor: LexicalEditor }>('[contenteditable]')!.__lexicalEditor;
+		}
+
+		function getLinkViewCount(): number {
+			return fixture.debugElement.query(By.directive(LinkComponent)).injector.get(ViewContainerRef).length;
+		}
+
+		it('should destroy the view of a link cleared from the editor', () => {
+			// Act
+			getEditor().update(() => $getRoot().clear(), { discrete: true });
+
+			// Assert
+			expect(getLink()).toBeNull();
+			expect(getLinkViewCount()).toBe(0);
+		});
+
+		it('should destroy the view of a link removed after being cloned', () => {
+			// Arrange
+			const editor = getEditor();
+			editor.update(() => $getLinkNode().append($createTextNode(' and bulbs')), { discrete: true });
+
+			// Act
+			editor.update(() => $getLinkNode().remove(), { discrete: true });
+
+			// Assert
+			expect(getLink()).toBeNull();
+			expect(getLinkViewCount()).toBe(0);
+		});
+
+		it('should render the new URL when the URL of a link changes', () => {
+			// Act
+			getEditor().update(() => $getLinkNode().setURL('https://example.org/bulbs'), { discrete: true });
+
+			// Assert
+			const link = (fixture.nativeElement as HTMLElement).querySelector('[contenteditable] a');
+			expect(link?.getAttribute('href')).toBe('https://example.org/bulbs');
+			expect(link?.textContent).toContain('seeds');
+			expect(getLinkViewCount()).toBe(1);
+		});
+
+		it('should keep a single view per link while the link is edited', () => {
+			// Act
+			getEditor().update(() => $getLinkNode().append($createTextNode(' and bulbs')), { discrete: true });
+
+			// Assert
+			expect(getLink()?.textContent).toContain('seeds and bulbs');
+			expect(getLinkViewCount()).toBe(1);
+		});
+	});
 });
+
+function $getLinkNode(): LinkNode {
+	return $getRoot()
+		.getAllTextNodes()
+		.map((node) => node.getParent())
+		.find($isLinkNode)!;
+}

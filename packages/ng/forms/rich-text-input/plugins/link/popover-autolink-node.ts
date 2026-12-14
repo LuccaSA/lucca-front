@@ -1,12 +1,12 @@
-import { EmbeddedViewRef, TemplateRef, ViewContainerRef } from '@angular/core';
+import { TemplateRef, ViewContainerRef } from '@angular/core';
 import { AutoLinkNode, LinkAttributes, LinkNode } from '@lexical/link';
-import { DOMExportOutput, EditorConfig, ElementDOMSlot, LexicalEditor, type NodeKey } from 'lexical';
+import { $getEditor, DOMExportOutput, EditorConfig, ElementDOMSlot, LexicalEditor, type NodeKey } from 'lexical';
 import { LinkTemplateContext } from './link-template-context';
+import { trackLinkView } from './link-views';
 
 export class PopoverAutoLinkNode extends AutoLinkNode {
 	#viewContainerRef?: ViewContainerRef;
 	#templateRef?: TemplateRef<LinkTemplateContext>;
-	#view?: EmbeddedViewRef<LinkTemplateContext>;
 
 	setViewContainerRef(vcr: ViewContainerRef): this {
 		const self = this.getWritable();
@@ -44,16 +44,11 @@ export class PopoverAutoLinkNode extends AutoLinkNode {
 				key: this.__key,
 				isAutoLink: true,
 			};
-			// if view already exists, destroy it. Can't reuse it since Lexical injects HTML content inside afterward (link text).
-			if (this.#view) {
-				this.#view.destroy();
-			}
-			// Create the view
-			this.#view = this.#viewContainerRef.createEmbeddedView(this.#templateRef, context);
-			this.#view.detectChanges();
-
-			// Return the template DOM element
-			return this.#view.rootNodes[0] as HTMLElement;
+			// Always create a new view, as Lexical injects the link text inside: stale ones are destroyed by `registerLinkViewsCleanup`
+			const view = this.#viewContainerRef.createEmbeddedView(this.#templateRef, context);
+			view.detectChanges();
+			trackLinkView($getEditor(), this.__key, view);
+			return view.rootNodes[0] as HTMLElement;
 		}
 		return super.createDOM(config);
 	}
@@ -64,10 +59,10 @@ export class PopoverAutoLinkNode extends AutoLinkNode {
 
 	override updateDOM(prevNode: this): boolean {
 		return (
-			prevNode.getURL() !== this.getURL() ||
-			prevNode.getTarget() !== this.getTarget() ||
-			prevNode.getRel() !== this.getRel() ||
-			prevNode.getTitle() !== this.getTitle() ||
+			prevNode.__url !== this.__url ||
+			prevNode.__target !== this.__target ||
+			prevNode.__rel !== this.__rel ||
+			prevNode.__title !== this.__title ||
 			this.#templateRef !== prevNode.#templateRef ||
 			this.#viewContainerRef !== prevNode.#viewContainerRef
 		);
@@ -77,11 +72,6 @@ export class PopoverAutoLinkNode extends AutoLinkNode {
 		return {
 			element: super.createDOM(editor._config),
 		};
-	}
-
-	override remove(preserveEmptyParent?: boolean) {
-		super.remove(preserveEmptyParent);
-		this.#view?.destroy();
 	}
 
 	override afterCloneFrom(prevNode: this): void {
