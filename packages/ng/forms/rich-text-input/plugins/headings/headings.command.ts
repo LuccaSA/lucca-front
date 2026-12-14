@@ -2,7 +2,7 @@ import { $createParagraphNode, $getSelection, $isRangeSelection, COMMAND_PRIORIT
 import { $setBlocksType } from '@lexical/selection';
 import { $createHeadingNode, HeadingNode } from '@lexical/rich-text';
 import { $getNearestNodeOfType } from '@lexical/utils';
-import { getSelectedNode } from '../../utils';
+import { $isValueWrite, getSelectedNode } from '../../utils';
 
 export const FORMAT_HEADINGS = createCommand<'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'paragraph'>('FORMAT_HEADINGS');
 
@@ -31,7 +31,7 @@ export function registerHeadingsSelectionChange(editor: LexicalEditor, onselecti
 		SELECTION_CHANGE_COMMAND,
 		() => {
 			const selection = $getSelection();
-			if ($isRangeSelection(selection)) {
+			if ($isRangeSelection(selection) && !$isValueWrite()) {
 				const node = getSelectedNode(selection);
 				const element = $getNearestNodeOfType(node, HeadingNode);
 				const type = element ? element.getTag() : 'paragraph';

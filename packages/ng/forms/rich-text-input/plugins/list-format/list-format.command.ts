@@ -1,7 +1,7 @@
 import { $getSelection, $isRangeSelection, COMMAND_PRIORITY_NORMAL, createCommand, INSERT_PARAGRAPH_COMMAND, KEY_ENTER_COMMAND, LexicalEditor, SELECTION_CHANGE_COMMAND } from 'lexical';
 import { $handleListInsertParagraph, $insertList, $removeList, ListNode, ListType } from '@lexical/list';
 import { $getNearestNodeOfType, mergeRegister } from '@lexical/utils';
-import { getSelectedNode } from '../../utils';
+import { $isValueWrite, getSelectedNode } from '../../utils';
 
 export const FORMAT_LIST = createCommand<ListType>('FORMAT_LIST');
 
@@ -58,7 +58,7 @@ export function registerListsSelectionChange(editor: LexicalEditor, type: ListTy
 		SELECTION_CHANGE_COMMAND,
 		() => {
 			const selection = $getSelection();
-			if ($isRangeSelection(selection)) {
+			if ($isRangeSelection(selection) && !$isValueWrite()) {
 				const node = getSelectedNode(selection);
 				const parent = $getNearestNodeOfType(node, ListNode);
 				onselectionchange(Boolean(parent && parent.getListType() === type));

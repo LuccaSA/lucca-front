@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 import { HtmlFormatterDirective } from '@lucca-front/ng/forms/rich-text-input/formatters/html';
 import { vi } from 'vitest';
 import { RichTextInputComponent } from '../../rich-text-input.component';
@@ -35,6 +36,18 @@ describe(HeadingsComponent.name, () => {
 		fixture = TestBed.createComponent(HeadingsHostComponent);
 		host = fixture.componentInstance;
 		fixture.detectChanges();
+	});
+
+	it('should keep the toolbar state when a value is written', async () => {
+		// Act
+		host.formControl.setValue('<h2>Title</h2><ul><li>Item</li></ul>');
+		await vi.waitFor(() => expect(getTextbox().querySelectorAll('li')).toHaveLength(1));
+		fixture.detectChanges();
+
+		// Assert
+		const headings = fixture.debugElement.query(By.directive(HeadingsComponent)).componentInstance as HeadingsComponent;
+		expect(headings.formControl.value).toBe('paragraph');
+		expect((fixture.nativeElement as HTMLElement).querySelectorAll('button[aria-pressed="true"]')).toHaveLength(0);
 	});
 
 	describe('disabled state', () => {

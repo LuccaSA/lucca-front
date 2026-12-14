@@ -1,4 +1,4 @@
-import { $createTextNode, ElementNode, LexicalNode, RangeSelection, TextNode } from 'lexical';
+import { $createTextNode, $hasUpdateTag, ElementNode, LexicalNode, RangeSelection, TextNode } from 'lexical';
 import { $isAtNodeEnd } from '@lexical/selection';
 
 /**
@@ -54,4 +54,14 @@ export function getSelectedNode(selection: RangeSelection): TextNode | ElementNo
 	} else {
 		return $isAtNodeEnd(anchor) ? anchorNode : focusNode;
 	}
+}
+
+export const INITIAL_UPDATE_TAG = 'initial-update';
+
+/**
+ * Whether the current update writes the field value, which Lexical 0.54 also notifies as a selection change.
+ * Toolbar state must not follow that selection, as the user did not move the caret.
+ */
+export function $isValueWrite(): boolean {
+	return $hasUpdateTag(INITIAL_UPDATE_TAG);
 }
