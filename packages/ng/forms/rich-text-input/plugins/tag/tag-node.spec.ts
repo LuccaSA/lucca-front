@@ -105,7 +105,7 @@ describe(TagNode.name, () => {
 	it('should not duplicate the label when the tag DOM is recreated', () => {
 		insertTag();
 
-		editor.update(() => $getNodeByKey<TagNode>(tagKey)?.setTagDescription('Tag one'), { discrete: true });
+		editor.update(() => ($getNodeByKey(tagKey) as TagNode).setTagDescription('Tag one'), { discrete: true });
 
 		expect(getChips()).toHaveLength(1);
 		expect(getChips()[0].firstChild?.textContent).toBe('Tag one');

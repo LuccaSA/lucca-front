@@ -12,7 +12,7 @@ import { IconComponent } from '@lucca/prisme/icon';
 import { $getNodeByKey, $getRoot, $getSelection, type Klass, type LexicalEditor, type LexicalNode, type NodeKey, SKIP_DOM_SELECTION_TAG } from 'lexical';
 import { INITIAL_UPDATE_TAG, RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
-import { $createTagNode, registerTagChipsCleanup, TagNode } from './tag-node';
+import { $createTagNode, $isTagNode, registerTagChipsCleanup, TagNode } from './tag-node';
 import type { Tag } from './tag.model';
 import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
 
@@ -77,8 +77,8 @@ export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDe
 			this.editor?.update(
 				() => {
 					nodes.forEach((node) => {
-						const tagNode = $getNodeByKey<TagNode>(node);
-						if (!tagNode) {
+						const tagNode = $getNodeByKey(node);
+						if (!$isTagNode(tagNode)) {
 							return;
 						}
 						const tag = tags.find((t) => t.key === tagNode.getTagKey());
