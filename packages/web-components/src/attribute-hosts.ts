@@ -16,6 +16,7 @@ import {
 } from '@angular/core';
 import { isRenderedByAngular } from './define-element';
 import { closestComponent, ELEMENT_COMPONENT, ElementComponentHost } from './element-component';
+import { restoreHostWrites, trackHostWrites } from './host-writes';
 
 export interface AttributeHostInput {
 	/** Input name, as in an Angular template */
@@ -112,10 +113,12 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		}
 
 		const boundInputs: ActivatedElement['boundInputs'] = new Map();
-		const bindingsOf = ({ inputs = [], outputs = [] }: AttributeHost): Binding[] => [
+		// Without its required input, the directive is destroyed rather than given nothing
+		const onMissing = () => queueMicrotask(() => activate(element, true));
+		const bindingsOf = ({ inputs = [], outputs = [], requiredInput }: AttributeHost): Binding[] => [
 			...inputs.flatMap((input) => {
 				const hostInput = typeof input === 'string' ? { name: input } : input;
-				const binding = bindInput(element, hostInput, injector);
+				const binding = bindInput(element, hostInput, injector, hostInput.name === requiredInput ? onMissing : undefined);
 				if (!binding) {
 					return [];
 				}
@@ -131,6 +134,7 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		const pageClasses = [...element.classList];
 		const content = [...element.childNodes];
 		const type = component?.type ?? DirectiveHostComponent;
+		trackHostWrites(element);
 		const componentRef: ComponentRef<unknown> = createComponent(type, {
 			environmentInjector: injector,
 			// Resolved on each lookup, as the parent element's component may be created later
@@ -146,6 +150,8 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 			bindings: component ? bindingsOf(component) : [],
 			directives,
 		});
+		// The static classes of the component, applied over the page's
+		const componentClasses = [...element.classList];
 		element.classList.add(...pageClasses);
 		hostedElements.add(element);
 		appRef.attachView(componentRef.hostView);
@@ -165,9 +171,10 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 				delete (element as Partial<ElementComponentHost>)[ELEMENT_COMPONENT];
 				componentRef.destroy();
 				boundInputs.forEach((binding) => binding.release());
-				// Ready to be activated again
+				// Ready to be activated again, with the attributes and classes the page has now
 				element.replaceChildren(...children);
-				element.className = pageClasses.join(' ');
+				element.classList.remove(...componentClasses.filter((name) => !pageClasses.includes(name)));
+				restoreHostWrites(element);
 				if (parentNode && element.parentNode !== parentNode) {
 					parentNode.insertBefore(element, nextSibling?.parentNode === parentNode ? nextSibling : null);
 				}
@@ -275,9 +282,10 @@ interface BoundInput {
 /**
  * The value of an input given by the page, as a property of the element or else as an attribute, kept in a signal.
  * The property stays settable by the page afterwards, unless it is a native one (`disabled`), set through the attribute.
- * The last value given wins, from the property or the attribute.
+ * The last value given wins, from the property or the attribute. An absent value of a required input calls `onMissing`
+ * instead of reaching the directive.
  */
-function bindInput(element: HTMLElement, input: AttributeHostInput, injector: EnvironmentInjector): BoundInput | null {
+function bindInput(element: HTMLElement, input: AttributeHostInput, injector: EnvironmentInjector, onMissing?: () => void): BoundInput | null {
 	const properties = element as unknown as Record<string, unknown>;
 	const isOwnProperty = Object.hasOwn(element, input.name);
 	if (!isOwnProperty && !element.hasAttribute(input.name)) {
@@ -299,7 +307,11 @@ function bindInput(element: HTMLElement, input: AttributeHostInput, injector: En
 		pageValue = newValue;
 		fromProperty = property;
 		const { transformed, release } = transform(newValue);
-		value.set(transformed);
+		if (onMissing && transformed == null) {
+			onMissing();
+		} else {
+			value.set(transformed);
+		}
 		release();
 	};
 

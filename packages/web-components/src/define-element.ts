@@ -3,13 +3,14 @@ import { createCustomElement } from '@angular/elements';
 import { NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { NEVER, Observable } from 'rxjs';
 import { ElementControl } from './element-control';
 import { closestComponent, ELEMENT_COMPONENT, ELEMENT_PAGE_CONTENT, ElementComponent, ElementComponentHost, LOGICAL_PARENT } from './element-component';
 
 // Fields of Angular Elements' `NgElementImpl` and `ComponentNgElementStrategy` used below
 interface NgElementInternals {
 	injector: EnvironmentInjector | undefined;
-	ngElementStrategy: { componentRef: ComponentRef<unknown> | null };
+	ngElementStrategy: { componentRef: ComponentRef<unknown> | null; scheduledDestroyFn: (() => void) | null; events: Observable<unknown> };
 	ngElementEventsSubscription: { unsubscribe(): void } | null;
 	connectedCallback(): void;
 	disconnectedCallback(): void;
@@ -186,6 +187,14 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			// Angular replaces the `class` attribute with the component's host class: keep the page's (`pr-u-*` utilities…)
 			this.#pageClasses ??= [...this.classList];
 			this.#pageContent ??= [...this.childNodes];
+			// An element added again once its component is destroyed: Angular Elements keeps the destroy it ran as scheduled,
+			// so it would only cancel it rather than create a component, and subscribes to the destroyed component's outputs,
+			// which throws (NG0953). Only the listened outputs are subscribed, below.
+			const strategy = internals.ngElementStrategy;
+			if (strategy.componentRef === null) {
+				strategy.scheduledDestroyFn = null;
+			}
+			strategy.events = NEVER;
 			(NgElementClass.prototype as unknown as NgElementInternals).connectedCallback.call(this);
 			this.classList.add(...this.#pageClasses);
 

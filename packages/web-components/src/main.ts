@@ -38,6 +38,7 @@ import { ColorInputElementComponent, RichTextInputElementComponent } from './ng-
 import { createDialogApi, DialogHeaderElementComponent } from './dialog';
 import { createToastsApi } from './toasts';
 import { imagesInterceptor, resolveImages } from './images';
+import { provideHostWritesTracking } from './host-writes';
 import { pageTemplateRef } from './page-template';
 import { userPopoverInterceptor, userPopoverUser } from './user-popover';
 import { impersonationInterceptor, ImpersonationElementComponent } from './impersonation';
@@ -159,6 +160,7 @@ createApplication({
 		{ provide: LOCALE_ID, useFactory: () => document.documentElement.lang || 'fr-FR' },
 		configureLuDialog(),
 		provideLuDialog(),
+		provideHostWritesTracking(),
 		provideHttpClient(withInterceptors([imagesInterceptor, userPopoverInterceptor, impersonationInterceptor])),
 	],
 })
