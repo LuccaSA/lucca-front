@@ -1,7 +1,5 @@
 <div class="dataTableShadows">
-	<table [class]="classMods()" [attr.role]="empty() ? 'presentation' : null" #tableRef>
-		<ng-content />
-	</table>
+	<ng-content select="table[luDataTable]" />
 	<div class="dataTableWrapper-pagination">
 		<ng-content select="[dataTablePagination]" />
 	</div>

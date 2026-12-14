@@ -2,7 +2,8 @@ import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import {
 	DataTableBodyComponent,
-	DataTableComponent,
+	DataTableWrapperComponent,
+	DataTableDirective,
 	DataTableFootComponent,
 	DataTableHeadComponent,
 	DataTableRowCellComponent,
@@ -37,7 +38,8 @@ export default {
 	decorators: [
 		moduleMetadata({
 			imports: [
-				DataTableComponent,
+				DataTableWrapperComponent,
+				DataTableDirective,
 				DataTableHeadComponent,
 				DataTableBodyComponent,
 				DataTableFootComponent,
@@ -150,27 +152,29 @@ export default {
 			: ``;
 
 		return {
-			styles: stickyHeader ? [`lu-data-table { max-block-size: 7.5rem }`] : [``],
+			styles: stickyHeader ? [`lu-data-table-wrapper { max-block-size: 7.5rem }`] : [``],
 			props: { example: text },
 			template: `${responsive}
-<lu-data-table${layoutFixedAttr}${hoverAttr}${cellBorderAttr}${selectableAttr}${verticalAlignAttr}${nestedAttr} [responsive]="layoutfixed">
-	<thead luDataTableHead${stickyHeaderAttr}>
-		<tr luDataTableRow>
-			<th luDataTableCell>${textHeader} ${textHeader} ${textHeader}</th>${colsHeaderContent}
-			<th luDataTableCell${inlineSizeAttr}${sortAttr}${alignAttr}>${textHeader}</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody${groupAttr}${expandedAttr}>${linesContent}
-		<tr luDataTableRow>
-			<th luDataTableCell>${textHeader}${verticalAlignContent}</th>${colsContent}
-			<td luDataTableCell${alignAttr}${actionsAttr}>${actionsContent}</td>
-		</tr>
-		<tr luDataTableRow${selectedAttr}${disabledAttr}>
-			<th luDataTableCell>${textHeader}</th>${colsContent}
-			<td luDataTableCell${alignAttr}${editableAttr}>${editableContent}</td>
-		</tr>
-	</tbody>${tfootTpl}
-</lu-data-table>`,
+<lu-data-table-wrapper${layoutFixedAttr}${hoverAttr}${cellBorderAttr}${selectableAttr}${verticalAlignAttr}${nestedAttr} [responsive]="layoutfixed">
+	<table luDataTable>
+		<thead luDataTableHead${stickyHeaderAttr}>
+			<tr luDataTableRow>
+				<th luDataTableCell>${textHeader} ${textHeader} ${textHeader}</th>${colsHeaderContent}
+				<th luDataTableCell${inlineSizeAttr}${sortAttr}${alignAttr}>${textHeader}</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody${groupAttr}${expandedAttr}>${linesContent}
+			<tr luDataTableRow>
+				<th luDataTableCell>${textHeader}${verticalAlignContent}</th>${colsContent}
+				<td luDataTableCell${alignAttr}${actionsAttr}>${actionsContent}</td>
+			</tr>
+			<tr luDataTableRow${selectedAttr}${disabledAttr}>
+				<th luDataTableCell>${textHeader}</th>${colsContent}
+				<td luDataTableCell${alignAttr}${editableAttr}>${editableContent}</td>
+			</tr>
+		</tbody>${tfootTpl}
+	</table>
+</lu-data-table-wrapper>`,
 		};
 	},
 } as Meta;

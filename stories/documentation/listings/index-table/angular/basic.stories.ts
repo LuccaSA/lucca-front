@@ -10,7 +10,8 @@ import {
 	IndexTableActionComponent,
 	IndexTableActionFileComponent,
 	IndexTableBodyComponent,
-	IndexTableComponent,
+	IndexTableWrapperComponent,
+	IndexTableDirective,
 	IndexTableFootComponent,
 	IndexTableHeadComponent,
 	IndexTableRowCellComponent,
@@ -165,7 +166,8 @@ export default {
 	decorators: [
 		moduleMetadata({
 			imports: [
-				IndexTableComponent,
+				IndexTableWrapperComponent,
+				IndexTableDirective,
 				IndexTableBodyComponent,
 				IndexTableRowComponent,
 				IndexTableRowCellComponent,
@@ -299,18 +301,20 @@ export default {
 
 		return {
 			props: { sortChange },
-			template: `<lu-index-table${selectableAttr}${layoutFixedAttr}${emptyAttr}>
-	<thead luIndexTableHead>
-		<tr luIndexTableRow${selectableAllParam}${mixedAttr}>
-			<th luIndexTableCell>Label</th>
-			<th luIndexTableCell${hiddenLabelAttr}>Label</th>
-			<th luIndexTableCell${alignAttr}${sortAttr}${sortWithEllipsisAttr}>Label</th>
-		</tr>
-	</thead>
-	<tbody luIndexTableBody${groupAttr}${groupButtonAltAttr}${groupExpandedAttr}>
-		${tbodyTpl}
-	</tbody>${footerTpl}${paginationTpl}
-</lu-index-table>${samplePortalContentTpl}
+			template: `<lu-index-table-wrapper${selectableAttr}${layoutFixedAttr}${emptyAttr}>
+	<table luIndexTable>
+		<thead luIndexTableHead>
+			<tr luIndexTableRow${selectableAllParam}${mixedAttr}>
+				<th luIndexTableCell>Label</th>
+				<th luIndexTableCell${hiddenLabelAttr}>Label</th>
+				<th luIndexTableCell${alignAttr}${sortAttr}${sortWithEllipsisAttr}>Label</th>
+			</tr>
+		</thead>
+		<tbody luIndexTableBody${groupAttr}${groupButtonAltAttr}${groupExpandedAttr}>
+			${tbodyTpl}
+		</tbody>${footerTpl}
+	</table>${paginationTpl}
+</lu-index-table-wrapper>${samplePortalContentTpl}
 `,
 		};
 	},

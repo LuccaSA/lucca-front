@@ -5,6 +5,11 @@
       "version": "18.2.0-alpha",
       "description": "Change title input to heading input in empty state component.",
       "factory": "./empty-state-title/index"
+    },
+    "table-wrapper": {
+      "version": "23.0.0-alpha",
+      "description": "Wrap the content of lu-data-table / lu-index-table in a native table and rename them lu-data-table-wrapper / lu-index-table-wrapper.",
+      "factory": "./table-wrapper/index"
     }
   }
 }

@@ -56,7 +56,7 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { DropdownActionComponent, DropdownGroupComponent, DropdownItemComponent, DropdownMenuComponent, LuDropdownTriggerDirective } from '@lucca-front/ng/dropdown';
 import { IconComponent } from '@lucca-front/ng/icon';
-import { IndexTableActionComponent, IndexTableBodyComponent, IndexTableComponent, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowCellComponent, IndexTableRowCellHeaderComponent, IndexTableRowComponent } from '@lucca-front/ng/index-table';
+import { IndexTableActionComponent, IndexTableBodyComponent, IndexTableWrapperComponent, IndexTableDirective, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowCellComponent, IndexTableRowCellHeaderComponent, IndexTableRowComponent } from '@lucca-front/ng/index-table';
 import { PaginationComponent } from '@lucca-front/ng/pagination';
 import { LuTooltipModule } from '@lucca-front/ng/tooltip';
 import { LuUserDisplayModule } from '@lucca-front/ng/user';
@@ -64,29 +64,31 @@ import { LuUserPopoverComponent, LuUserPopoverDirective } from '@lucca-front/ng/
 ```
 
 ```html
-<lu-index-table>
-	<thead luIndexTableHead>
-		<tr luIndexTableRow>
-			<th luIndexTableCell>Label</th>
-			<th luIndexTableCell>Label</th>
-			<th luIndexTableCell actions>Label</th>
-		</tr>
-	</thead>
-	<tbody luIndexTableBody>
-		<tr luIndexTableRow>
-			<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
-			<td luIndexTableCell>Content Content Content</td>
-			<td luIndexTableCell align="end">
-				<button type="button" luButton luTooltip="Supprimer" luTooltipOnlyForDisplay>
-					<lu-icon icon="trash" alt="Supprimer" />
-				</button>
-				<button type="button" luButton luTooltip="Modifier" luTooltipOnlyForDisplay>
-					<lu-icon icon="officePen" alt="Modifier" />
-				</button>
-			</td>
-		</tr>
-	</tbody>
-</lu-index-table>
+<lu-index-table-wrapper>
+	<table luIndexTable>
+		<thead luIndexTableHead>
+			<tr luIndexTableRow>
+				<th luIndexTableCell>Label</th>
+				<th luIndexTableCell>Label</th>
+				<th luIndexTableCell actions>Label</th>
+			</tr>
+		</thead>
+		<tbody luIndexTableBody>
+			<tr luIndexTableRow>
+				<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
+				<td luIndexTableCell>Content Content Content</td>
+				<td luIndexTableCell align="end">
+					<button type="button" luButton luTooltip="Supprimer" luTooltipOnlyForDisplay>
+						<lu-icon icon="trash" alt="Supprimer" />
+					</button>
+					<button type="button" luButton luTooltip="Modifier" luTooltipOnlyForDisplay>
+						<lu-icon icon="officePen" alt="Modifier" />
+					</button>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</lu-index-table-wrapper>
 ```
 
 ### Basic
@@ -96,7 +98,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { EmptyStateSectionComponent } from '@lucca-front/ng/empty-state';
-import { INDEX_TABLE_ALIGN, INDEX_TABLE_SORT, IndexTableActionComponent, IndexTableActionFileComponent, IndexTableBodyComponent, IndexTableComponent, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowCellComponent, IndexTableRowCellHeaderComponent, IndexTableRowComponent } from '@lucca-front/ng/index-table';
+import { INDEX_TABLE_ALIGN, INDEX_TABLE_SORT, IndexTableActionComponent, IndexTableActionFileComponent, IndexTableBodyComponent, IndexTableWrapperComponent, IndexTableDirective, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowCellComponent, IndexTableRowCellHeaderComponent, IndexTableRowComponent } from '@lucca-front/ng/index-table';
 import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 import { PaginationComponent } from '@lucca-front/ng/pagination';
 import { LuUserDisplayModule } from '@lucca-front/ng/user';
@@ -104,52 +106,10 @@ import { LuUserPopoverComponent, LuUserPopoverDirective } from '@lucca-front/ng/
 ```
 
 ```html
-<lu-index-table>
-	<thead luIndexTableHead>
-		<tr luIndexTableRow>
-			<th luIndexTableCell>Label</th>
-			<th luIndexTableCell>Label</th>
-			<th luIndexTableCell>Label</th>
-		</tr>
-	</thead>
-	<tbody luIndexTableBody>
-		<tr luIndexTableRow>
-			<th luIndexTableCell>
-				<a luIndexTableAction href="#">link</a>
-			</th>
-			<td luIndexTableCell>Content</td>
-			<td luIndexTableCell>Content</td>
-		</tr>
-		<tr luIndexTableRow>
-			<td luIndexTableCell colspan="3">Content</td>
-		</tr>
-		<tr luIndexTableRow>
-			<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
-			<td luIndexTableCell>Content</td>
-			<td luIndexTableCell>Content Content Content</td>
-		</tr>
-	</tbody>
-</lu-index-table>
-```
-
-### Scrollbox
-
-```js
-import { IndexTableBodyComponent, IndexTableComponent, IndexTableHeadComponent, IndexTableRowCellComponent, IndexTableRowCellHeaderComponent, IndexTableRowComponent } from '@lucca-front/ng/index-table';
-import { PaginationComponent } from '@lucca-front/ng/pagination';
-import { ScrollBoxComponent } from '@lucca-front/ng/scroll-box';
-```
-
-```html
-<lu-scroll-box>
-	<lu-index-table>
+<lu-index-table-wrapper>
+	<table luIndexTable>
 		<thead luIndexTableHead>
 			<tr luIndexTableRow>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
 				<th luIndexTableCell>Label</th>
 				<th luIndexTableCell>Label</th>
 				<th luIndexTableCell>Label</th>
@@ -157,37 +117,83 @@ import { ScrollBoxComponent } from '@lucca-front/ng/scroll-box';
 		</thead>
 		<tbody luIndexTableBody>
 			<tr luIndexTableRow>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
+				<th luIndexTableCell>
+					<a luIndexTableAction href="#">link</a>
+				</th>
 				<td luIndexTableCell>Content</td>
 				<td luIndexTableCell>Content</td>
 			</tr>
 			<tr luIndexTableRow>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
+				<td luIndexTableCell colspan="3">Content</td>
 			</tr>
 			<tr luIndexTableRow>
+				<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
 				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
+				<td luIndexTableCell>Content Content Content</td>
 			</tr>
 		</tbody>
-	</lu-index-table>
+	</table>
+</lu-index-table-wrapper>
+```
+
+### Scrollbox
+
+```js
+import { IndexTableBodyComponent, IndexTableWrapperComponent, IndexTableDirective, IndexTableHeadComponent, IndexTableRowCellComponent, IndexTableRowCellHeaderComponent, IndexTableRowComponent } from '@lucca-front/ng/index-table';
+import { PaginationComponent } from '@lucca-front/ng/pagination';
+import { ScrollBoxComponent } from '@lucca-front/ng/scroll-box';
+```
+
+```html
+<lu-scroll-box>
+	<lu-index-table-wrapper>
+		<table luIndexTable>
+			<thead luIndexTableHead>
+				<tr luIndexTableRow>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+				</tr>
+			</thead>
+			<tbody luIndexTableBody>
+				<tr luIndexTableRow>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+				</tr>
+				<tr luIndexTableRow>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+				</tr>
+				<tr luIndexTableRow>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+				</tr>
+			</tbody>
+		</table>
+	</lu-index-table-wrapper>
 </lu-scroll-box>
 ```
 
@@ -196,53 +202,55 @@ import { ScrollBoxComponent } from '@lucca-front/ng/scroll-box';
 ```js
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { IconComponent } from '@lucca-front/ng/icon';
-import { IndexTableActionComponent, IndexTableBodyComponent, IndexTableComponent, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowCellComponent, IndexTableRowCellHeaderComponent, IndexTableRowComponent } from '@lucca-front/ng/index-table';
+import { IndexTableActionComponent, IndexTableBodyComponent, IndexTableWrapperComponent, IndexTableDirective, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowCellComponent, IndexTableRowCellHeaderComponent, IndexTableRowComponent } from '@lucca-front/ng/index-table';
 import { LuTooltipModule } from '@lucca-front/ng/tooltip';
 ```
 
 ```html
-<lu-index-table layoutFixed>
-	<thead luIndexTableHead>
-		<tr luIndexTableRow>
-			<th luIndexTableCell>Action</th>
-			<th luIndexTableCell>Content</th>
-			<th luIndexTableCell>Content</th>
-			<th luIndexTableCell>Content</th>
-			<th luIndexTableCell>Content</th>
-			<th luIndexTableCell actions>Secondary action</th>
-		</tr>
-	</thead>
-	<tbody luIndexTableBody>
-		<tr luIndexTableRow #line1>
-			<th luIndexTableCell>
-				<a href="#" luIndexTableAction class="pr-u-ellipsis" luTooltip="Primary action" [luTooltipAnchor]="line1">
-					Tooltip for the row
-					<code class="code">a</code>
-				</a>
-			</th>
-			<td luIndexTableCell>
-				<div class="pr-u-ellipsis pr-u-focusVisible pr-u-borderRadiusSmall" luTooltip luTooltipWhenEllipsis>
-					Tooltip when ellipsis
-				</div>
-			</td>
-			<td luIndexTableCell allowTextSelection>Selectable</td>
-			<td luIndexTableCell>
-				<div
-					class="pr-u-ellipsis pr-u-widthFitContent pr-u-focusVisible pr-u-borderRadiusM"
-					luTooltip="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-				>
-					Tooltip
-				</div>
-			</td>
-			<td luIndexTableCell>Content</td>
-			<td luIndexTableCell align="end">
-				<button luButton luTooltip="Secondary action" luTooltipOnlyForDisplay type="button">
-					<lu-icon icon="trashDelete" alt="Supprimer" />
-				</button>
-			</td>
-		</tr>
-	</tbody>
-</lu-index-table>
+<lu-index-table-wrapper layoutFixed>
+	<table luIndexTable>
+		<thead luIndexTableHead>
+			<tr luIndexTableRow>
+				<th luIndexTableCell>Action</th>
+				<th luIndexTableCell>Content</th>
+				<th luIndexTableCell>Content</th>
+				<th luIndexTableCell>Content</th>
+				<th luIndexTableCell>Content</th>
+				<th luIndexTableCell actions>Secondary action</th>
+			</tr>
+		</thead>
+		<tbody luIndexTableBody>
+			<tr luIndexTableRow #line1>
+				<th luIndexTableCell>
+					<a href="#" luIndexTableAction class="pr-u-ellipsis" luTooltip="Primary action" [luTooltipAnchor]="line1">
+						Tooltip for the row
+						<code class="code">a</code>
+					</a>
+				</th>
+				<td luIndexTableCell>
+					<div class="pr-u-ellipsis pr-u-focusVisible pr-u-borderRadiusSmall" luTooltip luTooltipWhenEllipsis>
+						Tooltip when ellipsis
+					</div>
+				</td>
+				<td luIndexTableCell allowTextSelection>Selectable</td>
+				<td luIndexTableCell>
+					<div
+						class="pr-u-ellipsis pr-u-widthFitContent pr-u-focusVisible pr-u-borderRadiusM"
+						luTooltip="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+					>
+						Tooltip
+					</div>
+				</td>
+				<td luIndexTableCell>Content</td>
+				<td luIndexTableCell align="end">
+					<button luButton luTooltip="Secondary action" luTooltipOnlyForDisplay type="button">
+						<lu-icon icon="trashDelete" alt="Supprimer" />
+					</button>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</lu-index-table-wrapper>
 ```
 
 ## HTML/CSS

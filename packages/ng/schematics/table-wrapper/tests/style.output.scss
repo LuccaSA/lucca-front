@@ -1,0 +1,12 @@
+:host lu-index-table-wrapper {
+	--components-indexTable-background-color: transparent;
+}
+
+lu-data-table-wrapper ::ng-deep .dataTable,
+lu-data-table-wrapper.mod-selectable + .add-btn {
+	inline-size: 100%;
+}
+
+lu-skeleton-data-table {
+	display: block;
+}

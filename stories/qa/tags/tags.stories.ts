@@ -3,7 +3,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import {
 	DataTableBodyComponent,
-	DataTableComponent,
+	DataTableWrapperComponent,
+	DataTableDirective,
 	DataTableHeadComponent,
 	DataTableRowCellComponent,
 	DataTableRowCellHeaderComponent,
@@ -12,7 +13,8 @@ import {
 import {
 	IndexTableActionComponent,
 	IndexTableBodyComponent,
-	IndexTableComponent,
+	IndexTableWrapperComponent,
+	IndexTableDirective,
 	IndexTableHeadComponent,
 	IndexTableRowCellComponent,
 	IndexTableRowCellHeaderComponent,
@@ -26,13 +28,15 @@ import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
 	templateUrl: './tags.stories.html',
 	imports: [
 		TagComponent,
-		DataTableComponent,
+		DataTableWrapperComponent,
+		DataTableDirective,
 		DataTableHeadComponent,
 		DataTableBodyComponent,
 		DataTableRowComponent,
 		DataTableRowCellComponent,
 		DataTableRowCellHeaderComponent,
-		IndexTableComponent,
+		IndexTableWrapperComponent,
+		IndexTableDirective,
 		IndexTableHeadComponent,
 		IndexTableBodyComponent,
 		IndexTableRowComponent,

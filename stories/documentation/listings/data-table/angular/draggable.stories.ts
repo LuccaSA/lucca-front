@@ -2,7 +2,8 @@ import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import {
 	DataTableBodyComponent,
-	DataTableComponent,
+	DataTableWrapperComponent,
+	DataTableDirective,
 	DataTableFootComponent,
 	DataTableHeadComponent,
 	DataTableRowCellComponent,
@@ -15,7 +16,8 @@ import { HiddenArgType } from '@/helpers/common-arg-types';
 @Component({
 	selector: 'data-table-draggable-stories',
 	imports: [
-		DataTableComponent,
+		DataTableWrapperComponent,
+		DataTableDirective,
 		DataTableHeadComponent,
 		DataTableBodyComponent,
 		DataTableFootComponent,
@@ -71,24 +73,26 @@ export const Basic: StoryObj<DataTableDraggableStory> = {
 	},
 };
 
-const code = `<lu-data-table drag>
-	<thead luDataTableHead>
-		<tr luDataTableRow>
-			<th luDataTableCell>Header</th>
-			<th luDataTableCell>Cell</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody cdkDropList (cdkDropListDropped)="drop($event)">
-		<tr luDataTableRow selectedLabel="selectable" draggable cdkDrag>
-			<th luDataTableCell>Header 1</th>
-			<td luDataTableCell>cell 1</td>
-		</tr>
-		<tr luDataTableRow selectedLabel="selectable" draggable cdkDrag>
-			<th luDataTableCell>Header 2</th>
-			<td luDataTableCell>cell 2</td>
-		</tr>
-	</tbody>
-</lu-data-table>
+const code = `<lu-data-table-wrapper drag>
+	<table luDataTable>
+		<thead luDataTableHead>
+			<tr luDataTableRow>
+				<th luDataTableCell>Header</th>
+				<th luDataTableCell>Cell</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody cdkDropList (cdkDropListDropped)="drop($event)">
+			<tr luDataTableRow selectedLabel="selectable" draggable cdkDrag>
+				<th luDataTableCell>Header 1</th>
+				<td luDataTableCell>cell 1</td>
+			</tr>
+			<tr luDataTableRow selectedLabel="selectable" draggable cdkDrag>
+				<th luDataTableCell>Header 2</th>
+				<td luDataTableCell>cell 2</td>
+			</tr>
+		</tbody>
+	</table>
+</lu-data-table-wrapper>
 `;
 
 Basic.parameters = {

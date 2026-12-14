@@ -2,7 +2,8 @@ import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import {
 	DataTableBodyComponent,
-	DataTableComponent,
+	DataTableWrapperComponent,
+	DataTableDirective,
 	DataTableFootComponent,
 	DataTableHeadComponent,
 	DataTableRowCellComponent,
@@ -73,7 +74,8 @@ export default {
 	decorators: [
 		moduleMetadata({
 			imports: [
-				DataTableComponent,
+				DataTableWrapperComponent,
+				DataTableDirective,
 				DataTableHeadComponent,
 				DataTableBodyComponent,
 				DataTableFootComponent,
@@ -142,18 +144,20 @@ export default {
 			: ``;
 
 		return {
-			styles: [noOverflow ? `` : `lu-data-table { max-block-size: 15rem; max-inline-size: 30rem; inline-size: fit-content }`],
+			styles: [noOverflow ? `` : `lu-data-table-wrapper { max-block-size: 15rem; max-inline-size: 30rem; inline-size: fit-content }`],
 			props: { example: text },
-			template: `<lu-data-table${stickyColsStartAttr}${stickyColsEndAttr}${overflowingAttr}>
-	<thead luDataTableHead${stickyHeaderAttr}>
-		<tr luDataTableRow>
-			<th luDataTableCell>${textHeader}</th>${colsHeaderContent}
-			<th luDataTableCell>${textHeader}</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody${groupAttr}${expandedAttr}>${linesContent}
-	</tbody>${paginationTpl}
-</lu-data-table>${samplePortalContentTpl}`,
+			template: `<lu-data-table-wrapper${stickyColsStartAttr}${stickyColsEndAttr}${overflowingAttr}>
+	<table luDataTable>
+		<thead luDataTableHead${stickyHeaderAttr}>
+			<tr luDataTableRow>
+				<th luDataTableCell>${textHeader}</th>${colsHeaderContent}
+				<th luDataTableCell>${textHeader}</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody${groupAttr}${expandedAttr}>${linesContent}
+		</tbody>
+	</table>${paginationTpl}
+</lu-data-table-wrapper>${samplePortalContentTpl}`,
 		};
 	},
 } as Meta;

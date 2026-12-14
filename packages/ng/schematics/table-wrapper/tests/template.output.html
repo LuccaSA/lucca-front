@@ -1,0 +1,60 @@
+<h2 id="title">Title</h2>
+<lu-data-table-wrapper selectable class="custom" [attr.inert]="loading() ? '' : null">
+	@let metrics = pagination();
+	<table luDataTable aria-labelledby="title">
+		<caption>Caption</caption>
+		<thead luDataTableHead>
+			<tr luDataTableRow>
+				<th luDataTableCell>Header</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody>
+			@for (row of rows(); track row.id) {
+				<tr luDataTableRow>
+					<td luDataTableCell>
+						<lu-data-table-wrapper nested>
+							<table luDataTable>
+								<tbody luDataTableBody>
+									<tr luDataTableRow><td luDataTableCell>{{ row.name }}</td></tr>
+								</tbody>
+							</table>
+						</lu-data-table-wrapper>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+	@if (metrics.pageCount > 1) {
+		<lu-pagination dataTablePagination [from]="metrics.from" />
+	}
+</lu-data-table-wrapper>
+
+<lu-index-table-wrapper layoutFixed>
+	<table luIndexTable [attr.aria-label]="label">
+		<thead luIndexTableHead>
+			<tr luIndexTableRow>
+				<th luIndexTableCell>Header</th>
+			</tr>
+		</thead>
+		<!-- TODO lucca-front: this pagination shares its block with table content, so it stays in the table. Give it a block of its own to project it out of the table. -->
+		@if (showSkeleton()) {
+			<lu-skeleton-index-table inert tableBodyOnly [cols]="2" [rows]="10" />
+		} @else {
+			<tbody luIndexTableBody>
+				<tr luIndexTableRow><td luIndexTableCell>Cell</td></tr>
+			</tbody>
+			@if (metrics().pageCount > 1) {
+				<lu-pagination indexTablePagination />
+			}
+		}
+	</table>
+	<div indexTablePagination>Direct pagination</div>
+</lu-index-table-wrapper>
+
+<lu-index-table-wrapper><table luIndexTable><thead luIndexTableHead></thead></table></lu-index-table-wrapper>
+
+<lu-data-table-wrapper>
+	<table luDataTable>
+		<thead luDataTableHead></thead>
+	</table>
+</lu-data-table-wrapper>

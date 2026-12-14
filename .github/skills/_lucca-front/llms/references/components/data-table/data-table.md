@@ -11,7 +11,8 @@
   - DataTableFootComponent (component)
   - DataTableHeadComponent (component)
   - DataTableRowComponent (component)
-  - DataTableComponent (component)
+  - DataTableWrapperComponent (component)
+  - DataTableDirective (directive)
   - Injection tokens
 - Related files
 - Changelog
@@ -27,14 +28,14 @@
 ## Import
 
 ```typescript
-import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCellComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowComponent, DataTableComponent } from '@lucca-front/ng/data-table';
+import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCellComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowComponent, DataTableWrapperComponent, DataTableDirective } from '@lucca-front/ng/data-table';
 ```
 
 ## Basic Usage
 
 ```html
-<lu-data-table> <thead luDataTableHead> <tr luDataTableRow> <th luDataTableCell>header</th> <th luDataTableCell>header</th> </tr> </thead> <tbody luDataTableBody> <tr luDataTableRow> <th luDataTableCell>header</th> <td luDataTableCell>cell</td> </tr> <tr luDataTableRow> <th luDataTableCell>header</th> <td luDataTableCell>cell</td> </tr> </tbody>
-</lu-data-table>
+<lu-data-table-wrapper> <table luDataTable> <thead luDataTableHead> <tr luDataTableRow> <th luDataTableCell>header</th> <th luDataTableCell>header</th> </tr> </thead> <tbody luDataTableBody> <tr luDataTableRow> <th luDataTableCell>header</th> <td luDataTableCell>cell</td> </tr> <tr luDataTableRow> <th luDataTableCell>header</th> <td luDataTableCell>cell</td> </tr> </tbody> </table>
+</lu-data-table-wrapper>
 ```
 
 ## API Reference
@@ -122,9 +123,9 @@ import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCe
 |----------|------|----------|-------|
 | `selected` | `boolean` | — | — |
 
-### DataTableComponent (component)
+### DataTableWrapperComponent (component)
 
-**Selector:** `lu-data-table`
+**Selector:** `lu-data-table-wrapper`
 
 #### Inputs
 
@@ -143,11 +144,15 @@ import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCe
 | `stickyColsStart` | `stickyColsStart` | `number` | `0` | — | `luNumberAttribute` | Nombre de colonnes figées depuis la gauche. Limité à 1 avec l’usage de colspan. |
 | `stickyColsEnd` | `stickyColsEnd` | `number` | `0` | — | `luNumberAttribute` | Nombre de colonnes figées depuis la droite. Non compatible avec l’usage de colspan. |
 
+### DataTableDirective (directive)
+
+**Selector:** `table[luDataTable]`
+
 ### Injection tokens
 
 | Token | Type | Description |
 |-------|------|-------------|
-| `LU_DATA_TABLE_INSTANCE` | `DataTableComponent` | — |
+| `LU_DATA_TABLE_INSTANCE` | `DataTableWrapperComponent` | — |
 | `LU_DATA_TABLE_TRANSLATIONS` | `unknown` | — |
 
 ## Related files

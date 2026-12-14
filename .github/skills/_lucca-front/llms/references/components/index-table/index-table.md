@@ -13,7 +13,8 @@
   - IndexTableFootComponent (component)
   - IndexTableHeadComponent (component)
   - IndexTableRowComponent (component)
-  - IndexTableComponent (component)
+  - IndexTableWrapperComponent (component)
+  - IndexTableDirective (directive)
   - Injection tokens
 - Related files
 - Changelog
@@ -27,14 +28,14 @@
 ## Import
 
 ```typescript
-import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBodyComponent, IndexTableRowCellHeaderComponent, IndexTableRowCellComponent, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowComponent, IndexTableComponent } from '@lucca-front/ng/index-table';
+import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBodyComponent, IndexTableRowCellHeaderComponent, IndexTableRowCellComponent, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowComponent, IndexTableWrapperComponent, IndexTableDirective } from '@lucca-front/ng/index-table';
 ```
 
 ## Basic Usage
 
 ```html
-<lu-index-table> <thead luIndexTableHead> <tr luIndexTableRow> <th luIndexTableCell>Label</th> <th luIndexTableCell>Label</th> <th luIndexTableCell>Label</th> </tr> </thead> <tbody luIndexTableBody> <tr luIndexTableRow> <th luIndexTableCell> <a luIndexTableAction href="#">link</a> </th> <td luIndexTableCell>Content</td> <td luIndexTableCell>Content</td> </tr> <tr luIndexTableRow> <td luIndexTableCell colspan="3">Content</td> </tr> <tr luIndexTableRow> <th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th> <td luIndexTableCell>Content</td> <td luIndexTableCell>Content Content Content</td> </tr> </tbody>
-</lu-index-table>
+<lu-index-table-wrapper> <table luIndexTable> <thead luIndexTableHead> <tr luIndexTableRow> <th luIndexTableCell>Label</th> <th luIndexTableCell>Label</th> <th luIndexTableCell>Label</th> </tr> </thead> <tbody luIndexTableBody> <tr luIndexTableRow> <th luIndexTableCell> <a luIndexTableAction href="#">link</a> </th> <td luIndexTableCell>Content</td> <td luIndexTableCell>Content</td> </tr> <tr luIndexTableRow> <td luIndexTableCell colspan="3">Content</td> </tr> <tr luIndexTableRow> <th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th> <td luIndexTableCell>Content</td> <td luIndexTableCell>Content Content Content</td> </tr> </tbody> </table>
+</lu-index-table-wrapper>
 ```
 
 ## API Reference
@@ -125,9 +126,9 @@ import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBod
 |----------|------|----------|-------|
 | `selected` | `boolean` | — | — |
 
-### IndexTableComponent (component)
+### IndexTableWrapperComponent (component)
 
-**Selector:** `lu-index-table`
+**Selector:** `lu-index-table-wrapper`
 
 #### Inputs
 
@@ -138,11 +139,15 @@ import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBod
 | `empty` | `empty` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche un empty state à la place des lignes de tableau. |
 | `responsive` | `responsive` | `ResponsiveConfig<'layoutFixed', true>` | — | — | — | Applique des modificateurs selon la taille de l’écran (ex. : `{ layoutFixedAtMediaMinS: true }`). |
 
+### IndexTableDirective (directive)
+
+**Selector:** `table[luIndexTable]`
+
 ### Injection tokens
 
 | Token | Type | Description |
 |-------|------|-------------|
-| `LU_INDEX_TABLE_INSTANCE` | `IndexTableComponent` | — |
+| `LU_INDEX_TABLE_INSTANCE` | `IndexTableWrapperComponent` | — |
 
 ## Related files
 
