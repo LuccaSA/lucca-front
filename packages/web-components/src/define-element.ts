@@ -271,7 +271,7 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			if (accessors?.length) {
 				this.#control.connect(accessors[0], (this as unknown as ElementProperties)['value']);
 				const formField = closestComponent(this, ({ instance }) => instance instanceof FormFieldComponent);
-				this.#control.linkFormField(formField && { element: formField.element, instance: formField.instance as FormFieldComponent });
+				this.#control.linkFormField(formField && { element: formField.element, instance: formField.instance as FormFieldComponent, injector: formField.injector });
 			}
 
 			// A filter pill finds its input with a content query, which does not see another custom element

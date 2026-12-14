@@ -34,7 +34,7 @@ npm run build:web-components   # → dist/web-components/bundle.{js,css}
 </html>
 ```
 
-- Tag and input names are the Angular ones. String inputs can be attributes (`placeholder`), objects and arrays must be properties (`options`).
+- Tag and input names are the Angular ones. String inputs can be attributes, in kebab-case (`placeholder`, `auto-resize`), objects and arrays must be properties (`options`).
 - Form components expose `value` and a `valueChange` event, replacing `ngModel`. In a `lu-form-field`, the `required` attribute shows the required mark, and the field turns invalid once touched while empty, unless the page sets `invalid` on the field itself.
 - Angular outputs are dispatched as `CustomEvent`s with the same name, once listened with `addEventListener`. As in a template, some components change when an output is listened: `clueChange` makes a select searchable, `deleteFile` shows the delete button of a file entry.
 - Elements render once the page is parsed, so properties set by page scripts are there from the first render.
@@ -178,6 +178,32 @@ Prototypes have no API: the users, departments and establishments selects, and `
 
 `users`, `departments`, `establishments` and `treeSelect` are the Angular directives, created next to the select's component: their inputs are attributes or properties with the Angular name (`displayMeOption="false"`, `enableFormerEmployees`, `filters`…). Their URLs are fixed, as `Prisme.data` only answers the default ones.
 
+## Filter bar and fields
+
+`lu-filter-bar` takes the `<template>` elements of the page marked `luFilterPillAddonBefore` or `luFilterPillAddonAfter` as addons, and lists its `optional` pills in its menu of additional filters. `lu-checkbox-input` makes a checkable pill, as in Angular.
+
+```html
+<lu-filter-bar>
+  <template luFilterPillAddonBefore><button type="button" class="button mod-outlined">Reset</button></template>
+  <lu-filter-pill label="Archived"><lu-checkbox-input></lu-checkbox-input></lu-filter-pill>
+  <lu-filter-pill label="Status" optional><lu-simple-select id="status"></lu-simple-select></lu-filter-pill>
+</lu-filter-bar>
+
+<lu-form-field label="Comment" counter="200">
+  <lu-textarea-input auto-resize></lu-textarea-input>
+</lu-form-field>
+
+<lu-rich-text-input luWithMarkdownTagsFormatter>
+  <lu-rich-text-input-toolbar></lu-rich-text-input-toolbar>
+  <lu-rich-text-plugin-tag id="tags"></lu-rich-text-plugin-tag>
+</lu-rich-text-input>
+<script>
+  tags.tags = [{ key: 'firstName', description: 'First name' }];
+</script>
+```
+
+The `counter` of a `lu-form-field` follows the value of its `lu-text-input` or `lu-textarea-input`. The tags of `lu-rich-text-plugin-tag` are a property, or a JSON `tags` attribute: the tags formatters always render the plugin, which they need. `lu-file-dropzone` covers the viewport, as in Angular: render it while a file is dragged over the page.
+
 ## Impersonation
 
 `lu-impersonation` searches `Prisme.data.users`, and shows first the one whose id is `Prisme.data.currentUserId`. Its own `users` and `currentUserId` properties still take precedence, and fill `Prisme.data.users`. `selectedUser` defaults to the current user, and changes are dispatched as `selectedUserChange`.
@@ -191,9 +217,9 @@ Prototypes have no API: the users, departments and establishments selects, and `
 
 ## Available elements
 
-Forms: `lu-color-input`, `lu-date-input`, `lu-date-range-input`, `lu-duration-picker`, `lu-filter-bar`, `lu-filter-pill`, `lu-form-field`, `lu-listbox`, `lu-listbox-option`, `lu-multi-select`, `lu-multilanguage-input`, `lu-phone-number-input`, `lu-rich-text-input` (and its `lu-rich-text-input-toolbar` child), `lu-simple-select`, `lu-time-picker`, `lu-time-range-picker`.
+Forms: `lu-checkbox-input`, `lu-color-input`, `lu-date-input`, `lu-date-range-input`, `lu-duration-picker`, `lu-filter-bar`, `lu-filter-pill`, `lu-form-field`, `lu-listbox`, `lu-listbox-option`, `lu-multi-select`, `lu-multilanguage-input`, `lu-phone-number-input`, `lu-rich-text-input` (and its `lu-rich-text-input-toolbar` and `lu-rich-text-plugin-tag` children), `lu-simple-select`, `lu-text-input`, `lu-textarea-input`, `lu-time-picker`, `lu-time-range-picker`.
 
-Files: `lu-file-entry`, `lu-multi-file-upload`, `lu-single-file-upload`.
+Files: `lu-file-dropzone`, `lu-file-entry`, `lu-multi-file-upload`, `lu-single-file-upload`.
 
 Structure and content: `lu-empty-state-page`, `lu-empty-state-section`, `lu-grid`, `lu-grid-column`, `lu-read-more`, `lu-scroll-box`, `lu-skip-links`.
 
@@ -215,9 +241,8 @@ On every stable tag (`vX.Y.Z`), [deploy.yml](../../.github/workflows/deploy.yml)
 
 - Relies on Angular internals (`injector`, `ngElementStrategy`, `ngElementEventsSubscription`, `__ngContext__`, see [src/define-element.ts](src/define-element.ts)): check them on each Angular major.
 - No `disabled` state on form components yet, and `required` is the only validation.
-- `lu-filter-bar` does not see `optional` pills, which it finds with a content query: they are not supported.
 - Directive inputs are read when the element is activated: adding or removing an attribute later recreates the directives, while a property set later only updates an input given at activation.
 - A directive with a required input (`treeSelect`, `luUserPopover`) is only created once it has a value when its element renders, or when its attribute changes: set its property in a page script.
 - `lu-*` elements are not void: write `<lu-dropdown-divider></lu-dropdown-divider>`, as `<lu-dropdown-divider />` would contain the elements after it.
 - `headingHiddenIfSingleItem` on `lu-callout-popover` counts its items with a content query, which does not see the page items.
-- Not exposed: the deprecated modal, `lu-select`, `lu-option-picker`, `luPopover` (use `luPopover2`) and the `lu-dropdown` panel (use `lu-dropdown-menu`).
+- Not exposed: the deprecated modal, `lu-select` and the selects built on it (`lu-api-select`, `lu-date-select`), `lu-option-picker`, `luPopover` (use `luPopover2`) and the `lu-dropdown` panel (use `lu-dropdown-menu`).

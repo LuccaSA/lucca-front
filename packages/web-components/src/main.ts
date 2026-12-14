@@ -19,7 +19,7 @@ import { DateInputComponent, DateRangeInputComponent } from '@lucca-front/ng/dat
 import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupComponent, DropdownItemComponent, DropdownMenuComponent, LuDropdownTriggerDirective } from '@lucca-front/ng/dropdown';
 import { configureLuDialog, DialogComponent, DialogContentComponent, DialogFooterComponent, provideLuDialog } from '@lucca-front/ng/dialog';
 import { EmptyStatePageComponent, EmptyStateSectionComponent } from '@lucca-front/ng/empty-state';
-import { FileEntryComponent, MultiFileUploadComponent, SingleFileUploadComponent } from '@lucca-front/ng/file-upload';
+import { FileDropzoneComponent, FileEntryComponent, MultiFileUploadComponent, SingleFileUploadComponent } from '@lucca-front/ng/file-upload';
 import { FilterBarComponent, FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
@@ -39,7 +39,8 @@ import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
 import { VerticalNavigationItemComponent, VerticalNavigationLinkComponent } from '@lucca-front/ng/vertical-navigation';
 import { activateAttributeHosts, AttributeHost } from './attribute-hosts';
 import { defineElement } from './define-element';
-import { ColorInputElementComponent, RichTextInputElementComponent } from './ng-model-wrappers';
+import { CheckboxInputElementComponent, ColorInputElementComponent, RichTextInputElementComponent, TextareaInputElementComponent, TextInputElementComponent } from './ng-model-wrappers';
+import { connectFilterBars } from './filter-bar';
 import { createDialogApi, DialogHeaderElementComponent } from './dialog';
 import { createToastsApi } from './toasts';
 import { imagesInterceptor, resolveImages } from './images';
@@ -56,6 +57,7 @@ import { SegmentedControlTabsElementComponent, SortableListElementComponent, Ver
  */
 const ELEMENTS: Record<string, { tagName: string; component: Type<unknown> }> = {
 	// Forms
+	CheckboxInput: { tagName: 'lu-checkbox-input', component: CheckboxInputElementComponent },
 	ColorInput: { tagName: 'lu-color-input', component: ColorInputElementComponent },
 	DateInput: { tagName: 'lu-date-input', component: DateInputComponent },
 	DateRangeInput: { tagName: 'lu-date-range-input', component: DateRangeInputComponent },
@@ -70,9 +72,12 @@ const ELEMENTS: Record<string, { tagName: string; component: Type<unknown> }> = 
 	PhoneNumberInput: { tagName: 'lu-phone-number-input', component: PhoneNumberInputComponent },
 	RichTextInput: { tagName: 'lu-rich-text-input', component: RichTextInputElementComponent },
 	SimpleSelect: { tagName: 'lu-simple-select', component: LuSimpleSelectInputComponent },
+	TextInput: { tagName: 'lu-text-input', component: TextInputElementComponent },
+	TextareaInput: { tagName: 'lu-textarea-input', component: TextareaInputElementComponent },
 	TimePicker: { tagName: 'lu-time-picker', component: TimePickerComponent },
 	TimeRangePicker: { tagName: 'lu-time-range-picker', component: TimeRangePickerComponent },
 	// Files
+	FileDropzone: { tagName: 'lu-file-dropzone', component: FileDropzoneComponent },
 	FileEntry: { tagName: 'lu-file-entry', component: FileEntryComponent },
 	MultiFileUpload: { tagName: 'lu-multi-file-upload', component: MultiFileUploadComponent },
 	SingleFileUpload: { tagName: 'lu-single-file-upload', component: SingleFileUploadComponent },
@@ -212,6 +217,7 @@ createApplication({
 	.then(({ injector }) => {
 		Object.assign(window.Prisme, { version: PRISME_VERSION, dialog: createDialogApi(injector), toasts: createToastsApi(injector) });
 		activateAttributeHosts(injector, ATTRIBUTE_HOSTS);
+		connectFilterBars();
 		resolveImages();
 		for (const [name, { tagName, component }] of Object.entries(ELEMENTS)) {
 			if (!customElements.get(tagName)) {
