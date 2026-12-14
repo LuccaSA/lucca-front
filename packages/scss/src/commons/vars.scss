@@ -111,6 +111,21 @@
 	--commons-border-200: var(--palettes-neutral-200);
 	--commons-pushPanel-inlineSize: 0px;
 
+	// Insets that keep a fixed element inside the app layout main area and above any sticky footer
+	--pr-appLayout-main-insetBlockEnd: 0px;
+	--pr-appLayout-main-insetInlineEnd: var(--commons-pushPanel-inlineSize);
+
+	@supports (anchor-name: --pr-a) {
+		--pr-appLayout-main-insetBlockEnd: max(anchor(--pr-appLayout-main bottom, 0px), anchor(--pr-footer-sticky top, 0px));
+		--pr-appLayout-main-insetInlineEnd: max(var(--commons-pushPanel-inlineSize), anchor(--pr-appLayout-main right, 0px));
+	}
+
+	@supports not (anchor-name: --pr-a) {
+		&:has(.footer.mod-sticky:not(.dialog-inside-footer), .mainLayout-content-inside-footer.mod-sticky) {
+			--pr-appLayout-main-insetBlockEnd: 4.5rem;
+		}
+	}
+
 	// stylelint-disable property-disallowed-list -- Deprecated.
 	--commons-font-family: '#{config.$fontFamily}', Tahoma, sans-serif;
 	--commons-font-family-brand: '#{config.$fontFamilyBrand}', sans-serif;

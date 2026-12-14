@@ -2,7 +2,7 @@
 
 @mixin sticky {
 	--components-footer-position: sticky;
-	--components-footer-anchorName: --footer-sticky;
+	--components-footer-anchorName: --pr-footer-sticky;
 }
 
 @mixin narrow {
