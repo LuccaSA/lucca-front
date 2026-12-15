@@ -63,11 +63,11 @@ export const INITIAL_UPDATE_TAG = 'initial-update';
  * Value writes are skipped: the user did not move the caret.
  */
 export function registerSelectionState<T>(editor: LexicalEditor, $read: (selection: RangeSelection) => T, onChange: (state: T) => void): () => void {
-	return editor.registerUpdateListener(({ tags }) => {
+	return editor.registerUpdateListener(({ editorState, tags }) => {
 		if (tags.has(INITIAL_UPDATE_TAG)) {
 			return;
 		}
-		editor.read(() => {
+		editor.read(editorState, () => {
 			const selection = $getSelection();
 			if ($isRangeSelection(selection)) {
 				onChange($read(selection));
