@@ -73,7 +73,7 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 	 * group and not only on the pages already loaded. Override it in directives that set a grouping;
 	 * left undefined, the panel keeps its default behaviour and toggles the rendered options only.
 	 */
-	protected getGroupOptions?: (group: unknown) => Observable<TOption[]>;
+	protected getGroupOptions?: (group: unknown) => Observable<readonly TOption[]>;
 
 	#lastClue?: string;
 	#lastPage?: number;
@@ -178,7 +178,7 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 
 	protected getOptionsPage(params: TParams, page: number): Observable<{ items: TOption[]; isLastPage: boolean }> {
 		return this.getOptions(params, page).pipe(
-			catchError(() => of([] as readonly TOption[])),
+			catchError(() => of([] as TOption[])),
 			map((items) => ({ items: [...items], isLastPage: items.length < this.pageSize })),
 		);
 	}

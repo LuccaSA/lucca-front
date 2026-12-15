@@ -33,7 +33,7 @@ export interface SelectDataSource<TOption, TGroup = never> {
 	 */
 	transformOptions?(options: readonly TOption[]): Observable<readonly TOption[]>;
 	getTotalCount?(params: SelectDataSourceParams): Observable<number>;
-	getGroupOptions?: [TGroup] extends [never] ? never : (group: TGroup) => Observable<TOption[]>;
+	getGroupOptions?: [TGroup] extends [never] ? never : (group: TGroup) => Observable<readonly TOption[]>;
 	reset?(): void;
 }
 

@@ -190,12 +190,12 @@ export class LuCoreSelectUsersDirective<T extends LuCoreSelectUser = LuCoreSelec
 
 		const me$ = prependMe ? this.getMe() : of(null);
 
-		const users$ = this.getOptions(params, page).pipe(map((users) => ({ items: [...users], isLastPage: users.length < this.pageSize })));
+		const users$ = this.getOptions(params, page).pipe(map((users) => ({ items: users, isLastPage: users.length < this.pageSize })));
 
 		const page$ = combineLatest([me$, users$]).pipe(
 			map(([me, { items, isLastPage }]) => {
 				// If "me" is displayed as first option, we remove it from the list of users
-				const filteredItems = displayMe ? items.filter((u) => u.id !== this.currentUserId) : items;
+				const filteredItems = displayMe ? items.filter((u) => u.id !== this.currentUserId) : [...items];
 				return { items: me && prependMe ? [me, ...filteredItems] : filteredItems, isLastPage };
 			}),
 		);

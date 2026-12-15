@@ -185,7 +185,7 @@ export class LuMultiSelectPanelComponent<T> implements AfterViewInit, CoreSelect
 		this.#applyGroupToggle(notSelectedOptions, groupOptions);
 	}
 
-	#applyGroupToggle(notSelectedOptions: T[], groupOptions: T[]): void {
+	#applyGroupToggle(notSelectedOptions: T[], groupOptions: readonly T[]): void {
 		// Filter out disabled options
 		const disabledOptionIds = this.options()
 			.filter((o) => o.disabled)
