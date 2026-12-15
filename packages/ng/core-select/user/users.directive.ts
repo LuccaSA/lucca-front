@@ -164,7 +164,7 @@ export class LuCoreSelectUsersDirective<T extends LuCoreSelectUser = LuCoreSelec
 		return this.me$.pipe(take(1));
 	}
 
-	protected getOptions(params: Record<string, string | number | boolean>, page: number): Observable<T[]> {
+	protected getOptions(params: Record<string, string | number | boolean>, page: number): Observable<readonly T[]> {
 		return this.httpClient
 			.get<ILuApiCollectionResponse<{ item: T }>>(this.urlOrDefault(), {
 				params: {
@@ -190,7 +190,7 @@ export class LuCoreSelectUsersDirective<T extends LuCoreSelectUser = LuCoreSelec
 
 		const me$ = prependMe ? this.getMe() : of(null);
 
-		const users$ = this.getOptions(params, page).pipe(map((users) => ({ items: users, isLastPage: users.length < this.pageSize })));
+		const users$ = this.getOptions(params, page).pipe(map((users) => ({ items: [...users], isLastPage: users.length < this.pageSize })));
 
 		const page$ = combineLatest([me$, users$]).pipe(
 			map(([me, { items, isLastPage }]) => {

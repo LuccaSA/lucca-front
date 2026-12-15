@@ -66,7 +66,7 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 	/**
 	 * Return the options for the given params and page
 	 */
-	protected abstract getOptions(params: TParams, page: number): Observable<TOption[]>;
+	protected abstract getOptions(params: TParams, page: number): Observable<readonly TOption[]>;
 
 	/**
 	 * Return every option of a group, ignoring pagination, so the group "select all" acts on the whole
@@ -178,8 +178,8 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 
 	protected getOptionsPage(params: TParams, page: number): Observable<{ items: TOption[]; isLastPage: boolean }> {
 		return this.getOptions(params, page).pipe(
-			catchError(() => of([] as TOption[])),
-			map((items) => ({ items, isLastPage: items.length < this.pageSize })),
+			catchError(() => of([] as readonly TOption[])),
+			map((items) => ({ items: [...items], isLastPage: items.length < this.pageSize })),
 		);
 	}
 
