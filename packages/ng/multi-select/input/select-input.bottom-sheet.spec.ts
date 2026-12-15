@@ -146,6 +146,14 @@ class StackedDialogHostComponent {
 	options: Entity[] = options;
 }
 
+@Component({
+	selector: 'lu-multi-select-plain-dialog',
+	imports: [DialogComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `<lu-dialog>Plain dialog</lu-dialog>`,
+})
+class PlainDialogComponent {}
+
 describe(`${LuMultiSelectInputComponent.name} bottom sheet`, () => {
 	let breakpointObserver: FakeBreakpointObserver;
 
@@ -543,6 +551,22 @@ describe(`${LuMultiSelectInputComponent.name} bottom sheet`, () => {
 			breakpointObserver.belowExtraSmallBreakpoint.next(true);
 			TestBed.configureTestingModule({ providers: [LuDialogService] });
 			const dialogRef = TestBed.inject(LuDialogService).open({ content: StackedDialogHostComponent });
+			TestBed.inject(ApplicationRef).tick();
+
+			// Act
+			dialogRef.instance!.select().openPanel();
+
+			// Assert
+			expect(document.querySelector('.dialog.mod-select')?.closest('.cdk-global-overlay-wrapper')).toHaveClass('mod-stacked');
+		});
+
+		it('should join the stack of the dialog holding the select when another overlay opened after it', () => {
+			// Arrange: a popup, or a sheet still in its closing animation, comes between the dialog and the sheet
+			breakpointObserver.belowExtraSmallBreakpoint.next(true);
+			TestBed.configureTestingModule({ providers: [LuDialogService] });
+			const dialogService = TestBed.inject(LuDialogService);
+			const dialogRef = dialogService.open({ content: StackedDialogHostComponent });
+			dialogService.open({ content: PlainDialogComponent });
 			TestBed.inject(ApplicationRef).tick();
 
 			// Act

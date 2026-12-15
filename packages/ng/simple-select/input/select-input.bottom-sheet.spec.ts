@@ -931,6 +931,30 @@ describe(`${LuSimpleSelectInputComponent.name} bottom sheet`, () => {
 			expect(sheetWrapper()).not.toHaveClass('mod-stacked');
 		});
 
+		it('should join the stack of the dialog holding the select when another overlay opened after it', () => {
+			// Arrange: a popup, or a sheet still in its closing animation, comes between the dialog and the sheet
+			const select = openDialog(StackedDialogHostComponent);
+			openDialog(DialogHostComponent);
+
+			// Act
+			select.openPanel();
+
+			// Assert
+			expect(sheetWrapper()).toHaveClass('mod-stacked');
+		});
+
+		it('should stay flat in a dialog that is not stacked when a stacked one opened after it', () => {
+			// Arrange
+			const select = openDialog(DialogHostComponent);
+			openDialog(StackedDialogHostComponent);
+
+			// Act
+			select.openPanel();
+
+			// Assert
+			expect(sheetWrapper()).not.toHaveClass('mod-stacked');
+		});
+
 		it('should stay flat with no dialog underneath', () => {
 			// Arrange
 			const fixture = createHost(BareHostComponent, true);
