@@ -1,6 +1,6 @@
 import { LexicalEditor, TextFormatType } from 'lexical';
-import { registerSelectionState } from '../../utils';
+import { registerSelectionStateListener } from '../../utils';
 
 export function registerFormatSelectionChange(editor: LexicalEditor, format: TextFormatType, onselectionchange: (hasFormat: boolean) => void) {
-	return registerSelectionState(editor, (selection) => selection.hasFormat(format), onselectionchange);
+	return registerSelectionStateListener(editor, (selection) => selection.hasFormat(format), onselectionchange);
 }
