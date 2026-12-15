@@ -170,7 +170,7 @@ describe(`${LuTooltipTriggerDirective.name}: delegated trigger`, () => {
 	}));
 
 	it('opens on delegate focus and closes on delegate blur', fakeAsync(() => {
-		fixture.componentInstance.delegateRef.nativeElement.dispatchEvent(new FocusEvent('focus'));
+		fixture.componentInstance.delegateRef.nativeElement.focus();
 		tick(150);
 		expect(directive.overlayRef?.hasAttached()).toBe(true);
 
@@ -261,7 +261,7 @@ describe(`${LuTooltipTriggerDirective.name}: Escape inside an overlay`, () => {
 		fixture.detectChanges();
 		const directive = directiveOf(fixture);
 		const host = fixture.nativeElement.querySelector('span') as HTMLElement;
-		host.dispatchEvent(new FocusEvent('focus'));
+		host.focus();
 		tick(150);
 		expect(directive.overlayRef?.hasAttached()).toBe(true);
 
@@ -275,7 +275,7 @@ describe(`${LuTooltipTriggerDirective.name}: Escape inside an overlay`, () => {
 		const fixture = TestBed.createComponent(PlainHostComponent);
 		fixture.detectChanges();
 		const host = fixture.nativeElement.querySelector('span') as HTMLElement;
-		host.dispatchEvent(new FocusEvent('focus'));
+		host.focus();
 		tick(150);
 		pressEscape(host);
 
@@ -298,7 +298,7 @@ describe(`${LuTooltipTriggerDirective.name}: Escape inside an overlay`, () => {
 		const fixture = TestBed.createComponent(UnlabelledHostComponent);
 		fixture.detectChanges();
 		const host = fixture.nativeElement.querySelector('button') as HTMLElement;
-		host.dispatchEvent(new FocusEvent('focus'));
+		host.focus();
 		tick(150);
 
 		pressEscape(host);
@@ -719,12 +719,35 @@ describe(`${LuTooltipTriggerDirective.name}: accessibility`, () => {
 		expect(bubble()?.textContent).toBe('Water the leeks');
 	}));
 
+	it('does not open on a focus the browser does not show, as when a menu opened with the mouse focuses it, and still opens on hover', fakeAsync(() => {
+		const { trigger } = createGarden();
+		// happy-dom shows every focus: the browser does not show one that follows a mouse click
+		const matches = trigger.matches.bind(trigger);
+		vi.spyOn(trigger, 'matches').mockImplementation((selector) => selector !== ':focus-visible' && matches(selector));
+
+		trigger.focus();
+		tick(150);
+		expect(bubble()).toBeNull();
+
+		hoverOver(trigger);
+		expect(bubble()).not.toBeNull();
+	}));
+
+	it('opens on a focus the browser shows, as when the keyboard reaches it', fakeAsync(() => {
+		const { trigger } = createGarden();
+
+		trigger.focus();
+		tick(150);
+
+		expect(bubble()?.textContent).toBe('Water the leeks');
+	}));
+
 	it('does not open on the focus of a trigger whose panel is expanded, and still opens on hover', fakeAsync(() => {
 		const fixture = TestBed.createComponent(ExpandedHostComponent);
 		fixture.detectChanges();
 		const trigger = triggerOf(fixture, 'Leeks');
 
-		trigger.dispatchEvent(new FocusEvent('focus'));
+		trigger.focus();
 		tick(150);
 		expect(bubble()).toBeNull();
 

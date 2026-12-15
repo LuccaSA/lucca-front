@@ -344,6 +344,13 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 			return;
 		}
 
+		// A focus the browser does not show follows a mouse click, such as a menu opened with the mouse
+		// that focuses its first item: the pointer did not reach the trigger, so the tooltip stays closed.
+		const trigger = this.#resolveTriggerAnchorElement() ?? this.#host.nativeElement;
+		if (!trigger.matches(':focus-visible')) {
+			return;
+		}
+
 		if (this.#host.nativeElement.getAttribute('aria-expanded') !== 'true') {
 			this.#action.set('open');
 		}

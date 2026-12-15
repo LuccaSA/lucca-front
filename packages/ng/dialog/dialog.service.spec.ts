@@ -553,7 +553,7 @@ describe(LuDialogService.name, () => {
 			service.open({ content: GardenTooltipDialogComponent });
 			TestBed.tick();
 			const trigger = overlay().querySelector<HTMLElement>('lu-garden-tooltip-dialog-test button');
-			trigger?.dispatchEvent(new FocusEvent('focus'));
+			trigger?.focus();
 			tick(150);
 			return trigger;
 		}

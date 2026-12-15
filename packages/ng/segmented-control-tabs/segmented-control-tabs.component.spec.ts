@@ -127,7 +127,7 @@ describe(SegmentedControlTabsComponent.name, () => {
 		}));
 
 		it('opens the tooltip on focus of the tab', fakeAsync(() => {
-			tabButtons()[1].dispatchEvent(new FocusEvent('focus'));
+			tabButtons()[1].focus();
 			tick(50);
 			fixture.detectChanges();
 
