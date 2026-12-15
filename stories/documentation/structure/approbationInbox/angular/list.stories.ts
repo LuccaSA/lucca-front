@@ -271,5 +271,6 @@ export const Basic: StoryObj<
 		itemCount: 1,
 		emptyIllustration: 'magnifyingGlass',
 		emptyResetButton: false,
+		label: '',
 	},
 };

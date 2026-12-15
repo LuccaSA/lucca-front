@@ -154,5 +154,6 @@ export const Template: StoryObj<CalloutComponent & { actions: boolean; actionsIn
 		AI: false,
 		actions: false,
 		actionsInline: false,
+		iconAlt: '',
 	},
 };

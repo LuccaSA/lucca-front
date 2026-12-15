@@ -2,6 +2,7 @@ import { BUTTON_SIZE, BUTTON_STATE, BUTTON_TYPE, ButtonComponent } from '@lucca/
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
+import { HiddenArgType } from '@/helpers/common-arg-types';
 
 export default {
 	title: 'Documentation/Actions/Button/Angular/Basic',
@@ -56,11 +57,8 @@ export const Basic: StoryObj<ButtonComponent> = {
 			description: 'Indique la présence d’un menu.',
 			table: { category: 'inputs' },
 		},
-		prButton: {
-			description: 'Alias de <code>luButton</code>, pour une utilisation avec le sélecteur <code>prButton</code>.',
-			control: false,
-			table: { category: 'inputs', type: { summary: 'ButtonType' } },
-		},
+		// Selector alias of luButton, hidden for now
+		prButton: HiddenArgType,
 		size: {
 			description: 'Modifie la taille du composant.',
 			options: setStoryOptions(BUTTON_SIZE),
@@ -82,5 +80,6 @@ export const Basic: StoryObj<ButtonComponent> = {
 		critical: false,
 		disclosure: false,
 		block: false,
+		disabled: false,
 	},
 };

@@ -329,7 +329,11 @@ const meta: Meta<StoryComponent> = {
 			providers: [provideAnimations(), provideLuModal()],
 		}),
 	],
-	args: {},
+	args: {
+		noBackdrop: false,
+		undismissable: false,
+		useDynamicContent: false,
+	},
 	parameters: {
 		docs: useDocumentationStory(Modal),
 	},

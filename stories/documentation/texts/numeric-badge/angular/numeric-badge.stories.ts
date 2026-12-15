@@ -74,5 +74,6 @@ export const Template: StoryObj<NumericBadgeComponent> = {
 		value: 7,
 		loading: false,
 		disableTooltip: false,
+		maxValue: 999,
 	},
 };

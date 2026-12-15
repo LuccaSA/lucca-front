@@ -70,6 +70,13 @@ export const Template: StoryObj<FormFieldComponent> = {
 		tooltip: 'You expected me to be helpful but this is a story!',
 		invalid: false,
 		counter: null,
+		inline: false,
+		presentation: false,
+		AI: false,
+		iconAIalt: '',
+		iconAItooltip: '',
+		tag: '',
+		extraDescribedBy: '',
 		rolePresentationLabel: false,
 	},
 };

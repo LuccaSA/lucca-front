@@ -134,7 +134,8 @@ export function generateInputs(inputs: Record<string, unknown>, argTypes: Partia
 		}
 
 		const defaultValue: unknown = argType?.['table']?.defaultValue?.summary;
-		if (value === defaultValue || value === null || value === undefined || (typeof value === 'string' && !value.length)) {
+		// Number args are compared with the string summary of their default value
+		if (value === defaultValue || (typeof value === 'number' && String(value) === defaultValue) || value === null || value === undefined || (typeof value === 'string' && !value.length)) {
 			return acc;
 		}
 		// Let's treat boolean inputs as booleanAttributes for stories

@@ -3,6 +3,7 @@ import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
+import { HiddenArgType } from '@/helpers/common-arg-types';
 
 export default {
 	title: 'Documentation/Actions/Button/Angular/Counter',
@@ -22,6 +23,8 @@ export default {
 
 export const Basic: StoryObj<ButtonComponent> = {
 	argTypes: {
+		// Selector alias of luButton, hidden for now
+		prButton: HiddenArgType,
 		luButton: {
 			options: setStoryOptions(BUTTON_TYPE),
 			control: {
@@ -78,5 +81,8 @@ export const Basic: StoryObj<ButtonComponent> = {
 		state: 'default',
 		luButton: '',
 		critical: false,
+		disclosure: false,
+		disabled: false,
+		delete: false,
 	},
 };

@@ -155,6 +155,8 @@ export default meta;
 export const Basic: StoryObj<DateRangeInputComponent & { selected: DateRange; presentation: boolean }> = {
 	args: {
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',
@@ -205,6 +207,8 @@ export const WithShortcuts: StoryObj<DateRangeInputComponent & { selected: DateR
 	},
 	args: {
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',

@@ -172,6 +172,8 @@ export const Basic: StoryObj = {
 	args: {
 		size: 'M',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 		panelClasses: [],
 		surfaceDefault: false,
@@ -211,6 +213,8 @@ export const Focus: StoryObj = {
 	args: {
 		size: 'S',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 		autoFocus: 'first-tabbable',
 	},
@@ -257,6 +261,8 @@ export const WithForm: StoryObj = {
 	args: {
 		size: 'S',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 		autoFocus: 'first-tabbable',
 	},
@@ -295,6 +301,8 @@ export const WithAction: StoryObj = {
 	args: {
 		size: 'S',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 	},
 };
@@ -363,6 +371,8 @@ export const Fancy: StoryObj = {
 		mode: 'fancy',
 		fancyIllustration: 'install',
 		fancyIllustrationUrl: '',
+		modal: true,
+		stacked: false,
 	},
 };
 
@@ -412,6 +422,8 @@ export const WithTabs: StoryObj = {
 	args: {
 		size: 'S',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 	},
 };

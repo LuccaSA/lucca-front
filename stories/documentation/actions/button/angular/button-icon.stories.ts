@@ -3,6 +3,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
+import { HiddenArgType } from '@/helpers/common-arg-types';
 
 export default {
 	title: 'Documentation/Actions/Button/Angular/Icon',
@@ -31,6 +32,8 @@ export default {
 
 export const Basic: StoryObj<ButtonComponent & { label: string }> = {
 	argTypes: {
+		// Selector alias of luButton, hidden for now
+		prButton: HiddenArgType,
 		label: {
 			description: '[Story] Modifie le label du bouton.',
 			table: { category: 'inputs' },
@@ -93,5 +96,7 @@ export const Basic: StoryObj<ButtonComponent & { label: string }> = {
 		label: 'Button',
 		critical: false,
 		disclosure: false,
+		disabled: false,
+		delete: false,
 	},
 };

@@ -19,6 +19,9 @@ export default {
 } as Meta;
 
 export const Basic: StoryObj<IntlStory> = {
+	args: {
+		resultIntl: 'Dépenses de {{from}} à {{to}} sur {{itemsCount}}',
+	},
 	parameters: {
 		controls: {
 			include: ['resultIntl'],

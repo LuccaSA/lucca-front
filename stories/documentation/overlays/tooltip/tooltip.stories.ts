@@ -161,5 +161,6 @@ export const Basic: StoryObj<LuTooltipTriggerDirective> = {
 		luTooltipDisabled: false,
 		luTooltipPosition: 'above',
 		luTooltipOnlyForDisplay: false,
+		luTooltipWhenEllipsis: false,
 	},
 };

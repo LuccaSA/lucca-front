@@ -138,5 +138,7 @@ export const Template: StoryObj<Omit<ListingComponent, 'size'> & ListingItemComp
 		start: 1,
 		reversed: false,
 		size: '',
+		divider: false,
+		inline: false,
 	},
 };
