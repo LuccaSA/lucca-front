@@ -110,6 +110,7 @@ export default {
 			table: { category: 'inputs (luDialogConfig)', defaultValue: { summary: 'M' } },
 		},
 		panelClasses: {
+			control: { type: 'object' },
 			description: 'Permet d’ajouter des classes CSS à la racine de la fenêtre de dialogue.',
 			table: { category: 'inputs (luDialogConfig)' },
 		},
@@ -146,6 +147,7 @@ export default {
 			table: { category: 'inputs' },
 		},
 		fancyIllustrationUrl: {
+			control: { type: 'text' },
 			if: { arg: 'mode', eq: 'fancy' },
 			description: 'Surcharge l’illustration avec une URL personnalisée.',
 			table: { category: 'inputs' },
@@ -337,6 +339,7 @@ export const Fancy: StoryObj = {
 			table: { category: 'inputs' },
 		},
 		fancyIllustrationUrl: {
+			control: { type: 'text' },
 			if: { arg: 'mode', eq: 'fancy' },
 			description: 'Surcharge l’illustration avec une URL personnalisée.',
 			table: { category: 'inputs' },

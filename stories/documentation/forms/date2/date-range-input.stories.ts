@@ -93,8 +93,9 @@ const meta = {
 			table: { category: 'inputs' },
 		},
 		shortcuts: {
+			control: false,
 			description: 'Définit une liste de sélection rapide de périodes',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', type: { summary: 'CalendarShortcut[]' } },
 		},
 		hasTodayButton: {
 			description: 'Ajoute un bouton pour sélectionner la date du jour.',

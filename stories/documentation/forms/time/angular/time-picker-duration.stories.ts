@@ -112,7 +112,7 @@ const meta = {
 			control: {
 				type: 'text',
 			},
-			description: 'Modifie le pas d’incrémentation. Dépend de `unit` : en `hoursMinutes`, une durée en heures et minutes (`PT1M`, `PT15M`, `PT1H`…).',
+			description: 'Modifie le pas d’incrémentation : en `hoursMinutes`, une durée en heures et minutes (`PT1M`, `PT15M`, `PT1H`…).',
 			table: { category: 'inputs' },
 		},
 		stepDays: {

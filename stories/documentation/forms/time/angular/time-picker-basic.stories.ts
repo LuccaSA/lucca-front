@@ -97,7 +97,7 @@ const meta = {
 			control: {
 				type: 'select',
 			},
-			description: 'Force (`true`) ou empêche (`false`) l’affichage de l’indicateur AM/PM. Sans valeur (`null`), l’affichage dépend de la locale.',
+			description: 'Force (`true`) ou empêche (`false`) l’indicateur AM/PM. Sans valeur (`null`), il dépend de la locale.',
 			table: { category: 'inputs', defaultValue: { summary: 'null' } },
 		},
 		presentation: {

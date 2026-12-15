@@ -80,6 +80,7 @@ const meta = {
 			table: { category: 'inputs', defaultValue: { summary: 'text' } },
 		},
 		valueAlignRight: {
+			control: { type: 'boolean' },
 			description: 'Aligne la valeur du champ à droite.',
 			table: { category: 'inputs' },
 		},
@@ -262,6 +263,10 @@ export const IBANFormat: StoryObj<TextInputComponent & { disabled: boolean; requ
 	argTypes: {
 		prefix: HiddenArgType,
 		suffix: HiddenArgType,
+		AI: HiddenArgType,
+		iconAIalt: HiddenArgType,
+		iconAItooltip: HiddenArgType,
+		presentation: HiddenArgType,
 	},
 	render: (args) => {
 		const argTypes = mergeArgTypes(meta.argTypes, IBANFormat.argTypes);
@@ -326,6 +331,10 @@ export const PasswordVisiblity: StoryObj<
 		type: HiddenArgType,
 		prefix: HiddenArgType,
 		suffix: HiddenArgType,
+		AI: HiddenArgType,
+		iconAIalt: HiddenArgType,
+		iconAItooltip: HiddenArgType,
+		presentation: HiddenArgType,
 	},
 	render: (args) => {
 		const argTypes = mergeArgTypes(meta.argTypes, PasswordVisiblity.argTypes);
@@ -379,6 +388,11 @@ export const WithPrefixAndSuffix: StoryObj<
 		required: boolean;
 	} & FormFieldComponent
 > = {
+	argTypes: {
+		AI: HiddenArgType,
+		iconAIalt: HiddenArgType,
+		iconAItooltip: HiddenArgType,
+	},
 	render: (args) => {
 		const argTypes = meta.argTypes;
 		const { counter, label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, prefix, suffix, presentation, blur, ...inputArgs } = args;

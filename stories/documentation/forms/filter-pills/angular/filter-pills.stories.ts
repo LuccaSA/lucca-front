@@ -15,7 +15,8 @@ import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { StoryModelDisplayComponent } from '../../../../helpers/story-model-display.component';
-import { intlArgType } from '@/helpers/stories';
+import { intlArgType, setStoryOptions } from '@/helpers/stories';
+import { IconsList } from '@/stories/icons-list';
 
 const meta = {
 	title: 'Documentation/Forms/FiltersPills/FilterPills/Angular',
@@ -50,10 +51,13 @@ const meta = {
 			table: { category: 'inputs' },
 		},
 		placeholder: {
+			control: { type: 'text' },
 			description: 'Remplace le texte affiché lorsque le filtre est vide.',
 			table: { category: 'inputs' },
 		},
 		icon: {
+			options: setStoryOptions(IconsList.filter((i) => !i.deprecated).map((i) => i.icon)),
+			control: { type: 'select' },
 			description: 'Remplace l’icône affichée à droite du filtre.',
 			table: { category: 'inputs' },
 		},

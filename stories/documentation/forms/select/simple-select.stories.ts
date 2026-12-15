@@ -613,6 +613,9 @@ export const Tree = generateStory({
 		'@lucca-front/ng/tree-select': ['TreeSelectDirective'],
 	},
 	storyPartial: {
+		argTypes: {
+			groupingFn: HiddenArgType,
+		},
 		args: {
 			groupingFn: (legume: ILegume, items: ILegume[]) => {
 				const parent = items.find((l) => l.color === legume.color);
