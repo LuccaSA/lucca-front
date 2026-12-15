@@ -77,6 +77,7 @@ import { Calendar2Component } from '@lucca-front/ng/date2';
 
 - 📝 [Code & implementation](./calendar2.component.md)
 - 🎨 [Design guidelines](./calendar2.design.md)
+- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-forms-date2-calendar--docs)
 
 ## Changelog
 
