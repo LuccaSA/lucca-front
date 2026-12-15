@@ -2,6 +2,7 @@ import { HttpInterceptorFn, HttpParams, HttpResponse } from '@angular/common/htt
 import { Provider } from '@angular/core';
 import { ɵLU_CORE_SELECT_CURRENT_DEPARTMENT_ID } from '@lucca-front/ng/core-select/department';
 import { ɵLU_CORE_SELECT_CURRENT_ESTABLISHMENT_ID } from '@lucca-front/ng/core-select/establishment';
+import { LuEstablishmentOption, LuLegalEntityOption } from '@lucca-front/ng/core-select/legal-entity-establishment';
 import { ɵLU_CORE_SELECT_CURRENT_USER_ID } from '@lucca-front/ng/core-select/user';
 import { ILuUser } from '@lucca-front/ng/user';
 import { of } from 'rxjs';
@@ -134,11 +135,42 @@ function searchEstablishments(establishments: readonly PrismeEstablishment[], pa
 	return { items: found.slice((page - 1) * limit, page * limit) };
 }
 
+/**
+ * The items of a `/lucca-api` collection matching the search, sorted by label. Its pages are reached with a cursor, here
+ * the index of their first item.
+ */
+function searchCollection<T>(items: readonly T[], label: (item: T) => string, params: HttpParams): { items: T[]; links: object } {
+	const search = params.get('search');
+	const found = items.filter((item) => !search || words(search).every((word) => normalize(label(item)).includes(word))).sort((a, b) => label(a).localeCompare(label(b)));
+	const start = Number(params.get('page') ?? 0);
+	const end = start + Number(params.get('limit') ?? found.length);
+	return { items: found.slice(start, end), links: { next: end < found.length ? { cursor: String(end) } : null } };
+}
+
+/**
+ * The legal units of the establishments, as legal entities of `/lucca-api`, where ids are strings.
+ */
+function toLegalEntities(establishments: readonly PrismeEstablishment[]): LuLegalEntityOption[] {
+	const names = new Map(establishments.map(({ legalUnit }) => [String(legalUnit.id), legalUnit.name]));
+	return [...names].map(([id, legalName]) => ({ id, legalName }));
+}
+
+function searchBusinessEstablishments(establishments: readonly PrismeEstablishment[], params: HttpParams): object {
+	const legalEntityId = params.get('legalEntity.id');
+	const options = establishments
+		.map(({ id, name, code = '', legalUnit }): LuEstablishmentOption & { code: string } => ({ id: String(id), name, code, legalEntity: { id: String(legalUnit.id) } }))
+		.filter(({ legalEntity }) => !legalEntityId || legalEntity.id === legalEntityId);
+	return {
+		...searchCollection(options, ({ name }) => name, params),
+		embedded: { 'legal-entity': Object.fromEntries(toLegalEntities(establishments).map((legalEntity) => [legalEntity.id, legalEntity])) },
+	};
+}
+
 const respond = (body: object) => of(new HttpResponse({ status: 200, body }));
 
 /**
- * Prototypes have no API: answers the requests of the selects (`users`, `departments`, `establishments`) and of
- * `lu-impersonation` with `Prisme.data`. A request is left to the network when the page gave no data for it.
+ * Prototypes have no API: answers the requests of the selects (`users`, `departments`, `establishments`,
+ * `legalEntitiesEstablishments`) and of `lu-impersonation` with `Prisme.data`. A request is left to the network when the page gave no data for it.
  */
 export const fakeApiInterceptor: HttpInterceptorFn = (request, next) => {
 	if (request.method !== 'GET') {
@@ -166,6 +198,12 @@ export const fakeApiInterceptor: HttpInterceptorFn = (request, next) => {
 	}
 	if (establishments && url === '/organization/structure/api/legal-units') {
 		return respond({ count: new Set(establishments.map(({ legalUnit }) => legalUnit.id)).size });
+	}
+	if (establishments && url === '/lucca-api/legal-entities') {
+		return respond(searchCollection(toLegalEntities(establishments), ({ legalName }) => legalName, params));
+	}
+	if (establishments && url === '/lucca-api/business-establishments') {
+		return respond(searchBusinessEstablishments(establishments, params));
 	}
 	return next(request);
 };

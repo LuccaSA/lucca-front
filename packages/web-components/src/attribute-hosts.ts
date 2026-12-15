@@ -15,16 +15,19 @@ import {
 	Type,
 	WritableSignal,
 } from '@angular/core';
+import { ValidatorFn } from '@angular/forms';
 import { isRenderedByAngular } from './define-element';
 import {
 	closestComponent,
 	ELEMENT_COMPONENT,
 	ELEMENT_RECREATE,
 	ELEMENT_SIDECAR,
+	ELEMENT_SIDECAR_CREATED,
 	ElementComponent,
 	ElementComponentHost,
 	elementConnectedHooks,
 	ElementRecreateHost,
+	ElementSidecarCreatedHost,
 	ElementSidecarHost,
 } from './element-component';
 import { isHostWrite, restoreHostWrites, trackHostWrites } from './host-writes';
@@ -61,6 +64,8 @@ export interface AttributeHost {
 	 * created next to the element's component and injects from it, see `ELEMENT_SIDECAR`
 	 */
 	sidecar?: boolean;
+	/** Checks `required` on the value a sidecar directive makes the component publish, when it is not a plain one */
+	requiredValidator?: ValidatorFn;
 }
 
 /**
@@ -159,6 +164,7 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 			if (ownComponent) {
 				const directives = applied.map((host) => ({ type: host.type, bindings: bindingsOf(host) }));
 				activated.set(element, activateSidecar(element, ownComponent, directives, { key, boundInputs, inputNames }));
+				(element as Partial<ElementSidecarCreatedHost>)[ELEMENT_SIDECAR_CREATED]?.(applied.find(({ requiredValidator }) => requiredValidator)?.requiredValidator);
 			}
 			return;
 		}
@@ -253,11 +259,12 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		activated.delete(element);
 	};
 
-	// Removed elements: checked once the mutations are done, so that an element moved elsewhere is kept
+	// Removed elements: checked once the mutations are done, so that an element moved elsewhere is kept. Sidecar directives
+	// are destroyed with the component they configured, which can outlive its template (the popover of a filter pill)
 	const deactivateRemoved = () =>
 		queueMicrotask(() =>
-			[...activated.keys()].forEach((element) => {
-				if (!element.isConnected) {
+			[...activated].forEach(([element, { owner }]) => {
+				if (!element.isConnected && !owner) {
 					deactivate(element);
 				}
 			}),
