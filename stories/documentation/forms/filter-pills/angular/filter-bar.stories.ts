@@ -86,7 +86,7 @@ const meta = {
 		},
 		filterViewSelector: {
 			name: '↳ filterViewSelector',
-			description: '[Story] Affiche la sélection de vue en dropdown, pour un grand nombre de vues.',
+			description: '[Story] Sélection de vue en dropdown, pour beaucoup de vues. <code>isViewEditable</code> indique les vues modifiables.',
 			control: {
 				type: 'boolean',
 			},
@@ -248,6 +248,7 @@ const meta = {
 				? `<lu-filter-view-selector
 			*luFilterPillAddonBefore
 			[views]="filterViews"
+			[isViewEditable]="isCustomView"
 			[(selectedView)]="selectedFilterView"
 			(renameView)="renameView($event)"
 			(deleteView)="deleteView($event)"
@@ -280,6 +281,8 @@ const meta = {
 				filterViews,
 				// Reference the actual array element so it matches (the selector compares views by reference).
 				selectedFilterView: filterViews[0],
+				// Only the custom view can be renamed or deleted, like the SegmentedControl variant.
+				isCustomView: (view: (typeof filterViews)[number]) => view.id === 3,
 				renameView: (view: (typeof filterViews)[number]) => args['renameView']?.(view),
 				deleteView: (view: (typeof filterViews)[number]) => args['deleteView']?.(view),
 			},

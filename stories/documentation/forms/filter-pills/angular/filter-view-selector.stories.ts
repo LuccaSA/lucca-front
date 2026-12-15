@@ -44,9 +44,9 @@ export default {
 			table: { category: 'inputs', type: { summary: '(view: T) => unknown' } },
 		},
 		isViewEditable: {
-			description: 'Fonction indiquant si une vue peut être renommée ou supprimée. Toutes les vues le sont par défaut.',
+			description: 'Fonction indiquant si une vue peut être renommée ou supprimée. Les autres vues n’ont pas de menu d’options.',
 			control: false,
-			table: { category: 'inputs', type: { summary: '((view: T) => view is TEditable) | ((view: T) => boolean)' } },
+			table: { category: 'inputs', type: { summary: '((view: T) => view is TEditable) | ((view: T) => boolean)' }, defaultValue: { summary: 'toutes les vues' } },
 		},
 		selectedView: {
 			description: 'Vue actuellement sélectionnée. Two-way.',
