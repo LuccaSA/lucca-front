@@ -104,6 +104,7 @@
 
 		.mainLayout-content-inside-footer {
 			position: var(--components-mainLayout-content-inside-footer-position);
+			anchor-name: var(--components-mainLayout-content-inside-footer-anchorName);
 			inset-block-end: var(--components-mainLayout-content-inside-footer-insetBlockEnd);
 			inset-inline-start: 0;
 			margin-block-start: auto;

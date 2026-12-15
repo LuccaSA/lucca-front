@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AppLayoutComponent } from '@lucca-front/ng/app-layout';
+import { FooterComponent } from '@lucca-front/ng/footer';
+import { MainLayoutComponent } from '@lucca-front/ng/main-layout';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 
 @Component({
 	selector: 'app-layout-stories',
 	templateUrl: './app-layout.stories.html',
-	imports: [AppLayoutComponent],
+	imports: [AppLayoutComponent, FooterComponent, MainLayoutComponent],
 	styles: [
 		`
 			:host ::ng-deep {
@@ -62,6 +64,33 @@ import { Meta, StoryObj } from '@storybook/angular-vite';
 				}
 				.appLayout-navSide {
 					background-color: var(--palettes-neutral-500);
+				}
+
+				.demo-anchorScope {
+					position: relative;
+					anchor-scope: all;
+					padding-block-end: var(--pr-t-spacings-300);
+					padding-inline-end: var(--pr-t-spacings-300);
+				}
+
+				.demo-anchorScope .appLayout-main {
+					display: block;
+					place-items: normal;
+					padding-block: 0;
+				}
+
+				.demo-content {
+					block-size: 600px;
+				}
+
+				.demo-anchored {
+					position: absolute;
+					inset-inline-end: calc(var(--commons-appLayout-main-insetInlineEnd) + var(--pr-t-spacings-150));
+					inset-block-end: calc(var(--commons-appLayout-main-insetBlockEnd) + var(--pr-t-spacings-150));
+					inline-size: var(--pr-t-spacings-600);
+					block-size: var(--pr-t-spacings-600);
+					border-radius: var(--pr-t-border-radius-default);
+					background-color: var(--palettes-product-500);
 				}
 			}
 		`,

@@ -35,6 +35,13 @@
 }
 
 @layer mods {
+	.dialog,
+	.lu-modal-panel {
+		.mainLayout-content-inside-footer {
+			@include insideDialog;
+		}
+	}
+
 	.mainLayout-content-inside {
 		&:has(.mainLayout-content-inside-block.mod-overflow) {
 			.mainLayout-content-inside-header {

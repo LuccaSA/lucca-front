@@ -19,9 +19,14 @@
 
 @mixin stickyFooterVertical {
 	--components-mainLayout-content-inside-footer-position: sticky;
+	--components-mainLayout-content-inside-footer-anchorName: --pr-footer-sticky;
 	--components-mainLayout-content-inside-footer-insetBlockEnd: 0;
 	// stylelint-disable-next-line declaration-property-value-disallowed-list -- Deprecated. Kept for consumer overrides.
 	--components-mainLayout-content-inside-footer-backgroundColor: var(--commons-background-base);
+}
+
+@mixin insideDialog {
+	--components-mainLayout-content-inside-footer-anchorName: none;
 }
 
 @mixin stickyBlock {
