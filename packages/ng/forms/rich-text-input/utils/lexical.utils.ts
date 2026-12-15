@@ -62,7 +62,7 @@ export const INITIAL_UPDATE_TAG = 'initial-update';
  * Read toolbar state from the selection after every update, as Lexical notifies no selection change when only the nodes around it change.
  * Value writes are skipped: the user did not move the caret.
  */
-export function registerSelectionState<T>(editor: LexicalEditor, $read: (selection: RangeSelection) => T, onChange: (state: T) => void): () => void {
+export function registerSelectionStateListener<T>(editor: LexicalEditor, $read: (selection: RangeSelection) => T, onChange: (state: T) => void): () => void {
 	return editor.registerUpdateListener(({ editorState, tags }) => {
 		if (tags.has(INITIAL_UPDATE_TAG)) {
 			return;

@@ -1,7 +1,7 @@
 import { $createLinkNode, $isLinkNode, $toggleLink, AutoLinkNode, LinkNode } from '@lexical/link';
 import { $getNearestNodeOfType } from '@lexical/utils';
 import { $getSelection, $isRangeSelection, COMMAND_PRIORITY_NORMAL, createCommand, LexicalEditor } from 'lexical';
-import { getSelectedNode, registerSelectionState } from '../../utils';
+import { getSelectedNode, registerSelectionStateListener } from '../../utils';
 
 export const FORMAT_LINK = createCommand<string | undefined>('FORMAT_LINK');
 
@@ -37,7 +37,7 @@ export function registerLink(editor: LexicalEditor) {
 }
 
 export function registerLinkSelectionChange(editor: LexicalEditor, onselectionchange: (isLink: boolean) => void) {
-	return registerSelectionState(
+	return registerSelectionStateListener(
 		editor,
 		(selection) => {
 			const node = getSelectedNode(selection);
