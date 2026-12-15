@@ -2,7 +2,7 @@
 
 ## 2026-12-14 — The element that carries the role belongs to the consumer
 
-Status: proposed
+Status: accepted
 
 **Context** — A component that renders its role element itself (`<table>`, `<button>`…) decides which of its attributes can be reached. Universal attributes (`aria-label`, `aria-labelledby`, `aria-describedby`, `title`, `data-*`…) set on the component tag stay on the host, an element with no role, where they have no effect. The simpler the markup a component asks for, the fewer possibilities it leaves.
 
