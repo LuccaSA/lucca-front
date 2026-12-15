@@ -5,7 +5,8 @@ import {
 	DATA_TABLE_SORT,
 	DATA_TABLE_VERTICAL_ALIGN,
 	DataTableBodyComponent,
-	DataTableComponent,
+	DataTableWrapperComponent,
+	DataTableDirective,
 	DataTableFootComponent,
 	DataTableHeadComponent,
 	DataTableRowCellComponent,
@@ -207,7 +208,8 @@ export default {
 	decorators: [
 		moduleMetadata({
 			imports: [
-				DataTableComponent,
+				DataTableWrapperComponent,
+				DataTableDirective,
 				DataTableHeadComponent,
 				DataTableBodyComponent,
 				DataTableFootComponent,
@@ -365,17 +367,19 @@ export default {
 
 		return {
 			props: { example: text, sortChange },
-			template: `<lu-data-table${layoutFixedAttr}${hoverAttr}${cellBorderAttr}${selectableAttr}${verticalAlignAttr}${nestedAttr}${draggable}${emptyAttr}>
-	<thead luDataTableHead>
-		<tr luDataTableRow${selectableLabelHeadAttr}${mixedAttr}>
-			<th luDataTableCell>${textHeader}</th>${colsHeaderContent}
-			<th luDataTableCell${inlineSizeAttr}${sortAttr}${sortWithEllipsisAttr}${alignAttr}>${textHeader}</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody${groupAttr}${expandedAttr}>
-		${tbodyTpl}
-	</tbody>${tfootTpl}${paginationTpl}
-</lu-data-table>
+			template: `<lu-data-table-wrapper${layoutFixedAttr}${hoverAttr}${cellBorderAttr}${selectableAttr}${verticalAlignAttr}${nestedAttr}${draggable}${emptyAttr}>
+	<table luDataTable>
+		<thead luDataTableHead>
+			<tr luDataTableRow${selectableLabelHeadAttr}${mixedAttr}>
+				<th luDataTableCell>${textHeader}</th>${colsHeaderContent}
+				<th luDataTableCell${inlineSizeAttr}${sortAttr}${sortWithEllipsisAttr}${alignAttr}>${textHeader}</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody${groupAttr}${expandedAttr}>
+			${tbodyTpl}
+		</tbody>${tfootTpl}
+	</table>${paginationTpl}
+</lu-data-table-wrapper>
 ${samplePortalContentTpl}${modelEditableDisplayer}`,
 		};
 	},

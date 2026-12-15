@@ -1,5 +1,5 @@
 /**
- * Available IndexTableComponent types
+ * Available IndexTableWrapperComponent types
  */
 
 export const INDEX_TABLE_ALIGN = ['start', 'center', 'end'] as const;

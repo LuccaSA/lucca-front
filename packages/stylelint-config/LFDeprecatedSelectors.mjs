@@ -1321,6 +1321,13 @@ export default [
 		objectPattern: /\.notchBox(-(wrapper|badge))?(?![\w-])/,
 		versionDeprecated: '21.1.2',
 	},
+	{
+		// The consumer now writes the native table, inside a component renamed with a `-wrapper` suffix
+		name: 'Data table / Index table',
+		objectPattern: [/(?<![\w.#="'-])lu-data-table(?![\w-])/, /(?<![\w.#="'-])lu-index-table(?![\w-])/],
+		versionDeleted: '23.0.0',
+		actions: `Remplacer \`<lu-data-table>\` par \`<lu-data-table-wrapper>\` et \`<lu-index-table>\` par \`<lu-index-table-wrapper>\`, avec un \`<table luDataTable>\` / \`<table luIndexTable>\` écrit à l’intérieur. Le schematic s’applique avec \`ng update\`.`,
+	},
 
 	// Catch-all, keep last
 	// ==============================================================================================

@@ -4,7 +4,7 @@
 
 ## Scope
 
-- `packages/ng/data-table` — `lu-data-table` + body/row/cell directives
+- `packages/ng/data-table` — `lu-data-table-wrapper` + body/row/cell directives
 - `packages/ng/index-table` — index table row/components
 - `packages/ng/sortable-list` — `lu-sortable-list` (drag-reorderable list)
 - `packages/ng/pagination` — `lu-pagination`

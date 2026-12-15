@@ -1,6 +1,7 @@
 import {
 	IndexTableBodyComponent,
-	IndexTableComponent,
+	IndexTableWrapperComponent,
+	IndexTableDirective,
 	IndexTableHeadComponent,
 	IndexTableRowCellComponent,
 	IndexTableRowCellHeaderComponent,
@@ -30,7 +31,8 @@ export default {
 	decorators: [
 		moduleMetadata({
 			imports: [
-				IndexTableComponent,
+				IndexTableWrapperComponent,
+				IndexTableDirective,
 				IndexTableBodyComponent,
 				IndexTableRowComponent,
 				IndexTableRowCellComponent,
@@ -51,52 +53,54 @@ function getTemplate(args: BasicStory): string {
 	const layoutFixedAttr = args.layoutFixed ? ` layoutFixed class="pr-u-flexShrink1"` : ``;
 
 	return `<lu-scroll-box>
-	<lu-index-table${layoutFixedAttr}>
-		<thead luIndexTableHead>
-			<tr luIndexTableRow>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-				<th luIndexTableCell>Label</th>
-			</tr>
-		</thead>
-		<tbody luIndexTableBody>
-			<tr luIndexTableRow>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-			</tr>
-			<tr luIndexTableRow>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-			</tr>
-			<tr luIndexTableRow>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-				<td luIndexTableCell>Content</td>
-			</tr>
-		</tbody>${paginationTpl}
-	</lu-index-table>
+	<lu-index-table-wrapper${layoutFixedAttr}>
+		<table luIndexTable>
+			<thead luIndexTableHead>
+				<tr luIndexTableRow>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+					<th luIndexTableCell>Label</th>
+				</tr>
+			</thead>
+			<tbody luIndexTableBody>
+				<tr luIndexTableRow>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+				</tr>
+				<tr luIndexTableRow>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+				</tr>
+				<tr luIndexTableRow>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+					<td luIndexTableCell>Content</td>
+				</tr>
+			</tbody>
+		</table>${paginationTpl}
+	</lu-index-table-wrapper>
 </lu-scroll-box>
 `;
 }
@@ -106,7 +110,7 @@ const Template = (args: BasicStory) => ({
 	template: getTemplate(args),
 	styles: [
 		`
-			lu-index-table {
+			lu-index-table-wrapper {
 				min-inline-size: 1200px;
 			}
 		`,

@@ -1,10 +1,19 @@
 import { AsyncPipe } from '@angular/common';
 import { provideRouter, RouterLink } from '@angular/router';
-import { DataTableBodyComponent, DataTableComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
+import {
+	DataTableBodyComponent,
+	DataTableWrapperComponent,
+	DataTableDirective,
+	DataTableHeadComponent,
+	DataTableRowCellComponent,
+	DataTableRowCellHeaderComponent,
+	DataTableRowComponent,
+} from '@lucca-front/ng/data-table';
 import {
 	IndexTableActionComponent,
 	IndexTableBodyComponent,
-	IndexTableComponent,
+	IndexTableWrapperComponent,
+	IndexTableDirective,
 	IndexTableHeadComponent,
 	IndexTableRowCellComponent,
 	IndexTableRowCellHeaderComponent,
@@ -22,13 +31,15 @@ export default {
 				LinkComponent,
 				RouterLink,
 				AsyncPipe,
-				DataTableComponent,
+				DataTableWrapperComponent,
+				DataTableDirective,
 				DataTableHeadComponent,
 				DataTableRowCellComponent,
 				DataTableBodyComponent,
 				DataTableRowComponent,
 				DataTableRowCellHeaderComponent,
-				IndexTableComponent,
+				IndexTableWrapperComponent,
+				IndexTableDirective,
 				IndexTableHeadComponent,
 				IndexTableBodyComponent,
 				IndexTableRowCellComponent,
@@ -47,53 +58,57 @@ export default {
 			props: {
 				tick$: timer(0, 1000),
 			},
-			template: `<lu-data-table>
-    <thead luDataTableHead>
-        <tr luDataTableRow>
-            <th luDataTableCell>header</th>
-            <th luDataTableCell>header</th>
-						<th luDataTableCell>header</th>
-        </tr>
-    </thead>
-    <tbody luDataTableBody>
-        <tr luDataTableRow>
-				<tr luDataTableRow>
-						<th luDataTableCell>header</th>
-            <td luDataTableCell><a luLink href="https://www.example.org" external>External link</a></td>
-            <td luDataTableCell>cell</td>
-        </tr>
-        <tr luDataTableRow>
-						<th luDataTableCell>header</th>
-            <td luDataTableCell><a luLink href="https://www.example.org" external>External link</a></td>
-            <td luDataTableCell>cell</td>
-        </tr>
-    </tbody>
-</lu-data-table><br />
-<lu-index-table>
-    <thead luIndexTableHead>
-        <tr luIndexTableRow>
-            <th luIndexTableCell>header</th>
-            <th luIndexTableCell>header</th>
-            <th luIndexTableCell>header</th>
-        </tr>
-    </thead>
-    <tbody luIndexTableBody>
-        <tr luIndexTableRow>
-            <th luIndexTableCell>
-                <a luIndexTableAction href="#">action</a>
-            </th>
-            <td luIndexTableCell><a luLink href="https://www.example.org" external>External link</a></td>
-            <td luIndexTableCell>cell</td>
-        </tr>
-        <tr luIndexTableRow>
-            <th luIndexTableCell>
-                <a luIndexTableAction href="#">action</a>
-            </th>
-            <td luIndexTableCell><a luLink href="https://www.example.org" external>External link</a></td>
-            <td luIndexTableCell>cell</td>
-        </tr>
-    </tbody>
-</lu-index-table>
+			template: `<lu-data-table-wrapper>
+	<table luDataTable>
+	    <thead luDataTableHead>
+	        <tr luDataTableRow>
+	            <th luDataTableCell>header</th>
+	            <th luDataTableCell>header</th>
+							<th luDataTableCell>header</th>
+	        </tr>
+	    </thead>
+	    <tbody luDataTableBody>
+	        <tr luDataTableRow>
+					<tr luDataTableRow>
+							<th luDataTableCell>header</th>
+	            <td luDataTableCell><a luLink href="https://www.example.org" external>External link</a></td>
+	            <td luDataTableCell>cell</td>
+	        </tr>
+	        <tr luDataTableRow>
+							<th luDataTableCell>header</th>
+	            <td luDataTableCell><a luLink href="https://www.example.org" external>External link</a></td>
+	            <td luDataTableCell>cell</td>
+	        </tr>
+	    </tbody>
+	</table>
+</lu-data-table-wrapper><br />
+<lu-index-table-wrapper>
+	<table luIndexTable>
+	    <thead luIndexTableHead>
+	        <tr luIndexTableRow>
+	            <th luIndexTableCell>header</th>
+	            <th luIndexTableCell>header</th>
+	            <th luIndexTableCell>header</th>
+	        </tr>
+	    </thead>
+	    <tbody luIndexTableBody>
+	        <tr luIndexTableRow>
+	            <th luIndexTableCell>
+	                <a luIndexTableAction href="#">action</a>
+	            </th>
+	            <td luIndexTableCell><a luLink href="https://www.example.org" external>External link</a></td>
+	            <td luIndexTableCell>cell</td>
+	        </tr>
+	        <tr luIndexTableRow>
+	            <th luIndexTableCell>
+	                <a luIndexTableAction href="#">action</a>
+	            </th>
+	            <td luIndexTableCell><a luLink href="https://www.example.org" external>External link</a></td>
+	            <td luIndexTableCell>cell</td>
+	        </tr>
+	    </tbody>
+	</table>
+</lu-index-table-wrapper>
 			`,
 		};
 	},

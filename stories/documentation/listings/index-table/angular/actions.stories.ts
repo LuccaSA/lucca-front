@@ -6,7 +6,8 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import {
 	IndexTableActionComponent,
 	IndexTableBodyComponent,
-	IndexTableComponent,
+	IndexTableWrapperComponent,
+	IndexTableDirective,
 	IndexTableFootComponent,
 	IndexTableHeadComponent,
 	IndexTableRowCellComponent,
@@ -41,7 +42,8 @@ export default {
 	decorators: [
 		moduleMetadata({
 			imports: [
-				IndexTableComponent,
+				IndexTableWrapperComponent,
+				IndexTableDirective,
 				IndexTableBodyComponent,
 				IndexTableRowComponent,
 				IndexTableRowCellComponent,
@@ -103,24 +105,26 @@ function getTemplate(args: BasicStory): string {
 				<button type="button" luButton luTooltip="Modifier" luTooltipOnlyForDisplay>
 					<lu-icon icon="officePen" alt="Modifier" />
 				</button>`;
-	return `<lu-index-table${layoutFixedAttr}>
-	<thead luIndexTableHead>
-		<tr luIndexTableRow>
-			<th luIndexTableCell>Label</th>
-			<th luIndexTableCell>Label</th>
-			<th luIndexTableCell actions${sizeAttr}>Label</th>
-		</tr>
-	</thead>
-	<tbody luIndexTableBody>
-		<tr luIndexTableRow>
-			<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
-			<td luIndexTableCell>Content Content Content</td>
-			<td luIndexTableCell align="end">
-				${actionsTpl}
-			</td>
-		</tr>
-	</tbody>
-</lu-index-table>${dropdownTpl}
+	return `<lu-index-table-wrapper${layoutFixedAttr}>
+	<table luIndexTable>
+		<thead luIndexTableHead>
+			<tr luIndexTableRow>
+				<th luIndexTableCell>Label</th>
+				<th luIndexTableCell>Label</th>
+				<th luIndexTableCell actions${sizeAttr}>Label</th>
+			</tr>
+		</thead>
+		<tbody luIndexTableBody>
+			<tr luIndexTableRow>
+				<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
+				<td luIndexTableCell>Content Content Content</td>
+				<td luIndexTableCell align="end">
+					${actionsTpl}
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</lu-index-table-wrapper>${dropdownTpl}
 `;
 }
 

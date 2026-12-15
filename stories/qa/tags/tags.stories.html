@@ -358,7 +358,9 @@
 							<tr class="dataTable-body-row">
 								<th class="dataTable-body-row-cell">header</th>
 								<td class="dataTable-body-row-cell">
-									<span class="tag"><span class="lucca-icon icon-heart" aria-hidden="true"></span> <span class="tag-content">Text</span></span>
+									<span class="tag"
+										><span class="lucca-icon icon-heart" aria-hidden="true"></span> <span class="tag-content">Text</span></span
+									>
 								</td>
 							</tr>
 						</tbody>
@@ -366,24 +368,26 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell><lu-tag label="Text" /></td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell><lu-tag icon="heart" label="Text" /></td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell><lu-tag label="Text" /></td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell><lu-tag icon="heart" label="Text" /></td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -408,31 +412,35 @@
 								<a href="#" class="indexTable-body-row-cell-link">Content</a>
 							</td>
 							<td class="indexTable-body-row-cell mod-allowTextSelection">
-								<span class="tag"><span class="lucca-icon icon-heart" aria-hidden="true"></span> <span class="tag-content">Text</span></span>
+								<span class="tag"
+									><span class="lucca-icon icon-heart" aria-hidden="true"></span> <span class="tag-content">Text</span></span
+								>
 							</td>
 						</tr>
 					</tbody>
 				</table>
 			</td>
 			<td>
-				<lu-index-table>
-					<thead luIndexTableHead>
-						<tr luIndexTableRow>
-							<th luIndexTableCell>Label</th>
-							<th luIndexTableCell>Label</th>
-						</tr>
-					</thead>
-					<tbody luIndexTableBody>
-						<tr luIndexTableRow>
-							<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
-							<td luIndexTableCell><lu-tag label="Text" /></td>
-						</tr>
-						<tr luIndexTableRow>
-							<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
-							<td luIndexTableCell><lu-tag icon="heart" label="Text" /></td>
-						</tr>
-					</tbody>
-				</lu-index-table>
+				<lu-index-table-wrapper>
+					<table luIndexTable>
+						<thead luIndexTableHead>
+							<tr luIndexTableRow>
+								<th luIndexTableCell>Label</th>
+								<th luIndexTableCell>Label</th>
+							</tr>
+						</thead>
+						<tbody luIndexTableBody>
+							<tr luIndexTableRow>
+								<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
+								<td luIndexTableCell><lu-tag label="Text" /></td>
+							</tr>
+							<tr luIndexTableRow>
+								<th luIndexTableCell><a href="#" luIndexTableAction>Content</a></th>
+								<td luIndexTableCell><lu-tag icon="heart" label="Text" /></td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-index-table-wrapper>
 			</td>
 		</tr>
 	</tbody>

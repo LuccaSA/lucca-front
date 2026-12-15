@@ -3,7 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import {
 	DataTableBodyComponent,
-	DataTableComponent,
+	DataTableWrapperComponent,
+	DataTableDirective,
 	DataTableFootComponent,
 	DataTableHeadComponent,
 	DataTableRowCellComponent,
@@ -41,7 +42,8 @@ export default {
 	decorators: [
 		moduleMetadata({
 			imports: [
-				DataTableComponent,
+				DataTableWrapperComponent,
+				DataTableDirective,
 				DataTableHeadComponent,
 				DataTableBodyComponent,
 				DataTableFootComponent,
@@ -61,34 +63,36 @@ export default {
 
 	render: (args, { argTypes }) => {
 		return {
-			styles: [`lu-data-table { max-block-size: 15rem; max-inline-size: 30rem; inline-size: fit-content }`],
-			template: `<lu-data-table>
-	<thead luDataTableHead>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-		</tr>
-		<tr-component />
-	</tbody>
-</lu-data-table>`,
+			styles: [`lu-data-table-wrapper { max-block-size: 15rem; max-inline-size: 30rem; inline-size: fit-content }`],
+			template: `<lu-data-table-wrapper>
+	<table luDataTable>
+		<thead luDataTableHead>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+			</tr>
+			<tr-component />
+		</tbody>
+	</table>
+</lu-data-table-wrapper>`,
 		};
 	},
 } as Meta;

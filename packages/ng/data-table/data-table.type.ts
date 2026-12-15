@@ -1,5 +1,5 @@
 /**
- * Available DataTableComponent Types
+ * Available DataTableWrapperComponent Types
  */
 
 export const DATA_TABLE_SORT = ['none', 'ascending', 'descending'] as const;

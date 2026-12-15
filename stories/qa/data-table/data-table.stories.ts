@@ -5,7 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import {
 	DataTableBodyComponent,
-	DataTableComponent,
+	DataTableWrapperComponent,
+	DataTableDirective,
 	DataTableFootComponent,
 	DataTableHeadComponent,
 	DataTableRowCellComponent,
@@ -29,7 +30,8 @@ import { CDN_URL } from '@lucca-front/ng/core';
 	selector: 'data-table-stories',
 	templateUrl: './data-table.stories.html',
 	imports: [
-		DataTableComponent,
+		DataTableWrapperComponent,
+		DataTableDirective,
 		DataTableHeadComponent,
 		DataTableBodyComponent,
 		DataTableFootComponent,

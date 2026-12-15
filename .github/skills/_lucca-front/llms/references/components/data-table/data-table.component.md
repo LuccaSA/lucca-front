@@ -58,7 +58,7 @@ Dans un tableau, privilégiez l'attribut `external` sur vos liens. L'icône asso
 ```js
 import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { DATA_TABLE_ALIGN, DATA_TABLE_SORT, DATA_TABLE_VERTICAL_ALIGN, DataTableBodyComponent, DataTableComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent, luDataTableTranslations } from '@lucca-front/ng/data-table';
+import { DATA_TABLE_ALIGN, DATA_TABLE_SORT, DATA_TABLE_VERTICAL_ALIGN, DataTableBodyComponent, DataTableWrapperComponent, DataTableDirective, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent, luDataTableTranslations } from '@lucca-front/ng/data-table';
 import { EmptyStateSectionComponent } from '@lucca-front/ng/empty-state';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TextInputComponent } from '@lucca-front/ng/forms';
@@ -68,24 +68,26 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 ```
 
 ```html
-<lu-data-table>
-	<thead luDataTableHead>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<td luDataTableCell>cell</td>
-		</tr>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<td luDataTableCell>cell</td>
-		</tr>
-	</tbody>
-</lu-data-table>
+<lu-data-table-wrapper>
+	<table luDataTable>
+		<thead luDataTableHead>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<td luDataTableCell>cell</td>
+			</tr>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<td luDataTableCell>cell</td>
+			</tr>
+		</tbody>
+	</table>
+</lu-data-table-wrapper>
 ```
 
 ### Draggable
@@ -95,26 +97,28 @@ Le drag and drop est porté par Angular CDK [drag-drop](https://angular.dev/guid
 ```js
 import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { DataTableBodyComponent, DataTableComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
+import { DataTableBodyComponent, DataTableWrapperComponent, DataTableDirective, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
 ```
 
 ```html
-<lu-data-table [selectable]="selectable()" drag>
-	<thead luDataTableHead>
-		<tr luDataTableRow>
-			<th luDataTableCell>Header</th>
-			<th luDataTableCell>Cell</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody cdkDropList (cdkDropListDropped)="onDrop($event)">
-		@for (item of listItem; track $index) {
-			<tr luDataTableRow selectedLabel="selectable" draggable cdkDrag>
-				<th luDataTableCell>{{ item.header }}</th>
-				<td luDataTableCell>{{ item.cell }}</td>
+<lu-data-table-wrapper [selectable]="selectable()" drag>
+	<table luDataTable>
+		<thead luDataTableHead>
+			<tr luDataTableRow>
+				<th luDataTableCell>Header</th>
+				<th luDataTableCell>Cell</th>
 			</tr>
-		}
-	</tbody>
-</lu-data-table>
+		</thead>
+		<tbody luDataTableBody cdkDropList (cdkDropListDropped)="onDrop($event)">
+			@for (item of listItem; track $index) {
+				<tr luDataTableRow selectedLabel="selectable" draggable cdkDrag>
+					<th luDataTableCell>{{ item.header }}</th>
+					<td luDataTableCell>{{ item.cell }}</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</lu-data-table-wrapper>
 ```
 
 ### Inject
@@ -123,7 +127,7 @@ import { DataTableBodyComponent, DataTableComponent, DataTableFootComponent, Dat
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { DataTableBodyComponent, DataTableComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
+import { DataTableBodyComponent, DataTableWrapperComponent, DataTableDirective, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TextInputComponent } from '@lucca-front/ng/forms';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -144,33 +148,35 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 ```
 
 ```html
-<lu-data-table>
-	<thead luDataTableHead>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-		</tr>
-		<tr-component />
-	</tbody>
-</lu-data-table>
+<lu-data-table-wrapper>
+	<table luDataTable>
+		<thead luDataTableHead>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+			</tr>
+			<tr-component />
+		</tbody>
+	</table>
+</lu-data-table-wrapper>
 ```
 
 ### Overflow
@@ -178,7 +184,7 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 ```js
 import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { DataTableBodyComponent, DataTableComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
+import { DataTableBodyComponent, DataTableWrapperComponent, DataTableDirective, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TextInputComponent } from '@lucca-front/ng/forms';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -187,42 +193,44 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 ```
 
 ```html
-<lu-data-table>
-	<thead luDataTableHead>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-			<th luDataTableCell>header</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-		</tr>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-			<td luDataTableCell>cell</td>
-		</tr>
-	</tbody>
-</lu-data-table>
+<lu-data-table-wrapper>
+	<table luDataTable>
+		<thead luDataTableHead>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+				<th luDataTableCell>header</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+			</tr>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+				<td luDataTableCell>cell</td>
+			</tr>
+		</tbody>
+	</table>
+</lu-data-table-wrapper>
 ```
 
 ### Responsive
@@ -230,7 +238,7 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 ```js
 import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { DataTableBodyComponent, DataTableComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
+import { DataTableBodyComponent, DataTableWrapperComponent, DataTableDirective, DataTableFootComponent, DataTableHeadComponent, DataTableRowCellComponent, DataTableRowCellHeaderComponent, DataTableRowComponent } from '@lucca-front/ng/data-table';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TextInputComponent } from '@lucca-front/ng/forms';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -241,24 +249,26 @@ import { IconComponent } from '@lucca-front/ng/icon';
 	{
 		layoutFixedAtMediaMinS: true,
 	};
-<lu-data-table [responsive]="layoutfixed">
-	<thead luDataTableHead>
-		<tr luDataTableRow>
-			<th luDataTableCell>header header header</th>
-			<th luDataTableCell>header</th>
-		</tr>
-	</thead>
-	<tbody luDataTableBody>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<td luDataTableCell>cell</td>
-		</tr>
-		<tr luDataTableRow>
-			<th luDataTableCell>header</th>
-			<td luDataTableCell>cell</td>
-		</tr>
-	</tbody>
-</lu-data-table>
+<lu-data-table-wrapper [responsive]="layoutfixed">
+	<table luDataTable>
+		<thead luDataTableHead>
+			<tr luDataTableRow>
+				<th luDataTableCell>header header header</th>
+				<th luDataTableCell>header</th>
+			</tr>
+		</thead>
+		<tbody luDataTableBody>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<td luDataTableCell>cell</td>
+			</tr>
+			<tr luDataTableRow>
+				<th luDataTableCell>header</th>
+				<td luDataTableCell>cell</td>
+			</tr>
+		</tbody>
+	</table>
+</lu-data-table-wrapper>
 ```
 
 ## HTML/CSS

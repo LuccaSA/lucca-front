@@ -45,34 +45,36 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-					<tfoot luDataTableFoot>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tfoot>
-				</lu-data-table>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+						<tfoot luDataTableFoot>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tfoot>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -140,34 +142,36 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell sort="null">header</th>
-							<th luDataTableCell sort="ascending">header</th>
-							<th luDataTableCell sort="descending">header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-					<tfoot luDataTableFoot>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tfoot>
-				</lu-data-table>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell sort="null">header</th>
+								<th luDataTableCell sort="ascending">header</th>
+								<th luDataTableCell sort="descending">header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+						<tfoot luDataTableFoot>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tfoot>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -221,24 +225,26 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table layoutFixed>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell sort="ascending" inlineSize="8rem">Sort with wrap and a somewhat long label</th>
-							<th luDataTableCell sort="ascending" inlineSize="14rem" sortWithEllipsis>Ellipsis, no overflow</th>
-							<th luDataTableCell sort="ascending" inlineSize="6rem" sortWithEllipsis>
-								Ellipsis, with overflow because this label is long
-							</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper layoutFixed>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell sort="ascending" inlineSize="8rem">Sort with wrap and a somewhat long label</th>
+								<th luDataTableCell sort="ascending" inlineSize="14rem" sortWithEllipsis>Ellipsis, no overflow</th>
+								<th luDataTableCell sort="ascending" inlineSize="6rem" sortWithEllipsis>
+									Ellipsis, with overflow because this label is long
+								</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -276,34 +282,36 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell [align]="'left'">header</th>
-							<th luDataTableCell [align]="'center'">header</th>
-							<th luDataTableCell [align]="'end'">header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell [align]="'left'">header</th>
-							<td luDataTableCell [align]="'center'">cell</td>
-							<td luDataTableCell [align]="'end'">cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell [align]="'left'">header</th>
-							<td luDataTableCell [align]="'center'">cell</td>
-							<td luDataTableCell [align]="'end'">cell</td>
-						</tr>
-					</tbody>
-					<tfoot luDataTableFoot>
-						<tr luDataTableRow>
-							<th luDataTableCell [align]="'left'">header</th>
-							<td luDataTableCell [align]="'center'">cell</td>
-							<td luDataTableCell [align]="'end'">cell</td>
-						</tr>
-					</tfoot>
-				</lu-data-table>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell [align]="'left'">header</th>
+								<th luDataTableCell [align]="'center'">header</th>
+								<th luDataTableCell [align]="'end'">header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell [align]="'left'">header</th>
+								<td luDataTableCell [align]="'center'">cell</td>
+								<td luDataTableCell [align]="'end'">cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell [align]="'left'">header</th>
+								<td luDataTableCell [align]="'center'">cell</td>
+								<td luDataTableCell [align]="'end'">cell</td>
+							</tr>
+						</tbody>
+						<tfoot luDataTableFoot>
+							<tr luDataTableRow>
+								<th luDataTableCell [align]="'left'">header</th>
+								<td luDataTableCell [align]="'center'">cell</td>
+								<td luDataTableCell [align]="'end'">cell</td>
+							</tr>
+						</tfoot>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -386,75 +394,81 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table verticalAlign="top">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell<br />cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-					<tfoot luDataTableFoot>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell<br />cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tfoot>
-				</lu-data-table>
-				<lu-data-table verticalAlign="middle">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell<br />cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-					<tfoot luDataTableFoot>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell<br />cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tfoot>
-				</lu-data-table>
-				<lu-data-table verticalAlign="bottom">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell<br />cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-					<tfoot luDataTableFoot>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell<br />cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tfoot>
-				</lu-data-table>
+				<lu-data-table-wrapper verticalAlign="top">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell<br />cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+						<tfoot luDataTableFoot>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell<br />cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tfoot>
+					</table>
+				</lu-data-table-wrapper>
+				<lu-data-table-wrapper verticalAlign="middle">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell<br />cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+						<tfoot luDataTableFoot>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell<br />cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tfoot>
+					</table>
+				</lu-data-table-wrapper>
+				<lu-data-table-wrapper verticalAlign="bottom">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell<br />cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+						<tfoot luDataTableFoot>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell<br />cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tfoot>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -508,27 +522,29 @@
 				</form>
 			</td>
 			<td>
-				<lu-data-table selectable>
-					<thead luDataTableHead>
-						<tr luDataTableRow selectedLabel="Sélectionner toutes les lignes">
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow selectedLabel="Sélectionner cette ligne" [selected]="true">
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow selectedLabel="Sélectionner cette ligne">
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper selectable>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow selectedLabel="Sélectionner toutes les lignes">
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow selectedLabel="Sélectionner cette ligne" [selected]="true">
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow selectedLabel="Sélectionner cette ligne">
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -597,43 +613,45 @@
 				</form>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell editable>
-								<lu-form-field label="Label" hiddenLabel>
-									<lu-text-input type="text" [(ngModel)]="example" />
-								</lu-form-field>
-							</td>
-							<td luDataTableCell editable>
-								<lu-form-field label="Label" hiddenLabel>
-									<lu-text-input type="text" [(ngModel)]="example" />
-								</lu-form-field>
-							</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell editable>
-								<lu-form-field label="Label" hiddenLabel>
-									<lu-text-input type="text" [(ngModel)]="example" />
-								</lu-form-field>
-							</td>
-							<td luDataTableCell editable>
-								<lu-form-field label="Label" hiddenLabel>
-									<lu-text-input type="text" [(ngModel)]="example" />
-								</lu-form-field>
-							</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell editable>
+									<lu-form-field label="Label" hiddenLabel>
+										<lu-text-input type="text" [(ngModel)]="example" />
+									</lu-form-field>
+								</td>
+								<td luDataTableCell editable>
+									<lu-form-field label="Label" hiddenLabel>
+										<lu-text-input type="text" [(ngModel)]="example" />
+									</lu-form-field>
+								</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell editable>
+									<lu-form-field label="Label" hiddenLabel>
+										<lu-text-input type="text" [(ngModel)]="example" />
+									</lu-form-field>
+								</td>
+								<td luDataTableCell editable>
+									<lu-form-field label="Label" hiddenLabel>
+										<lu-text-input type="text" [(ngModel)]="example" />
+									</lu-form-field>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -702,43 +720,45 @@
 				</form>
 			</td>
 			<td>
-				<lu-data-table cellBorder>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell editable>
-								<lu-form-field label="Label" hiddenLabel>
-									<lu-text-input type="text" [(ngModel)]="example" />
-								</lu-form-field>
-							</td>
-							<td luDataTableCell editable>
-								<lu-form-field label="Label" hiddenLabel>
-									<lu-text-input type="text" [(ngModel)]="example" />
-								</lu-form-field>
-							</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell editable>
-								<lu-form-field label="Label" hiddenLabel>
-									<lu-text-input type="text" [(ngModel)]="example" />
-								</lu-form-field>
-							</td>
-							<td luDataTableCell editable>
-								<lu-form-field label="Label" hiddenLabel>
-									<lu-text-input type="text" [(ngModel)]="example" />
-								</lu-form-field>
-							</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper cellBorder>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell editable>
+									<lu-form-field label="Label" hiddenLabel>
+										<lu-text-input type="text" [(ngModel)]="example" />
+									</lu-form-field>
+								</td>
+								<td luDataTableCell editable>
+									<lu-form-field label="Label" hiddenLabel>
+										<lu-text-input type="text" [(ngModel)]="example" />
+									</lu-form-field>
+								</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell editable>
+									<lu-form-field label="Label" hiddenLabel>
+										<lu-text-input type="text" [(ngModel)]="example" />
+									</lu-form-field>
+								</td>
+								<td luDataTableCell editable>
+									<lu-form-field label="Label" hiddenLabel>
+										<lu-text-input type="text" [(ngModel)]="example" />
+									</lu-form-field>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -875,39 +895,41 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody groupButtonAlt="Afficher 2 lignes supplémentaires" [group]="samplePortalContent">
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-					<tbody luDataTableBody groupButtonAlt="Afficher 2 lignes supplémentaires" expanded [group]="samplePortalContent">
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody groupButtonAlt="Afficher 2 lignes supplémentaires" [group]="samplePortalContent">
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+						<tbody luDataTableBody groupButtonAlt="Afficher 2 lignes supplémentaires" expanded [group]="samplePortalContent">
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 				<ng-template #samplePortalContent>
 					group
 					<lu-numeric-badge [value]="7" />
@@ -949,34 +971,36 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table nested>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-					<tfoot luDataTableFoot>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tfoot>
-				</lu-data-table>
+				<lu-data-table-wrapper nested>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+						<tfoot luDataTableFoot>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tfoot>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1044,62 +1068,66 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table cellBorder>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell rowspan="2">header</th>
-							<th luDataTableCell colspan="2">header</th>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell rowspan="2">cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
-				<lu-data-table cellBorder [attr.style]="'block-size: 10rem'">
-					<thead luDataTableHead sticky>
-						<tr luDataTableRow>
-							<th luDataTableCell rowspan="2">header</th>
-							<th luDataTableCell colspan="2">header</th>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell rowspan="2">cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper cellBorder>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell rowspan="2">header</th>
+								<th luDataTableCell colspan="2">header</th>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell rowspan="2">cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
+				<lu-data-table-wrapper cellBorder [attr.style]="'block-size: 10rem'">
+					<table luDataTable>
+						<thead luDataTableHead sticky>
+							<tr luDataTableRow>
+								<th luDataTableCell rowspan="2">header</th>
+								<th luDataTableCell colspan="2">header</th>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell rowspan="2">cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1144,41 +1172,43 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell actions>
-								<button type="button" luButton>
-									<lu-icon icon="officePen" alt="Edit" />
-								</button>
-								<button type="button" luButton>
-									<lu-icon icon="trashDelete" alt="Delete" />
-								</button>
-							</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell actions>
-								<button type="button" luButton>
-									<lu-icon icon="officePen" alt="Edit" />
-								</button>
-								<button type="button" luButton>
-									<lu-icon icon="trashDelete" alt="Delete" />
-								</button>
-							</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell actions>
+									<button type="button" luButton>
+										<lu-icon icon="officePen" alt="Edit" />
+									</button>
+									<button type="button" luButton>
+										<lu-icon icon="trashDelete" alt="Delete" />
+									</button>
+								</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell actions>
+									<button type="button" luButton>
+										<lu-icon icon="officePen" alt="Edit" />
+									</button>
+									<button type="button" luButton>
+										<lu-icon icon="trashDelete" alt="Delete" />
+									</button>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1208,28 +1238,30 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell><span class="statusBadge">Status</span></th>
-							<td luDataTableCell>
-								<span class="tag">Tag</span>
-							</td>
-							<td luDataTableCell>
-								<span class="avatar mod-XS">
-									<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
-								</span>
-							</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell><span class="statusBadge">Status</span></th>
+								<td luDataTableCell>
+									<span class="tag">Tag</span>
+								</td>
+								<td luDataTableCell>
+									<span class="avatar mod-XS">
+										<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
+									</span>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1309,78 +1341,84 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table verticalAlign="top">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header<br />header</th>
-							<td luDataTableCell><span class="statusBadge">Status</span></td>
-							<td luDataTableCell>
-								<span class="tag">Tag</span>
-							</td>
-							<td luDataTableCell>
-								<span class="avatar mod-XS">
-									<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
-								</span>
-							</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
-				<lu-data-table verticalAlign="middle">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header<br />header</th>
-							<td luDataTableCell><span class="statusBadge">Status</span></td>
-							<td luDataTableCell>
-								<span class="tag">Tag</span>
-							</td>
-							<td luDataTableCell>
-								<span class="avatar mod-XS">
-									<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
-								</span>
-							</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
-				<lu-data-table verticalAlign="bottom">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header<br />header</th>
-							<td luDataTableCell><span class="statusBadge">Status</span></td>
-							<td luDataTableCell>
-								<span class="tag">Tag</span>
-							</td>
-							<td luDataTableCell>
-								<span class="avatar mod-XS">
-									<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
-								</span>
-							</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper verticalAlign="top">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header<br />header</th>
+								<td luDataTableCell><span class="statusBadge">Status</span></td>
+								<td luDataTableCell>
+									<span class="tag">Tag</span>
+								</td>
+								<td luDataTableCell>
+									<span class="avatar mod-XS">
+										<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
+									</span>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
+				<lu-data-table-wrapper verticalAlign="middle">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header<br />header</th>
+								<td luDataTableCell><span class="statusBadge">Status</span></td>
+								<td luDataTableCell>
+									<span class="tag">Tag</span>
+								</td>
+								<td luDataTableCell>
+									<span class="avatar mod-XS">
+										<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
+									</span>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
+				<lu-data-table-wrapper verticalAlign="bottom">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header<br />header</th>
+								<td luDataTableCell><span class="statusBadge">Status</span></td>
+								<td luDataTableCell>
+									<span class="tag">Tag</span>
+								</td>
+								<td luDataTableCell>
+									<span class="avatar mod-XS">
+										<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
+									</span>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1410,28 +1448,30 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell [align]="'start'">header</th>
-							<th luDataTableCell [align]="'center'">header</th>
-							<th luDataTableCell [align]="'end'">header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<td luDataTableCell [align]="'start'"><span class="statusBadge">Status</span></td>
-							<td luDataTableCell [align]="'center'">
-								<span class="tag">Tag</span>
-							</td>
-							<td luDataTableCell [align]="'end'">
-								<span class="avatar mod-XS">
-									<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
-								</span>
-							</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell [align]="'start'">header</th>
+								<th luDataTableCell [align]="'center'">header</th>
+								<th luDataTableCell [align]="'end'">header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<td luDataTableCell [align]="'start'"><span class="statusBadge">Status</span></td>
+								<td luDataTableCell [align]="'center'">
+									<span class="tag">Tag</span>
+								</td>
+								<td luDataTableCell [align]="'end'">
+									<span class="avatar mod-XS">
+										<img alt="" class="avatar-picture" loading="lazy" src="{{ cdnUrl }}/lucca-front/avatars/finn.png" />
+									</span>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1483,32 +1523,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table drag>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody cdkDropList (cdkDropListDropped)="drop($event)">
-						<tr luDataTableRow draggable cdkDrag>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow draggable cdkDrag>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow draggable cdkDrag>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper drag>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody cdkDropList (cdkDropListDropped)="drop($event)">
+							<tr luDataTableRow draggable cdkDrag>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow draggable cdkDrag>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow draggable cdkDrag>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1544,32 +1586,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table layoutFixed>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell fixedWidth="8rem">header</th>
-							<th luDataTableCell fixedWidth="4rem">header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper layoutFixed>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell fixedWidth="8rem">header</th>
+								<th luDataTableCell fixedWidth="4rem">header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1605,32 +1649,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table [responsive]="layoutFixed">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell fixedWidth="8rem">header</th>
-							<th luDataTableCell fixedWidth="4rem">header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper [responsive]="layoutFixed">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell fixedWidth="8rem">header</th>
+								<th luDataTableCell fixedWidth="4rem">header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1666,32 +1712,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table [attr.style]="'block-size: 8rem'">
-					<thead luDataTableHead sticky>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper [attr.style]="'block-size: 8rem'">
+					<table luDataTable>
+						<thead luDataTableHead sticky>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1745,33 +1793,35 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
+				<lu-data-table-wrapper>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
 					<lu-pagination dataTablePagination from="1" to="20" itemsCount="27" isFirstPage />
-				</lu-data-table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1807,32 +1857,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table stickyColsStart="1" [attr.style]="'inline-size: 12rem'">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper stickyColsStart="1" [attr.style]="'inline-size: 12rem'">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1868,32 +1920,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table stickyColsStart="1" stickyColsEnd="1" [attr.style]="'inline-size: 12rem'">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper stickyColsStart="1" stickyColsEnd="1" [attr.style]="'inline-size: 12rem'">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1934,32 +1988,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table layoutFixed stickyColsStart="2" [attr.style]="'inline-size: 12rem'">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell fixedWidth="5rem">header</th>
-							<th luDataTableCell fixedWidth="5rem">header</th>
-							<th luDataTableCell fixedWidth="5rem">header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper layoutFixed stickyColsStart="2" [attr.style]="'inline-size: 12rem'">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell fixedWidth="5rem">header</th>
+								<th luDataTableCell fixedWidth="5rem">header</th>
+								<th luDataTableCell fixedWidth="5rem">header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -1997,32 +2053,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table [attr.style]="'block-size: 7rem'">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper [attr.style]="'block-size: 7rem'">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -2060,32 +2118,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table [attr.style]="'inline-size: 12rem'">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper [attr.style]="'inline-size: 12rem'">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -2123,32 +2183,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table [attr.style]="'inline-size: 12rem; block-size: 7rem'">
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper [attr.style]="'inline-size: 12rem; block-size: 7rem'">
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -2186,32 +2248,34 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table stickyColsStart="1" stickyColsEnd="1" [attr.style]="'inline-size: 12rem; block-size: 7rem'">
-					<thead luDataTableHead sticky>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<td luDataTableCell>cell</td>
-							<td luDataTableCell>cell</td>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper stickyColsStart="1" stickyColsEnd="1" [attr.style]="'inline-size: 12rem; block-size: 7rem'">
+					<table luDataTable>
+						<thead luDataTableHead sticky>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<td luDataTableCell>cell</td>
+								<td luDataTableCell>cell</td>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 		<tr>
@@ -2282,27 +2346,29 @@
 				</div>
 			</td>
 			<td>
-				<lu-data-table empty>
-					<thead luDataTableHead>
-						<tr luDataTableRow>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-							<th luDataTableCell>header</th>
-						</tr>
-					</thead>
-					<tbody luDataTableBody>
-						<tr luDataTableRow>
-							<th luDataTableCell colspan="3">
-								<lu-empty-state-section
-									hx="3"
-									illustration="magnifyingGlass"
-									heading="Empty State"
-									description="Flatus obsequiorum potest inanes pomerium."
-								/>
-							</th>
-						</tr>
-					</tbody>
-				</lu-data-table>
+				<lu-data-table-wrapper empty>
+					<table luDataTable>
+						<thead luDataTableHead>
+							<tr luDataTableRow>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+								<th luDataTableCell>header</th>
+							</tr>
+						</thead>
+						<tbody luDataTableBody>
+							<tr luDataTableRow>
+								<th luDataTableCell colspan="3">
+									<lu-empty-state-section
+										hx="3"
+										illustration="magnifyingGlass"
+										heading="Empty State"
+										description="Flatus obsequiorum potest inanes pomerium."
+									/>
+								</th>
+							</tr>
+						</tbody>
+					</table>
+				</lu-data-table-wrapper>
 			</td>
 		</tr>
 	</tbody>
