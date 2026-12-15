@@ -55,6 +55,17 @@ class ButtonPlainLinkHostComponent {
 	auxClicks = 0;
 }
 
+@Component({
+	selector: 'lu-button-bound-aria-host',
+	imports: [ButtonComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `<button luButton type="button" [state]="state()" [attr.aria-disabled]="unavailable()">Save</button>`,
+})
+class ButtonBoundAriaHostComponent {
+	readonly state = signal<ButtonState>('default');
+	readonly unavailable = signal<string | null>('true');
+}
+
 describe(ButtonComponent.name, () => {
 	it('Should init properly', () => {
 		const button = TestBed.createComponent(ButtonComponent).componentInstance;
@@ -175,6 +186,30 @@ describe(ButtonComponent.name, () => {
 			expect(link.getAttribute('aria-disabled')).toBe('true');
 			expect(middleClick.defaultPrevented).toBe(true);
 			expect(fixture.componentInstance.auxClicks).toBe(0);
+		});
+
+		it('should restore an aria-disabled bound by the consumer after loading', () => {
+			const fixture = TestBed.createComponent(ButtonBoundAriaHostComponent);
+			fixture.detectChanges();
+			const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+
+			fixture.componentInstance.unavailable.set(null);
+			fixture.detectChanges();
+			fixture.componentInstance.state.set('loading');
+			fixture.detectChanges();
+			expect(button.getAttribute('aria-disabled')).toBe('true');
+
+			fixture.componentInstance.state.set('default');
+			fixture.detectChanges();
+			expect(button.hasAttribute('aria-disabled')).toBe(false);
+
+			fixture.componentInstance.unavailable.set('true');
+			fixture.detectChanges();
+			fixture.componentInstance.state.set('loading');
+			fixture.detectChanges();
+			fixture.componentInstance.state.set('default');
+			fixture.detectChanges();
+			expect(button.getAttribute('aria-disabled')).toBe('true');
 		});
 
 		it('should keep an aria-disabled set by the consumer', () => {

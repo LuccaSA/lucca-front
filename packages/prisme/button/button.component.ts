@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, HostAttributeToken, inject, input, signal, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, inject, input, Renderer2, signal, ViewEncapsulation } from '@angular/core';
 import { luBooleanAttribute, Palette, PrClass, ɵeffectWithDeps, ɵHOST_DESCRIPTION } from '@lucca/prisme/core';
 import { IconComponent } from '@lucca/prisme/icon';
 import { ButtonSize, ButtonState, ButtonType } from './button.type';
@@ -15,7 +15,6 @@ import { ButtonSize, ButtonState, ButtonType } from './button.type';
 		class: 'button',
 		'[class.is-error]': 'notifyError()',
 		'[attr.disabled]': "isDisabled() && !isFocusableWhenDisabled() ? '' : null",
-		'[attr.aria-disabled]': "isDisabled() && isFocusableWhenDisabled() ? 'true' : ariaDisabledAttribute",
 		'(click)': 'triggerErrorIfNeeded()',
 		'(animationend)': 'notifyError.set(false)',
 	},
@@ -25,9 +24,7 @@ export class ButtonComponent {
 	#elementRef = inject<ElementRef<HTMLButtonElement>>(ElementRef);
 	#hostDescription = inject(ɵHOST_DESCRIPTION, { self: true, optional: true });
 	#isLink = this.#elementRef.nativeElement.tagName === 'A';
-
-	// keeps an aria-disabled set by the consumer when the button does not set it itself
-	protected readonly ariaDisabledAttribute = inject(new HostAttributeToken('aria-disabled'), { optional: true });
+	#renderer = inject(Renderer2);
 
 	readonly notifyError = signal(false);
 
@@ -90,6 +87,8 @@ export class ButtonComponent {
 	 * A link has no native disabled state: the `disabled` attribute has no effect on it.
 	 */
 	protected readonly isFocusableWhenDisabled = computed(() => this.#isLink || this.state() === 'loading' || !!this.#hostDescription?.describesHost());
+
+	readonly #setsAriaDisabled = computed(() => this.isDisabled() && this.isFocusableWhenDisabled());
 
 	readonly iconComponentRef = contentChild<IconComponent, ElementRef<HTMLElement>>(IconComponent, { read: ElementRef });
 
@@ -154,6 +153,24 @@ export class ButtonComponent {
 		const events = ['click', 'auxclick'];
 		events.forEach((type) => host.addEventListener(type, blockDisabledClick, { capture: true }));
 		inject(DestroyRef).onDestroy(() => events.forEach((type) => host.removeEventListener(type, blockDisabledClick, { capture: true })));
+
+		// Set imperatively rather than through a host binding, which would remove an aria-disabled set by the consumer,
+		// statically or through a binding that Angular does not rewrite as long as its value does not change.
+		// The consumer value is restored once the button no longer sets the attribute itself.
+		ɵeffectWithDeps([this.#setsAriaDisabled], (setsAriaDisabled, onCleanup) => {
+			if (!setsAriaDisabled) {
+				return;
+			}
+			const consumerAriaDisabled = host.getAttribute('aria-disabled');
+			this.#renderer.setAttribute(host, 'aria-disabled', 'true');
+			onCleanup(() => {
+				if (consumerAriaDisabled === null) {
+					this.#renderer.removeAttribute(host, 'aria-disabled');
+				} else {
+					this.#renderer.setAttribute(host, 'aria-disabled', consumerAriaDisabled);
+				}
+			});
+		});
 
 		ɵeffectWithDeps([this.state], (state) => {
 			if (state) {
