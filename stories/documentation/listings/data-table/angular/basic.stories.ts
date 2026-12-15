@@ -126,13 +126,6 @@ const meta = {
 			table: { category: 'story' },
 		},
 		stickyHeader: HiddenArgType,
-		hover: {
-			control: {
-				type: 'boolean',
-			},
-			description: '[Deprecated] Sans remplacement : une ligne sans action ne doit pas avoir d’effet de survol.',
-			table: { category: 'inputs' },
-		},
 		cellBorder: {
 			control: {
 				type: 'boolean',
@@ -210,6 +203,14 @@ const meta = {
 		},
 		drag: HiddenArgType,
 		intl: intlArgType(luDataTableTranslations, 'LuDataTableTranslations', 'tr[luDataTableRow]'),
+		hover: {
+			type: 'boolean',
+			control: {
+				type: 'boolean',
+			},
+			description: '[Deprecated] Sans remplacement : une ligne sans action ne doit pas avoir d’effet de survol.',
+			table: { category: 'deprecated 💀' },
+		},
 	},
 	decorators: [
 		moduleMetadata({

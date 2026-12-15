@@ -57,10 +57,6 @@ export const Basic: StoryObj<ButtonComponent> = {
 			description: 'Indique la présence d’un menu.',
 			table: { category: 'inputs' },
 		},
-		delete: {
-			description: '[Deprecated] Remplacé par <code>critical</code>.',
-			table: { disable: true },
-		},
 		prButton: {
 			description: 'Alias de <code>luButton</code>, pour une utilisation avec le sélecteur <code>prButton</code>.',
 			control: false,
@@ -73,6 +69,11 @@ export const Basic: StoryObj<ButtonComponent> = {
 				type: 'select',
 			},
 			table: { category: 'inputs' },
+		},
+		delete: {
+			type: 'boolean',
+			description: '[Deprecated] Remplacé par <code>critical</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
 		},
 	},
 	args: {

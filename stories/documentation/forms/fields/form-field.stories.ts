@@ -153,11 +153,12 @@ const meta = {
 			description: 'Disposition du champ. Généralement positionnée automatiquement par le composant projeté (ex. <code>fieldset</code> pour un groupe de radios). Two-way.',
 			table: { category: 'models', type: { summary: 'FormFieldLayout' }, defaultValue: { summary: 'default' } },
 		},
-		rolePresentationLabel: {
-			description: '[Deprecated] Sans remplacement : n’a plus d’effet, un élément <code>label</code> n’accepte aucun rôle.',
-			table: { category: 'models' },
-		},
 		intl: intlArgType(luFormFieldTranslations, 'LuFormFieldTranslations'),
+		rolePresentationLabel: {
+			type: 'boolean',
+			description: '[Deprecated] Sans remplacement : n’a plus d’effet, un élément <code>label</code> n’accepte aucun rôle.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
 	},
 	render: (args) => {
 		const { required, richContent, ...allFieldArgs } = args as typeof args & { richContent: boolean };

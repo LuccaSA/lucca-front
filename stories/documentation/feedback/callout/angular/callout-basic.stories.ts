@@ -110,11 +110,6 @@ const meta = {
 			if: { arg: 'heading', truthy: true },
 			table: { category: 'inputs' },
 		},
-		hx: {
-			control: false,
-			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
-			table: { category: 'inputs' },
-		},
 		removedChange: {
 			description: 'Événement déclenché lors de l’activation du bouton de suppression.',
 			action: 'removedChange',
@@ -139,6 +134,12 @@ const meta = {
 			table: { category: 'inputs (callout-actions)' },
 		},
 		intl: intlArgType(luCalloutTranslations, 'LuCalloutLabel'),
+		hx: {
+			type: 'number',
+			control: false,
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
 	},
 } as Meta;
 

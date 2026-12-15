@@ -26,7 +26,7 @@ import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 ## Basic Usage
 
 ```html
-<lu-box headingLevel="3" heading="Title" subheading="Subheading">Custom content</lu-box>
+<lu-box heading="Title" subheading="Subheading" headingLevel="3">Custom content</lu-box>
 ```
 
 ## API Reference
@@ -92,7 +92,7 @@ import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 
 - 📝 [Code & implementation](./box.component.md)
 
-- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-box-angular-arrow--docs)
+- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-box-angular-basic--docs)
 
 ## Changelog
 

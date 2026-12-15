@@ -35,7 +35,7 @@ import { EmptyStatePageIllustration, EmptyStatePageComponent } from '@lucca-fron
 | `bottomLeftBackground` | `bottomLeftBackground` | `string \| null` | — | — | — | — |
 | `bottomLeftForeground` | `bottomLeftForeground` | `string \| null` | — | — | — | — |
 | `contentBackgroundColor` | `contentBackgroundColor` | `string` | `'var(--pr-t-elevation-surface-default)'` | — | — | Modifie la couleur de fond du contenu (variable CSS, couleur hexadécimale, etc.). |
-| `slotTop` | `slotTop` | `PortalContent` | — | — | — | — |
+| `slotTop` | `slotTop` | `PortalContent` | — | — | — | Contenu affiché au-dessus du titre. Contenu riche : directive luEmptyStateSlotTop (l’input prévaut). |
 | `illustration` | `illustration` | `PortalContent` | — | — | — | Modifie l’illustration. |
 | `heading` | `heading` | `string` | — | — | — | Titre de l’empty state. |
 | `description` | `description` | `PortalContent` | — | — | — | Texte affiché sous le titre. Contenu riche : directive luEmptyStateDescription (l’input prévaut). |

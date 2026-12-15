@@ -33,13 +33,6 @@ const meta = {
 			table: { category: 'outputs', type: { summary: 'void' } },
 		},
 		intl: intlArgType([luCoreSelectUserTranslations, luImpersonationTranslations], 'LuImpersonationTranslations & LuCoreSelectUserTranslations'),
-		operationIds: {
-			control: {
-				type: 'object',
-			},
-			description: "[Deprecated] Remplacé par <code>uniqueOperationIds</code>. Restreint les utilisateurs à ceux accessibles via ces opérations, dans le périmètre de l'appInstanceId",
-			table: { category: 'inputs' },
-		},
 		uniqueOperationIds: {
 			control: {
 				type: 'object',
@@ -47,12 +40,21 @@ const meta = {
 			description: "Restreint les utilisateurs à ceux accessibles via ces opérations uniques ; prioritaire sur operationIds / appInstanceId, que l'API ignore alors",
 			table: { category: 'inputs' },
 		},
+		operationIds: {
+			type: 'object',
+			control: {
+				type: 'object',
+			},
+			description: "[Deprecated] Remplacé par <code>uniqueOperationIds</code>. Restreint les utilisateurs à ceux accessibles via ces opérations, dans le périmètre de l'appInstanceId",
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
 		appInstanceId: {
+			type: 'number',
 			control: {
 				type: 'number',
 			},
 			description: "[Deprecated] Remplacé par <code>uniqueOperationIds</code>. Instance d'application dans laquelle les operationIds sont résolus ; sans effet avec uniqueOperationIds",
-			table: { category: 'inputs' },
+			table: { category: 'deprecated 💀', jsDocTags: null },
 		},
 	},
 	decorators: [

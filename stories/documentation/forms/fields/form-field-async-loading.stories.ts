@@ -10,6 +10,13 @@ import { AsyncPipe } from '@angular/common';
 export default {
 	title: 'Documentation/Forms/Fields/[Test] Form Field Async Loading',
 	component: FormFieldComponent,
+	argTypes: {
+		rolePresentationLabel: {
+			type: 'boolean',
+			description: '[Deprecated] Sans remplacement : n’a plus d’effet, un élément <code>label</code> n’accepte aucun rôle.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
+	},
 	decorators: [
 		moduleMetadata({
 			imports: [FormFieldComponent, InputDirective, BrowserAnimationsModule, FormsModule, ReactiveFormsModule, AsyncPipe],

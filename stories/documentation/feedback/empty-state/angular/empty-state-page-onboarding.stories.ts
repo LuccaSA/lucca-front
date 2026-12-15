@@ -80,11 +80,6 @@ lu-empty-state-page {
 			description: 'Définit le niveau sémantique du titre.',
 			table: { category: 'inputs', defaultValue: { summary: '1' } },
 		},
-		hx: {
-			control: false,
-			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
-			table: { category: 'inputs' },
-		},
 		src: {
 			description: 'URL de l’illustration.',
 			table: { category: 'inputs (empty-state-page-illustration)' },
@@ -92,6 +87,18 @@ lu-empty-state-page {
 		alt: {
 			description: 'Texte alternatif de l’illustration restitué par les lecteurs d’écran.',
 			table: { category: 'inputs (empty-state-page-illustration)', defaultValue: { summary: "''" } },
+		},
+		hx: {
+			type: 'number',
+			control: false,
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
+		hxStyle: {
+			type: 'number',
+			control: false,
+			description: '[Deprecated] Remplacé par <code>headingStyle</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
 		},
 	},
 } as Meta;

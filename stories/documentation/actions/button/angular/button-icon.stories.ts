@@ -72,10 +72,6 @@ export const Basic: StoryObj<ButtonComponent & { label: string }> = {
 			description: 'Indique la présence d’un menu.',
 			table: { category: 'inputs' },
 		},
-		delete: {
-			description: '[Deprecated] Remplacé par <code>critical</code>.',
-			table: { disable: true },
-		},
 		size: {
 			description: 'Modifie la taille du composant.',
 			options: setStoryOptions(BUTTON_SIZE),
@@ -83,6 +79,11 @@ export const Basic: StoryObj<ButtonComponent & { label: string }> = {
 				type: 'select',
 			},
 			table: { category: 'inputs' },
+		},
+		delete: {
+			type: 'boolean',
+			description: '[Deprecated] Remplacé par <code>critical</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
 		},
 	},
 	args: {
