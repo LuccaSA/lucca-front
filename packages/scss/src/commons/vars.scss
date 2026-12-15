@@ -112,17 +112,17 @@
 	--commons-pushPanel-inlineSize: 0px;
 
 	// Insets that keep a fixed element inside the app layout main area and above any sticky footer
-	--pr-appLayout-main-insetBlockEnd: 0px;
-	--pr-appLayout-main-insetInlineEnd: var(--commons-pushPanel-inlineSize);
+	--commons-appLayout-main-insetBlockEnd: 0px;
+	--commons-appLayout-main-insetInlineEnd: var(--commons-pushPanel-inlineSize);
 
 	@supports (anchor-name: --pr-a) {
-		--pr-appLayout-main-insetBlockEnd: max(anchor(--pr-appLayout-main bottom, 0px), anchor(--pr-footer-sticky top, 0px));
-		--pr-appLayout-main-insetInlineEnd: max(var(--commons-pushPanel-inlineSize), anchor(--pr-appLayout-main right, 0px));
+		--commons-appLayout-main-insetBlockEnd: max(anchor(--pr-appLayout-main bottom, 0px), anchor(--pr-footer-sticky top, 0px));
+		--commons-appLayout-main-insetInlineEnd: max(var(--commons-pushPanel-inlineSize), anchor(--pr-appLayout-main right, 0px));
 	}
 
 	@supports not (anchor-name: --pr-a) {
 		&:has(:is(.footer, .mainLayout-content-inside-footer).mod-sticky:not(.dialog *, .lu-modal-panel *)) {
-			--pr-appLayout-main-insetBlockEnd: 4.5rem;
+			--commons-appLayout-main-insetBlockEnd: 4.5rem;
 		}
 	}
 

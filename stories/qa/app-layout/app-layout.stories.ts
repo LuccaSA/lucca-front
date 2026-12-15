@@ -85,8 +85,8 @@ import { Meta, StoryObj } from '@storybook/angular-vite';
 
 				.demo-anchored {
 					position: absolute;
-					inset-inline-end: calc(var(--pr-appLayout-main-insetInlineEnd) + var(--pr-t-spacings-150));
-					inset-block-end: calc(var(--pr-appLayout-main-insetBlockEnd) + var(--pr-t-spacings-150));
+					inset-inline-end: calc(var(--commons-appLayout-main-insetInlineEnd) + var(--pr-t-spacings-150));
+					inset-block-end: calc(var(--commons-appLayout-main-insetBlockEnd) + var(--pr-t-spacings-150));
 					inline-size: var(--pr-t-spacings-600);
 					block-size: var(--pr-t-spacings-600);
 					border-radius: var(--pr-t-border-radius-default);
