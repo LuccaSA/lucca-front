@@ -111,7 +111,7 @@ export default {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Permet de définir si la fenêtre de dialogue peut être fermée via les différentes méthodes de fermeture (bouton cancel, clic sur le backdrop, etc.).',
+			description: 'Indique si la fenêtre de dialogue peut être fermée (bouton d’annulation, clic sur le backdrop, etc.).',
 			table: { category: 'inputs' },
 		},
 		canCloseWithBackdrop: {

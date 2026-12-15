@@ -32,8 +32,7 @@ export default {
 			],
 		}),
 	],
-	render: (args) => {
-		const { required, ...fieldArgs } = args;
+	render: () => {
 		return {
 			props: {
 				form: new FormGroup({
@@ -65,10 +64,9 @@ export default {
 	},
 } as Meta;
 
-export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
+export const Template: StoryObj<FormFieldComponent> = {
 	args: {
 		label: 'Label',
-		required: true,
 		hiddenLabel: false,
 		inlineMessage: 'Helper text',
 		errorInlineMessage: 'Error helper text',

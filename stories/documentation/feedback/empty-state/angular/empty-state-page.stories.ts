@@ -226,7 +226,7 @@ export default {
 		},
 		illustration: {
 			control: false,
-			description: 'Ajoute une illustration à côté du contenu, généralement un `lu-empty-state-page-illustration` (voir la story Onboarding page). [PortalContent]',
+			description: 'Illustration à côté du contenu, généralement un `lu-empty-state-page-illustration`. [PortalContent]',
 			table: { category: 'inputs' },
 		},
 		hx: {

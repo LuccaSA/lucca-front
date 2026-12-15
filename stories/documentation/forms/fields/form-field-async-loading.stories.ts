@@ -23,7 +23,7 @@ export default {
 		}),
 	],
 	render: (args) => {
-		const { required, label, ...fieldArgs } = args;
+		const { label, ...fieldArgs } = args;
 		return {
 			props: {
 				label,
@@ -60,10 +60,9 @@ Loading...
 	},
 } as Meta;
 
-export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
+export const Template: StoryObj<FormFieldComponent> = {
 	args: {
 		label: 'Label',
-		required: true,
 		hiddenLabel: false,
 		inlineMessage: 'Helper Text',
 		errorInlineMessage: 'Error helper text',

@@ -56,7 +56,7 @@ const meta = {
 		},
 		updated: {
 			control: 'boolean',
-			description: 'Présente une étape avec des valeurs modifiées grâce aux sous-composant <code>lu-activity-feed-update</code> et <code>lu-activity-feed-update-item</code>.',
+			description: 'Étape avec des valeurs modifiées, via <code>lu-activity-feed-update</code> et <code>lu-activity-feed-update-item</code>.',
 			table: { category: 'story' },
 		},
 		attachedContent: {

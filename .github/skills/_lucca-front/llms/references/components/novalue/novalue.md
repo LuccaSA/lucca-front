@@ -25,7 +25,7 @@ import { NoValueComponent } from '@lucca-front/ng/no-value';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `alt` | `alt` | `string` | — | — | — | Texte lu par les lecteurs d’écran à la place du tiret. Par défaut, « Non renseigné », et rien quand le tiret est le seul… |
+| `alt` | `alt` | `string` | — | — | — | Texte lu par les lecteurs d’écran à la place du tiret. Par défaut : « Non renseigné ». |
 
 ### Injection tokens
 

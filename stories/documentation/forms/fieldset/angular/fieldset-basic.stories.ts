@@ -84,7 +84,7 @@ const meta = {
 			control: {
 				type: 'boolean',
 			},
-			description: "Applique la largeur maximale d'un formulaire au fieldset (cette largeur maximale est généralement appliquée par le formulaire lui-même).",
+			description: 'Applique au fieldset la largeur maximale d’un formulaire, d’habitude appliquée par le formulaire lui-même.',
 			table: { category: 'inputs (form)' },
 		},
 	},

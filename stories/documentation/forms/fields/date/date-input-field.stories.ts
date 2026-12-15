@@ -2,6 +2,7 @@ import { LOCALE_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CALENDAR_MODE, DATE2_CLEAR_BEHAVIOR, DateInputComponent } from '@lucca-front/ng/date2';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { cleanupTemplate, generateInputs, setStoryOptions } from '../../../../helpers/stories';
@@ -18,6 +19,31 @@ const meta = {
 		}),
 	],
 	argTypes: {
+		label: {
+			description: 'Modifie le label du champ.',
+			table: { category: 'inputs (form-field)' },
+		},
+		hiddenLabel: {
+			description: 'Masque le label en le conservant dans le DOM pour les lecteurs d’écran.',
+			table: { category: 'inputs (form-field)' },
+		},
+		tooltip: {
+			if: { arg: 'hiddenLabel', truthy: false },
+			description: 'Affiche une icône (?) associée à une info-bulle.',
+			table: { category: 'inputs (form-field)' },
+		},
+		inlineMessage: {
+			description: 'Ajoute un texte descriptif (aide, erreur, etc.) sous le champ de formulaire.',
+			table: { category: 'inputs (form-field)' },
+		},
+		inlineMessageState: {
+			options: setStoryOptions(INLINE_MESSAGE_STATE),
+			control: {
+				type: 'select',
+			},
+			description: 'Modifie l’état du message.',
+			table: { category: 'inputs (form-field)' },
+		},
 		min: {
 			control: 'date',
 			table: { category: 'inputs' },
@@ -39,14 +65,19 @@ const meta = {
 			control: 'boolean',
 			table: { category: 'inputs' },
 		},
-		enableOverflow: {
+		disableOverflow: {
 			control: 'boolean',
-			description: 'Autorise la sélection des jours du mois précédent ou suivant sur la vue du mois en cours.',
+			description: 'Empêche la sélection des jours du mois précédent ou suivant sur la vue du mois en cours.',
 			table: { category: 'inputs' },
 		},
-		showOverflow: {
+		hideOverflow: {
 			control: 'boolean',
-			description: 'Affiche la sélection des jours du mois précédent ou suivant sur la vue du mois en cours.',
+			description: 'Masque les jours du mois précédent ou suivant sur la vue du mois en cours.',
+			table: { category: 'inputs' },
+		},
+		hideWeekend: {
+			control: 'boolean',
+			description: 'Masque les samedis et dimanches du calendrier.',
 			table: { category: 'inputs' },
 		},
 		clearable: {

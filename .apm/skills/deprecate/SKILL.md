@@ -154,9 +154,7 @@ La doc garde l'élément déprécié : il doit se voir, pas disparaître. Cherch
 
 **Documentation** (`stories/documentation/`) :
 
-- Input, output ou model : l'argType reste visible, avec son control, mais passe dans la catégorie `deprecated 💀` (`table: { category: 'deprecated 💀' }`, outputs compris), déclarée après toutes les autres dans `argTypes` ; sa `description` commence par `[Deprecated] <action>.` (« Remplacé par <code>x</code>. », « Sans remplacement : … »). Jamais `table: { disable: true }`.
-- Pour que `deprecated` s'affiche bien en dernier : la table place d'abord les clés de `args` sans `type` dans leur argType, puis le reste dans l'ordre des `argTypes`. Donner un `type` à chaque argType de la story (`'boolean'`, `'number'`, `'string'`, `'function'` pour un output avec `action`…), puis vérifier l'ordre affiché dans Storybook. Si la meta déclare un `component`, les inputs lus par la docgen passent avant ceux de la story, dans l'ordre de la docgen : `.storybook/docgen-input-types.mjs` y renvoie déjà les membres `@deprecated` en dernier.
-- Si la meta déclare un `component`, la docgen affiche aussi le `@deprecated` du JSDoc dans un bloc encadré sous le type, en doublon de la `description` : le masquer avec `jsDocTags: null` dans la `table` de l'argType.
+- Input, output ou model : l'argType reste visible, avec son control, mais passe dans la catégorie `deprecated 💀` (`table: { category: 'deprecated 💀' }`, outputs compris), toujours affichée en dernier (`.storybook/plugins/argtypes-category-order.ts`) ; sa `description` commence par `[Deprecated] <action>.` (« Remplacé par <code>x</code>. », « Sans remplacement : … »). Jamais `table: { disable: true }`.
 - Valeur dépréciée d'un input : finir la `description` de l'argType par « La valeur <code>x</code> est dépréciée au profit de <code>y</code>. ».
 - Composant entier : `parameters.docs.description.component` commence par `⚠️ Déprécié : <action>.` ; la story reste.
 

@@ -108,7 +108,7 @@ const meta = {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Applique la largeur sur l’input plutôt que sur le FormField, afin que le label et le message d’aide conservent toute la largeur disponible.',
+			description: 'Applique la largeur à l’input plutôt qu’au FormField : le label et le message d’aide gardent toute la largeur.',
 			table: { category: 'inputs' },
 		},
 		AI: {
@@ -144,7 +144,7 @@ const meta = {
 			table: { category: 'inputs' },
 		},
 		counter: {
-			description: 'Indique le nombre de caractères maximum du champ. Cette information n’est présente qu’à titre indicatif. La longueur du champ doit également être limitée via formControl.',
+			description: 'Nombre maximum de caractères, à titre indicatif : la longueur doit aussi être limitée par le FormControl.',
 			control: { type: 'number' },
 			table: { category: 'inputs (form-field)', defaultValue: { summary: '0' } },
 		},

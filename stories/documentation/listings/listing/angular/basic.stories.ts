@@ -64,8 +64,7 @@ export const Template: StoryObj<Omit<ListingComponent, 'size'> & ListingItemComp
 			control: {
 				type: 'select',
 			},
-			description:
-				'[Story] Modifie le type de liste en activant l’input booléen correspondant : <code>checklist</code>, <code>ordered</code>, <code>orderedFancy</code> ou <code>icons</code>.<br>[v21.2] <code>orderedFancy</code>',
+			description: '[Story] Type de liste : <code>checklist</code>, <code>ordered</code>, <code>orderedFancy</code> ou <code>icons</code>.<br>[v21.2] <code>orderedFancy</code>',
 			table: { category: 'story' },
 		},
 		defaultIcon: {

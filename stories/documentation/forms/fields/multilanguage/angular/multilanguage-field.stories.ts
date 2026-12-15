@@ -101,7 +101,7 @@ const meta = {
 			table: { category: 'inputs (form-field)' },
 		},
 		hasNoInvariant: {
-			description: "[v21.3] Supprime la notion d'invariant du champ, nécessite d'être associé à un Validateur required et l'utilisation de `displayLocale`.",
+			description: '[v21.3] Supprime la notion d’invariant. Nécessite un validateur required et l’input `displayLocale`.',
 			table: { category: 'inputs' },
 		},
 		hasAIButtons: {

@@ -34,7 +34,7 @@ const meta = {
 			table: { category: 'inputs' },
 		},
 		detailsComponent: {
-			description: 'Référence du composant <code>lu-approbation-inbox-detail</code> associé, affiché dans une modale lorsqu’un élément est ouvert sous le breakpoint M. Requis.',
+			description: 'Composant <code>lu-approbation-inbox-detail</code> associé, ouvert dans une modale sous le breakpoint M. Requis.',
 			control: false,
 			table: { category: 'inputs', type: { summary: 'ApprobationInboxDetailComponent' } },
 		},

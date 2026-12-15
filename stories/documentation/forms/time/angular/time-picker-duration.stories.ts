@@ -122,7 +122,7 @@ const meta = {
 			control: {
 				type: 'select',
 			},
-			description: 'Modifie le pas d’incrémentation. Dépend de `unit` : en `days`, un pas parmi `P1D` (par défaut), `P0.5D`, `P0.25D`, `P0.125D` et `P0.1D`.',
+			description: 'Pas d’incrémentation en unité `days` : `P1D` (par défaut), `P0.5D`, `P0.25D`, `P0.125D` ou `P0.1D`.',
 			table: { category: 'inputs' },
 		},
 		maxHoursMinutes: {
@@ -131,8 +131,7 @@ const meta = {
 			control: {
 				type: 'text',
 			},
-			description:
-				'[v21.1] Définit une valeur maximale. Dépend de `unit` : en `hoursMinutes`, `PT99H` par défaut. En unité `days`, les pas prévus sont `P1D`, `P0.5D`, `P0.25D`, `P0.125D` et `P0.1D`.',
+			description: '[v21.1] Valeur maximale. En unité `hoursMinutes`, `PT99H` par défaut.',
 			table: { category: 'inputs' },
 		},
 		maxDays: {

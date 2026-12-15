@@ -70,13 +70,12 @@ const meta = {
 		calendarMode: {
 			control: 'select',
 			options: setStoryOptions(CALENDAR_MODE),
-			description: 'Vue affichée par le calendrier à l’ouverture (jour, mois ou année), indépendamment du mode de sélection. Vaut `mode` par défaut. Two-way.',
+			description: 'Vue du calendrier à l’ouverture (jour, mois ou année), indépendante du mode de sélection. Vaut `mode` par défaut.',
 			table: { category: 'models', type: { summary: 'CalendarMode | null' } },
 		},
 		humanized: {
 			control: 'boolean',
-			description:
-				'[v22.0] Affiche la date sélectionnée en langage naturel lorsque le champ n’a pas le focus : « Hier », « Aujourd’hui » ou « Demain » en mode `day`, « Mars 2026 » en mode `month`. Les autres dates, ainsi que les modes `week` et `year`, conservent leur format numérique. La saisie reste toujours numérique.',
+			description: '[v22.0] Affiche la date en langage naturel hors focus (« Hier », « Mars 2026 »). La saisie reste numérique.',
 			table: { category: 'inputs' },
 		},
 		focusedDate: {

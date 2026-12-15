@@ -37,7 +37,7 @@ const meta = {
 			control: {
 				type: 'object',
 			},
-			description: "Restreint les utilisateurs à ceux accessibles via ces opérations uniques ; prioritaire sur operationIds / appInstanceId, que l'API ignore alors",
+			description: 'Restreint les utilisateurs à ceux accessibles via ces opérations uniques. Prioritaire sur operationIds et appInstanceId.',
 			table: { category: 'inputs' },
 		},
 		operationIds: {
@@ -45,7 +45,7 @@ const meta = {
 			control: {
 				type: 'object',
 			},
-			description: "[Deprecated] Remplacé par <code>uniqueOperationIds</code>. Restreint les utilisateurs à ceux accessibles via ces opérations, dans le périmètre de l'appInstanceId",
+			description: '[Deprecated] Remplacé par <code>uniqueOperationIds</code>. Opérations qui restreignent les utilisateurs, dans l’appInstanceId.',
 			table: { category: 'deprecated 💀', jsDocTags: null },
 		},
 		appInstanceId: {
@@ -53,7 +53,7 @@ const meta = {
 			control: {
 				type: 'number',
 			},
-			description: "[Deprecated] Remplacé par <code>uniqueOperationIds</code>. Instance d'application dans laquelle les operationIds sont résolus ; sans effet avec uniqueOperationIds",
+			description: '[Deprecated] Remplacé par <code>uniqueOperationIds</code>. Instance d’application où sont résolus les operationIds.',
 			table: { category: 'deprecated 💀', jsDocTags: null },
 		},
 	},

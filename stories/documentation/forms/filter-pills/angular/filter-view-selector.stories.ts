@@ -34,7 +34,7 @@ export default {
 			table: { category: 'inputs', type: { summary: '(view: T) => string' } },
 		},
 		optionComparer: {
-			description: 'Fonction de comparaison de deux vues pour la sélection. Même convention que <code>lu-simple-select</code> : comparaison structurelle par défaut.',
+			description: 'Fonction qui compare deux vues pour la sélection, comme dans <code>lu-simple-select</code>. Structurelle par défaut.',
 			control: false,
 			table: { category: 'inputs', type: { summary: 'LuOptionComparer<T>' } },
 		},
@@ -44,8 +44,7 @@ export default {
 			table: { category: 'inputs', type: { summary: '(view: T) => unknown' } },
 		},
 		isViewEditable: {
-			description:
-				'Fonction indiquant si une vue peut être renommée ou supprimée. Les autres vues, par exemple les vues prédéfinies, sont listées sans menu d’options. Toutes les vues sont modifiables par défaut. Passer un type guard pour affiner le type émis par <code>renameView</code> et <code>deleteView</code>.',
+			description: 'Fonction indiquant si une vue peut être renommée ou supprimée. Toutes les vues le sont par défaut.',
 			control: false,
 			table: { category: 'inputs', type: { summary: '((view: T) => view is TEditable) | ((view: T) => boolean)' } },
 		},

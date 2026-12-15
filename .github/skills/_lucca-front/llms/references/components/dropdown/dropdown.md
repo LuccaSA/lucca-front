@@ -38,7 +38,7 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive l’action : elle ne peut plus être déclenchée et ne ferme pas le dropdown. Utilisé dans le template de la story… |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive l’action, qui ne ferme plus le dropdown. Utilisé dans le template de la story. |
 | `critical` | `critical` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un style critique à l’action (ex. suppression). Utilisé dans le template de la story. |
 
 ### DropdownDividerComponent (component)

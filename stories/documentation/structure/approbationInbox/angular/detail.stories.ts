@@ -33,11 +33,11 @@ const meta = {
 			table: { category: 'inputs (approbation-inbox-detail-header)' },
 		},
 		overdue: {
-			description: 'Affiche un badge de statut « En retard » à droite du titre. Ignoré si du contenu est projeté via `approbationInboxDetailTitleTrailing`.',
+			description: 'Affiche un badge « En retard » à droite du titre, sauf si du contenu y est projeté.',
 			table: { category: 'inputs (approbation-inbox-detail-header)' },
 		},
 		titleTrailing: {
-			description: 'Exemple de contenu personnalisé projeté à droite du titre via `approbationInboxDetailTitleTrailing`. Remplace le badge `overdue`.',
+			description: 'Contenu projeté à droite du titre via `approbationInboxDetailTitleTrailing`. Remplace le badge `overdue`.',
 			table: { category: 'story' },
 		},
 		moreActions: {

@@ -107,6 +107,9 @@ export const SelectAll = generateStory({
 		'@lucca-front/ng/core-select': ['LuCoreSelectTotalCountDirective'],
 	},
 	storyPartial: {
+		argTypes: {
+			legumeSelection: HiddenArgType,
+		},
 		args: {
 			legumeSelection: { mode: 'none' },
 			keepSearchAfterSelection: false,
@@ -173,7 +176,7 @@ export const InputWidth = generateStory({
 				name: '↳ widthOnInput',
 				if: { arg: 'width', truthy: true },
 				control: { type: 'boolean' },
-				description: 'Applique la largeur sur le select plutôt que sur le <lu-form-field>, afin que le label et le message d’aide conservent toute la largeur disponible.',
+				description: 'Applique la largeur au select plutôt qu’au <lu-form-field> : le label et le message d’aide gardent toute la largeur.',
 				table: { category: 'inputs' },
 			},
 		},
@@ -205,8 +208,8 @@ export const WithFormField = generateStory({
 			keepSearchAfterSelection: false,
 		},
 		argTypes: {
-			clearable: { control: { type: 'boolean' } },
-			maxValuesShown: { control: { type: 'number' } },
+			clearable: { control: { type: 'boolean' }, table: { category: 'inputs' } },
+			maxValuesShown: { control: { type: 'number' }, table: { category: 'inputs' } },
 		},
 	},
 });

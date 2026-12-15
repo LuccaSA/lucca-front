@@ -82,8 +82,7 @@ const meta = {
 			control: {
 				type: 'number',
 			},
-			description:
-				'Nombre de caractères maximum autorisés pour un champ de type texte. A seulement un impact sur l’interface et doit être complété à un réglage au niveau de <code>FormControl</code>.',
+			description: 'Nombre maximum de caractères affiché sous le champ. Indicatif : la limite se règle aussi sur le <code>FormControl</code>.',
 			table: { category: 'inputs', defaultValue: { summary: '0' } },
 		},
 		width: {
@@ -150,7 +149,7 @@ const meta = {
 			control: {
 				type: 'select',
 			},
-			description: 'Disposition du champ. Généralement positionnée automatiquement par le composant projeté (ex. <code>fieldset</code> pour un groupe de radios). Two-way.',
+			description: 'Disposition du champ, généralement posée par le composant projeté (ex. <code>fieldset</code> pour des radios).',
 			table: { category: 'models', type: { summary: 'FormFieldLayout' }, defaultValue: { summary: 'default' } },
 		},
 		intl: intlArgType(luFormFieldTranslations, 'LuFormFieldTranslations'),

@@ -7,6 +7,7 @@ import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 export interface DropdownBasicStory {
 	luDropdownPosition: PopoverPosition;
 	luDropdownDisabled: boolean;
+	luDropdownAlignment: string;
 }
 
 export default {
@@ -45,7 +46,7 @@ export default {
 			table: { category: 'inputs', type: { summary: 'ConnectionPositionPair[]' } },
 		},
 		disabled: {
-			description: 'Désactive l’action : elle ne peut plus être déclenchée et ne ferme pas le dropdown. Utilisé dans le template de la story.',
+			description: 'Désactive l’action, qui ne ferme plus le dropdown. Utilisé dans le template de la story.',
 			control: false,
 			table: { category: 'inputs (dropdown-action)', type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
 		},
@@ -71,14 +72,21 @@ export default {
 			control: false,
 			table: { category: 'outputs', type: { summary: 'void' } },
 		},
+		luDropdownAlignment: {
+			description: '[Deprecated] Remplacé par <code>customPositions</code>. Aligne le dropdown sur un bord de son déclencheur.',
+			control: 'select',
+			options: ['top', 'bottom', 'left', 'right', 'center'],
+			table: { category: 'deprecated 💀', defaultValue: { summary: 'right' } },
+		},
 	},
 } as Meta;
 
 function getTemplate(args: DropdownBasicStory): string {
 	const direction = args.luDropdownPosition !== 'below' ? ` luDropdownPosition="${args.luDropdownPosition}"` : ``;
 	const disabled = args.luDropdownDisabled ? ` luDropdownDisabled` : ``;
+	const alignment = args.luDropdownAlignment !== 'right' ? ` luDropdownAlignment="${args.luDropdownAlignment}"` : ``;
 	return `<div class="demo">
-	<button type="button" luButton disclosure [luDropdown]="dropdownSample"${direction}${disabled} (luDropdownOnOpen)="luDropdownOnOpen()" (luDropdownOnClose)="luDropdownOnClose()">Dropdown<lu-icon icon="arrowChevronBottom" /></button>
+	<button type="button" luButton disclosure [luDropdown]="dropdownSample"${direction}${alignment}${disabled} (luDropdownOnOpen)="luDropdownOnOpen()" (luDropdownOnClose)="luDropdownOnClose()">Dropdown<lu-icon icon="arrowChevronBottom" /></button>
 	<ng-template #dropdownSample>
 		<lu-dropdown-menu>
 			<lu-dropdown-item>
@@ -145,6 +153,7 @@ export const Directive: StoryObj<DropdownBasicStory> = {
 	args: {
 		luDropdownPosition: 'below',
 		luDropdownDisabled: false,
+		luDropdownAlignment: 'right',
 	},
 	render: Template,
 	argTypes: {},

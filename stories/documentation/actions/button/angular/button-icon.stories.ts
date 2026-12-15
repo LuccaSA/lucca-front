@@ -65,7 +65,7 @@ export const Basic: StoryObj<ButtonComponent & { label: string }> = {
 			table: { category: 'inputs', defaultValue: { summary: 'default' } },
 		},
 		critical: {
-			description: '[v20.2] Marque une action aux conséquences importantes ou irréversibles au survol et focus. Seulement compatible avec <code>outlined</code> et <code>ghost</code>.',
+			description: '[v20.2] Colore en rouge au survol et au focus une action irréversible. Avec <code>outlined</code> et <code>ghost</code> seulement.',
 			table: { category: 'inputs' },
 		},
 		disclosure: {

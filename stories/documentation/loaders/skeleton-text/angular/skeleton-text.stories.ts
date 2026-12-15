@@ -28,8 +28,7 @@ const meta = {
 			control: {
 				type: 'select',
 			},
-			description:
-				'Applique une largeur à chaque ligne : longueur CSS (ex. 50%), ou « random » pour une largeur aléatoire entre 33 et 66 %. Sans valeur, une ligne seule prend toute la largeur ; plusieurs lignes imitent un paragraphe (largeurs aléatoires, dernière ligne plus courte).',
+			description: 'Largeur de chaque ligne : longueur CSS (ex. 50%) ou « random ». Sans valeur, imite un paragraphe.',
 			table: { category: 'inputs', type: { summary: "'random' | string" } },
 		},
 		align: {

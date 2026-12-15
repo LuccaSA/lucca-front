@@ -60,7 +60,7 @@ const meta = {
 		calendarMode: {
 			control: 'select',
 			options: setStoryOptions(CALENDAR_MODE),
-			description: 'Vue affichée par le calendrier à l’ouverture (jour, mois ou année), indépendamment du mode de sélection. Vaut `mode` par défaut. Two-way.',
+			description: 'Vue du calendrier à l’ouverture (jour, mois ou année), indépendante du mode de sélection. Vaut `mode` par défaut.',
 			table: { category: 'models', type: { summary: 'CalendarMode | null' } },
 		},
 		focusedDate: {

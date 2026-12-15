@@ -16,12 +16,11 @@ const meta = {
 			table: { category: 'inputs (grid)' },
 		},
 		container: {
-			description: 'Encapsule la grille dans un container : les configurations responsive s’appuient alors sur des container queries plutôt que sur des media queries.',
+			description: 'Place la grille dans un container : le responsive suit alors des container queries au lieu de media queries.',
 			table: { category: 'inputs (grid)' },
 		},
 		responsive: {
-			description:
-				'Valeurs responsive de <code>row</code>, <code>column</code>, <code>rowspan</code> et <code>colspan</code> par breakpoint de media ou de container (ex. <code>{ colspanAtMediaMinS: 2 }</code>).',
+			description: 'Valeurs de <code>row</code>, <code>column</code>, <code>rowspan</code> et <code>colspan</code> par breakpoint (ex. <code>{ colspanAtMediaMinS: 2 }</code>).',
 			control: false,
 			table: { category: 'inputs (grid-column)', type: { summary: 'ResponsiveConfig<GridColumnResponsive, number>' } },
 		},

@@ -47,7 +47,7 @@ const meta = {
 		},
 		openInNewTab: {
 			name: '↳ openInNewTab',
-			description: 'Ouvre le fichier dans un nouvel onglet au lieu de le télécharger. Peut varier selon les navigateurs ou les réglages utilisateurs.',
+			description: 'Ouvre le fichier dans un nouvel onglet au lieu de le télécharger, selon le navigateur et ses réglages.',
 			if: { arg: 'downloadURL', truthy: true },
 			table: { category: 'inputs' },
 		},
