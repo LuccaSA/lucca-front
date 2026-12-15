@@ -142,7 +142,7 @@ function readTable(element: HTMLTableElement): PageTable {
 		element,
 		caption: element.caption && { element: element.caption, nodes: [...element.caption.childNodes] },
 		sections,
-		selection: signal(new Set(rows.filter(({ element }) => element.hasAttribute('selected')))),
+		selection: signal(new Set(rows.filter(({ element }) => flag(element, 'selected')))),
 		sorts: signal(new Map(cells.filter(({ sort }) => sort !== null).map((cell) => [cell, cell.sort!]))),
 	};
 }
@@ -210,7 +210,7 @@ export abstract class PageTableElement {
 	protected readonly table = signal<PageTable | null>(null);
 	protected readonly pagination = signal<readonly Node[]>([]);
 
-	// In a list, rendered again when replaced: the elements rendering them are not reused
+	// In a list, rendered again when replaced: the elements rendering them, the table component included, are not reused
 	protected readonly tables = computed(() => {
 		const table = this.table();
 		return table ? [table] : [];

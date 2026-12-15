@@ -1,16 +1,17 @@
-<lu-data-table
-	[selectable]="selectable()"
-	[layoutFixed]="layoutFixed()"
-	[cellBorder]="cellBorder()"
-	[nested]="nested()"
-	[noOverflow]="noOverflow()"
-	[empty]="empty()"
-	[verticalAlign]="verticalAlign()"
-	[stickyColsStart]="stickyColsStart()"
-	[stickyColsEnd]="stickyColsEnd()"
-	[responsive]="responsive()"
->
-	@for (table of tables(); track table) {
+@for (table of tables(); track table) {
+	<!-- Created again for a new page table: no attribute of the previous one stays on the rendered table -->
+	<lu-data-table
+		[selectable]="selectable()"
+		[layoutFixed]="layoutFixed()"
+		[cellBorder]="cellBorder()"
+		[nested]="nested()"
+		[noOverflow]="noOverflow()"
+		[empty]="empty()"
+		[verticalAlign]="verticalAlign()"
+		[stickyColsStart]="stickyColsStart()"
+		[stickyColsEnd]="stickyColsEnd()"
+		[responsive]="responsive()"
+	>
 		@if (table.caption; as caption) {
 			<caption [luWebComponentsPageAttributes]="caption.element">
 				<div [luWebComponentsNodes]="caption.nodes"></div>
@@ -132,8 +133,8 @@
 				}
 			}
 		}
-	}
-	@for (pagination of paginations(); track pagination) {
-		<div dataTablePagination [luWebComponentsNodes]="pagination"></div>
-	}
-</lu-data-table>
+		@for (pagination of paginations(); track pagination) {
+			<div dataTablePagination [luWebComponentsNodes]="pagination"></div>
+		}
+	</lu-data-table>
+}

@@ -1,5 +1,6 @@
-<lu-index-table [selectable]="selectable()" [layoutFixed]="layoutFixed()" [empty]="empty()" [responsive]="responsive()">
-	@for (table of tables(); track table) {
+@for (table of tables(); track table) {
+	<!-- Created again for a new page table: no attribute of the previous one stays on the rendered table -->
+	<lu-index-table [selectable]="selectable()" [layoutFixed]="layoutFixed()" [empty]="empty()" [responsive]="responsive()">
 		@if (table.caption; as caption) {
 			<caption [luWebComponentsPageAttributes]="caption.element">
 				<div [luWebComponentsNodes]="caption.nodes"></div>
@@ -79,6 +80,7 @@
 											[luWebComponentsPageAttributes]="cell.element"
 											[align]="cell.align"
 											[allowTextSelection]="cell.allowTextSelection"
+											[tfoot]="cell.tfoot"
 										>
 											<div [luWebComponentsNodes]="cell.nodes"></div>
 										</td>
@@ -109,8 +111,8 @@
 				}
 			}
 		}
-	}
-	@for (pagination of paginations(); track pagination) {
-		<div indexTablePagination [luWebComponentsNodes]="pagination"></div>
-	}
-</lu-index-table>
+		@for (pagination of paginations(); track pagination) {
+			<div indexTablePagination [luWebComponentsNodes]="pagination"></div>
+		}
+	</lu-index-table>
+}
