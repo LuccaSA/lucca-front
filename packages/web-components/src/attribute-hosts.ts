@@ -16,7 +16,7 @@ import {
 } from '@angular/core';
 import { isRenderedByAngular } from './define-element';
 import { closestComponent, ELEMENT_COMPONENT, ElementComponentHost } from './element-component';
-import { restoreHostWrites, trackHostWrites } from './host-writes';
+import { isHostWrite, restoreHostWrites, trackHostWrites } from './host-writes';
 
 export interface AttributeHostInput {
 	/** Input name, as in an Angular template */
@@ -205,6 +205,10 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 	};
 
 	const onAttributeChange = (element: HTMLElement, name: string) => {
+		// Written by the component on its host: setting it again, or creating the component again, would loop
+		if (isHostWrite(element, name)) {
+			return;
+		}
 		const entry = activated.get(element);
 		const binding = entry?.boundInputs.get(name);
 		const value = element.getAttribute(name);

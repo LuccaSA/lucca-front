@@ -40,6 +40,15 @@ export function restoreHostWrites(element: Element): void {
 	});
 }
 
+/**
+ * Whether Angular wrote the current value of an attribute of an element given to `trackHostWrites` (the `id` a tooltip
+ * gives its trigger): not a change made by the page.
+ */
+export function isHostWrite(element: Element, name: string): boolean {
+	const write = trackedElements.get(element)?.attributes.get(name);
+	return !!write && element.getAttribute(name) === write.written;
+}
+
 function recordAttribute(element: unknown, name: string, value: string | null): void {
 	const writes = trackedElements.get(element as Element);
 	// The `class` attribute holds the static host classes, restored by the attribute hosts
