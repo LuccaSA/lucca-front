@@ -51,6 +51,20 @@ export function isRenderedByAngular(node: Node): boolean {
 
 type ElementProperties = Record<string, unknown>;
 
+/**
+ * Removes the line breaks between the children of `element` when nothing else goes to the default `<ng-content>`: an
+ * Angular template drops them, and styles rely on an empty slot (`:empty` on the content of a card with only a title).
+ */
+function removeBlankContent(element: HTMLElement, selectors: readonly string[]): void {
+	const slotted = selectors.filter((selector) => selector !== '*');
+	const isBlank = (node: Node) => node.nodeType === Node.TEXT_NODE && !node.textContent?.trim();
+	const isDefaultContent = (node: Node) => node.nodeType !== Node.COMMENT_NODE && !isBlank(node) && !(node instanceof Element && slotted.some((selector) => node.matches(selector)));
+	const nodes = [...element.childNodes];
+	if (!nodes.some(isDefaultContent)) {
+		nodes.filter(isBlank).forEach((node) => node.remove());
+	}
+}
+
 const CONNECT_DETACHED = Symbol('connectDetached');
 
 const NOT_FOUND = Symbol('notFound');
@@ -110,6 +124,7 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 	const outputs = new Map((reflectComponentType(component)?.outputs ?? []).map(({ propName, templateName }) => [templateName, propName]));
 	const inputs = reflectComponentType(component)?.inputs ?? [];
 	const aliasedInputs = inputs.filter(({ propName, templateName }) => propName !== templateName);
+	const contentSelectors = reflectComponentType(component)?.ngContentSelectors ?? [];
 	const exposesValue = !inputs.some(({ templateName }) => templateName === 'value');
 	const NgElementClass = createCustomElement(component, { injector }) as unknown as typeof HTMLElement;
 	// The accessor Angular Elements defines for a component with its own `value` input (`lu-duration-picker`)
@@ -246,7 +261,10 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			const internals = this as unknown as NgElementInternals;
 			// Angular replaces the `class` attribute with the component's host class: keep the page's (`pr-u-*` utilities…)
 			this.#pageClasses ??= [...this.classList];
-			this.#pageContent ??= [...this.childNodes];
+			if (!this.#pageContent) {
+				removeBlankContent(this, contentSelectors);
+				this.#pageContent = [...this.childNodes];
+			}
 			// An element added again once its component is destroyed: Angular Elements keeps the destroy it ran as scheduled,
 			// so it would only cancel it rather than create a component, and subscribes to the destroyed component's outputs,
 			// which throws (NG0953). Only the listened outputs are subscribed, below. It also drops the inputs the page set:

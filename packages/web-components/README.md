@@ -2,7 +2,7 @@
 
 A standalone bundle (`bundle.js` + `bundle.css`) that renders Lucca Front's Angular-only components as custom elements in any HTML page, without Angular. Built for prototyping in Claude Design.
 
-CSS-only components (`.button`, `.tag`…) are not included: use their HTML markup, which is also what ships in production.
+CSS-only components (`.button`, `.tag`…) are not included: use their HTML markup, which is also what ships in production. The ones added or reworked in 22.2 (`lu-box`, `lu-card`, `lu-skeleton-text`…) are, as their markup has several levels.
 
 ## Build
 
@@ -10,7 +10,7 @@ CSS-only components (`.button`, `.tag`…) are not included: use their HTML mark
 npm run build:web-components   # → dist/web-components/bundle.{js,css}
 ```
 
-`bundle.css` contains the whole design system CSS (all product palettes) with the icon and text fonts inlined. `bundle.js` embeds the images of the exposed components (flags, file icons, bubble and fancy dialog illustrations, empty state backgrounds) and serves them in place of the CDN. The bundle needs no network access, and the build downloads these fonts and images from the CDN.
+`bundle.css` contains the whole design system CSS (all product palettes) with the icon and text fonts inlined. `bundle.js` embeds the images of the exposed components (flags, file icons, bubble, fancy dialog and ornament illustrations, empty state backgrounds) and serves them in place of the CDN. The bundle needs no network access, and the build downloads these fonts and images from the CDN.
 
 ## Usage
 
@@ -73,7 +73,7 @@ Write the dialog in a `<template>`, with the same markup as the Angular template
 
 ## Directives
 
-`luTooltip`, `luDropdown`, `luPopover2` and `luUserPopover` apply to the native elements of the page carrying their attribute, as do the components with an attribute selector (`lu-dropdown-action`, `lu-callout-feedback-list`, `lu-callout-feedback-item`, `luVerticalNavigationLink`). Their inputs are attributes or properties with the Angular name (`luTooltipPosition="below"`), and their outputs are dispatched as `CustomEvent`s (`luDropdownOnOpen`, `luPopoverOpened`…). Changing an attribute updates the input. On a `lu-*` element, put the directive on an element inside: only the select directives apply to a `lu-*` element (see [Selects with API data](#selects-with-api-data)).
+`luTooltip`, `luDropdown`, `luPopover2` and `luUserPopover` apply to the native elements of the page carrying their attribute, as do the components with an attribute selector (`lu-dropdown-action`, `lu-callout-feedback-list`, `lu-callout-feedback-item`, `luVerticalNavigationLink`, `luCardAction`). Their inputs are attributes or properties with the Angular name (`luTooltipPosition="below"`), and their outputs are dispatched as `CustomEvent`s (`luDropdownOnOpen`, `luPopoverOpened`…). Changing an attribute updates the input. On a `lu-*` element, put the directive on an element inside: only the select directives apply to a `lu-*` element (see [Selects with API data](#selects-with-api-data)).
 
 Where Angular expects an `<ng-template>` (`[luDropdown]`, `[luPopover2]`), give the id of a `<template>` of the page, with the same markup:
 
@@ -99,6 +99,28 @@ Prototypes have no API: the card shows the data of the user given to the trigger
   marie.luUserPopover = { id: 1, firstName: 'Marie', lastName: 'Durand', jobTitle: 'HR manager', userDepartment: { id: 3, name: 'HR' } };
 </script>
 ```
+
+## Cards, boxes and favorites
+
+```html
+<lu-card-wrapper grid heading-level="2">
+  <lu-card bubble-icon="heart">
+    <a luCardAction href="/leaves">Leaves</a>
+    Balance and requests
+  </lu-card>
+  <lu-card><button type="button" luCardAction>Expenses</button></lu-card>
+</lu-card-wrapper>
+
+<lu-box theme="fancyLight" heading="Payslips" subheading="Available every month" bubble="2" illustration="mail">…</lu-box>
+<lu-box-disclosure heading="Details" metadata="3 items" id="details">…</lu-box-disclosure>
+<lu-favorite id="favorite"></lu-favorite>
+<script>
+  details.addEventListener('openChange', (event) => console.log(event.detail));
+  favorite.addEventListener('favoriteChange', (event) => console.log(event.detail));
+</script>
+```
+
+The headings are strings. Custom content before the title goes in an element with `cardHeaderStartSlot` or `boxHeaderStartSlot`, and a button under the cards takes `cardWrapperAction`. Cards are placed in the list when the wrapper is added: to change them later, replace the wrapper. Give several `metadata` as an array, in a property.
 
 ## Tabs and sortable list
 
@@ -260,7 +282,7 @@ Forms: `lu-checkbox-input`, `lu-color-input`, `lu-date-input`, `lu-date-range-in
 
 Files: `lu-file-dropzone`, `lu-file-entry`, `lu-multi-file-upload`, `lu-single-file-upload`.
 
-Structure and content: `lu-empty-state-page`, `lu-empty-state-section`, `lu-grid`, `lu-grid-column`, `lu-read-more`, `lu-scroll-box`, `lu-skip-links`.
+Structure and content: `lu-box`, `lu-box-disclosure`, `lu-card`, `lu-card-wrapper` (see [Cards, boxes and favorites](#cards-boxes-and-favorites)), `lu-empty-state-page`, `lu-empty-state-section`, `lu-favorite`, `lu-grid`, `lu-grid-column`, `lu-no-value`, `lu-ornament`, `lu-read-more`, `lu-scroll-box`, `lu-skeleton-shape`, `lu-skeleton-text`, `lu-skip-links`.
 
 Navigation: `lu-impersonation`, `lu-segmented-control-tabs` (see [Tabs and sortable list](#tabs-and-sortable-list)), `lu-vertical-navigation`, `lu-vertical-navigation-group`, `lu-vertical-navigation-item` (with `luVerticalNavigationLink` links). The table of content has no behavior: use its HTML markup (`nav.tableOfContent`).
 
@@ -284,4 +306,4 @@ On every stable tag (`vX.Y.Z`), [deploy.yml](../../.github/workflows/deploy.yml)
 - A directive with a required input (`treeSelect`, `luUserPopover`) is only created once it has a value when its element renders, or when its attribute changes: set its property in a page script.
 - `lu-*` elements are not void: write `<lu-dropdown-divider></lu-dropdown-divider>`, as `<lu-dropdown-divider />` would contain the elements after it.
 - `headingHiddenIfSingleItem` on `lu-callout-popover` counts its items with a content query, which does not see the page items.
-- Not exposed: the deprecated modal, `lu-select` and the selects built on it (`lu-api-select`, `lu-date-select`), `lu-option-picker`, `luPopover` (use `luPopover2`), the `lu-dropdown` panel (use `lu-dropdown-menu`) and the drag and drop of `lu-data-table` rows.
+- Not exposed: the deprecated modal, `lu-select` and the selects built on it (`lu-api-select`, `lu-date-select`), `lu-option-picker`, `luPopover` (use `luPopover2`), the `lu-dropdown` panel (use `lu-dropdown-menu`), `luReorder` and `lu-reorder-handle` (use `lu-sortable-list`), the legal entities and establishments select, and the drag and drop of `lu-data-table` rows and cards.

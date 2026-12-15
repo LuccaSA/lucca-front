@@ -11,7 +11,9 @@ import localePt from '@angular/common/locales/pt';
 import { booleanAttribute, LOCALE_ID, Type } from '@angular/core';
 import { createApplication } from '@angular/platform-browser';
 import { LuSkipLinksComponent } from '@lucca-front/ng/a11y';
+import { BoxComponent } from '@lucca-front/ng/box';
 import { CalloutFeedbackItemComponent, CalloutFeedbackListComponent, CalloutPopoverComponent } from '@lucca-front/ng/callout';
+import { CardActionDirective, CardComponent, CardWrapperComponent } from '@lucca-front/ng/card';
 import { LuCoreSelectDepartmentsDirective } from '@lucca-front/ng/core-select/department';
 import { LuCoreSelectEstablishmentsDirective } from '@lucca-front/ng/core-select/establishment';
 import { LuCoreSelectUsersDirective } from '@lucca-front/ng/core-select/user';
@@ -19,10 +21,13 @@ import { DateInputComponent, DateRangeInputComponent } from '@lucca-front/ng/dat
 import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupComponent, DropdownItemComponent, DropdownMenuComponent, LuDropdownTriggerDirective } from '@lucca-front/ng/dropdown';
 import { configureLuDialog, DialogComponent, DialogContentComponent, DialogFooterComponent, provideLuDialog } from '@lucca-front/ng/dialog';
 import { EmptyStatePageComponent, EmptyStateSectionComponent } from '@lucca-front/ng/empty-state';
+import { FavoriteComponent } from '@lucca-front/ng/favorite';
 import { FileDropzoneComponent, FileEntryComponent, MultiFileUploadComponent, SingleFileUploadComponent } from '@lucca-front/ng/file-upload';
 import { FilterBarComponent, FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
+import { NoValueComponent } from '@lucca-front/ng/no-value';
+import { OrnamentComponent } from '@lucca-front/ng/ornament';
 import { PaginationComponent } from '@lucca-front/ng/pagination';
 import { PhoneNumberInputComponent } from '@lucca-front/ng/forms/phone-number-input';
 import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
@@ -32,6 +37,7 @@ import { ReadMoreComponent } from '@lucca-front/ng/read-more';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { ScrollBoxComponent } from '@lucca-front/ng/scroll-box';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
+import { SkeletonShapeComponent, SkeletonTextComponent } from '@lucca-front/ng/skeleton';
 import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent } from '@lucca-front/ng/time';
 import { LuToastsComponent } from '@lucca-front/ng/toast';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
@@ -39,6 +45,7 @@ import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
 import { VerticalNavigationItemComponent, VerticalNavigationLinkComponent } from '@lucca-front/ng/vertical-navigation';
 import { activateAttributeHosts, AttributeHost } from './attribute-hosts';
+import { BoxDisclosureElementComponent } from './box-disclosure';
 import { defineElement } from './define-element';
 import { CheckboxInputElementComponent, ColorInputElementComponent, RichTextInputElementComponent, TextareaInputElementComponent, TextInputElementComponent } from './ng-model-wrappers';
 import { connectFilterBars } from './filter-bar';
@@ -56,7 +63,8 @@ import { IndexTableElementComponent } from './tables/index-table-element.compone
 
 /**
  * Components rendered by Angular at runtime, keyed by the name used in `window.Prisme`.
- * CSS-only components are not exposed: prototypes use their HTML markup, as in production.
+ * CSS-only components (`.button`, `.tag`…) are not exposed: prototypes use their HTML markup, as in production. The ones
+ * added or reworked in 22.2 (box, card, skeleton…) are, as their markup has several levels.
  */
 const ELEMENTS: Record<string, { tagName: string; component: Type<unknown> }> = {
 	// Forms
@@ -85,12 +93,22 @@ const ELEMENTS: Record<string, { tagName: string; component: Type<unknown> }> = 
 	MultiFileUpload: { tagName: 'lu-multi-file-upload', component: MultiFileUploadComponent },
 	SingleFileUpload: { tagName: 'lu-single-file-upload', component: SingleFileUploadComponent },
 	// Structure and content
+	Box: { tagName: 'lu-box', component: BoxComponent },
+	BoxDisclosure: { tagName: 'lu-box-disclosure', component: BoxDisclosureElementComponent },
+	// With a link or a button carrying `luCardAction`
+	Card: { tagName: 'lu-card', component: CardComponent },
+	CardWrapper: { tagName: 'lu-card-wrapper', component: CardWrapperComponent },
 	EmptyStatePage: { tagName: 'lu-empty-state-page', component: EmptyStatePageComponent },
 	EmptyStateSection: { tagName: 'lu-empty-state-section', component: EmptyStateSectionComponent },
+	Favorite: { tagName: 'lu-favorite', component: FavoriteComponent },
 	Grid: { tagName: 'lu-grid', component: GridComponent },
 	GridColumn: { tagName: 'lu-grid-column', component: GridColumnComponent },
+	NoValue: { tagName: 'lu-no-value', component: NoValueComponent },
+	Ornament: { tagName: 'lu-ornament', component: OrnamentComponent },
 	ReadMore: { tagName: 'lu-read-more', component: ReadMoreComponent },
 	ScrollBox: { tagName: 'lu-scroll-box', component: ScrollBoxComponent },
+	SkeletonShape: { tagName: 'lu-skeleton-shape', component: SkeletonShapeComponent },
+	SkeletonText: { tagName: 'lu-skeleton-text', component: SkeletonTextComponent },
 	SkipLinks: { tagName: 'lu-skip-links', component: LuSkipLinksComponent },
 	// Overlays: opened with `Prisme.dialog` and `Prisme.toasts`
 	CalloutPopover: { tagName: 'lu-callout-popover', component: CalloutPopoverComponent },
@@ -155,6 +173,7 @@ const ATTRIBUTE_HOSTS: AttributeHost[] = [
 		],
 		outputs: ['luPopoverOpened', 'luPopoverClosed'],
 	},
+	{ attribute: 'luCardAction', type: CardActionDirective },
 	{ attribute: 'luVerticalNavigationLink', type: VerticalNavigationLinkComponent, inputs: ['icon', 'disabled'] },
 	{ attribute: 'lu-callout-feedback-list', type: CalloutFeedbackListComponent, inputs: ['palette', 'size'] },
 	{ attribute: 'lu-callout-feedback-item', type: CalloutFeedbackItemComponent },
