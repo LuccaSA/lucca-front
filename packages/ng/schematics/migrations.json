@@ -1,10 +1,4 @@
 {
   "$schema": "../../../node_modules/@angular-devkit/schematics/collection-schema.json",
-  "schematics": {
-    "empty-state-heading": {
-      "version": "18.2.0-alpha",
-      "description": "Change title input to heading input in empty state component.",
-      "factory": "./empty-state-title/index"
-    }
-  }
+  "schematics": {}
 }
