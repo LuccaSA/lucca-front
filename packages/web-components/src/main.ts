@@ -23,6 +23,7 @@ import { FileDropzoneComponent, FileEntryComponent, MultiFileUploadComponent, Si
 import { FilterBarComponent, FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
+import { PaginationComponent } from '@lucca-front/ng/pagination';
 import { PhoneNumberInputComponent } from '@lucca-front/ng/forms/phone-number-input';
 import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
 import { ListboxComponent, OptionComponent } from '@lucca-front/ng/listbox';
@@ -50,6 +51,8 @@ import { userPopoverInterceptor, userPopoverUser } from './user-popover';
 import { fakeApiInterceptor, prismeData, provideCurrentIds } from './fake-api';
 import { ImpersonationElementComponent } from './impersonation';
 import { SegmentedControlTabsElementComponent, SortableListElementComponent, VerticalNavigationElementComponent, VerticalNavigationGroupElementComponent } from './navigation';
+import { DataTableElementComponent } from './tables/data-table-element.component';
+import { IndexTableElementComponent } from './tables/index-table-element.component';
 
 /**
  * Components rendered by Angular at runtime, keyed by the name used in `window.Prisme`.
@@ -106,6 +109,10 @@ const ELEMENTS: Record<string, { tagName: string; component: Type<unknown> }> = 
 	// Rendering their page children in their own template, see `navigation.ts`
 	SegmentedControlTabs: { tagName: 'lu-segmented-control-tabs', component: SegmentedControlTabsElementComponent },
 	SortableList: { tagName: 'lu-sortable-list', component: SortableListElementComponent },
+	// Tables rendering the `<table>` the page writes in them, see `tables/page-table.ts`
+	DataTable: { tagName: 'lu-data-table', component: DataTableElementComponent },
+	IndexTable: { tagName: 'lu-index-table', component: IndexTableElementComponent },
+	Pagination: { tagName: 'lu-pagination', component: PaginationComponent },
 	VerticalNavigation: { tagName: 'lu-vertical-navigation', component: VerticalNavigationElementComponent },
 	VerticalNavigationGroup: { tagName: 'lu-vertical-navigation-group', component: VerticalNavigationGroupElementComponent },
 	VerticalNavigationItem: { tagName: 'lu-vertical-navigation-item', component: VerticalNavigationItemComponent },

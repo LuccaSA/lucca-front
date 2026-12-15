@@ -128,6 +128,45 @@ Prototypes have no API: the card shows the data of the user given to the trigger
 
 Items with `drag` are moved with the pointer, or with their handle menu and keyboard shortcuts (Alt + arrows), as with `luReorder` in Angular.
 
+## Tables
+
+The HTML parser drops table rows written outside a `<table>`, and `lu-data-table` and `lu-index-table` find their rows and cells with content queries: the page writes a `<table>` in the element, which renders it with the table components. The inputs of the sections, rows and cells are kebab-case attributes on the `thead`, `tbody`, `tfoot`, `tr`, `th` and `td`; their other attributes (`id`, `class`, `colspan`, `aria-*`…) and their content are kept. The table is read once: to change it, the page appends a new `<table>` to the element, which replaces it.
+
+```html
+<lu-data-table selectable sticky-cols-start="1" id="employees">
+  <table aria-label="Employees">
+    <thead sticky>
+      <tr selected-label="Select all">
+        <th sort="ascending">Name</th>
+        <th align="end">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr selected-label="Select Jean Martin" id="jean" selected>
+        <td>Jean Martin</td>
+        <td>120 €</td>
+      </tr>
+    </tbody>
+    <tbody group-button-alt="Show Sales" expanded>
+      <!-- Group heading: a `group` attribute, or a template -->
+      <template><strong>Sales</strong></template>
+      <tr selected-label="Select Léa Moreau" id="lea">
+        …
+      </tr>
+    </tbody>
+  </table>
+  <lu-pagination dataTablePagination from="1" to="20" items-count="27" is-first-page></lu-pagination>
+</lu-data-table>
+<script>
+  // The rendered rows and cells, with the attributes of the page ones
+  employees.addEventListener('selectionChange', ({ detail }) => console.log(detail.map((row) => row.id)));
+  employees.addEventListener('sortChange', ({ detail }) => console.log(detail.column, detail.sort));
+  employees.addEventListener('expandedChange', ({ detail }) => console.log(detail.body, detail.expanded));
+</script>
+```
+
+The header checkbox checks or unchecks every enabled row, and shows a mixed state when only some are checked: in Angular, the application does this. Sorting a column puts the other sorted columns back to `none`; the page reorders the rows. In `lu-index-table`, a link or a button with `luIndexTableAction` in a cell covers its row, and the pagination takes `indexTablePagination`.
+
 ## Selects with API data
 
 Prototypes have no API: the users, departments and establishments selects, and `lu-impersonation`, are served `Prisme.data`, set by the page after loading the bundle (or as `window.Prisme = { data }` before). The current ids are read once, by the first select needing them; the lists on each request. A `department` tells homonym users apart.
@@ -225,7 +264,7 @@ Structure and content: `lu-empty-state-page`, `lu-empty-state-section`, `lu-grid
 
 Navigation: `lu-impersonation`, `lu-segmented-control-tabs` (see [Tabs and sortable list](#tabs-and-sortable-list)), `lu-vertical-navigation`, `lu-vertical-navigation-group`, `lu-vertical-navigation-item` (with `luVerticalNavigationLink` links). The table of content has no behavior: use its HTML markup (`nav.tableOfContent`).
 
-Listings: `lu-sortable-list` (see [Tabs and sortable list](#tabs-and-sortable-list)).
+Listings: `lu-data-table`, `lu-index-table` (see [Tables](#tables)), `lu-pagination`, `lu-sortable-list` (see [Tabs and sortable list](#tabs-and-sortable-list)).
 
 Overlays: `lu-callout-popover`, `lu-dialog`, `lu-dialog-header`, `lu-dialog-content`, `lu-dialog-footer` (in a dialog template), `lu-dropdown-menu`, `lu-dropdown-item`, `lu-dropdown-group`, `lu-dropdown-divider` (in a dropdown template), `lu-toasts` (added by `Prisme.toasts` if missing).
 
@@ -245,4 +284,4 @@ On every stable tag (`vX.Y.Z`), [deploy.yml](../../.github/workflows/deploy.yml)
 - A directive with a required input (`treeSelect`, `luUserPopover`) is only created once it has a value when its element renders, or when its attribute changes: set its property in a page script.
 - `lu-*` elements are not void: write `<lu-dropdown-divider></lu-dropdown-divider>`, as `<lu-dropdown-divider />` would contain the elements after it.
 - `headingHiddenIfSingleItem` on `lu-callout-popover` counts its items with a content query, which does not see the page items.
-- Not exposed: the deprecated modal, `lu-select` and the selects built on it (`lu-api-select`, `lu-date-select`), `lu-option-picker`, `luPopover` (use `luPopover2`) and the `lu-dropdown` panel (use `lu-dropdown-menu`).
+- Not exposed: the deprecated modal, `lu-select` and the selects built on it (`lu-api-select`, `lu-date-select`), `lu-option-picker`, `luPopover` (use `luPopover2`), the `lu-dropdown` panel (use `lu-dropdown-menu`) and the drag and drop of `lu-data-table` rows.
