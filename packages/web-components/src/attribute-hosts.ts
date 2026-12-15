@@ -236,6 +236,8 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		const sidecarRef = createComponent(DirectiveHostComponent, { environmentInjector: injector, elementInjector: ownComponent.injector, directives });
 		appRef.attachView(sidecarRef.hostView);
 		element[ELEMENT_SIDECAR] = sidecarRef.injector;
+		// The page can change its attributes while it is out of the document (a closed filter pill)
+		observer.observe(element, { attributes: true });
 		const entry: ActivatedElement = {
 			...bound,
 			owner: ownComponent.instance,
@@ -293,20 +295,22 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		}
 	};
 
+	const observer = new MutationObserver((mutations) => {
+		mutations.forEach((mutation) => {
+			if (mutation.type === 'attributes' && mutation.target instanceof HTMLElement) {
+				onAttributeChange(mutation.target, mutation.attributeName!);
+			}
+			mutation.addedNodes.forEach((node) => node instanceof HTMLElement && activateWithin(node));
+		});
+		if (mutations.some((mutation) => mutation.removedNodes.length > 0)) {
+			deactivateRemoved();
+		}
+	});
+
 	const start = () => {
 		activateWithin(document.body);
 		elementConnectedHooks.add((element) => element.matches(selector) && activate(element));
-		new MutationObserver((mutations) => {
-			mutations.forEach((mutation) => {
-				if (mutation.type === 'attributes' && mutation.target instanceof HTMLElement) {
-					onAttributeChange(mutation.target, mutation.attributeName!);
-				}
-				mutation.addedNodes.forEach((node) => node instanceof HTMLElement && activateWithin(node));
-			});
-			if (mutations.some((mutation) => mutation.removedNodes.length > 0)) {
-				deactivateRemoved();
-			}
-		}).observe(document.body, { childList: true, subtree: true, attributes: true });
+		observer.observe(document.body, { childList: true, subtree: true, attributes: true });
 	};
 	if (document.readyState === 'loading') {
 		// Let the page scripts set the properties first (`luUserPopover`…)
