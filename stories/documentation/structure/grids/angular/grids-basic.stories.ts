@@ -38,7 +38,7 @@ const meta = {
 			table: { category: 'inputs (grid)' },
 		},
 		container: {
-			description: 'Encapsule la grille dans un container : les configurations responsive s’appuient alors sur des container queries plutôt que sur des media queries.',
+			description: 'Place la grille dans un container : le responsive suit alors des container queries au lieu de media queries.',
 			table: { category: 'inputs (grid)' },
 		},
 		colspan: {
@@ -134,6 +134,10 @@ const meta = {
 				max: 35,
 			},
 			description: '[Story] Nombre de colonnes supplémentaires affichées.',
+			table: { category: 'story' },
+		},
+		semantic: {
+			description: 'Rend la grille sur une liste de description (`<dl>`) au lieu de `<lu-grid>`.',
 			table: { category: 'story' },
 		},
 	},

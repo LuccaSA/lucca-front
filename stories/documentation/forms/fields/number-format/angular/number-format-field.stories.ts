@@ -80,12 +80,12 @@ const meta = {
 		},
 		prefix: {
 			control: { type: 'object' },
-			description: 'Ajoute un préfixe (texte ou icône) avant la valeur du champ. Ignoré lorsque <code>useAutoPrefixSuffix</code> est actif. [TextInputAddon]',
+			description: 'Préfixe (texte ou icône) avant la valeur. Ignoré avec <code>useAutoPrefixSuffix</code>. [TextInputAddon]',
 			table: { category: 'inputs', type: { summary: 'TextInputAddon' } },
 		},
 		suffix: {
 			control: { type: 'object' },
-			description: 'Ajoute un suffixe (texte ou icône) après la valeur du champ. Ignoré lorsque <code>useAutoPrefixSuffix</code> est actif. [TextInputAddon]',
+			description: 'Suffixe (texte ou icône) après la valeur. Ignoré avec <code>useAutoPrefixSuffix</code>. [TextInputAddon]',
 			table: { category: 'inputs', type: { summary: 'TextInputAddon' } },
 		},
 		min: {
@@ -105,7 +105,7 @@ const meta = {
 		},
 		maximumFractionDigits: {
 			type: 'number',
-			description: '[v22.1.2] Nombre maximal de décimales affichées et conservées à la saisie. Remplace la valeur par défaut du format (et de la devise).',
+			description: '[v22.1.2] Nombre maximal de décimales affichées et conservées à la saisie. Remplace celui du format ou de la devise.',
 			table: { category: 'inputs' },
 		},
 		formatStyle: {
@@ -166,7 +166,7 @@ const meta = {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Applique la largeur sur l’input plutôt que sur le FormField, afin que le label et le message d’aide conservent toute la largeur disponible.',
+			description: 'Applique la largeur à l’input plutôt qu’au FormField : le label et le message d’aide gardent toute la largeur.',
 			table: { category: 'inputs' },
 		},
 		intl: intlArgType(luNumberFormatFieldTranslations, 'LuNumberFormatFieldLabel'),

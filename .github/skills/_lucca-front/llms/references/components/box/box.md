@@ -26,7 +26,7 @@ import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 ## Basic Usage
 
 ```html
-<lu-box headingLevel="3" heading="Title" subheading="Subheading">Custom content</lu-box>
+<lu-box heading="Title" subheading="Subheading" headingLevel="3">Custom content</lu-box>
 ```
 
 ## API Reference
@@ -63,10 +63,10 @@ import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 | `size` | `size` | `'M' \| 'S'` | `'M'` | — | — | Taille de la box. La taille S réduit le titre, le sous-titre et l’illustration. |
 | `heading` | `heading` | `PortalContent` | — | — | — | Titre de la box. [PortalContent] |
 | `subheading` | `subheading` | `PortalContent` | — | — | — | Sous-titre affiché sous le titre. [PortalContent] |
-| `bubbleIcon` | `bubbleIcon` | `LuccaIcon` | — | — | — | Icône décorative affichée dans une bulle avant le titre. Pour un autre contenu, projeter un élément portant l’attribut b… |
-| `headingLevel` | `headingLevel` | `number` | `3` | — | `luNumberAttribute` | Niveau sémantique du titre, exposé comme un titre (role="heading"). Vaut 3 par défaut : à définir si le titre de la box … |
+| `bubbleIcon` | `bubbleIcon` | `LuccaIcon` | — | — | — | Icône décorative dans une bulle avant le titre. Pour un autre contenu, projeter un élément boxHeaderStartSlot. |
+| `headingLevel` | `headingLevel` | `number` | `3` | — | `luNumberAttribute` | Niveau sémantique du titre. Vaut 3 par défaut : à changer si le titre de la box n’est pas un h3 dans la page. |
 | `bubble` | `bubble` | `OrnamentBubble \| number` | `undefined` | — | `luOptionalNumberAttribute` | Bulle décorative affichée à droite. Disponible uniquement sur les thèmes fancy*. |
-| `illustration` | `illustration` | `OrnamentIllustration \| string` | — | — | — | Illustration affichée à droite. Disponible uniquement sur les thèmes fancy*. Il est également possible de renseigner une… |
+| `illustration` | `illustration` | `OrnamentIllustration \| string` | — | — | — | Illustration affichée à droite, ou URL d’une image. Seulement sur les thèmes fancy*. |
 | `neutral` | `neutral` | `boolean` | `false` | — | `luBooleanAttribute` | ⚠️ **Déprécié** : use `theme="neutral"` instead Applique un fond gris. |
 | `toggle` | `toggle` | `boolean` | `false` | — | `luBooleanAttribute` | ⚠️ **Déprécié** : the box is not interactive anymore  |
 | `killable` | `killable` | `boolean` | `false` | — | `luBooleanAttribute` | ⚠️ **Déprécié** : the box is not interactive anymore  |
@@ -92,7 +92,7 @@ import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 
 - 📝 [Code & implementation](./box.component.md)
 
-- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-box-angular-arrow--docs)
+- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-box-angular-basic--docs)
 
 ## Changelog
 

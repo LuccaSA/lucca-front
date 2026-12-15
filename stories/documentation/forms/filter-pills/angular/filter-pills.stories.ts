@@ -62,8 +62,7 @@ const meta = {
 			table: { category: 'inputs (select, date)' },
 		},
 		defaultValue: {
-			description:
-				'Valeur par défaut du filtre : la croix de réinitialisation n’apparaît que si la valeur en diffère, et un clic sur la croix la restaure. À l’initialisation, le formulaire doit déjà contenir cette valeur.',
+			description: 'Valeur par défaut du filtre, restaurée par la croix. Le formulaire doit déjà la contenir à l’initialisation.',
 			control: {
 				type: 'boolean',
 			},
@@ -77,8 +76,7 @@ const meta = {
 			table: { category: 'inputs (multi-select)' },
 		},
 		filterPillLabelPluralFn: {
-			description:
-				'Fonction qui reçoit le nombre d’éléments sélectionnés et renvoie le label affiché quand il y en a plusieurs. Dans cette story, le contrôle fournit le nom au pluriel affiché après le nombre (« 2 légumes »).',
+			description: 'Fonction qui reçoit le nombre d’éléments sélectionnés et renvoie le label affiché quand il y en a plusieurs.',
 			table: { category: 'inputs (multi-select)', type: { summary: '(count: number) => string | LuPluralForms' } },
 		},
 		intl: intlArgType(luFilterPillsTranslations, 'LuFilterPillsLabel'),

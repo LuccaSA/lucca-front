@@ -16,9 +16,19 @@ export default {
 		}),
 	],
 	argTypes: {
+		withOverflow: {
+			description: 'Élargit le tableau au-delà de la page, pour afficher le défilement horizontal.',
+			table: { category: 'story' },
+		},
+		navSide: {
+			description: 'Affiche une navigation latérale à côté du tableau.',
+			table: { category: 'story' },
+		},
 		navSideCompact: {
+			name: '↳ navSideCompact',
+			description: 'Affiche la navigation latérale en version compacte.',
 			if: { arg: 'navSide', truthy: true },
-			table: { category: 'inputs' },
+			table: { category: 'story' },
 		},
 	},
 } as Meta;

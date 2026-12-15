@@ -55,7 +55,7 @@ const meta = {
 			table: { category: 'inputs (ngModel)' },
 		},
 		hasClearer: {
-			description: 'Affiche un bouton pour vider le champ lorsque celui-ci est rempli. Il est alors conseillé de masquer les boutons d’incrémentation (noSpinButtons).',
+			description: 'Affiche un bouton pour vider le champ rempli. Masquer alors les boutons d’incrémentation (noSpinButtons).',
 			table: { category: 'inputs' },
 		},
 		disabled: {
@@ -113,7 +113,7 @@ const meta = {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Applique la largeur sur l’input plutôt que sur le FormField, afin que le label et le message d’aide conservent toute la largeur disponible.',
+			description: 'Applique la largeur à l’input plutôt qu’au FormField : le label et le message d’aide gardent toute la largeur.',
 			table: { category: 'inputs' },
 		},
 		intl: intlArgType(luNumberFieldTranslations, 'LuNumberFieldLabel'),

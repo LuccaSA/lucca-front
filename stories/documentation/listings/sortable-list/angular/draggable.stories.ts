@@ -39,8 +39,7 @@ export default {
 		},
 		small: {
 			control: 'boolean',
-			description:
-				'Modifie la taille de l’élément de liste. Posé sur chaque `lu-sortable-list-item` (plutôt que sur `lu-sortable-list`), il s’applique aussi à l’aperçu de l’élément déplacé, rendu en dehors de la liste.',
+			description: 'Réduit l’élément. Posé sur chaque `lu-sortable-list-item`, il vaut aussi pour l’aperçu pendant le déplacement.',
 			table: { category: 'inputs (sortable-list-item)', defaultValue: { summary: 'false' } },
 		},
 		drag: {

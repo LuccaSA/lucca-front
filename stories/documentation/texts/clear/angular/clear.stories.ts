@@ -59,7 +59,7 @@ export const Template: StoryObj = {
 			table: { category: 'inputs' },
 		},
 		alt: {
-			description: 'Information restituée par le lecteur d’écran (contenu projeté portant la référence <code>#content</code>). Par défaut : traduction <code>intl.clear</code>.',
+			description: 'Texte restitué par le lecteur d’écran. Par défaut : la traduction <code>intl.clear</code>.',
 			table: { category: 'content' },
 		},
 		hidden: {

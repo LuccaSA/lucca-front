@@ -39,13 +39,13 @@ import { ButtonComponent } from '@lucca-front/ng/button';
 | `size` | `size` | `'M' \| 'S' \| 'XS'` | — | — | — | Modifie la taille du composant. |
 | `block` | `block` | `boolean` | `false` | — | `luBooleanAttribute` | Applique display: block. |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `critical` | `critical` | `boolean` | `false` | — | `luBooleanAttribute` | [v20.2] Marque une action aux conséquences importantes ou irréversibles au survol et focus. Seulement compatible avec ou… |
+| `critical` | `critical` | `boolean` | `false` | — | `luBooleanAttribute` | [v20.2] Colore en rouge au survol et au focus une action irréversible. Avec outlined et ghost seulement. |
 | `delete` | `delete` | `boolean` | `false` | — | `luBooleanAttribute` | ⚠️ **Déprécié** : use `critical` input instead [Deprecated] Remplacé par critical. |
 | `disclosure` | `disclosure` | `boolean` | `false` | — | `luBooleanAttribute` | Indique la présence d’un menu. |
 | `palette` | `palette` | `'success' \| 'warning' \| 'error' \| 'product' \| 'neutral' \| 'none' \| 'brand'` | `'none'` | — | — | Applique une palette de couleurs au bouton. |
 | `state` | `state` | `'default' \| 'loading' \| 'error' \| 'success'` | `'default'` | — | — | Modifie l’état du bouton. |
 | `luButton` | `luButton` | `'' \| 'outlined' \| 'AI' \| 'AI-invert' \| 'ghost' \| 'ghost-invert' \| 'text' \| 'text-invert'` | `''` | — | — | Modifie la hierarchie ou le style du bouton.[v20.3] AI |
-| `prButton` | `prButton` | `'' \| 'outlined' \| 'AI' \| 'AI-invert' \| 'ghost' \| 'ghost-invert' \| 'text' \| 'text-invert'` | `''` | — | — | Alias de luButton, pour une utilisation avec le sélecteur prButton. |
+| `prButton` | `prButton` | `'' \| 'outlined' \| 'AI' \| 'AI-invert' \| 'ghost' \| 'ghost-invert' \| 'text' \| 'text-invert'` | `''` | — | — | — |
 
 ## Related files
 

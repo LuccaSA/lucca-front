@@ -400,7 +400,7 @@ dialogRef.result$
 ```
 
 ```html
-<!-- config: {"size":"M","alert":false,"mode":"default","panelClasses":[],"surfaceDefault":false} -->
+<!-- config: {"size":"M","alert":false,"modal":true,"stacked":false,"mode":"default","panelClasses":[],"surfaceDefault":false} -->
 
 <button luButton [luDialogOpen]="dialogTpl" [luDialogConfig]="config">Open Template-driven Dialog</button>
 
@@ -425,7 +425,7 @@ dialogRef.result$
 ```
 
 ```html
-<!-- config: {"size":"S","alert":false,"mode":"default","autoFocus":"first-tabbable"} -->
+<!-- config: {"size":"S","alert":false,"modal":true,"stacked":false,"mode":"default","autoFocus":"first-tabbable"} -->
 
 <button luButton [luDialogOpen]="dialogTpl" [luDialogConfig]="config">Open Template-driven Dialog</button>
 
@@ -450,7 +450,7 @@ dialogRef.result$
 ```
 
 ```html
-<!-- config: {"size":"S","alert":false,"mode":"default","autoFocus":"first-tabbable"} -->
+<!-- config: {"size":"S","alert":false,"modal":true,"stacked":false,"mode":"default","autoFocus":"first-tabbable"} -->
 
 <button luButton [luDialogOpen]="dialogTpl" [luDialogConfig]="config">
 	Open Template-driven Dialog with Form inside

@@ -194,8 +194,7 @@ export default {
 			table: { category: 'inputs (luSkipLinkTarget)', type: { summary: 'string (required)' } },
 		},
 		luSkipLinkTarget: {
-			description:
-				'Id de l’élément cible. Vide par défaut : l’id existant de l’élément est utilisé, ou un id est généré s’il n’en a pas. Un id explicite (`luSkipLinkTarget="monId"`) écrase l’id existant de l’élément (avec un warning en console).',
+			description: 'Id de l’élément cible. Vide par défaut : l’id existant de l’élément est utilisé, ou généré.',
 			control: false,
 			table: { category: 'inputs (luSkipLinkTarget)', type: { summary: 'string' }, defaultValue: { summary: "''" } },
 		},

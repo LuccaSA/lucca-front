@@ -3,6 +3,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
+import { HiddenArgType } from '@/helpers/common-arg-types';
 
 export default {
 	title: 'Documentation/Actions/Button/Angular/Icon',
@@ -31,6 +32,8 @@ export default {
 
 export const Basic: StoryObj<ButtonComponent & { label: string }> = {
 	argTypes: {
+		// Selector alias of luButton, hidden for now
+		prButton: HiddenArgType,
 		label: {
 			description: '[Story] Modifie le label du bouton.',
 			table: { category: 'inputs' },
@@ -65,16 +68,12 @@ export const Basic: StoryObj<ButtonComponent & { label: string }> = {
 			table: { category: 'inputs', defaultValue: { summary: 'default' } },
 		},
 		critical: {
-			description: '[v20.2] Marque une action aux conséquences importantes ou irréversibles au survol et focus. Seulement compatible avec <code>outlined</code> et <code>ghost</code>.',
+			description: '[v20.2] Colore en rouge au survol et au focus une action irréversible. Avec <code>outlined</code> et <code>ghost</code> seulement.',
 			table: { category: 'inputs' },
 		},
 		disclosure: {
 			description: 'Indique la présence d’un menu.',
 			table: { category: 'inputs' },
-		},
-		delete: {
-			description: '[Deprecated] Remplacé par <code>critical</code>.',
-			table: { disable: true },
 		},
 		size: {
 			description: 'Modifie la taille du composant.',
@@ -84,6 +83,11 @@ export const Basic: StoryObj<ButtonComponent & { label: string }> = {
 			},
 			table: { category: 'inputs' },
 		},
+		delete: {
+			type: 'boolean',
+			description: '[Deprecated] Remplacé par <code>critical</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
 	},
 	args: {
 		block: false,
@@ -92,5 +96,7 @@ export const Basic: StoryObj<ButtonComponent & { label: string }> = {
 		label: 'Button',
 		critical: false,
 		disclosure: false,
+		disabled: false,
+		delete: false,
 	},
 };

@@ -3,6 +3,7 @@ import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
+import { HiddenArgType } from '@/helpers/common-arg-types';
 
 export default {
 	title: 'Documentation/Actions/Button/Angular/Counter',
@@ -22,6 +23,8 @@ export default {
 
 export const Basic: StoryObj<ButtonComponent> = {
 	argTypes: {
+		// Selector alias of luButton, hidden for now
+		prButton: HiddenArgType,
 		luButton: {
 			options: setStoryOptions(BUTTON_TYPE),
 			control: {
@@ -52,16 +55,12 @@ export const Basic: StoryObj<ButtonComponent> = {
 			table: { category: 'inputs', defaultValue: { summary: 'default' } },
 		},
 		critical: {
-			description: '[v20.2] Marque une action aux conséquences importantes ou irréversibles au survol et focus. Seulement compatible avec <code>outlined</code> et <code>ghost</code>.',
+			description: '[v20.2] Colore en rouge au survol et au focus une action irréversible. Avec <code>outlined</code> et <code>ghost</code> seulement.',
 			table: { category: 'inputs' },
 		},
 		disclosure: {
 			description: 'Indique la présence d’un menu.',
 			table: { category: 'inputs' },
-		},
-		delete: {
-			description: '[Deprecated] Remplacé par <code>critical</code>.',
-			table: { disable: true },
 		},
 		size: {
 			description: 'Modifie la taille du composant.',
@@ -71,11 +70,19 @@ export const Basic: StoryObj<ButtonComponent> = {
 			},
 			table: { category: 'inputs' },
 		},
+		delete: {
+			type: 'boolean',
+			description: '[Deprecated] Remplacé par <code>critical</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
 	},
 	args: {
 		block: false,
 		state: 'default',
 		luButton: '',
 		critical: false,
+		disclosure: false,
+		disabled: false,
+		delete: false,
 	},
 };

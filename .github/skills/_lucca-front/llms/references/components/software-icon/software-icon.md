@@ -40,7 +40,7 @@ import { SoftwareIconComponent } from '@lucca-front/ng/software-icon';
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `icon` | `icon` | `SoftwareIcon \| SoftwareIconModuleId` | — | ✅ | — | Modifie l’icône produit. |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Marque le produit comme inactif. |
-| `withTooltip` | `withTooltip` | `boolean` | `false` | — | `luBooleanAttribute` | Ajoute une info-bulle qui reprend l’alternative textuelle de l’icône. (Ce paramètre est automatiquement activé quand l’i… |
+| `withTooltip` | `withTooltip` | `boolean` | `false` | — | `luBooleanAttribute` | Ajoute une info-bulle reprenant l’alternative textuelle de l’icône. Automatique quand l’icône est dans son wrapper. |
 | `iconAlt` | `iconAlt` | `string` | `''` | — | — | Texte alternatif de l’illustration restitué par les lecteurs d’écran. |
 | `size` | `size` | `SoftwareIconSize \| ''` | `''` | — | — | Modifie la taille du composant. |
 

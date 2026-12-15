@@ -33,7 +33,9 @@ export default {
 } as Meta;
 
 export const Basic: StoryObj<EstablishmentSelectStory> = {
-	args: {},
+	args: {
+		multiple: true,
+	},
 };
 
 const code = `

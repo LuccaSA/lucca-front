@@ -55,11 +55,6 @@ export default {
 			description: 'Définit le niveau sémantique du titre.',
 			table: { category: 'inputs', defaultValue: { summary: '3' } },
 		},
-		hx: {
-			control: false,
-			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
-			table: { category: 'inputs' },
-		},
 		heading: {
 			description: 'Titre de l’empty state.',
 			table: { category: 'inputs' },
@@ -72,6 +67,18 @@ export default {
 		richContent: {
 			description: 'Remplace l’input <code>description</code> par un contenu riche projeté avec la directive <code>luEmptyStateDescription</code>.',
 			table: { category: 'story' },
+		},
+		hx: {
+			type: 'number',
+			control: false,
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
+		icon: {
+			type: 'string',
+			control: false,
+			description: '[Deprecated] Remplacé par <code>illustration</code> et <code>action</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
 		},
 	},
 } as Meta;

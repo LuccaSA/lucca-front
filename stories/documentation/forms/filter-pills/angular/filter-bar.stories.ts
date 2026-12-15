@@ -86,7 +86,7 @@ const meta = {
 		},
 		filterViewSelector: {
 			name: '↳ filterViewSelector',
-			description: '[Story] Bascule la sélection de vue en dropdown (grand nombre de vues). Pour des vues non modifiables, utilisez l’input `isViewEditable`.',
+			description: '[Story] Affiche la sélection de vue en dropdown, pour un grand nombre de vues.',
 			control: {
 				type: 'boolean',
 			},
@@ -116,15 +116,14 @@ const meta = {
 		},
 		optional: {
 			name: '↳ optional',
-			description:
-				'Rend disponible le filtre via le bouton d’ajout de filtre. Celui-ci est masqué par défaut. Lorsqu’un filtre est optionnel, celui-ci doit obligatoirement porter un attribut <code>name</code>.',
+			description: 'Rend le filtre disponible via le bouton d’ajout de filtre, masqué par défaut. Le filtre doit alors avoir un <code>name</code>.',
 			control: false,
 			if: { arg: 'optionalFilter', truthy: true },
 			table: { category: 'inputs (filter-pill)' },
 		},
 		name: {
 			name: '↳ name',
-			description: 'Dans le cas d’un filtre optionnel, permet de faire le lien entre la liste de filtres disponibles et l’affichage du filtre.',
+			description: 'Relie un filtre optionnel à son entrée dans la liste des filtres disponibles.',
 			control: false,
 			if: { arg: 'optionalFilter', truthy: true },
 			table: { category: 'inputs (filter-pill)' },
@@ -138,7 +137,7 @@ const meta = {
 		},
 		groupedOptionalFilters: {
 			name: '↳ groupedOptionalFilters',
-			description: 'Ajoute d’autres FilterPills optionnelles, réparties en groupes via l’input `grouping` de la FilterPill. Une pill sans `grouping` reste hors groupe.',
+			description: 'Ajoute des FilterPills optionnelles, groupées par leur input `grouping`. Une pill sans `grouping` reste hors groupe.',
 			control: {
 				type: 'boolean',
 			},
@@ -153,16 +152,14 @@ const meta = {
 			table: { category: 'story' },
 		},
 		manualApply: {
-			description:
-				'Indique que les résultats ne se mettent à jour qu’après une action explicite (ici un bouton « Appliquer les filtres »), pour ne plus annoncer aux technologies d’assistance que la liste se met à jour automatiquement.',
+			description: 'À activer quand les résultats ne changent qu’après une action explicite : les lecteurs d’écran ne l’annoncent plus.',
 			control: {
 				type: 'boolean',
 			},
 			table: { category: 'inputs' },
 		},
 		resultsCount: {
-			description:
-				'Nombre de résultats correspondant aux filtres, affiché à la fin de la FilterBar (avant l’addon `luFilterPillAddonAfter`) et annoncé aux technologies d’assistance quand il change. `null` le masque.',
+			description: 'Nombre de résultats affiché en fin de FilterBar, annoncé aux technologies d’assistance s’il change. `null` le masque.',
 			control: {
 				type: 'number',
 				min: 0,

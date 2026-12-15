@@ -39,7 +39,7 @@ const meta = {
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		divider: {
-			description: '[v22.2] Affiche un divider sous le contenu du Page Header. À ne pas combiner avec une navigation horizontale, qui a déjà sa bordure.',
+			description: '[v22.2] Affiche un divider sous le Page Header. Pas avec une navigation horizontale, qui a déjà sa bordure.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		breadcrumbs: {

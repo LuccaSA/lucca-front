@@ -20,8 +20,7 @@ export default {
 			table: { category: 'story' },
 		},
 		hiddenLabel: {
-			description:
-				'Masque le label en le conservant dans le DOM pour les lecteurs d’écrans. Non défini, le texte par défaut est masqué et le contenu projeté est affiché. `false` affiche le texte par défaut.',
+			description: 'Masque le label en le gardant pour les lecteurs d’écran. Non défini : texte par défaut masqué, contenu projeté affiché.',
 			options: ['', 'true', 'false'],
 			control: {
 				type: 'select',

@@ -31,6 +31,7 @@ const meta = {
 		},
 		required: {
 			description: 'Marque le champ comme obligatoire.',
+			table: { category: 'inputs (ngModel)' },
 		},
 		placeholder: {
 			description: 'Modifie le placeholder au champ.',
@@ -94,7 +95,7 @@ const meta = {
 			table: { category: 'inputs', defaultValue: { summary: '0' } },
 		},
 		ignorePresentation: {
-			description: 'Désactive l’affichage par défaut du mode présentation (`presentation` du `lu-form-field`), lorsqu’un composant parent fournit le sien.',
+			description: 'Désactive le mode présentation par défaut (`presentation` du `lu-form-field`) quand un parent fournit le sien.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		autocomplete: {

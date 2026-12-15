@@ -30,8 +30,7 @@ const meta = {
 	title: 'Documentation/Listings/Data table/Angular/Basic',
 	argTypes: {
 		empty: {
-			description:
-				'Indique que le tableau est vide : la table passe en <code>role="presentation"</code> et l’en-tête devient <code>inert</code>. L’empty state lui-même doit être projeté dans une ligne du <code>tbody</code> (voir la story).',
+			description: 'Indique que le tableau est vide. L’empty state est à projeter dans une ligne du <code>tbody</code>.',
 			table: { category: 'inputs' },
 		},
 		sort: {
@@ -126,13 +125,6 @@ const meta = {
 			table: { category: 'story' },
 		},
 		stickyHeader: HiddenArgType,
-		hover: {
-			control: {
-				type: 'boolean',
-			},
-			description: '[Deprecated] Sans remplacement : une ligne sans action ne doit pas avoir d’effet de survol.',
-			table: { category: 'inputs' },
-		},
 		cellBorder: {
 			control: {
 				type: 'boolean',
@@ -144,14 +136,13 @@ const meta = {
 			control: {
 				type: 'boolean',
 			},
-			description:
-				'Applique une largeur fixe aux colonnes. La largeur d’une colonne peut être redéfinie via <code>inlineSize</code> sur <code>th[luDataTableCell]</code> (<code>fixedWidth</code> en est un équivalent, <code>inlineSize</code> est prioritaire).',
+			description: 'Fixe la largeur des colonnes. Une colonne se règle avec <code>inlineSize</code> sur <code>th[luDataTableCell]</code>.',
 			table: { category: 'inputs' },
 		},
 		inlineSize: {
 			name: '↳ inlineSize',
 			if: { arg: 'layoutFixed', truthy: true },
-			description: 'Modifie la largeur d’une colonne lorsque <code>layoutFixed</code> est activé. La valeur est définie par <code>inlineSizeValue</code> dans la story.',
+			description: 'Largeur d’une colonne quand <code>layoutFixed</code> est activé, définie par <code>inlineSizeValue</code> dans la story.',
 			table: { category: 'inputs (th[luDataTableCell])' },
 		},
 		inlineSizeValue: {
@@ -210,6 +201,14 @@ const meta = {
 		},
 		drag: HiddenArgType,
 		intl: intlArgType(luDataTableTranslations, 'LuDataTableTranslations', 'tr[luDataTableRow]'),
+		hover: {
+			type: 'boolean',
+			control: {
+				type: 'boolean',
+			},
+			description: '[Deprecated] Sans remplacement : une ligne sans action ne doit pas avoir d’effet de survol.',
+			table: { category: 'deprecated 💀' },
+		},
 	},
 	decorators: [
 		moduleMetadata({

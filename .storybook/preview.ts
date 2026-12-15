@@ -3,6 +3,7 @@ import { applicationConfig, type Preview } from '@storybook/angular-vite';
 import DocumentationTemplate from './DocumentationTemplate.mdx';
 import MswPlugin from './plugins/msw';
 import LocaleId from './plugins/locale-id';
+import { sortArgTypesByCategory } from './plugins/argtypes-category-order';
 import { captureSourceSnippet, transformSourceSnippet } from './source-snippet';
 MswPlugin.init();
 LocaleId.init();
@@ -69,6 +70,8 @@ const preview: Preview = {
       test: 'todo',
     },
   },
+  // zeroheight draws its Controls table from these argTypes, in their order.
+  argTypesEnhancers: [sortArgTypesByCategory],
   tags: ['autodocs'],
 };
 

@@ -30,15 +30,6 @@ export default {
 			description: 'Niveau sémantique (`aria-level`) du titre de la section.',
 			table: { category: 'inputs', defaultValue: { summary: '3' } },
 		},
-		level: {
-			control: {
-				type: 'number',
-				min: 1,
-				max: 6,
-			},
-			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
-			table: { category: 'inputs' },
-		},
 		label: {
 			control: {
 				type: 'text',
@@ -60,6 +51,16 @@ export default {
 			},
 			description: 'Déplie le groupe. Two-way.',
 			table: { category: 'models (vertical-navigation-group)', defaultValue: { summary: 'true' } },
+		},
+		level: {
+			type: 'number',
+			control: {
+				type: 'number',
+				min: 1,
+				max: 6,
+			},
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'deprecated 💀' },
 		},
 	},
 	decorators: [

@@ -44,7 +44,7 @@ import { DateRangeInputComponent } from '@lucca-front/ng/date2';
 | `min` | `min` | `unknown` | `new Date('1/1/1000')` | — | `transformDateInputToDate` | Définit une date minimum de sélection. |
 | `max` | `max` | `unknown` | `null` | — | `transformDateInputToDate` | Définit une date maximum de sélection. |
 | `focusedDate` | `focusedDate` | `unknown` | `null` | — | `transformDateInputToDate` | — |
-| `calendarModeInput` | `calendarMode` | `CalendarMode \| null` | `null` | — | — | Vue affichée par le calendrier à l’ouverture (jour, mois ou année), indépendamment du mode de sélection. Vaut `mode` par… |
+| `calendarModeInput` | `calendarMode` | `CalendarMode \| null` | `null` | — | — | Vue du calendrier à l’ouverture (jour, mois ou année), indépendante du mode de sélection. Vaut `mode` par défaut. |
 | `placeholder` | `placeholder` | `string` | — | — | — | — |
 | `widthAuto` | `widthAuto` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `defaultValue` | `defaultValue` | `unknown` | `null` | — | — | — |

@@ -207,16 +207,6 @@ export default {
 			description: 'Niveau du titre (style).',
 			table: { category: 'inputs', defaultValue: { summary: '1' } },
 		},
-		hx: {
-			control: false,
-			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
-			table: { category: 'inputs' },
-		},
-		hxStyle: {
-			control: false,
-			description: '[Deprecated] Remplacé par <code>headingStyle</code>.',
-			table: { category: 'inputs' },
-		},
 		heading: {
 			description: 'Titre du composant.',
 			table: { category: 'inputs' },
@@ -236,8 +226,20 @@ export default {
 		},
 		illustration: {
 			control: false,
-			description: 'Ajoute une illustration à côté du contenu, généralement un `lu-empty-state-page-illustration` (voir la story Onboarding page). [PortalContent]',
+			description: 'Illustration à côté du contenu, généralement un `lu-empty-state-page-illustration`. [PortalContent]',
 			table: { category: 'inputs' },
+		},
+		hx: {
+			type: 'number',
+			control: false,
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
+		hxStyle: {
+			type: 'number',
+			control: false,
+			description: '[Deprecated] Remplacé par <code>headingStyle</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
 		},
 	},
 } as Meta;

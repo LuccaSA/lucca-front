@@ -30,8 +30,7 @@ export default {
 		},
 		small: {
 			control: 'boolean',
-			description:
-				'Modifie la taille de tous les éléments de la liste. L’input `small` de `lu-sortable-list-item` applique la même taille à un seul élément (utile pour l’aperçu d’un élément déplacé en dehors de la liste).',
+			description: 'Réduit la taille de tous les éléments de la liste. L’input `small` de `lu-sortable-list-item` vise un seul élément.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		clickable: {

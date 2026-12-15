@@ -82,8 +82,7 @@ const meta = {
 			control: {
 				type: 'number',
 			},
-			description:
-				'Nombre de caractères maximum autorisés pour un champ de type texte. A seulement un impact sur l’interface et doit être complété à un réglage au niveau de <code>FormControl</code>.',
+			description: 'Nombre maximum de caractères affiché sous le champ. Indicatif : la limite se règle aussi sur le <code>FormControl</code>.',
 			table: { category: 'inputs', defaultValue: { summary: '0' } },
 		},
 		width: {
@@ -150,14 +149,15 @@ const meta = {
 			control: {
 				type: 'select',
 			},
-			description: 'Disposition du champ. Généralement positionnée automatiquement par le composant projeté (ex. <code>fieldset</code> pour un groupe de radios). Two-way.',
+			description: 'Disposition du champ, généralement posée par le composant projeté (ex. <code>fieldset</code> pour des radios).',
 			table: { category: 'models', type: { summary: 'FormFieldLayout' }, defaultValue: { summary: 'default' } },
 		},
-		rolePresentationLabel: {
-			description: '[Deprecated] Sans remplacement : n’a plus d’effet, un élément <code>label</code> n’accepte aucun rôle.',
-			table: { category: 'models' },
-		},
 		intl: intlArgType(luFormFieldTranslations, 'LuFormFieldTranslations'),
+		rolePresentationLabel: {
+			type: 'boolean',
+			description: '[Deprecated] Sans remplacement : n’a plus d’effet, un élément <code>label</code> n’accepte aucun rôle.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
 	},
 	render: (args) => {
 		const { required, richContent, ...allFieldArgs } = args as typeof args & { richContent: boolean };

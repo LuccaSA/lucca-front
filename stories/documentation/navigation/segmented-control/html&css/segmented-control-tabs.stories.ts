@@ -55,7 +55,7 @@ export default {
 		},
 		hiddenLabel: {
 			name: '↳ hiddenLabel',
-			description: 'Masque le libellé de l’onglet (`pr-u-mask`), conservé pour les technologies d’assistance, et l’affiche en infobulle au survol et au focus.',
+			description: 'Masque le libellé de l’onglet, gardé pour les technologies d’assistance, et l’affiche en infobulle au survol.',
 			control: {
 				type: 'boolean',
 			},

@@ -36,27 +36,8 @@ const defaultCardArgs: CardArgs = { heading: 'Title', content: 'Card content', a
 const meta = {
 	title: 'Documentation/Structure/Card2/Angular/Basic',
 	argTypes: {
-		heading: {
-			description: 'Texte du lien ou du bouton `luCardAction`, qui sert de titre à la carte. Obligatoire.',
-			control: {
-				type: 'text',
-			},
-		},
-		content: {
-			description:
-				'Contenu projeté dans la carte, sous le titre. Facultatif : un contenu conditionnel doit être entouré d’un `@if` (`@if (description) { {{ description }} }`), car une interpolation vide compte comme du contenu et laisse l’espace sous le titre.',
-			control: {
-				type: 'text',
-			},
-		},
-		action: {
-			description: 'Élément portant `luCardAction`.',
-			options: ['link', 'button'],
-			control: {
-				type: 'select',
-			},
-		},
 		headingLevel: {
+			type: 'number',
 			description: 'Niveau de titre de la carte.',
 			options: CARD_HEADING_LEVEL,
 			control: {
@@ -66,6 +47,7 @@ const meta = {
 			table: { category: 'inputs', defaultValue: { summary: '3' } },
 		},
 		size: {
+			type: 'string',
 			description: 'Taille de la carte.',
 			options: ['M', ...CARD_SIZE],
 			control: {
@@ -74,21 +56,56 @@ const meta = {
 			if: { arg: 'wrapper', truthy: false },
 			table: { category: 'inputs', defaultValue: { summary: 'M' } },
 		},
-		disabled: {
-			description: 'Désactive l’action : retire le `href` du lien, ou ajoute l’attribut natif `disabled` au bouton.',
-		},
 		bubbleIcon: {
+			type: 'string',
 			options: setStoryOptions(IconsList.filter((i) => !i.deprecated).map((i) => i.icon)),
 			control: { type: 'select' },
-			description: 'Icône décorative affichée dans une bulle avant le titre. Pour un autre contenu, projeter un élément portant l’attribut `cardHeaderStartSlot`.',
+			description: 'Icône décorative dans une bulle avant le titre. Pour un autre contenu, projeter un élément `cardHeaderStartSlot`.',
 			if: { arg: 'richContent', truthy: false },
 			table: { category: 'inputs' },
 		},
+		heading: {
+			type: 'string',
+			description: 'Texte du lien ou du bouton `luCardAction`, qui sert de titre à la carte. Obligatoire.',
+			control: {
+				type: 'text',
+			},
+			table: { category: 'story' },
+		},
+		content: {
+			type: 'string',
+			description: 'Contenu projeté sous le titre. Facultatif : entourer un contenu conditionnel d’un `@if`.',
+			control: {
+				type: 'text',
+			},
+			table: { category: 'story' },
+		},
+		action: {
+			type: 'string',
+			description: 'Élément portant `luCardAction`.',
+			options: ['link', 'button'],
+			control: {
+				type: 'select',
+			},
+			table: { category: 'story' },
+		},
+		disabled: {
+			type: 'boolean',
+			description: 'Désactive l’action : retire le `href` du lien, ou ajoute l’attribut natif `disabled` au bouton.',
+			table: { category: 'story' },
+		},
+		richContent: {
+			type: 'boolean',
+			description: 'Remplace `bubbleIcon` par un contenu projeté avec `cardHeaderStartSlot` : une bulle orientée autrement, un autre visuel.',
+			table: { category: 'story' },
+		},
 		wrapper: {
+			type: 'boolean',
 			description: 'Place plusieurs cartes dans un `lu-card-wrapper`.',
 			table: { category: 'lu-card-wrapper' },
 		},
 		cards: {
+			type: 'number',
 			name: '↳ cards',
 			description: 'Nombre de cartes dans le `lu-card-wrapper`.',
 			control: {
@@ -101,18 +118,21 @@ const meta = {
 			table: { category: 'lu-card-wrapper' },
 		},
 		grid: {
+			type: 'boolean',
 			name: '↳ grid',
 			description: 'Affiche les cartes en colonnes au lieu de les empiler.',
 			if: { arg: 'wrapper' },
 			table: { category: 'lu-card-wrapper' },
 		},
 		plain: {
+			type: 'boolean',
 			name: '↳ plain',
 			description: 'Retire le fond et le padding autour des cartes.',
 			if: { arg: 'wrapper' },
 			table: { category: 'lu-card-wrapper' },
 		},
 		wrapperHeadingLevel: {
+			type: 'number',
 			name: '↳ headingLevel',
 			description: 'Niveau de titre de toutes les cartes, prioritaire sur celui de chaque carte.',
 			options: CARD_HEADING_LEVEL,
@@ -123,6 +143,7 @@ const meta = {
 			table: { category: 'lu-card-wrapper' },
 		},
 		wrapperSize: {
+			type: 'string',
 			name: '↳ size',
 			description: 'Taille de toutes les cartes, prioritaire sur celle de chaque carte.',
 			options: ['M', ...CARD_SIZE],
@@ -133,27 +154,25 @@ const meta = {
 			table: { category: 'lu-card-wrapper' },
 		},
 		wrapperAction: {
+			type: 'boolean',
 			name: '↳ action',
 			description: 'Ajoute un bouton portant `cardWrapperAction` après les cartes.',
 			if: { arg: 'wrapper' },
 			table: { category: 'lu-card-wrapper' },
 		},
 		dragAndDrop: {
+			type: 'boolean',
 			name: '↳ drag and drop',
-			description:
-				'Rend les cartes déplaçables : `cdkDropList` et `luReorder` sur le wrapper, `cdkDrag` et `luReorderItemLabel` sur chaque carte, qui affiche alors sa poignée. En colonnes (`grid`), la liste passe en `cdkDropListOrientation="mixed"`.',
+			description: 'Rend les cartes déplaçables avec `luReorder` : chaque carte affiche une poignée.',
 			if: { arg: 'wrapper' },
 			table: { category: 'lu-card-wrapper' },
 		},
 		luReorder: {
+			type: 'function',
 			description: 'Événement déclenché lorsqu’une carte est déplacée, à la souris, depuis le menu de sa poignée ou au clavier.',
 			action: 'luReorder',
 			control: false,
 			table: { category: 'outputs', type: { summary: 'ReorderEvent' } },
-		},
-		richContent: {
-			description: 'Remplace l’input `bubbleIcon` par un contenu projeté avec l’attribut `cardHeaderStartSlot` : une bulle avec une autre direction, ou un autre visuel.',
-			table: { category: 'story' },
 		},
 	},
 	decorators: [

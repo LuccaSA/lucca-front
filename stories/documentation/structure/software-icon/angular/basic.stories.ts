@@ -39,7 +39,7 @@ const meta = {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Ajoute une info-bulle qui reprend l’alternative textuelle de l’icône. (Ce paramètre est automatiquement activé quand l’icône est dans son wrapper.)',
+			description: 'Ajoute une info-bulle reprenant l’alternative textuelle de l’icône. Automatique quand l’icône est dans son wrapper.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 	},

@@ -128,13 +128,16 @@ export function generateInputs(inputs: Record<string, unknown>, argTypes: Partia
 		// `models` are two-way bound inputs, so they are rendered as attributes just like `inputs`.
 		// A category prefixed with `inputs`/`models` is still an input: multi-component stories split them
 		// per host (`inputs`, `inputs (form-field)`…) so the Controls panel groups them separately.
+		// Deprecated inputs are grouped in `deprecated 💀` but still bound; deprecated outputs carry an `action`.
 		const category = argType?.['table']?.category as string | undefined;
-		if (argType?.['table'] && !category?.startsWith('inputs') && !category?.startsWith('models')) {
+		const isDeprecatedInput = category?.startsWith('deprecated') && !argType?.['action'];
+		if (argType?.['table'] && !category?.startsWith('inputs') && !category?.startsWith('models') && !isDeprecatedInput) {
 			return acc;
 		}
 
 		const defaultValue: unknown = argType?.['table']?.defaultValue?.summary;
-		if (value === defaultValue || value === null || value === undefined || (typeof value === 'string' && !value.length)) {
+		// Number args are compared with the string summary of their default value
+		if (value === defaultValue || (typeof value === 'number' && String(value) === defaultValue) || value === null || value === undefined || (typeof value === 'string' && !value.length)) {
 			return acc;
 		}
 		// Let's treat boolean inputs as booleanAttributes for stories

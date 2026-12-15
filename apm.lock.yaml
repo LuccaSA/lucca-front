@@ -126,7 +126,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:128f74adf21323c7eb06dba1a1d10c5d33752e2f11a1006dd28bdfb7d92be508
+  content_hash: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
 - kind: project-relative
   target: claude
   value: .claude/skills/draft-component-api
@@ -774,7 +774,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:128f74adf21323c7eb06dba1a1d10c5d33752e2f11a1006dd28bdfb7d92be508
+  content_hash: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
 - kind: project-relative
   target: copilot
   value: .agents/skills/draft-component-api
@@ -1470,7 +1470,7 @@ local_deployed_file_hashes:
   .agents/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
   .agents/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
   .agents/skills/create-feature-issue/SKILL.md: sha256:5c0678f453811777c20b061dddc1378d6b627c3ac9ea9ea5048380d7cdb12299
-  .agents/skills/deprecate/SKILL.md: sha256:128f74adf21323c7eb06dba1a1d10c5d33752e2f11a1006dd28bdfb7d92be508
+  .agents/skills/deprecate/SKILL.md: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
   .agents/skills/draft-component-api/SKILL.md: sha256:a205c55290f8240eb15597ca7ce0654da3d3cdad74d2e34b125ff918545495fb
   .agents/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
   .agents/skills/generate-migration-skill/SKILL.md: sha256:fad430f92d8e718cb7b42239fd0759983176bef912df5113344b1d973defbada
@@ -1524,7 +1524,7 @@ local_deployed_file_hashes:
   .claude/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
   .claude/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
   .claude/skills/create-feature-issue/SKILL.md: sha256:5c0678f453811777c20b061dddc1378d6b627c3ac9ea9ea5048380d7cdb12299
-  .claude/skills/deprecate/SKILL.md: sha256:128f74adf21323c7eb06dba1a1d10c5d33752e2f11a1006dd28bdfb7d92be508
+  .claude/skills/deprecate/SKILL.md: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
   .claude/skills/draft-component-api/SKILL.md: sha256:a205c55290f8240eb15597ca7ce0654da3d3cdad74d2e34b125ff918545495fb
   .claude/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
   .claude/skills/generate-migration-skill/SKILL.md: sha256:fad430f92d8e718cb7b42239fd0759983176bef912df5113344b1d973defbada
