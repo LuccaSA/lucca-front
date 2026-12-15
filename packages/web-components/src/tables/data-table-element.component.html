@@ -1,0 +1,140 @@
+@for (table of tables(); track table) {
+	<!-- Created again for a new page table: no attribute of the previous one stays on the rendered table -->
+	<lu-data-table
+		[selectable]="selectable()"
+		[layoutFixed]="layoutFixed()"
+		[cellBorder]="cellBorder()"
+		[nested]="nested()"
+		[noOverflow]="noOverflow()"
+		[empty]="empty()"
+		[verticalAlign]="verticalAlign()"
+		[stickyColsStart]="stickyColsStart()"
+		[stickyColsEnd]="stickyColsEnd()"
+		[responsive]="responsive()"
+	>
+		@if (table.caption; as caption) {
+			<caption [luWebComponentsPageAttributes]="caption.element">
+				<div [luWebComponentsNodes]="caption.nodes"></div>
+			</caption>
+		}
+		<!-- The cells are repeated in each section: a template would inject from where it is declared, not from its row -->
+		@for (section of table.sections; track section.element) {
+			@switch (section.kind) {
+				@case ("head") {
+					<thead luDataTableHead [sticky]="section.sticky" [luWebComponentsPageAttributes]="section.element">
+						@for (row of section.rows; track row.element) {
+							<tr
+								luDataTableRow
+								[luWebComponentsPageAttributes]="row.element"
+								[selectedLabel]="row.selectedLabel"
+								[selected]="allSelected()"
+								[mixed]="someSelected()"
+								(selectedChange)="selectAll($event)"
+							>
+								@for (cell of row.cells; track cell.element) {
+									@if (cell.header) {
+										<th
+											luDataTableCell
+											[luWebComponentsPageAttributes]="cell.element"
+											[align]="cell.align"
+											[editable]="cell.editable"
+											[sort]="sortOf(cell)"
+											(sortChange)="sortBy(cell, $event)"
+											[fixedWidth]="cell.fixedWidth"
+											[inlineSize]="cell.inlineSize"
+											[sortWithEllipsis]="cell.sortWithEllipsis"
+										>
+											<div [luWebComponentsNodes]="cell.nodes"></div>
+										</th>
+									} @else {
+										<td
+											luDataTableCell
+											[luWebComponentsPageAttributes]="cell.element"
+											[align]="cell.align"
+											[editable]="cell.editable"
+											[actions]="cell.actions"
+										>
+											<div [luWebComponentsNodes]="cell.nodes"></div>
+										</td>
+									}
+								}
+							</tr>
+						}
+					</thead>
+				}
+				@case ("body") {
+					<tbody
+						luDataTableBody
+						[luWebComponentsPageAttributes]="section.element"
+						[group]="section.group"
+						[groupButtonAlt]="section.groupButtonAlt"
+						[expanded]="section.expanded()"
+						(expandedChange)="expand(section, $event)"
+					>
+						@if (section.groupNodes.length) {
+							<div luDataTableBodyGroup [luWebComponentsNodes]="section.groupNodes"></div>
+						}
+						@for (row of section.rows; track row.element) {
+							<tr
+								luDataTableRow
+								[luWebComponentsPageAttributes]="row.element"
+								[selectedLabel]="row.selectedLabel"
+								[selected]="isSelected(row)"
+								[mixed]="row.mixed"
+								[disabled]="row.disabled"
+								(selectedChange)="select(row, $event)"
+							>
+								@for (cell of row.cells; track cell.element) {
+									@if (cell.header) {
+										<th
+											luDataTableCell
+											[luWebComponentsPageAttributes]="cell.element"
+											[align]="cell.align"
+											[editable]="cell.editable"
+											[fixedWidth]="cell.fixedWidth"
+											[inlineSize]="cell.inlineSize"
+										>
+											<div [luWebComponentsNodes]="cell.nodes"></div>
+										</th>
+									} @else {
+										<td
+											luDataTableCell
+											[luWebComponentsPageAttributes]="cell.element"
+											[align]="cell.align"
+											[editable]="cell.editable"
+											[actions]="cell.actions"
+										>
+											<div [luWebComponentsNodes]="cell.nodes"></div>
+										</td>
+									}
+								}
+							</tr>
+						}
+					</tbody>
+				}
+				@case ("foot") {
+					<tfoot luDataTableFoot [luWebComponentsPageAttributes]="section.element">
+						@for (row of section.rows; track row.element) {
+							<tr luDataTableRow [luWebComponentsPageAttributes]="row.element">
+								@for (cell of row.cells; track cell.element) {
+									@if (cell.header) {
+										<th luDataTableCell [luWebComponentsPageAttributes]="cell.element" [align]="cell.align">
+											<div [luWebComponentsNodes]="cell.nodes"></div>
+										</th>
+									} @else {
+										<td luDataTableCell [luWebComponentsPageAttributes]="cell.element" [align]="cell.align" [actions]="cell.actions">
+											<div [luWebComponentsNodes]="cell.nodes"></div>
+										</td>
+									}
+								}
+							</tr>
+						}
+					</tfoot>
+				}
+			}
+		}
+		@for (pagination of paginations(); track pagination) {
+			<div dataTablePagination [luWebComponentsNodes]="pagination"></div>
+		}
+	</lu-data-table>
+}
