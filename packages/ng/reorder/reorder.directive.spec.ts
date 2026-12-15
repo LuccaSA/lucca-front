@@ -127,6 +127,18 @@ describe(ReorderDirective.name, () => {
 			expect(host.events).toEqual([{ previousIndex: 0, currentIndex: 2, previousContainer: dropList, container: dropList }]);
 		});
 
+		it('should render the new order of a pointer drop right away, as the CDK has already removed the offsets of the other items', () => {
+			// Arrange
+			const dropList = host.reorder().dropList;
+			const order = () => host.drags().map((drag) => drag.data ?? drag.element.nativeElement.textContent?.trim().slice(-1));
+
+			// Act
+			dropList.dropped.emit({ item: host.drags()[0], previousIndex: 0, currentIndex: 2, previousContainer: dropList, container: dropList } as CdkDragDrop<unknown>);
+
+			// Assert, before any other change detection
+			expect(order()).toEqual(['B', 'C', 'A']);
+		});
+
 		it('should list its items in their DOM order', () => {
 			// Act
 			const items = host.reorder().items();
