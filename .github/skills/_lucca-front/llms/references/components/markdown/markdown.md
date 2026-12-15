@@ -1,5 +1,7 @@
 # markdown
 
+> Renders a Markdown string as HTML.
+
 ## Import
 
 ```typescript

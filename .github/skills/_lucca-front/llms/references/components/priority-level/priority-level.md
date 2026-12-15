@@ -1,5 +1,7 @@
 # priority-level
 
+> Priority level of an item (which order to handle it).
+
 ## Import
 
 ```typescript

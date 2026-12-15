@@ -1,6 +1,6 @@
 import { createTestStory } from '@/helpers/stories';
 import { findPanelOptions, waitForAngular } from '@/helpers/test';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import meta, { Basic, DefaultValue } from '@/stories/forms/filter-pills/angular/select-filter-pill.stories';
 
 export default {
@@ -20,6 +20,9 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 	await step('Selecting an option fills the simple select pill and the model', async () => {
 		await userEvent.click(simplePill);
 		await waitForAngular();
+		// A searchable select keeps its search field
+		const searchField = screen.getByRole('combobox').closest('.simpleSelect-field') as HTMLElement;
+		await expect(searchField.getBoundingClientRect().width).toBeGreaterThan(1);
 		const [option] = await findPanelOptions();
 		const optionText = option.innerText;
 		await userEvent.click(option);

@@ -4,7 +4,7 @@ import { LuUserPictureModule } from '@lucca-front/ng/user';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs } from '../../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Texts/Comment/Angular/Chat',
 	decorators: [
 		moduleMetadata({
@@ -14,7 +14,7 @@ export default {
 			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const avatar = args['noAvatar'] ? '' : '[avatar]="avatarTpl" ';
 		const avatar2 = args['noAvatar'] ? '' : '[avatar]="avatarTpl2" ';
 
@@ -41,20 +41,20 @@ export default {
 					small,
 					authorName,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
 		<ng-template #avatarTpl>
 			<lu-user-picture [user]="{firstName: 'Marie', lastName: 'Bragoulet'}" />
 		</ng-template>
-		<lu-comment [date]="date"${generateInputs(commentParams, argTypes)} content="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Temporibus a veniam necessitatibus aut facilis repellendus provident nulla iste neque ex?" />
-		<lu-comment [date]="date"${generateInputs(commentParams, argTypes)} content="Lorem ipsum dolor sit amet." />
-		<lu-comment [date]="date"${generateInputs(commentParams, argTypes)} content="${richContent}" />
+		<lu-comment [date]="date"${generateInputs(commentParams, meta.argTypes)} content="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Temporibus a veniam necessitatibus aut facilis repellendus provident nulla iste neque ex?" />
+		<lu-comment [date]="date"${generateInputs(commentParams, meta.argTypes)} content="Lorem ipsum dolor sit amet." />
+		<lu-comment [date]="date"${generateInputs(commentParams, meta.argTypes)} content="${richContent}" />
 	</lu-comment-block>
-	<lu-comment-block [chatAnswer]="true" ${avatar2} ${generateInputs({ compact, small }, argTypes)} authorName="Chloé Alibert">
+	<lu-comment-block [chatAnswer]="true" ${avatar2} ${generateInputs({ compact, small }, meta.argTypes)} authorName="Chloé Alibert">
 		<ng-template #avatarTpl2>
 			<lu-user-picture [user]="{firstName: 'Chloé', lastName: 'Alibert'}" />
 		</ng-template>
-		<lu-comment [date]="date"${generateInputs(commentParams, argTypes)} content="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Temporibus a veniam necessitatibus aut facilis repellendus provident nulla iste neque ex?" />
+		<lu-comment [date]="date"${generateInputs(commentParams, meta.argTypes)} content="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Temporibus a veniam necessitatibus aut facilis repellendus provident nulla iste neque ex?" />
 	</lu-comment-block>
 </lu-comment-chat>`,
 		};
@@ -87,6 +87,8 @@ export default {
 		},
 	},
 } as Meta;
+
+export default meta;
 
 export const Chat: StoryObj = {
 	args: {

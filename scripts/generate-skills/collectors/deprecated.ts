@@ -33,10 +33,7 @@ const ZH_REMOVED_TAB = '40c515-cycle-de-vie-des-composants/b/16627d';
  *
  * @returns Result summary with written/error counts
  */
-export async function collectDeprecated(
-	skillsDir: string,
-	version: VersionConfig,
-): Promise<{ written: number; errors: number }> {
+export async function collectDeprecated(skillsDir: string, version: VersionConfig): Promise<{ written: number; errors: number }> {
 	const bareVersion = `${version.major}.${version.minor}.${version.patch}`;
 	const parts: string[] = [];
 	let transientFailures = 0;

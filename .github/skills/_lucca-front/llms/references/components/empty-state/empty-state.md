@@ -1,5 +1,7 @@
 # empty-state
 
+> Empty states for a page or a section, with illustration, title and actions.
+
 ## Import
 
 ```typescript
@@ -39,8 +41,8 @@ import { EmptyStatePageIllustration, EmptyStatePageComponent } from '@lucca-fron
 | `description` | `description` | `PortalContent` | — | — | — | Texte affiché sous le titre. Contenu riche : directive luEmptyStateDescription (l’input prévaut). |
 | `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | Définit le niveau sémantique du titre. |
 | `headingStyle` | `headingStyle` | `unknown` | `null` | — | `luNullableNumberAttribute` | Niveau du titre (style). |
-| `hx` | `hx` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead  |
-| `hxStyle` | `hxStyle` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingStyle` instead  |
+| `hx` | `hx` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead [Deprecated] Remplacé par headingLevel. |
+| `hxStyle` | `hxStyle` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingStyle` instead [Deprecated] Remplacé par headingStyle. |
 
 ## Related files
 

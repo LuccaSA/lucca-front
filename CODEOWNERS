@@ -1,25 +1,41 @@
+# The last matching rule wins: keep the most specific rules below the general ones.
+
 # Code is owned by dev team
-*                     @LuccaSA/ux-admins
-
-# dependencies are handled by admins
-**/package.json       @LuccaSA/ux-admins
-**/package-lock.json  @LuccaSA/ux-admins
-
-# CI is handled by admins
-Jenkinsfile           @LuccaSA/ux-admins
-.cd                   @LuccaSA/ux-admins
+*                                  @LuccaSA/ux-admins
 
 # Packages
-packages/ng                @LuccaSA/ux-admins @LuccaSA/guilde-front
-packages/ng/**/*.scss      @LuccaSA/ux-devs
-packages/prisme            @LuccaSA/ux-admins @LuccaSA/guilde-front
-packages/prisme/**/*.scss  @LuccaSA/ux-devs
-packages/icons             @LuccaSA/ux-devs
-packages/scss              @LuccaSA/ux-devs
-packages/stylelint-config  @LuccaSA/ux-devs @LuccaSA/guilde-front
+packages/ng                        @LuccaSA/ux-admins @LuccaSA/guilde-front
+packages/prisme                    @LuccaSA/ux-admins @LuccaSA/guilde-front
+packages/web-components            @LuccaSA/ux-admins @LuccaSA/guilde-front
+packages/ng/**/*.scss              @LuccaSA/ux-devs
+packages/prisme/**/*.scss          @LuccaSA/ux-devs
+packages/web-components/**/*.scss  @LuccaSA/ux-devs
+packages/ng/**/*.html              @LuccaSA/ux-devs @LuccaSA/guilde-front
+packages/prisme/**/*.html          @LuccaSA/ux-devs @LuccaSA/guilde-front
+packages/ng/schematics             @LuccaSA/ux-devs @LuccaSA/guilde-front
+packages/icons                     @LuccaSA/ux-devs
+packages/scss                      @LuccaSA/ux-devs
+packages/stylelint-config          @LuccaSA/ux-devs @LuccaSA/guilde-front
+packages/eslint-plugin             @LuccaSA/ux-devs @LuccaSA/guilde-front
 
 # Translations
-packages/**/translations.ts  @LuccaSA/ux-devs
+packages/**/translations.ts        @LuccaSA/ux-devs
+
+# Tests
+**/*.spec.ts                       @LuccaSA/ux-devs @LuccaSA/guilde-front
 
 # Storybook
-stories               @LuccaSA/ux-devs
+stories                            @LuccaSA/ux-devs @LuccaSA/guilde-front
+
+# Skills
+.apm/skills                        @LuccaSA/ux-devs @LuccaSA/guilde-front
+.claude/skills                     @LuccaSA/ux-devs @LuccaSA/guilde-front
+.github/skills                     @LuccaSA/ux-devs @LuccaSA/guilde-front
+
+# CI is handled by admins
+.github/workflows                  @LuccaSA/ux-admins
+.cd                                @LuccaSA/ux-admins
+
+# Dependencies are handled by admins
+**/package.json                    @LuccaSA/ux-admins
+**/package-lock.json               @LuccaSA/ux-admins

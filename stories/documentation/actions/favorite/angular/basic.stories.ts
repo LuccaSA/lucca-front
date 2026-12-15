@@ -2,7 +2,7 @@ import { FAVORITE_BUTTON_SIZE, FavoriteComponent, luFavoriteTranslations } from 
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Actions/Favorite/Angular/Basic',
 	decorators: [
 		moduleMetadata({
@@ -32,15 +32,17 @@ export default {
 		},
 		intl: intlArgType(luFavoriteTranslations, 'LuFavoriteTranslations'),
 	},
-	render: ({ favoriteChange, ...args }, { argTypes }) => {
+	render: ({ favoriteChange, ...args }) => {
 		return {
 			props: {
 				onFavoriteChange: (value: boolean) => favoriteChange?.(value),
 			},
-			template: cleanupTemplate(`<lu-favorite ${generateInputs(args, argTypes)} (favoriteChange)="onFavoriteChange($event)" />`),
+			template: cleanupTemplate(`<lu-favorite ${generateInputs(args, meta.argTypes)} (favoriteChange)="onFavoriteChange($event)" />`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<FavoriteComponent> = {
 	args: {

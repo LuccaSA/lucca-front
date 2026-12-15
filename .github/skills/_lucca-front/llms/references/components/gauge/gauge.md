@@ -1,5 +1,7 @@
 # gauge
 
+> Circular or horizontal gauge showing a value against a maximum.
+
 ## Import
 
 ```typescript

@@ -3,7 +3,7 @@ import { ORNAMENT_BUBBLE, ORNAMENT_ILLUSTRATION, OrnamentComponent } from '@lucc
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate, generateInputs, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Ornament/Angular/Basic',
 	argTypes: {
 		bubble: {
@@ -27,12 +27,14 @@ export default {
 			providers: [provideHttpClient()],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
-			template: cleanupTemplate(`<lu-ornament ${generateInputs(args, argTypes)} />`),
+			template: cleanupTemplate(`<lu-ornament ${generateInputs(args, meta.argTypes)} />`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<OrnamentComponent> = {
 	args: {

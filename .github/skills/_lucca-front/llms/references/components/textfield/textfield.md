@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Single-line text field (`lu-text-input`), with prefix, suffix and counter.
+
 ## Import
 
 ```typescript

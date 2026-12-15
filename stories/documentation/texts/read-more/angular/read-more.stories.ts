@@ -4,7 +4,7 @@ import { generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories'
 
 const OTHER_SURFACE_OPTIONS = ['#0b1732'];
 
-export default {
+const meta = {
 	title: 'Documentation/Texts/ReadMore/Angular/Basic',
 	component: ReadMoreComponent,
 	argTypes: {
@@ -52,21 +52,23 @@ export default {
 			imports: [ReadMoreComponent],
 		}),
 	],
-	render: ({ innerContent, content, ...args }, { argTypes }) => {
+	render: ({ innerContent, content, ...args }) => {
 		const innerContentParam = innerContent ? ` [innerContent]="'${content.replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')}'"` : ``;
 		if (innerContent) {
 			return {
-				template: `<lu-read-more${innerContentParam}${generateInputs(args, argTypes)} />`,
+				template: `<lu-read-more${innerContentParam}${generateInputs(args, meta.argTypes)} />`,
 			};
 		} else {
 			return {
-				template: `<lu-read-more${innerContentParam}${generateInputs(args, argTypes)}>
+				template: `<lu-read-more${innerContentParam}${generateInputs(args, meta.argTypes)}>
 	${content}
 </lu-read-more>`,
 			};
 		}
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

@@ -58,7 +58,7 @@ Status: accepted · PR #5562
 
 ## 2026-11-04 — Backward compatibility of raw HTML boxes
 
-Status: deferred
+Status: superseded by [2026-12-08 — Content wrapped only when the box has a header](#2026-12-08--content-wrapped-only-when-the-box-has-a-header)
 
 **Context** — The rework adds a header and a `.box-slot` around the content. Raw HTML boxes, and the overrides of `--components-box-background`, predate it.
 
@@ -70,3 +70,19 @@ Status: deferred
 **Consequences** — Existing HTML boxes and overrides keep working, at the cost of two code paths in the box layout and background.
 
 **Revisit if** — A major version allows breaking raw HTML boxes, or the fallbacks get in the way of a box evolution.
+
+## 2026-12-08 — Content wrapped only when the box has a header
+
+Status: accepted · PR #5815
+
+**Context** — Since #5562, `lu-box` always wraps its content in `.box-slot`. Apps that set a flex or grid layout on `lu-box` only reached the wrapper, and `--components-box-background` was no longer declared on the box.
+
+**Decision** — The content is wrapped only when the box has a header (a heading or ornaments):
+
+- without a header, the content is projected directly, with the block layout of 22.1;
+- with a header, the header comes first, then the content in `.box-slot`; `:has(> .box-slot)` switches the box to flex, on a direct child only, so that the slot of a nested box does not change its parent;
+- `--components-box-background` is declared again on every box, and deprecated in favor of `--components-box-backgroundColor`.
+
+**Consequences** — Layouts set by apps on the box work again, and raw HTML boxes without `.box-slot` keep their block layout. The box has two DOM shapes, depending on its header.
+
+**Revisit if** — A major version removes `--components-box-background`, or the header gets used on every box.

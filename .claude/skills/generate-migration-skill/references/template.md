@@ -73,7 +73,7 @@ Utiliser `TodoWrite` pour suivre les étapes : chaque étape devient une tâche,
 
 ## Installation dans un projet consommateur
 
-<Recopier tel quel, en remplaçant le nom du skill.>
+<Recopier tel quel, en remplaçant le nom du skill. Le chemin se recopie sans tag : `publish-skill.mjs` l'épingle (Étape 4 de generate-migration-skill).>
 ```
 
 ---

@@ -56,7 +56,7 @@ class DurationPickerFormControlMaxTestComponent {
 })
 class DurationPickerConfigurableTestComponent {
 	control = new FormControl<string | null>(null);
-	max: ISO8601Duration = 'PT99H';
+	max: ISO8601Duration | undefined = 'PT99H';
 	step: ISO8601Duration | null = null;
 }
 
@@ -118,11 +118,11 @@ function isShaking(fixture: ComponentFixture<unknown>): boolean {
 	return (fixture.nativeElement as HTMLElement).querySelector('.timePicker')!.classList.contains('pr-u-animatedShake');
 }
 
-function createConfigurableHost(value: string | null, options: { max?: ISO8601Duration; step?: ISO8601Duration } = {}): ComponentFixture<DurationPickerConfigurableTestComponent> {
+function createConfigurableHost(value: string | null, options: { max?: ISO8601Duration | undefined; step?: ISO8601Duration } = {}): ComponentFixture<DurationPickerConfigurableTestComponent> {
 	TestBed.configureTestingModule({ imports: [DurationPickerConfigurableTestComponent] });
 	const fixture = TestBed.createComponent(DurationPickerConfigurableTestComponent);
 	fixture.componentInstance.control = new FormControl(value);
-	fixture.componentInstance.max = options.max ?? 'PT99H';
+	fixture.componentInstance.max = 'max' in options ? options.max : 'PT99H';
 	fixture.componentInstance.step = options.step ?? null;
 	fixture.detectChanges();
 	return fixture;
@@ -529,6 +529,17 @@ describe('DurationPickerComponent', () => {
 
 			// Assert
 			expect(fixture.componentInstance.control.value).toBe('PT9H0M');
+		});
+
+		it('should fall back to the default max when max is undefined, as signal forms bind it without a max() rule', () => {
+			// Arrange
+			const fixture = createConfigurableHost('PT99H0M', { max: undefined });
+
+			// Act
+			pressKey('ArrowUp', getInputs(fixture).hours, fixture);
+
+			// Assert
+			expect(fixture.componentInstance.control.value).toBe('PT99H0M');
 		});
 
 		it('should keep a value equal to max untouched', () => {

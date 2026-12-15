@@ -1,6 +1,6 @@
 import { Overlay, OverlayConfig, OverlayPositionBuilder, OverlayRef, ScrollStrategyOptions } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import { ComponentRef, ElementRef, inject, Injectable, Injector, Type, ViewContainerRef } from '@angular/core';
+import { afterNextRender, ComponentRef, ElementRef, inject, Injectable, Injector, Type, ViewContainerRef } from '@angular/core';
 import { getPushPanelViewportMargin } from '@lucca-front/ng/core';
 import { addAttributesOnCdkContainer, LuSelectPanelRef, SELECT_ID, SELECT_LABEL_ID, ɵopenSelectPanelSheet } from '@lucca-front/ng/core-select';
 import { LuDialogRef, LuDialogService } from '@lucca-front/ng/dialog';
@@ -51,14 +51,21 @@ abstract class BaseSelectPanelRef<T> extends LuSelectPanelRef<T, T> {
 }
 
 class SelectPanelRef<T> extends BaseSelectPanelRef<T> {
+	/** Where the panel and its field were the last time the panel was positioned */
+	#positionedLayout: string | null = null;
+
 	constructor(
 		private overlayRef: OverlayRef,
+		private origin: HTMLElement,
 		parentInjector: Injector,
 		selectInput: LuSimpleSelectInputComponent<T>,
 	) {
 		super(parentInjector, selectInput);
 		this.panelRef = overlayRef.attach(new ComponentPortal<LuSelectPanelComponent<T>>(LuSelectPanelComponent, undefined, this.panelInjector));
 		this.instance = this.panelRef.instance;
+
+		// The overlay positions the panel once it is rendered, just before this runs
+		afterNextRender(() => (this.#positionedLayout = this.#layout()), { injector: this.panelInjector });
 
 		overlayRef
 			.backdropClick()
@@ -74,7 +81,30 @@ class SelectPanelRef<T> extends BaseSelectPanelRef<T> {
 	}
 
 	updatePosition(): void {
+		// Positioning resets the style of the overlay pane for a moment, which makes Firefox rebuild the panel and
+		// hide its scrollbar: it only runs again when the panel or its field has moved or been resized since, or when
+		// the panel fills the space left to it, as new options could then make it flip to where there is more room.
+		if (this.#layout() === this.#positionedLayout && !this.#fillsAvailableSpace()) {
+			return;
+		}
+
 		this.overlayRef.updatePosition();
+		this.#positionedLayout = this.#layout();
+	}
+
+	/** Whether the panel is capped by the space the overlay leaves it (its bounding box) rather than by its own maximum height */
+	#fillsAvailableSpace(): boolean {
+		// Rounded values can differ by a fraction of a pixel
+		return this.overlayRef.overlayElement.getBoundingClientRect().height >= this.overlayRef.hostElement.getBoundingClientRect().height - 1;
+	}
+
+	#layout(): string {
+		return [this.overlayRef.overlayElement, this.origin]
+			.map((element) => {
+				const { x, y, width, height } = element.getBoundingClientRect();
+				return `${x},${y},${width},${height}`;
+			})
+			.join(' ');
 	}
 }
 
@@ -157,7 +187,7 @@ export class LuSimpleSelectPanelRefFactory {
 
 		addAttributesOnCdkContainer(overlayRef, this.selectLabelId, this.selectId);
 
-		return new SelectPanelRef(overlayRef, this.parentInjector, selectInput);
+		return new SelectPanelRef(overlayRef, this.elementRef.nativeElement, this.parentInjector, selectInput);
 	}
 
 	buildAndAttachPanelRef<T>(selectInput: LuSimpleSelectInputComponent<T>, host: ViewContainerRef): LuSelectPanelRef<T, T> {

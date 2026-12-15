@@ -3,7 +3,7 @@ import { NUMERIC_BADGE_SIZE, NumericBadgeComponent } from '@lucca-front/ng/numer
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Texts/NumericBadge/Angular/Basic',
 	component: NumericBadgeComponent,
 	decorators: [
@@ -57,15 +57,17 @@ export default {
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { value, ...inputs } = args;
 		// A numeric value is bound as a number (so that `maxValue` applies), any other value as a plain string ("3/5", "999+"…).
 		const valueBinding = typeof value === 'number' || /^\d+$/.test(value) ? `[value]="${value}"` : `value="${value}"`;
 		return {
-			template: `<lu-numeric-badge ${generateInputs(inputs, argTypes)} ${valueBinding} />`,
+			template: `<lu-numeric-badge ${generateInputs(inputs, meta.argTypes)} ${valueBinding} />`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<NumericBadgeComponent> = {
 	args: {

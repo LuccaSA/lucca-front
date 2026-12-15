@@ -12,7 +12,8 @@ export default {
 			imports: [NumericBadgeComponent],
 		}),
 	],
-	render: ({ luButton, ...inputs }, { argTypes }) => {
+	render: ({ luButton, ...inputs }) => {
+		const argTypes = Basic.argTypes;
 		return {
 			template: `<button type="button" luButton${luButton !== '' ? `="${luButton}"` : ''}${generateInputs(inputs, argTypes)}>Button<lu-numeric-badge disableTooltip [value]="9999" /></button>`,
 		};

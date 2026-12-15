@@ -39,7 +39,7 @@ function bindInputs(args: Partial<PopoverBasicStory>, argTypes: ArgTypes): strin
 	}, '');
 }
 
-export default {
+const meta = {
 	title: 'Documentation/Overlays/Popover/Angular',
 	decorators: [
 		applicationConfig({ providers: [provideAnimations()] }),
@@ -153,18 +153,20 @@ export default {
 			table: { category: 'outputs (popover)', type: { summary: 'boolean' } },
 		},
 	},
-	render: (args: PopoverBasicStory, { argTypes }) => {
+	render: (args: PopoverBasicStory) => {
 		const { content, luPopoverOnOpen, luPopoverOnClose, open, close, hovered, ...inputs } = args;
 		const panelArgs = Object.fromEntries(Object.entries(inputs).filter(([name]) => (panelInputs as readonly string[]).includes(name)));
 		const triggerArgs = Object.fromEntries(Object.entries(inputs).filter(([name]) => !(panelInputs as readonly string[]).includes(name)));
 		return {
 			props: { luPopoverOnOpen, luPopoverOnClose, open, close, hovered },
 			template:
-				cleanupTemplate(`<button type="button" class="button" [luPopover]="popover"${bindInputs(triggerArgs, argTypes)} (luPopoverOnOpen)="luPopoverOnOpen()" (luPopoverOnClose)="luPopoverOnClose()">${args.luPopoverTrigger} me</button>
-<lu-popover #popover${bindInputs(panelArgs, argTypes)} (open)="open()" (close)="close()" (hovered)="hovered($event)">${content}</lu-popover>`),
+				cleanupTemplate(`<button type="button" class="button" [luPopover]="popover"${bindInputs(triggerArgs, meta.argTypes)} (luPopoverOnOpen)="luPopoverOnOpen()" (luPopoverOnClose)="luPopoverOnClose()">${args.luPopoverTrigger} me</button>
+<lu-popover #popover${bindInputs(panelArgs, meta.argTypes)} (open)="open()" (close)="close()" (hovered)="hovered($event)">${content}</lu-popover>`),
 		};
 	},
 } as Meta<PopoverBasicStory>;
+
+export default meta;
 
 export const Basic: StoryObj<PopoverBasicStory> = {
 	args: {

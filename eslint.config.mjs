@@ -9,6 +9,20 @@ import prettier from 'eslint-plugin-prettier/recommended';
 import typescript from 'typescript-eslint';
 import { defineConfig } from 'eslint/config';
 
+const restrictedImports = {
+	paths: ['rxjs/Rx', '@lucca-front/ng'],
+	patterns: [
+		{
+			regex: 'dist\/ng',
+			message: 'Use @lucca-front/ng/* instead.',
+		},
+		{
+			regex: '(\.\.\/)*packages\/ng',
+			message: 'Use @lucca-front/ng/* instead.',
+		},
+	],
+};
+
 export default defineConfig(
 	{
 		ignores: [
@@ -84,22 +98,7 @@ export default defineConfig(
 					format: ['PascalCase', 'camelCase', 'UPPER_CASE'],
 				},
 			],
-			'@typescript-eslint/no-restricted-imports': [
-				'error',
-				{
-					paths: ['rxjs/Rx', '@lucca-front/ng'],
-					patterns: [
-						{
-							regex: 'dist\/ng',
-							message: 'Use @lucca-front/ng/* instead.',
-						},
-						{
-							regex: '(\.\.\/)*packages\/ng',
-							message: 'Use @lucca-front/ng/* instead.',
-						},
-					],
-				},
-			],
+			'@typescript-eslint/no-restricted-imports': ['error', restrictedImports],
 			'@typescript-eslint/no-unused-vars': [
 				'error',
 				{
@@ -147,6 +146,26 @@ export default defineConfig(
 			'@typescript-eslint/no-unsafe-return': 'warn',
 			'@typescript-eslint/no-unsafe-member-access': 'warn',
 			'@typescript-eslint/no-unsafe-call': 'warn',
+		},
+	},
+	{
+		files: ['packages/prisme/**/*.ts'],
+		ignores: ['packages/prisme/core/transform/**'],
+		rules: {
+			'@typescript-eslint/no-restricted-imports': [
+				'error',
+				{
+					...restrictedImports,
+					paths: [
+						...restrictedImports.paths,
+						{
+							name: '@angular/core',
+							importNames: ['booleanAttribute', 'numberAttribute'],
+							message: 'Use luBooleanAttribute / luNumberAttribute from @lucca/prisme/core: they reject values the input cannot read.',
+						},
+					],
+				},
+			],
 		},
 	},
 	{

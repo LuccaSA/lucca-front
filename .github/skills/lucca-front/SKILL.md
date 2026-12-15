@@ -24,19 +24,23 @@ Chaque version de `@lucca-front/ng` embarque sa documentation pour les LLM, alig
 
 1. Trouve le `node_modules/@lucca-front/ng/` le plus proche en remontant depuis le fichier édité (souvent sous
    `front/` ; dans un workspace, il peut être hissé à la racine).
-2. Lis `llms.txt` : c'est l'index des composants et de la documentation transverse.
-3. Pour chaque composant utilisé, lis `llms/references/components/<slug>/<slug>.md` (API, dépréciations, section
-   `## Changelog`) et `<slug>.component.md` (exemples) avant d'écrire le template : c'est dans le changelog
-   qu'apparaissent les inputs ajoutés ou dépréciés depuis la version que tu connais.
+2. Lis `llms.txt` en entier : c'est l'index. Sa section `## Components` donne, pour chaque composant, le lien de sa
+   page et ce à quoi il sert ; choisis-y les composants qui répondent au besoin.
+3. Pour chaque composant retenu, lis sa page `llms/references/components/<slug>/<slug>.md` (API, dépréciations,
+   section `## Changelog`) et, quand sa section `## Related files` le cite, `<slug>.component.md` (exemples) avant
+   d'écrire le template : c'est dans le changelog qu'apparaissent les inputs ajoutés ou dépréciés depuis la version
+   que tu connais.
 
 Pour le design, les tokens CSS ou la rédaction, `llms/SKILL.md` dit quoi lire selon la tâche (son tableau « Quand
 consulter quoi ») ; pour du code de composant, l'index et les pages du composant suffisent.
 
 ## Choisir le composant
 
-L'index ne donne que des noms de dossier, et plusieurs composants peuvent répondre au même besoin (`callout` et
-`inlinemessage` affichent tous deux un message de statut, par exemple). Quand plus d'un candidat convient, ouvre la
-page API de chacun avant de choisir : la description des inputs dit à quoi sert le composant, son nom ne le dit pas.
+Plusieurs composants peuvent répondre au même besoin (`callout` et `inlinemessage` affichent tous deux un message de
+statut, par exemple). Quand plus d'un candidat convient, ouvre la page API de chacun avant de choisir.
+
+Le `llms.txt` des versions antérieures ne donne que le chemin de chaque page, sans description : choisis alors d'après
+les pages API des candidats, où la description des inputs dit à quoi sert le composant.
 
 ## Comment lire
 

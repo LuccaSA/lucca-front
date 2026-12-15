@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- `multiSelectionRequired`: new signal forms validator, the counterpart of `LuMultiSelectionValidators.required`. It reports a `required` error when the multi-selection is empty, and marks the field as required.
+
 ### 22.1.3
 
 #### Fixed

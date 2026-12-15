@@ -1,5 +1,7 @@
 # scrollbox
 
+> Scrollable box, horizontal or vertical.
+
 ## Import
 
 ```typescript

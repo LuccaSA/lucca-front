@@ -1,5 +1,7 @@
 # sidepanel
 
+> Deprecated `LuSidepanel` service; use `LuModal` (`modal`) with `{ mode: 'sidepanel' }`.
+
 ## Related files
 
 - 📝 [Code & implementation](./sidepanel.component.md)

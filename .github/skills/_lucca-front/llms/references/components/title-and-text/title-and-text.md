@@ -1,5 +1,7 @@
 # title-and-text
 
+> Heading and text styles, and spacing between them (HTML/CSS only).
+
 ## Related files
 
 - 📝 [Code & implementation](./title-and-text.component.md)

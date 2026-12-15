@@ -12,6 +12,8 @@
 //   - for a fix (branch fix/*, --head fix/*, or title "fix(...)" / "fix:") when it is not opened from the checked-out
 //     fix branch, when no verdict is recorded, when it is ❌, when --base differs from the recette's base, or when the
 //     committed packages/ differ from the tested tree.
+//   git runs in the session's working directory (`cwd` of the hook input), not in the hook process's: when the session
+//   works in a git worktree, the hook still runs from the main checkout, which has another branch and another git dir.
 //   Any other command, or any unexpected error, lets the call through.
 
 import { execFileSync } from 'node:child_process';
@@ -76,9 +78,11 @@ function mark() {
 
 function check() {
 	try {
-		const command = JSON.parse(readFileSync(0, 'utf8'))?.tool_input?.command ?? '';
+		const input = JSON.parse(readFileSync(0, 'utf8'));
+		const command = input?.tool_input?.command ?? '';
 		const create = /\bgh\s+pr\s+create\b/.exec(command);
 		if (!create) return;
+		if (input.cwd) process.chdir(input.cwd);
 		const before = command.slice(0, create.index);
 		const after = command.slice(create.index);
 		const flag = (re) => re.exec(after)?.[1];

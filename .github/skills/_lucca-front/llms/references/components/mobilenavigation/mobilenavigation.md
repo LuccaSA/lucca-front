@@ -1,5 +1,7 @@
 # mobilenavigation
 
+> Bottom navigation of a mobile view (HTML/CSS only).
+
 ## Related files
 
 - 📝 [Code & implementation](./mobilenavigation.component.md)

@@ -57,7 +57,18 @@ export class NumberFormatDirective implements ControlValueAccessor {
 	}
 	focus(): void {
 		this.#isFocused.set(true);
-		this.#inputElement.value = this.#numberFormat().getFocusFormat(this.#value());
+		const focusValue = this.#numberFormat().getFocusFormat(this.#value());
+		const { selectionStart, selectionEnd, value } = this.#inputElement;
+		// Rewriting the value collapses the selection, even with the same value: skip it when the value does not change
+		if (value === focusValue) {
+			return;
+		}
+		// Keyboard focus selects the whole value: select it again once rewritten
+		const isValueSelected = value !== '' && selectionStart === 0 && selectionEnd === value.length;
+		this.#inputElement.value = focusValue;
+		if (isValueSelected) {
+			this.#inputElement.select();
+		}
 	}
 
 	lostFocus(): void {

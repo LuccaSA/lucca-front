@@ -54,14 +54,43 @@ Annoncer la version retenue dans le rapport : l'auteur la corrige si la PR vise 
 
 Chercher l'élément dans `packages/` pour savoir ce qu'il est et ce qu'il expose. Un composant a souvent les deux faces : la classe CSS (`.highlightSection`) et le composant Angular (`<lu-highlight-section>`) ; les traiter ensemble, dans la même PR.
 
+### Le remplacement couvre-t-il tout ?
+
+Avant d'écrire, comparer ce qu'expose l'élément déprécié à ce qu'expose son remplacement : inputs, outputs et models, contenus projetés (`ng-content select`), sous-composants et directives, mods CSS, et intégrations transverses (poignée de `Reorder`, styles CDK de `packages/ng/styles/`, schematics qui listent le sélecteur). Chaque option sans équivalent est un consommateur laissé sans solution.
+
+Pour chacune, mesurer son usage en production avec le script de recherche du skill `breaking-luccasa`, sur un signal écrit à la main (une requête par option, ≈ 7 s chacune) :
+
+```bash
+echo '{"target":"<élément> options without equivalent","signals":[
+  {"kind":"input-removed","subject":"lu-resource-card-wrapper draggable","search":["\"lu-resource-card-wrapper\" \"draggable\""]}
+]}' | node .claude/skills/breaking-luccasa/scripts/search-usages.mjs
+```
+
+Relire les lignes rendues : écarter les faux positifs (`[draggable]="false"`, mot présent ailleurs dans le fichier), et compter les fichiers et les dépôts réellement concernés.
+
+Présenter le résultat à l'utilisateur et le laisser trancher, sans décider seul :
+
+- **déprécier quand même** : l'action dit, pour chaque option, qu'elle n'a pas encore d'équivalent et ce qui est prévu (« il arrivera bientôt dans Card avec le composant Reorder »), sans version incertaine : ce texte est publié et ne sera pas corrigé ;
+- **reporter** la dépréciation jusqu'à ce que le remplacement couvre l'option.
+
+Option non utilisée : le dire dans le rapport, l'action n'a pas à la mentionner. Seulement si la recherche est complète : une requête marquée `incomplete` se relance avec `--depth high` ; encore incomplète, l'usage est inconnu, et l'action garde la mention de l'option sans équivalent.
+
 ## 3. Fichiers à mettre à jour
 
 ### Classe ou mod CSS
 
 - Ajouter une entrée dans `packages/stylelint-config/LFDeprecatedSelectors.mjs`, en suivant les règles d'écriture des entrées (patterns, sections, ordre) de `.claude/skills/update-deprecated-doc/SKILL.md`, et les conventions de bornes en tête du fichier. Une mod ou un état se combine avec son composant (`.dataTable` + `.mod-hover`), jamais isolé.
-- Dans le SCSS du composant, chaque sélecteur déprécié qui reste déclaré doit passer `selector-disallowed-list` :
-  - composant entier : `// stylelint-disable selector-disallowed-list -- Selectors are all deprecated.` en tête de `index.scss` et de `component.scss` ;
-  - mod ou partie : commentaire `// .mod-x is deprecated` au-dessus, et un `stylelint-disable-next-line` si le lint le demande.
+- Chaque sélecteur déprécié qui reste déclaré doit passer `selector-disallowed-list`. Ne pas deviner les fichiers : une fois l'entrée `.mjs` écrite, lancer Stylelint sur tout le SCSS du dépôt, et traiter chaque fichier qui remonte la nouvelle entrée.
+
+  ```bash
+  npx stylelint "packages/**/*.scss" "stories/**/*.scss" --formatter unix 2>&1 | grep selector-disallowed-list | cut -d: -f1 | sort -u
+  ```
+
+  - composant entier : `// stylelint-disable selector-disallowed-list -- Selectors are all deprecated.` en tête de chaque fichier du composant qui déclare des sélecteurs : `index.scss`, `component.scss`, et aussi `mods.scss` ou `states.scss` quand ils en contiennent ;
+  - mod ou partie : commentaire `// .mod-x is deprecated` au-dessus, et un `stylelint-disable-next-line` si le lint le demande ;
+  - fichier hors du composant (styles CDK de `packages/ng/styles/`, autre composant qui le cible) : `// stylelint-disable-next-line selector-disallowed-list -- .x is deprecated.` sur la ligne concernée, pas un disable de fichier. Un sélecteur au milieu d'une liste (`.a, .x, .b {}`) n'est pas couvert par un `disable-next-line`, qui vise la règle : sortir le sélecteur de la liste, ou entourer la règle d'une paire `stylelint-disable` / `stylelint-enable` ;
+  - `highlight-prisme.scss` : pas de disable à poser, le sélecteur part dans le bloc `// DEPRECATED COMPONENTS`, déjà entouré d'un `stylelint-disable` (voir « Composant entier »).
+  - Un avertissement `LF version not found` sur la nouvelle entrée est normal tant que sa version n'est pas publiée : il signale quand même le sélecteur à traiter.
 
 ### Jeu de classes
 
@@ -86,6 +115,8 @@ Plusieurs classes dépréciées dans la même PR : **une seule entrée par versi
 
 Variantes acceptées : `use A or B`, `use A with \`call()\``. Sans `@see` vers Prisme, ou sous une autre forme, le marqueur est ignoré : la ligne n'apparaît pas dans la doc.
 
+L'URL Prisme d'un composant (pour `@see` et `urls.prisme`, et pour lier le remplacement dans `actions`) : l'URL complète, **avec son slug** (`https://prisme.lucca.io/94310e217/p/44a682-resource-card`), jamais l'identifiant seul. `life-cycle.md` tire le nom de la ligne du slug, et rapproche l'entrée `.mjs` et le JSDoc par égalité stricte des URL : une URL sans slug donne une ligne nommée « 44a682 », ou deux lignes. Reprendre l'URL exacte de l'entrée `.mjs` existante quand il y en a une ; sinon la copier depuis Prisme ou depuis `search-pages` du MCP zeroheight.
+
 Deux cas, donc :
 
 - **Remplacé par un autre symbole, et l'élément a une page Prisme** : JSDoc au format strict ci-dessus. La doc en tire la ligne et son action (« Remplacer par `NewComponent`. »).
@@ -99,7 +130,8 @@ Deux cas, donc :
 En plus de la classe CSS :
 
 - Marqueur `@deprecated` sur la classe Angular du composant, et sur ses sous-composants et directives exportés, selon la section précédente.
-- `packages/scss/src/commons/utils/highlight-prisme.scss` : retirer la classe de la liste des composants Prisme et l'ajouter au bloc `// DEPRECATED COMPONENTS`.
+- Marqueur `@deprecated` aussi sur les types, constantes et tokens d'injection exportés par son `public-api.ts` (`RESOURCE_CARD_SIZE`, `ResourceCardSize`…) : `@deprecated since <version>; use <équivalent>.` quand le remplacement en a un, sinon l'action. Un équivalent dont la forme change (chaînes `'1'` devenues nombres `1`) se signale dans le rapport : c'est un point de migration.
+- `packages/scss/src/commons/utils/highlight-prisme.scss` : retirer la classe **et les sélecteurs Angular** (`lu-*`) de la liste des composants Prisme, et les ajouter au bloc `// DEPRECATED COMPONENTS`. Un `lu-*` oublié dans la liste active garde son contour vert, en `!important`, qui masque le rouge de la dépréciation.
 
 ### Input, output, model, directive ou sélecteur Angular
 
@@ -140,9 +172,12 @@ Contrôler que **chaque élément déprécié a sa ligne, avec une action rensei
 ## 5. Vérifier
 
 ```bash
-npx stylelint <fichiers .scss touchés>
-npx eslint --quiet <fichiers .ts touchés>
+npx stylelint --report-needless-disables --report-unscoped-disables --report-invalid-scope-disables <fichiers .scss touchés>
+npx eslint --quiet <fichiers .ts touchés de packages/> <fichiers .html touchés, stories comprises>
+npx prettier --check <stories touchées>
 ```
+
+Les options de Stylelint sont celles de `npm run lint:style` : sans elles, un disable inutile passe ici et échoue en CI. ESLint ignore `stories/**/*.ts` : passer ces fichiers à `npx eslint` échoue (« all of the files … are ignored ») sans rien vérifier, Prettier est leur seul contrôle. Le HTML des stories (QA) reste vérifié par ESLint (règles de template Angular). Si Prettier signale un écart, `npx prettier --write` sur les mêmes fichiers, puis relire le diff.
 
 Puis tester les patterns de l'entrée en Node, sans passer par un fichier : chaque sélecteur déprécié doit tomber sur **la nouvelle entrée** (Stylelint prend la première qui correspond : une entrée plus haute masquerait la sienne), et les sélecteurs voisins qui restent autorisés — classe de remplacement, préfixe proche (`.highlightSectionX`), même mod sur un autre composant — sur aucune.
 
@@ -161,6 +196,7 @@ Même test avec `LFDeprecatedProperties.mjs` pour une variable CSS. Un sélecteu
 Court, en français :
 
 - l'élément, sa version de dépréciation et d'où elle vient ;
+- les options sans équivalent dans le remplacement, avec leur usage mesuré (fichiers, dépôts) ;
 - les fichiers touchés, groupés par étape ;
 - ce qui n'a pas été fait et pourquoi (pas de story de doc, élément sans face CSS…) ;
 - label `:skull: Deprecate` : si la branche a une PR (`gh pr view --json number,labels`) qui ne le porte pas, proposer de le poser (`gh pr edit <n> --add-label ":skull: Deprecate"`) et ne le faire qu'après accord ; sans PR, le rappeler pour son ouverture ;

@@ -5,14 +5,14 @@ import { distinctUntilChanged, map, of, skip, startWith, switchMap, take } from 
 /**
  * Scrolls an element into view once its layout has settled.
  *
- * When a select panel opens, its opening animation (scale transform) makes the element's visual
- * geometry differ from its layout geometry; calling scrollIntoView at that point makes the browser
+ * When a select panel opens, its opening animation (a scale for the popover, a slide for the sheet)
+ * makes the element's visual geometry differ from its layout geometry; scrolling at that point makes the browser
  * compute a bogus scroll position (e.g. the panel opens scrolled partway down). This waits, frame
  * by frame, until the element's visual height is stable before scrolling.
  *
  * Returns a cancel function to abort the pending scroll (e.g. when the highlight moves elsewhere).
  */
-export function scrollIntoViewOnceReady(element: HTMLElement, injector: Injector, options?: () => ScrollIntoViewOptions | undefined): () => void {
+export function scrollIntoViewOnceReady(element: HTMLElement, injector: Injector, options?: () => Pick<ScrollIntoViewOptions, 'block'> | undefined): () => void {
 	let rafId: number | null = null;
 	let lastHeight = -1;
 
@@ -25,7 +25,7 @@ export function scrollIntoViewOnceReady(element: HTMLElement, injector: Injector
 				}
 				const { height } = element.getBoundingClientRect();
 				if (height > 0 && height === lastHeight) {
-					element.scrollIntoView(options?.());
+					scrollIntoViewWithinList(element, options?.());
 				} else {
 					lastHeight = height;
 					rafId = requestAnimationFrame(tryScroll);
@@ -42,6 +42,41 @@ export function scrollIntoViewOnceReady(element: HTMLElement, injector: Injector
 			cancelAnimationFrame(rafId);
 		}
 	};
+}
+
+/**
+ * Scrolls only the closest scrollable ancestor, never the page, so a sheet still sliding in does not drag the viewport.
+ */
+export function scrollIntoViewWithinList(element: HTMLElement, options?: Pick<ScrollIntoViewOptions, 'block'>): void {
+	let list = element.parentElement;
+	while (list && !/(auto|scroll)/.test(getComputedStyle(list).overflowY)) {
+		list = list.parentElement;
+	}
+	if (!list) {
+		return;
+	}
+	const listRect = list.getBoundingClientRect();
+	const rect = element.getBoundingClientRect();
+	const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(element);
+	const top = rect.top - (parseFloat(scrollMarginTop) || 0);
+	const bottom = rect.bottom + (parseFloat(scrollMarginBottom) || 0);
+	const block = options?.block ?? 'start';
+	if (block === 'start') {
+		list.scrollTop += top - listRect.top;
+	} else if (block === 'end') {
+		list.scrollTop += bottom - listRect.bottom;
+	} else if (block === 'center') {
+		list.scrollTop += (top + bottom - listRect.top - listRect.bottom) / 2;
+	} else {
+		// The native `nearest` rules: an element taller than the list, such as an expanded tree branch, keeps
+		// its other edge in view, and one already spanning both edges stays put.
+		const aboveList = top < listRect.top;
+		const belowList = bottom > listRect.bottom;
+		const tallerThanList = bottom - top > listRect.bottom - listRect.top;
+		if (aboveList !== belowList) {
+			list.scrollTop += aboveList !== tallerThanList ? top - listRect.top : bottom - listRect.bottom;
+		}
+	}
 }
 
 export type GroupTemplateLocation = 'group-header' | 'option' | 'none';

@@ -1,5 +1,7 @@
 # filedropzone
 
+> Drop zone to upload files.
+
 ## Import
 
 ```typescript

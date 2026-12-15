@@ -1,5 +1,7 @@
 # statusbadge
 
+> Badge showing the status of an item.
+
 ## Import
 
 ```typescript

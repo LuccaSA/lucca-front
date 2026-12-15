@@ -27,7 +27,7 @@
 			@include S;
 		}
 
-		&:has(.box-illustrations) {
+		&:has(> .box-illustrations) {
 			@include illustrations;
 		}
 

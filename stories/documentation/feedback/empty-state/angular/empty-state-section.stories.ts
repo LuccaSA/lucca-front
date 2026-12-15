@@ -57,8 +57,8 @@ export default {
 		},
 		hx: {
 			control: false,
-			description: '[Déprécié] Utiliser <code>headingLevel</code>.',
-			table: { category: 'inputs (deprecated)' },
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'inputs' },
 		},
 		heading: {
 			description: 'Titre de l’empty state.',

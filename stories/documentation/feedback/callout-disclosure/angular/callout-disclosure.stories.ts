@@ -5,7 +5,7 @@ import { CALLOUT_SIZE, CalloutDisclosureComponent, CalloutFeedbackItemComponent,
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Feedback/Callout Disclosure/Angular/Basic',
 	component: CalloutDisclosureComponent,
 	decorators: [
@@ -13,7 +13,7 @@ export default {
 			imports: [CalloutFeedbackItemComponent, CalloutFeedbackListComponent, CalloutFeedbackItemDescriptionDirective, ButtonComponent],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { palette, ...inputs } = args;
 		const paletteArg = palette ? ` palette="${palette}"` : '';
 
@@ -21,7 +21,7 @@ export default {
 			props: {
 				...args,
 			},
-			template: `<lu-callout-disclosure${paletteArg}${generateInputs(inputs, argTypes)} (openChange)="openChange($event)">
+			template: `<lu-callout-disclosure${paletteArg}${generateInputs(inputs, meta.argTypes)} (openChange)="openChange($event)">
 		<ul lu-callout-feedback-list palette="neutral">
 			<li lu-callout-feedback-item>
 				<lu-feedback-item-description>
@@ -101,6 +101,8 @@ export default {
 		},
 	},
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<CalloutDisclosureComponent> = {
 	name: 'Basic',

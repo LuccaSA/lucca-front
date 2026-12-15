@@ -1,5 +1,7 @@
 # main-layout
 
+> Main layout of a page: header, sticky blocks, content and footer.
+
 ## Import
 
 ```typescript

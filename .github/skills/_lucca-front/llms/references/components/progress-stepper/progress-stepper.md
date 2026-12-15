@@ -1,5 +1,7 @@
 # progress-stepper
 
+> Steps of a multi-step flow, with the current step.
+
 ## Import
 
 ```typescript

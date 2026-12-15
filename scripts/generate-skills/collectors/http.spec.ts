@@ -17,10 +17,7 @@ beforeAll(async () => {
 		/* accepts the connection, never answers */
 	});
 	answering = createServer((_req, res) => res.end('ok'));
-	await Promise.all([
-		new Promise<void>((r) => silent.listen(0, '127.0.0.1', r)),
-		new Promise<void>((r) => answering.listen(0, '127.0.0.1', r)),
-	]);
+	await Promise.all([new Promise<void>((r) => silent.listen(0, '127.0.0.1', r)), new Promise<void>((r) => answering.listen(0, '127.0.0.1', r))]);
 	silentUrl = `http://127.0.0.1:${(silent.address() as { port: number }).port}/`;
 	answeringUrl = `http://127.0.0.1:${(answering.address() as { port: number }).port}/`;
 });

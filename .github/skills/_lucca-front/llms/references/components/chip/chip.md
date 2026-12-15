@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Removable or clickable chip, for a selected value or a filter.
+
 ## Import
 
 ```typescript

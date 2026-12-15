@@ -1,5 +1,7 @@
 # kbd
 
+> Keyboard key or shortcut.
+
 ## Import
 
 ```typescript

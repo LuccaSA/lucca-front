@@ -16,16 +16,7 @@ if (!treeish || !outputFile) {
 }
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const PREFIX = 'lf-skills-storybook-';
-// The index build keeps handles on its tree until the process exits, so a run's own cleanup can lose
-// the race and leave the tree behind (EPERM on Windows). Reap what earlier runs left: a tree a live
-// run still owns just fails to delete and stays, so at most one stale tree survives a run.
-for (const stale of fs.readdirSync(os.tmpdir()).filter((entry) => entry.startsWith(PREFIX))) {
-	try {
-		fs.rmSync(path.join(os.tmpdir(), stale), { recursive: true, force: true });
-	} catch {}
-}
-const tree = fs.mkdtempSync(path.join(os.tmpdir(), PREFIX));
+const tree = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-skills-storybook-'));
 const output = path.resolve(outputFile);
 
 try {
@@ -35,24 +26,17 @@ try {
 		.split('\n')
 		.filter((entry) => ['.storybook', 'stories', 'packages', 'package.json'].includes(entry) || /^tsconfig.*\.json$/.test(entry));
 	execFileSync('git', ['archive', '--format=tar', '-o', tarball, treeish, '--', ...entries], { cwd: repo });
-	// Extracted from `tree`, on relative paths: GNU tar — what `tar` resolves to under Git Bash, and
-	// so under the pre-commit hook — reads the `C:` of an absolute `-f` as a remote host and refuses
-	// to connect. Windows bsdtar takes absolute paths but rejects `--force-local`, so relative it is.
+	// Relative path: Git Bash's GNU tar reads `C:\…` as a remote host.
 	execFileSync('tar', ['-xf', path.basename(tarball)], { cwd: tree });
 	fs.rmSync(tarball);
-	// 'junction' rather than a directory symlink: Windows asks for admin rights or Developer Mode for the
-	// latter (EPERM), never for the former. The type is ignored everywhere else.
+	// A junction needs no Windows developer mode; the type is ignored on other platforms.
 	fs.symlinkSync(path.join(repo, 'node_modules'), path.join(tree, 'node_modules'), 'junction');
 
-	process.chdir(tree);
 	const coreServer = createRequire(path.join(repo, 'package.json')).resolve('storybook/internal/core-server');
-	const { build } = await import(pathToFileURL(coreServer).href);
-	await build({ mode: 'index', configDir: '.storybook', outputFile: output });
+	// A process of its own: the esbuild service Storybook leaves running keeps `tree` as its cwd, which Windows refuses to delete.
+	const buildIndex = `const { build } = await import(${JSON.stringify(pathToFileURL(coreServer).href)});
+		await build({ mode: 'index', configDir: '.storybook', outputFile: ${JSON.stringify(output)} });`;
+	execFileSync(process.execPath, ['--input-type=module', '--eval', buildIndex], { cwd: tree, stdio: 'inherit' });
 } finally {
-	process.chdir(repo);
-	// Windows holds handles on the extracted tree for a moment after the index build: retry, then give
-	// up rather than fail — a leftover temp dir is harmless, and a throw here would mask a build error.
-	try {
-		fs.rmSync(tree, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
-	} catch {}
+	fs.rmSync(tree, { recursive: true, force: true });
 }

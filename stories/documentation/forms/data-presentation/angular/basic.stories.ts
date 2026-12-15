@@ -1,7 +1,7 @@
 import { DataPresentationComponent } from '@lucca-front/ng/form-field';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Data Presentation/Angular/Basic',
 	component: DataPresentationComponent,
 	argTypes: {
@@ -21,7 +21,7 @@ export default {
 			table: { category: 'inputs' },
 		},
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const sizeAttr = args['size'] ? ` size="${args['size']}"` : '';
 		const noValueAttr = args['noValue'] ? ` noValue` : '';
 		const content = args['noValue'] ? '' : 'Value';
@@ -31,6 +31,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<DataPresentationComponent> = {
 	args: {

@@ -17,6 +17,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Select with several values, searchable and paged, fed by options or an API directive.
+
 ## Import
 
 ```typescript
@@ -38,7 +40,8 @@ import { LuMultiSelectContentDisplayerComponent, LuMultiSelectCounterDisplayerCo
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `selected` | `selected` | `T[]` | `[]` | — | — | — |
-| `label` | `label` | `string` | — | ✅ | — | — |
+| `label` | `label` | `string` | — | — | — | ⚠️ **Déprécié** : use labelFn  |
+| `labelFn` | `labelFn` | `(count: number) => string \| LuPluralForms` | — | — | — | — |
 
 ### LuMultiSelectDefaultDisplayerComponent (component)
 
@@ -86,7 +89,7 @@ import { LuMultiSelectContentDisplayerComponent, LuMultiSelectCounterDisplayerCo
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `maxValuesShown` | `maxValuesShown` | `number` | `500` | — | `luNumberAttribute` | — |
+| `maxValuesShown` | `maxValuesShown` | `number` | `50` | — | `luNumberAttribute` | — |
 | `keepSearchAfterSelection` | `keepSearchAfterSelection` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `filterPillLabelPlural` | `filterPillLabelPlural` | `string` | — | — | — | ⚠️ **Déprécié** : use filterPillLabelPluralFn  |
 | `filterPillLabelPluralFn` | `filterPillLabelPluralFn` | `(count: number) => string \| LuPluralForms` | — | — | — | — |

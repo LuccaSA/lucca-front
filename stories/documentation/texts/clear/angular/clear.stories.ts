@@ -1,9 +1,9 @@
 import { CLEAR_SIZE, ClearComponent, luClearTranslations } from '@lucca-front/ng/clear';
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
-import { generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories';
+import { generateInputs, intlArgType, setStoryOptions, mergeArgTypes } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Texts/Clear/Angular/Basic',
 	argTypes: {
 		intl: intlArgType(luClearTranslations, 'LuClearLabel'),
@@ -14,7 +14,8 @@ export default {
 		}),
 	],
 
-	render: (args, { argTypes }) => {
+	render: (args) => {
+		const argTypes = mergeArgTypes(meta.argTypes, Template.argTypes);
 		const { alt, hidden, ...inputArgs } = args;
 		const hiddenAttr = hidden ? ` hidden` : ``;
 		// The projected label is only displayed when it carries the `#content` template ref (see ClearComponent.contentRef)
@@ -27,6 +28,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj = {
 	argTypes: {

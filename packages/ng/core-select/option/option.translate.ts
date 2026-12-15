@@ -9,6 +9,7 @@ export const LU_OPTION_TRANSLATIONS = new InjectionToken('LuOptionTranslations',
 export interface OptionTranslate {
 	onlyParent: string;
 	onlyChildren: string;
+	selectedDescendants: string;
 }
 
 export const luOptionTranslations: LuTranslation<OptionTranslate> = Translations;

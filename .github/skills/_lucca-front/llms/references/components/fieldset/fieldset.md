@@ -11,6 +11,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Group of fields under a legend, optionally collapsible.
+
 ## Import
 
 ```typescript

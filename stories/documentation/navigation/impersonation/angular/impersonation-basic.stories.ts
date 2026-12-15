@@ -10,7 +10,7 @@ import { StoryModelDisplayComponent } from '../../../../helpers/story-model-disp
 
 const me = { id: 66, picture: null, department: { id: 3, name: 'Commercial' }, firstName: 'Pierre', lastName: 'Durand' };
 
-export default {
+const meta = {
 	title: 'Documentation/Navigation/Impersonation/Angular/Basic',
 	component: ImpersonationComponent,
 	argTypes: {
@@ -61,10 +61,10 @@ export default {
 		}),
 		applicationConfig({ providers: [provideHttpClient(), provideCoreSelectCurrentUserId(() => 66)] }),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { clear, selectedUser, ...inputs } = args;
 		return {
-			template: `<lu-impersonation [(selectedUser)]="example" ${generateInputs(inputs, argTypes)} (clear)="example = me; onClear()" />
+			template: `<lu-impersonation [(selectedUser)]="example" ${generateInputs(inputs, meta.argTypes)} (clear)="example = me; onClear()" />
 
 <pr-story-model-display>{{example | json}}</pr-story-model-display>
 `,
@@ -76,6 +76,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj = {
 	args: { enableFormerEmployees: false },

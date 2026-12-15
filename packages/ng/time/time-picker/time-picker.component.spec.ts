@@ -5,6 +5,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { ISO8601Time } from '../core/date-primitives';
 import { TimePickerComponent } from './time-picker.component';
 
 @Component({
@@ -44,6 +45,18 @@ class TimePickerFormControlTestComponent {
 class TimePickerStandaloneTestComponent {
 	control = new FormControl<string | null>(null);
 	forceMeridiemDisplay: boolean | null = null;
+}
+
+/** Binds max to undefined, as signal forms do for a field without a max() rule */
+@Component({
+	selector: 'lu-time-picker-undefined-max-test',
+	imports: [TimePickerComponent, ReactiveFormsModule],
+	template: `<lu-time-picker [formControl]="control" [max]="max" />`,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class TimePickerUndefinedMaxTestComponent {
+	control = new FormControl<string | null>(null);
+	max: ISO8601Time | undefined = undefined;
 }
 
 @Component({
@@ -421,6 +434,22 @@ describe('TimePickerComponent', () => {
 
 			// Assert
 			expect(((fixture.nativeElement as HTMLElement).querySelector('.timePicker-fieldset') as HTMLFieldSetElement).disabled).toBe(false);
+		});
+	});
+
+	describe('undefined max', () => {
+		it('should fall back to the latest time of the day, as without max', () => {
+			// Arrange
+			TestBed.configureTestingModule({ imports: [TimePickerUndefinedMaxTestComponent] });
+			const fixture = TestBed.createComponent(TimePickerUndefinedMaxTestComponent);
+			fixture.componentInstance.control = new FormControl('22:30:00');
+			fixture.detectChanges();
+
+			// Act
+			pressKey('ArrowUp', getInputs(fixture).hours, fixture);
+
+			// Assert
+			expect(fixture.componentInstance.control.value).toBe('23:30:00');
 		});
 	});
 });

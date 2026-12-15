@@ -51,7 +51,10 @@ export class TimePickerComponent extends BasePickerComponent {
 
 	readonly value = model<ISO8601Time>(DEFAULT_MIN_TIME);
 
-	readonly max = input<ISO8601Time>(MAX_TIME);
+	/**
+	 * Latest time that can be picked. `undefined`, which signal forms bind when the field has no `max()` rule, means no limit.
+	 */
+	readonly max = input<ISO8601Time, ISO8601Time | undefined>(MAX_TIME, { transform: (max) => max ?? MAX_TIME });
 
 	readonly displayArrows = input(false, { transform: luBooleanAttribute });
 

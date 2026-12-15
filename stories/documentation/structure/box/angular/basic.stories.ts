@@ -7,7 +7,7 @@ import { HiddenArgType } from '@/helpers/common-arg-types';
 import { IconsList } from '@/stories/icons-list';
 import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Box/Angular/Basic',
 	argTypes: {
 		theme: {
@@ -69,25 +69,25 @@ export default {
 		},
 		intl: intlArgType(luBoxTranslations, 'LuBoxLabel'),
 		neutral: {
-			description: '[Déprécié] Utiliser <code>theme="neutral"</code>.',
-			table: { category: 'inputs (deprecated)' },
+			description: '[Deprecated] Remplacé par <code>theme="neutral"</code>.',
+			table: { category: 'inputs' },
 		},
 		killable: {
-			description: '[Déprécié] Ajoute un bouton de fermeture.',
-			table: { category: 'inputs (deprecated)' },
+			description: '[Deprecated] Sans remplacement : la box n’est plus interactive. Ajoute un bouton de fermeture.',
+			table: { category: 'inputs' },
 		},
 		toggle: {
-			description: '[Déprécié] Applique le style « toggle » (classe <code>mod-toggle</code>).',
-			table: { category: 'inputs (deprecated)' },
+			description: '[Deprecated] Sans remplacement : la box n’est plus interactive. Applique le style « toggle » (classe <code>mod-toggle</code>).',
+			table: { category: 'inputs' },
 		},
 		withArrow: {
-			description: '[Déprécié] Ajoute une flèche pointant vers le champ placé au-dessus de la box (voir la story Arrow).',
-			table: { category: 'inputs (deprecated)' },
+			description: '[Deprecated] Sans remplacement : la box ne pointe plus vers un autre élément. Ajoute une flèche pointant vers le champ placé au-dessus de la box (voir la story Arrow).',
+			table: { category: 'inputs' },
 		},
 		killed: {
-			description: '[Déprécié] Événement déclenché lorsque la box est fermée.',
+			description: '[Deprecated] Sans remplacement : la box n’est plus interactive. Événement déclenché lorsque la box est fermée.',
 			action: 'killed',
-			table: { category: 'outputs (deprecated)', type: { summary: 'void' } },
+			table: { category: 'outputs', type: { summary: 'void' } },
 			control: false,
 		},
 	},
@@ -108,7 +108,7 @@ export default {
 			return story();
 		},
 	],
-	render: ({ killed, fancyTheme: _fancyTheme, bubble, illustration, ...args }, { argTypes }) => {
+	render: ({ killed, fancyTheme: _fancyTheme, bubble, illustration, ...args }) => {
 		// Ornaments only apply to fancy themes: keep them out of the displayed code otherwise
 		const inputs = String(args['theme'] ?? '').startsWith('fancy') ? { ...args, bubble, illustration } : args;
 		return {
@@ -117,10 +117,12 @@ export default {
 				onKilled: () => killed?.(),
 			},
 			// `killed` is deprecated and only emits on a killable box: don't advertise it in the displayed code otherwise
-			template: cleanupTemplate(`<lu-box ${generateInputs(inputs, argTypes)}${args['killable'] ? ' (killed)="onKilled()"' : ''}>Custom content</lu-box>`),
+			template: cleanupTemplate(`<lu-box ${generateInputs(inputs, meta.argTypes)}${args['killable'] ? ' (killed)="onKilled()"' : ''}>Custom content</lu-box>`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<BoxComponent & { fancyTheme: boolean }> = {
 	args: {

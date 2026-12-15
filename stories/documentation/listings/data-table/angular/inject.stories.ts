@@ -35,7 +35,7 @@ import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 })
 class TrComponent {}
 
-export default {
+const meta = {
 	title: 'Documentation/Listings/Data table/Angular/Inject',
 	argTypes: {},
 	decorators: [
@@ -59,7 +59,7 @@ export default {
 		}),
 	],
 
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			styles: [`lu-data-table { max-block-size: 15rem; max-inline-size: 30rem; inline-size: fit-content }`],
 			template: `<lu-data-table>
@@ -92,6 +92,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj = {
 	args: {},

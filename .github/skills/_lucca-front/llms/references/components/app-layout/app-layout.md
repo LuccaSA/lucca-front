@@ -1,5 +1,7 @@
 # app-layout
 
+> Base layout of a Lucca application: banner, navigation side and main areas.
+
 ## Import
 
 ```typescript

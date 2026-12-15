@@ -1,3 +1,13 @@
+### 22.1.4
+
+#### Deprecated
+
+- `rolePresentationLabel` input, without replacement: it no longer has any effect, a `label` element allows no role.
+
+#### Fixed
+
+- The label no longer gets `role="presentation"`, which a `label` element does not allow.
+
 ### 22.1.3
 
 #### Fixed

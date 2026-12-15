@@ -1,5 +1,7 @@
 # time-range-picker
 
+> Time range field (`lu-time-range-picker`).
+
 ## Import
 
 ```typescript

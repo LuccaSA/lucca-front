@@ -20,6 +20,8 @@
   - 22.0.5
   - 22.0.0
 
+> Inbox for approving requests: list with infinite scroll, detail header and main block.
+
 ## Import
 
 ```typescript

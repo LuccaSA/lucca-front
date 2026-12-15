@@ -2,7 +2,7 @@ import { cleanupTemplate, generateInputs, setStoryOptions } from '@/helpers/stor
 import { CONTAINER_SIZE, ContainerComponent } from '@lucca-front/ng/container';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Container/Angular/Basic',
 	argTypes: {
 		center: {
@@ -28,7 +28,7 @@ export default {
 			imports: [ContainerComponent],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { ...inputs } = args;
 		return {
 			styles: [
@@ -48,7 +48,7 @@ export default {
 			],
 			template: cleanupTemplate(
 				`
-<lu-container${generateInputs(inputs, argTypes)}>
+<lu-container${generateInputs(inputs, meta.argTypes)}>
 	<div class="fakeContent">container</div>
 </lu-container>
 <lu-container>
@@ -62,6 +62,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<ContainerComponent> = {
 	args: {

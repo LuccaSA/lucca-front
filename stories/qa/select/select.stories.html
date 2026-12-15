@@ -33,7 +33,7 @@
 				<lu-form-field label="Label" tooltip="Tooltip message" inlineMessage="Helper text" inlineMessageState="default">
 					<lu-multi-select placeholder="Placeholder" clearable [options]="allLegumes" [(ngModel)]="multiExample" #selectRef>
 						<ng-container *luMultiDisplayer="let values; select: selectRef">
-							<lu-multi-select-counter-displayer [selected]="values" label="légumes sélectionnés" />
+							<lu-multi-select-counter-displayer [selected]="values" [labelFn]="legumesLabelFn" />
 						</ng-container>
 					</lu-multi-select>
 				</lu-form-field>
@@ -50,7 +50,7 @@
 				<lu-form-field label="Label" tooltip="Tooltip message" inlineMessage="Error message" inlineMessageState="error" invalid>
 					<lu-multi-select placeholder="Placeholder" clearable [options]="allLegumes" [(ngModel)]="multiExample" #errorSelectRef>
 						<ng-container *luMultiDisplayer="let values; select: errorSelectRef">
-							<lu-multi-select-counter-displayer [selected]="values" label="légumes sélectionnés" />
+							<lu-multi-select-counter-displayer [selected]="values" [labelFn]="legumesLabelFn" />
 						</ng-container>
 					</lu-multi-select>
 				</lu-form-field>
@@ -87,7 +87,7 @@
 						#disabledSelectRef
 					>
 						<ng-container *luMultiDisplayer="let values; select: disabledSelectRef">
-							<lu-multi-select-counter-displayer [selected]="values" label="légumes sélectionnés" />
+							<lu-multi-select-counter-displayer [selected]="values" [labelFn]="legumesLabelFn" />
 						</ng-container>
 					</lu-multi-select>
 				</lu-form-field>

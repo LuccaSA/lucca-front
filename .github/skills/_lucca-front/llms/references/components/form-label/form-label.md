@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Label or legend of a field, with required mark, counter and error state.
+
 ## Import
 
 ```typescript

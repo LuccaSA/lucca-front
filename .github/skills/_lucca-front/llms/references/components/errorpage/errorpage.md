@@ -1,5 +1,7 @@
 # errorpage
 
+> Full-page error message with an illustration.
+
 ## Import
 
 ```typescript

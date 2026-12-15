@@ -99,9 +99,29 @@ export function cleanupTemplate(template: string): string {
 		.replace(/ {2,}/gm, ' ');
 }
 
+const isPlainObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype;
+
+function deepMerge(target: Record<string, unknown>, source: Record<string, unknown>): Record<string, unknown> {
+	const result = { ...target };
+	for (const [key, value] of Object.entries(source)) {
+		const current = result[key];
+		result[key] = isPlainObject(current) && isPlainObject(value) ? deepMerge(current, value) : value;
+	}
+	return result;
+}
+
+/**
+ * Storybook 11 no longer passes `argTypes` to render functions and decorators. Read them from the meta and the story objects instead,
+ * and merge them with this helper the way Storybook merges them (per arg type, deeply), so that a story can override
+ * part of an arg type declared on the meta without losing its `table.category` or `table.defaultValue`.
+ */
+export function mergeArgTypes(...sources: Array<Partial<ArgTypes> | undefined>): Partial<ArgTypes> {
+	return sources.reduce<Record<string, unknown>>((merged, source) => (source ? deepMerge(merged, source as Record<string, unknown>) : merged), {}) as Partial<ArgTypes>;
+}
+
 // TODO SIGNAL
 // if name end with Input remove Input to have correct input name no alias || type generic pour appliquer les alias
-export function generateInputs(inputs: Record<string, unknown>, argTypes: ArgTypes, disableBooleanAttributes = false): string {
+export function generateInputs(inputs: Record<string, unknown>, argTypes: Partial<ArgTypes> = {}, disableBooleanAttributes = false): string {
 	return Object.entries(inputs).reduce((acc, [name, value]) => {
 		const argType = argTypes[name];
 
@@ -109,11 +129,11 @@ export function generateInputs(inputs: Record<string, unknown>, argTypes: ArgTyp
 		// A category prefixed with `inputs`/`models` is still an input: multi-component stories split them
 		// per host (`inputs`, `inputs (form-field)`…) so the Controls panel groups them separately.
 		const category = argType?.['table']?.category as string | undefined;
-		if (!argType || (argType['table'] && !category?.startsWith('inputs') && !category?.startsWith('models'))) {
+		if (argType?.['table'] && !category?.startsWith('inputs') && !category?.startsWith('models')) {
 			return acc;
 		}
 
-		const defaultValue: unknown = argType['table']?.defaultValue?.summary;
+		const defaultValue: unknown = argType?.['table']?.defaultValue?.summary;
 		if (value === defaultValue || value === null || value === undefined || (typeof value === 'string' && !value.length)) {
 			return acc;
 		}

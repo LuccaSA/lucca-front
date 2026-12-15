@@ -18,6 +18,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Chronological feed of the steps and updates of a request (comments, status changes).
+
 ## Import
 
 ```typescript

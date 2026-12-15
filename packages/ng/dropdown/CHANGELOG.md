@@ -1,3 +1,11 @@
+### 22.1.4
+
+#### Fixed
+
+- `customPositions` are no longer overwritten by the default positions.
+- `luDropdownAlignment` can be bound again (still deprecated, use `customPositions` instead): `left` and `top` now apply the alignment they ask for.
+- A dialog opened from a dropdown item keeps the focus instead of losing it to the dropdown trigger.
+
 ### 22.1.0
 
 #### Added

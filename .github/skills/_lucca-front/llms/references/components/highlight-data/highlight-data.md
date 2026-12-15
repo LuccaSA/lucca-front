@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Key figure with its label, on a colored background with an optional illustration.
+
 ## Import
 
 ```typescript

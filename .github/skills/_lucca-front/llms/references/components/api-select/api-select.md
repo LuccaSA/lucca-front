@@ -1,5 +1,7 @@
 # api-select
 
+> Deprecated select fed by a Lucca API endpoint (`lu-api-select`); use `simple-select` or `multi-select` with the `apiV3` or `apiV4` directive.
+
 ## Import
 
 ```typescript

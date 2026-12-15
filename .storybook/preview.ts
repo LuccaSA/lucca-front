@@ -1,17 +1,15 @@
 import { SELECT_RESPONSIVE_DIALOG } from '@lucca-front/ng/core-select';
 import { applicationConfig, type Preview } from '@storybook/angular-vite';
 import DocumentationTemplate from './DocumentationTemplate.mdx';
-import { setCompodocJson } from '@storybook/addon-docs/angular';
-import docJson from '../documentation.json';
 import MswPlugin from './plugins/msw';
 import LocaleId from './plugins/locale-id';
-
-setCompodocJson(docJson);
+import { captureSourceSnippet, transformSourceSnippet } from './source-snippet';
 MswPlugin.init();
 LocaleId.init();
 
 const preview: Preview = {
   decorators: [
+    captureSourceSnippet,
     // The select's responsive dialog — button trigger and bottom sheet panel below the S breakpoint —
     // is behind a flag defaulting to false, so Storybook turns it on to keep demoing it.
     applicationConfig({
@@ -33,6 +31,12 @@ const preview: Preview = {
       page: DocumentationTemplate,
       canvas: {
         sourceState: 'shown',
+      },
+      // `type: 'code'` turns off the docgen server snippet, so `transform` shows the template the story rendered.
+      source: {
+        type: 'code',
+        language: 'html',
+        transform: transformSourceSnippet,
       },
     },
 

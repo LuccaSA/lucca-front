@@ -1,5 +1,7 @@
 # mobile-push
 
+> Banner that promotes the Lucca mobile app with store links.
+
 ## Import
 
 ```typescript

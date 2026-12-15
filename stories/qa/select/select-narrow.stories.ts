@@ -2,6 +2,7 @@ import { allLegumes, FilterLegumesPipe, ILegume } from '@/stories/forms/select/s
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { LuPluralForms } from '@lucca-front/ng/core';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { LuMultiDisplayerDirective, LuMultiSelectCounterDisplayerComponent, LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
@@ -40,6 +41,8 @@ class SelectNarrowStory {
 
 	simpleFilled: ILegume | null = allLegumes[0];
 	multiFilled: ILegume[] = allLegumes.slice(0, 3);
+
+	legumesLabelFn = (count: number): LuPluralForms => ({ one: `${count} légume sélectionné`, other: `${count} légumes sélectionnés` });
 }
 
 export default {

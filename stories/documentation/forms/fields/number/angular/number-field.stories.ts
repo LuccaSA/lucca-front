@@ -8,7 +8,7 @@ import { cleanupTemplate, useStoryModel, generateInputs, setStoryOptions, intlAr
 
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/NumberField/Angular',
 	decorators: [
 		moduleMetadata({
@@ -120,8 +120,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<NumberInputComponent & { disabled: boolean; required: boolean; widthOnInput: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, widthOnInput, prefix, suffix, ...inputArgs } = args;
 		const formFieldWidth = widthOnInput ? undefined : width;
 		const inputWidth = widthOnInput ? width : undefined;
@@ -138,9 +140,9 @@ export const Basic: StoryObj<NumberInputComponent & { disabled: boolean; require
 					size,
 					width: formFieldWidth,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-number-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs({ ...inputArgs, width: inputWidth }, argTypes)} />
+	<lu-number-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs({ ...inputArgs, width: inputWidth }, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {
@@ -174,7 +176,7 @@ export const WithPrefixAndSuffix: StoryObj<
 		required: boolean;
 	} & FormFieldComponent
 > = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, prefix, suffix, ...inputArgs } = args;
 		const model = useStoryModel(100);
 		return {
@@ -192,9 +194,9 @@ export const WithPrefixAndSuffix: StoryObj<
 					inlineMessageState,
 					size,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-number-input [(ngModel)]="model.example" [prefix]="prefix" [suffix]="suffix"${generateInputs(inputArgs, argTypes)} />
+	<lu-number-input [(ngModel)]="model.example" [prefix]="prefix" [suffix]="suffix"${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {

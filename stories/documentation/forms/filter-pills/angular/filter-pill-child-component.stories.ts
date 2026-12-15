@@ -20,7 +20,7 @@ import { intlArgType } from '@/helpers/stories';
 			<lu-multi-select #selectRef data-qa="cost-center-multi-select" [options]="legumes | filterLegumes: clue" clearable (clueChange)="clue = $event">
 				<ng-container *luOption="let costCenter; select: selectRef">{{ costCenter.name }}</ng-container>
 				<ng-container *luMultiDisplayer="let costCenters; select: selectRef">
-					<lu-multi-select-counter-displayer label="Selected" [selected]="costCenters" />
+					<lu-multi-select-counter-displayer [labelFn]="selectedLabelFn" [selected]="costCenters" />
 				</ng-container>
 			</lu-multi-select>
 		} @else {
@@ -36,9 +36,10 @@ class MyChildComponent {
 	legumes = allLegumes;
 	clue: string;
 	multiple = input<boolean>(false);
+	selectedLabelFn = (count: number) => `${count} selected`;
 }
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/FiltersPills/FilterPills/Child Select',
 	argTypes: {
 		intl: intlArgType(luFilterPillsTranslations, 'LuFilterPillsLabel'),
@@ -61,7 +62,7 @@ export default {
 			],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			props: {
 				simpleSelect: null,
@@ -77,6 +78,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<FilterPillComponent> = {
 	args: {},

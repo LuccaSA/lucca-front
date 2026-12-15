@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, expectNoAxeViolations, expectUniqueIds, mainLayoutBannerFalsePositive, test } from './fixtures';
+import { expect, expectNoAxeViolations, expectUniqueIds, shellKnownViolations, test } from './fixtures';
 
 const formDialog = (page: Page, name: string) => page.getByRole('dialog', { name });
 
@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 
 test('The planning has no accessibility violation', async ({ page }) => {
 	await expect(page.getByRole('row')).toHaveCount(41);
-	await expectNoAxeViolations(page, { knownViolations: [mainLayoutBannerFalsePositive] });
+	await expectNoAxeViolations(page, { knownViolations: shellKnownViolations });
 });
 
 test('Planning a harvest', async ({ page }) => {

@@ -1,5 +1,7 @@
 # favorite
 
+> Star button that adds an item to favorites or removes it (`[(favorite)]`).
+
 ## Import
 
 ```typescript

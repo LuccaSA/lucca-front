@@ -15,7 +15,7 @@ export default {
 			imports: [FormFieldComponent, InputDirective, BrowserAnimationsModule, FormsModule, ReactiveFormsModule, AsyncPipe],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { required, label, ...fieldArgs } = args;
 		return {
 			props: {
@@ -32,7 +32,7 @@ export default {
 @if(timer$ | async){
 
 <form [formGroup]="form">
-	<lu-form-field [label]="label" ${generateInputs(fieldArgs, argTypes)}>
+	<lu-form-field [label]="label" ${generateInputs(fieldArgs)}>
 		<div class="textField">
 			<div class="textField-input">
 				<textarea

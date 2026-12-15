@@ -4,6 +4,10 @@
 @mixin component($atRoot: namespace.$defaultAtRoot) {
 	padding: var(--components-pageHeader-padding);
 
+	.pageHeader-divider {
+		--components-divider-margin: var(--pr-t-spacings-300) 0 0;
+	}
+
 	@at-root ($atRoot) {
 		.pageHeader-containerOptional {
 			padding: var(--commons-container-padding);

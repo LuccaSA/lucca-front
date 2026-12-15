@@ -2,7 +2,7 @@ import { generateInputs, setStoryOptions } from '@/helpers/stories';
 import { PRIORITY_LEVELS, PRIORITY_LEVEL_SIZES, PriorityLevelComponent, PriorityLevelSize } from '@lucca-front/ng/priority-level';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Texts/Priority level/Angular',
 	component: PriorityLevelComponent,
 	argTypes: {
@@ -24,10 +24,12 @@ export default {
 			table: { category: 'inputs' },
 		},
 	},
-	render: (args, { argTypes }) => ({
-		template: `<lu-priority-level${generateInputs(args, argTypes)} />`,
+	render: (args) => ({
+		template: `<lu-priority-level${generateInputs(args, meta.argTypes)} />`,
 	}),
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<Omit<PriorityLevelComponent, 'size'> & { size: PriorityLevelSize | '' }> = {
 	args: {

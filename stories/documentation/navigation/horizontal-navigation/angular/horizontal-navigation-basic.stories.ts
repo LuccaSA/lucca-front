@@ -5,7 +5,7 @@ import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite
 import { PaletteAllArgType } from '@/helpers/common-arg-types';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Navigation/HorizontalNavigation/Angular/Basic',
 	argTypes: {
 		size: {
@@ -45,12 +45,12 @@ export default {
 			providers: [provideRouter([])],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { numericBadge, ...otherArgs } = args;
 		const numericBadgeElement = numericBadge ? ` <lu-numeric-badge [value]="888" />` : ``;
 
 		return {
-			template: `<lu-horizontal-navigation${generateInputs(otherArgs, argTypes)}>
+			template: `<lu-horizontal-navigation${generateInputs(otherArgs, meta.argTypes)}>
 	<a *luHorizontalNavigationLink class="horizontalNavigation-list-item-action" routerLink="/" ariaCurrentWhenActive="page">Page 1${numericBadgeElement}</a>
 	<a *luHorizontalNavigationLink class="horizontalNavigation-list-item-action" href="#2" aria-current="page">Page 2${numericBadgeElement}</a>
 	<a *luHorizontalNavigationLink class="horizontalNavigation-list-item-action is-disabled">Page 3${numericBadgeElement}</a>
@@ -58,6 +58,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

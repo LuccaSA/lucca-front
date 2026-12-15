@@ -30,12 +30,7 @@ export type DocCategory = keyof DocumentationMap;
  *
  * @returns Number of pages successfully written
  */
-export async function collectDocumentation(
-	skillsDir: string,
-	version: VersionConfig,
-	category: DocCategory,
-	entries: DocumentationEntry[],
-): Promise<{ written: number; errors: number }> {
+export async function collectDocumentation(skillsDir: string, version: VersionConfig, category: DocCategory, entries: DocumentationEntry[]): Promise<{ written: number; errors: number }> {
 	let written = 0;
 	let errors = 0;
 	const bareVersion = `${version.major}.${version.minor}.${version.patch}`;
@@ -107,11 +102,7 @@ export async function collectDocumentation(
  *
  * @param only — Optional replay filter: restrict to these "category/slug" entries.
  */
-export async function collectAllDocumentation(
-	skillsDir: string,
-	version: VersionConfig,
-	only?: Set<string>,
-): Promise<{ written: number; errors: number }> {
+export async function collectAllDocumentation(skillsDir: string, version: VersionConfig, only?: Set<string>): Promise<{ written: number; errors: number }> {
 	const docMap = loadDocumentationMap();
 	let totalWritten = 0;
 	let totalErrors = 0;

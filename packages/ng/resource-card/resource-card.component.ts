@@ -7,6 +7,9 @@ import { ReorderDirective, ReorderHandleComponent } from '@lucca-front/ng/reorde
 import { ResourceCardSize } from './resource-card.type';
 import { LU_RESOURCE_CARD_WRAPPER_INSTANCE } from './wrapper/resource-card-wrapper.token';
 
+/**
+ * @deprecated since 22.2.0; use CardComponent. Drag and drop (`draggable`) has no equivalent yet: it will come to Card with the Reorder component.
+ */
 @Component({
 	selector: 'lu-resource-card',
 	templateUrl: './resource-card.component.html',

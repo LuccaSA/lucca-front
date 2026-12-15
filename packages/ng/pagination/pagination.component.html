@@ -1,4 +1,15 @@
-<nav class="pagination" role="navigation" aria-label="pagination-count" [class.mod-compact]="mod() === 'compact'">
+<!-- With a single page, both buttons are disabled: a navigation landmark would offer no navigation -->
+@if (isFirstPage() && isLastPage()) {
+	<div class="pagination" [class.mod-compact]="mod() === 'compact'">
+		<ng-container *ngTemplateOutlet="content" />
+	</div>
+} @else {
+	<nav class="pagination" role="navigation" [class.mod-compact]="mod() === 'compact'">
+		<ng-container *ngTemplateOutlet="content" />
+	</nav>
+}
+
+<ng-template #content>
 	@if (mod() === "default") {
 		<div class="pagination-count">
 			<span class="pr-u-mask">
@@ -20,4 +31,4 @@
 			<span class="pr-u-mask">{{ intl().next }}</span>
 		</button>
 	</div>
-</nav>
+</ng-template>

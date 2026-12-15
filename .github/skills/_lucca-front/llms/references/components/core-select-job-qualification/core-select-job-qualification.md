@@ -1,5 +1,7 @@
 # core-select-job-qualification
 
+> Job qualification options for `simple-select` and `multi-select`, loaded from the Lucca API.
+
 ## Import
 
 ```typescript

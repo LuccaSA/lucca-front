@@ -1,0 +1,16 @@
+<header class="luccaBanner">
+	<div class="luccaBanner-container">
+		<!-- Not a link: the app has no Lucca home to lead to. Sized before the CDN serves it, so the banner does not shift. -->
+		<img class="luccaBanner-container-logo" [src]="logoUrl" alt="Lucca" width="98" height="32" />
+		<nav class="luccaBanner-container-app" aria-label="Applications">
+			<!-- The id is the target of the "main navigation" link of lu-skip-links -->
+			<a id="lucca-banner-solutions-container" luButton="ghost" routerLink="/">
+				<lu-icon icon="apps" />
+				Scénarios
+			</a>
+		</nav>
+	</div>
+	<div class="luccaBanner-container mod-user">
+		<lu-user-picture size="S" withAlt [user]="user" />
+	</div>
+</header>

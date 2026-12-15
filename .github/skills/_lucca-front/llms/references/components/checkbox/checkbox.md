@@ -1,5 +1,7 @@
 # checkbox
 
+> Checkbox field (`lu-checkbox-input`).
+
 ## Import
 
 ```typescript

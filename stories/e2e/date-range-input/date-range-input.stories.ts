@@ -83,9 +83,8 @@ export const StartDateOnlyTEST = createTestStory(withSelection('Start date only'
 		await userEvent.keyboard('{ArrowDown}');
 		await waitForAngular();
 		await expect(screen.getByRole('dialog')).toBeVisible();
-		// Escape pressed on a calendar cell doesn't reach the popover: the cell's tooltip trigger stops its
-		// propagation even when no tooltip is displayed, so press it from the text field
-		endInput.focus();
+		// From the calendar day the focus moved to, whose tooltip has nothing to display
+		await expect(screen.getByRole('dialog')).toContainElement(document.activeElement as HTMLElement);
 		await userEvent.keyboard('{Escape}');
 		await waitForAngular();
 		await expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

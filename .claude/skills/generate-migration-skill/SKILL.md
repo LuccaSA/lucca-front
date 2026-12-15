@@ -76,8 +76,17 @@ Pour chaque étape retenue, dans l'ordre choisi, rédiger la section avec la for
 
 1. Créer la branche `chore/migrate-X-Y-skill` depuis `origin/release/X.Y`.
 2. Écrire `.github/skills/lucca-front-migrate-X-Y/SKILL.md` à partir du [gabarit](./references/template.md) : parties communes recopiées depuis `lucca-front-migrate-22-2`, tableau des étapes, motifs de repérage de l'Étape 0, sections des étapes validées.
-   Ajouter à côté un `apm.yml` (`name`, `version: 1.0.0`, `description` en une phrase, `author: Prisme`), et une ligne au tableau « Migrations » de `.github/skills/README.md`.
-3. Relire le fichier en entier : un passage écrit pour une version précédente de l'étape (comptage par `grep` remplacé par la synthèse, étape retirée…) ne doit pas rester.
+3. Publier le skill pour APM :
+
+   ```bash
+   node .claude/skills/generate-migration-skill/scripts/publish-skill.mjs --version X.Y --summary "<ce que couvre la migration, en anglais>"
+   ```
+
+   Le script écrit l'`apm.yml` du skill et sa ligne au tableau « Migrations » de `.github/skills/README.md`, avec le chemin d'installation épinglé sur `vX.Y.0`, le tag qui livrera le skill.
+   Il épingle le même chemin dans le bloc « Installation » du skill.
+   Relancé sans `--ref`, il ne change rien.
+   Quand le skill est complété après la sortie de `vX.Y.0`, relancer avec `--ref <tag>`, le premier tag qui contient la nouvelle version du skill : sans cela, les projets installent l'ancienne.
+4. Relire le fichier en entier : un passage écrit pour une version précédente de l'étape (comptage par `grep` remplacé par la synthèse, étape retirée…) ne doit pas rester.
 
 ## Étape 5 — Simuler sur un projet consommateur
 

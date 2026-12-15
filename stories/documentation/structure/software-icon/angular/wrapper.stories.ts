@@ -4,7 +4,7 @@ import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Software icon/Angular/Wrapper',
 	argTypes: {
 		size: {
@@ -31,7 +31,7 @@ export default {
 			imports: [SoftwareIconComponent, SoftwareIconWrapperComponent, SoftwareIconWrapperItemDirective, LuTooltipTriggerDirective],
 		}),
 	],
-	render: ({ max, size, ...args }, { argTypes }) => {
+	render: ({ max, size, ...args }) => {
 		const maxArg = max ? ` max="${max}"` : ``;
 		const sizeArg = size ? ` size="${size}"` : ``;
 		return {
@@ -52,6 +52,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<SoftwareIconWrapperComponent> = {
 	args: {

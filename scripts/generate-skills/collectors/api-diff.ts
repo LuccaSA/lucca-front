@@ -7,17 +7,7 @@
  * which is naturally stable across patch releases → most version pairs produce no delta.
  */
 
-import {
-	PackageAPI,
-	ExtractedAPI,
-	ExtractedInput,
-	ExtractedOutput,
-	ExtractedModel,
-	ExtractedPipe,
-	ExtractedProvider,
-	ExtractedService,
-	ExtractedToken,
-} from '../types';
+import { PackageAPI, ExtractedAPI, ExtractedInput, ExtractedOutput, ExtractedModel, ExtractedPipe, ExtractedProvider, ExtractedService, ExtractedToken } from '../types';
 
 export interface ApiDelta {
 	/** Markdown bullet lines describing the change. Empty array = no API change. */
@@ -50,14 +40,7 @@ function inputChangeNote(name: string, prev: ExtractedInput, curr: ExtractedInpu
 }
 
 /** Diffs a keyed collection of members; `id` extracts the identity, `sig` the change signature. */
-function diffMembers<T>(
-	prev: T[],
-	curr: T[],
-	id: (m: T) => string,
-	added: (m: T) => string,
-	removed: (m: T) => string,
-	changed: (a: T, b: T) => string | null,
-): string[] {
+function diffMembers<T>(prev: T[], curr: T[], id: (m: T) => string, added: (m: T) => string, removed: (m: T) => string, changed: (a: T, b: T) => string | null): string[] {
 	const lines: string[] = [];
 	const prevMap = new Map(prev.map((m) => [id(m), m]));
 	const currMap = new Map(curr.map((m) => [id(m), m]));
@@ -250,9 +233,9 @@ export function diffPackageApi(prev: PackageAPI | null, curr: PackageAPI | null)
 
 	// Both present — diff class by class (identity = className)
 	const lines: string[] = [];
-	const multiClass = prev!.apis.length > 1 || curr!.apis.length > 1;
-	const prevMap = new Map(prev!.apis.map((a) => [a.className, a]));
-	const currMap = new Map(curr!.apis.map((a) => [a.className, a]));
+	const multiClass = prev.apis.length > 1 || curr.apis.length > 1;
+	const prevMap = new Map(prev.apis.map((a) => [a.className, a]));
+	const currMap = new Map(curr.apis.map((a) => [a.className, a]));
 
 	for (const [name, a] of currMap) {
 		if (!prevMap.has(name)) lines.push(`+ ${a.kind} \`${name}\` (${a.selectors.join(', ') || 'sans selector'})`);
@@ -272,7 +255,7 @@ export function diffPackageApi(prev: PackageAPI | null, curr: PackageAPI | null)
 	}
 
 	// Package-level symbols (providers, tokens, pipes, services, deprecated modules)
-	lines.push(...diffPackageSymbols(prev!, curr!));
+	lines.push(...diffPackageSymbols(prev, curr));
 
 	return { lines };
 }

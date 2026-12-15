@@ -1,5 +1,7 @@
 # switchfield
 
+> On/off switch field (`lu-switch-input`).
+
 ## Import
 
 ```typescript

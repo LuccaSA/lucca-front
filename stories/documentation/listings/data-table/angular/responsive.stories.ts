@@ -15,7 +15,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Listings/Data table/Angular/Responsive',
 	argTypes: {
 		inlineSize: {
@@ -53,7 +53,7 @@ export default {
 		}),
 	],
 
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const {
 			cols,
 			actions,
@@ -174,6 +174,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj = {
 	args: {

@@ -4,6 +4,13 @@ interface SectionsBasicStory {}
 
 export default {
 	title: 'Documentation/Structure/Sections/Basic',
+	parameters: {
+		docs: {
+			description: {
+				component: '⚠️ Déprécié : `.section`, `.titleSection` et `.contentSection` seront remplacés par un futur composant Section.',
+			},
+		},
+	},
 } as Meta;
 
 function getTemplate(args: SectionsBasicStory): string {

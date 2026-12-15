@@ -1,3 +1,9 @@
+### 22.1.4
+
+#### Fixed
+
+- The `palette` no longer changes the colors of the projected content.
+
 ### 22.1.0
 
 #### Added
