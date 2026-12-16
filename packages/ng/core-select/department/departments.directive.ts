@@ -39,7 +39,7 @@ export class LuCoreSelectDepartmentsDirective<T extends ILuDepartment = ILuDepar
 		super.ngOnInit();
 	}
 
-	protected override getOptionsPage(params: Record<string, string | number | boolean> | null, page: number): Observable<{ items: TreeNode<T>[]; isLastPage: boolean }> {
+	protected override getOptionsPage(params: Record<string, string | number | boolean> | null, page: number): Observable<{ items: readonly TreeNode<T>[]; isLastPage: boolean }> {
 		if (page > 0) {
 			return of({ items: [], isLastPage: true });
 		}

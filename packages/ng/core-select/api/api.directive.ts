@@ -117,7 +117,7 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 									this.#lastPage = page;
 								}
 							}),
-							map(({ items }) => items as readonly TOption[]),
+							map(({ items }) => items),
 						),
 					),
 				);
@@ -176,10 +176,10 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 		this.#lastPage = undefined;
 	}
 
-	protected getOptionsPage(params: TParams, page: number): Observable<{ items: TOption[]; isLastPage: boolean }> {
+	protected getOptionsPage(params: TParams, page: number): Observable<{ items: readonly TOption[]; isLastPage: boolean }> {
 		return this.getOptions(params, page).pipe(
-			catchError(() => of([] as TOption[])),
-			map((items) => ({ items: [...items], isLastPage: items.length < this.pageSize })),
+			catchError(() => of([] as readonly TOption[])),
+			map((items) => ({ items, isLastPage: items.length < this.pageSize })),
 		);
 	}
 

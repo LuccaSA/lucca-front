@@ -36,7 +36,7 @@ class TestDirective extends ALuCoreSelectApiDirective<TestEntity> {
 		params: Record<string, string | number | boolean>,
 		page: number,
 	): Observable<{
-		items: TestEntity[];
+		items: readonly TestEntity[];
 		isLastPage: boolean;
 	}> {
 		return super.getOptionsPage(params, page);

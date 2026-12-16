@@ -179,7 +179,7 @@ export class LuCoreSelectUsersDirective<T extends LuCoreSelectUser = LuCoreSelec
 		params: Record<string, string | number | boolean>,
 		page: number,
 	): Observable<{
-		items: LuCoreSelectWithAdditionnalInformation<T>[];
+		items: readonly LuCoreSelectWithAdditionnalInformation<T>[];
 		isLastPage: boolean;
 	}> {
 		const hasClue = !!params['clue'];
@@ -195,7 +195,7 @@ export class LuCoreSelectUsersDirective<T extends LuCoreSelectUser = LuCoreSelec
 		const page$ = combineLatest([me$, users$]).pipe(
 			map(([me, { items, isLastPage }]) => {
 				// If "me" is displayed as first option, we remove it from the list of users
-				const filteredItems = displayMe ? items.filter((u) => u.id !== this.currentUserId) : [...items];
+				const filteredItems = displayMe ? items.filter((u) => u.id !== this.currentUserId) : items;
 				return { items: me && prependMe ? [me, ...filteredItems] : filteredItems, isLastPage };
 			}),
 		);
