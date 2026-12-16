@@ -94,12 +94,12 @@ class MultiSelectPanelSheetRef<T> extends BaseMultiSelectPanelRef<T> {
 	// close button there); this keeps the two from bouncing the close back at each other.
 	private dialogClosed = false;
 
-	constructor(dialogService: LuDialogService, parentInjector: Injector, selectInput: LuMultiSelectInputComponent<T>, host: HTMLElement) {
+	constructor(dialogService: LuDialogService, parentInjector: Injector, selectInput: LuMultiSelectInputComponent<T>) {
 		super(parentInjector, selectInput);
 
 		const panelComponent: Type<LuMultiSelectPanelComponent<T>> = LuMultiSelectPanelComponent;
 
-		this.dialogRef = ɵopenSelectPanelSheet(dialogService, panelComponent, this.panelInjector, selectInput.panelTitle(), host);
+		this.dialogRef = ɵopenSelectPanelSheet(dialogService, panelComponent, this.panelInjector, selectInput.panelTitle());
 		this.panelRef = this.dialogRef.cdkRef.componentRef!;
 		this.instance = this.panelRef.instance;
 		this.changeDetectorRef = this.panelRef.changeDetectorRef;
@@ -169,7 +169,7 @@ export class LuMultiSelectPanelRefFactory {
 
 	buildPanelRef<T>(selectInput: LuMultiSelectInputComponent<T>, defaultOverlayConfigOverride: OverlayConfig = {}): LuMultiSelectPanelRef<T> {
 		if (selectInput.bottomSheetMode()) {
-			return new MultiSelectPanelSheetRef(this.dialogService, this.parentInjector, selectInput, this.elementRef.nativeElement);
+			return new MultiSelectPanelSheetRef(this.dialogService, this.parentInjector, selectInput);
 		}
 
 		const defaultOverlayConfig = this.buildDefaultOverlayConfig(defaultOverlayConfigOverride);

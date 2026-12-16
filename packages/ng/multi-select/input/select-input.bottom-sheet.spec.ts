@@ -7,6 +7,7 @@ import { LuCoreSelectTotalCountDirective } from '@lucca-front/ng/core-select';
 import { SELECT_RESPONSIVE_DIALOG } from '@lucca-front/ng/core-select';
 import { DialogComponent, LuDialogService } from '@lucca-front/ng/dialog';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { vi } from 'vitest';
 import { LuMultiSelection } from '../select.model';
@@ -153,6 +154,29 @@ class StackedDialogHostComponent {
 	template: `<lu-dialog>Plain dialog</lu-dialog>`,
 })
 class PlainDialogComponent {}
+
+@Component({
+	selector: 'lu-multi-select-popover-in-stacked-dialog-host',
+	imports: [FormsModule, LuMultiSelectInputComponent, DialogComponent, PopoverDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `
+		<lu-dialog stacked>
+			<button type="button" [luPopover2]="content">Open</button>
+			<ng-template #content>
+				<lu-multi-select [ngModel]="selected" [options]="options" />
+			</ng-template>
+		</lu-dialog>
+	`,
+})
+class PopoverInStackedDialogHostComponent {
+	readonly popover = viewChild.required(PopoverDirective);
+
+	readonly select = viewChild.required(LuMultiSelectInputComponent<Entity>);
+
+	selected: Entity[] = [];
+
+	options: Entity[] = options;
+}
 
 describe(`${LuMultiSelectInputComponent.name} bottom sheet`, () => {
 	let breakpointObserver: FakeBreakpointObserver;
@@ -567,6 +591,22 @@ describe(`${LuMultiSelectInputComponent.name} bottom sheet`, () => {
 			const dialogService = TestBed.inject(LuDialogService);
 			const dialogRef = dialogService.open({ content: StackedDialogHostComponent });
 			dialogService.open({ content: PlainDialogComponent });
+			TestBed.inject(ApplicationRef).tick();
+
+			// Act
+			dialogRef.instance!.select().openPanel();
+
+			// Assert
+			expect(document.querySelector('.dialog.mod-select')?.closest('.cdk-global-overlay-wrapper')).toHaveClass('mod-stacked');
+		});
+
+		it('should join the stack of the dialog when the select is in a popover opened from it', () => {
+			// Arrange: the popover content is rendered next to the dialog in the overlay container, not inside it
+			breakpointObserver.belowExtraSmallBreakpoint.next(true);
+			TestBed.configureTestingModule({ providers: [LuDialogService] });
+			const dialogRef = TestBed.inject(LuDialogService).open({ content: PopoverInStackedDialogHostComponent });
+			TestBed.inject(ApplicationRef).tick();
+			dialogRef.instance!.popover().openPopover();
 			TestBed.inject(ApplicationRef).tick();
 
 			// Act

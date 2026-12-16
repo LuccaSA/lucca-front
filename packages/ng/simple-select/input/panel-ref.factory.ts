@@ -115,12 +115,12 @@ class SelectPanelSheetRef<T> extends BaseSelectPanelRef<T> {
 	// this keeps the two from bouncing the close back at each other.
 	private dialogClosed = false;
 
-	constructor(dialogService: LuDialogService, parentInjector: Injector, selectInput: LuSimpleSelectInputComponent<T>, host: HTMLElement) {
+	constructor(dialogService: LuDialogService, parentInjector: Injector, selectInput: LuSimpleSelectInputComponent<T>) {
 		super(parentInjector, selectInput);
 
 		const panelComponent: Type<LuSelectPanelComponent<T>> = LuSelectPanelComponent;
 
-		this.dialogRef = ɵopenSelectPanelSheet(dialogService, panelComponent, this.panelInjector, selectInput.panelTitle(), host);
+		this.dialogRef = ɵopenSelectPanelSheet(dialogService, panelComponent, this.panelInjector, selectInput.panelTitle());
 		this.panelRef = this.dialogRef.cdkRef.componentRef!;
 		this.instance = this.panelRef.instance;
 
@@ -179,7 +179,7 @@ export class LuSimpleSelectPanelRefFactory {
 
 	buildPanelRef<T>(selectInput: LuSimpleSelectInputComponent<T>, overlayConfigOverride: OverlayConfig = {}): LuSelectPanelRef<T, T> {
 		if (selectInput.bottomSheetMode()) {
-			return new SelectPanelSheetRef(this.dialogService, this.parentInjector, selectInput, this.elementRef.nativeElement);
+			return new SelectPanelSheetRef(this.dialogService, this.parentInjector, selectInput);
 		}
 
 		const overlayConfig = this.buildOverlayConfig(overlayConfigOverride);

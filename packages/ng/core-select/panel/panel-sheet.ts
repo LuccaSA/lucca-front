@@ -23,9 +23,8 @@ import { scrollIntoViewWithinList } from './panel.utils';
  * @param panel the panel component to render inside the sheet
  * @param injector the injector carrying the panel ref and the select input for the panel
  * @param ariaLabel names the sheet, so it stays named even before its header has rendered
- * @param host the select's host element, which tells the dialog that holds it
  */
-export function openSelectPanelSheet<TPanel>(dialogService: LuDialogService, panel: ComponentType<TPanel>, injector: Injector, ariaLabel: string, host: HTMLElement): LuDialogRef<TPanel, never> {
+export function openSelectPanelSheet<TPanel>(dialogService: LuDialogService, panel: ComponentType<TPanel>, injector: Injector, ariaLabel: string): LuDialogRef<TPanel, never> {
 	const config: LuDialogConfig<TPanel, never> = {
 		content: panel,
 		mode: 'sheet',
@@ -50,9 +49,10 @@ export function openSelectPanelSheet<TPanel>(dialogService: LuDialogService, pan
 	trackVisibleViewport(dialogRef);
 
 	// Over a `stacked` dialog, the sheet joins the stack so the dialogs below recede (see `cdk/_global.scss`).
-	// The dialog is the one that holds the select, not the last overlay opened before the sheet: a popup or a
-	// sheet still in its closing animation can come in between.
-	if (host.closest('.cdk-global-overlay-wrapper')?.classList.contains('mod-stacked')) {
+	// The dialog comes from the injector rather than from the DOM: a popup, or a sheet still in its closing animation,
+	// can come between the two overlays, and a popover opened from the dialog renders the select outside of it.
+	const parentDialogRef = injector.get(LuDialogRef, null);
+	if (parentDialogRef?.cdkRef.overlayRef.hostElement.classList.contains('mod-stacked')) {
 		dialogRef.cdkRef.overlayRef.hostElement.classList.add('mod-stacked');
 	}
 
