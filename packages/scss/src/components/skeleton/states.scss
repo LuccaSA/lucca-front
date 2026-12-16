@@ -117,9 +117,19 @@
 			@include skeletonTextSizing('XS', 'S', 'L', 'XL', 'XXL');
 			@include skeletonTitleSizing('1', '2', '3', '4', '5', '6');
 
+			// Declared on the item, so that bounds set on the item itself are read
+			--components-skeleton-text-widthRandom: calc((var(--components-skeleton-text-widthMin) + var(--components-skeleton-text-widthMax)) / 2);
+
+			// Interpolated: Sass has its own random() function, which would run at build time
+			@supports (inline-size: #{'random(1%, 2%)'}) {
+				// The shared key draws a single value per item, even when the width is used twice (.mod-alignCenter)
+				// stylelint-disable-next-line scss/no-global-function-names -- CSS random(): Sass does not evaluate custom property values
+				--components-skeleton-text-widthRandom: random(var(--components-skeleton-text-widthRandomKey, element-scoped --skeletonTextWidth), var(--components-skeleton-text-widthMin), var(--components-skeleton-text-widthMax));
+			}
+
 			clip-path:
 				inset(
-					calc(var(--components-skeleton-text-offset) + 1px) calc(100% - var(--components-skeleton-text-width, 100%))
+					calc(var(--components-skeleton-text-offset) + 1px) calc(100% - var(--components-skeleton-text-width, var(--components-skeleton-text-widthRandom)))
 					calc(var(--components-skeleton-text-offset) - 1px) 0 var(--components-skeleton-text-clipPathRound)
 				);
 			block-size: var(--pr-t-font-body-M-lineHeight);

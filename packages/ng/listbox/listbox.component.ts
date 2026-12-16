@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, forwardRef, input, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, forwardRef, input, ViewEncapsulation } from '@angular/core';
 
 import { luBooleanAttribute } from '@lucca-front/ng/core';
-import { ɵinjectRandomPercent } from '@lucca/prisme/core';
 import { ListboxState } from './listbox.type';
 import { OptionComponent } from './option/option.component';
 import { LISTBOX_INSTANCE } from './tokens';
@@ -52,8 +51,4 @@ export class ListboxComponent {
 	readonly statusMsg = input<string | null>(null);
 
 	readonly listboxId = `listbox${nextId++}`;
-
-	readonly #randomPercent = ɵinjectRandomPercent(20, 80);
-
-	readonly skeletonWidth = computed(() => (this.state() === 'loading' ? this.#randomPercent() : null));
 }

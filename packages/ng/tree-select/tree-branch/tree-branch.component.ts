@@ -13,7 +13,6 @@ import {
 	ɵLuOptionComponent,
 } from '@lucca-front/ng/core-select';
 import { OptionComponent as ListboxOptionComponent, Treeitem } from '@lucca-front/ng/listbox';
-import { ɵinjectRandomPercent } from '@lucca/prisme/core';
 
 @Component({
 	selector: 'lu-tree-branch',
@@ -159,9 +158,6 @@ export class TreeBranchComponent<T> {
 
 	/** Listed by a search only to hold its matched children: a new search highlights them, not it. */
 	protected readonly searchContext = computed(() => !!this.branch().ɵsearchContext);
-
-	/** Drawn once per branch: a width changing on every check would make the row flicker. */
-	protected readonly skeletonWidth = ɵinjectRandomPercent(20, 80)();
 
 	// A collapsed branch keeps its children to select them, but doesn't display them
 	protected readonly displayChildren = computed(() => !!this.branch().children?.length && !this.branch().ɵcollapsed);

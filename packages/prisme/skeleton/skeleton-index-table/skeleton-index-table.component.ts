@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { luBooleanAttribute, luNumberAttribute, ɵinjectRandomPercent } from '@lucca/prisme/core';
+import { luBooleanAttribute, luNumberAttribute } from '@lucca/prisme/core';
 import { SkeletonColsAlign } from '../skeleton.type';
 
 @Component({
@@ -33,6 +33,4 @@ export class SkeletonIndexTableComponent {
 
 	readonly rowsNumber = computed<unknown[]>(() => new Array(this.rows()));
 	readonly colsNumber = computed<unknown[]>(() => new Array(this.cols()));
-
-	readonly getRandomPercent = ɵinjectRandomPercent(33, 66);
 }

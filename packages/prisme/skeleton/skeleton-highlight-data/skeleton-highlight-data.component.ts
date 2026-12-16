@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { luBooleanAttribute, ɵinjectRandomPercent } from '@lucca/prisme/core';
+import { luBooleanAttribute } from '@lucca/prisme/core';
 
 @Component({
 	selector: 'lu-skeleton-highlight-data',
@@ -12,6 +12,4 @@ export class SkeletonHighlightDataComponent {
 	 * Applies dark color for skeleton
 	 */
 	readonly dark = input(false, { transform: luBooleanAttribute });
-
-	readonly getRandomPercent = ɵinjectRandomPercent(25, 75);
 }

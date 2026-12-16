@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ɵinjectRandomPercent } from '@lucca/prisme/core';
 
 @Component({
 	selector: 'lu-skeleton-user-popover',
@@ -7,6 +6,4 @@ import { ɵinjectRandomPercent } from '@lucca/prisme/core';
 	styleUrl: './skeleton-user-popover.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SkeletonUserPopoverComponent {
-	readonly getRandomPercent = ɵinjectRandomPercent(50, 100);
-}
+export class SkeletonUserPopoverComponent {}

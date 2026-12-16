@@ -5,7 +5,6 @@ import { provideRouter } from '@angular/router';
 import { POPOVER_CONFIG, PopoverConfig } from '@lucca-front/ng/popover2';
 import { ILuUser } from '@lucca-front/ng/user';
 import { LU_USER_POPOVER_CUSTOM_CONTENT, LU_USER_POPOVER_USER, LuUserPopoverComponent, LuUserPopoverCustomContentContext } from '@lucca-front/ng/user-popover';
-import { LU_RANDOM } from '@lucca/prisme/core';
 import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
 import { NEVER, of } from 'rxjs';
 
@@ -131,7 +130,6 @@ class UserPopoverPanelComponent {
 				{ provide: LU_USER_POPOVER_USER, useValue: signal(user).asReadonly() },
 				{ provide: LU_USER_POPOVER_CUSTOM_CONTENT, useValue: this.customContent },
 				{ provide: POPOVER_CONFIG, useValue: { ref: { updatePosition: () => {} } } as unknown as PopoverConfig },
-				{ provide: LU_RANDOM, useValue: () => 0.5 },
 			],
 		});
 	});
@@ -141,6 +139,8 @@ class UserPopoverPanelComponent {
 	selector: 'user-popover-stories',
 	templateUrl: './user-popover.stories.html',
 	imports: [UserPopoverPanelComponent],
+	// Freezes the CSS random() widths of the skeletons (middle of each range) for the visual comparison
+	host: { '[style.--components-skeleton-text-widthRandomKey]': "'fixed 0.5'" },
 	styles: [
 		`
 			.popover {

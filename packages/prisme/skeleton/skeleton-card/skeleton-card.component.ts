@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { luNumberAttribute, ɵinjectRandomPercent } from '@lucca/prisme/core';
+import { luNumberAttribute } from '@lucca/prisme/core';
 
 @Component({
 	selector: 'lu-skeleton-card',
@@ -14,6 +14,4 @@ export class SkeletonCardComponent {
 	readonly descriptionLines = input(1, { transform: luNumberAttribute });
 
 	readonly lines = computed(() => Array.from({ length: this.descriptionLines() }));
-
-	readonly getRandomPercent = ɵinjectRandomPercent(33, 66);
 }

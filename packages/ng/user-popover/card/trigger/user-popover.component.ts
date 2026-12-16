@@ -8,7 +8,6 @@ import { LinkComponent } from '@lucca-front/ng/link';
 import { POPOVER_CONFIG } from '@lucca-front/ng/popover2';
 import { SkeletonUserPopoverComponent } from '@lucca-front/ng/skeleton';
 import { ILuUser, LuDisplayFullname, LuDisplayInitials, luUserDisplay, ɵgetUserPicturePalette } from '@lucca-front/ng/user';
-import { ɵinjectRandomPercent } from '@lucca/prisme/core';
 import { BehaviorSubject, catchError, combineLatest, Observable, of, switchMap, tap } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 import { LU_POPUP_EMPLOYEE_TRANSLATIONS } from '../../popup-employee.translate';
@@ -49,10 +48,6 @@ export class LuUserPopoverComponent {
 	readonly intl = input(...intlInputOptions(LU_POPUP_EMPLOYEE_TRANSLATIONS));
 
 	readonly #errorImage$ = new BehaviorSubject<boolean>(false);
-
-	readonly #randomPercent = ɵinjectRandomPercent(33, 66);
-
-	skeletonWidths = [this.#randomPercent(), this.#randomPercent(), this.#randomPercent(), this.#randomPercent()];
 
 	public readonly employee$: Observable<LuUserPopover> = toObservable(this.luUser).pipe(
 		switchMap((user) =>

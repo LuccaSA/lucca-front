@@ -47,7 +47,11 @@
 			@if (showsLoadingRow()) {
 				<!-- The loading row of the listbox, out of reach of the keyboard and assistive technologies -->
 				<lu-listbox-option class="skeleton is-loading" inert="inert">
-					<span class="skeleton-item" [style.--components-skeleton-text-width]="skeletonWidth"></span>
+					<span
+						class="skeleton-item"
+						[style.--components-skeleton-text-widthMin]="'20%'"
+						[style.--components-skeleton-text-widthMax]="'80%'"
+					></span>
 				</lu-listbox-option>
 			}
 		</ng-container>

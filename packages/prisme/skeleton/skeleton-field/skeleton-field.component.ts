@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { luBooleanAttribute, luNumberAttribute, ɵinjectRandomPercent } from '@lucca/prisme/core';
+import { luBooleanAttribute, luNumberAttribute } from '@lucca/prisme/core';
 
 @Component({
 	selector: 'lu-skeleton-field,pr-skeleton-field',
@@ -29,6 +29,4 @@ export class SkeletonFieldComponent {
 	readonly rows = input(1, { transform: luNumberAttribute });
 
 	readonly lines = computed(() => Array.from({ length: this.rows() }));
-
-	readonly getRandomPercent = ɵinjectRandomPercent(33, 66);
 }

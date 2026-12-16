@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
-import { luBooleanAttribute, luNumberAttribute, ɵinjectRandomPercent } from '@lucca/prisme/core';
+import { luBooleanAttribute, luNumberAttribute } from '@lucca/prisme/core';
 import { SkeletonTextAlign, SkeletonTextStyle, SkeletonTextWidth } from './skeleton-text.type';
 
 @Component({
@@ -26,7 +26,7 @@ export class SkeletonTextComponent {
 	readonly textStyle = input<SkeletonTextStyle>('bodyM');
 
 	/**
-	 * Applies a width to every line: any CSS length (e.g. 50%), or 'random' for a random width between 33% and 66%. When not set, a single line takes the full width, and several lines look like a paragraph: random widths, the last one shorter
+	 * Applies a width to every line: any CSS length (e.g. 50%), or 'random' for a random width between 33% and 66%. When not set, a single line has a random width, and several lines look like a paragraph: the last one shorter
 	 */
 	readonly width = input<SkeletonTextWidth>();
 
@@ -40,24 +40,12 @@ export class SkeletonTextComponent {
 	 */
 	readonly dark = input(false, { transform: luBooleanAttribute });
 
-	readonly #getRandomPercent = ɵinjectRandomPercent(98, 100);
-
-	readonly widths = computed(() => {
+	readonly items = computed(() => {
 		const count = this.lines();
 		const width = this.width();
-		return Array.from({ length: count }, (_, index) => {
-			if (width === 'random') {
-				return this.#getRandomPercent(33, 66);
-			}
-			if (width) {
-				return width;
-			}
-			// A single line keeps the CSS default (100%), like .skeleton-item in HTML
-			if (count === 1) {
-				return null;
-			}
-			return index === count - 1 ? this.#getRandomPercent(33, 66) : this.#getRandomPercent();
-		});
+		const fixedWidth = width && width !== 'random' ? width : null;
+		// Without a width, several lines look like a paragraph: nearly full lines, the last one keeps the default random width
+		return Array.from({ length: count }, (_, index) => ({ width: fixedWidth, paragraphLine: !width && index < count - 1 }));
 	});
 
 	readonly textClass = computed(() => (this.textStyle() === 'bodyM' ? null : `pr-u-${this.textStyle()}`));
