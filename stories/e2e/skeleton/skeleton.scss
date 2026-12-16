@@ -1,0 +1,3 @@
+// The test runner does not load the global Storybook styles: the skeleton tests load the tokens and the skeleton CSS themselves.
+@use '@lucca-front/scss/src/commons';
+@use '@lucca-front/scss/src/components/skeleton';
