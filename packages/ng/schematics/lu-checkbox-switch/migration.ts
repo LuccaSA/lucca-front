@@ -19,7 +19,7 @@ import {
 } from '../lib';
 
 /** Selectors of the deprecated fields: an override written for them no longer applies to the new components. */
-const deprecatedSelector = /\.(checkbox|switch)(-label-helper|-label|-input)?(?![\w-])/;
+const deprecatedSelector = /\.(checkbox|switch)(-label-helper|-label|-input)?(?![\w-])/g;
 
 export type FieldStatus = 'converted' | 'to review' | 'not converted';
 
@@ -72,20 +72,30 @@ interface RawAttribute {
 	source: string;
 }
 
-export function migrateComponent(path: string, content: string, tree: Tree, entries: FieldReportEntry[]): string {
+/** `templates` holds the external templates already migrated, with the symbols each of them needs: several components can share one. */
+export function migrateComponent(path: string, content: string, tree: Tree, entries: FieldReportEntry[], templates: Map<string, Set<string>>): string {
 	const sourceFile = createSourceFile(path, content, ScriptTarget.ESNext);
 	const symbols = new Set<string>();
-	const firstEntry = entries.length;
+	const files = new Set([path]);
 
 	// External templates are rewritten in place, they are not part of the component file.
 	extractNgTemplatesIncludingHtml(sourceFile, tree, path)
 		.filter((template) => template.filePath !== path)
 		.forEach((template) => {
-			const migrated = migrateTemplate(template.content, { file: template.filePath, fileContent: template.content, offset: 0, componentContent: content, symbols, entries });
+			const file = posix.normalize(template.filePath);
+			files.add(file);
 
-			if (migrated !== template.content) {
-				tree.overwrite(template.filePath, migrated);
+			if (!templates.has(file)) {
+				const templateSymbols = new Set<string>();
+				const migrated = migrateTemplate(template.content, { file, fileContent: template.content, offset: 0, componentContent: content, symbols: templateSymbols, entries });
+				templates.set(file, templateSymbols);
+
+				if (migrated !== template.content) {
+					tree.overwrite(file, migrated);
+				}
 			}
+
+			templates.get(file)!.forEach((symbol) => symbols.add(symbol));
 		});
 
 	const inlineTemplates = extractNgTemplates(sourceFile);
@@ -102,17 +112,16 @@ export function migrateComponent(path: string, content: string, tree: Tree, entr
 		return result;
 	}
 
+	const convertedEntries = entries.filter((entry) => entry.status !== 'not converted' && files.has(`/${entry.file}`));
 	const styles = getComponentStyles(path, content, tree);
-	entries
-		.slice(firstEntry)
-		.filter((entry) => entry.status !== 'not converted')
-		.forEach((entry) => {
-			const overrides = styles.filter((style) => style.fields.includes(entry.field));
-			if (overrides.length > 0) {
-				entry.status = 'to review';
-				entry.reasons.push(`${overrides.map((style) => style.file).join(', ')} overrides .${entry.field}, which no longer applies`);
-			}
-		});
+
+	convertedEntries.forEach((entry) => {
+		const overrides = styles.filter((style) => style.fields.includes(entry.field));
+		if (overrides.length > 0) {
+			entry.status = 'to review';
+			entry.reasons.push(`${overrides.map((style) => style.file).join(', ')} overrides .${entry.field}, which no longer applies`);
+		}
+	});
 
 	const manualImport = /standalone\s*:\s*false/.test(content)
 		? `standalone: false, import ${[...symbols].join(', ')} in the NgModule`
@@ -121,13 +130,10 @@ export function migrateComponent(path: string, content: string, tree: Tree, entr
 			: null;
 
 	if (manualImport) {
-		entries
-			.slice(firstEntry)
-			.filter((entry) => entry.status !== 'not converted')
-			.forEach((entry) => {
-				entry.status = 'to review';
-				entry.reasons.push(manualImport);
-			});
+		convertedEntries.forEach((entry) => {
+			entry.status = 'to review';
+			entry.reasons.push(manualImport);
+		});
 		return result;
 	}
 
@@ -262,6 +268,8 @@ function migrateField(
 		blockers.push(controls.length === 0 ? 'no form control (ngModel, formControl or formControlName)' : 'several form controls');
 	}
 
+	const hasEventHandler = inputAttributes.some((attribute) => ['(change)', '(click)'].includes(attribute.name) && attribute.value.includes('$event'));
+
 	let ariaLabel: RawAttribute | undefined;
 	let id: RawAttribute | undefined;
 
@@ -309,6 +317,9 @@ function migrateField(
 			if (hasModel) {
 				controlInputs.push(source);
 			}
+			if (hasEventHandler) {
+				notes.push(`${name} no longer on the native input, check the event handler`);
+			}
 		} else if (['id', '[id]', '[attr.id]'].includes(name)) {
 			id = attribute;
 		} else if (testAttribute.test(name)) {
@@ -316,14 +327,20 @@ function migrateField(
 			notes.push(`${name} moved from the input to lu-${field}-input`);
 		} else if (['aria-label', '[attr.aria-label]'].includes(name)) {
 			ariaLabel = attribute;
-		} else if (!['[attr.name]', 'value', '[value]'].includes(name)) {
+		} else if (['value', '[value]'].includes(name)) {
+			// The native input of the component has no value: a handler reading it would get `on`.
+			if (hasEventHandler) {
+				blockers.push(`${name} on the input, the event handler may read it`);
+			}
+		} else if (name !== '[attr.name]') {
 			blockers.push(`${name} on the input`);
 		}
 	}
 
 	// Id: lu-form-field sets its own on the native input, the original can only go if nothing else uses it.
 	const labelAttributes = getAttributes(template, labelElement);
-	const labelFor = labelAttributes.find((attribute) => ['for', '[for]', '[attr.for]'].includes(attribute.name)) ?? getAttributes(template, wrapper).find((attribute) => ['for', '[for]'].includes(attribute.name));
+	const labelFor =
+		labelAttributes.find((attribute) => ['for', '[for]', '[attr.for]'].includes(attribute.name)) ?? getAttributes(template, wrapper).find((attribute) => ['for', '[for]'].includes(attribute.name));
 
 	if (wrapper.name !== 'label' && (labelElement.name !== 'label' || !id || !labelFor || normalize(id.value) !== normalize(labelFor.value))) {
 		blockers.push('the label is not linked to the input');
@@ -385,14 +402,7 @@ interface Label {
 	notes: string[];
 }
 
-function getLabel(
-	template: string,
-	field: FieldKind,
-	element: TmplAstElement,
-	attributes: RawAttribute[],
-	ariaLabel: RawAttribute | undefined,
-	names: Set<string>,
-): Label | { blocker: string } {
+function getLabel(template: string, field: FieldKind, element: TmplAstElement, attributes: RawAttribute[], ariaLabel: RawAttribute | undefined, names: Set<string>): Label | { blocker: string } {
 	const compiler = currentSchematicContext.angularCompiler;
 	const children = element.children.filter((child: TemplateNode) => !(child instanceof compiler.TmplAstText && !child.value.trim()));
 	const extraClasses = getClasses(element).filter((cls) => cls !== `${field}-label`);
@@ -467,23 +477,23 @@ function getLabel(
 	};
 }
 
-/** `.checkbox` or `.switch` element the input is a direct child of. */
 /** Style sheets of the component that override the deprecated fields. */
 function getComponentStyles(path: string, content: string, tree: Tree): Array<{ file: string; fields: string[] }> {
 	return [...content.matchAll(/['"`]([^'"`\n]+\.(?:scss|sass))['"`]/g)]
 		.map(([, url]) => posix.join(posix.dirname(path), url))
 		.filter((file) => tree.exists(file))
-		.map((file) => ({ file: posix.basename(file), fields: findStyleOverrides(tree.readText(file)).map((override) => override.field) }))
+		.map((file) => ({ file: posix.basename(file), fields: findStyleOverrides(tree.readText(file)).flatMap((override) => override.fields) }))
 		.filter((style) => style.fields.length > 0);
 }
 
-export function findStyleOverrides(styles: string): Array<{ line: number; field: string; source: string }> {
+export function findStyleOverrides(styles: string): Array<{ line: number; fields: string[]; source: string }> {
 	return styles.split('\n').flatMap((source, index) => {
-		const match = deprecatedSelector.exec(source);
-		return match && !/^\s*(\/\/|@use|@forward|@import)/.test(source) ? [{ line: index + 1, field: match[1], source: source.trim() }] : [];
+		const fields = [...source.matchAll(deprecatedSelector)].map(([, field]) => field);
+		return fields.length > 0 && !/^\s*(\/\/|@use|@forward|@import)/.test(source) ? [{ line: index + 1, fields, source: source.trim() }] : [];
 	});
 }
 
+/** `.checkbox` or `.switch` element the input is a direct child of. */
 function findWrapper(input: TmplAstElement, field: FieldKind, parents: Map<TemplateNode, TemplateNode | undefined>): TmplAstElement | null {
 	const parent = parents.get(input);
 	return parent && isInterestingNode(parent) && getClasses(parent).includes(field) ? parent : null;
@@ -506,7 +516,12 @@ function getAncestors(element: TmplAstElement, parents: Map<TemplateNode, Templa
 }
 
 function getClasses(element: TmplAstElement): string[] {
-	return element.attributes.find((attribute) => attribute.name === 'class')?.value.split(/\s+/).filter(Boolean) ?? [];
+	return (
+		element.attributes
+			.find((attribute) => attribute.name === 'class')
+			?.value.split(/\s+/)
+			.filter(Boolean) ?? []
+	);
 }
 
 function getSource(template: string, node: TmplAstElement): string {

@@ -13,6 +13,7 @@ export default (options?: SchematicContextOpts): Rule => {
 		await currentSchematicContext.init(context, options);
 
 		const entries: FieldReportEntry[] = [];
+		const templates = new Map<string, Set<string>>();
 
 		// Templates are reached through their component: the new components go into its `imports`.
 		tree.visit((path, entry) => {
@@ -21,7 +22,7 @@ export default (options?: SchematicContextOpts): Rule => {
 			}
 
 			if (path.endsWith('.ts') && !path.endsWith('.d.ts')) {
-				migrateFile(path, entry, tree, (content) => migrateComponent(path, content, tree, entries));
+				migrateFile(path, entry, tree, (content) => migrateComponent(path, content, tree, entries, templates));
 			}
 		});
 

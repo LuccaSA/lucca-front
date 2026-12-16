@@ -49,6 +49,7 @@ Une ligne peut porter plusieurs raisons, séparées par `;`. Ne convertir le cha
 | `mod-inline` | Pas d’équivalent : mettre les champs dans un conteneur flex avec `pr-u-gap300`, et vérifier le rendu. |
 | `palette-… has no effect on lu-switch-input` | La couleur serait perdue. Demander au dev : palette par défaut, ou laisser en l’état. |
 | `(focus)`, `(blur)` | Ces événements ne remontent pas depuis l’input natif. `(focusin)` et `(focusout)` remontent. |
+| `value on the input, the event handler may read it` | L’input natif du nouveau composant n’a pas de `value`. Passer la valeur directement à la fonction (`(change)="pick(item.id)"`) au lieu de la lire sur `$event.target`, puis convertir. |
 | `#ref`, directives du projet, `a` dans le libellé, `inside another form field` | Laisser en l’état, sauf solution évidente validée par le dev. |
 
 ### Champ sans contrôle
@@ -76,6 +77,7 @@ Ajouter `FormsModule` aux `imports` du composant. Un champ qui a **à la fois** 
 - **`label moved to an ng-template`** : comparer la mise en page du libellé avant / après.
 - **`tooltip moved`** : vérifier son déclenchement au survol et au clavier.
 - **`inside a .form-fieldset`** : le champ gagne 4 px de marge verticale.
+- **`name no longer on the native input`** : vérifier que la fonction ne lit pas `$event.target.name`.
 - **`… overrides .checkbox`** (ou `.switch`) : le style du composant ne s’applique plus. Reporter la mise en page sur `lu-form-field`, de préférence avec un utilitaire `pr-u-*`, et comparer le rendu.
 - **`standalone: false`**, **`several components`** : ajouter les imports indiqués à la main, sans quoi le build échoue.
 

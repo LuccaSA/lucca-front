@@ -1,0 +1,16 @@
+<label class="switch">
+	<input class="switch-input" type="checkbox" [(ngModel)]="a" />
+	<span class="switch-label">Shared template</span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="b" value="42" (change)="pick($event)" />
+	<span class="checkbox-label">Value read by the handler</span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="c" value="42" (change)="refresh()" />
+	<span class="checkbox-label">Value never read</span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" formControlName="d" name="d" (change)="pick($event)" />
+	<span class="checkbox-label">Name that the handler may read</span>
+</label>

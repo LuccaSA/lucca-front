@@ -5,7 +5,7 @@ Line numbers refer to the files before the migration: they shift where fields we
 
 | File:line | Field | Status | Reason |
 |---|---|---|---|
-| converted.component.html:2 | checkbox | converted |  |
+| converted.component.html:2 | checkbox | to review | name no longer on the native input, check the event handler |
 | converted.component.html:6 | switch | converted |  |
 | converted.component.html:14 | checkbox | converted |  |
 | converted.component.html:20 | switch | converted |  |
@@ -30,6 +30,12 @@ Line numbers refer to the files before the migration: they shift where fields we
 | review.component.html:9 | checkbox | to review | label moved to an ng-template, check its layout |
 | review.component.html:13 | checkbox | to review | tooltip moved to lu-form-field; label moved to an ng-template, check its layout |
 | review.component.html:18 | switch | to review | inside a .form-fieldset, which adds a 4px margin around the new field |
+| shared.component.html:1 | switch | converted |  |
+| shared.component.html:5 | checkbox | not converted | value on the input, the event handler may read it |
+| shared.component.html:9 | checkbox | converted |  |
+| shared.component.html:13 | checkbox | to review | name no longer on the native input, check the event handler |
+| styled-group.component.html:1 | checkbox | to review | styled-group.component.scss overrides .checkbox, which no longer applies |
+| styled-group.component.html:5 | switch | to review | styled-group.component.scss overrides .switch, which no longer applies |
 | styled.component.html:1 | checkbox | to review | styled.component.scss overrides .checkbox, which no longer applies |
 | styled.component.html:5 | switch | converted |  |
 
@@ -38,4 +44,7 @@ Line numbers refer to the files before the migration: they shift where fields we
 These selectors do not match the new components.
 
 - overrides.scss:3 `.page .checkbox-label {`
+- styled-group.component.scss:1 `.checkbox,`
+- styled-group.component.scss:2 `.switch {`
+- styled-group.component.scss:6 `.page .checkbox-label, .page .switch-label {`
 - styled.component.scss:1 `.checkbox {`
