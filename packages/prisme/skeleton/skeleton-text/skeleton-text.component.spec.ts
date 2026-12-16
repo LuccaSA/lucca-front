@@ -1,3 +1,4 @@
+import { LU_RANDOM } from '@lucca/prisme/core';
 import { render } from '@testing-library/angular';
 import { SkeletonTextComponent } from './skeleton-text.component';
 
@@ -31,6 +32,23 @@ describe('SkeletonTextComponent', () => {
 		expect(host.className).toBe('skeleton is-loading mod-dark');
 		expect(host.hasAttribute('inert')).toBe(true);
 		expect(host.querySelectorAll('.skeleton')).toHaveLength(0);
+	});
+
+	it('should leave the widths to the CSS draw when the app does not provide LU_RANDOM', async () => {
+		const { container } = await render(`<lu-skeleton-text />`, { imports: [SkeletonTextComponent] });
+
+		const host = container.querySelector<HTMLElement>('lu-skeleton-text')!;
+		expect(host.style.getPropertyValue('--components-skeleton-text-widthRandomKey')).toBe('');
+	});
+
+	it('should freeze the widths with the value of LU_RANDOM when the app provides one', async () => {
+		const { container } = await render(`<lu-skeleton-text />`, {
+			imports: [SkeletonTextComponent],
+			providers: [{ provide: LU_RANDOM, useValue: () => 0.25 }],
+		});
+
+		const host = container.querySelector<HTMLElement>('lu-skeleton-text')!;
+		expect(host.style.getPropertyValue('--components-skeleton-text-widthRandomKey')).toBe('fixed 0.25');
 	});
 
 	it('should apply the given width to every line', async () => {

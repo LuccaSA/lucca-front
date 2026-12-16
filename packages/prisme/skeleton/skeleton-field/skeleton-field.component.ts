@@ -1,13 +1,19 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { luBooleanAttribute, luNumberAttribute } from '@lucca/prisme/core';
+import { luBooleanAttribute, luNumberAttribute, ɵinjectSkeletonWidthRandomKey } from '@lucca/prisme/core';
 
 @Component({
 	selector: 'lu-skeleton-field,pr-skeleton-field',
 	templateUrl: './skeleton-field.component.html',
 	styleUrl: './skeleton-field.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: {
+		'[style.--components-skeleton-text-widthRandomKey]': 'skeletonWidthRandomKey',
+	},
 })
 export class SkeletonFieldComponent {
+	// Freezes the skeleton widths when the app provides LU_RANDOM
+	protected readonly skeletonWidthRandomKey = ɵinjectSkeletonWidthRandomKey();
+
 	/**
 	 * Applies dark color for skeleton
 	 */

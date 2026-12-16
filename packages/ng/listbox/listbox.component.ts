@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, forwardRef, input, ViewEncapsulation } from '@angular/core';
+import { ɵinjectSkeletonWidthRandomKey } from '@lucca/prisme/core';
 
 import { luBooleanAttribute } from '@lucca-front/ng/core';
 import { ListboxState } from './listbox.type';
@@ -19,11 +20,15 @@ let nextId = 0;
 		'[class.mod-multiple]': 'multiple()',
 		'[attr.aria-busy]': 'state() === "loading"',
 		'[attr.aria-describedby]': 'state() === "empty" ? listboxId : null',
+		'[style.--components-skeleton-text-widthRandomKey]': 'skeletonWidthRandomKey',
 	},
 	imports: [OptionComponent],
 	providers: [{ provide: LISTBOX_INSTANCE, useExisting: forwardRef(() => ListboxComponent) }],
 })
 export class ListboxComponent {
+	// Freezes the skeleton widths when the app provides LU_RANDOM
+	protected readonly skeletonWidthRandomKey = ɵinjectSkeletonWidthRandomKey();
+
 	/**
 	 * Applies multiple mod to the listbox
 	 */

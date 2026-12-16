@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { luBooleanAttribute, luNumberAttribute } from '@lucca/prisme/core';
+import { luBooleanAttribute, luNumberAttribute, ɵinjectSkeletonWidthRandomKey } from '@lucca/prisme/core';
 import { SkeletonColsAlign } from '../skeleton.type';
 
 @Component({
@@ -9,8 +9,14 @@ import { SkeletonColsAlign } from '../skeleton.type';
 	styleUrl: './skeleton-data-table.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [NgTemplateOutlet],
+	host: {
+		'[style.--components-skeleton-text-widthRandomKey]': 'skeletonWidthRandomKey',
+	},
 })
 export class SkeletonDataTableComponent {
+	// Freezes the skeleton widths when the app provides LU_RANDOM
+	protected readonly skeletonWidthRandomKey = ɵinjectSkeletonWidthRandomKey();
+
 	/**
 	 * Skeleton only show in data table body
 	 */

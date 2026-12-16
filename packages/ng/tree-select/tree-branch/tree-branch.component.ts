@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal, TemplateRef, Type, viewChild, viewChildren, ViewEncapsulation } from '@angular/core';
+import { ɵinjectSkeletonWidthRandomKey } from '@lucca/prisme/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { luBooleanAttribute } from '@lucca-front/ng/core';
 import {
@@ -24,9 +25,13 @@ import { OptionComponent as ListboxOptionComponent, Treeitem } from '@lucca-fron
 		// WebKit only exposes a tree whose descendants, down to each treeitem, are treeitems, groups
 		// or presentational: one host without a role and VoiceOver reads every row as a mere group.
 		role: 'presentation',
+		'[style.--components-skeleton-text-widthRandomKey]': 'skeletonWidthRandomKey',
 	},
 })
 export class TreeBranchComponent<T> {
+	// Freezes the skeleton widths when the app provides LU_RANDOM
+	protected readonly skeletonWidthRandomKey = ɵinjectSkeletonWidthRandomKey();
+
 	readonly selectInputComponent = inject(ALuSelectInputComponent);
 
 	readonly rootOptionRef = viewChild<ɵCoreSelectPanelElement<T>>('rootOption');

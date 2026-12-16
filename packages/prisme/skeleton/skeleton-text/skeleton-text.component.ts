@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
-import { luBooleanAttribute, luNumberAttribute } from '@lucca/prisme/core';
+import { luBooleanAttribute, luNumberAttribute, ɵinjectSkeletonWidthRandomKey } from '@lucca/prisme/core';
 import { SkeletonTextAlign, SkeletonTextStyle, SkeletonTextWidth } from './skeleton-text.type';
 
 @Component({
@@ -12,9 +12,13 @@ import { SkeletonTextAlign, SkeletonTextStyle, SkeletonTextWidth } from './skele
 		class: 'skeleton is-loading',
 		'[class.mod-dark]': 'dark()',
 		inert: '',
+		'[style.--components-skeleton-text-widthRandomKey]': 'skeletonWidthRandomKey',
 	},
 })
 export class SkeletonTextComponent {
+	// Freezes the skeleton widths when the app provides LU_RANDOM
+	protected readonly skeletonWidthRandomKey = ɵinjectSkeletonWidthRandomKey();
+
 	/**
 	 * Defines the number of lines
 	 */
