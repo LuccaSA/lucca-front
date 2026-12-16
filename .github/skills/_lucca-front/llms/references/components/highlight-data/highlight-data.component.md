@@ -4,6 +4,7 @@
 
 - Angular
   - Basic
+  - Nested
 - HTML/CSS
   - Action illustration
   - Action
@@ -32,6 +33,22 @@ import { LinkComponent } from '@lucca-front/ng/link';
 
 ```html
 <lu-highlight-data heading="Title" value="Content" bubble="1" illustration="piggy-bank" />
+```
+
+### Nested
+
+```js
+import { HighlightDataComponent } from '@lucca-front/ng/highlight-data';
+```
+
+```html
+<lu-highlight-data [value]="figures" bubble="1" theme="light" />
+<ng-template #figures>
+	<div class="pr-u-displayFlex pr-u-gap100 pr-u-alignItemsCenter">
+		<lu-highlight-data class="pr-u-flexGrow1" heading="Before" value="150 €" size="XS" nested />
+		<lu-highlight-data class="pr-u-flexGrow1" heading="After" value="350 €" size="XS" nested />
+	</div>
+</ng-template>
 ```
 
 ## HTML/CSS

@@ -36,7 +36,7 @@ import { HighlightDataComponent } from '@lucca-front/ng/highlight-data';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `heading` | `heading` | `PortalContent` | — | ✅ | — | Titre du composant. [PortalContent] |
+| `heading` | `heading` | `PortalContent` | — | — | — | Titre du composant. [PortalContent] |
 | `value` | `value` | `PortalContent` | — | ✅ | — | Valeur affichée. [PortalContent] |
 | `subText` | `subText` | `PortalContent` | — | — | — | Texte secondaire. [PortalContent] |
 | `bubble` | `bubble` | `HighlightDataBubble \| number` | `undefined` | — | `luOptionalNumberAttribute` | Ajoute une "bulle" de décoration (derrière l’illustration s’il y en a une). |

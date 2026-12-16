@@ -276,6 +276,47 @@
 			</td>
 		</tr>
 		<tr>
+			<td>Nested blocks in a block without heading</td>
+			<td>
+				<div class="highlightData mod-light">
+					<div class="highlightData-content">
+						<div class="highlightData-content-value">
+							<div class="pr-u-displayFlex pr-u-gap100">
+								<div class="highlightData mod-nested mod-XS pr-u-flexGrow1">
+									<dl class="highlightData-content">
+										<dt class="highlightData-content-title">Before</dt>
+										<dd class="highlightData-content-value">150 €</dd>
+									</dl>
+								</div>
+								<div class="highlightData mod-nested mod-XS pr-u-flexGrow1">
+									<dl class="highlightData-content">
+										<dt class="highlightData-content-title">After</dt>
+										<dd class="highlightData-content-value">350 €</dd>
+									</dl>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="highlightData-illustrations">
+						<div
+							class="highlightData-illustrations-back"
+							aria-hidden="true"
+							[innerHtml]="cdnUrl + '/transverse/prisme/visuals/highlight-data/bubbles/1.svg' | luSafeExternalSvg"
+						></div>
+					</div>
+				</div>
+			</td>
+			<td>
+				<lu-highlight-data [value]="nestedBlocks" bubble="1" theme="light" />
+				<ng-template #nestedBlocks>
+					<div class="pr-u-displayFlex pr-u-gap100">
+						<lu-highlight-data class="pr-u-flexGrow1" heading="Before" value="150 €" size="XS" nested />
+						<lu-highlight-data class="pr-u-flexGrow1" heading="After" value="350 €" size="XS" nested />
+					</div>
+				</ng-template>
+			</td>
+		</tr>
+		<tr>
 			<td>Value first</td>
 			<td>
 				<div class="highlightData mod-valueFirst">
