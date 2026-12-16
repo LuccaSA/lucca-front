@@ -11,6 +11,7 @@
 | Codemod | Commande | Effet |
 |---------|----------|-------|
 | lu-label | `ng generate @lucca-front/ng:lu-label` | Replace the deprecated .label with lu-numeric-badge, lu-status-badge or lu-tag, and write a migration report |
+| lu-resource-card | `ng generate @lucca-front/ng:lu-resource-card` | Replace the deprecated lu-resource-card with lu-card where Card has an equivalent, and write a migration report |
 | menu | `ng generate @lucca-front/ng:menu` | Migrate the deprecated .menu classes to .horizontalNavigation. |
 | no-value | `ng generate @lucca-front/ng:no-value` | Replace the dashes of empty Lucca Front table cells with the lu-no-value component |
 | reorder | `ng generate @lucca-front/ng:reorder` | Make cdkDropList lists accessible with luReorder: keyboard and menu moves, announcements |
@@ -34,6 +35,7 @@
 | lu-icon | `ng generate @lucca-front/ng:lu-icon` | Migrate HTML icons to the new lu-icon component | 20.1 |
 | lu-label | `ng generate @lucca-front/ng:lu-label` | Replace the deprecated .label with lu-numeric-badge, lu-status-badge or lu-tag, and write a migration report | — |
 | lu-loading | `ng generate @lucca-front/ng:lu-loading` | Migrate HTML loading to the new lu-loading component | 21.1 |
+| lu-resource-card | `ng generate @lucca-front/ng:lu-resource-card` | Replace the deprecated lu-resource-card with lu-card where Card has an equivalent, and write a migration report | — |
 | lu-select | `ng generate @lucca-front/ng:lu-select` | Migrate lu-select into lu-simple-select and lu-multiple-select where possible. | 19.2 |
 | lu-text-input | `ng generate @lucca-front/ng:lu-text-input` | Migrate deprecated textfield into lu-text-input where possible. | 21.0 |
 | menu | `ng generate @lucca-front/ng:menu` | Migrate the deprecated .menu classes to .horizontalNavigation. | — |

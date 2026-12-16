@@ -1,0 +1,9 @@
+@use '@lucca-front/scss/src/commons/utils/media';
+
+.goalCard {
+	--components-resourceCard-layout-content-paddingBlockStart: 0;
+
+	.resourceCard-layout-content {
+		color: var(--palettes-neutral-600);
+	}
+}
