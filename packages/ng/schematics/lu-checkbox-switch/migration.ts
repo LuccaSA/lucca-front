@@ -59,7 +59,7 @@ interface TemplateContext {
 	fileContent: string;
 	/** Offset of the template inside that file. */
 	offset: number;
-	/** Content of the component file, where an id may be used. */
+	/** Content of the component file without the template, where an id may be used. */
 	componentContent: string;
 	symbols: Set<string>;
 	entries: FieldReportEntry[];
@@ -104,7 +104,14 @@ export function migrateComponent(path: string, content: string, tree: Tree, entr
 		inlineTemplates.map((template) => ({
 			position: template.offsetStart,
 			oldContent: template.content,
-			newContent: migrateTemplate(template.content, { file: path, fileContent: content, offset: template.offsetStart, componentContent: '', symbols, entries }),
+			newContent: migrateTemplate(template.content, {
+				file: path,
+				fileContent: content,
+				offset: template.offsetStart,
+				componentContent: content.slice(0, template.offsetStart) + content.slice(template.offsetEnd),
+				symbols,
+				entries,
+			}),
 		})),
 	);
 
@@ -203,6 +210,11 @@ function migrateField(
 	const notes: string[] = [];
 	const fieldInputs: string[] = [];
 	const controlInputs: string[] = [];
+
+	// The new markup spans several lines, which a quoted string cannot hold.
+	if (/["']/.test(context.fileContent.charAt(context.offset - 1))) {
+		blockers.push('inline template between quotes, use backticks');
+	}
 
 	const labelElement = getLabelElement(wrapper, input, field);
 
@@ -364,6 +376,18 @@ function migrateField(
 		return { blockers };
 	}
 
+	// An ng-template has its own scope: what the label declares is no longer visible outside of it.
+	if (label.template) {
+		const outsideLabel = template.slice(0, labelElement.sourceSpan.start.offset) + template.slice(labelElement.sourceSpan.end.offset);
+		const declared = getDeclaredNames(getSource(template, labelElement)).find(
+			(name) => new RegExp(`(?<![\\w$])${name.replace(/\$/g, '\\$&')}(?![\\w$])`).test(outsideLabel) || isUsed(name, context.componentContent),
+		);
+
+		if (declared) {
+			blockers.push(`${declared} is declared in the label and used elsewhere`);
+		}
+	}
+
 	if (blockers.length > 0) {
 		return { blockers };
 	}
@@ -414,7 +438,9 @@ function getLabel(template: string, field: FieldKind, element: TmplAstElement, a
 		if (!ariaLabel) {
 			return { blocker: 'no label, lu-form-field requires one (with hiddenLabel)' };
 		}
-		return { inputs: [ariaLabel.name === 'aria-label' ? `label="${ariaLabel.value}"` : `[label]="${ariaLabel.value}"`, 'hiddenLabel'], notes: [] };
+		// The value keeps its own quotes.
+		const value = ariaLabel.source.slice(ariaLabel.name.length);
+		return { inputs: [`${ariaLabel.name === 'aria-label' ? 'label' : '[label]'}${value}`, 'hiddenLabel'], notes: [] };
 	}
 
 	if (ariaLabel) {
@@ -428,7 +454,7 @@ function getLabel(template: string, field: FieldKind, element: TmplAstElement, a
 
 	const isText = (nodes: TemplateNode[]) => nodes.every((child) => child instanceof compiler.TmplAstText || child instanceof compiler.TmplAstBoundText);
 	// An attribute interpolation keeps the string conversion the text content had.
-	const asText = (text: string) => (text.includes('"') || text.includes('<!--') ? null : `label="${text.trim().replace(/\s+/g, ' ')}"`);
+	const asText = (text: string) => (text.includes('"') || text.includes('<!--') ? null : `label="${collapseWhitespace(text.trim())}"`);
 
 	if (!hasExtra && isText(children)) {
 		const label = asText(source);
@@ -513,6 +539,25 @@ function getAncestors(element: TmplAstElement, parents: Map<TemplateNode, Templa
 		}
 	}
 	return ancestors;
+}
+
+/** Template references and `@let` variables. */
+function getDeclaredNames(source: string): string[] {
+	const names = [...source.matchAll(/@let\s+([\w$]+)/g)].map(([, name]) => name);
+	new HtmlAst(source).visitNodes((node) => {
+		if (isInterestingNode(node)) {
+			names.push(...node.references.map((reference) => reference.name));
+		}
+	});
+	return names;
+}
+
+/** Interpolations only lose their line breaks: a string they hold may contain several spaces, and a template literal line breaks. */
+function collapseWhitespace(text: string): string {
+	return text
+		.split(/(\{\{[\s\S]*?\}\})/)
+		.map((part, index) => (index % 2 === 0 ? part.replace(/\s+/g, ' ') : part.includes('`') ? part : part.replace(/\s*\n\s*/g, ' ')))
+		.join('');
 }
 
 function getClasses(element: TmplAstElement): string[] {

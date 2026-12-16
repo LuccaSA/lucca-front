@@ -11,7 +11,16 @@ Line numbers refer to the files before the migration: they shift where fields we
 | converted.component.html:20 | switch | converted |  |
 | converted.component.html:25 | checkbox | converted |  |
 | converted.component.html:29 | switch | converted |  |
+| inline-id.component.ts:8 | checkbox | not converted | id from-code is used elsewhere |
+| inline-id.component.ts:12 | checkbox | to review | id unused removed, check the tests using it |
 | inline.component.ts:9 | switch | converted |  |
+| label.component.html:1 | checkbox | converted |  |
+| label.component.html:5 | checkbox | converted |  |
+| label.component.html:9 | checkbox | not converted | caption is declared in the label and used elsewhere |
+| label.component.html:13 | checkbox | not converted | inner is declared in the label and used elsewhere |
+| label.component.html:17 | checkbox | not converted | shared is declared in the label and used elsewhere |
+| label.component.html:22 | checkbox | to review | label moved to an ng-template, check its layout |
+| label.component.html:26 | checkbox | converted |  |
 | module.component.ts:6 | checkbox | to review | standalone: false, import FormFieldComponent, CheckboxInputComponent in the NgModule |
 | not-converted.component.html:1 | checkbox | not converted | no form control (ngModel, formControl or formControlName); [checked] on the input |
 | not-converted.component.html:5 | switch | not converted | no label, lu-form-field requires one (with hiddenLabel) |
@@ -25,6 +34,7 @@ Line numbers refer to the files before the migration: they shift where fields we
 | not-converted.component.html:38 | switch | not converted | .switch-label-helper, use inlineMessage |
 | not-converted.component.html:43 | checkbox | not converted | inside another form field |
 | not-converted.component.html:48 | checkbox | not converted | no .checkbox wrapper directly around the input |
+| quoted.component.ts:7 | checkbox | not converted | inline template between quotes, use backticks |
 | review.component.html:1 | checkbox | to review | id rule removed, check the tests using it |
 | review.component.html:5 | switch | to review | data-test-id moved from the input to lu-switch-input; id 'field-' + id removed, check the tests using it |
 | review.component.html:9 | checkbox | to review | label moved to an ng-template, check its layout |

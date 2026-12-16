@@ -50,7 +50,9 @@ Une ligne peut porter plusieurs raisons, séparées par `;`. Ne convertir le cha
 | `palette-… has no effect on lu-switch-input` | La couleur serait perdue. Demander au dev : palette par défaut, ou laisser en l’état. |
 | `(focus)`, `(blur)` | Ces événements ne remontent pas depuis l’input natif. `(focusin)` et `(focusout)` remontent. |
 | `value on the input, the event handler may read it` | L’input natif du nouveau composant n’a pas de `value`. Passer la valeur directement à la fonction (`(change)="pick(item.id)"`) au lieu de la lire sur `$event.target`, puis convertir. |
-| `#ref`, directives du projet, `a` dans le libellé, `inside another form field` | Laisser en l’état, sauf solution évidente validée par le dev. |
+| `inline template between quotes` | Passer le `template` du composant entre backticks, puis relancer le schematic. |
+| `… is declared in the label and used elsewhere` | Une `#ref` ou un `@let` du libellé sert ailleurs dans le template ou la classe. Sortir la déclaration du libellé si c’est possible, sinon laisser en l’état. |
+| `#ref` sur l’input, directives du projet, `a` dans le libellé, `inside another form field` | Laisser en l’état, sauf solution évidente validée par le dev. |
 
 ### Champ sans contrôle
 
