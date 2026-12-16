@@ -9,7 +9,7 @@ Ce skill guide la migration d'un projet **consommateur** de `@lucca-front/ng` de
 
 **Ce skill s'exécute dans le dépôt du projet consommateur**, pas dans `lucca-front` (voir « Installation » plus bas).
 
-La 22.2 ne casse rien : toutes les étapes sont **facultatives**. Elles lancent les migrations de dette proposées par la version, à partir de leurs schematics ou, pour le textfield, du skill `textfield` installé avec celui-ci.
+La 22.2 ne contient pas de breaking change connu : toutes les étapes sont **facultatives**. Elles lancent les migrations de dette proposées par la version, à partir de leurs schematics ou, pour le textfield, du skill `textfield` installé avec celui-ci. La montée de version doit quand même être vérifiée : la section « Validation » est toujours jouée, même si aucune étape n'est appliquée.
 
 Utiliser `TodoWrite` pour suivre les étapes : chaque étape devient une tâche, marquée `completed` une fois appliquée, refusée ou sautée.
 
@@ -208,9 +208,10 @@ L'ancien textfield (`.textfield`, `.textfield-label`, `.textfield-messages`…) 
 
 ## Validation
 
-1. Lancer le build (`ng build` ou `tsc --noEmit`), puis les scripts de vérification du `package.json` (lint, tests unitaires, e2e/Storybook).
-2. Distinguer les erreurs causées par cette migration (à corriger) des erreurs préexistantes (à signaler, sans les corriger).
-3. Lister les écrans à contrôler visuellement pour chaque étape dont le rendu est modifié.
+1. Toujours jouer cette section, y compris quand toutes les étapes ont été refusées ou sautées : elle vérifie la montée en 22.2 elle-même, pas seulement les migrations.
+2. Lancer le build (`ng build` ou `tsc --noEmit`), puis les scripts de vérification du `package.json` (lint, tests unitaires, e2e/Storybook).
+3. Distinguer les erreurs causées par cette migration (à corriger) des erreurs préexistantes (à signaler, sans les corriger).
+4. Lister les écrans à contrôler visuellement pour chaque étape dont le rendu est modifié.
 
 ---
 
