@@ -106,7 +106,7 @@ describe('CoreSelectApiV3Directive', () => {
 
 		// Act (Page 1)
 		let page0Items: readonly ILuApiItem[] = [];
-		capturedDataSource!.getOptions({ clue: '', page: 0 }).subscribe((items) => (page0Items = items));
+		capturedDataSource!.getOptions({ clue: '', page: 0 }).subscribe((items) => (page0Items = items as readonly ILuApiItem[]));
 		tick();
 		httpTestingController.expectOne('/api/v3/axisSections?fields=id,name&orderBy=name,asc&paging=0,20').flush({
 			data: { items: itemsMocks.slice(0, LU_SELECT_MAGIC_PAGE_SIZE) },
@@ -115,7 +115,7 @@ describe('CoreSelectApiV3Directive', () => {
 
 		// Act (Page 2)
 		let page1Items: readonly ILuApiItem[] = [];
-		capturedDataSource!.getOptions({ clue: '', page: 1 }).subscribe((items) => (page1Items = items));
+		capturedDataSource!.getOptions({ clue: '', page: 1 }).subscribe((items) => (page1Items = items as readonly ILuApiItem[]));
 
 		// Assert
 		httpTestingController.expectOne('/api/v3/axisSections?fields=id,name&orderBy=name,asc&paging=20,20').flush({
@@ -150,7 +150,7 @@ describe('CoreSelectApiV3Directive', () => {
 
 		// Assert — new query with clue, page 0
 		let bobItems: readonly ILuApiItem[] = [];
-		capturedDataSource!.getOptions({ clue: 'bob', page: 0 }).subscribe((items) => (bobItems = items));
+		capturedDataSource!.getOptions({ clue: 'bob', page: 0 }).subscribe((items) => (bobItems = items as readonly ILuApiItem[]));
 		tick();
 		httpTestingController.expectOne('/api/v3/axisSections?fields=id,name&orderBy=name,asc&name=like,bob&paging=0,20').flush({
 			data: { items: itemsMocks.slice(0, 5) },
