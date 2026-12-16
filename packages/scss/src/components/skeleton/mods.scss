@@ -65,3 +65,7 @@
 			);
 	}
 }
+
+@mixin block {
+	--components-skeleton-text-width: 100%;
+}

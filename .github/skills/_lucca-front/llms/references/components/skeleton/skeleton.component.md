@@ -5,11 +5,14 @@
 - Angular
 - HTML/CSS
   - Align
+  - Block
   - Circle
   - Dark
+  - Frozen widths
   - Square
   - Texts
   - Titles
+  - Width range
   - Width
 
 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-loaders-skeleton--docs)
@@ -37,6 +40,19 @@ Le statut `.is-loading` active l'état de chargement des éléments enfants.
 	<span class="skeleton-item" style="--components-skeleton-text-width: 50%"></span>
 	<span class="skeleton-item mod-alignCenter" style="--components-skeleton-text-width: 50%"></span>
 	<span class="skeleton-item mod-alignRight" style="--components-skeleton-text-width: 50%"></span>
+</div>
+```
+
+### Block
+
+```css
+@forward '@lucca-front/scss/src/components/skeleton';
+```
+
+```html
+<div class="skeleton is-loading">
+	<span class="skeleton-item"></span>
+	<span class="skeleton-item mod-block"></span>
 </div>
 ```
 
@@ -75,6 +91,20 @@ L'option sombre permet d'optimiser l'affichage du skeleton sur un fond gris.
 <div class="skeleton mod-dark is-loading">
 	<h1 class="skeleton-item"></h1>
 	<span class="skeleton-item"></span>
+</div>
+```
+
+### Frozen widths
+
+```css
+@forward '@lucca-front/scss/src/components/skeleton';
+```
+
+```html
+<div class="skeleton is-loading" [style.--components-skeleton-text-widthRandomKey]="'fixed 0.5'">
+	<span class="skeleton-item"></span>
+	<span class="skeleton-item pr-u-bodyS"></span>
+	<span class="skeleton-item pr-u-bodyXS"></span>
 </div>
 ```
 
@@ -127,6 +157,23 @@ Les skeletons fonctionnent également avec les utilitaires dédiés à la taille
 	<h2 class="skeleton-item"></h2>
 	<h3 class="skeleton-item"></h3>
 	<h4 class="skeleton-item"></h4>
+</div>
+```
+
+### Width range
+
+```css
+@forward '@lucca-front/scss/src/components/skeleton';
+```
+
+```html
+<div class="skeleton is-loading">
+	<span class="skeleton-item"></span>
+	<span
+		class="skeleton-item"
+		[style.--components-skeleton-text-widthMin]="'60%'"
+		[style.--components-skeleton-text-widthMax]="'100%'"
+	></span>
 </div>
 ```
 

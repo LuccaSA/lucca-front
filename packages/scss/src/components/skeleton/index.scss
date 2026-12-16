@@ -56,6 +56,11 @@
 				&.mod-alignCenter {
 					@include alignCenter;
 				}
+
+				// Lines whose text sets the size of their component: no random width
+				&.mod-block {
+					@include block;
+				}
 			}
 		}
 	}

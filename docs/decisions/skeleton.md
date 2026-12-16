@@ -9,7 +9,7 @@ Status: accepted
 **Decision** — The width is drawn in CSS, between two bounds, for HTML and Angular alike.
 
 - A default range applies to every skeleton; a component only sets its own bounds when it needs another range. A fixed width still wins over the range.
-- No draw where the length of a text sets the size of its component (button label, header action, impersonated name): these lines keep a full width.
+- No draw where the length of a text sets the size of its component (button label, header action, impersonated name): a modifier keeps these lines at full width.
 - Each line draws its own value, the same one wherever it is used on that line, so centered lines stay centered.
 - A CSS variable set on any ancestor freezes the widths, for visual tests and stories.
 - A browser without `random()` shows the middle of the range.
