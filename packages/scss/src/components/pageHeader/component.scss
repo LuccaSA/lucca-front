@@ -21,9 +21,49 @@
 		.pageHeader-content-title {
 			display: flex;
 			column-gap: var(--pr-t-spacings-150);
-			align-items: center;
+			align-items: flex-start;
+			align-content: center;
 			flex-wrap: wrap;
 			min-block-size: var(--pr-t-spacings-500);
+		}
+
+		.pageHeader-content-title-label {
+			align-content: center;
+			align-self: center;
+			flex-basis: 0;
+			flex-grow: 1;
+			hyphens: auto;
+			max-inline-size: max-content;
+			min-block-size: var(--components-pageHeader-content-title-label-minBlockSize);
+
+			// The title itself, whether the h1 of a string label or the root element of a template.
+			> * {
+				padding-block: var(--components-pageHeader-content-title-content-paddingBlock);
+			}
+		}
+
+		.pageHeader-content-title-back {
+			align-content: center;
+			min-block-size: var(--components-pageHeader-content-title-back-minBlockSize);
+		}
+
+		.pageHeader-content-title-actions {
+			align-content: center;
+			flex-basis: var(--components-pageHeader-content-title-actions-flexBasis);
+			min-block-size: var(--components-pageHeader-content-title-actions-minBlockSize);
+		}
+
+		.pageHeader-content-title-leading {
+			align-content: center;
+			flex-basis: var(--components-pageHeader-content-title-leading-flexBasis);
+			min-block-size: var(--components-pageHeader-content-title-leading-minBlockSize);
+			order: var(--components-pageHeader-content-title-leading-order);
+		}
+
+		.pageHeader-content-title-trailing {
+			align-content: center;
+			flex-basis: var(--components-pageHeader-content-title-trailing-flexBasis);
+			min-block-size: var(--components-pageHeader-content-title-trailing-minBlockSize);
 		}
 
 		.pageHeader-content-actions,

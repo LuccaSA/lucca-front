@@ -37,6 +37,16 @@
 
 @mixin wide {
 	--components-pageHeader-padding: var(--pr-t-spacings-300) var(--pr-t-spacings-400);
+	--components-pageHeader-content-title-actions-flexBasis: auto;
+	--components-pageHeader-content-title-actions-minBlockSize: var(--pr-t-spacings-500);
+	--components-pageHeader-content-title-back-minBlockSize: var(--pr-t-spacings-500);
+	--components-pageHeader-content-title-content-paddingBlock: max(0rem, (var(--pr-t-spacings-500) - 1lh) / 2);
+	--components-pageHeader-content-title-label-minBlockSize: var(--pr-t-spacings-500);
+	--components-pageHeader-content-title-leading-flexBasis: auto;
+	--components-pageHeader-content-title-leading-minBlockSize: var(--pr-t-spacings-500);
+	--components-pageHeader-content-title-leading-order: 0;
+	--components-pageHeader-content-title-trailing-flexBasis: auto;
+	--components-pageHeader-content-title-trailing-minBlockSize: var(--pr-t-spacings-500);
 }
 
 @mixin withBackButton {

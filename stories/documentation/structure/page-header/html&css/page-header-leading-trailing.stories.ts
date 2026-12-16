@@ -16,7 +16,9 @@ function getTemplate(args: PageHeaderLeadingTrainlingStory): string {
 			<div class="pageHeader-content-title-leading">
 				leading
 			</div>
-			<h1 class="pr-u-margin0">Page courante</h1>
+			<div class="pageHeader-content-title-label">
+				<h1 class="pageHeader-content-title-content">Page courante</h1>
+			</div>
 			<div class="pageHeader-content-title-trailing">
 				trailing
 			</div>

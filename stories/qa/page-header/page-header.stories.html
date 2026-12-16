@@ -16,7 +16,9 @@
 					<header class="pageHeader">
 						<div class="pageHeader-content">
 							<div class="pageHeader-content-title">
-								<h1 class="pr-u-margin0">H1. Page title</h1>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
 							</div>
 						</div>
 						<div class="pageHeader-description">
@@ -52,7 +54,9 @@
 						</nav>
 						<div class="pageHeader-content">
 							<div class="pageHeader-content-title">
-								<h1 class="pr-u-margin0">H1. Page title</h1>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
 							</div>
 						</div>
 						<div class="pageHeader-description">
@@ -88,7 +92,9 @@
 					<header class="pageHeader mod-withMenu">
 						<div class="pageHeader-content">
 							<div class="pageHeader-content-title">
-								<h1 class="pr-u-margin0">H1. Page title</h1>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
 							</div>
 						</div>
 						<div class="pageHeader-description">
@@ -137,7 +143,9 @@
 					<header class="pageHeader">
 						<div class="pageHeader-content">
 							<div class="pageHeader-content-title">
-								<h1 class="pr-u-margin0">H1. Page title</h1>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
 							</div>
 							<div class="pageHeader-content-actions">
 								<label class="formLabel pr-u-mask" id="input-18-label" for="input-18">Rechercher</label>
@@ -198,8 +206,10 @@
 					<header class="pageHeader">
 						<div class="pageHeader-content">
 							<div class="pageHeader-content-title">
-								<h1 class="pr-u-margin0">H1. Page title</h1>
-								<div>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
+								<div class="pageHeader-content-title-actions">
 									<button type="button" class="button mod-onlyIcon mod-ghost" luTooltip="Modifier">
 										<span aria-hidden="true" class="lucca-icon icon-officePen"></span>
 										<span class="pr-u-mask">Modifier</span>
@@ -258,7 +268,9 @@
 										<span class="pr-u-mask">Retour</span>
 									</a>
 								</nav>
-								<h1 class="pr-u-margin0">H1. Page title</h1>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
 							</div>
 						</div>
 						<div class="pageHeader-description">
@@ -298,7 +310,9 @@
 										<span class="pr-u-mask">Retour</span>
 									</a>
 								</nav>
-								<h1 class="pr-u-margin0">Lorem ipsum dolor sit amet, consectetur adipiscing elit</h1>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit</h1>
+								</div>
 							</div>
 						</div>
 						<div class="pageHeader-description">
@@ -326,13 +340,233 @@
 			</td>
 		</tr>
 		<tr>
+			<td>Back action,<br />long title<br />and trailing</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<header class="pageHeader">
+						<div class="pageHeader-content">
+							<div class="pageHeader-content-title">
+								<nav role="presentation" class="pageHeader-content-title-back">
+									<a href="#" class="button mod-onlyIcon mod-ghost">
+										<span class="lucca-icon icon-arrowLeft" aria-hidden="true"></span>
+										<span class="pr-u-mask">Retour</span>
+									</a>
+								</nav>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit</h1>
+								</div>
+								<div class="pageHeader-content-title-trailing">Lorem ipsum dolor sit amet</div>
+							</div>
+						</div>
+						<div class="pageHeader-description">
+							<p class="pr-u-marginBlockEnd0">
+								Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ac justo scelerisque, blandit nibh quis, imperdiet justo.
+								Nullam condimentum nulla et neque ultricies bibendum.
+							</p>
+						</div>
+					</header>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-page-header
+						label="Lorem ipsum dolor sit amet, consectetur adipiscing elit"
+						description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ac justo scelerisque, blandit nibh quis, imperdiet justo. Nullam condimentum nulla et neque ultricies bibendum."
+					>
+						<ng-container pageHeaderBackAction>
+							<a href="#" luButton="ghost">
+								<lu-icon icon="arrowLeft" alt="Retour" />
+							</a>
+						</ng-container>
+						<ng-container pageHeaderTrailing>Lorem ipsum dolor sit amet</ng-container>
+					</lu-page-header>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Back action<br />and long title<br />as a template</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<header class="pageHeader">
+						<div class="pageHeader-content">
+							<div class="pageHeader-content-title">
+								<nav role="presentation" class="pageHeader-content-title-back">
+									<a href="#" class="button mod-onlyIcon mod-ghost">
+										<span class="lucca-icon icon-arrowLeft" aria-hidden="true"></span>
+										<span class="pr-u-mask">Retour</span>
+									</a>
+								</nav>
+								<div class="pageHeader-content-title-label">
+									<h1>Lorem ipsum dolor sit amet, consectetur adipiscing elit</h1>
+								</div>
+								<div class="pageHeader-content-title-trailing">Lorem ipsum dolor sit amet</div>
+							</div>
+						</div>
+					</header>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<ng-template #templateTitle><h1>Lorem ipsum dolor sit amet, consectetur adipiscing elit</h1></ng-template>
+					<lu-page-header [label]="templateTitle">
+						<ng-container pageHeaderBackAction>
+							<a href="#" luButton="ghost">
+								<lu-icon icon="arrowLeft" alt="Retour" />
+							</a>
+						</ng-container>
+						<ng-container pageHeaderTrailing>Lorem ipsum dolor sit amet</ng-container>
+					</lu-page-header>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Short title<br />and long trailing<br />in a narrow space</td>
+			<td>
+				<div class="demo-QAtable-list" style="max-inline-size: 24rem; outline: 1px dashed var(--palettes-neutral-400)">
+					<header class="pageHeader">
+						<div class="pageHeader-content">
+							<div class="pageHeader-content-title">
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
+								<div class="pageHeader-content-title-trailing">Lorem ipsum dolor sit amet</div>
+							</div>
+						</div>
+					</header>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list" style="max-inline-size: 24rem; outline: 1px dashed var(--palettes-neutral-400)">
+					<lu-page-header label="H1. Page title">
+						<ng-container pageHeaderTrailing>Lorem ipsum dolor sit amet</ng-container>
+					</lu-page-header>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Back action,<br />long title<br />and actions</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<header class="pageHeader">
+						<div class="pageHeader-content">
+							<div class="pageHeader-content-title">
+								<nav role="presentation" class="pageHeader-content-title-back">
+									<a href="#" class="button mod-onlyIcon mod-ghost">
+										<span class="lucca-icon icon-arrowLeft" aria-hidden="true"></span>
+										<span class="pr-u-mask">Retour</span>
+									</a>
+								</nav>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit</h1>
+								</div>
+							</div>
+							<div class="pageHeader-content-actions">
+								<label class="formLabel pr-u-mask" id="input-19-label" for="input-19">Rechercher</label>
+								<div class="textField">
+									<div class="textField-input">
+										<input
+											class="luNativeInput textField-input-value"
+											type="text"
+											placeholder="ex : Mon précieux"
+											id="input-19"
+											aria-labelledby="input-19-label"
+										/>
+										<div class="textField-input-affix">
+											<span aria-hidden="true" class="icon-searchMagnifyingGlass lucca-icon textField-input-affix-icon"></span>
+										</div>
+									</div>
+								</div>
+								<button type="button" class="button">Button</button>
+								<button type="button" class="button mod-outline">Button</button>
+							</div>
+						</div>
+					</header>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-page-header label="Lorem ipsum dolor sit amet, consectetur adipiscing elit">
+						<ng-container pageHeaderBackAction>
+							<a href="#" luButton="ghost">
+								<lu-icon icon="arrowLeft" alt="Retour" />
+							</a>
+						</ng-container>
+						<ng-container pageHeaderActions>
+							<lu-form-field label="Rechercher" hiddenLabel>
+								<lu-text-input hasSearchIcon type="text" placeholder="ex : Mon précieux" [(ngModel)]="example" />
+							</lu-form-field>
+							<button type="button" luButton>Button</button>
+							<button type="button" luButton="outlined">Button</button>
+						</ng-container>
+					</lu-page-header>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>All title elements<br />in a narrow space</td>
+			<td>
+				<div class="demo-QAtable-list" style="max-inline-size: 24rem; outline: 1px dashed var(--palettes-neutral-400)">
+					<header class="pageHeader">
+						<div class="pageHeader-content">
+							<div class="pageHeader-content-title">
+								<nav role="presentation" class="pageHeader-content-title-back">
+									<a href="#" class="button mod-onlyIcon mod-ghost">
+										<span class="lucca-icon icon-arrowLeft" aria-hidden="true"></span>
+										<span class="pr-u-mask">Retour</span>
+									</a>
+								</nav>
+								<div class="pageHeader-content-title-leading">Lorem ipsum</div>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit</h1>
+								</div>
+								<div class="pageHeader-content-title-trailing">Lorem ipsum</div>
+								<div class="pageHeader-content-title-actions">
+									<button type="button" class="button mod-onlyIcon mod-ghost">
+										<span aria-hidden="true" class="lucca-icon icon-officePen"></span>
+										<span class="pr-u-mask">Modifier</span>
+									</button>
+									<button type="button" class="button mod-onlyIcon mod-ghost">
+										<span aria-hidden="true" class="lucca-icon icon-fileCopy"></span>
+										<span class="pr-u-mask">Copier</span>
+									</button>
+								</div>
+							</div>
+						</div>
+					</header>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list" style="max-inline-size: 24rem; outline: 1px dashed var(--palettes-neutral-400)">
+					<lu-page-header label="Lorem ipsum dolor sit amet, consectetur adipiscing elit">
+						<ng-container pageHeaderBackAction>
+							<a href="#" luButton="ghost">
+								<lu-icon icon="arrowLeft" alt="Retour" />
+							</a>
+						</ng-container>
+						<ng-container pageHeaderLeading>Lorem ipsum</ng-container>
+						<ng-container pageHeaderTrailing>Lorem ipsum</ng-container>
+						<ng-container pageHeaderTitleActions>
+							<button type="button" luButton="ghost" luTooltip="Modifier" luTooltipOnlyForDisplay>
+								<lu-icon icon="officePen" alt="Modifier" />
+							</button>
+							<button type="button" luButton="ghost" luTooltip="Copier" luTooltipOnlyForDisplay>
+								<lu-icon icon="fileCopy" alt="Copier" />
+							</button>
+						</ng-container>
+					</lu-page-header>
+				</div>
+			</td>
+		</tr>
+		<tr>
 			<td>Container</td>
 			<td>
 				<header class="pageHeader">
 					<div class="pageHeader-containerOptional">
 						<div class="pageHeader-content">
 							<div class="pageHeader-content-title">
-								<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
 							</div>
 						</div>
 						<div class="pageHeader-description">
@@ -362,7 +596,9 @@
 						<div class="pageHeader-content">
 							<div class="pageHeader-content-title">
 								<div class="pageHeader-content-title-leading">Lorem ipsum dolor sit amet</div>
-								<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
 							</div>
 						</div>
 						<div class="pageHeader-description">
@@ -393,7 +629,9 @@
 					<div class="pageHeader-containerOptional">
 						<div class="pageHeader-content">
 							<div class="pageHeader-content-title">
-								<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								<div class="pageHeader-content-title-label">
+									<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+								</div>
 								<div class="pageHeader-content-title-trailing">Lorem ipsum dolor sit amet</div>
 							</div>
 						</div>

@@ -1,4 +1,14 @@
 @mixin vars {
 	--components-pageHeader-description-max-width: 50rem;
 	--components-pageHeader-padding: var(--pr-t-spacings-300) var(--pr-t-spacings-200);
+	--components-pageHeader-content-title-actions-flexBasis: 100%;
+	--components-pageHeader-content-title-actions-minBlockSize: 0;
+	--components-pageHeader-content-title-back-minBlockSize: 0;
+	--components-pageHeader-content-title-content-paddingBlock: 0;
+	--components-pageHeader-content-title-label-minBlockSize: 0;
+	--components-pageHeader-content-title-leading-flexBasis: 100%;
+	--components-pageHeader-content-title-leading-minBlockSize: 0;
+	--components-pageHeader-content-title-leading-order: -1;
+	--components-pageHeader-content-title-trailing-flexBasis: 100%;
+	--components-pageHeader-content-title-trailing-minBlockSize: 0;
 }
