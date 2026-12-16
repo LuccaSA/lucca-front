@@ -6,8 +6,11 @@ import { locateOptionValues, locateOptions, LuSelectOptionHarness } from './opti
 /** Both roles a Lucca select panel can take: `tree` once the select is fed a tree generator. */
 export const LISTBOX_SELECTOR = '[role="listbox"], [role="tree"]';
 
-/** The scroll container of the panel, which paginated data sources load more options into. */
-const SCROLL_CONTAINER_SELECTOR = '.lu-select-panel-layout-content';
+/**
+ * The scroll container of the panel, which paginated data sources load more options into: the
+ * panel's own in a dropdown, the content of the dialog in bottom-sheet mode.
+ */
+const SCROLL_CONTAINER_SELECTOR = '.lu-select-panel-layout-content, lu-dialog-content';
 
 /** The top level of a tree panel, whose nodes nest the rest of the options inside themselves. */
 const ROOT_OPTIONS_SELECTOR = ':scope > lu-tree-branch > lu-select-option > [role="treeitem"]';

@@ -200,15 +200,15 @@ export class LuCalendarHarness extends LuHarness {
 
 	/**
 	 * Which grid is shown: only the days have column headers, the names of the week days, and only
-	 * the years are written in digits.
+	 * the years have a heading with no button, there being nothing further to zoom out to. The cells
+	 * don't tell: some languages write their months in digits too, `1月` in Japanese.
 	 */
 	async #view(): Promise<CalendarView> {
 		await this.#grid().waitFor();
 		if ((await this.#grid().getByRole('columnheader').count()) > 0) {
 			return 'day';
 		}
-		const first = await this.#cells().first().textContent();
-		return /^\s*\d/.test(first ?? '') ? 'year' : 'month';
+		return (await (await this.#header()).getByRole('button').count()) > 0 ? 'month' : 'year';
 	}
 
 	/** A refused day stays focusable for the keyboard, so it is announced through `aria-disabled`. */

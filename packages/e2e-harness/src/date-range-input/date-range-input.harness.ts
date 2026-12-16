@@ -176,7 +176,7 @@ export class LuDateRangeInputHarness extends LuHarness {
 
 	/** The panel the calendars open in, at the end of the document, which both fields control. */
 	async #panel(): Promise<Locator> {
-		return this.page.locator(`[id="${await this.#startField().getAttribute('aria-controls')}"]`);
+		return this.ownerDocument.locator(`[id="${await this.#startField().getAttribute('aria-controls')}"]`);
 	}
 
 	/** The shortcuts are the only list of the panel, each one a button. */

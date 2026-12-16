@@ -154,6 +154,10 @@ await legumes.setValue([]); // empties it
 `maxValuesShown` that displays only part of its value — `hiddenValuesCount()` reports the rest.
 The resulting order is the select's own: an option already held keeps its place.
 
+It empties a search left in the select first, and throws when the select holds a value whose option
+the panel does not show, as in a page of a paginated select not loaded yet: load it first with
+`panel().scrollToEnd()`, or empty the select with `clear()`.
+
 ## The panel and its options
 
 `select.panel()` is only meaningful while that select's panel is open. The panel lives in an

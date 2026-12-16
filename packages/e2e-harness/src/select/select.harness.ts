@@ -86,7 +86,7 @@ export abstract class LuSelectHarness extends LuHarness {
 	 * the whole page, and opening a select closes any other one, so there is at most one at a time.
 	 */
 	panel(): LuSelectPanelHarness {
-		return new LuSelectPanelHarness(this.page.locator(OVERLAY_PANE_SELECTOR).filter({ has: this.page.locator(LISTBOX_SELECTOR) }));
+		return new LuSelectPanelHarness(this.ownerDocument.locator(OVERLAY_PANE_SELECTOR).filter({ has: this.page.locator(LISTBOX_SELECTOR) }));
 	}
 
 	/**
@@ -139,7 +139,7 @@ export abstract class LuSelectHarness extends LuHarness {
 		if (!activeDescendant) {
 			return null;
 		}
-		return readOptionLabel(this.page.locator(`[id="${activeDescendant}"]`));
+		return readOptionLabel(this.ownerDocument.locator(`[id="${activeDescendant}"]`));
 	}
 
 	/** The add row, which the panel renders next to its options rather than among them. */

@@ -19,6 +19,12 @@ const HOST_SELECTOR = 'lu-filter-bar';
 const ADD_FILTER_PILL_SELECTOR = `${PILL_HOST_SELECTOR}:has(> button.filterPill.mod-button) >> nth=0`;
 
 /**
+ * Every displayed pill, the add-filter pill and the icon-only ones included: a hidden optional pill
+ * keeps its host element but renders nothing in it, not even its trigger.
+ */
+const DISPLAYED_PILL_SELECTOR = `${PILL_HOST_SELECTOR}:has(button)`;
+
+/**
  * The label part of each displayed pill. A hidden optional pill renders nothing at all, and the
  * add-filter pill has no label part: what is left are the filters the user sees.
  */
@@ -133,14 +139,18 @@ export class LuFilterBarHarness extends LuHarness {
 		return LuFilterPillHarness.from(this.host.locator(ADD_FILTER_PILL_SELECTOR));
 	}
 
+	#displayedPills(): Locator {
+		return this.host.locator(DISPLAYED_PILL_SELECTOR);
+	}
+
 	#displayedPillLabels(): Locator {
 		return this.host.locator(DISPLAYED_PILL_LABEL_SELECTOR);
 	}
 
 	/**
 	 * Toggles an optional filter in the add-filter pill's list, then waits for one pill more or less
-	 * to be displayed. The count is what is waited on, not a label: a required pill may carry the
-	 * same one.
+	 * to be displayed. The count of pills is what is waited on, not a label: a required pill may
+	 * carry the same one, and an icon-only pill displays none.
 	 */
 	async #setFilterDisplayed(label: LuHarnessText, displayed: boolean): Promise<void> {
 		const addFilter = this.#addFilterPill();
@@ -149,13 +159,13 @@ export class LuFilterBarHarness extends LuHarness {
 			await addFilter.close();
 			return;
 		}
-		const before = await this.#displayedPillLabels().count();
+		const before = await this.#displayedPills().count();
 		await option.click();
 		await addFilter.close();
 		if (displayed) {
-			await this.#displayedPillLabels().nth(before).waitFor();
+			await this.#displayedPills().nth(before).waitFor();
 		} else {
-			await this.#displayedPillLabels()
+			await this.#displayedPills()
 				.nth(before - 1)
 				.waitFor({ state: 'detached' });
 		}

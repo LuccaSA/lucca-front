@@ -54,6 +54,16 @@ test.describe('LuToastsHarness', () => {
 			expect(await toasts.toast(UNTYPED).title()).toBeNull();
 		});
 
+		test('reads the line break of an HTML message as a space', async ({ page }) => {
+			await page
+				.locator('.toast-item-content-description')
+				.last()
+				.evaluate((message) => (message.innerHTML = 'Saved<br>Successfully'));
+			const toast = LuToastsHarness.on(page).toast('Saved Successfully');
+
+			expect(await toast.message()).toBe('Saved Successfully');
+		});
+
 		test('matches a message on its whole text, and a RegExp as it is', async ({ page }) => {
 			const toasts = LuToastsHarness.on(page);
 

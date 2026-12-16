@@ -38,6 +38,12 @@ const CLEAR_SELECTOR = '.multipleSelect-clear';
  */
 const SELECT_ALL_ROW_SELECTOR = '.multiSelectAllDisplayer';
 
+/** How long `setValue` waits for the panel to show every value held: the default of `expect.poll`. */
+const HELD_VALUES_TIMEOUT = 5_000;
+
+/** How often `setValue` reads the panel again while it waits. */
+const HELD_VALUES_POLL_INTERVAL = 100;
+
 /** A `lu-multi-select`: several values picked out of a panel whose options toggle. */
 export class LuMultiSelectHarness extends LuSelectHarness {
 	protected constructor(host: Locator) {
@@ -111,18 +117,21 @@ export class LuMultiSelectHarness extends LuSelectHarness {
 	 * the select.
 	 *
 	 * The resulting order is the select's own, not the order of the labels given — an option
-	 * already held keeps its place. The panel stays open, as it does after any other pick.
+	 * already held keeps its place. The panel stays open, as it does after any other pick, and a
+	 * search left in the select is emptied first, since it hides part of the options.
+	 *
+	 * Throws when the select holds a value whose option the panel does not show, rather than leaving
+	 * it in: in a page of a paginated select not loaded yet, for instance.
 	 *
 	 * On a tree select a node still comes with its whole subtree, and a select driven by
 	 * `withSelectAll` is better set through `selectAll`.
 	 */
 	async setValue(labels: LuHarnessText[]): Promise<void> {
 		await this.open();
-		for (const held of await this.#selectedOptionLabels()) {
-			if (!labels.some((wanted) => matchesLabel(held, wanted))) {
-				await this.deselectOption(held);
-			}
+		if (await this.isSearchable()) {
+			await this.search('');
 		}
+		await this.#dropAllBut(labels);
 		for (const wanted of labels) {
 			await this.selectOption(wanted);
 		}
@@ -187,6 +196,40 @@ export class LuMultiSelectHarness extends LuSelectHarness {
 			return;
 		}
 		await option.click();
+	}
+
+	/**
+	 * Drops every value but these, through the panel, until none is left that the panel does not
+	 * show. The options may still be on their way, loading or coming back from a search, so a value
+	 * missing from them is waited for before it is given up on.
+	 */
+	async #dropAllBut(labels: LuHarnessText[]): Promise<void> {
+		let deadline = Date.now() + HELD_VALUES_TIMEOUT;
+		for (;;) {
+			// Read once per turn: the panel may render its options again between two reads, and a value
+			// counted by the second but missing from the first would be left in.
+			const shown = await this.#selectedOptionLabels();
+			const unwanted = shown.filter((held) => !labels.some((wanted) => matchesLabel(held, wanted)));
+			if (unwanted.length > 0) {
+				for (const held of unwanted) {
+					await this.deselectOption(held);
+				}
+				deadline = Date.now() + HELD_VALUES_TIMEOUT;
+				continue;
+			}
+			// The displayer knows how many values are held, the panel which ones it can drop.
+			const missing = (await this.#valueChips().count()) + (await this.hiddenValuesCount()) - shown.length;
+			// Not `missing <= 0`: a displayer of the application's own may show a count that reads as no number.
+			if (!(missing > 0)) {
+				return;
+			}
+			if (Date.now() >= deadline) {
+				throw new Error(
+					`The select holds ${missing} value(s) its panel shows no option for, which setValue cannot read nor drop. Load their options first with panel().scrollToEnd(), or empty the select with clear().`,
+				);
+			}
+			await this.page.waitForTimeout(HELD_VALUES_POLL_INTERVAL);
+		}
 	}
 
 	/**

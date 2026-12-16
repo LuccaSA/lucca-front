@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { LuSimpleSelectHarness } from '../src/index.ts';
 import { SIMPLE_SELECT_BARE_STORY, SIMPLE_SELECT_DISABLED_OPTIONS_STORY, SIMPLE_SELECT_FIELD_STORY } from './stories.ts';
-import { openStory } from './story.ts';
+import { openStory, openStoryInFrame } from './story.ts';
 
 /** The story starts on the first legume and offers all of them. */
 const INITIAL_VALUE = 'Artichaut';
@@ -134,6 +134,20 @@ test.describe('LuSimpleSelectHarness', () => {
 
 		await select.locator.getByRole('combobox').press('ArrowDown');
 		await expect.poll(() => select.highlightedOptionLabel()).toBe('Asperge');
+	});
+
+	test('drives the panel of a select inside a frame', async ({ page }) => {
+		const frame = await openStoryInFrame(page, SIMPLE_SELECT_FIELD_STORY);
+		const select = LuSimpleSelectHarness.byLabel(frame, 'Label');
+
+		await select.open();
+		expect(await select.highlightedOptionLabel()).toBe(INITIAL_VALUE);
+
+		await select.selectOption('Carotte');
+
+		await expect.poll(() => select.selectedLabel()).toBe('Carotte');
+		// The page's own select is left as it was.
+		expect(await LuSimpleSelectHarness.byLabel(page, 'Label').selectedLabel()).toBe(INITIAL_VALUE);
 	});
 
 	test('scrolls the panel to its end', async ({ page }) => {

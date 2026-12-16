@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LuCheckboxFilterPillHarness, LuFilterBarHarness, LuFilterPillHarness } from '../src/filter-pills/index.ts';
-import { openStory, type StoryArgs } from './story.ts';
+import { openStory, openStoryInFrame, type StoryArgs } from './story.ts';
 import {
 	FILTER_BAR_STORY,
 	FILTER_PILLS_CHECKBOX_STORY,
@@ -239,15 +239,7 @@ test.describe('LuFilterPillHarness', () => {
 	});
 
 	test('finds a pill and a checkbox pill by their labels inside a frame', async ({ page }) => {
-		await openStory(page, FILTER_PILLS_STORY);
-		// The same story, in a frame of its own, the way an application embedded in another runs.
-		await page.evaluate((src) => {
-			const frame = document.createElement('iframe');
-			frame.src = src;
-			frame.title = 'embedded';
-			document.body.append(frame);
-		}, page.url());
-		const frame = page.frameLocator('iframe[title="embedded"]');
+		const frame = await openStoryInFrame(page, FILTER_PILLS_STORY);
 
 		const pill = LuFilterPillHarness.byLabel(frame, SIMPLE_LABEL);
 		const checkbox = LuCheckboxFilterPillHarness.byLabel(frame, CHECKBOX_LABEL);
@@ -259,6 +251,16 @@ test.describe('LuFilterPillHarness', () => {
 		expect(await checkbox.isChecked()).toBe(true);
 		// The page's own checkbox pill is left as it was.
 		expect(await LuCheckboxFilterPillHarness.byLabel(page, CHECKBOX_LABEL).isChecked()).toBe(false);
+	});
+
+	test('drives the popover of a pill inside a frame', async ({ page }) => {
+		const frame = await openStoryInFrame(page, FILTER_PILLS_STORY);
+		const pill = LuFilterPillHarness.byLabel(frame, SIMPLE_LABEL);
+
+		await (await pill.simpleSelect()).selectOption('Aubergine');
+
+		await expect.poll(() => pill.value()).toBe('Aubergine');
+		expect(await LuFilterPillHarness.byLabel(page, SIMPLE_LABEL).hasValue()).toBe(false);
 	});
 
 	test('picks a date through the calendar of a date pill', async ({ page }) => {
@@ -475,6 +477,29 @@ test.describe('LuFilterBarHarness', () => {
 		await bar.removeFilter('Période');
 		await bar.removeFilter('Période');
 		expect(await bar.pillLabels()).toEqual(REQUIRED_PILLS);
+	});
+
+	test('adds and removes an optional filter displayed as an icon', async ({ page }) => {
+		await openStory(page, FILTER_BAR_STORY, { optionalFilter: true });
+		const bar = LuFilterBarHarness.on(page);
+		// No story gives `iconOnly` to an optional pill: its trigger is stripped of what such a pill
+		// does not render, as soon as it is displayed.
+		await page.locator('lu-filter-bar').evaluate((root) => {
+			const strip = () => {
+				const trigger = Array.from(root.querySelectorAll('lu-filter-pill > button')).find((button) => button.textContent?.includes('Période'));
+				trigger?.querySelectorAll('.filterPill-label, .filterPill-value').forEach((part) => part.remove());
+			};
+			new MutationObserver(strip).observe(root, { childList: true, subtree: true, characterData: true });
+		});
+		const triggers = page.locator('lu-filter-pill > button');
+		const before = await triggers.count();
+
+		await bar.addFilter('Période');
+		expect(await triggers.count()).toBe(before + 1);
+		expect(await bar.pillLabels()).toEqual(REQUIRED_PILLS);
+
+		await bar.removeFilter('Période');
+		expect(await triggers.count()).toBe(before);
 	});
 
 	test('drives a pill and a checkbox pill found through the bar', async ({ page }) => {

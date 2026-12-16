@@ -51,6 +51,19 @@ test.describe('LuSimpleSelectHarness in bottom-sheet mode', () => {
 		await expect.poll(() => select.panel().optionLabels()).toEqual(['Carotte']);
 	});
 
+	test('scrolls the sheet to its end', async ({ page }) => {
+		await openStory(page, SIMPLE_SELECT_FIELD_STORY);
+		const select = LuSimpleSelectHarness.byLabel(page, 'Label');
+
+		await select.open();
+		const scroller = select.panel().locator.locator('lu-dialog-content');
+		expect(await scroller.evaluate((element) => element.scrollTop)).toBe(0);
+
+		await select.panel().scrollToEnd();
+
+		expect(await scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+	});
+
 	// The search of the sheet carries no `aria-activedescendant`, so no screen reader — and no
 	// harness — can tell which option the keyboard is on. A component bug, to fix outside this branch.
 	test.fixme('reports the option the keyboard is on', async ({ page }) => {
@@ -94,6 +107,30 @@ test.describe('LuMultiSelectHarness in bottom-sheet mode', () => {
 		await select.close();
 
 		await expect.poll(() => select.selectedLabels()).toEqual(['Betterave']);
+	});
+
+	test('sets the value whatever search was left in the sheet', async ({ page }) => {
+		await openStory(page, MULTI_SELECT_FIELD_STORY);
+		const select = LuMultiSelectHarness.byLabel(page, 'Label');
+		await select.selectOption('Artichaut');
+		await select.search('Carotte');
+		await expect.poll(() => select.panel().optionLabels()).toEqual(['Carotte']);
+
+		await select.setValue(['Betterave']);
+		await select.close();
+
+		await expect.poll(() => select.selectedLabels()).toEqual(['Betterave']);
+	});
+
+	test('scrolls the sheet to its end', async ({ page }) => {
+		await openStory(page, MULTI_SELECT_FIELD_STORY);
+		const select = LuMultiSelectHarness.byLabel(page, 'Label');
+
+		await select.open();
+		await select.panel().scrollToEnd();
+
+		const scroller = select.panel().locator.locator('lu-dialog-content');
+		expect(await scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
 	});
 
 	test('filters the options through the search of the sheet', async ({ page }) => {

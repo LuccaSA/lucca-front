@@ -145,6 +145,6 @@ export class LuDateInputHarness extends LuHarness {
 
 	/** The panel the calendar opens in, at the end of the document, which the field controls. */
 	async #panel(): Promise<Locator> {
-		return this.page.locator(`[id="${await this.#field().getAttribute('aria-controls')}"]`);
+		return this.ownerDocument.locator(`[id="${await this.#field().getAttribute('aria-controls')}"]`);
 	}
 }

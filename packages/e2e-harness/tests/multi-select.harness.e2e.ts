@@ -122,6 +122,36 @@ test.describe('LuMultiSelectHarness', () => {
 		await expect.poll(() => select.hiddenValuesCount()).toBe(0);
 	});
 
+	test('sets the value whatever search was left in the select', async ({ page }) => {
+		await openStory(page, MULTI_SELECT_FIELD_STORY);
+		const select = LuMultiSelectHarness.byLabel(page, 'Label');
+		await select.selectOption('Artichaut');
+		await select.search('Carotte');
+		await expect.poll(() => select.panel().optionLabels()).toEqual(['Carotte']);
+
+		await select.setValue([]);
+
+		await expect.poll(() => select.selectedLabels()).toEqual([]);
+
+		await select.search('Carotte');
+		await select.setValue(['Betterave']);
+
+		await expect.poll(() => select.selectedLabels()).toEqual(['Betterave']);
+	});
+
+	test('refuses to set the value when the panel does not show an option it holds', async ({ page }) => {
+		await openStory(page, MULTI_SELECT_FIELD_STORY);
+		const select = LuMultiSelectHarness.byLabel(page, 'Label');
+		await select.setValue(['Artichaut', 'Betterave']);
+		// Taken off the panel, as if it were in a page not loaded yet.
+		await select
+			.panel()
+			.option('Artichaut')
+			.locator.evaluate((option) => option.remove());
+
+		await expect(select.setValue(['Betterave'])).rejects.toThrow('The select holds 1 value(s) its panel shows no option for');
+	});
+
 	test('drops a value through the button its chip carries', async ({ page }) => {
 		await openStory(page, MULTI_SELECT_DISABLED_OPTIONS_STORY);
 		const select = LuMultiSelectHarness.from(page.locator('lu-multi-select'));

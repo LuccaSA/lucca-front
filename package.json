@@ -58,7 +58,7 @@
     "skills:check": "npm run --silent skills:update && node scripts/check-skills.mjs",
     "schematics:doc": "node scripts/schematics-doc.mjs",
     "typography:update-font-coverage": "ts-node --project scripts/generate-typography-font-coverage/tsconfig.json scripts/generate-typography-font-coverage/index.ts",
-    "build:e2e-harness": "tsc -p packages/e2e-harness/tsconfig.lib.json && tsc -p packages/e2e-harness/tsconfig.lib.cjs.json",
+    "build:e2e-harness": "node node_modules/typescript/bin/tsc -p packages/e2e-harness/tsconfig.lib.json && node node_modules/typescript/bin/tsc -p packages/e2e-harness/tsconfig.lib.cjs.json",
     "test:e2e-harness": "playwright test --config packages/e2e-harness/tests/playwright.config.ts",
     "demo:e2e-harness": "npm run test:e2e-harness -- --trace on"
   },

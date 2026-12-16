@@ -286,7 +286,7 @@ export class LuFilterPillHarness extends LuHarness {
 	 * it while it is open.
 	 */
 	async #popover(): Promise<Locator> {
-		return this.page.locator(`[id="${await this.#trigger().getAttribute('aria-controls')}"]`);
+		return this.ownerDocument.locator(`[id="${await this.#trigger().getAttribute('aria-controls')}"]`);
 	}
 
 	/**

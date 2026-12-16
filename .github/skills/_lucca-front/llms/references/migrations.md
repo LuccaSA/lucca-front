@@ -38,7 +38,7 @@
 | lu-text-input | `ng generate @lucca-front/ng:lu-text-input` | Migrate deprecated textfield into lu-text-input where possible. | 21.0 |
 | menu | `ng generate @lucca-front/ng:menu` | Migrate the deprecated .menu classes to .horizontalNavigation. | 22.2 |
 | new-icons | `ng generate @lucca-front/ng:new-icons` | Replace old icon names with new ones. | 17.2 |
-| no-value | `ng generate @lucca-front/ng:no-value` | Replace the dashes of empty Lucca Front table cells with the lu-no-value component | — |
+| no-value | `ng generate @lucca-front/ng:no-value` | Replace the dashes of empty Lucca Front table cells with the lu-no-value component | 22.2 |
 | palettes | `ng generate @lucca-front/ng:palettes` | Replace palettes with new names. | 17.4 |
 | reorder | `ng generate @lucca-front/ng:reorder` | Make cdkDropList lists accessible with luReorder: keyboard and menu moves, announcements | 22.2 |
 | text-size | `ng generate @lucca-front/ng:text-size` | Replace the deprecated .(pr-)u-textXS~XXXL utilities with the body and heading utilities, and write a migration report | 22.2 |

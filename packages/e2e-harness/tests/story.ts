@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { FrameLocator, Page } from '@playwright/test';
 
 /** The args a story can be opened with, the same way the Controls panel sets them. */
 export type StoryArgs = Record<string, string | number | boolean>;
@@ -20,6 +20,27 @@ export async function openStory(page: Page, storyId: string, args: StoryArgs = {
 	// Storybook keeps the root hidden behind its loader until the story has actually rendered,
 	// so waiting for it to be visible is waiting for the component to be there.
 	await page.locator('#storybook-root').waitFor({ state: 'visible' });
+}
+
+/**
+ * Opens a story, then the same one again in a frame of its own, the way an application embedded in
+ * another runs, and returns that frame. With the story on both sides, a harness that looks in the
+ * wrong document finds something there, rather than nothing.
+ */
+export async function openStoryInFrame(page: Page, storyId: string, args: StoryArgs = {}): Promise<FrameLocator> {
+	await openStory(page, storyId, args);
+	await page.evaluate((src) => {
+		const frame = document.createElement('iframe');
+		frame.src = src;
+		frame.title = 'embedded';
+		// Wider than the S breakpoint, below which the selects open as bottom sheets.
+		frame.width = '1000';
+		frame.height = '700';
+		document.body.append(frame);
+	}, page.url());
+	const frame = page.frameLocator('iframe[title="embedded"]');
+	await frame.locator('#storybook-root').waitFor({ state: 'visible' });
+	return frame;
 }
 
 function encodeArgValue(value: string | number | boolean): string {

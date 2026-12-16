@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LuDateRangeInputHarness } from '../src/date-range-input/index.ts';
 import { DATE_RANGE_INPUT_SHORTCUTS_STORY, DATE_RANGE_INPUT_STORY } from './stories.ts';
-import { openStory, type StoryArgs } from './story.ts';
+import { openStory, openStoryInFrame, type StoryArgs } from './story.ts';
 
 const LABEL = 'Date range input example';
 
@@ -28,6 +28,18 @@ test.describe('LuDateRangeInputHarness', () => {
 		expect(await period.endValue()).toBeNull();
 		expect(await period.hasValue()).toBe(true);
 		expect(await period.isDisabled()).toBe(false);
+	});
+
+	test('picks a period through the calendars of an input inside a frame', async ({ page }) => {
+		await page.clock.setFixedTime(new Date('2026-12-15T12:00:00+01:00'));
+		const frame = await openStoryInFrame(page, DATE_RANGE_INPUT_STORY);
+		const period = LuDateRangeInputHarness.byLabel(frame, LABEL);
+
+		await period.selectRange('2026-12-07', '2026-12-18');
+
+		await expect.poll(() => period.startValue()).toBe('07/12/2026');
+		expect(await period.endValue()).toBe('18/12/2026');
+		expect(await LuDateRangeInputHarness.byLabel(page, LABEL).startValue()).toBe('15/12/2026');
 	});
 
 	test('finds a date range input by its label inside a locator scope', async ({ page }) => {

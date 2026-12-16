@@ -178,6 +178,8 @@ export function parseAnimationDuration(duration: string): number | null {
 export function queryToasts({ root, query, anchors }: { root: Element; query: ToastQuery; anchors: ToastAnchors }): ToastSnapshot[] | null {
 	const types = ['Info', 'Success', 'Warning', 'Error'] as const;
 	const normalize = (text: string): string => text.replace(/\s+/g, ' ').trim();
+	// `innerText` is what the user reads: a `<br>` breaks a line, where `textContent` glues both sides.
+	const textOf = (node: Node): string => (node instanceof HTMLElement ? node.innerText : (node.textContent ?? ''));
 	const matches = (text: string | null, matcher: ToastTextQuery | undefined): boolean => {
 		if (matcher === undefined) {
 			return true;
@@ -198,10 +200,10 @@ export function queryToasts({ root, query, anchors }: { root: Element; query: To
 		// wrapper of its own, so it is whatever the content holds besides the title.
 		const description = content?.querySelector(anchors.description) ?? null;
 		const message = description
-			? (description.textContent ?? '')
+			? textOf(description)
 			: Array.from(content?.childNodes ?? [])
 					.filter((node) => node !== titleElement && (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE))
-					.map((node) => node.textContent ?? '')
+					.map(textOf)
 					.join(' ');
 		const icon = item.querySelector(anchors.icon);
 		const type = types.find((candidate) => icon?.classList.contains(`icon-sign${candidate}`)) ?? null;
@@ -213,7 +215,7 @@ export function queryToasts({ root, query, anchors }: { root: Element; query: To
 		return {
 			uid: item.getAttribute(anchors.stamp),
 			message: normalize(message),
-			title: titleElement ? normalize(titleElement.textContent ?? '') : null,
+			title: titleElement ? normalize(textOf(titleElement)) : null,
 			type,
 			// Inline only: the computed value is never empty, every close button running the animation.
 			animationDuration: close?.style.animationDuration ?? '',

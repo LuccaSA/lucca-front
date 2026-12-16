@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { LuDateInputHarness } from '../src/date-input/index.ts';
 import { DATE_INPUT_FROM_YEAR_STORY, DATE_INPUT_STORY } from './stories.ts';
-import { openStory } from './story.ts';
+import { openStory, openStoryInFrame } from './story.ts';
 
 const LABEL = 'Date input example';
 
@@ -81,6 +81,33 @@ test.describe('LuDateInputHarness', () => {
 		await date.selectDate('2031-06-14');
 
 		await expect.poll(() => date.value()).toBe('14/06/2031');
+	});
+
+	test('picks a date from a calendar opening on its months, in a language writing them in digits', async ({ page }) => {
+		// The story is in `fr-FR`: only the names of its months are turned to Japanese, `1月` to `12月`.
+		await page.addInitScript(() => {
+			Intl.DateTimeFormat = new Proxy(Intl.DateTimeFormat, {
+				construct: (target, [locale, options]: [string, Intl.DateTimeFormatOptions?]) => new target(options?.month === 'long' ? 'ja' : locale, options),
+			});
+		});
+		await openStory(page, DATE_INPUT_STORY, { selected: day(2026, 11, 15), calendarMode: 'month' });
+		const date = LuDateInputHarness.byLabel(page, LABEL);
+		await date.open();
+		await expect(page.getByRole('grid').getByRole('button').first()).toHaveText('1月');
+
+		await date.selectDate('2024-02-29');
+
+		await expect.poll(() => date.value()).toBe('29/02/2024');
+	});
+
+	test('picks a date through the calendar of an input inside a frame', async ({ page }) => {
+		const frame = await openStoryInFrame(page, DATE_INPUT_STORY, { selected: day(2026, 11, 15) });
+		const date = LuDateInputHarness.byLabel(frame, LABEL);
+
+		await date.selectDate('2026-12-25');
+
+		await expect.poll(() => date.value()).toBe('25/12/2026');
+		expect(await LuDateInputHarness.byLabel(page, LABEL).value()).toBe('15/12/2026');
 	});
 
 	test('types a date in the format the input displays', async ({ page }) => {

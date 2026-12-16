@@ -209,6 +209,10 @@ await legumes.setValue(['Carotte', 'Betterave']);
 await legumes.setValue([]); // empties it
 ```
 
+It empties a search left in the select first, and throws when the select holds a value whose option
+the panel does not show, as in a page of a paginated select not loaded yet: load it first with
+`panel().scrollToEnd()`, or empty the select with `clear()`.
+
 ### `LuSelectPanelHarness` — `select.panel()`
 
 Only meaningful while that select's panel is open: the panel lives in a CDK overlay shared by the

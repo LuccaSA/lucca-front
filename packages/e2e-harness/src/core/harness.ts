@@ -11,11 +11,21 @@ export abstract class LuHarness {
 	protected constructor(protected readonly host: Locator) {}
 
 	/**
-	 * The page the component lives in. Needed by the components that render part of themselves
-	 * outside of their own root, in a CDK overlay.
+	 * The page the component lives in, for its keyboard and for the inner locators of a `filter` or
+	 * an `and`. Never to look for an element: inside an iframe, it searches the outer document. See
+	 * {@link ownerDocument}.
 	 */
 	protected get page(): Page {
 		return this.host.page();
+	}
+
+	/**
+	 * The root of the document the component lives in, the iframe's own when it is in one. Needed by
+	 * the components that render part of themselves outside of their own root, in a CDK overlay.
+	 */
+	protected get ownerDocument(): Locator {
+		// Walked up to from the host: a locator gives no other synchronous way to its own frame.
+		return this.host.locator('xpath=ancestor::html');
 	}
 
 	/**
