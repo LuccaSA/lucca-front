@@ -29,7 +29,7 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
         run: |
           VERSION="${REF_NAME#v}"
-          for pkg in dist/icons dist/scss dist/ng dist/prisme packages/stylelint-config; do
+          for pkg in dist/icons dist/scss dist/ng dist/prisme dist/e2e-harness packages/stylelint-config; do
             node -e "
               const fs = require('fs');
               const path = '$pkg/package.json';
@@ -95,6 +95,9 @@ jobs:
 
       - run: bash "$GITHUB_WORKSPACE/scripts/publish-package.sh"
         working-directory: dist/prisme
+
+      - run: bash "$GITHUB_WORKSPACE/scripts/publish-package.sh"
+        working-directory: dist/e2e-harness
 
       # Refreshes the milestone dates shipped with the config; on failure, the committed file is published
       - run: node generateLFVersions.mjs
