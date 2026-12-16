@@ -19,8 +19,10 @@ function getTemplate(args: PageHeaderBackStory): string {
 					<span class="pr-u-mask">Page parente</span>
 				</a>
 			</nav>
-			<h1 class="pr-u-margin0">Page courante</h1>
-			<div>
+			<div class="pageHeader-content-title-label">
+				<h1 class="pageHeader-content-title-content">Page courante</h1>
+			</div>
+			<div class="pageHeader-content-title-actions">
 				<button type="button" class="button mod-onlyIcon mod-ghost" luTooltip="Modifier">
 					<span aria-hidden="true" class="lucca-icon icon-officePen"></span>
 					<span class="pr-u-mask">Modifier</span>

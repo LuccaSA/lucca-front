@@ -1,0 +1,126 @@
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title">
+			<div class="pageHeader-content-title-label">
+				<h1 class="pr-u-margin0 pageHeader-content-title-content">Title</h1>
+			</div>
+			<div class="pageHeader-content-title-actions">
+				<button type="button" class="button">Action</button>
+			</div>
+		</div>
+	</div>
+</header>
+
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title">
+			<div class="pageHeader-content-title-back">
+				<a href="#" class="button mod-onlyIcon mod-ghost">Back</a>
+			</div>
+			<div class="pageHeader-content-title-label">
+				<h1
+					class="pageHeader-content-title-content"
+					id="title"
+				>
+					Title on several lines
+				</h1>
+			</div>
+			<div class="pageHeader-content-title-trailing">Trailing</div>
+		</div>
+	</div>
+</header>
+
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title"><div class="pageHeader-content-title-label"><h2 class="pageHeader-content-title-content">Inline title</h2></div></div>
+	</div>
+</header>
+
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title">
+			<div class="pageHeader-content-title-label">
+				<h1 class="pageHeader-content-title-content">{{ title }}</h1>
+			</div>
+			<div [class.is-hidden]="hidden">Not the actions: it has a class binding</div>
+		</div>
+	</div>
+</header>
+
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title">
+			@if (title) {
+				<div class="pageHeader-content-title-label">
+					<h1 class="pr-u-margin0 pageHeader-content-title-content">{{ title }}</h1>
+				</div>
+			} @else {
+				<div class="skeleton">Loading</div>
+			}
+		</div>
+	</div>
+</header>
+
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title">
+			<div class="pageHeader-content-title-label">
+				<h1 class="pageHeader-content-title-content">Already migrated</h1>
+			</div>
+			<div>Untouched</div>
+		</div>
+	</div>
+</header>
+
+<header class="pageHeader">
+	<h1 class="pageHeader-content-title">Heading carrying the row class</h1>
+</header>
+
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title">
+			<div class="pageHeader-content-title-label">
+				<h1 class="pr-u-margin0 pageHeader-content-title-content">Visible title</h1>
+			</div>
+			<h2 class="pr-u-mask">Visually hidden heading</h2>
+		</div>
+		<div class="pageHeader-content-title">
+			<button type="button" class="button">A row without any title</button>
+		</div>
+	</div>
+</header>
+
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title">
+			<!-- TODO lucca-front: wrap the page title in <div class="pageHeader-content-title-label">, so that a long title wraps next to the back button. -->
+			<div class="pr-u-displayFlex pr-u-gap100">
+				<div class="pageHeader-content-title-back">
+					<a href="#" class="button mod-onlyIcon mod-ghost">Back</a>
+				</div>
+				<h1 class="pr-u-margin0">Title in a layout div</h1>
+			</div>
+		</div>
+	</div>
+</header>
+
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title">
+			@if (title) {
+				<div class="pageHeader-content-title-label">
+					<h1 class="pageHeader-content-title-content">{{ title }}</h1>
+				</div>
+				<div class="pageHeader-content-title-actions">Actions in the branch</div>
+			}
+		</div>
+		<div class="pageHeader-content-title">
+			@if (title) {
+				<div class="pageHeader-content-title-label">
+					<h1 class="pageHeader-content-title-content">{{ title }}</h1>
+				</div>
+			}
+			<div class="pageHeader-content-title-actions">Actions after the block</div>
+		</div>
+	</div>
+</header>

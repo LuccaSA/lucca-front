@@ -5,6 +5,11 @@
       "version": "18.2.0-alpha",
       "description": "Change title input to heading input in empty state component.",
       "factory": "./empty-state-title/index"
+    },
+    "page-header-title-label": {
+      "version": "23.0.0-alpha",
+      "description": "Wrap the title of page headers written in HTML in div.pageHeader-content-title-label.",
+      "factory": "./page-header-title-label/index"
     }
   }
 }

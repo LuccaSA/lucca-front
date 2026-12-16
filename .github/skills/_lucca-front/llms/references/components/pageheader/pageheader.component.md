@@ -68,8 +68,10 @@ Les exemples ci-dessous sont affichés dans leur vue compact par défaut compte 
 					<span class="pr-u-mask">Page parente</span>
 				</a>
 			</nav>
-			<h1 class="pr-u-margin0">Page courante</h1>
-			<div>
+			<div class="pageHeader-content-title-label">
+				<h1 class="pageHeader-content-title-content">Page courante</h1>
+			</div>
+			<div class="pageHeader-content-title-actions">
 				<button type="button" class="button mod-onlyIcon mod-ghost" luTooltip="Modifier">
 					<span aria-hidden="true" class="lucca-icon icon-officePen"></span>
 					<span class="pr-u-mask">Modifier</span>
@@ -117,8 +119,10 @@ Les exemples ci-dessous sont affichés dans leur vue compact par défaut compte 
 <header class="pageHeader">
 	<div class="pageHeader-content">
 		<div class="pageHeader-content-title">
-			<h1 class="pr-u-margin0">H1. Page title</h1>
-			<div>
+			<div class="pageHeader-content-title-label">
+				<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+			</div>
+			<div class="pageHeader-content-title-actions">
 				<button type="button" class="button mod-onlyIcon mod-ghost" luTooltip="Modifier">
 					<span aria-hidden="true" class="lucca-icon icon-officePen"></span>
 					<span class="pr-u-mask">Modifier</span>
@@ -182,8 +186,10 @@ Les exemples ci-dessous sont affichés dans leur vue compact par défaut compte 
 	</nav>
 	<div class="pageHeader-content">
 		<div class="pageHeader-content-title">
-			<h1 class="pr-u-margin0">H1. Page title</h1>
-			<div>
+			<div class="pageHeader-content-title-label">
+				<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+			</div>
+			<div class="pageHeader-content-title-actions">
 				<button type="button" class="button mod-onlyIcon mod-ghost" luTooltip="Modifier">
 					<span aria-hidden="true" class="lucca-icon icon-officePen"></span>
 					<span class="pr-u-mask">Modifier</span>
@@ -237,8 +243,10 @@ Les exemples ci-dessous sont affichés dans leur vue compact par défaut compte 
 	<div class="pageHeader-containerOptional">
 		<div class="pageHeader-content">
 			<div class="pageHeader-content-title">
-				<h1 class="pr-u-margin0">H1. Page title</h1>
-				<div>
+				<div class="pageHeader-content-title-label">
+					<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+				</div>
+				<div class="pageHeader-content-title-actions">
 					<button type="button" class="button mod-onlyIcon mod-ghost" luTooltip="Modifier">
 						<span aria-hidden="true" class="lucca-icon icon-officePen"></span>
 						<span class="pr-u-mask">Modifier</span>
@@ -293,7 +301,9 @@ Les exemples ci-dessous sont affichés dans leur vue compact par défaut compte 
 	<div class="pageHeader-content">
 		<div class="pageHeader-content-title">
 			<div class="pageHeader-content-title-leading">leading</div>
-			<h1 class="pr-u-margin0">Page courante</h1>
+			<div class="pageHeader-content-title-label">
+				<h1 class="pageHeader-content-title-content">Page courante</h1>
+			</div>
 			<div class="pageHeader-content-title-trailing">trailing</div>
 			<div>
 				<button type="button" class="button mod-onlyIcon mod-ghost" luTooltip="Modifier">
@@ -344,8 +354,10 @@ Les exemples ci-dessous sont affichés dans leur vue compact par défaut compte 
 <header class="pageHeader mod-withHorizontalNavigation">
 	<div class="pageHeader-content">
 		<div class="pageHeader-content-title">
-			<h1 class="pr-u-margin0">H1. Page title</h1>
-			<div>
+			<div class="pageHeader-content-title-label">
+				<h1 class="pageHeader-content-title-content">H1. Page title</h1>
+			</div>
+			<div class="pageHeader-content-title-actions">
 				<button type="button" class="button mod-onlyIcon mod-ghost" luTooltip="Modifier">
 					<span aria-hidden="true" class="lucca-icon icon-officePen"></span>
 					<span class="pr-u-mask">Modifier</span>
