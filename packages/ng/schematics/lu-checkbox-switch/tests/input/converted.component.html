@@ -1,0 +1,32 @@
+<form [formGroup]="form">
+	<label class="checkbox">
+		<input class="checkbox-input" type="checkbox" formControlName="terms" name="terms" (change)="onChange($event)" />
+		<span class="checkbox-label">I accept the terms</span>
+	</label>
+	<label class="switch palette-product mod-S pr-u-marginTop200">
+		<input type="checkbox" class="switch-input" [formControl]="active" />
+		<span class="switch-label">
+			{{ i18n.ACTIVE() }}
+			({{ count }})
+		</span>
+	</label>
+</form>
+<label class="checkbox palette-neutral" *ngIf="visible">
+	<!-- Keeps its comment -->
+	<input class="checkbox-input" type="checkbox" name="all" [class.is-incomplete]="partial" [ngModel]="all" (ngModelChange)="toggle($event)" [disabled]="locked" />
+	<span class="checkbox-label">{{ 'all' | translate }}</span>
+</label>
+@for (item of items; track item.id) {
+	<label class="switch grid-column" style="--grid-colspan: 1; --grid-align: center" data-qa="item">
+		<input class="switch-input" type="checkbox" [(ngModel)]="item.active" [ngModelOptions]="{ standalone: true }" [attr.aria-label]="item.name" />
+		<span class="switch-label"></span>
+	</label>
+}
+<label class="checkbox mod-noLabel">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="masked" />
+	<span class="checkbox-label"><span class="pr-u-mask">{{ name }}</span></span>
+</label>
+<label class="switch">
+	<input class="switch-input" type="checkbox" [(ngModel)]="quoted" />
+	<span class="switch-label">{{ labels["quoted"] }}</span>
+</label>

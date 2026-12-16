@@ -1,0 +1,48 @@
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [checked]="checked" (change)="toggle()" />
+	<span class="checkbox-label">No control</span>
+</label>
+<label class="switch">
+	<input class="switch-input" type="checkbox" [(ngModel)]="empty" />
+	<span class="switch-label"></span>
+</label>
+<label class="switch">
+	<input class="switch-input" type="checkbox" formControlName="silent" (ngModelChange)="update()" />
+	<span class="switch-label">Change never emitted</span>
+</label>
+<label class="switch palette-neutral is-required">
+	<input class="switch-input" type="checkbox" [(ngModel)]="required" required #field (focus)="focus()" />
+	<span class="switch-label">Required</span>
+</label>
+<label class="checkbox mod-inline custom">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="inline" [ngModelOptions]="{ updateOn: 'blur' }" />
+	<span class="checkbox-label">Inline</span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" id="described" [(ngModel)]="described" />
+	<span class="checkbox-label">Id used in the template</span>
+</label>
+<button type="button" aria-controls="described">Toggle</button>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" id="from-code" [(ngModel)]="fromCode" />
+	<span class="checkbox-label">Id used in the component</span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="link" />
+	<span class="checkbox-label">I accept the <a href="/terms">terms</a></span>
+</label>
+<div class="checkbox">
+	<input class="checkbox-input" type="checkbox" id="a" [(ngModel)]="unlinked" />
+	<label class="checkbox-label" for="b">Not linked</label>
+</div>
+<label class="switch">
+	<input class="switch-input" type="checkbox" [(ngModel)]="helper" />
+	<span class="switch-label">With helper<span class="switch-label-helper">Helper</span></span>
+</label>
+<lu-form-field label="Parent">
+	<label class="checkbox">
+		<input class="checkbox-input" type="checkbox" [(ngModel)]="nested" />
+		<span class="checkbox-label">Nested</span>
+	</label>
+</lu-form-field>
+<input class="checkbox-input" type="checkbox" [(ngModel)]="alone" />

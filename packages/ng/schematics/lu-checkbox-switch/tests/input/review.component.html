@@ -1,0 +1,22 @@
+<div class="checkbox">
+	<input class="checkbox-input" type="checkbox" id="rule" [(ngModel)]="rule" />
+	<label class="checkbox-label" for="rule">One rule per entity</label>
+</div>
+<div class="switch">
+	<input class="switch-input" type="checkbox" [id]="'field-' + id" [(ngModel)]="field" data-test-id="field" />
+	<label class="switch-label" for="{{ 'field-' + id }}">Field</label>
+</div>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="rich" />
+	<span class="checkbox-label"><strong>{{ module.name }}</strong> ({{ module.id }})</span>
+</label>
+<label class="checkbox" [luTooltip]="help" luTooltipPosition="above">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="translated" />
+	<span class="checkbox-label" translate="TRANSLATED"></span>
+</label>
+<fieldset class="form-fieldset">
+	<label class="switch">
+		<input class="switch-input" type="checkbox" [(ngModel)]="grouped" />
+		<span class="switch-label">In a fieldset</span>
+	</label>
+</fieldset>
