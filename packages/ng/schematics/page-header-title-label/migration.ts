@@ -1,7 +1,7 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import type { TmplAstElement } from '@angular/compiler';
-import { addAttributeUpdate, applyUpdates, FileUpdate, HtmlAst, HtmlAstVisitor, TemplateNode, updateAngularTemplate } from '../lib';
+import { applyUpdates, extractNgTemplates, FileUpdate, HtmlAst, HtmlAstVisitor, TemplateNode, updateContent } from '../lib';
 import { currentSchematicContext } from '../lib/lf-schematic-context';
 
 const TITLE_ROW = 'pageHeader-content-title';
@@ -9,7 +9,15 @@ const LABEL = 'pageHeader-content-title-label';
 const CONTENT = 'pageHeader-content-title-content';
 const ACTIONS = 'pageHeader-content-title-actions';
 
-export const TITLE_LABEL_TODO = `TODO lucca-front: wrap the page title in <div class="${LABEL}">, so that a long title wraps next to the back button.`;
+export const titleLabelTodo = (quote = '"'): string => `TODO lucca-front: wrap the page title in <div class=${quote}${LABEL}${quote}>, so that a long title wraps next to the back button.`;
+
+/** How the template is written: the quote of the attributes, and whether a line break can be added. */
+interface TemplateFormat {
+	quote: string;
+	multiline: boolean;
+}
+
+const HTML_FORMAT: TemplateFormat = { quote: '"', multiline: true };
 
 /**
  * In every `.pageHeader-content-title` written by hand:
@@ -17,20 +25,20 @@ export const TITLE_LABEL_TODO = `TODO lucca-front: wrap the page title in <div c
  * - gives the `pageHeader-content-title-actions` class to the `div` without class next to the heading.
  * When the heading cannot be found (inside a block, several headings…), a TODO marks the row.
  */
-export function migratePageHeaderTemplate(template: string): string {
+export function migratePageHeaderTemplate(template: string, format: TemplateFormat = HTML_FORMAT): string {
 	const updates: FileUpdate[] = [];
 
 	new HtmlAst(template).visitNodes((node) => {
 		// A heading carrying the row class has no title to wrap.
 		if (node instanceof currentSchematicContext.angularCompiler.TmplAstElement && classesOf(node).includes(TITLE_ROW) && !isHeading(node)) {
-			updates.push(...migrateTitleRow(template, node));
+			updates.push(...migrateTitleRow(template, node, format));
 		}
 	});
 
 	return applyUpdates(template, updates);
 }
 
-function migrateTitleRow(template: string, row: TmplAstElement): FileUpdate[] {
+function migrateTitleRow(template: string, row: TmplAstElement, format: TemplateFormat): FileUpdate[] {
 	const compiler = currentSchematicContext.angularCompiler;
 	const children = (row.children as TemplateNode[]).filter((child) => !(child instanceof compiler.TmplAstText && !child.value.trim()));
 	const elements = children.filter((child): child is TmplAstElement => child instanceof compiler.TmplAstElement);
@@ -45,7 +53,12 @@ function migrateTitleRow(template: string, row: TmplAstElement): FileUpdate[] {
 	// The title is in control flow blocks (`@if`…): they render no element, so the container goes in each branch.
 	const titlesInBlocks = titles.length ? [] : branchTitles(children, isTitle);
 	if (titlesInBlocks.length) {
-		return titlesInBlocks.map(({ title, block }) => wrapTitle(template, block, title));
+		return titlesInBlocks.flatMap(({ title, block, branch }) => [
+			wrapTitle(template, block, title, format),
+			// The actions follow the title in its branch, or the block in the row.
+			...actionsUpdates(branch, title, format),
+			...actionsUpdates(children, block, format),
+		]);
 	}
 
 	if (titles.length !== 1) {
@@ -54,35 +67,41 @@ function migrateTitleRow(template: string, row: TmplAstElement): FileUpdate[] {
 			return [];
 		}
 		currentSchematicContext.warn(`[${TITLE_ROW}] The page title could not be found: a TODO marks the row.`);
-		return [todoUpdate(template, row)];
+		return [todoUpdate(template, row, format)];
 	}
 
 	const [title] = titles;
-	const updates: FileUpdate[] = [wrapTitle(template, row, title)];
+	return [wrapTitle(template, row, title, format), ...actionsUpdates(children, title, format)];
+}
 
-	// The div without class that follows the title holds its actions.
-	const actions = elements.filter((element) => element !== title && element.name === 'div' && !hasClassBinding(element) && element.sourceSpan.start.offset > title.sourceSpan.start.offset);
-	if (actions.length) {
-		updates.push(addAttributeUpdate(actions[0], 'class', ACTIONS));
-	}
+/** Gives its class to the div without class that follows the title (or its block) among the given nodes: it holds the actions. */
+function actionsUpdates(nodes: TemplateNode[], after: TemplateNode, format: TemplateFormat): FileUpdate[] {
+	const compiler = currentSchematicContext.angularCompiler;
+	const actions = nodes.find(
+		(node): node is TmplAstElement => node instanceof compiler.TmplAstElement && node.name === 'div' && !hasClassBinding(node) && node.sourceSpan.start.offset > after.sourceSpan.start.offset,
+	);
+	return actions ? [attributeUpdate(actions, 'class', ACTIONS, format)] : [];
+}
 
-	return updates;
+/** Adds `name="value"` right after the tag name, with the quote of the template. */
+function attributeUpdate(element: TmplAstElement, name: string, value: string, format: TemplateFormat): FileUpdate {
+	return { position: element.startSourceSpan.start.offset + '<'.length + element.name.length, oldContent: '', newContent: ` ${name}=${format.quote}${value}${format.quote}` };
 }
 
 /**
  * The titles standing at the top level of the branches of the control flow blocks among the given nodes,
  * when each branch holds one title at most. Empty otherwise.
  */
-function branchTitles(nodes: TemplateNode[], match: (element: TmplAstElement) => boolean): { title: TmplAstElement; block: TemplateNode }[] {
+function branchTitles(nodes: TemplateNode[], match: (element: TmplAstElement) => boolean): { title: TmplAstElement; block: TemplateNode; branch: TemplateNode[] }[] {
 	const compiler = currentSchematicContext.angularCompiler;
-	const found: { title: TmplAstElement; block: TemplateNode }[] = [];
+	const found: { title: TmplAstElement; block: TemplateNode; branch: TemplateNode[] }[] = [];
 	for (const block of nodes) {
 		for (const branch of blockBranches(block) ?? []) {
 			const matches = branch.filter((child): child is TmplAstElement => child instanceof compiler.TmplAstElement && match(child));
 			if (matches.length > 1) {
 				return [];
 			}
-			found.push(...matches.map((title) => ({ title, block })));
+			found.push(...matches.map((title) => ({ title, block, branch })));
 		}
 	}
 	return found;
@@ -104,17 +123,18 @@ function blockBranches(node: TemplateNode): TemplateNode[][] | null {
 }
 
 /** Wraps the title in the container, indented one level deeper than `parent`. */
-function wrapTitle(template: string, parent: TemplateNode, title: TmplAstElement): FileUpdate {
+function wrapTitle(template: string, parent: TemplateNode, title: TmplAstElement, format: TemplateFormat): FileUpdate {
 	const start = title.sourceSpan.start.offset;
 	const end = title.sourceSpan.end.offset;
-	const titleText = applyUpdates(template.slice(start, end), [contentClassUpdate(title, start)]);
+	const titleText = applyUpdates(template.slice(start, end), [contentClassUpdate(title, start, format)]);
+	const open = `<div class=${format.quote}${LABEL}${format.quote}>`;
 
 	const lineStart = template.lastIndexOf('\n', start - 1) + 1;
 	const titleIndent = template.slice(lineStart, start);
 
-	// The title shares its line with something else: wrap it in place.
-	if (titleIndent.trim()) {
-		return { position: start, oldContent: template.slice(start, end), newContent: `<div class="${LABEL}">${titleText}</div>` };
+	// The title shares its line with something else, or a line break cannot be added: wrap it in place.
+	if (titleIndent.trim() || !format.multiline) {
+		return { position: start, oldContent: template.slice(start, end), newContent: `${open}${titleText}</div>` };
 	}
 
 	const parentIndent = lineIndent(template, parent.sourceSpan.start.offset);
@@ -127,12 +147,12 @@ function wrapTitle(template: string, parent: TemplateNode, title: TmplAstElement
 	return {
 		position: start,
 		oldContent: template.slice(start, end),
-		newContent: `<div class="${LABEL}">\n${titleIndent}${unit}${reindented}\n${titleIndent}</div>`,
+		newContent: `${open}\n${titleIndent}${unit}${reindented}\n${titleIndent}</div>`,
 	};
 }
 
 /** Adds the `pageHeader-content-title-content` class to the title, relative to its own start. */
-function contentClassUpdate(title: TmplAstElement, titleStart: number): FileUpdate {
+function contentClassUpdate(title: TmplAstElement, titleStart: number, format: TemplateFormat): FileUpdate {
 	if (classesOf(title).includes(CONTENT)) {
 		return { position: 0, oldContent: '', newContent: '' };
 	}
@@ -142,16 +162,16 @@ function contentClassUpdate(title: TmplAstElement, titleStart: number): FileUpda
 		const value = classAttribute.value.trim();
 		return { position, oldContent: classAttribute.value, newContent: value ? `${value} ${CONTENT}` : CONTENT };
 	}
-	const update = addAttributeUpdate(title, 'class', CONTENT);
+	const update = attributeUpdate(title, 'class', CONTENT, format);
 	return { ...update, position: update.position - titleStart };
 }
 
-function todoUpdate(template: string, row: TmplAstElement): FileUpdate {
+function todoUpdate(template: string, row: TmplAstElement, format: TemplateFormat): FileUpdate {
 	const position = row.startSourceSpan.end.offset;
 	const firstChild = row.children[0] as TemplateNode | undefined;
 	const firstLineBreak = firstChild && template.slice(position, firstChild.sourceSpan.end.offset).match(/^\n[ \t]*/);
-	const indent = firstLineBreak ? firstLineBreak[0] : '';
-	return { position, oldContent: '', newContent: `${indent}<!-- ${TITLE_LABEL_TODO} -->` };
+	const indent = firstLineBreak && format.multiline ? firstLineBreak[0] : '';
+	return { position, oldContent: '', newContent: `${indent}<!-- ${titleLabelTodo(format.quote)} -->` };
 }
 
 function isHeading(element: TmplAstElement): boolean {
@@ -185,5 +205,18 @@ function lineIndent(template: string, offset: number): string {
 }
 
 export function migratePageHeaderFile(path: string, content: string): string {
-	return updateAngularTemplate(path, content, migratePageHeaderTemplate);
+	if (path.endsWith('.html')) {
+		return migratePageHeaderTemplate(content);
+	}
+	if (!path.endsWith('.ts')) {
+		return content;
+	}
+	// An inline template: its attributes take the quote its string literal does not use, and a line break only fits in backticks.
+	return updateContent(content, (updates) => {
+		for (const template of extractNgTemplates(path, content)) {
+			const literalQuote = content[template.offsetStart - 1];
+			const format = { quote: literalQuote === '"' ? "'" : '"', multiline: literalQuote === '`' };
+			updates.push({ position: template.offsetStart, oldContent: template.content, newContent: migratePageHeaderTemplate(template.content, format) });
+		}
+	});
 }

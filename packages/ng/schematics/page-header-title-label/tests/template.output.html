@@ -103,3 +103,24 @@
 		</div>
 	</div>
 </header>
+
+<header class="pageHeader">
+	<div class="pageHeader-content">
+		<div class="pageHeader-content-title">
+			@if (title) {
+				<div class="pageHeader-content-title-label">
+					<h1 class="pageHeader-content-title-content">{{ title }}</h1>
+				</div>
+				<div class="pageHeader-content-title-actions">Actions in the branch</div>
+			}
+		</div>
+		<div class="pageHeader-content-title">
+			@if (title) {
+				<div class="pageHeader-content-title-label">
+					<h1 class="pageHeader-content-title-content">{{ title }}</h1>
+				</div>
+			}
+			<div class="pageHeader-content-title-actions">Actions after the block</div>
+		</div>
+	</div>
+</header>
