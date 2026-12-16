@@ -701,6 +701,60 @@ describe('buildOptionsFromDataSource', () => {
 			select.close();
 		}));
 
+		describe('when a page refreshes its cursor before the next one is asked for', () => {
+			/** First page under the control of the test, followed by a last page */
+			function openRefreshedPage(...cursors: (string | null)[]) {
+				const page$ = new ReplaySubject<SelectDataSourcePage<TestOption>>(1);
+				const ds: CursorDs = { getOptions: vi.fn(({ page }) => (page === 0 ? page$ : of({ items: [leek] }))) };
+				const select = open(ds);
+				cursors.forEach((nextCursor) => page$.next({ items: [carrot], nextCursor }));
+				return { ds, select, page$ };
+			}
+
+			it('should send the latest cursor', fakeAsync(() => {
+				const { ds, select } = openRefreshedPage('a', 'b');
+
+				select.scroll();
+
+				expect(ds.getOptions).toHaveBeenCalledTimes(2);
+				expect(ds.getOptions).toHaveBeenLastCalledWith({ clue: '', page: 1, cursor: 'b' });
+
+				select.close();
+			}));
+
+			it('should not ask for a page once the cursor is gone', fakeAsync(() => {
+				const { ds, select } = openRefreshedPage('a', null);
+
+				select.scroll();
+
+				expect(ds.getOptions).toHaveBeenCalledTimes(1);
+
+				select.close();
+			}));
+
+			it('should paginate again when the last page gets a cursor', fakeAsync(() => {
+				const { ds, select } = openRefreshedPage(null, 'a');
+
+				select.scroll();
+
+				expect(ds.getOptions).toHaveBeenLastCalledWith({ clue: '', page: 1, cursor: 'a' });
+				expect(select.options()).toEqual([carrot, leek]);
+
+				select.close();
+			}));
+
+			it('should keep the latest cursor when the refresh fails', fakeAsync(() => {
+				const { ds, select, page$ } = openRefreshedPage('a');
+				page$.error(new Error('API error'));
+
+				select.scroll();
+
+				expect(ds.getOptions).toHaveBeenLastCalledWith({ clue: '', page: 1, cursor: 'a' });
+
+				select.close();
+			}));
+		});
+
 		it('should keep updating the last page when its data source refreshes it', fakeAsync(() => {
 			const page$ = new ReplaySubject<SelectDataSourcePage<TestOption>>(1);
 			const ds: CursorDs = { getOptions: vi.fn(() => page$) };

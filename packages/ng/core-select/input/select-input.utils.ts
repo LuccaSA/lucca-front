@@ -1,4 +1,4 @@
-import { catchError, defaultIfEmpty, defer, distinctUntilChanged, EMPTY, expand, finalize, map, Observable, of, scan, startWith, switchMap, take, takeWhile, tap, timer } from 'rxjs';
+import { catchError, defaultIfEmpty, defer, distinctUntilChanged, EMPTY, expand, filter, finalize, map, Observable, of, scan, startWith, switchMap, take, takeWhile, tap, timer } from 'rxjs';
 import { SelectDataSource, SelectDataSourcePage, SelectDataSourceParams } from '../select.model';
 
 export interface BuildOptionsFromDataSourceDeps {
@@ -13,8 +13,11 @@ interface LoadedPage<TOption> {
 	items: readonly TOption[];
 	/** Whether the data source answered with a `SelectDataSourcePage` rather than with a plain array */
 	isCursorPage: boolean;
-	/** Cursor to send with the next request: `undefined` without a cursor, `null` after the last page */
-	nextCursor: string | null | undefined;
+	/**
+	 * Cursor to send with the next request: `undefined` without a cursor, `null` after the last page.
+	 * Read it when the next page is asked for, since a page that refreshes itself can change it until then.
+	 */
+	nextCursor: () => string | null | undefined;
 	isFirstAnswer: boolean;
 }
 
@@ -95,19 +98,25 @@ function wholeList<TOption>(ds: SelectDataSource<TOption>, clue: string): Observ
  * loading for an empty one.
  */
 function accumulatedPages<TOption>(ds: SelectDataSource<TOption>, clue: string, { nextPage$, setLoading }: BuildOptionsFromDataSourceDeps): Observable<readonly TOption[]> {
-	const loadPage = (page: number, cursor?: string): Observable<LoadedPage<TOption>> =>
-		ds.getOptions(cursor === undefined ? { clue, page } : { clue, page, cursor }).pipe(
+	const loadPage = (page: number, cursor?: string): Observable<LoadedPage<TOption>> => {
+		// A failed request leaves the cursor untouched, so the next one asks for the same page again
+		let nextCursor: string | null | undefined = cursor;
+
+		return ds.getOptions(cursor === undefined ? { clue, page } : { clue, page, cursor }).pipe(
 			catchError(() => of([] as readonly TOption[])),
 			// A request completing without emitting still answers its page, rather than locking pagination
 			defaultIfEmpty([] as readonly TOption[]),
 			// A long lived data source keeps refreshing its page: those later emissions update the
 			// accumulated list, but only the first one answers the page — it alone arms the request for
 			// the next page and clears the loading row, which a refresh must leave up while a page is in flight
-			map((answer, index) => ({
-				page,
-				...(isCursorPage(answer) ? { items: answer.items, isCursorPage: true, nextCursor: answer.nextCursor ?? null } : { items: answer, isCursorPage: false, nextCursor: cursor }),
-				isFirstAnswer: index === 0,
-			})),
+			map((answer, index) => {
+				const loadedPage = { page, nextCursor: () => nextCursor, isFirstAnswer: index === 0 };
+				if (!isCursorPage(answer)) {
+					return { ...loadedPage, items: answer, isCursorPage: false };
+				}
+				nextCursor = answer.nextCursor ?? null;
+				return { ...loadedPage, items: answer.items, isCursorPage: true };
+			}),
 			tap({
 				subscribe: () => setLoading(true),
 				next: ({ isFirstAnswer }) => {
@@ -117,20 +126,20 @@ function accumulatedPages<TOption>(ds: SelectDataSource<TOption>, clue: string, 
 				},
 			}),
 		);
+	};
 
 	return loadPage(0).pipe(
 		expand(({ page, items, isCursorPage, nextCursor, isFirstAnswer }) => {
-			if (!isFirstAnswer || nextCursor === null) {
+			if (!isFirstAnswer) {
 				return EMPTY;
 			}
+			const hasNextPage = () => nextCursor() !== null;
+			const loadNextPage = () => loadPage(page + 1, nextCursor() ?? undefined);
 			// An empty page adds nothing to scroll, so the panel would never ask for the one its cursor points to
-			if (isCursorPage && items.length === 0) {
-				return loadPage(page + 1, nextCursor);
+			if (isCursorPage && items.length === 0 && hasNextPage()) {
+				return loadNextPage();
 			}
-			return nextPage$.pipe(
-				take(1),
-				switchMap(() => loadPage(page + 1, nextCursor)),
-			);
+			return nextPage$.pipe(filter(hasNextPage), take(1), switchMap(loadNextPage));
 		}),
 		scan(
 			(acc, loadedPage) => {
