@@ -15,9 +15,10 @@ Chercher `radio-input`, `radio-label` et `radiosfield` dans les templates (`.htm
 - **`.radioButtons`** : le composant de remplacement change l’apparence. Ne pas migrer, le signaler dans le rapport.
 - **Composants maison** construits sur `.radio` (étoiles, échelle de notes, libellé avant l’input, carte cliquable).
 - **`palette-*`** autre que `palette-product` : `lu-radio` ignore la palette, la couleur serait perdue. `palette-product` se retire.
+- **Champ encadré** (`mod-framed` sur le `.radiosfield` ou sur le `.form` autour) : le cadre serait perdu.
 - **Un autre champ dans une option** (texte, select) : `lu-radio` place son contenu dans un `label`. Demander au dev.
 - **Options réparties dans plusieurs composants**, ou dans un `ng-template` affiché hors du groupe : `lu-radio` doit être créé dans son `lu-radio-group-input`.
-- **`(click)` qui désélectionne l’option déjà choisie** : pas d’équivalent.
+- **`(click)` qui agit aussi sur l’option déjà choisie** (la désélectionner, par exemple) ou qui annule la sélection : pas d’équivalent.
 - **Options réparties dans plusieurs blocs**, avec chacun sa légende ou d’autres contenus.
 - Directives du projet ou `#ref` sur l’input.
 
@@ -31,9 +32,10 @@ Classe du projet sur une option ou autour : lire son CSS. Mise en page seule →
 | Légende masquée (`pr-u-mask`, `u-mask`) | `lu-form-field` avec `label` et `hiddenLabel`. Les options descendent de 4 px. |
 | Pas de légende, plusieurs options dans un `.radiosfield-input`, lui-même dans un `.radiosfield` | `lu-radio-group-input` seul, avec `class="pr-u-displayFlex pr-u-flexDirectionColumn pr-u-gap50"` |
 | Pas de légende, autres cas (une option par `.radiosfield-input`, pas de `.radiosfield`) | `lu-radio-group-input` seul, sans classe : les options se touchaient déjà |
-| `.radiosfield-input.mod-row` avec légende | `inline` sur `lu-form-field`. Les options se rapprochent d’environ 8 px. |
-| `mod-inline`, ou `mod-row` sans légende | `lu-radio-group-input` seul, avec `class="pr-u-displayFlex pr-u-flexWrapWrap pr-u-gap300"` |
+| `mod-inline` ou `.radiosfield-input.mod-row`, avec légende | `lu-form-field` avec `label` et `inline` (plus `hiddenLabel` si la légende est masquée). Les options se rapprochent d’environ 8 px. |
+| `mod-inline` ou `.radiosfield-input.mod-row`, sans légende | `lu-radio-group-input` seul, avec `class="pr-u-displayFlex pr-u-flexWrapWrap pr-u-gap300"` |
 
+- **`mod-inline` dans un `.radiosfield` sans `mod-row`** : il n’avait pas d’effet, les options s’empilaient. Les traiter comme des options sans `mod-inline`.
 - **Marges du `.radiosfield`** : sur `lu-form-field`, avec `pr-u-displayBlock`. Son élément est `inline` ici, une marge seule n’a pas d’effet.
 - **`div` autour de chaque option** dans un `mod-row` : les retirer, `inline` espace les options d’après leur position dans le groupe.
 - **Grille autour du groupe** : la garder, retirer seulement `radiosfield`. `grid-column` et son `style="--grid-colspan…"` passent sur l’élément qui remplace `.radiosfield-input`.
@@ -74,12 +76,12 @@ Ajouter `RadioGroupInputComponent` et `RadioComponent` aux `imports` du composan
 | Sur l’ancien `.radio` | Après |
 |---|---|
 | `ngModel`, `formControl`, `formControlName` (répété sur chaque option) | Une seule fois, sur `lu-radio-group-input`. Si les options n’ont pas toutes le même contrôle, laisser en l’état. |
-| `(ngModelChange)` avec `ngModel` | Une seule fois, sur le groupe. Si la fonction change selon l’option, mettre `(change)` sur chaque `lu-radio`. |
+| `(ngModelChange)` avec `ngModel` | Une seule fois, sur le groupe. Si la fonction change selon l’option, mettre `(change)` sur chaque `lu-radio` et remplacer `$event`, qui devient un événement du DOM, par la valeur de l’option : `(ngModelChange)="chooseA($event)"` devient `(change)="chooseA(option.id)"`. |
 | `(ngModelChange)` avec `formControl` ou `formControlName` | Jamais émis par le nouveau composant. Utiliser `(change)` sur le groupe si la fonction n’utilise pas `$event` ; sinon passer la valeur, avec `(change)="pick(option.id)"` sur `lu-radio`. |
 | `formControlName` (ou `formControl`) **et** `[(ngModel)]` | Garder les deux sur le groupe, mais `[ngModel]` seul : la version à double sens ne serait plus mise à jour. Ajouter `(change)="selected = option.id"` sur `lu-radio`. |
 | `value`, `[value]` | Tel quel sur `lu-radio`, sans changer le type : `value="true"` est une chaîne, `[value]="true"` un booléen. |
 | `(change)` | Sur `lu-radio`. Si la fonction lit `$event.target.value`, elle recevrait `on` : lui passer la valeur directement. |
-| `(click)` | `(change)` sur `lu-radio`. Un `(click)` y serait appelé deux fois au clic sur le libellé. |
+| `(click)` | Sur `lu-radio`, il serait appelé deux fois au clic sur le libellé. Le passer en `(change)` seulement si la fonction ne fait que réagir à un nouveau choix, en remplaçant `$event` si elle l’utilise. `(change)` n’est pas émis au clic sur l’option déjà choisie et ne peut pas annuler la sélection : si la fonction en dépend (`preventDefault()`, action à chaque clic), laisser en l’état. Dans le doute, demander au dev. |
 | `disabled`, `[disabled]` sur une option | Sur `lu-radio`. Attention : dans un `form`, avec `ngModel` et un même `name`, `[disabled]` sur une option bloquait tout le groupe. Demander au dev lequel des deux est voulu. Si tout le groupe est désactivé : `[disabled]` sur le groupe avec `ngModel`, sinon `control.disable()`. |
 | `checked` avec un contrôle | Retirer, la valeur vient du contrôle. |
 | `[checked]` ou `checked` sans contrôle | Voir ci-dessous. |
