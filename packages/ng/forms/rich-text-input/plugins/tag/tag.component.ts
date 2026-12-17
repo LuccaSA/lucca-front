@@ -1,5 +1,5 @@
 import { ConnectionPositionPair } from '@angular/cdk/overlay';
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, forwardRef, inject, input, OnDestroy, signal, viewChild, viewChildren, ViewContainerRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, forwardRef, inject, input, OnDestroy, signal, TemplateRef, viewChild, viewChildren, ViewContainerRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { mergeRegister } from '@lexical/utils';
@@ -10,9 +10,10 @@ import { LuOptionDirective, LuOptionGroupDirective } from '@lucca-front/ng/core-
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { IconComponent } from '@lucca/prisme/icon';
 import { $getNodeByKey, $getRoot, $getSelection, type Klass, type LexicalEditor, type LexicalNode, type NodeKey, SKIP_DOM_SELECTION_TAG } from 'lexical';
-import { INITIAL_UPDATE_TAG, RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
+import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
+import { INITIAL_UPDATE_TAG, LexicalNodeView, LexicalNodeViews } from '../../utils';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
-import { $createTagNode, registerTagChipsCleanup, TagNode } from './tag-node';
+import { $createTagNode, $isTagNode, TagNode } from './tag-node';
 import type { Tag } from './tag.model';
 import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
 
@@ -25,6 +26,7 @@ const areSetsEqual = (a: Set<string>, b: Set<string>): boolean => a.size === b.s
 	styleUrl: './tag.component.scss',
 	imports: [ButtonComponent, ChipComponent, IconComponent, LuSimpleSelectInputComponent, LuOptionGroupDirective, LuOptionDirective, ReactiveFormsModule, FilterPillComponent],
 	providers: [
+		LexicalNodeViews,
 		{
 			provide: RICH_TEXT_PLUGIN_COMPONENT,
 			useExisting: forwardRef(() => RichTextPluginTagComponent),
@@ -33,12 +35,14 @@ const areSetsEqual = (a: Set<string>, b: Set<string>): boolean => a.size === b.s
 })
 export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDestroy {
 	readonly #viewContainerRef = inject(ViewContainerRef);
+	readonly #nodeViews = inject(LexicalNodeViews);
 	readonly intl = input(...intlInputOptions(LU_RICH_TEXT_INPUT_TRANSLATIONS));
 
 	readonly tags = input.required<Tag[]>();
 	readonly isDisabled = signal(false);
 	readonly focusIndex = signal<number>(0);
 
+	readonly tagNodeTemplate = viewChild.required('tagNodeTemplate', { read: TemplateRef });
 	readonly focusableElements = viewChildren('focusable', { read: ElementRef });
 	readonly addTagButton = viewChild('addButton', { read: ElementRef });
 	readonly primaryTags = computed(() => this.tags().filter((t) => !t.secondary));
@@ -77,13 +81,12 @@ export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDe
 			this.editor?.update(
 				() => {
 					nodes.forEach((node) => {
-						const tagNode = $getNodeByKey<TagNode>(node);
-						if (!tagNode) {
+						const tagNode = $getNodeByKey(node);
+						if (!$isTagNode(tagNode)) {
 							return;
 						}
 						const tag = tags.find((t) => t.key === tagNode.getTagKey());
 						if (tag) {
-							tagNode.setViewContainerRef(this.#viewContainerRef);
 							tagNode.setTagDescription(tag.description ?? '').setDisabled(isDisabled);
 						} else {
 							tagNode.remove();
@@ -106,7 +109,7 @@ export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDe
 		this.editor = editor;
 
 		this.#registeredCommands = mergeRegister(
-			registerTagChipsCleanup(this.editor),
+			this.#nodeViews.register(this.editor, TagNode, (node) => this.#renderTag(node)),
 			// listen for new partial tag nodes (coming from formatters)
 			this.editor.registerMutationListener(
 				TagNode,
@@ -140,8 +143,14 @@ export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDe
 			if (!selection) {
 				selection = $getRoot().selectEnd();
 			}
-			const node = $createTagNode(tag.key, this.#viewContainerRef, tag.description);
+			const node = $createTagNode(tag.key, tag.description);
 			selection.insertNodes([node]);
+		});
+	}
+
+	removeTag(nodeKey: NodeKey): void {
+		this.editor?.update(() => {
+			$getNodeByKey(nodeKey)?.remove();
 		});
 	}
 
@@ -164,6 +173,14 @@ export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDe
 
 	ngOnDestroy() {
 		this.#registeredCommands();
+	}
+
+	// Always a new view, stale ones are destroyed by `LexicalNodeViews`
+	#renderTag(node: TagNode): LexicalNodeView {
+		const context = { key: node.getKey(), label: node.getTagDescription() ?? node.getTagKey(), disabled: node.getDisabled() };
+		const view = this.#viewContainerRef.createEmbeddedView(this.tagNodeTemplate(), context);
+		view.detectChanges();
+		return { element: view.rootNodes[0] as HTMLElement, view };
 	}
 
 	groupByTagGroup(tag: Tag) {

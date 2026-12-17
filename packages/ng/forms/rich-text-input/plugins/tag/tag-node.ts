@@ -1,96 +1,38 @@
 import {
 	$createTextNode,
-	$getNodeByKey,
+	booleanValue,
 	COMMAND_PRIORITY_NORMAL,
 	DecoratorNode,
 	type DOMConversion,
-	type DOMConversionMap,
 	type DOMExportOutput,
 	type EditorConfig,
 	type LexicalEditor,
 	type LexicalNode,
-	LexicalUpdateJSON,
 	type NodeKey,
-	SerializedLexicalNode,
-	Spread,
-	TextNode,
+	nodeSchema,
+	stringValue,
 } from 'lexical';
 
-import { ComponentRef, ViewContainerRef } from '@angular/core';
-import { ChipComponent } from '@lucca-front/ng/chip';
+import { renderLexicalNodeView } from '../../utils';
 
-export type SerializedTagNode = Spread<
-	{
-		tagKey?: string;
-		tagDescription?: string;
-		disabled?: boolean;
-	},
-	SerializedLexicalNode
->;
-
-// Chip components per editor and node key. Not stored on the nodes: Lexical clones them and reuses old instances on undo/redo.
-const tagChips = new WeakMap<LexicalEditor, Map<NodeKey, Set<ComponentRef<ChipComponent>>>>();
-
-function getTagChips(editor: LexicalEditor): Map<NodeKey, Set<ComponentRef<ChipComponent>>> {
-	let chips = tagChips.get(editor);
-	if (!chips) {
-		chips = new Map();
-		tagChips.set(editor, chips);
-	}
-	return chips;
-}
-
-/** Destroy the chip components of a tag node that are no longer in the editor DOM. */
-function destroyStaleTagChips(editor: LexicalEditor, nodeKey: NodeKey): void {
-	const chips = getTagChips(editor);
-	const refs = chips.get(nodeKey);
-	if (!refs) {
-		return;
-	}
-	const currentElement = editor.getElementByKey(nodeKey);
-	refs.forEach((ref) => {
-		if (ref.location.nativeElement !== currentElement) {
-			ref.destroy();
-			refs.delete(ref);
-		}
-	});
-	if (refs.size === 0) {
-		chips.delete(nodeKey);
-	}
-}
-
-/** Destroy stale chip components once Lexical has reconciled the DOM. */
-export function registerTagChipsCleanup(editor: LexicalEditor): () => void {
-	return editor.registerMutationListener(TagNode, (mutations) => {
-		mutations.forEach((_mutation, nodeKey) => destroyStaleTagChips(editor, nodeKey));
-	});
-}
+const tagNodeSchema = nodeSchema<TagNode>()({
+	tagKey: stringValue(),
+	tagDescription: stringValue(),
+	disabled: booleanValue(),
+});
 
 export class TagNode extends DecoratorNode<string> {
 	#tagKey: string;
 	#tagDescription?: string;
 	#disabled: boolean;
-	#viewContainerRef?: ViewContainerRef;
-
-	setViewContainerRef(vcr: ViewContainerRef): this {
-		const self = this.getWritable();
-		self.#viewContainerRef = vcr;
-		return self;
-	}
-
-	getViewContainerRef(): ViewContainerRef | undefined {
-		return this.#viewContainerRef;
-	}
-
-	constructor(tagKey = '', viewContainerRef?: ViewContainerRef, tagDescription?: string, disabled = false, key?: NodeKey) {
+	constructor(tagKey = '', tagDescription?: string, disabled = false, key?: NodeKey) {
 		super(key);
 		this.#tagKey = tagKey;
 		this.#tagDescription = tagDescription;
 		this.#disabled = disabled;
-		this.#viewContainerRef = viewContainerRef;
 	}
 
-	isDisabled(): boolean {
+	getDisabled(): boolean {
 		return this.#disabled;
 	}
 
@@ -120,12 +62,21 @@ export class TagNode extends DecoratorNode<string> {
 		return self;
 	}
 
-	static override getType(): string {
-		return 'tag';
+	override $config() {
+		return this.config('tag', {
+			extends: DecoratorNode,
+			importDOM: {
+				'#text': (domNode: Node) => domConversionFunction(domNode),
+			},
+			json: tagNodeSchema,
+		});
 	}
 
-	static override clone(node: TagNode): TagNode {
-		return new TagNode(node.#tagKey, node.#viewContainerRef, node.#tagDescription, node.#disabled, node.__key);
+	override afterCloneFrom(prevNode: this): void {
+		super.afterCloneFrom(prevNode);
+		this.#tagKey = prevNode.#tagKey;
+		this.#tagDescription = prevNode.#tagDescription;
+		this.#disabled = prevNode.#disabled;
 	}
 
 	/**
@@ -135,51 +86,16 @@ export class TagNode extends DecoratorNode<string> {
 		return this.getTextContent();
 	}
 
+	// Editable, the tag plugin renders it as a chip; read-only, it shows its description.
 	override createDOM(_config: EditorConfig, editor: LexicalEditor): HTMLElement {
-		if (this.#viewContainerRef) {
-			if (!editor.isEditable()) {
-				const span = document.createElement('span');
-				span.textContent = this.#tagDescription ?? this.#tagKey;
-				return span;
-			}
-			// Always create a new component, stale ones are destroyed by `registerTagChipsCleanup`
-			const componentRef = this.#viewContainerRef.createComponent(ChipComponent);
-			const chips = getTagChips(editor);
-			const nodeKey = this.getKey();
-			if (!chips.has(nodeKey)) {
-				chips.set(nodeKey, new Set());
-			}
-			chips.get(nodeKey)?.add(componentRef);
-
-			// Set inputs on the component instance
-			componentRef.setInput('unkillable', false);
-			componentRef.setInput('palette', 'product');
-			componentRef.setInput('disabled', this.#disabled);
-
-			// Get the component's DOM element
-			const componentElement = componentRef.location.nativeElement as HTMLElement;
-			const textNode = document.createTextNode(this.#tagDescription ?? this.#tagKey);
-			componentElement.insertBefore(textNode, componentElement.firstChild);
-			componentElement.classList.add('mod-S');
-			componentElement.classList.add('richTextField-content-chip');
-
-			// Add click handler ONLY to the delete button, not the whole chip
-			componentRef.instance.kill.subscribe(() => {
-				editor.update(() => {
-					$getNodeByKey(nodeKey)?.remove();
-				});
-			});
-
-			// Return the component's DOM element
-			return componentElement;
+		if (!editor.isEditable()) {
+			return createSpan(this.#tagDescription ?? this.#tagKey);
 		}
-		const element = document.createElement('span');
-		element.textContent = this.getTextContent();
-		return element;
+		return renderLexicalNodeView(this, editor) ?? createSpan(this.getTextContent());
 	}
 
 	override updateDOM(prevNode: TagNode, _dom: HTMLElement, _config: EditorConfig): boolean {
-		return this.#tagDescription !== prevNode.#tagDescription || this.#tagKey !== prevNode.#tagKey || this.#disabled !== prevNode.#disabled || this.#viewContainerRef !== prevNode.#viewContainerRef;
+		return this.#tagDescription !== prevNode.#tagDescription || this.#tagKey !== prevNode.#tagKey || this.#disabled !== prevNode.#disabled;
 	}
 
 	override exportDOM(): DOMExportOutput {
@@ -187,37 +103,16 @@ export class TagNode extends DecoratorNode<string> {
 		return { element };
 	}
 
-	static override importDOM(): DOMConversionMap {
-		const importers = TextNode.importDOM();
-		return {
-			...importers,
-			'#text': (domNode: Node) => domConversionFunction(domNode),
-		};
-	}
-
-	static override importJSON(serializedNode: SerializedTagNode): TagNode {
-		return $createTagNode().updateFromJSON(serializedNode);
-	}
-
-	override updateFromJSON(serializedNode: LexicalUpdateJSON<SerializedTagNode>): this {
-		return super
-			.updateFromJSON(serializedNode)
-			.setTagDescription(serializedNode.tagDescription ?? '')
-			.setTagKey(serializedNode.tagKey ?? '')
-			.setDisabled(serializedNode.disabled ?? false);
-	}
-
-	override exportJSON(): SerializedTagNode {
-		return {
-			...super.exportJSON(),
-			...{ tagDescription: this.#tagDescription, tagKey: this.#tagKey, disabled: this.#disabled },
-		};
-	}
-
 	override getTextContent(): string {
 		// node must have text content or it will be ignored when formatting
 		return `{{${this.#tagKey}}}`;
 	}
+}
+
+function createSpan(text: string): HTMLElement {
+	const span = document.createElement('span');
+	span.textContent = text;
+	return span;
 }
 
 function domConversionFunction(domNode: Node): DOMConversion {
@@ -255,8 +150,8 @@ function domConversionFunction(domNode: Node): DOMConversion {
 	};
 }
 
-export function $createTagNode(key = '', viewContainerRef?: ViewContainerRef, description?: string): TagNode {
-	return new TagNode(key, viewContainerRef, description);
+export function $createTagNode(key = '', description?: string): TagNode {
+	return new TagNode(key, description);
 }
 
 export function $isTagNode(node: LexicalNode | null | undefined): node is TagNode {

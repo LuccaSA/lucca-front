@@ -1,7 +1,7 @@
-import { $getSelection, $isRangeSelection, COMMAND_PRIORITY_NORMAL, createCommand, INSERT_PARAGRAPH_COMMAND, KEY_ENTER_COMMAND, LexicalEditor, SELECTION_CHANGE_COMMAND } from 'lexical';
+import { $getSelection, $isRangeSelection, COMMAND_PRIORITY_NORMAL, createCommand, INSERT_PARAGRAPH_COMMAND, KEY_ENTER_COMMAND, LexicalEditor } from 'lexical';
 import { $handleListInsertParagraph, $insertList, $removeList, ListNode, ListType } from '@lexical/list';
 import { $getNearestNodeOfType, mergeRegister } from '@lexical/utils';
-import { getSelectedNode } from '../../utils';
+import { getSelectedNode, registerSelectionStateListener } from '../../utils';
 
 export const FORMAT_LIST = createCommand<ListType>('FORMAT_LIST');
 
@@ -18,7 +18,6 @@ export function registerListsGlobal(editor: LexicalEditor) {
 						$removeList();
 					} else if (parent) {
 						parent.setListType(type);
-						editor.dispatchCommand(SELECTION_CHANGE_COMMAND, undefined);
 					} else {
 						$insertList(type);
 					}
@@ -54,17 +53,5 @@ export function registerListsGlobal(editor: LexicalEditor) {
 }
 
 export function registerListsSelectionChange(editor: LexicalEditor, type: ListType, onselectionchange: (isList: boolean) => void) {
-	return editor.registerCommand(
-		SELECTION_CHANGE_COMMAND,
-		() => {
-			const selection = $getSelection();
-			if ($isRangeSelection(selection)) {
-				const node = getSelectedNode(selection);
-				const parent = $getNearestNodeOfType(node, ListNode);
-				onselectionchange(Boolean(parent && parent.getListType() === type));
-			}
-			return false;
-		},
-		COMMAND_PRIORITY_NORMAL,
-	);
+	return registerSelectionStateListener(editor, (selection) => $getNearestNodeOfType(getSelectedNode(selection), ListNode)?.getListType() === type, onselectionchange);
 }

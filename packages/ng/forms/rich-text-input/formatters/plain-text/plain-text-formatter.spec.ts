@@ -28,7 +28,7 @@ describe(PlainTextFormatter.name, () => {
 	});
 
 	function $getFirstParagraphChildren(): LexicalNode[] {
-		return $getRoot().getFirstChildOrThrow<ParagraphNode>().getChildren();
+		return ($getRoot().getFirstChildOrThrow() as ParagraphNode).getChildren();
 	}
 
 	function describeNode(node: LexicalNode): string {
@@ -65,8 +65,8 @@ describe(PlainTextFormatter.name, () => {
 			// Simulates what Lexical does on paste in plain-text mode: the clipboard text is inserted as raw text
 			editor.update(
 				() => {
-					const paragraph = $getRoot().getFirstChildOrThrow<ParagraphNode>();
-					paragraph.getFirstChildOrThrow<TextNode>().select(6, 6).insertRawText('{{tag1}} ');
+					const paragraph = $getRoot().getFirstChildOrThrow() as ParagraphNode;
+					(paragraph.getFirstChildOrThrow() as TextNode).select(6, 6).insertRawText('{{tag1}} ');
 				},
 				{ discrete: true },
 			);

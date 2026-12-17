@@ -54,3 +54,7 @@
 		</div>
 	}
 </div>
+
+<ng-template #tagNodeTemplate let-key="key" let-label="label" let-disabled="disabled">
+	<lu-chip palette="product" size="S" [disabled]="disabled" (kill)="removeTag(key)" class="richTextField-content-chip">{{ label }}</lu-chip>
+</ng-template>

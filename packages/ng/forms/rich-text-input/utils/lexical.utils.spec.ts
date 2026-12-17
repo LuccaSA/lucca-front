@@ -1,5 +1,5 @@
 import { $createParagraphNode, $createRangeSelection, $createTextNode, $getRoot, $getSelection, $isRangeSelection, createEditor, LexicalEditor, LexicalNode, RootNode, TextNode } from 'lexical';
-import { getSelectedNode, replaceTextNodeContentPartWith } from './lexical.utils';
+import { getSelectedNode } from './lexical.utils';
 
 describe('Lexical Utils', () => {
 	// Do not mock LexicalEditor: we need most functionalities for tests to have sense
@@ -11,43 +11,6 @@ describe('Lexical Utils', () => {
 		document.body.appendChild(container);
 		editor = createEditor();
 		editor.setRootElement(container);
-	});
-
-	describe('replaceTextNodeContentPartWith', () => {
-		it(`should insert node inside text`, () => {
-			expect.hasAssertions();
-			let root: RootNode = undefined as unknown as RootNode;
-			editor.update(() => {
-				root = $getRoot();
-				const p = $createParagraphNode();
-				const text = $createTextNode('test');
-
-				p.append(text);
-				root.append(p);
-
-				replaceTextNodeContentPartWith(text, 1, 3, () => $createTextNode('hello'));
-				expect(root.getTextContent()).toEqual('thellot');
-			});
-		});
-
-		it(`should keep text style before and after`, () => {
-			expect.hasAssertions();
-			let root: RootNode = undefined as unknown as RootNode;
-			editor.update(() => {
-				root = $getRoot();
-				const p = $createParagraphNode();
-				const text = $createTextNode('test');
-				text.setFormat('bold');
-
-				p.append(text);
-				root.append(p);
-
-				replaceTextNodeContentPartWith(text, 1, 3, () => $createTextNode('hello'));
-				expect(root.getAllTextNodes()[0].getFormat()).toEqual(1);
-				expect(root.getAllTextNodes()[1].getFormat()).toEqual(0);
-				expect(root.getAllTextNodes()[2].getFormat()).toEqual(1);
-			});
-		});
 	});
 
 	describe(`getSelectedNode`, () => {
