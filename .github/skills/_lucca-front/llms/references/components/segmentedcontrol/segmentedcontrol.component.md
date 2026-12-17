@@ -22,6 +22,7 @@ Component selector : `lu-segmented-control`
 
 ```js
 import { SegmentedControlTabsComponent, SegmentedControlTabsPanelComponent } from '@lucca-front/ng/segmentedControlTabs';
+import { SegmentedControlTabsPanelLabelDirective } from '@lucca-front/ng/segmented-control-tabs';
 ```
 
 ```html
@@ -45,6 +46,7 @@ import { SegmentedControlTabsComponent, SegmentedControlTabsPanelComponent } fro
 
 ```js
 import { SegmentedControlComponent, SegmentedControlFilterComponent } from '@lucca-front/ng/segmented-control';
+import { SegmentedControlFilterLabelDirective } from '@lucca-front/ng/segmented-control';
 ```
 
 ```html

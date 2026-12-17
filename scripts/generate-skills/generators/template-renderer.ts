@@ -269,7 +269,9 @@ function buildStoryContext(slug: string, example: StoryExample, scssImport?: str
 
 	// An HTML/CSS story's own imports are Storybook plumbing, never consumer imports — only
 	// ZeroHeight can supply TypeScript for one.
-	const tsLines = dedupe(example.zhTsImports?.length ? example.zhTsImports : isHtml ? [] : example.imports);
+	const curated = example.zhTsImports ?? [];
+	const storyImports = isHtml ? [] : example.imports;
+	const tsLines = dedupe(curated.length > 0 ? [...curated, ...missingComponentImports(storyImports, curated)] : storyImports);
 
 	return {
 		slug,
@@ -283,6 +285,22 @@ function buildStoryContext(slug: string, example: StoryExample, scssImport?: str
 		scssImport: scssLines.length > 0 ? scssLines.join('\n') : undefined,
 		snippets: example.zhSnippets ?? [],
 	};
+}
+
+/**
+ * Components and directives a story imports from Lucca Front and that the curated ZeroHeight imports leave
+ * out: a `lu-skeleton-index-table` example also needs the `lu-index-table` around it. Constants
+ * (`PALETTE`…) only feed the controls of the story, so they are dropped.
+ */
+export function missingComponentImports(storyImports: string[], curatedImports: string[]): string[] {
+	const symbols = (line: string) => (/\{([^}]*)\}/.exec(line)?.[1] ?? '').split(',').map((name) => name.trim());
+	const curated = new Set(curatedImports.flatMap(symbols));
+
+	return storyImports.flatMap((line) => {
+		const entrypoint = /from\s*['"](@lucca(?:-front)?\/[^'"]+)['"]/.exec(line)?.[1];
+		const missing = symbols(line).filter((name) => /(Component|Directive|Module)$/.test(name) && !curated.has(name));
+		return entrypoint && missing.length > 0 ? [`import { ${missing.join(', ')} } from '${entrypoint}';`] : [];
+	});
 }
 
 /**

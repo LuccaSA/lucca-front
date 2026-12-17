@@ -32,7 +32,7 @@ import { CARD_HEADING_LEVEL, CARD_SIZE, CardActionDirective, CardComponent } fro
 ```
 
 ```html
-<lu-card headingLevel="3" size="M">
+<lu-card headingLevel="3">
 	<a href="#" luCardAction>Title</a>
 	Card content
 </lu-card>

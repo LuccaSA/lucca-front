@@ -62,6 +62,7 @@ Component selector : `lu-skeleton-index-table`
 
 ```js
 import { SkeletonIndexTableComponent } from '@lucca-front/ng/skeleton';
+import { IndexTableComponent, IndexTableHeadComponent, IndexTableRowCellHeaderComponent, IndexTableRowComponent } from '@lucca-front/ng/index-table';
 ```
 
 ```html

@@ -11,7 +11,7 @@ import { CardComponent, CardActionDirective, CardWrapperComponent } from '@lucca
 ## Basic Usage
 
 ```html
-<lu-card headingLevel="3" size="M"> <a href="#" luCardAction>Title</a> Card content
+<lu-card headingLevel="3"> <a href="#" luCardAction>Title</a> Card content
 </lu-card>
 ```
 

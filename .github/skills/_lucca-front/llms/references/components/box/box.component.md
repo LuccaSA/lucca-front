@@ -341,7 +341,7 @@ Classe CSS : `.box`
 				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
 			</ul>
 		</span>
-		<lu-icon class="boxDisclosure-summary-chevron" icon="arrowChevronBottom" />
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
 	</summary>
 	<div class="boxDisclosure-details">Custom content</div>
 </details>
@@ -368,7 +368,7 @@ Classe CSS : `.box`
 				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
 			</ul>
 		</span>
-		<lu-icon class="boxDisclosure-summary-chevron" icon="arrowChevronBottom" />
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
 	</summary>
 	<div class="boxDisclosure-details">Custom content</div>
 </details>
@@ -384,7 +384,7 @@ Classe CSS : `.box`
 				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
 			</ul>
 		</span>
-		<lu-icon class="boxDisclosure-summary-chevron" icon="arrowChevronBottom" />
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
 	</summary>
 	<div class="boxDisclosure-details">Custom content</div>
 </details>
@@ -400,7 +400,7 @@ Classe CSS : `.box`
 				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
 			</ul>
 		</span>
-		<lu-icon class="boxDisclosure-summary-chevron" icon="arrowChevronBottom" />
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
 	</summary>
 	<div class="boxDisclosure-details">Custom content</div>
 </details>
@@ -416,7 +416,7 @@ Classe CSS : `.box`
 				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
 			</ul>
 		</span>
-		<lu-icon class="boxDisclosure-summary-chevron" icon="arrowChevronBottom" />
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
 	</summary>
 	<div class="boxDisclosure-details">Custom content</div>
 </details>
@@ -432,7 +432,7 @@ Classe CSS : `.box`
 				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
 			</ul>
 		</span>
-		<lu-icon class="boxDisclosure-summary-chevron" icon="arrowChevronBottom" />
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
 	</summary>
 	<div class="boxDisclosure-details">Custom content</div>
 </details>

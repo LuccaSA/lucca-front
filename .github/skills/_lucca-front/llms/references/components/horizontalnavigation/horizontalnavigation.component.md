@@ -23,6 +23,7 @@ Component selector : `lu-horizontal-navigation`
 
 ```js
 import { HorizontalNavigationComponent, HorizontalNavigationLinkDirective } from '@lucca-front/ng/horizontal-navigation';
+import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 ```
 
 ```html
@@ -44,6 +45,7 @@ import { HorizontalNavigationComponent, HorizontalNavigationLinkDirective } from
 
 ```js
 import { HorizontalNavigationComponent, HorizontalNavigationTabComponent } from '@lucca-front/ng/horizontal-navigation';
+import { HorizontalNavigationLinkDirective } from '@lucca-front/ng/horizontal-navigation';
 ```
 
 ```html
