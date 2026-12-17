@@ -93,9 +93,12 @@ export function getGroupTemplateLocation(hasGrouping: Signal<boolean>, clue: Sig
  *
  * Pagination is driven by the scroll event: reaching the bottom of the viewport asks the consumer
  * for the next page. A page that doesn't overflow the viewport therefore never asks for anything —
- * there is nothing to scroll. The popover panel caps its content at 20rem, which a page of options
- * always overflows, so this never came up; the bottom sheet is only as tall as its content instead,
- * so a first page of a few options leaves it short of a scrollbar and pagination stops right there.
+ * there is nothing to scroll. The bottom sheet is only as tall as its content, so a first page of a
+ * few options leaves it short of a scrollbar and pagination stops right there. The popover panel caps
+ * its content at 20rem, which a full page overflows, but not a short one — an API that filters after
+ * paginating can answer a few options and still a cursor to the next page.
+ *
+ * Offset pagination pays for it with one request that comes back empty, when the whole list fits.
  *
  * So the viewport is measured again after every render and, while it still can't scroll, the next
  * page is requested. The option count is what guards against an endless loop: a page that brought
@@ -131,6 +134,12 @@ export function fillScrollViewport({
 			const count = optionCount();
 
 			if (!element || loading() || count === 0 || count === lastRequestedCount) {
+				return;
+			}
+
+			// A viewport with no height isn't laid out (hidden, or a DOM without layout): it tells nothing about
+			// what is left to scroll, and taking it for an empty one would ask for pages nobody can see
+			if (element.clientHeight === 0) {
 				return;
 			}
 
