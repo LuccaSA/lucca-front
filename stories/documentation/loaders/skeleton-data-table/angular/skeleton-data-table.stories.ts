@@ -32,7 +32,7 @@ export const Template: StoryObj<SkeletonDataTableComponent> = {
 			table: { category: 'inputs', defaultValue: { summary: '8' } },
 		},
 		colsAlign: {
-			description: 'Alignement horizontal du contenu des colonnes. La clé correspond au numéro de la colonne (en partant de 0).',
+			description: 'Alignement horizontal du contenu des colonnes. La clé correspond au numéro de la colonne (en partant de 1).',
 			table: { category: 'inputs', type: { summary: "Record<number, 'start' | 'center' | 'end'>" }, defaultValue: { summary: '{}' } },
 		},
 	},
@@ -41,6 +41,6 @@ export const Template: StoryObj<SkeletonDataTableComponent> = {
 		dataTableBodyOnly: false,
 		cols: 5,
 		rows: 8,
-		colsAlign: { '3': 'center', '4': 'end' },
+		colsAlign: { '4': 'center', '5': 'end' },
 	},
 };
