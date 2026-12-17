@@ -13,7 +13,7 @@ import {
 	stringValue,
 } from 'lexical';
 
-import { renderNodeView } from '../../utils';
+import { renderLexicalNodeView } from '../../utils';
 
 const tagNodeSchema = nodeSchema<TagNode>()({
 	tagKey: stringValue(),
@@ -91,7 +91,7 @@ export class TagNode extends DecoratorNode<string> {
 		if (!editor.isEditable()) {
 			return createSpan(this.#tagDescription ?? this.#tagKey);
 		}
-		return renderNodeView(this, editor) ?? createSpan(this.getTextContent());
+		return renderLexicalNodeView(this, editor) ?? createSpan(this.getTextContent());
 	}
 
 	override updateDOM(prevNode: TagNode, _dom: HTMLElement, _config: EditorConfig): boolean {

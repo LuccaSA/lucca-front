@@ -11,7 +11,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { IconComponent } from '@lucca/prisme/icon';
 import { $getNodeByKey, $getRoot, $getSelection, type Klass, type LexicalEditor, type LexicalNode, type NodeKey, SKIP_DOM_SELECTION_TAG } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
-import { INITIAL_UPDATE_TAG, NodeView, NodeViews } from '../../utils';
+import { INITIAL_UPDATE_TAG, LexicalNodeView, LexicalNodeViews } from '../../utils';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
 import { $createTagNode, $isTagNode, TagNode } from './tag-node';
 import type { Tag } from './tag.model';
@@ -26,7 +26,7 @@ const areSetsEqual = (a: Set<string>, b: Set<string>): boolean => a.size === b.s
 	styleUrl: './tag.component.scss',
 	imports: [ButtonComponent, ChipComponent, IconComponent, LuSimpleSelectInputComponent, LuOptionGroupDirective, LuOptionDirective, ReactiveFormsModule, FilterPillComponent],
 	providers: [
-		NodeViews,
+		LexicalNodeViews,
 		{
 			provide: RICH_TEXT_PLUGIN_COMPONENT,
 			useExisting: forwardRef(() => RichTextPluginTagComponent),
@@ -35,7 +35,7 @@ const areSetsEqual = (a: Set<string>, b: Set<string>): boolean => a.size === b.s
 })
 export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDestroy {
 	readonly #viewContainerRef = inject(ViewContainerRef);
-	readonly #nodeViews = inject(NodeViews);
+	readonly #nodeViews = inject(LexicalNodeViews);
 	readonly intl = input(...intlInputOptions(LU_RICH_TEXT_INPUT_TRANSLATIONS));
 
 	readonly tags = input.required<Tag[]>();
@@ -175,8 +175,8 @@ export class RichTextPluginTagComponent implements RichTextPluginComponent, OnDe
 		this.#registeredCommands();
 	}
 
-	// Always a new view, stale ones are destroyed by `NodeViews`
-	#renderTag(node: TagNode): NodeView {
+	// Always a new view, stale ones are destroyed by `LexicalNodeViews`
+	#renderTag(node: TagNode): LexicalNodeView {
 		const context = { key: node.getKey(), label: node.getTagDescription() ?? node.getTagKey(), disabled: node.getDisabled() };
 		const view = this.#viewContainerRef.createEmbeddedView(this.tagNodeTemplate(), context);
 		view.detectChanges();

@@ -1,6 +1,6 @@
 import { LinkAttributes, LinkNode } from '@lexical/link';
 import { DOMExportOutput, EditorConfig, ElementDOMSlot, LexicalEditor, type NodeKey } from 'lexical';
-import { renderNodeView } from '../../utils';
+import { renderLexicalNodeView } from '../../utils';
 
 export class PopoverLinkNode extends LinkNode {
 	override $config() {
@@ -9,7 +9,7 @@ export class PopoverLinkNode extends LinkNode {
 
 	// LinkNode omits the editor Lexical passes to every node: optional to stay compatible, absent only when called directly.
 	override createDOM(config: EditorConfig, editor?: LexicalEditor): HTMLElement {
-		return (editor && renderNodeView(this, editor)) ?? super.createDOM(config);
+		return (editor && renderLexicalNodeView(this, editor)) ?? super.createDOM(config);
 	}
 
 	override getDOMSlot(element: HTMLElement): ElementDOMSlot {

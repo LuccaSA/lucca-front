@@ -11,7 +11,7 @@ import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { $getSelection, $isRangeSelection, LexicalEditor } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
-import { getSelectedNode, NodeView, NodeViews } from '../../utils';
+import { getSelectedNode, LexicalNodeView, LexicalNodeViews } from '../../utils';
 import { LinkTemplateContext } from './link-template-context';
 import { LinkDialogComponent } from './link-dialog';
 import { FORMAT_LINK, registerLink, registerLinkSelectionChange } from './link.command';
@@ -32,7 +32,7 @@ const EMAIL_REGEX = /(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@
 	},
 	providers: [
 		provideLuDialog(),
-		NodeViews,
+		LexicalNodeViews,
 		{
 			provide: RICH_TEXT_PLUGIN_COMPONENT,
 			useExisting: forwardRef(() => LinkComponent),
@@ -42,7 +42,7 @@ const EMAIL_REGEX = /(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@
 export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 	readonly #luDialogService = inject(LuDialogService);
 	readonly #viewContainerRef = inject(ViewContainerRef);
-	readonly #nodeViews = inject(NodeViews);
+	readonly #nodeViews = inject(LexicalNodeViews);
 
 	readonly linkNodeTemplate = viewChild.required('linkNodeTemplate', { read: TemplateRef });
 	readonly element = viewChild.required('element', { read: ElementRef<HTMLButtonElement> });
@@ -105,8 +105,8 @@ export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 		this.#registeredCommands();
 	}
 
-	// Always a new view, as Lexical injects the link text inside: stale ones are destroyed by `NodeViews`
-	#renderLink(node: PopoverLinkNode | PopoverAutoLinkNode, isAutoLink: boolean): NodeView {
+	// Always a new view, as Lexical injects the link text inside: stale ones are destroyed by `LexicalNodeViews`
+	#renderLink(node: PopoverLinkNode | PopoverAutoLinkNode, isAutoLink: boolean): LexicalNodeView {
 		const context: LinkTemplateContext = {
 			href: node.sanitizeUrl(node.getURL()),
 			title: node.getTitle() ?? undefined,
