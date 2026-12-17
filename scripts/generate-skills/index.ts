@@ -45,7 +45,7 @@ import os from 'os';
 import path from 'path';
 import { extractPackageAPI } from './collectors/ast-extractor';
 import { promoteEagerly } from './collectors/git-snapshot';
-import { fetchStorybookIndex, restrictToStoryFamily, setStorybookIndexFile } from './collectors/storybook';
+import { collectStoryFamilies, fetchStorybookIndex, restrictToStoryFamily, setStorybookIndexFile } from './collectors/storybook';
 import {
 	readStorySourceFromGit,
 	findInputDescription,
@@ -921,7 +921,8 @@ async function processVersion(resolution: MinorResolution, config: ReturnType<ty
 			}
 
 			// 3. Storybook match
-			const sbGroup = restrictToStoryFamily(storybookMap.get(entry.storybookSlug) ?? null, entry.storybookFamily, slug);
+			const ownGroup = storybookMap.get(entry.storybookSlug) ?? null;
+			const sbGroup = entry.storybookFamilies ? collectStoryFamilies(storybookMap, ownGroup, entry.storybookFamilies, slug) : restrictToStoryFamily(ownGroup, entry.storybookFamily, slug);
 
 			// 4. Story source code + input descriptions.
 			// Component input defaults feed the story renderer's generateInputs, so default-valued

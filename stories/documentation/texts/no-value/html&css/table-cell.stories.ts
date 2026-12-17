@@ -18,7 +18,7 @@ export const TableCell: StoryObj<NoValueTableCellStory> = {
 	</thead>
 	<tbody class="indexTable-body">
 		<tr class="indexTable-body-row">
-			<td class="indexTable-body-row-cell"><span aria-hidden="true" data-content-before="—"></span></td>
+			<td class="indexTable-body-row-cell"><span aria-hidden="true" data-content-before="—"></span><span class="pr-u-mask">Non renseigné</span></td>
 		</tr>
 	</tbody>
 </table>`,

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { restrictToStoryFamily } from './storybook';
+import { collectStoryFamilies, restrictToStoryFamily } from './storybook';
 import { StorybookGroup } from '../types';
 
 function group(titles: string[], docsTitle?: string): StorybookGroup {
@@ -60,5 +60,56 @@ describe('restrictToStoryFamily', () => {
 		);
 
 		expect(g!.docsEntry).toBeNull();
+	});
+});
+
+/** A component documented under several names is split into groups that match no component, and were skipped. */
+describe('collectStoryFamilies', () => {
+	const tableCard = group(['Documentation/Listings/Table/Card'], 'Documentation/Listings/Table/Card');
+	const card2 = group(['Documentation/Structure/Card2/Angular/Basic', 'Documentation/Structure/Card2/HTML&CSS/Basic'], 'Documentation/Structure/Card2/Angular/Basic');
+	const index = new Map([
+		['card', tableCard],
+		['card2', card2],
+	]);
+
+	it('gathers the families in their order, and links to the docs page of the first', () => {
+		const g = collectStoryFamilies(index, tableCard, ['Documentation/Structure/Card2', 'Documentation/Listings/Table/Card'], 'card');
+
+		expect(g!.stories.map((s) => s.title)).toEqual([...card2.stories, ...tableCard.stories].map((s) => s.title));
+		expect(g!.docsEntry).toBe(card2.docsEntry);
+	});
+
+	it('takes the sub-titles of a family, and prefers the docs page of the component', () => {
+		const skeleton = group(['Documentation/Loaders/Skeleton'], 'Documentation/Loaders/Skeleton');
+		const text = group(['Documentation/Loaders/Skeleton/Skeleton Text'], 'Documentation/Loaders/Skeleton/Skeleton Text');
+		const other = group(['Documentation/Loaders/SkeletonLegacy']);
+		const g = collectStoryFamilies(
+			new Map([
+				['skeleton-text', text],
+				['skeletonlegacy', other],
+				['skeleton', skeleton],
+			]),
+			skeleton,
+			['Documentation/Loaders/Skeleton'],
+			'skeleton',
+		);
+
+		expect(g!.stories).toEqual([...skeleton.stories, ...text.stories]);
+		expect(g!.docsEntry).toBe(skeleton.docsEntry);
+	});
+
+	it('skips a family this version does not have', () => {
+		const g = collectStoryFamilies(new Map([['card', tableCard]]), tableCard, ['Documentation/Structure/Card2', 'Documentation/Listings/Table/Card'], 'card');
+
+		expect(g!.stories).toEqual(tableCard.stories);
+		expect(g!.docsEntry).toBe(tableCard.docsEntry);
+	});
+
+	it('keeps the group when no family matches, rather than emptying the page', () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+		expect(collectStoryFamilies(index, tableCard, ['Documentation/Gone/Away'], 'card')).toBe(tableCard);
+		expect(warn).toHaveBeenCalled();
+		warn.mockRestore();
 	});
 });

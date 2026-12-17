@@ -8,6 +8,13 @@
 import { CardComponent, CardActionDirective, CardWrapperComponent } from '@lucca-front/ng/card';
 ```
 
+## Basic Usage
+
+```html
+<lu-card headingLevel="3" size="M"> <a href="#" luCardAction>Title</a> Card content
+</lu-card>
+```
+
 ## API Reference
 
 ### CardComponent (component)
@@ -18,9 +25,9 @@ import { CardComponent, CardActionDirective, CardWrapperComponent } from '@lucca
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `headingLevel` | `headingLevel` | `number` | `3` | — | `luNumberAttribute` | — |
-| `size` | `size` | `CardSize \| null` | `null` | — | — | — |
-| `bubbleIcon` | `bubbleIcon` | `LuccaIcon` | — | — | — | — |
+| `headingLevel` | `headingLevel` | `number` | `3` | — | `luNumberAttribute` | Niveau de titre de la carte. |
+| `size` | `size` | `CardSize \| null` | `null` | — | — | Taille de la carte. |
+| `bubbleIcon` | `bubbleIcon` | `LuccaIcon` | — | — | — | Icône décorative dans une bulle avant le titre. Pour un autre contenu, projeter un élément `cardHeaderStartSlot`. |
 
 ### CardActionDirective (directive)
 
@@ -34,10 +41,10 @@ import { CardComponent, CardActionDirective, CardWrapperComponent } from '@lucca
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `grid` | `grid` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `plain` | `plain` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
-| `size` | `size` | `CardSize \| null` | `null` | — | — | — |
+| `grid` | `grid` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les cartes en colonnes au lieu de les empiler. |
+| `plain` | `plain` | `boolean` | `false` | — | `luBooleanAttribute` | Retire le fond et le padding autour des cartes. |
+| `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | Niveau de titre de la carte. |
+| `size` | `size` | `CardSize \| null` | `null` | — | — | Taille de la carte. |
 
 ## Type definitions
 
@@ -47,4 +54,4 @@ import { CardComponent, CardActionDirective, CardWrapperComponent } from '@lucca
 
 - 📝 [Code & implementation](./card.component.md)
 - 🎨 [Design guidelines](./card.design.md)
-- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-listings-table-card--docs)
+- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-card2-angular-basic--docs)

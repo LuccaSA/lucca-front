@@ -168,6 +168,40 @@ export function belongsToStoryFamily(title: string, familyRoot: string): boolean
 }
 
 /**
+ * Gathers, from the whole index, the stories of the families a component declares in `storybookFamilies`.
+ *
+ * A group is keyed on one segment of the title, so a component documented under several names is split into
+ * several groups, and discovery skips those named after no component: `Structure/Card2` never reached the
+ * `card` page, nor `Loaders/Skeleton/Skeleton Text` the `skeleton` one.
+ *
+ * Families are read in the declared order, and the first one with a docs page gives the Storybook link. A
+ * family absent from this version is skipped. When none matches, the group of the component is returned
+ * untouched, with a warning.
+ */
+export function collectStoryFamilies(storybookMap: Map<string, StorybookGroup>, group: StorybookGroup | null, storybookFamilies: string[], slug: string): StorybookGroup | null {
+	const roots = storybookFamilies.map(storyFamilyRoot).filter((root) => root !== null);
+	// The component's own group first: its docs page wins over the one of a sub-component of the same family.
+	const groups = [group, ...[...storybookMap.values()].filter((other) => other !== group)].filter((candidate) => candidate !== null);
+
+	const stories = new Set<StorybookStory>();
+	let docsEntry: StorybookDocsEntry | null = null;
+	for (const root of roots) {
+		for (const candidate of groups) {
+			candidate.stories.filter(({ title }) => belongsToStoryFamily(title, root)).forEach((story) => stories.add(story));
+			if (!docsEntry && candidate.docsEntry && belongsToStoryFamily(candidate.docsEntry.title, root)) {
+				docsEntry = candidate.docsEntry;
+			}
+		}
+	}
+
+	if (stories.size === 0) {
+		console.warn(`   ⚠️  ${slug} : aucune story dans les familles "${storybookFamilies.join('", "')}" — réglage ignoré`);
+		return group;
+	}
+	return { storybookName: slug, slug, category: roots[0].split('/')[1], ...group, stories: [...stories], docsEntry };
+}
+
+/**
  * Narrows a Storybook group to the story family the component map declares.
  *
  * `groupStoriesByComponent` keys a group on the component segment of the title, so two unrelated

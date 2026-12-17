@@ -37,6 +37,10 @@ export interface ComponentMetadata {
 	 * On an entry with no Storybook group of its own but an Angular entrypoint, it also names the group to
 	 * take stories from: the first group holding a story of that family (`calendar2` in `calendar`). */
 	storybookFamily?: string;
+	/** Storybook titles of every story family the page shows, e.g. `["Documentation/Structure/Box",
+	 * "Documentation/Structure/BoxDisclosure"]`, when the component is documented under several names. The
+	 * first one gives the Storybook link. Replaces the component's own group, so list its family too. */
+	storybookFamilies?: string[];
 	/** One line, in English, on what the component is for. Rendered at the top of `<slug>.md` and next to
 	 * its link in `llms.txt`, where an agent picks a component before opening any page. */
 	description?: string;
@@ -181,6 +185,7 @@ export function discoverComponents(storybookMap: Map<string, StorybookGroup>, ve
 			storybookSlug: sbSlug,
 			storybookPath: group.docsEntry?.title,
 			storybookFamily: meta?.storybookFamily,
+			storybookFamilies: meta?.storybookFamilies,
 			category: group.category,
 			ngPackage,
 			ngSelectors: meta?.ngSelectors,
@@ -214,6 +219,7 @@ export function discoverComponents(storybookMap: Map<string, StorybookGroup>, ve
 		const entry: ComponentEntry = {
 			storybookSlug: borrowed?.slug,
 			storybookFamily: meta.storybookFamily,
+			storybookFamilies: meta.storybookFamilies,
 			category: borrowed?.category ?? 'Unknown',
 			ngPackage,
 			ngSelectors: meta.ngSelectors,

@@ -42,7 +42,7 @@ import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 | `theme` | `theme` | `'white' \| 'neutral' \| 'sunken' \| 'fancyWhite' \| 'fancyLight' \| 'fancyDark'` | `'white'` | — | — | Couleur de fond de la box. Les thèmes fancy* mettent la box en avant. |
 | `heading` | `heading` | `PortalContent` | — | ✅ | — | Titre de la box. [PortalContent] |
 | `subheading` | `subheading` | `PortalContent` | — | — | — | Sous-titre affiché sous le titre. [PortalContent] |
-| `metadata` | `metadata` | `string[] \| PortalContent` | — | — | — | — |
+| `metadata` | `metadata` | `string[] \| PortalContent` | — | — | — | Infos courtes avant le chevron, panneau replié. Un template ne doit contenir aucun élément interactif. [PortalContent] |
 
 #### Models (two-way binding)
 
