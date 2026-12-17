@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Tag that classifies an item, in several colors.
+
 ## Import
 
 ```typescript
@@ -28,19 +30,19 @@ import { TagComponent } from '@lucca-front/ng/tag';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `label` | `label` | `string \| null` | `null` | — | — | Modifie le texte affiché par le composant. |
+| `label` | `label` | `PortalContent \| null` | `null` | — | — | Modifie le texte affiché par le composant. [PortalContent] |
 | `size` | `size` | `'S' \| 'M' \| 'L'` | `'M'` | — | — | Modifie la taille du tag. |
 | `palette` | `palette` | `Palette \| DecorativePalette` | `'none'` | — | — | — |
-| `outlined` | `outlined` | `boolean` | `false` | — | `booleanAttribute` | Applique un style secondaire au tag. |
+| `outlined` | `outlined` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un style secondaire au tag. |
 | `link` | `link` | `string` | — | — | — | Transforme le tag en lien vers la route indiquée (`routerLink`). |
 | `icon` | `icon` | `LuccaIcon \| null` | `null` | — | — | Ajoute une icône au tag. |
-| `hiddenLabel` | `hiddenLabel` | `boolean` | `false` | — | `booleanAttribute` | Masque le label en le conservant dans le DOM pour les lecteurs d’écran |
-| `withEllipsis` | `withEllipsis` | `boolean` | `false` | — | `booleanAttribute` | [v20.3] Ellipse le texte et ajoute une tooltip lorsque le label est trop long. |
-| `AI` | `AI` | `boolean` | `false` | — | `booleanAttribute` | [v20.3] Applique les couleurs IA. |
+| `hiddenLabel` | `hiddenLabel` | `boolean` | `false` | — | `luBooleanAttribute` | Masque le label en le conservant dans le DOM pour les lecteurs d’écran |
+| `withEllipsis` | `withEllipsis` | `boolean` | `false` | — | `luBooleanAttribute` | [v20.3] Ellipse le texte et ajoute une tooltip lorsque le label est trop long. |
+| `AI` | `AI` | `boolean` | `false` | — | `luBooleanAttribute` | [v20.3] Applique les couleurs IA. |
 
 ## Type definitions
 
-- [`DecorativePalette`](../../types/DecorativePalette.md) — 12 available values
+- [`DecorativePalette`](../../types/DecorativePalette.md) — 16 available values
 - [`LuccaIcon`](../../types/LuccaIcon.md) — 601 available values
 
 ## Related files
@@ -51,7 +53,7 @@ import { TagComponent } from '@lucca-front/ng/tag';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

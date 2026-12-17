@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Date field with a calendar popup (`lu-date-input`, `@lucca-front/ng/date2`).
+
 ## Import
 
 ```typescript
@@ -45,10 +47,11 @@ import { DateInputComponent } from '@lucca-front/ng/date2';
 | `calendarModeInput` | `calendarMode` | `CalendarMode \| null` | `null` | — | — | — |
 | `autocomplete` | `autocomplete` | `AutoFill` | `'off'` | — | — | — |
 | `placeholder` | `placeholder` | `string` | — | — | — | — |
-| `disableOverflow` | `disableOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `hideOverflow` | `hideOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `disableOverflow` | `disableOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | Empêche la sélection des jours du mois précédent ou suivant sur la vue du mois en cours. |
+| `hideOverflow` | `hideOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | Masque les jours du mois précédent ou suivant sur la vue du mois en cours. |
 | `widthAuto` | `widthAuto` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `humanized` | `humanized` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `defaultValue` | `defaultValue` | `unknown` | `null` | — | `transformDateInputToDate` | — |
 
 #### Outputs
 
@@ -72,7 +75,7 @@ import { DateInputComponent } from '@lucca-front/ng/date2';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

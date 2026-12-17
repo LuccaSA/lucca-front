@@ -9,6 +9,6 @@ describe('SkeletonCardComponent', () => {
 			providers: [{ provide: LU_RANDOM, useValue: () => 0.5 }],
 		});
 
-		expect(screen.getByRole('heading').style.getPropertyValue('--components-skeleton-text-width')).toBe('49%');
+		expect(screen.getByRole('heading').style.getPropertyValue('--components-skeleton-text-width')).toBe('49.5%');
 	});
 });

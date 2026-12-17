@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Compact callout that shows its detail in a popover.
+
 ## Import
 
 ```typescript
@@ -61,7 +63,7 @@ import { CalloutPopoverComponent } from '@lucca-front/ng/callout';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

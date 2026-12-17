@@ -8,7 +8,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 import { generateInputs, intlArgType, setStoryOptions } from '../../../helpers/stories';
 import { StoryModelDisplayComponent } from '../../../helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Date2/DateInput',
 	decorators: [
 		moduleMetadata({
@@ -70,13 +70,12 @@ export default {
 		calendarMode: {
 			control: 'select',
 			options: setStoryOptions(CALENDAR_MODE),
-			description: 'Vue affichée par le calendrier à l’ouverture (jour, mois ou année), indépendamment du mode de sélection. Vaut `mode` par défaut. Two-way.',
+			description: 'Vue du calendrier à l’ouverture (jour, mois ou année), indépendante du mode de sélection. Vaut `mode` par défaut.',
 			table: { category: 'models', type: { summary: 'CalendarMode | null' } },
 		},
 		humanized: {
 			control: 'boolean',
-			description:
-				'[v22.0] Affiche la date sélectionnée en langage naturel lorsque le champ n’a pas le focus : « Hier », « Aujourd’hui » ou « Demain » en mode `day`, « Mars 2026 » en mode `month`. Les autres dates, ainsi que les modes `week` et `year`, conservent leur format numérique. La saisie reste toujours numérique.',
+			description: '[v22.0] Affiche la date en langage naturel hors focus (« Hier », « Mars 2026 »). La saisie reste numérique.',
 			table: { category: 'inputs' },
 		},
 		focusedDate: {
@@ -141,7 +140,7 @@ export default {
 		},
 		intl: intlArgType(luDate2Translations, 'Date2Translate'),
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		// `selected` is the ngModel value: keep it out of the generated inputs
 		const { min, max, focusedDate, presentation, selected: _selected, ...flags } = args;
 		const selected = args['selected'] ? new Date(args['selected']) : null;
@@ -158,8 +157,8 @@ export default {
 				focusedDate: args['focusedDate'] ? focusedDateValue : null,
 			},
 			template: `
-			<lu-form-field label="Date input example" inlineMessage="Inline message example"${generateInputs({ presentation }, argTypes)}>
-				<lu-date-input [(ngModel)]="selected" [min]="min" [max]="max" [focusedDate]="focusedDate"${generateInputs(flags, argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" />
+			<lu-form-field label="Date input example" inlineMessage="Inline message example"${generateInputs({ presentation }, meta.argTypes)}>
+				<lu-date-input [(ngModel)]="selected" [min]="min" [max]="max" [focusedDate]="focusedDate"${generateInputs(flags, meta.argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" />
 			</lu-form-field>
 
 			<pr-story-model-display>{{ selected }}</pr-story-model-display>
@@ -168,11 +167,15 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<DateInputComponent & { selected: Date; presentation: boolean }> = {
 	args: {
 		disableOverflow: false,
 		hideOverflow: false,
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',
@@ -191,6 +194,8 @@ export const StartFromYear: StoryObj<DateInputComponent & { selected: Date; pres
 		disableOverflow: false,
 		hideOverflow: false,
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',
@@ -210,6 +215,8 @@ export const Humanized: StoryObj<DateInputComponent & { selected: Date; presenta
 		disableOverflow: false,
 		hideOverflow: false,
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',
@@ -229,6 +236,8 @@ export const Week: StoryObj<DateInputComponent & { selected: Date; presentation:
 		disableOverflow: false,
 		hideOverflow: false,
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',

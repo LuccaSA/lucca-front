@@ -3,7 +3,7 @@ import { LuPlgPushTranslations, PLGPushComponent } from '@lucca-front/ng/plg-pus
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Feedback/PLG Push/Angular/Basic',
 	component: PLGPushComponent,
 	decorators: [
@@ -15,7 +15,7 @@ export default {
 		const { removed, removedChange, ...inputs } = args;
 		return {
 			props: { removed, removedChange },
-			template: `<lu-plg-push ${generateInputs(inputs, context.argTypes)} [(removed)]="removed" (removedChange)="removedChange($event)">
+			template: `<lu-plg-push ${generateInputs(inputs, meta.argTypes)} [(removed)]="removed" (removedChange)="removedChange($event)">
 	Bénéficiez de toutes les options liées au télétravail avec Timmi Office.
 	<a class="link mod-icon" href="#" target="_blank" rel="noopener noreferrer">
 		<span class="link-text">Demander un essai gratuit</span><!-- no text node here --><span class="link-icon"><lu-icon class="pr-u-displayContents" icon="arrowExternal" alt="Ouvrir dans une nouvelle fenêtre" /></span>
@@ -52,6 +52,8 @@ export default {
 		intl: intlArgType(LuPlgPushTranslations, 'LuPlgPushLabel'),
 	},
 } as Meta;
+
+export default meta;
 
 export const Template: StoryObj<PLGPushComponent> = {
 	args: {

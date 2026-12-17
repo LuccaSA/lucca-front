@@ -1,7 +1,13 @@
 <lu-app-layout>
+	<!-- As in applications: the skip links, then the banner -->
+	<ng-container appLayoutBanner>
+		<lu-skip-links />
+		<app-banner />
+	</ng-container>
 	<!-- Side navigation of Lucca applications: the "Menu secondary" markup of Prisme, which has no Angular component -->
 	<div appLayoutNavSide class="navSide" [class.is-open]="menuOpened()">
-		<nav class="navSide-wrapper" aria-label="Scénarios">
+		<!-- The id is the target of the "internal navigation" link of lu-skip-links -->
+		<nav id="navSide" class="navSide-wrapper" tabindex="-1" aria-label="Scénarios">
 			<div class="navSide-mainSection">
 				<!-- Only displayed on small screens, where the navigation is folded -->
 				<div class="navSide-item mod-mobileToggle">

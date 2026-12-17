@@ -1,3 +1,23 @@
+### 22.2.0
+
+#### Added
+
+- `luFormFieldInlineMessage` and `luFormFieldErrorInlineMessage` directives to project the inline messages, as an alternative to their template inputs.
+
+#### Removed
+
+- `--component-textField-fontSize` and `--component-textField-lineHeight` CSS variables, deprecated since 20.1.0 — use `--component-textField-font` instead.
+
+### 22.1.4
+
+#### Deprecated
+
+- `rolePresentationLabel` input, without replacement: it no longer has any effect, a `label` element allows no role.
+
+#### Fixed
+
+- The label no longer gets `role="presentation"`, which a `label` element does not allow.
+
 ### 22.1.3
 
 #### Fixed

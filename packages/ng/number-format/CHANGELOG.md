@@ -1,3 +1,9 @@
+### 22.1.4
+
+#### Fixed
+
+- Tabbing into a filled input selects its value again, so typing replaces the amount.
+
 ### 22.1.2
 
 #### Fixed

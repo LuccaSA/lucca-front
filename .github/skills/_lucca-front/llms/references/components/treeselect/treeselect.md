@@ -1,5 +1,7 @@
 # treeselect
 
+> `simple-select` or `multi-select` over a tree of options.
+
 ## Import
 
 ```typescript
@@ -16,7 +18,9 @@ import { TreeSelectDirective, TreeBranchComponent } from '@lucca-front/ng/tree-s
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `groupingFnInput` | `treeSelect` | `TreeGroupingFn<T>` | — | ✅ | — | Fonction de regroupement appelée pour chaque option avec la liste de toutes les options : elle retourne l’option parente… |
+| `groupingFnInput` | `treeSelect` | `TreeGroupingFn<T>` | — | ✅ | — | Fonction qui retourne l’option parente d’une option, ou `null` pour une option racine. |
+| `collapsableInput` | `collapsable` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `parentStandsForChildrenInput` | `parentStandsForChildren` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 ### TreeBranchComponent (component)
 
@@ -26,12 +30,18 @@ import { TreeSelectDirective, TreeBranchComponent } from '@lucca-front/ng/tree-s
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
+| `treeitemPosition` | `treeitemPosition` | `number \| null` | `null` | — | — | — |
+| `treeitemSetSize` | `treeitemSetSize` | `number \| null` | `null` | — | — | — |
 | `branch` | `branch` | `TreeNode<T>` | — | ✅ | — | — |
 | `optionTpl` | `optionTpl` | `TemplateRef<LuOptionContext<T>> \| Type<unknown> \| undefined` | — | ✅ | — | — |
 | `optionIndex` | `optionIndex` | `unknown` | — | ✅ | — | — |
 | `optionComparer` | `optionComparer` | `LuOptionComparer<T>` | — | ✅ | — | — |
 | `selectedOptions` | `selectedOptions` | `T[]` | `[]` | — | — | — |
 | `simpleMode` | `simpleMode` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `parentStandsForChildren` | `parentStandsForChildren` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `collapsable` | `collapsable` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `hiddenByCollapse` | `hiddenByCollapse` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `coveredByRule` | `coveredByRule` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 #### Outputs
 
@@ -40,6 +50,8 @@ import { TreeSelectDirective, TreeBranchComponent } from '@lucca-front/ng/tree-s
 | `toggleOne` | `toggleOne` | `T` | — |
 | `selectMany` | `selectMany` | `T[]` | — |
 | `unselectMany` | `unselectMany` | `T[]` | — |
+| `coveredUnselect` | `coveredUnselect` | `T` | — |
+| `parentSelectionSwapped` | `parentSelectionSwapped` | `{ select: T[]; unselect: T[] }` | — |
 
 ## Related files
 
@@ -49,7 +61,7 @@ import { TreeSelectDirective, TreeBranchComponent } from '@lucca-front/ng/tree-s
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

@@ -1,3 +1,19 @@
+### 22.2.0
+
+#### Added
+
+- `luSegmentedControlFilterLabel` directive to project the label of `lu-segmented-control-filter`, and `numericBadge` input for a counter.
+
+#### Removed
+
+- `.viewTabs`, `.viewTabs-item`, `.viewTabs-item-tab` and `.viewTabs_panel` classes, deprecated since 18.2.1 — use `.segmentedControl` instead.
+
+### 22.1.4
+
+#### Fixed
+
+- A trailing disclosure button no longer touches the edge of its tab.
+
 ### 22.1.1
 
 #### Changed

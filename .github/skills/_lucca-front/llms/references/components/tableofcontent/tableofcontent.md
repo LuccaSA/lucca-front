@@ -1,5 +1,7 @@
 # tableofcontent
 
+> Table of contents with anchors to the sections of the page.
+
 ## Import
 
 ```typescript
@@ -24,7 +26,7 @@ import { TableOfContentLinkDirective, TableOfContentComponent } from '@lucca-fro
 
 ## Changelog
 
-_Aucun changement d'API entre v21.4.4 et v22.1.3._
+_Aucun changement d'API entre v21.4.4 et v22.1.4._
 
 ### Notes de release (ZeroHeight)
 

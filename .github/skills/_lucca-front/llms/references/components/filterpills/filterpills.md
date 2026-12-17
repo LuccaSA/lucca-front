@@ -18,6 +18,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Filter pills to filter a listing, with single or multiple choice.
+
 ## Import
 
 ```typescript
@@ -76,13 +78,14 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 | `viewLabel` | `viewLabel` | `(view: T) => string` | `(view) => (view as { name: string }).name` | — | — | — |
 | `optionComparer` | `optionComparer` | `(a: T, b: T) => boolean` | `filterViewDefaultOptionComparer` | — | — | — |
 | `optionKey` | `optionKey` | `(view: T) => unknown` | `filterViewDefaultOptionKey` | — | — | — |
+| `isViewEditable` | `isViewEditable` | `((view: T) => view is TEditable) \| ((view: T) => boolean)` | `filterViewDefaultIsViewEditable` | — | — | — |
 
 #### Outputs
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
-| `renameView` | `renameView` | `T` | — |
-| `deleteView` | `deleteView` | `T` | — |
+| `renameView` | `renameView` | `TEditable` | — |
+| `deleteView` | `deleteView` | `TEditable` | — |
 
 #### Models (two-way binding)
 
@@ -117,7 +120,7 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

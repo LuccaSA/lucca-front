@@ -52,6 +52,7 @@ export function renderComponentMd(data: ComponentData, opts?: { hasDesign?: bool
 
 	const context = {
 		slug: data.slug,
+		description: data.entry.description,
 		entry: data.entry,
 		api: data.api,
 		// Only when actual API classes were extracted — otherwise the import block would render an

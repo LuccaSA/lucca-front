@@ -1,5 +1,7 @@
 # title-and-text
 
+> Heading and text styles, and spacing between them (HTML/CSS only).
+
 ## Related files
 
 - 📝 [Code & implementation](./title-and-text.component.md)
@@ -7,7 +9,7 @@
 
 ## Changelog
 
-_Aucun changement d'API entre v21.4.4 et v22.1.3._
+_Aucun changement d'API entre v21.4.4 et v22.1.4._
 
 ### Notes de release (ZeroHeight)
 

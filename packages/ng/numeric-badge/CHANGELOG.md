@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Changed
+
+- `loading` and `disableTooltip` no longer accept an uncalled signal or `null`, and `maxValue` no longer accepts `null` or `undefined`.
+
 ### 22.0.0
 
 #### Removed

@@ -15,9 +15,12 @@
   - Modules dépréciés
 - Related files
 - Changelog
+  - 22.1.4
   - 22.1.2
   - 22.0.0
   - Notes de release (ZeroHeight)
+
+> Menu of actions opened from a button (`lu-dropdown-menu`).
 
 ## Import
 
@@ -35,7 +38,7 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive l’action : elle ne peut plus être déclenchée et ne ferme pas le dropdown. Utilisé dans le template de la story… |
+| `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive l’action, qui ne ferme plus le dropdown. Utilisé dans le template de la story. |
 | `critical` | `critical` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un style critique à l’action (ex. suppression). Utilisé dans le template de la story. |
 
 ### DropdownDividerComponent (component)
@@ -106,6 +109,7 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `inputPanel` | `luDropdown` | `TemplateRef<unknown> \| Type<unknown> \| ALuPopoverPanel` | `undefined` | — | — | — |
+| `alignmentInput` | `luDropdownAlignment` | `LuPopoverAlignment` | `'right'` | — | — | ⚠️ **Déprécié** : prefer using customPositions instead  |
 
 ### Modules dépréciés
 
@@ -122,7 +126,12 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+
+### 22.1.4
+
+`LuDropdownTriggerDirective` :
+  + `luDropdownAlignment` : LuPopoverAlignment
 
 ### 22.1.2
 

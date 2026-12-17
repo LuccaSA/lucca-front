@@ -1,3 +1,21 @@
+### 22.2.0
+
+#### Added
+
+- `defaultValue` input: in a filter pill, the select keeps a neutral look and has no clear button while it holds this value, and clearing it restores this value.
+
+#### Changed
+
+- Below the XS breakpoint, the bottom sheet slides in like a dialog, and joins the stack when it opens over a `stacked` dialog.
+- A panel rendering a tree (departments) is announced as a `tree`, with `aria-level`, `aria-posinset`, `aria-setsize` and the tree keyboard pattern.
+
+### 22.1.4
+
+#### Fixed
+
+- In a filter pill, a select without a `clueChange` listener no longer shows its read-only search field.
+- On Firefox, the scrollbar of a paginated panel no longer disappears when a page of options loads.
+
 ### 22.1.3
 
 #### Fixed

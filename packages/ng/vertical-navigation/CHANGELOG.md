@@ -1,3 +1,13 @@
+### 22.2.0
+
+#### Added
+
+- `headingLevel` input.
+
+#### Deprecated
+
+- `level` input — use `headingLevel` instead.
+
 ### 21.3.0
 
 #### Changed

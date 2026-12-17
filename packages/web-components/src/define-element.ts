@@ -3,13 +3,33 @@ import { createCustomElement } from '@angular/elements';
 import { NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { NEVER, Observable } from 'rxjs';
 import { ElementControl } from './element-control';
-import { closestComponent, ELEMENT_COMPONENT, ELEMENT_PAGE_CONTENT, ElementComponent, ElementComponentHost, LOGICAL_PARENT } from './element-component';
+import {
+	closestComponent,
+	ELEMENT_COMPONENT,
+	ELEMENT_PAGE_CONTENT,
+	ELEMENT_RECREATE,
+	ELEMENT_SIDECAR,
+	ElementComponent,
+	ElementComponentHost,
+	elementConnectedHooks,
+	ElementRecreateHost,
+	ElementSidecarHost,
+	LOGICAL_PARENT,
+} from './element-component';
 
 // Fields of Angular Elements' `NgElementImpl` and `ComponentNgElementStrategy` used below
 interface NgElementInternals {
 	injector: EnvironmentInjector | undefined;
-	ngElementStrategy: { componentRef: ComponentRef<unknown> | null };
+	ngElementStrategy: {
+		componentRef: ComponentRef<unknown> | null;
+		scheduledDestroyFn: (() => void) | null;
+		events: Observable<unknown>;
+		initialInputValues: Map<string, unknown>;
+		getInputValue(property: string): unknown;
+		setInputValue(property: string, value: unknown, ...rest: unknown[]): void;
+	};
 	ngElementEventsSubscription: { unsubscribe(): void } | null;
 	connectedCallback(): void;
 	disconnectedCallback(): void;
@@ -22,9 +42,32 @@ interface Subscribable {
 // Set by Angular on the elements it renders
 const NG_CONTEXT = '__ngContext__';
 
+/**
+ * Whether Angular rendered `node`, in the template of a component.
+ */
+export function isRenderedByAngular(node: Node): boolean {
+	return Object.hasOwn(node, NG_CONTEXT);
+}
+
 type ElementProperties = Record<string, unknown>;
 
+/**
+ * Removes the line breaks between the children of `element` when nothing else goes to the default `<ng-content>`: an
+ * Angular template drops them, and styles rely on an empty slot (`:empty` on the content of a card with only a title).
+ */
+function removeBlankContent(element: HTMLElement, selectors: readonly string[]): void {
+	const slotted = selectors.filter((selector) => selector !== '*');
+	const isBlank = (node: Node) => node.nodeType === Node.TEXT_NODE && !node.textContent?.trim();
+	const isDefaultContent = (node: Node) => node.nodeType !== Node.COMMENT_NODE && !isBlank(node) && !(node instanceof Element && slotted.some((selector) => node.matches(selector)));
+	const nodes = [...element.childNodes];
+	if (!nodes.some(isDefaultContent)) {
+		nodes.filter(isBlank).forEach((node) => node.remove());
+	}
+}
+
 const CONNECT_DETACHED = Symbol('connectDetached');
+
+const NOT_FOUND = Symbol('notFound');
 const DESTROY_DETACHED = Symbol('destroyDetached');
 
 interface DetachedElement {
@@ -81,12 +124,13 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 	const outputs = new Map((reflectComponentType(component)?.outputs ?? []).map(({ propName, templateName }) => [templateName, propName]));
 	const inputs = reflectComponentType(component)?.inputs ?? [];
 	const aliasedInputs = inputs.filter(({ propName, templateName }) => propName !== templateName);
+	const contentSelectors = reflectComponentType(component)?.ngContentSelectors ?? [];
 	const exposesValue = !inputs.some(({ templateName }) => templateName === 'value');
 	const NgElementClass = createCustomElement(component, { injector }) as unknown as typeof HTMLElement;
 	// The accessor Angular Elements defines for a component with its own `value` input (`lu-duration-picker`)
 	const ngValueAccessor = exposesValue ? undefined : Object.getOwnPropertyDescriptor(NgElementClass.prototype, 'value');
 
-	class PrismeElement extends NgElementClass implements ElementComponentHost, DetachedElement {
+	class PrismeElement extends NgElementClass implements ElementComponentHost, ElementRecreateHost, DetachedElement {
 		readonly #control = new ElementControl(this, exposesValue);
 
 		constructor() {
@@ -94,8 +138,10 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			// Each element is its own Angular root: chain its injector to the parent element's component, resolved on each
 			// lookup since the parent is only known once connected
 			const parent = {
-				get: <T>(token: ProviderToken<T>, notFoundValue?: T, options?: InjectOptions): T =>
-					(closestComponent(this)?.injector ?? injector).get(token, notFoundValue, options as InjectOptions & { optional?: false }),
+				get: <T>(token: ProviderToken<T>, notFoundValue?: T, options?: InjectOptions): T => {
+					const sidecar = this.#sidecarLookup(token);
+					return sidecar !== NOT_FOUND ? (sidecar as T) : (closestComponent(this)?.injector ?? injector).get(token, notFoundValue, options as InjectOptions & { optional?: false });
+				},
 			};
 			// Must be set before anything creates the Angular Elements strategy, which reads it once
 			(this as unknown as NgElementInternals).injector = createEnvironmentInjector(
@@ -129,6 +175,25 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 		 * `lu-time-range-picker`): Angular already created its component, the custom element must not create a second one.
 		 */
 		#renderedByAngular: boolean | null = null;
+
+		#lookingUpSidecar = false;
+
+		/**
+		 * What the directives the page gave to this element provide, see `ELEMENT_SIDECAR`: only on their own element, as
+		 * the rest of their injector leads back here.
+		 */
+		#sidecarLookup(token: ProviderToken<unknown>): unknown {
+			const sidecar = (this as ElementSidecarHost)[ELEMENT_SIDECAR];
+			if (!sidecar || this.#lookingUpSidecar) {
+				return NOT_FOUND;
+			}
+			this.#lookingUpSidecar = true;
+			try {
+				return sidecar.get(token, NOT_FOUND, { self: true, optional: true });
+			} finally {
+				this.#lookingUpSidecar = false;
+			}
+		}
 
 		#pageClasses: string[] | null = null;
 
@@ -174,11 +239,43 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 		// Components already destroying their logical children with them
 		readonly #destroyHooks = new WeakSet<object>();
 
+		// Inputs the page set, as attributes or properties: Angular Elements drops them with the component
+		readonly #inputValues = new Map<string, unknown>();
+		#recordingInputs = false;
+
+		#recordInputs(strategy: NgElementInternals['ngElementStrategy']): void {
+			if (this.#recordingInputs) {
+				return;
+			}
+			this.#recordingInputs = true;
+			strategy.initialInputValues.forEach((value, property) => this.#inputValues.set(property, value));
+			const { getInputValue, setInputValue } = strategy;
+			strategy.setInputValue = (property, value, ...rest) => {
+				this.#inputValues.set(property, value);
+				setInputValue.call(strategy, property, value, ...rest);
+			};
+			strategy.getInputValue = (property) => (strategy.componentRef === null && !strategy.initialInputValues.has(property) ? this.#inputValues.get(property) : getInputValue.call(strategy, property));
+		}
+
 		#connect(): void {
 			const internals = this as unknown as NgElementInternals;
 			// Angular replaces the `class` attribute with the component's host class: keep the page's (`pr-u-*` utilities…)
 			this.#pageClasses ??= [...this.classList];
-			this.#pageContent ??= [...this.childNodes];
+			if (!this.#pageContent) {
+				removeBlankContent(this, contentSelectors);
+				this.#pageContent = [...this.childNodes];
+			}
+			// An element added again once its component is destroyed: Angular Elements keeps the destroy it ran as scheduled,
+			// so it would only cancel it rather than create a component, and subscribes to the destroyed component's outputs,
+			// which throws (NG0953). Only the listened outputs are subscribed, below. It also drops the inputs the page set:
+			// the new component gets them again.
+			const strategy = internals.ngElementStrategy;
+			this.#recordInputs(strategy);
+			if (strategy.componentRef === null) {
+				strategy.scheduledDestroyFn = null;
+				this.#inputValues.forEach((value, property) => strategy.initialInputValues.has(property) || strategy.initialInputValues.set(property, value));
+			}
+			strategy.events = NEVER;
 			(NgElementClass.prototype as unknown as NgElementInternals).connectedCallback.call(this);
 			this.classList.add(...this.#pageClasses);
 
@@ -192,7 +289,7 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 			if (accessors?.length) {
 				this.#control.connect(accessors[0], (this as unknown as ElementProperties)['value']);
 				const formField = closestComponent(this, ({ instance }) => instance instanceof FormFieldComponent);
-				this.#control.linkFormField(formField && { element: formField.element, instance: formField.instance as FormFieldComponent });
+				this.#control.linkFormField(formField && { element: formField.element, instance: formField.instance as FormFieldComponent, injector: formField.injector });
 			}
 
 			// A filter pill finds its input with a content query, which does not see another custom element
@@ -209,6 +306,8 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 				this.#destroyHooks.add(componentRef);
 				componentRef.onDestroy(() => detachedChildren.forEach((child) => child[DESTROY_DETACHED]()));
 			}
+
+			elementConnectedHooks.forEach((hook) => hook(this));
 		}
 
 		readonly #listenedOutputs = new Set<string>();
@@ -248,6 +347,24 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 		[ELEMENT_COMPONENT](): ElementComponent | null {
 			const componentRef = this.#renderedByAngular === false ? (this as unknown as NgElementInternals).ngElementStrategy.componentRef : null;
 			return componentRef && { injector: componentRef.injector, instance: componentRef.instance };
+		}
+
+		[ELEMENT_RECREATE](): void {
+			const strategy = (this as unknown as NgElementInternals).ngElementStrategy;
+			const { componentRef } = strategy;
+			if (this.#renderedByAngular !== false || !componentRef) {
+				return;
+			}
+			const { parentNode, nextSibling } = this;
+			// Cleared first: Angular may remove the host along with its component, which must not schedule another destroy
+			strategy.componentRef = null;
+			componentRef.destroy();
+			if (parentNode && this.parentNode !== parentNode) {
+				// Connected again by `connectedCallback`
+				parentNode.insertBefore(this, nextSibling?.parentNode === parentNode ? nextSibling : null);
+			} else {
+				this.#connect();
+			}
 		}
 
 		get value(): unknown {

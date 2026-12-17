@@ -11,6 +11,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Header of a page: title, back link, breadcrumbs and actions.
+
 ## Import
 
 ```typescript
@@ -37,6 +39,7 @@ import { PageHeaderComponent } from '@lucca-front/ng/page-header';
 | `label` | `label` | `PortalContent \| null` | `null` | — | — | Titre du composant. [PortalContent] |
 | `container` | `container` | `boolean` | `false` | — | `luBooleanAttribute` | [v20.1] Applique un container autour du contenu de Page Header. |
 | `sticky` | `sticky` | `boolean` | `false` | — | `luBooleanAttribute` | [v21.2] Applique un comportement sticky au Page Header quand celui ci n’est pas géré par le Main Layout |
+| `divider` | `divider` | `boolean` | `false` | — | `luBooleanAttribute` | [v22.2] Affiche un divider sous le Page Header. Pas avec une navigation horizontale, qui a déjà sa bordure. |
 
 ## Related files
 
@@ -46,7 +49,7 @@ import { PageHeaderComponent } from '@lucca-front/ng/page-header';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

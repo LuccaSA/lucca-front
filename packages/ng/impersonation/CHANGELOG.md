@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Fixed
+
+- The loading placeholder renders in apps that don't load the global skeleton CSS.
+
 ### 22.1.1
 
 #### Deprecated

@@ -145,7 +145,10 @@ const ZH_PAGES: Record<string, string> = {
 // Maps Storybook slugs to ZH page names when they don't match by normalization.
 // Only needed for non-obvious mappings.
 
-const SLUG_TO_ZH_NAME: Record<string, string> = {
+const SLUG_TO_ZH_NAME: Record<string, string | null> = {
+	// The ZeroHeight Calendar page documents lu-calendar2: the older lu-calendar (@lucca-front/ng/date) has none.
+	calendar: null,
+	calendar2: 'Calendar',
 	'activity-feed': 'Activity feed',
 	'app-layout': 'App layout',
 	'bubble-icon': 'Bubble icon',
@@ -228,6 +231,9 @@ const SLUG_TO_ZH_NAME: Record<string, string> = {
 function resolveZhPagePath(slug: string): string | undefined {
 	// 1. Explicit slug → ZH name mapping
 	const zhName = SLUG_TO_ZH_NAME[slug];
+	if (zhName === null) {
+		return undefined;
+	}
 	if (zhName && ZH_PAGES[zhName]) return ZH_PAGES[zhName];
 
 	// 2. Direct match by slug (capitalize first letter)
@@ -305,6 +311,9 @@ export function syncMetadata(storybookMap: Map<string, StorybookGroup>, version:
 		}
 
 		// Resolve ZH page path
+		if (SLUG_TO_ZH_NAME[slug] === null) {
+			delete entry.zeroheightPagePath;
+		}
 		const zhPath = resolveZhPagePath(slug);
 		if (zhPath && entry.zeroheightPagePath !== zhPath) {
 			if (entry.zeroheightPagePath && entry.zeroheightPagePath !== zhPath) {
@@ -350,7 +359,7 @@ export function syncMetadata(storybookMap: Map<string, StorybookGroup>, version:
 
 	// Warn about components without ZH pages
 	for (const slug of Object.keys(updated)) {
-		if (!updated[slug].zeroheightPagePath) {
+		if (!updated[slug].zeroheightPagePath && SLUG_TO_ZH_NAME[slug] !== null) {
 			result.warnings.push(`${slug}: no ZeroHeight page path (add to SLUG_TO_ZH_NAME in sync-metadata.ts)`);
 		}
 	}

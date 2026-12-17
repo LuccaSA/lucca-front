@@ -4,7 +4,7 @@ import { Calendar2Component, CalendarMode, luDate2Translations } from '@lucca-fr
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Date2/Calendar',
 	decorators: [
 		moduleMetadata({
@@ -35,7 +35,7 @@ export default {
 		},
 		intl: intlArgType(luDate2Translations, 'Date2Translate'),
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			props: {
 				...args,
@@ -67,5 +67,7 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const SelectDay: StoryObj<Calendar2Component> = {};

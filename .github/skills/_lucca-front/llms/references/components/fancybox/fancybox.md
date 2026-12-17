@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Box with a decorative background.
+
 ## Import
 
 ```typescript
@@ -34,13 +36,13 @@ import { FancyBoxComponent } from '@lucca-front/ng/fancy-box';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `foreground` | `foreground` | `string \| null` | `null` | — | — | ⚠️ **Déprécié** : use `foregroundStartEnd` instead URL de l’image au premier plan (200x160). |
-| `backgroundLeft` | `backgroundLeft` | `FancyBoxBackgroundEndStart \| string \| null` | `null` | — | — | ⚠️ **Déprécié** : use `backgroundEndStart` instead URL de l’image en arrière plan à gauche (200x160). |
-| `backgroundRight` | `backgroundRight` | `FancyBoxBackgroundStartEnd \| string \| null` | `null` | — | — | ⚠️ **Déprécié** : use `backgroundStartEnd` instead URL de l’image en arrière plan à droite (200x160). |
-| `foregroundStartEnd` | `foregroundStartEnd` | `FancyBoxForegroundStartEnd \| string \| null` | `null` | — | — | Image au premier plan, en haut du côté "fin" (droite en LTR, gauche en RTL). Accepte aussi une URL pour une illustration… |
-| `foregroundEndStart` | `foregroundEndStart` | `FancyBoxForegroundEndStart \| string \| null` | `null` | — | — | Image au premier plan, en bas du côté "début" (gauche en LTR, droite en RTL). Accepte aussi une URL pour une illustratio… |
-| `backgroundEndStart` | `backgroundEndStart` | `FancyBoxBackgroundEndStart \| string \| null` | `null` | — | — | Image en arrière plan, en bas du côté "début" (gauche en LTR, droite en RTL). Accepte aussi une URL pour une illustratio… |
-| `backgroundStartEnd` | `backgroundStartEnd` | `FancyBoxBackgroundStartEnd \| string \| null` | `null` | — | — | Image en arrière plan, en haut du côté "fin" (droite en LTR, gauche en RTL). Accepte aussi une URL pour une illustration… |
+| `foreground` | `foreground` | `string \| null` | `null` | — | — | ⚠️ **Déprécié** : use `foregroundStartEnd` instead [Deprecated] Remplacé par foregroundStartEnd. URL de l’image au premier plan (200x160). |
+| `backgroundLeft` | `backgroundLeft` | `FancyBoxBackgroundEndStart \| string \| null` | `null` | — | — | ⚠️ **Déprécié** : use `backgroundEndStart` instead [Deprecated] Remplacé par backgroundEndStart. URL de l’image en arrière plan à gauche (200x160). |
+| `backgroundRight` | `backgroundRight` | `FancyBoxBackgroundStartEnd \| string \| null` | `null` | — | — | ⚠️ **Déprécié** : use `backgroundStartEnd` instead [Deprecated] Remplacé par backgroundStartEnd. URL de l’image en arrière plan à droite (200x160). |
+| `foregroundStartEnd` | `foregroundStartEnd` | `FancyBoxForegroundStartEnd \| string \| null` | `null` | — | — | Image au premier plan, en haut côté fin (droite en LTR). Accepte aussi l’URL d’une illustration personnalisée. |
+| `foregroundEndStart` | `foregroundEndStart` | `FancyBoxForegroundEndStart \| string \| null` | `null` | — | — | Image au premier plan, en bas côté début (gauche en LTR). Accepte aussi l’URL d’une illustration personnalisée. |
+| `backgroundEndStart` | `backgroundEndStart` | `FancyBoxBackgroundEndStart \| string \| null` | `null` | — | — | Image en arrière-plan, en bas côté début (gauche en LTR). Accepte aussi l’URL d’une illustration personnalisée. |
+| `backgroundStartEnd` | `backgroundStartEnd` | `FancyBoxBackgroundStartEnd \| string \| null` | `null` | — | — | Image en arrière-plan, en haut côté fin (droite en LTR). Accepte aussi l’URL d’une illustration personnalisée. |
 | `size` | `size` | `FancyBoxSize \| null` | `null` | — | — | Modifie la taille du composant. |
 | `palette` | `palette` | `string` | `'product'` | — | — | Applique une palette de couleurs aux bulles de fond. |
 
@@ -52,7 +54,7 @@ import { FancyBoxComponent } from '@lucca-front/ng/fancy-box';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

@@ -24,7 +24,7 @@ Un paragraphe avec du **gras**, de l'*italique*, du \`code\` et un [lien](https:
 2. deuxième étape
 `;
 
-export default {
+const meta = {
 	title: 'Documentation/Texts/Markdown/Angular/Basic',
 	decorators: [
 		moduleMetadata({
@@ -51,14 +51,16 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<MarkdownBasicStory> = {
 	args: {
 		content: defaultContent,
 		headingLevel: 1,
 	},
-	render: ({ content, ...inputs }, { argTypes }) => ({
+	render: ({ content, ...inputs }) => ({
 		props: { content },
-		template: `<lu-markdown [content]="content"${generateInputs(inputs, argTypes)} />`,
+		template: `<lu-markdown [content]="content"${generateInputs(inputs, meta.argTypes)} />`,
 	}),
 };
 

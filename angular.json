@@ -59,14 +59,6 @@
                 "input": "packages/ng"
               },
               {
-                "glob": "formly/src/**/*.scss",
-                "input": "packages/ng"
-              },
-              {
-                "glob": "formly/style/**/*.scss",
-                "input": "packages/ng"
-              },
-              {
                 "glob": "**/README.md",
                 "input": "packages/ng",
                 "ignore": ["**/node_modules/**"]
@@ -91,8 +83,6 @@
           "builder": "@storybook/angular-vite:start-storybook",
           "options": {
             "configDir": ".storybook",
-            "compodoc": true,
-            "compodocArgs": ["-e", "json", "-d", ".storybook"],
             "port": 6006,
             "styles": [".storybook/styles.scss"],
             "stylePreprocessorOptions": {
@@ -104,8 +94,6 @@
           "builder": "@storybook/angular-vite:build-storybook",
           "options": {
             "configDir": ".storybook",
-            "compodoc": true,
-            "compodocArgs": ["-e", "json", "-d", ".storybook"],
             "outputDir": "storybook-static",
             "styles": [".storybook/styles.scss"],
             "stylePreprocessorOptions": {

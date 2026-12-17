@@ -34,7 +34,7 @@ export default {
 			table: { category: 'inputs', type: { summary: '(view: T) => string' } },
 		},
 		optionComparer: {
-			description: 'Fonction de comparaison de deux vues pour la sélection. Même convention que <code>lu-simple-select</code> : comparaison structurelle par défaut.',
+			description: 'Fonction qui compare deux vues pour la sélection, comme dans <code>lu-simple-select</code>. Structurelle par défaut.',
 			control: false,
 			table: { category: 'inputs', type: { summary: 'LuOptionComparer<T>' } },
 		},
@@ -42,6 +42,11 @@ export default {
 			description: 'Identité stable d’une vue, utilisée pour le suivi du <code>@for</code>. Identité de l’objet par défaut.',
 			control: false,
 			table: { category: 'inputs', type: { summary: '(view: T) => unknown' } },
+		},
+		isViewEditable: {
+			description: 'Fonction indiquant si une vue peut être renommée ou supprimée. Les autres vues n’ont pas de menu d’options.',
+			control: false,
+			table: { category: 'inputs', type: { summary: '((view: T) => view is TEditable) | ((view: T) => boolean)' }, defaultValue: { summary: 'toutes les vues' } },
 		},
 		selectedView: {
 			description: 'Vue actuellement sélectionnée. Two-way.',
@@ -52,13 +57,13 @@ export default {
 			description: 'Événement déclenché lorsque l’utilisateur demande à renommer une vue.',
 			action: 'renameView',
 			control: false,
-			table: { category: 'outputs', type: { summary: 'T' } },
+			table: { category: 'outputs', type: { summary: 'TEditable' } },
 		},
 		deleteView: {
 			description: 'Événement déclenché lorsque l’utilisateur demande à supprimer une vue.',
 			action: 'deleteView',
 			control: false,
-			table: { category: 'outputs', type: { summary: 'T' } },
+			table: { category: 'outputs', type: { summary: 'TEditable' } },
 		},
 		intl: intlArgType(luFilterPillsTranslations, 'LuFilterPillsLabel'),
 	},

@@ -5,7 +5,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 import { setDate } from 'date-fns';
 import { intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Date2/Calendar',
 	decorators: [
 		moduleMetadata({
@@ -36,7 +36,7 @@ export default {
 		},
 		intl: intlArgType(luDate2Translations, 'Date2Translate'),
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			props: {
 				...args,
@@ -70,5 +70,7 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const SelectRange: StoryObj<Calendar2Component> = {};

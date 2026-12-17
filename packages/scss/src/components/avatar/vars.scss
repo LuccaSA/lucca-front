@@ -9,6 +9,7 @@
 	--components-avatar-borderRadius: var(--pr-t-border-radius-full);
 	--components-avatar-picture-background: var(--palettes-neutral-200);
 	--components-avatar-picture-initials-display: block;
+	--components-avatar-picture-initials-color: var(--palettes-neutral-800);
 }
 
 @mixin varsWrapper {

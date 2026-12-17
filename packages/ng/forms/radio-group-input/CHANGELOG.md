@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- `luInputFramedContent` directive to project the framed content of `lu-radio`, as an alternative to its template input.
+
 ### 22.0.6
 
 #### Fixed

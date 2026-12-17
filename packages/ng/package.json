@@ -23,6 +23,7 @@
     "./bubble-illustration": "./bubble-illustration/public-api.ts",
     "./button": "./button/public-api.ts",
     "./callout": "./callout/public-api.ts",
+    "./card": "./card/public-api.ts",
     "./chip": "./chip/public-api.ts",
     "./clear": "./clear/public-api.ts",
     "./code": "./code/public-api.ts",
@@ -35,7 +36,8 @@
     "./core-select/department": "./core-select/department/public-api.ts",
     "./core-select/establishment": "./core-select/establishment/public-api.ts",
     "./core-select/job-qualification": "./core-select/job-qualification/public-api.ts",
-    "./core-select/legal-units": "./core-select/legal-units/public-api.ts",
+    "./core-select/legal-entity-establishment": "./core-select/legal-entity-establishment/public-api.ts",
+    "./core-select/legal-entities": "./core-select/legal-entities/public-api.ts",
     "./core-select/occupation-category": "./core-select/occupation-category/public-api.ts",
     "./core-select/user": "./core-select/user/public-api.ts",
     "./data-table": "./data-table/public-api.ts",
@@ -50,6 +52,7 @@
     "./error-page": "./error-page/public-api.ts",
     "./establishment": "./establishment/public-api.ts",
     "./fancy-box": "./fancy-box/public-api.ts",
+    "./favorite": "./favorite/public-api.ts",
     "./file-upload": "./file-upload/public-api.ts",
     "./filter-pills": "./filter-pills/public-api.ts",
     "./filter-pills/core": "./filter-pills/core/public-api.ts",
@@ -58,7 +61,6 @@
     "./form-field": "./form-field/public-api.ts",
     "./form-header": "./form-header/public-api.ts",
     "./form-label": "./form-label/public-api.ts",
-    "./formly": "./formly/public-api.ts",
     "./forms": "./forms/public-api.ts",
     "./forms/phone-number-input": "./forms/phone-number-input/public-api.ts",
     "./forms/rich-text-input": "./forms/rich-text-input/public-api.ts",
@@ -87,10 +89,12 @@
     "./modal": "./modal/public-api.ts",
     "./multi-select": "./multi-select/public-api.ts",
     "./new-badge": "./new-badge/public-api.ts",
+    "./no-value": "./no-value/public-api.ts",
     "./number": "./number/public-api.ts",
     "./number-format": "./number-format/public-api.ts",
     "./numeric-badge": "./numeric-badge/public-api.ts",
     "./option": "./option/public-api.ts",
+    "./ornament": "./ornament/public-api.ts",
     "./page-header": "./page-header/public-api.ts",
     "./pagination": "./pagination/public-api.ts",
     "./picker": "./picker/public-api.ts",
@@ -102,6 +106,7 @@
     "./progress-bar": "./progress-bar/public-api.ts",
     "./progress-stepper": "./progress-stepper/public-api.ts",
     "./read-more": "./read-more/public-api.ts",
+    "./reorder": "./reorder/public-api.ts",
     "./resource-card": "./resource-card/public-api.ts",
     "./safe-content": "./safe-content/public-api.ts",
     "./scroll": "./scroll/public-api.ts",
@@ -172,8 +177,7 @@
     "@lexical/rich-text": "^0.42.0",
     "@lexical/selection": "^0.42.0",
     "@lexical/utils": "^0.42.0",
-    "lexical": "^0.42.0",
-    "@ngx-formly/core": "^6.3.11"
+    "lexical": "^0.42.0"
   },
   "peerDependenciesMeta": {
     "marked": {
@@ -204,9 +208,6 @@
       "optional": true
     },
     "@lexical/utils": {
-      "optional": true
-    },
-    "@ngx-formly/core": {
       "optional": true
     }
   },

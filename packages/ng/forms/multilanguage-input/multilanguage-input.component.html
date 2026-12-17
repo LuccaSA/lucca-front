@@ -16,8 +16,8 @@
 			type="text"
 			class="textField-input-value"
 			[placeholder]="placeholder()"
-			[(ngModel)]="displayRow().value"
-			(ngModelChange)="valueChange()"
+			[ngModel]="displayRow().value"
+			(ngModelChange)="updateRowValue(displayRow().cultureCode, $event)"
 			[ngModelOptions]="{ standalone: true }"
 			(blur)="onTouched()"
 			(focus)="shouldOpenOnFocus() ? popoverRef.openPopover(true, true, true) : null"
@@ -82,9 +82,9 @@
 							>
 								<lu-text-input
 									[prefix]="{ content: prefixLang, ariaLabel: '' }"
-									[(ngModel)]="row.value"
+									[ngModel]="row.value"
 									[required]="hasNoInvariant()"
-									(ngModelChange)="valueChange()"
+									(ngModelChange)="updateRowValue(row.cultureCode, $event)"
 									[ngModelOptions]="{ standalone: true }"
 									[disabled]="disabledInternal()"
 									[autocomplete]="autocomplete()"

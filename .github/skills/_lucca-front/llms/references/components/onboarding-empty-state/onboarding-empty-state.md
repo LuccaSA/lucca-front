@@ -1,5 +1,7 @@
 # onboarding-empty-state
 
+> Empty state of a workspace the user discovers, with no data yet.
+
 ## Import
 
 ```typescript
@@ -26,8 +28,10 @@ import { EmptyStatePageComponent } from '@lucca-front/ng/empty-state';
 | `illustration` | `illustration` | `PortalContent` | — | — | — | — |
 | `heading` | `heading` | `string` | — | — | — | — |
 | `description` | `description` | `PortalContent` | — | — | — | — |
-| `hx` | `hx` | `number` | `1` | — | `luNumberAttribute` | — |
-| `hxStyle` | `hxStyle` | `number` | `1` | — | `luNumberAttribute` | — |
+| `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
+| `headingStyle` | `headingStyle` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
+| `hx` | `hx` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead  |
+| `hxStyle` | `hxStyle` | `number` | `1` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingStyle` instead  |
 
 ## Related files
 
@@ -35,7 +39,7 @@ import { EmptyStatePageComponent } from '@lucca-front/ng/empty-state';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

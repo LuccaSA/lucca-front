@@ -2,7 +2,7 @@ import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate, generateInputs } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Grids/Angular/Responsive',
 	argTypes: {
 		columns: {
@@ -16,12 +16,11 @@ export default {
 			table: { category: 'inputs (grid)' },
 		},
 		container: {
-			description: 'Encapsule la grille dans un container : les configurations responsive s’appuient alors sur des container queries plutôt que sur des media queries.',
+			description: 'Place la grille dans un container : le responsive suit alors des container queries au lieu de media queries.',
 			table: { category: 'inputs (grid)' },
 		},
 		responsive: {
-			description:
-				'Valeurs responsive de <code>row</code>, <code>column</code>, <code>rowspan</code> et <code>colspan</code> par breakpoint de media ou de container (ex. <code>{ colspanAtMediaMinS: 2 }</code>).',
+			description: 'Valeurs de <code>row</code>, <code>column</code>, <code>rowspan</code> et <code>colspan</code> par breakpoint (ex. <code>{ colspanAtMediaMinS: 2 }</code>).',
 			control: false,
 			table: { category: 'inputs (grid-column)', type: { summary: 'ResponsiveConfig<GridColumnResponsive, number>' } },
 		},
@@ -90,7 +89,7 @@ export default {
 			imports: [GridComponent, GridColumnComponent],
 		}),
 	],
-	render: ({ repeatCols, container, responsiveMediaConfig, responsiveContainerConfig, modeMedia, modeContainer, mode, ...args }, { argTypes }) => {
+	render: ({ repeatCols, container, responsiveMediaConfig, responsiveContainerConfig, modeMedia, modeContainer, mode, ...args }) => {
 		const content = `col`;
 		const cols = `\n <lu-grid-column>${content}</lu-grid-column>`.repeat(repeatCols);
 		const modeArg = container ? (!modeContainer ? `` : ` mode="${modeContainer}"`) : !modeMedia ? `` : ` mode="${modeMedia}"`;
@@ -130,13 +129,15 @@ export default {
 		`,
 			],
 			template: cleanupTemplate(`${responsiveConfig}
-<lu-grid${containerArg}${modeArg}${generateInputs(args, argTypes)}>
+<lu-grid${containerArg}${modeArg}${generateInputs(args, meta.argTypes)}>
 	<lu-grid-column [responsive]="responsiveSample">rwd</lu-grid-column>
 	<lu-grid-column [responsive]="${responsiveInline}">rwd</lu-grid-column>${cols}
 </lu-grid>`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<
 	GridComponent & GridColumnComponent & { modeMedia: boolean; modeContainer: boolean; repeatCols: number; responsiveMediaConfig: string; responsiveContainerConfig: string }

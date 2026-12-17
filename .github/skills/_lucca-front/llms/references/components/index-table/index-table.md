@@ -7,6 +7,7 @@
 - API Reference
   - IndexTableActionFileComponent (component)
   - IndexTableActionComponent (component)
+  - IndexTableBodyGroupDirective (directive)
   - IndexTableBodyComponent (component)
   - IndexTableRowCellHeaderComponent (component)
   - IndexTableRowCellComponent (component)
@@ -22,10 +23,12 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Table listing resources, with clickable rows, selection and row actions.
+
 ## Import
 
 ```typescript
-import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBodyComponent, IndexTableRowCellHeaderComponent, IndexTableRowCellComponent, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowComponent, IndexTableComponent } from '@lucca-front/ng/index-table';
+import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBodyGroupDirective, IndexTableBodyComponent, IndexTableRowCellHeaderComponent, IndexTableRowCellComponent, IndexTableFootComponent, IndexTableHeadComponent, IndexTableRowComponent, IndexTableComponent } from '@lucca-front/ng/index-table';
 ```
 
 ## Basic Usage
@@ -44,6 +47,10 @@ import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBod
 ### IndexTableActionComponent (component)
 
 **Selectors:** `button[luIndexTableAction]`, `a[luIndexTableAction]`, `label[luIndexTableAction]`
+
+### IndexTableBodyGroupDirective (directive)
+
+**Selector:** `[luIndexTableBodyGroup]`
 
 ### IndexTableBodyComponent (component)
 
@@ -150,7 +157,7 @@ import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBod
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

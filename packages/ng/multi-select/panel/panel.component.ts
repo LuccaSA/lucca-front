@@ -17,6 +17,7 @@ import {
 	ɵinjectPointerNavigation,
 	ɵLuOptionComponent,
 	ɵLuOptionGroupPipe,
+	ɵLU_UNGROUPED_OPTIONS,
 } from '@lucca-front/ng/core-select';
 import { DialogComponent, DialogContentComponent, DialogHeaderComponent } from '@lucca-front/ng/dialog';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -73,6 +74,7 @@ export class LuMultiSelectPanelComponent<T> implements AfterViewInit, CoreSelect
 
 	readonly dataSourceOptions = this.selectInput.dataSourceOptions;
 	readonly grouping = this.selectInput.groupingSignal;
+	protected readonly ungroupedOptions = ɵLU_UNGROUPED_OPTIONS;
 	treeGenerator = this.selectInput.treeGenerator;
 	readonly loading = this.selectInput.loading;
 	searchable = this.selectInput.searchable;
@@ -183,6 +185,19 @@ export class LuMultiSelectPanelComponent<T> implements AfterViewInit, CoreSelect
 			return;
 		}
 		this.#applyGroupToggle(notSelectedOptions, groupOptions);
+	}
+
+	/**
+	 * Swaps part of the selection in a single update: what goes out, and what comes in to replace it.
+	 * Used when a parent standing for its children is broken apart — the parent leaves the value and
+	 * the children it covered enter it. `toggleOptions` cannot express this: it either selects or
+	 * unselects, never both at once.
+	 */
+	swapSelection(select: T[], unselect: T[]): void {
+		const kept = this.selectedOptions.filter((option) => !unselect.some((removed) => this.optionComparer()(removed, option)));
+		this.selectedOptions = [...kept, ...select];
+		this.panelRef.emitValue(this.selectedOptions);
+		afterNextRender(() => this.panelRef.updatePosition(), { injector: this.#injector });
 	}
 
 	#applyGroupToggle(notSelectedOptions: T[], groupOptions: T[]): void {

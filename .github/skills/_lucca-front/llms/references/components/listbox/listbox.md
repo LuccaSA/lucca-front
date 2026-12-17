@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> List of selectable options, flat or as a tree.
+
 ## Import
 
 ```typescript
@@ -31,6 +33,7 @@ import { ListboxComponent, Treeitem, OptionComponent } from '@lucca-front/ng/lis
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `multiple` | `multiple` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `tree` | `tree` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `collapsable` | `collapsable` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `state` | `state` | `ListboxState \| null` | `null` | — | — | — |
 | `statusMsg` | `statusMsg` | `string \| null` | `null` | — | — | — |
 
@@ -55,8 +58,16 @@ import { ListboxComponent, Treeitem, OptionComponent } from '@lucca-front/ng/lis
 | `group` | `group` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `groupId` | `groupId` | `string \| null` | `null` | — | — | — |
 | `select` | `select` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `collapsable` | `collapsable` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `selectAll` | `selectAll` | `'string' \| null` | — | — | — | — |
+| `checkbox` | `checkbox` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `treeitemLevel` | `treeitemLevel` | `number \| null` | `null` | — | — | — |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `expanded` | `unknown` | — | — |
 
 ### Injection tokens
 
@@ -71,7 +82,7 @@ import { ListboxComponent, Treeitem, OptionComponent } from '@lucca-front/ng/lis
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
