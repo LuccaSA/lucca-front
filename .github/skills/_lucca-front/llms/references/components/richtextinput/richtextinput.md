@@ -14,6 +14,7 @@
   - RichTextInputToolbarComponent (component)
   - RichTextInputComponent (component)
   - Injection tokens
+  - Services
 - Type definitions
 - Related files
 - Changelog
@@ -129,6 +130,13 @@ import { ClearFormatComponent, HeadingsComponent, LinkComponent, ListStyleToolba
 | `RICH_TEXT_FORMATTER` | `RichTextFormatter` | — |
 | `RICH_TEXT_PLUGIN_COMPONENT` | `RichTextPluginComponent` | — |
 | `LU_RICH_TEXT_INPUT_TRANSLATIONS` | `unknown` | — |
+
+### Services
+
+#### NodeViews
+
+Angular views rendered for the nodes of a plugin, provided by its component. The nodes ask for them through `renderNodeView` in createDOM; their exportDOM must not, as nothing would destroy an exported view.
+- `register<T extends LexicalNode>(editor: LexicalEditor, klass: Klass<T>, render: (node: T) => NodeView | null): () => void`
 
 ## Type definitions
 
