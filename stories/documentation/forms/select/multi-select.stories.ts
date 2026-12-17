@@ -75,6 +75,15 @@ const generateStory = getStoryGenerator<LuMultiSelectInputStoryComponent>({
 	argTypes: {
 		...coreSelectStory.argTypes,
 		selectedLegumes: HiddenArgType,
+		selectedEstablishment: HiddenArgType,
+		selectedDepartments: HiddenArgType,
+		selectedLegalEntities: HiddenArgType,
+		selectedLegalEntitiesEstablishments: HiddenArgType,
+		keepSearchAfterSelection: {
+			control: { type: 'boolean' },
+			description: 'Permet de poursuivre la recherche après une sélection',
+			table: { category: 'inputs' },
+		},
 		valuesTpl: HiddenArgType,
 		panelHeaderTpl: HiddenArgType,
 		optionKey: HiddenArgType,
@@ -588,6 +597,9 @@ export const Tree = generateStory({
 		'@lucca-front/ng/tree-select': ['TreeSelectDirective'],
 	},
 	storyPartial: {
+		argTypes: {
+			groupingFn: HiddenArgType,
+		},
 		args: {
 			groupingFn: (legume: ILegume, items: ILegume[]) => {
 				const parent = items.find((l) => l.color === legume.color);

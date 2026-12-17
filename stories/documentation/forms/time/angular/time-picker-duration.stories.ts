@@ -105,42 +105,38 @@ const meta = {
 			description: '[v22.2] Bascule le champ entre heures/minutes et un unique champ comptant des jours.',
 			table: { category: 'inputs' },
 		},
-		// `step` and `max` depend on `unit`: one control per unit, only the one of the selected unit is displayed.
+		// `step` and `max` depend on `unit`: one control per unit, each story hides the controls of the other unit.
 		stepHoursMinutes: {
-			name: '↳ step',
-			if: { arg: 'unit', neq: 'days' },
+			name: 'step',
 			control: {
 				type: 'text',
 			},
-			description: 'Modifie le pas d’incrémentation. Dépend de `unit` : en `hoursMinutes`, une durée en heures et minutes (`PT1M`, `PT15M`, `PT1H`…).',
+			description: 'Modifie le pas d’incrémentation, en heures et minutes (`PT1M`, `PT15M`, `PT1H`…).',
 			table: { category: 'inputs' },
 		},
 		stepDays: {
-			name: '↳ step',
-			if: { arg: 'unit', eq: 'days' },
+			name: 'step',
 			options: setStoryOptions(DAYS_STEPS),
 			control: {
 				type: 'select',
 			},
-			description: 'Pas d’incrémentation en unité `days` : `P1D` (par défaut), `P0.5D`, `P0.25D`, `P0.125D` ou `P0.1D`.',
+			description: 'Modifie le pas d’incrémentation, en jours : `P1D` (par défaut), `P0.5D`, `P0.25D`, `P0.125D` ou `P0.1D`.',
 			table: { category: 'inputs' },
 		},
 		maxHoursMinutes: {
-			name: '↳ max',
-			if: { arg: 'unit', neq: 'days' },
+			name: 'max',
 			control: {
 				type: 'text',
 			},
-			description: '[v21.1] Valeur maximale. En unité `hoursMinutes`, `PT99H` par défaut.',
+			description: '[v21.1] Définit une valeur maximale, `PT99H` par défaut.',
 			table: { category: 'inputs' },
 		},
 		maxDays: {
-			name: '↳ max',
-			if: { arg: 'unit', eq: 'days' },
+			name: 'max',
 			control: {
 				type: 'text',
 			},
-			description: '[v21.1] Définit une valeur maximale. Par défaut `PT99H` en unité `hoursMinutes`, `P99D` en unité `days`.',
+			description: '[v21.1] Définit une valeur maximale, `P99D` par défaut.',
 			table: { category: 'inputs' },
 		},
 		presentation: {
@@ -209,6 +205,12 @@ export const Basic: StoryObj<DurationStoryArgs> = {
 		maxHoursMinutes: 'PT99H',
 		maxDays: 'P99D',
 	},
+	// The unit is set by the story: `Basic` shows hours and minutes, `Days` shows days
+	argTypes: {
+		unit: { table: { disable: true } },
+		stepDays: { table: { disable: true } },
+		maxDays: { table: { disable: true } },
+	},
 };
 
 export const Days: StoryObj<DurationStoryArgs> = {
@@ -217,5 +219,10 @@ export const Days: StoryObj<DurationStoryArgs> = {
 		...Basic.args,
 		unit: 'days',
 		stepDays: 'P0.5D',
+	},
+	argTypes: {
+		unit: { table: { disable: true } },
+		stepHoursMinutes: { table: { disable: true } },
+		maxHoursMinutes: { table: { disable: true } },
 	},
 };
