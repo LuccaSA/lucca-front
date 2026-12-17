@@ -1,37 +1,5 @@
-import { $createTextNode, $getSelection, $isRangeSelection, ElementNode, LexicalEditor, LexicalNode, RangeSelection, TextNode } from 'lexical';
+import { $getSelection, $isRangeSelection, ElementNode, LexicalEditor, RangeSelection, TextNode } from 'lexical';
 import { $isAtNodeEnd } from '@lexical/selection';
-
-/**
- * Cut a single text node into:
- * - A shorter text node
- * - A new node created by the replacer
- * - The remaining text in a new text node
- *
- * Returns the new node created by the replacer.
- */
-export function replaceTextNodeContentPartWith<TNode extends LexicalNode>(textNode: TextNode, fromIndex: number, toIndex: number, replacer: (text: string) => TNode): TNode {
-	const safeFrom = Math.min(toIndex, fromIndex);
-	const safeTo = Math.max(toIndex, fromIndex);
-	const text = textNode.getTextContent();
-	const beforeText = text.slice(0, safeFrom);
-	const betweenText = text.slice(safeFrom, safeTo);
-	const afterText = text.slice(safeTo);
-
-	// 1. Shorten the original text node
-	textNode.setTextContent(beforeText);
-
-	// 2. Create the new node
-	const betweenNode = replacer(betweenText);
-	textNode.insertAfter(betweenNode);
-
-	// 3. Add the remaining text
-	const afterNode = $createTextNode(afterText);
-	afterNode.setStyle(textNode.getStyle());
-	afterNode.setFormat(textNode.getFormat());
-	betweenNode.insertAfter(afterNode);
-
-	return betweenNode;
-}
 
 /*!
  * Copyright (c) Meta Platforms, Inc. and affiliates.
