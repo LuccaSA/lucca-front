@@ -1,8 +1,4 @@
-lockfile_version: '4'
-apm_version: 0.39.4
-manifest_targets:
-- claude
-- copilot
+lockfile_version: '1'
 dependencies: []
 deployments:
 - kind: project-relative
