@@ -193,9 +193,6 @@ export default [
 			* sans bordure : \`.button.mod-onlyIcon.mod-ghost\`
 			* avec bordure : \`.button.mod-onlyIcon.mod-outlined\`
 		`,
-		urls: {
-			schematics: 'https://github.com/LuccaSA/lucca-front/tree/master/packages/ng/schematics/action-icon',
-		},
 	},
 	{
 		// SEE https://regex101.com/r/9yDStD.
@@ -404,9 +401,6 @@ export default [
 			* \`*XL\` => \`*600\`
 			* \`*XXL\` => \`*800\`
 		`,
-		urls: {
-			schematics: 'https://github.com/LuccaSA/lucca-front/tree/master/packages/ng/schematics/tokens-spacing',
-		},
 	},
 	{
 		// Any combination of .loading and .mod-dialog or .mod-sidePanel, within one compound selector

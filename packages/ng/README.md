@@ -63,7 +63,6 @@ Schematics help automate migrations and updates when upgrading Lucca Front. They
 | Replace HTML loading with `<lu-loading>` | 21.1+ | `ng g @lucca-front/ng:lu-loading` |
 | Replace HTML containers with `<lu-container>` | 21.1+ | `ng g @lucca-front/ng:lu-container` |
 | Replace physical alignment utilities (e.g., `.pr-u-textRight`) with logical ones (e.g., `.pr-u-textAlignEnd`) | 21.0.1+ | `ng g @lucca-front/ng:alignment-utilities` |
-| Update imports for Scrollbox, Segmented control and Status badge (naming consistency) | 21.0.1+ | `ng g @lucca-front/ng:component-path` |
 | Update text color utilities (e.g., `.pr-u-textLight` → `.pr-u-colorTextSubtle`) | 21.0.0 | `ng g @lucca-front/ng:color-text` |
 | Replace utility class prefixes (`.u` → `.pr-u`) | 20.2+ | `ng g @lucca-front/ng:class-prefix` |
 | Replace border radius variables with tokens | 20.2+ | `ng g @lucca-front/ng:tokens-radius` |
@@ -72,7 +71,6 @@ Schematics help automate migrations and updates when upgrading Lucca Front. They
 | Replace CSS "sizes" variables with Font tokens | 20.1+ | `ng g @lucca-front/ng:tokens-typo` |
 | Replace deprecated Selects with Simple & Multi Select | 19.2+ | `ng g @lucca-front/ng:lu-select` |
 | Update CDN URLs | 19.2+ | `ng g @lucca-front/ng:cdn-urls` |
-| Apply new spacing tokens (e.g., `.pr-u-margin100`, `--pr-t-spacings-100`) | 17.4+ | `ng g @lucca-front/ng:tokens-spacings` |
 | Replace old palettes (grey, primary, secondary, lucca) with new ones (neutral, product, brand) | 17.4+ | `ng g @lucca-front/ng:palettes` |
 | Apply new icon naming convention | 17.2+ | `ng g @lucca-front/ng:new-icons` |
 
