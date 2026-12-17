@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, ViewEncapsulation } from '@angular/core';
 import { CDN_URL, luBooleanAttribute, LuClass, luOptionalNumberAttribute, PortalContent, PortalDirective } from '@lucca-front/ng/core';
 import { LuSafeExternalSvgPipe } from '@lucca-front/ng/safe-content';
@@ -9,7 +10,7 @@ import { HighlightDataBubble, HighlightDataIllustration, HighlightDataPalette, H
 	styleUrl: './highlight-data.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
-	imports: [PortalDirective, LuSafeExternalSvgPipe],
+	imports: [NgTemplateOutlet, PortalDirective, LuSafeExternalSvgPipe],
 	providers: [LuClass],
 	host: {
 		class: 'highlightData',
@@ -21,9 +22,10 @@ export class HighlightDataComponent {
 	#luClass = inject(LuClass);
 
 	/**
-	 * The title of the highlight date
+	 * The title of the highlight data. Leave it out when `value` holds nested highlight data: the
+	 * component then renders no description list of its own.
 	 */
-	readonly heading = input.required<PortalContent>();
+	readonly heading = input<PortalContent>();
 
 	/**
 	 * The content of the highlight date
