@@ -1,4 +1,5 @@
 import { InjectionToken, Injector } from '@angular/core';
+import { ValidatorFn } from '@angular/forms';
 
 /**
  * The child nodes the page wrote in a custom element, before its component replaced them.
@@ -29,6 +30,16 @@ export const ELEMENT_SIDECAR = Symbol('elementSidecar');
 
 export interface ElementSidecarHost {
 	[ELEMENT_SIDECAR]?: Injector;
+}
+
+/**
+ * Called once the sidecar directives of a registered custom element are created: they can replace how its component reads
+ * and publishes its value, and what `required` checks.
+ */
+export const ELEMENT_SIDECAR_CREATED = Symbol('elementSidecarCreated');
+
+export interface ElementSidecarCreatedHost {
+	[ELEMENT_SIDECAR_CREATED](requiredValidator?: ValidatorFn): void;
 }
 
 /**

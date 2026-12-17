@@ -16,6 +16,7 @@ import { CalloutFeedbackItemComponent, CalloutFeedbackListComponent, CalloutPopo
 import { CardActionDirective, CardComponent, CardWrapperComponent } from '@lucca-front/ng/card';
 import { LuCoreSelectDepartmentsDirective } from '@lucca-front/ng/core-select/department';
 import { LuCoreSelectEstablishmentsDirective } from '@lucca-front/ng/core-select/establishment';
+import { LuCoreSelectLegalEntitiesEstablishmentsDirective, luLegalEntityEstablishmentRequired } from '@lucca-front/ng/core-select/legal-entity-establishment';
 import { LuCoreSelectUsersDirective } from '@lucca-front/ng/core-select/user';
 import { DateInputComponent, DateRangeInputComponent } from '@lucca-front/ng/date2';
 import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupComponent, DropdownItemComponent, DropdownMenuComponent, LuDropdownTriggerDirective } from '@lucca-front/ng/dropdown';
@@ -203,6 +204,14 @@ const ATTRIBUTE_HOSTS: AttributeHost[] = [
 		type: LuCoreSelectEstablishmentsDirective,
 		sidecar: true,
 		inputs: ['filters', 'uniqueOperationIds', 'searchDelimiter', 'displayMyEstablishmentOption'],
+	},
+	{
+		// Publishes `{ legalEntities, establishments }`
+		attribute: 'legalEntitiesEstablishments',
+		type: LuCoreSelectLegalEntitiesEstablishmentsDirective,
+		sidecar: true,
+		requiredValidator: luLegalEntityEstablishmentRequired,
+		inputs: ['filters', 'operationIds', 'uniqueOperationIds', 'appInstanceId', 'searchDelimiter'],
 	},
 	{
 		attribute: 'luUserPopover',

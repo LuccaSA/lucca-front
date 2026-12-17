@@ -1,6 +1,6 @@
 import { ComponentRef, createEnvironmentInjector, EnvironmentInjector, InjectOptions, ProviderToken, reflectComponentType, Type } from '@angular/core';
 import { createCustomElement } from '@angular/elements';
-import { NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
+import { NG_VALUE_ACCESSOR, NgControl, ValidatorFn } from '@angular/forms';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { NEVER, Observable } from 'rxjs';
@@ -11,10 +11,12 @@ import {
 	ELEMENT_PAGE_CONTENT,
 	ELEMENT_RECREATE,
 	ELEMENT_SIDECAR,
+	ELEMENT_SIDECAR_CREATED,
 	ElementComponent,
 	ElementComponentHost,
 	elementConnectedHooks,
 	ElementRecreateHost,
+	ElementSidecarCreatedHost,
 	ElementSidecarHost,
 	LOGICAL_PARENT,
 } from './element-component';
@@ -130,7 +132,7 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 	// The accessor Angular Elements defines for a component with its own `value` input (`lu-duration-picker`)
 	const ngValueAccessor = exposesValue ? undefined : Object.getOwnPropertyDescriptor(NgElementClass.prototype, 'value');
 
-	class PrismeElement extends NgElementClass implements ElementComponentHost, ElementRecreateHost, DetachedElement {
+	class PrismeElement extends NgElementClass implements ElementComponentHost, ElementRecreateHost, ElementSidecarCreatedHost, DetachedElement {
 		readonly #control = new ElementControl(this, exposesValue);
 
 		constructor() {
@@ -347,6 +349,10 @@ export function defineElement(tagName: string, component: Type<unknown>, injecto
 		[ELEMENT_COMPONENT](): ElementComponent | null {
 			const componentRef = this.#renderedByAngular === false ? (this as unknown as NgElementInternals).ngElementStrategy.componentRef : null;
 			return componentRef && { injector: componentRef.injector, instance: componentRef.instance };
+		}
+
+		[ELEMENT_SIDECAR_CREATED](requiredValidator?: ValidatorFn): void {
+			this.#control.onDirectivesCreated(requiredValidator);
 		}
 
 		[ELEMENT_RECREATE](): void {

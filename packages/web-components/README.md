@@ -191,7 +191,7 @@ The header checkbox checks or unchecks every enabled row, and shows a mixed stat
 
 ## Selects with API data
 
-Prototypes have no API: the users, departments and establishments selects, and `lu-impersonation`, are served `Prisme.data`, set by the page after loading the bundle (or as `window.Prisme = { data }` before). The current ids are read once, by the first select needing them; the lists on each request. A `department` tells homonym users apart.
+Prototypes have no API: the users, departments, establishments, and legal entities and establishments selects, and `lu-impersonation`, are served `Prisme.data`, set by the page after loading the bundle (or as `window.Prisme = { data }` before). The current ids are read once, by the first select needing them; the lists on each request. A `department` tells homonym users apart.
 
 ```html
 <script src="bundle.js"></script>
@@ -225,6 +225,7 @@ Prototypes have no API: the users, departments and establishments selects, and `
 <lu-simple-select users></lu-simple-select>
 <lu-multi-select departments displayMyDepartmentOption></lu-multi-select>
 <lu-simple-select establishments displayMyEstablishmentOption></lu-simple-select>
+<lu-multi-select legalEntitiesEstablishments max-values-shown="20" id="scope"></lu-multi-select>
 <lu-multi-select treeSelect collapsable id="categories"></lu-multi-select>
 <lu-impersonation></lu-impersonation>
 <script>
@@ -234,8 +235,17 @@ Prototypes have no API: the users, departments and establishments selects, and `
   ];
   // The parent of an item, null for a root
   categories.treeSelect = (item, items) => items.find(({ id }) => id === item.parentId) ?? null;
+
+  // Not an array: the legal entities and the establishments are apart, with string ids
+  scope.value = {
+    legalEntities: [{ id: '2', legalName: 'Lucca Suisse' }],
+    establishments: [{ id: '1', name: 'Paris', legalEntity: { id: '1' } }],
+  };
+  scope.addEventListener('valueChange', (event) => console.log(event.detail.legalEntities, event.detail.establishments));
 </script>
 ```
+
+`legalEntitiesEstablishments`, on `lu-multi-select` only, lists the legal units of `Prisme.data.establishments` as legal entities, with their establishments folded under them.
 
 `users`, `departments`, `establishments` and `treeSelect` are the Angular directives, created next to the select's component: their inputs are attributes or properties with the Angular name (`displayMeOption="false"`, `enableFormerEmployees`, `filters`…). Their URLs are fixed, as `Prisme.data` only answers the default ones.
 

@@ -15,16 +15,19 @@ import {
 	Type,
 	WritableSignal,
 } from '@angular/core';
+import { ValidatorFn } from '@angular/forms';
 import { isRenderedByAngular } from './define-element';
 import {
 	closestComponent,
 	ELEMENT_COMPONENT,
 	ELEMENT_RECREATE,
 	ELEMENT_SIDECAR,
+	ELEMENT_SIDECAR_CREATED,
 	ElementComponent,
 	ElementComponentHost,
 	elementConnectedHooks,
 	ElementRecreateHost,
+	ElementSidecarCreatedHost,
 	ElementSidecarHost,
 } from './element-component';
 import { isHostWrite, restoreHostWrites, trackHostWrites } from './host-writes';
@@ -61,6 +64,8 @@ export interface AttributeHost {
 	 * created next to the element's component and injects from it, see `ELEMENT_SIDECAR`
 	 */
 	sidecar?: boolean;
+	/** Checks `required` on the value a sidecar directive makes the component publish, when it is not a plain one */
+	requiredValidator?: ValidatorFn;
 }
 
 /**
@@ -159,6 +164,7 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 			if (ownComponent) {
 				const directives = applied.map((host) => ({ type: host.type, bindings: bindingsOf(host) }));
 				activated.set(element, activateSidecar(element, ownComponent, directives, { key, boundInputs, inputNames }));
+				(element as Partial<ElementSidecarCreatedHost>)[ELEMENT_SIDECAR_CREATED]?.(applied.find(({ requiredValidator }) => requiredValidator)?.requiredValidator);
 			}
 			return;
 		}
@@ -230,6 +236,8 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		const sidecarRef = createComponent(DirectiveHostComponent, { environmentInjector: injector, elementInjector: ownComponent.injector, directives });
 		appRef.attachView(sidecarRef.hostView);
 		element[ELEMENT_SIDECAR] = sidecarRef.injector;
+		// The page can change its attributes while it is out of the document (a closed filter pill)
+		observer.observe(element, { attributes: true });
 		const entry: ActivatedElement = {
 			...bound,
 			owner: ownComponent.instance,
@@ -253,11 +261,12 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		activated.delete(element);
 	};
 
-	// Removed elements: checked once the mutations are done, so that an element moved elsewhere is kept
+	// Removed elements: checked once the mutations are done, so that an element moved elsewhere is kept. Sidecar directives
+	// are destroyed with the component they configured, which can outlive its template (the popover of a filter pill)
 	const deactivateRemoved = () =>
 		queueMicrotask(() =>
-			[...activated.keys()].forEach((element) => {
-				if (!element.isConnected) {
+			[...activated].forEach(([element, { owner }]) => {
+				if (!element.isConnected && !owner) {
 					deactivate(element);
 				}
 			}),
@@ -286,20 +295,22 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 		}
 	};
 
+	const observer = new MutationObserver((mutations) => {
+		mutations.forEach((mutation) => {
+			if (mutation.type === 'attributes' && mutation.target instanceof HTMLElement) {
+				onAttributeChange(mutation.target, mutation.attributeName!);
+			}
+			mutation.addedNodes.forEach((node) => node instanceof HTMLElement && activateWithin(node));
+		});
+		if (mutations.some((mutation) => mutation.removedNodes.length > 0)) {
+			deactivateRemoved();
+		}
+	});
+
 	const start = () => {
 		activateWithin(document.body);
 		elementConnectedHooks.add((element) => element.matches(selector) && activate(element));
-		new MutationObserver((mutations) => {
-			mutations.forEach((mutation) => {
-				if (mutation.type === 'attributes' && mutation.target instanceof HTMLElement) {
-					onAttributeChange(mutation.target, mutation.attributeName!);
-				}
-				mutation.addedNodes.forEach((node) => node instanceof HTMLElement && activateWithin(node));
-			});
-			if (mutations.some((mutation) => mutation.removedNodes.length > 0)) {
-				deactivateRemoved();
-			}
-		}).observe(document.body, { childList: true, subtree: true, attributes: true });
+		observer.observe(document.body, { childList: true, subtree: true, attributes: true });
 	};
 	if (document.readyState === 'loading') {
 		// Let the page scripts set the properties first (`luUserPopover`…)
