@@ -1,1 +1,14 @@
 @use '@lucca-front/scss/src/components/popover';
+
+// POC: inline, the popover would inherit from its trigger's context (nowrap cell, colored link…).
+// Reset every property, then restore what `body` sets: the popover gets the same start as when rendered
+// at the end of the document. In `base`, so the component and product layers still apply on top.
+// `all` doesn't reset custom properties (tokens) nor `direction`.
+@layer base {
+	.popover.is-inline {
+		all: initial;
+		color: var(--pr-t-color-text);
+		font: var(--pr-t-font-body-M);
+		text-rendering: geometricPrecision;
+	}
+}

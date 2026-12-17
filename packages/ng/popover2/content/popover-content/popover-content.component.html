@@ -1,5 +1,6 @@
 <div
 	class="popover"
+	[class.is-inline]="config.location === 'inline'"
 	(cdkObserveContent)="contentChanged()"
 	[debounce]="contentChangedDebounceTime"
 	[style.--components-popover-content-maxBlockSize]="config.maxBlockSize"
