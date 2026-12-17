@@ -16,7 +16,10 @@ export interface SelectDataSourceParams {
 /** Page returned by a data source that paginates by cursor, instead of a plain array. */
 export interface SelectDataSourcePage<TOption> {
 	items: readonly TOption[];
-	/** Cursor of the next page, passed back as `cursor`. `null` or `undefined` on the last page. */
+	/**
+	 * Cursor of the next page, passed back as `cursor`. `null`, `undefined` or `''` on the last page.
+	 * A page answering the very cursor it was asked with is the last one too.
+	 */
 	nextCursor?: string | null;
 }
 

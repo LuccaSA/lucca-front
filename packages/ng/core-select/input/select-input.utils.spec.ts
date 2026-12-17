@@ -620,9 +620,9 @@ describe('buildOptionsFromDataSource', () => {
 			select.close();
 		}));
 
-		it.each([null, undefined])(
-			'should stop as soon as the next cursor is %s',
-			fakeAsync((nextCursor: null | undefined) => {
+		it.each([null, undefined, ''])(
+			'should stop as soon as the next cursor is %j',
+			fakeAsync((nextCursor: string | null | undefined) => {
 				const ds = createCursorDs([{ items: [carrot], nextCursor }]);
 
 				const select = open(ds);
@@ -652,6 +652,37 @@ describe('buildOptionsFromDataSource', () => {
 			expect(ds.getOptions).toHaveBeenLastCalledWith({ clue: '', page: 2, cursor: 'b' });
 			expect(select.options()).toEqual([carrot]);
 			expect(select.setLoading).toHaveBeenLastCalledWith(false);
+
+			select.close();
+		}));
+
+		it('should stop when an empty page answers the cursor it was asked with', fakeAsync(() => {
+			const ds = createCursorDs([
+				{ items: [], nextCursor: 'a' },
+				{ items: [], nextCursor: 'a' },
+			]);
+
+			const select = open(ds);
+			tick(100);
+
+			expect(ds.getOptions).toHaveBeenCalledTimes(2);
+			expect(select.setLoading).toHaveBeenLastCalledWith(false);
+
+			select.close();
+		}));
+
+		it('should not ask for a page twice when its cursor does not move forward', fakeAsync(() => {
+			const ds = createCursorDs([
+				{ items: [carrot], nextCursor: 'a' },
+				{ items: [leek], nextCursor: 'a' },
+			]);
+
+			const select = open(ds);
+			select.scroll();
+			select.scroll();
+
+			expect(ds.getOptions).toHaveBeenCalledTimes(2);
+			expect(select.options()).toEqual([carrot, leek]);
 
 			select.close();
 		}));

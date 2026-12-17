@@ -114,7 +114,9 @@ function accumulatedPages<TOption>(ds: SelectDataSource<TOption>, clue: string, 
 				if (!isCursorPage(answer)) {
 					return { ...loadedPage, items: answer, isCursorPage: false };
 				}
-				nextCursor = answer.nextCursor ?? null;
+				// `''` ends the list like `null`: sent back, an API reading it as "no cursor" would answer the first page again.
+				// So does a cursor that doesn't move forward, or an API stuck on it would be asked for the same page forever
+				nextCursor = answer.nextCursor && answer.nextCursor !== cursor ? answer.nextCursor : null;
 				return { ...loadedPage, items: answer.items, isCursorPage: true };
 			}),
 			tap({
