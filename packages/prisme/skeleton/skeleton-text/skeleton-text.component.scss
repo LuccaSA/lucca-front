@@ -1,8 +1,10 @@
 @use '@lucca-front/scss/src/components/skeleton';
 
+// The host is an inline element by default: block and full width, so its lines keep their width in any layout, as .skeleton-item does in HTML.
+// Not a default of .skeleton, which is also the root of tables, lists, inline text and flex containers
 @layer components {
-	// Same box as .skeleton-item: without a width, the host collapses to 0 in a flex row
-	.skeletonText {
+	lu-skeleton-text,
+	pr-skeleton-text {
 		display: block;
 		inline-size: 100%;
 	}
