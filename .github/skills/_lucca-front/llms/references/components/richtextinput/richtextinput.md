@@ -133,10 +133,10 @@ import { ClearFormatComponent, HeadingsComponent, LinkComponent, ListStyleToolba
 
 ### Services
 
-#### NodeViews
+#### LexicalNodeViews
 
-Angular views rendered for the nodes of a plugin, provided by its component. The nodes ask for them through `renderNodeView` in createDOM; their exportDOM must not, as nothing would destroy an exported view.
-- `register<T extends LexicalNode>(editor: LexicalEditor, klass: Klass<T>, render: (node: T) => NodeView | null): () => void`
+Angular views rendered for the nodes of a plugin, provided by its component. The nodes ask for them through `renderLexicalNodeView` in createDOM; their exportDOM must not, as nothing would destroy an exported view.
+- `register<T extends LexicalNode>(editor: LexicalEditor, klass: Klass<T>, render: (node: T) => LexicalNodeView | null): () => void`
 
 ## Type definitions
 

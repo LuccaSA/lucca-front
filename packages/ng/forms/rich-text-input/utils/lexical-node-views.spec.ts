@@ -1,5 +1,5 @@
 import { $createParagraphNode, $getRoot, createEditor, DecoratorNode, EditorConfig, LexicalEditor } from 'lexical';
-import { NodeView, NodeViews, renderNodeView } from './lexical-node-views';
+import { LexicalNodeView, LexicalNodeViews, renderLexicalNodeView } from './lexical-node-views';
 
 class ViewNode extends DecoratorNode<null> {
 	override $config() {
@@ -7,7 +7,7 @@ class ViewNode extends DecoratorNode<null> {
 	}
 
 	override createDOM(_config: EditorConfig, editor: LexicalEditor): HTMLElement {
-		return renderNodeView(this, editor) ?? document.createElement('i');
+		return renderLexicalNodeView(this, editor) ?? document.createElement('i');
 	}
 
 	override updateDOM(): boolean {
@@ -23,11 +23,11 @@ class ViewNode extends DecoratorNode<null> {
 	}
 }
 
-describe(NodeViews.name, () => {
+describe(LexicalNodeViews.name, () => {
 	let editor: LexicalEditor;
 	let root: HTMLElement;
 	let views: { destroy: ReturnType<typeof vi.fn> }[];
-	let render: ReturnType<typeof vi.fn<() => NodeView | null>>;
+	let render: ReturnType<typeof vi.fn<() => LexicalNodeView | null>>;
 	let unregister: () => void;
 
 	function write(count: number): void {
@@ -59,7 +59,7 @@ describe(NodeViews.name, () => {
 			},
 		});
 		editor.setRootElement(root);
-		unregister = new NodeViews().register(editor, ViewNode, render);
+		unregister = new LexicalNodeViews().register(editor, ViewNode, render);
 	});
 
 	it('should render the nodes through their plugin and destroy the views of removed ones', () => {
