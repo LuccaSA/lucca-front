@@ -1,4 +1,9 @@
-<div class="skeletonFancyBox skeleton is-loading" inert="inert">
-	<div class="skeleton-item mod-alignCenter" [style.--components-skeleton-text-width]="getRandomPercent()"></div>
-	<h2 class="skeleton-item mod-alignCenter" [style.--components-skeleton-text-width]="getRandomPercent()"></h2>
+<div
+	class="skeletonFancyBox skeleton is-loading"
+	inert="inert"
+	[style.--components-skeleton-text-widthMin]="'80%'"
+	[style.--components-skeleton-text-widthMax]="'100%'"
+>
+	<div class="skeleton-item mod-alignCenter"></div>
+	<h2 class="skeleton-item mod-alignCenter"></h2>
 </div>

@@ -4,7 +4,7 @@ import { generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories'
 
 const OTHER_SURFACE_OPTIONS = ['#0b1732'];
 
-export default {
+const meta = {
 	title: 'Documentation/Texts/ReadMore/Angular/Basic',
 	component: ReadMoreComponent,
 	argTypes: {
@@ -35,11 +35,11 @@ export default {
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		plainText: {
-			description: 'Affiche les retours à la ligne (`\\n`) du contenu au lieu de les fusionner en espaces. Destiné à du texte brut, comme la valeur d’un textarea.',
+			description: 'Affiche les retours à la ligne (`\\n`) du contenu, pour du texte brut comme la valeur d’un textarea.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		innerContent: {
-			description: 'Passe le contenu de l’exemple via l’input `innerContent` (`string | null`, injecté en innerHTML) au lieu de le projeter dans le composant.',
+			description: 'Passe le contenu par l’input `innerContent` (injecté en innerHTML) au lieu de le projeter.',
 			table: { category: 'story' },
 		},
 		content: {
@@ -52,21 +52,23 @@ export default {
 			imports: [ReadMoreComponent],
 		}),
 	],
-	render: ({ innerContent, content, ...args }, { argTypes }) => {
+	render: ({ innerContent, content, ...args }) => {
 		const innerContentParam = innerContent ? ` [innerContent]="'${content.replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')}'"` : ``;
 		if (innerContent) {
 			return {
-				template: `<lu-read-more${innerContentParam}${generateInputs(args, argTypes)} />`,
+				template: `<lu-read-more${innerContentParam}${generateInputs(args, meta.argTypes)} />`,
 			};
 		} else {
 			return {
-				template: `<lu-read-more${innerContentParam}${generateInputs(args, argTypes)}>
+				template: `<lu-read-more${innerContentParam}${generateInputs(args, meta.argTypes)}>
 	${content}
 </lu-read-more>`,
 			};
 		}
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

@@ -3,7 +3,7 @@ import { DECORATIVE_PALETTE, PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate, generateInputs } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Bubble illustration/Angular/Basic',
 	argTypes: {
 		illustration: {
@@ -40,12 +40,14 @@ export default {
 			imports: [BubbleIllustrationComponent],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
-			template: cleanupTemplate(`<lu-bubble-illustration${generateInputs(args, argTypes)} />`),
+			template: cleanupTemplate(`<lu-bubble-illustration${generateInputs(args, meta.argTypes)} />`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<BubbleIllustrationComponent & { palette: string }> = {
 	args: {

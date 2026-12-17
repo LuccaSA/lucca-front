@@ -56,7 +56,7 @@ import { BubbleIconComponent } from '@lucca-front/ng/bubble-icon';
 ## Type definitions
 
 - [`LuccaIcon`](../../types/LuccaIcon.md) — 601 available values
-- [`DecorativePalette`](../../types/DecorativePalette.md) — 12 available values
+- [`DecorativePalette`](../../types/DecorativePalette.md) — 16 available values
 
 ## Related files
 
@@ -66,7 +66,7 @@ import { BubbleIconComponent } from '@lucca-front/ng/bubble-icon';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

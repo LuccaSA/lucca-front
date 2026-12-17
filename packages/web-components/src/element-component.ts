@@ -21,6 +21,33 @@ export interface ElementComponentHost {
 }
 
 /**
+ * Set on a registered custom element given directives by the page (`users` on `lu-simple-select`): the injector of the
+ * directives, created next to its component. The component and its views inject them from there, as from their own
+ * element in a template.
+ */
+export const ELEMENT_SIDECAR = Symbol('elementSidecar');
+
+export interface ElementSidecarHost {
+	[ELEMENT_SIDECAR]?: Injector;
+}
+
+/**
+ * Destroys the component of a registered custom element and creates it again, with the inputs the page set: its sidecar
+ * directives configured it (data source, templates), and their replacements start from a fresh component.
+ */
+export const ELEMENT_RECREATE = Symbol('elementRecreate');
+
+export interface ElementRecreateHost {
+	[ELEMENT_RECREATE](): void;
+}
+
+/**
+ * Called each time a registered custom element creates its component, which Angular Elements recreates when the element
+ * is moved.
+ */
+export const elementConnectedHooks = new Set<(element: HTMLElement) => void>();
+
+/**
  * Set on an element the page wrote in another one, which projects it in a template rendered later (the popover of a
  * filter pill): that other element stays its parent, wherever the template is rendered.
  */

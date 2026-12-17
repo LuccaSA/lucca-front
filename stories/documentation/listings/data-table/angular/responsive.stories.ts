@@ -15,11 +15,11 @@ import { IconComponent } from '@lucca-front/ng/icon';
 
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Listings/Data table/Angular/Responsive',
 	argTypes: {
 		inlineSize: {
-			description: 'Modifie la largeur d’une colonne lorsque <code>layoutFixed</code> est activé. La valeur est définie par <code>inlineSizeValue</code> dans la story.',
+			description: 'Largeur d’une colonne quand <code>layoutFixed</code> est activé, définie par <code>inlineSizeValue</code> dans la story.',
 			table: { category: 'inputs (th[luDataTableCell])' },
 		},
 		inlineSizeValue: {
@@ -29,8 +29,7 @@ export default {
 			table: { category: 'story' },
 		},
 		responsive: {
-			description:
-				'Déclaration <code>@let</code> insérée avant le tableau. Elle définit la configuration (<code>ResponsiveConfig&lt;\'layoutFixed\', true&gt;</code>, ex. <code>{ layoutFixedAtMediaMinS: true }</code>) liée à l’input <code>responsive</code> via <code>[responsive]="layoutfixed"</code>.',
+			description: 'Configuration responsive liée à l’input <code>responsive</code>, déclarée avec <code>@let</code> avant le tableau.',
 			table: { category: 'story', type: { summary: 'string' } },
 		},
 	},
@@ -53,7 +52,7 @@ export default {
 		}),
 	],
 
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const {
 			cols,
 			actions,
@@ -174,6 +173,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj = {
 	args: {

@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Changed
+
+- `injectDialogData<T | null>()` keeps `null` and `undefined` in its type, so a dialog opened with `data: null` sees its data as nullable.
+
 ### 22.1.4
 
 #### Fixed

@@ -1,3 +1,18 @@
+### 22.2.0
+
+#### Changed
+
+- `headingLevel` is typed as a number from 1 to 6.
+- In a `luReorder` list, draggable cards display a `lu-reorder-handle`, which also moves them with the keyboard or a menu.
+
+#### Deprecated
+
+- `lu-resource-card` and `.resourceCard` — use `lu-card` (`.card2`) in a `lu-card-wrapper` (`.card2Wrapper`) instead, and `luCardAction` instead of `luResourceCardAction`.
+
+#### Fixed
+
+- The drag handle renders in apps that don't load the global button CSS.
+
 ### 21.3.0
 
 #### Added

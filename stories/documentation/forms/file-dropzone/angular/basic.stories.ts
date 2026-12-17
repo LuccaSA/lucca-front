@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { FileDropzoneComponent } from '@lucca-front/ng/file-upload';
 import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/File/FileDropzone/Angular/Basic',
 	argTypes: {
 		accept: {
@@ -35,16 +35,18 @@ export default {
 		}),
 		applicationConfig({ providers: [provideHttpClient()] }),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { accept, ...otherArgs } = args;
 		const acceptParam = accept?.length ? ` [accept]="accept"` : ``;
 		return {
 			props: { accept },
-			template: `<lu-file-dropzone${acceptParam}${generateInputs(otherArgs, argTypes)} />`,
+			template: `<lu-file-dropzone${acceptParam}${generateInputs(otherArgs, meta.argTypes)} />`,
 			styles: [`:host { display: block; min-block-size: 23rem }`],
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

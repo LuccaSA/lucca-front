@@ -16,9 +16,19 @@ export default {
 		}),
 	],
 	argTypes: {
+		withOverflow: {
+			description: 'Élargit le tableau au-delà de la page, pour afficher le défilement horizontal.',
+			table: { category: 'story' },
+		},
+		navSide: {
+			description: 'Affiche une navigation latérale à côté du tableau.',
+			table: { category: 'story' },
+		},
 		navSideCompact: {
+			name: '↳ navSideCompact',
+			description: 'Affiche la navigation latérale en version compacte.',
 			if: { arg: 'navSide', truthy: true },
-			table: { category: 'inputs' },
+			table: { category: 'story' },
 		},
 	},
 } as Meta;
@@ -47,7 +57,7 @@ function getTemplate(args: TableBasicStory): string {
 				<tbody class="table-body">
 					<tr class="table-body-row">
 						<td colspan="6" class="table-body-row-cell">
-							<lu-empty-state-section hx="3" illustration="rocket" heading="Empty state section" description="Description can be a string or a ng-template Description can be a string or a ng-template Description can be a string or a ng-template">
+							<lu-empty-state-section headingLevel="3" illustration="rocket" heading="Empty state section" description="Description can be a string or a ng-template Description can be a string or a ng-template Description can be a string or a ng-template">
 								<button luButton type="button" palette="product">Button</button>
 							</lu-empty-state-section>
 						</td>

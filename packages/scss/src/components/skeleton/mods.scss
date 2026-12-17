@@ -47,7 +47,7 @@
 				calc(var(--components-skeleton-text-offset) + 1px)
 				0
 				calc(var(--components-skeleton-text-offset) - 1px)
-				calc(100% - var(--components-skeleton-text-width, 100%))
+				calc(100% - var(--components-skeleton-text-width, var(--components-skeleton-text-widthRandom)))
 				var(--components-skeleton-text-clipPathRound)
 			);
 	}
@@ -58,10 +58,14 @@
 		clip-path:
 			inset(
 				calc(var(--components-skeleton-text-offset) + 1px)
-				calc(50% - (var(--components-skeleton-text-width, 100%) / 2))
+				calc(50% - (var(--components-skeleton-text-width, var(--components-skeleton-text-widthRandom)) / 2))
 				calc(var(--components-skeleton-text-offset) - 1px)
-				calc(50% - (var(--components-skeleton-text-width, 100%) / 2))
+				calc(50% - (var(--components-skeleton-text-width, var(--components-skeleton-text-widthRandom)) / 2))
 				var(--components-skeleton-text-clipPathRound)
 			);
 	}
+}
+
+@mixin block {
+	--components-skeleton-text-width: 100%;
 }

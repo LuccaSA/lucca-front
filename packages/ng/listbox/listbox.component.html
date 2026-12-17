@@ -6,7 +6,11 @@
 	<lu-listbox-option empty>{{ statusMsg() }}</lu-listbox-option>
 } @else if (state() === "loading") {
 	<lu-listbox-option class="skeleton is-loading" inert="inert">
-		<span class="skeleton-item" [style.--components-skeleton-text-width]="skeletonWidth()"></span>
+		<span
+			class="skeleton-item"
+			[style.--components-skeleton-text-widthMin]="'20%'"
+			[style.--components-skeleton-text-widthMax]="'80%'"
+		></span>
 	</lu-listbox-option>
-	<span class="pr-u-mask">{{ statusMsg() }}</span>
+	<span class="pr-u-mask" role="presentation">{{ statusMsg() }}</span>
 }

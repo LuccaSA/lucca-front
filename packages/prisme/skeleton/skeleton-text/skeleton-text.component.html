@@ -1,0 +1,11 @@
+@for (item of items(); track $index) {
+	<span
+		class="skeleton-item"
+		[class]="textClass()"
+		[class.mod-alignCenter]="align() === 'center'"
+		[class.mod-alignRight]="align() === 'end'"
+		[style.--components-skeleton-text-width]="item.width"
+		[style.--components-skeleton-text-widthMin]="item.paragraphLine ? '98%' : null"
+		[style.--components-skeleton-text-widthMax]="item.paragraphLine ? '100%' : null"
+	></span>
+}

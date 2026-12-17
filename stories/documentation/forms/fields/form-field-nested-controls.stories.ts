@@ -9,6 +9,13 @@ import { StoryModelDisplayComponent } from '../../../helpers/story-model-display
 export default {
 	title: 'Documentation/Forms/Fields/Form Field/Nested Controls',
 	component: FormFieldComponent,
+	argTypes: {
+		rolePresentationLabel: {
+			type: 'boolean',
+			description: '[Deprecated] Sans remplacement : n’a plus d’effet, un élément <code>label</code> n’accepte aucun rôle.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
+	},
 	decorators: [
 		moduleMetadata({
 			imports: [
@@ -25,8 +32,7 @@ export default {
 			],
 		}),
 	],
-	render: (args, { argTypes }) => {
-		const { required, ...fieldArgs } = args;
+	render: () => {
 		return {
 			props: {
 				form: new FormGroup({
@@ -58,10 +64,9 @@ export default {
 	},
 } as Meta;
 
-export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
+export const Template: StoryObj<FormFieldComponent> = {
 	args: {
 		label: 'Label',
-		required: true,
 		hiddenLabel: false,
 		inlineMessage: 'Helper text',
 		errorInlineMessage: 'Error helper text',

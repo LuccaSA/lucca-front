@@ -39,11 +39,11 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 // so a popover opened from an SVG trigger was created as an invisible SVG element.
 const SvgTrigger: StoryObj<PopoverStoryArgs> = {
 	name: 'SVG trigger',
-	render: (args, { argTypes }) => ({
+	render: (args) => ({
 		template: `<div class="demo">
 	<svg class="gauge" width="80" height="80" viewBox="0 0 80 80" style="--components-gauge-value: 33; --components-gauge-circleR: 36px">
 		<circle class="gauge-circleBackground" cx="40" cy="40" r="36" />
-		<circle class="gauge-circleBar" cx="40" cy="40" r="36" tabindex="0" role="button" aria-label="SVG trigger" [luPopover2]="contentRef" ${generateInputs(args, argTypes)} />
+		<circle class="gauge-circleBar" cx="40" cy="40" r="36" tabindex="0" role="button" aria-label="SVG trigger" [luPopover2]="contentRef" ${generateInputs(args, meta.argTypes)} />
 	</svg>
 	<ng-template #contentRef>
 		<div class="popover-contentOptional">Opened from an SVG element</div>

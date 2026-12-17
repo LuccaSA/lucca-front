@@ -4,6 +4,7 @@
 	--components-skeleton-shape-height: 1.5rem;
 	--components-skeleton-shape-width: 1.5rem;
 	--components-skeleton-text-offset: var(--pr-t-spacings-75);
-	--components-skeleton-text-width: 100%;
+	--components-skeleton-text-widthMin: 33%;
+	--components-skeleton-text-widthMax: 66%;
 	--components-skeleton-text-clipPathRound: round var(--pr-t-border-radius-default);
 }

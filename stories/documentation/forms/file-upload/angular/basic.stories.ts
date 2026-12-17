@@ -1,4 +1,4 @@
-import { generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories';
+import { generateInputs, intlArgType, setStoryOptions, mergeArgTypes } from '@/helpers/stories';
 
 import { HttpErrorResponse, HttpStatusCode, provideHttpClient } from '@angular/common/http';
 import { Injectable, LOCALE_ID, Pipe, PipeTransform, signal } from '@angular/core';
@@ -111,7 +111,7 @@ class MockFileUploadService {
 	}
 }
 
-export default {
+const meta = {
 	title: 'Documentation/File/FileUpload/Angular/Basic',
 	argTypes: {
 		size: {
@@ -199,8 +199,11 @@ export default {
 	],
 } as Meta;
 
+export default meta;
+
 export const Multi = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
+		const argTypes = meta.argTypes;
 		const { media, size, displayFileName, accept, filePicked, ...mainArgs } = args;
 		const service = new MockFileUploadService();
 		const uploads = signal([] as FileUpload<LuccaFileUploadResult>[]);
@@ -327,8 +330,9 @@ export const Multi = {
 };
 
 export const Single = {
-	render: (args, { argTypes }) => {
-		const multi = Multi.render(args, { argTypes });
+	render: (args) => {
+		const argTypes = mergeArgTypes(meta.argTypes, Single.argTypes);
+		const multi = Multi.render(args);
 		const { size, displayFileName, accept, filePicked, ...mainArgs } = args;
 
 		// En Single, le FileEntry est toujours en taille L ; l'aperçu média n'existe qu'à size="L".

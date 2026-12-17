@@ -61,15 +61,6 @@
 	lu-simple-select-default-option.pr-u-ellipsis {
 		white-space: normal !important;
 	}
-
-	.lu-picker-content {
-		animation: none;
-		box-shadow: none;
-		border-radius: 0;
-		background-color: transparent;
-		padding: var(--pr-t-spacings-50);
-		margin: var(--pr-t-spacings-75) calc(var(--pr-t-spacings-100) * -1) calc(var(--pr-t-spacings-100) * -1);
-	}
 }
 
 @mixin filterPillNotSearchable {
@@ -85,7 +76,18 @@
 }
 
 @mixin select {
-	--components-dialog-animationDuration: 0s;
+	// The dialog's list, plus max-block-size. When the keyboard opens, the sheet moves up (inset) and gets
+	// shorter (max-block-size): without it, the sheet slides up but its height jumps.
+	transition-property: scale, translate, inline-size, block-size, inset, max-block-size;
+
+	// On iOS, Safari leaves a gap between the sheet and the keyboard, under its toolbar, where the page shows through.
+	// The first shadow fills it: a solid white block (no blur) right below the sheet, not a real shadow.
+	// - Spread and offset each take half the gap, so the block grows downwards only, however tall the gap.
+	// - The extra radius in the offset keeps it out of the sheet's rounded top corners.
+	// - A pseudo-element would do, but the dialog's overflow: hidden would clip it.
+	// The second shadow is the dialog's usual one, repeated since this declaration replaces it.
+	box-shadow: 0 calc(var(--components-dialog-insetBlockEnd) / 2 + var(--pr-t-border-radius-structure)) 0 calc(var(--components-dialog-insetBlockEnd) / 2) var(--palettes-neutral-0), var(--pr-t-elevation-shadow-overlay);
+
 	--components-dialog-insideHeaderTitleAlign: center;
 	--components-dialog-insideHeaderTitleFont: var(--pr-t-font-heading-4);
 	--components-dialog-insideHeaderColumns: 1fr auto 1fr;

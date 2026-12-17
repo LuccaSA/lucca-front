@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Deprecated
+
+- `lu-highlight-section` component and `.highlightSection` class — use `lu-box` with a `fancy*` theme instead.
+
 ### 22.1.1
 
 #### Deprecated

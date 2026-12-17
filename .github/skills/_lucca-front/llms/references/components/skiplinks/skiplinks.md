@@ -25,7 +25,7 @@ import { SkipLinkDirective, LuSkipLinksComponent } from '@lucca-front/ng/a11y';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `luSkipLinkLabel` | `luSkipLinkLabel` | `string` | — | ✅ | — | Libellé du lien d’évitement affiché dans `lu-skip-links`. |
-| `luSkipLinkTarget` | `luSkipLinkTarget` | `string` | `''` | — | — | Id de l’élément cible. Vide par défaut : l’id existant de l’élément est utilisé, ou un id est généré s’il n’en a pas. Un… |
+| `luSkipLinkTarget` | `luSkipLinkTarget` | `string` | `''` | — | — | Id de l’élément cible. Vide par défaut : l’id existant de l’élément est utilisé, ou généré. |
 
 ### LuSkipLinksComponent (component)
 
@@ -58,7 +58,7 @@ import { SkipLinkDirective, LuSkipLinksComponent } from '@lucca-front/ng/a11y';
 
 ## Changelog
 
-_Aucun changement d'API entre v21.4.4 et v22.1.3._
+_Aucun changement d'API entre v21.4.4 et v22.1.4._
 
 ### Notes de release (ZeroHeight)
 

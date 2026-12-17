@@ -18,30 +18,38 @@ export default {
 		}),
 	],
 	argTypes: {
-		backgroundLeft: {
-			control: {
-				type: 'text',
-			},
-			description: 'URL de l’image en arrière plan à gauche (200x160).',
-		},
-		backgroundRight: {
-			control: {
-				type: 'text',
-			},
-			description: 'URL de l’image en arrière plan à droite (200x160).',
-		},
-		foreground: {
-			control: {
-				type: 'text',
-			},
-			description: 'URL de l’image au premier plan (200x160).',
-		},
 		size: {
+			type: 'string',
 			options: setStoryOptions(FANCY_BOX_SIZE),
 			control: {
 				type: 'select',
 			},
 			description: 'Modifie la taille du composant.',
+			table: { category: 'inputs' },
+		},
+		backgroundLeft: {
+			type: 'string',
+			control: {
+				type: 'text',
+			},
+			description: '[Deprecated] Remplacé par <code>backgroundEndStart</code>. URL de l’image en arrière plan à gauche (200x160).',
+			table: { category: 'deprecated 💀' },
+		},
+		backgroundRight: {
+			type: 'string',
+			control: {
+				type: 'text',
+			},
+			description: '[Deprecated] Remplacé par <code>backgroundStartEnd</code>. URL de l’image en arrière plan à droite (200x160).',
+			table: { category: 'deprecated 💀' },
+		},
+		foreground: {
+			type: 'string',
+			control: {
+				type: 'text',
+			},
+			description: '[Deprecated] Remplacé par <code>foregroundStartEnd</code>. URL de l’image au premier plan (200x160).',
+			table: { category: 'deprecated 💀' },
 		},
 	},
 } as Meta;

@@ -7,7 +7,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions } from '../../../helpers/stories';
 import { StoryModelDisplayComponent } from '../../../helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Date2/DateRangeInput',
 	component: DateRangeInputComponent,
 	decorators: [
@@ -60,7 +60,7 @@ export default {
 		calendarMode: {
 			control: 'select',
 			options: setStoryOptions(CALENDAR_MODE),
-			description: 'Vue affichée par le calendrier à l’ouverture (jour, mois ou année), indépendamment du mode de sélection. Vaut `mode` par défaut. Two-way.',
+			description: 'Vue du calendrier à l’ouverture (jour, mois ou année), indépendante du mode de sélection. Vaut `mode` par défaut.',
 			table: { category: 'models', type: { summary: 'CalendarMode | null' } },
 		},
 		focusedDate: {
@@ -128,7 +128,7 @@ export default {
 		},
 		intl: intlArgType(luDate2Translations, 'Date2Translate'),
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { selected, min, max, focusedDate, presentation, ...flags } = args;
 		const minValue = args['format'] === 'date' ? new Date(args['min']) : new Date(args['min'] ?? 0)?.toISOString().substring(0, 10);
 		const maxValue = args['format'] === 'date' ? new Date(args['max']) : new Date(args['max'] ?? 0)?.toISOString().substring(0, 10);
@@ -141,8 +141,8 @@ export default {
 				max: args['max'] ? maxValue : null,
 				focusedDate: args['focusedDate'] ? focusedDateValue : null,
 			},
-			template: cleanupTemplate(`<lu-form-field label="Date range input example" inlineMessage="Inline message example" ${generateInputs({ presentation }, argTypes)}>
-				<lu-date-range-input [(ngModel)]="selected" [min]="min" [max]="max" [focusedDate]="focusedDate" ${generateInputs(flags, argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" />
+			template: cleanupTemplate(`<lu-form-field label="Date range input example" inlineMessage="Inline message example" ${generateInputs({ presentation }, meta.argTypes)}>
+				<lu-date-range-input [(ngModel)]="selected" [min]="min" [max]="max" [focusedDate]="focusedDate" ${generateInputs(flags, meta.argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" />
 			</lu-form-field>
 
 			<pr-story-model-display>{{ selected | json }}</pr-story-model-display>`),
@@ -150,9 +150,13 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<DateRangeInputComponent & { selected: DateRange; presentation: boolean }> = {
 	args: {
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',
@@ -168,7 +172,7 @@ const shortcutsStr =
 	"[\n	{\n		label: 'Since start of week',\n		range: PremadeShortcuts['SinceStartOfWeek']('fr'),\n	},\n	{\n		label: 'Last week',\n		range: PremadeShortcuts['LastWeek']('fr'),\n	},\n	{\n		label: 'Last month',\n		range: PremadeShortcuts['LastMonth']('fr'),\n	},\n]";
 
 export const WithShortcuts: StoryObj<DateRangeInputComponent & { selected: DateRange; presentation: boolean }> = {
-	render: (args: any, { argTypes }) => {
+	render: (args: any) => {
 		const { min, max, selected, presentation, ...flags } = args;
 		return {
 			props: {
@@ -194,8 +198,8 @@ export const WithShortcuts: StoryObj<DateRangeInputComponent & { selected: DateR
 			},
 
 			template: cleanupTemplate(`
-			<lu-form-field label="Date range input example" inlineMessage="Inline message example" ${generateInputs({ presentation }, argTypes)}>
-				<lu-date-range-input [(ngModel)]="selected" [min]="min" [max]="max" [shortcuts]="shortcuts" ${generateInputs(flags, argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" />
+			<lu-form-field label="Date range input example" inlineMessage="Inline message example" ${generateInputs({ presentation }, meta.argTypes)}>
+				<lu-date-range-input [(ngModel)]="selected" [min]="min" [max]="max" [shortcuts]="shortcuts" ${generateInputs(flags, meta.argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()" />
 			</lu-form-field>
 
 			<pr-story-model-display>{{ selected | json }}</pr-story-model-display>`),
@@ -203,6 +207,8 @@ export const WithShortcuts: StoryObj<DateRangeInputComponent & { selected: DateR
 	},
 	args: {
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',

@@ -1,12 +1,16 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ɵinjectRandomPercent } from '@lucca/prisme/core';
+import { ɵinjectSkeletonWidthRandomKey } from '@lucca/prisme/core';
 
 @Component({
 	selector: 'lu-skeleton-fancy-box',
 	templateUrl: './skeleton-fancy-box.component.html',
 	styleUrl: './skeleton-fancy-box.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: {
+		'[style.--components-skeleton-text-widthRandomKey]': 'skeletonWidthRandomKey',
+	},
 })
 export class SkeletonFancyBoxComponent {
-	readonly getRandomPercent = ɵinjectRandomPercent(80, 100);
+	// Freezes the skeleton widths when the app provides LU_RANDOM
+	protected readonly skeletonWidthRandomKey = ɵinjectSkeletonWidthRandomKey();
 }
