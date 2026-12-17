@@ -9,7 +9,7 @@ import { SkeletonTextAlign, SkeletonTextStyle, SkeletonTextWidth } from './skele
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
 	host: {
-		class: 'skeleton is-loading',
+		class: 'skeleton skeletonText is-loading',
 		'[class.mod-dark]': 'dark()',
 		inert: '',
 	},

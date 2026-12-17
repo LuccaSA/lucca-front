@@ -1,1 +1,9 @@
 @use '@lucca-front/scss/src/components/skeleton';
+
+@layer components {
+	// Same box as .skeleton-item: without a width, the host collapses to 0 in a flex row
+	.skeletonText {
+		display: block;
+		inline-size: 100%;
+	}
+}

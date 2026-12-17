@@ -25,7 +25,7 @@ describe('SkeletonTextComponent', () => {
 		const { container } = await render(`<lu-skeleton-text dark />`, { imports: [SkeletonTextComponent], providers });
 
 		const host = container.querySelector('lu-skeleton-text')!;
-		expect(host.className).toBe('skeleton is-loading mod-dark');
+		expect(host.className).toBe('skeleton skeletonText is-loading mod-dark');
 		expect(host.hasAttribute('inert')).toBe(true);
 		expect(host.querySelectorAll('.skeleton')).toHaveLength(0);
 	});
