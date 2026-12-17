@@ -1,5 +1,7 @@
 # section-empty-state
 
+> Empty state of a section in a page.
+
 ## Import
 
 ```typescript

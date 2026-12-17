@@ -1,5 +1,7 @@
 # impersonation
 
+> Picker to view a page as another user (impersonation).
+
 ## Import
 
 ```typescript

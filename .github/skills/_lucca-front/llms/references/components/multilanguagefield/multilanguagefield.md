@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Text field with one value per language.
+
 ## Import
 
 ```typescript

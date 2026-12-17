@@ -3,7 +3,7 @@ import { GaugeComponent } from '@lucca-front/ng/gauge';
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Loaders/Gauge/Angular/Basic',
 	argTypes: {
 		palette: {
@@ -52,7 +52,7 @@ export default {
 			imports: [GaugeComponent],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { alt, value, palette, size, ...inputs } = args;
 		// `size` only applies to the circular gauge, and is left out at its default value.
 		const sizeAttr = inputs['circular'] && size !== 40 ? ` size="${size}"` : ``;
@@ -61,10 +61,12 @@ export default {
 		const pal = palette ? ` palette="${palette}"` : ``;
 
 		return {
-			template: `<lu-gauge${generateInputs(inputs, argTypes)}${sizeAttr}${alternative}${val}${pal} />`,
+			template: `<lu-gauge${generateInputs(inputs, meta.argTypes)}${sizeAttr}${alternative}${val}${pal} />`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<GaugeComponent> = {
 	args: {

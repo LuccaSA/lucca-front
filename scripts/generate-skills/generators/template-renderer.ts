@@ -41,20 +41,18 @@ function getTemplate(name: string): HandlebarsTemplateDelegate {
 		const src = readTemplate(`${name}.hbs`);
 		templateCache.set(name, Handlebars.compile(src, { noEscape: true }));
 	}
-	return templateCache.get(name)!;
+	return templateCache.get(name);
 }
 
 /**
  * Renders the main component skill markdown (API + Basic Usage + links).
  */
-export function renderComponentMd(
-	data: ComponentData,
-	opts?: { hasDesign?: boolean; changelog?: string | null; hasComponentPage?: boolean },
-): string {
+export function renderComponentMd(data: ComponentData, opts?: { hasDesign?: boolean; changelog?: string | null; hasComponentPage?: boolean }): string {
 	const template = getTemplate('component');
 
 	const context = {
 		slug: data.slug,
+		description: data.entry.description,
 		entry: data.entry,
 		api: data.api,
 		// Only when actual API classes were extracted — otherwise the import block would render an
@@ -71,7 +69,7 @@ export function renderComponentMd(
 		// hasDesign must reflect whether design/_index.md is actually written (design sections exist),
 		// not merely the presence of ZH data — otherwise the link is dead for components whose ZH
 		// content is code-only. The caller passes the real value (from splitDesignSections).
-		hasDesign: opts?.hasDesign ?? (data.zeroheight !== null),
+		hasDesign: opts?.hasDesign ?? data.zeroheight !== null,
 		// Section-level changelog content appended as the LAST `## Changelog` section — the
 		// review changelog relies on it being last to strip it before comparison.
 		// null/empty for CSS-only components with no API history and no ZH prose.
@@ -235,12 +233,8 @@ export function renderComponentPageMd(data: ComponentData, codeSections: DesignS
 	const zhAngularNotes = substantial(dropEmptyHeadings(angularSection ? cleanCodeSectionForExamples(angularSection.content) : null));
 	const zhHtmlNotes = substantial(dropEmptyHeadings(htmlSection ? cleanCodeSectionForExamples(htmlSection.content) : null));
 
-	const angularExamples = (data.storyExamples ?? [])
-		.filter((e) => e.framework === 'angular')
-		.map((e) => buildStoryContext(data.slug, e, scssImport));
-	const htmlExamples = (data.storyExamples ?? [])
-		.filter((e) => e.framework === 'html-css')
-		.map((e) => buildStoryContext(data.slug, e, scssImport));
+	const angularExamples = (data.storyExamples ?? []).filter((e) => e.framework === 'angular').map((e) => buildStoryContext(data.slug, e, scssImport));
+	const htmlExamples = (data.storyExamples ?? []).filter((e) => e.framework === 'html-css').map((e) => buildStoryContext(data.slug, e, scssImport));
 
 	const context = {
 		slug: data.slug,
@@ -320,7 +314,12 @@ function dropEmptyHeadings(note: string | null): string | null {
 		if (j < lines.length && lines[j].trim() && !/^\s*#{1,6}\s/.test(lines[j])) kept.push(lines[i]);
 	}
 
-	return kept.join('\n').replace(/\n{3,}/g, '\n\n').trim() || null;
+	return (
+		kept
+			.join('\n')
+			.replace(/\n{3,}/g, '\n\n')
+			.trim() || null
+	);
 }
 
 /**
@@ -576,7 +575,7 @@ function cleanCodeSectionForExamples(content: string): string {
 
 /** Maps well-known section titles to short descriptions for the index. */
 const SECTION_DESCRIPTIONS: Record<string, string> = {
-	design: 'Usage guidelines, visual hierarchy, spacing, states, and do/don\'t rules.',
+	design: "Usage guidelines, visual hierarchy, spacing, states, and do/don't rules.",
 	content: 'Wording, tone and labelling recommendations.',
 	angular: 'Angular-specific implementation notes from ZeroHeight.',
 	html: 'HTML/CSS-only implementation notes.',

@@ -24,7 +24,7 @@ import { LuUserDisplayModule } from '@lucca-front/ng/user';
 import { LuUserPopoverComponent, LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Listings/Index Table/Angular/Basic',
 	argTypes: {
 		bob: HiddenArgType,
@@ -194,7 +194,7 @@ export default {
 			providers: [provideAnimations(), provideHttpClient()],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const {
 			stack,
 			selectable,
@@ -320,6 +320,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj = {
 	args: {

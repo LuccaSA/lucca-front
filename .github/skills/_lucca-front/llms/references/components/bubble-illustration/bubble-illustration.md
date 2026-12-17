@@ -1,5 +1,7 @@
 # bubble-illustration
 
+> Illustration inside a bubble that follows the product palette.
+
 ## Import
 
 ```typescript

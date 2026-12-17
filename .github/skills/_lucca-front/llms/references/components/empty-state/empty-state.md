@@ -1,5 +1,7 @@
 # empty-state
 
+> Empty states for a page or a section, with illustration, title and actions.
+
 ## Import
 
 ```typescript

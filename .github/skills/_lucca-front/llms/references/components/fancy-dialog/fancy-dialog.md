@@ -21,6 +21,8 @@
 - Changelog
   - 22.0.0
 
+> Dialog with an illustrated header; its guidelines allow sizes M and L only.
+
 ## Import
 
 ```typescript

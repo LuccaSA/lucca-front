@@ -23,6 +23,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Data table with sortable columns and selectable, editable, draggable, grouped or nested rows.
+
 ## Import
 
 ```typescript

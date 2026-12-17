@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Horizontal navigation tabs or links.
+
 ## Import
 
 ```typescript

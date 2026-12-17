@@ -1,5 +1,7 @@
 # breadcrumbs
 
+> Breadcrumb trail showing where the page sits in the navigation.
+
 ## Import
 
 ```typescript

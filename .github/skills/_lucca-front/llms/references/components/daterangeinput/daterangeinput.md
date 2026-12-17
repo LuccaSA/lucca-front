@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Date range field with a calendar popup (`lu-date-range-input`, `@lucca-front/ng/date2`).
+
 ## Import
 
 ```typescript

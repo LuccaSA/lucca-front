@@ -24,7 +24,8 @@ export default {
 		}),
 	],
 
-	render: (args: ListingBasicStory, context) => {
+	render: (args: ListingBasicStory) => {
+		const argTypes = Template.argTypes;
 		const { type, checklist, icons, defaultIcon, icon, palette, ...inputs } = args;
 		const checklistParam = args.type === 'checklist' ? ` checklist` : ``;
 		const iconsParam = args.type === 'icons' ? ` icons` : ``;
@@ -32,7 +33,7 @@ export default {
 		const defaultIconParam = args.type === 'icons' ? ` defaultIcon="${defaultIcon}"` : ``;
 		const paletteParam = palette ? ` palette="${palette}"` : ``;
 		return {
-			template: `<lu-listing inline${checklistParam}${iconsParam}${defaultIconParam}${paletteParam}${generateInputs(inputs, context.argTypes)}>
+			template: `<lu-listing inline${checklistParam}${iconsParam}${defaultIconParam}${paletteParam}${generateInputs(inputs, argTypes)}>
 	<lu-listing-item>Lorem ipsum</lu-listing-item>
 	<lu-listing-item${iconParam}>Lorem ipsum dolor sit amet</lu-listing-item>
 	<lu-listing-item>Lorem ipsum dolor sit</lu-listing-item>

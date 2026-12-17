@@ -33,6 +33,8 @@ export interface VersionConfig {
 	zhReleaseId: number | null;
 	/** Storybook base URL for this exact fix, e.g. "https://lucca-front.lucca.io/v21.2.1/storybook". */
 	storybookBaseUrl: string;
+	/** Previous-major tag the per-component changelogs start from (null: none). Absent: the last one published. */
+	sinceTag?: string | null;
 }
 
 // ─── Component map ────────────────────────────────────────────────────────────
@@ -66,6 +68,8 @@ export interface ComponentEntry {
 	since?: string;
 	/** Maximum LF version where this component exists (exclusive). */
 	until?: string;
+	/** What the component is for, in one line (from component-metadata.json). */
+	description?: string;
 }
 
 export interface ComponentMap {
@@ -415,8 +419,10 @@ export interface SkillManifest {
 	minor: string;
 	/** Regenerated on every commit (`--ref`): the npm package that ships it is its version, the fields below are absent. */
 	followsCode?: true;
-	/** With `followsCode`: the last published tag the changelogs reach. The pre-commit hook regenerates when it moves. */
+	/** With `followsCode`: the last published tag the changelogs reach. Only a release PR moves it (`--last-tag`). */
 	lastTag?: string;
+	/** With `followsCode`: the previous-major tag the changelogs start from, moved along with `lastTag`. */
+	sinceTag?: string | null;
 	/** Latest published patch of the minor, e.g. "21.2.5" — what references/ documents. */
 	latestPatch?: string;
 	tag?: string;

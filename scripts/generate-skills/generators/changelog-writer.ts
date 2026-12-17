@@ -67,7 +67,9 @@ export function buildComponentChangelog(input: ChangelogInput): string | null {
 		// Baseline: the API as it stood at the end of the previous major. Without it the walk
 		// starts empty and the major's first tag reads "Composant introduit" for every component
 		// that already existed — 119 of 128 pages on the 22.0 skill, where v22.0.0 is the only tag.
-		baselineTag = previousMajorLastStableTag(version.major);
+		// A skill that follows the code pins it (versions.json), so a maintenance tag of the previous major
+		// does not rewrite its pages.
+		baselineTag = version.sinceTag !== undefined ? version.sinceTag : previousMajorLastStableTag(version.major);
 		let prevApi: PackageAPI | null = baselineTag ? getApiAtTag(ngPackage, baselineTag, ngSelectors) : null;
 		let seen = prevApi !== null;
 		for (const tag of tags) {

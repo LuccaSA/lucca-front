@@ -2,7 +2,7 @@ import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate, generateInputs } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Grids/Angular/Responsive',
 	argTypes: {
 		columns: {
@@ -90,7 +90,7 @@ export default {
 			imports: [GridComponent, GridColumnComponent],
 		}),
 	],
-	render: ({ repeatCols, container, responsiveMediaConfig, responsiveContainerConfig, modeMedia, modeContainer, mode, ...args }, { argTypes }) => {
+	render: ({ repeatCols, container, responsiveMediaConfig, responsiveContainerConfig, modeMedia, modeContainer, mode, ...args }) => {
 		const content = `col`;
 		const cols = `\n <lu-grid-column>${content}</lu-grid-column>`.repeat(repeatCols);
 		const modeArg = container ? (!modeContainer ? `` : ` mode="${modeContainer}"`) : !modeMedia ? `` : ` mode="${modeMedia}"`;
@@ -130,13 +130,15 @@ export default {
 		`,
 			],
 			template: cleanupTemplate(`${responsiveConfig}
-<lu-grid${containerArg}${modeArg}${generateInputs(args, argTypes)}>
+<lu-grid${containerArg}${modeArg}${generateInputs(args, meta.argTypes)}>
 	<lu-grid-column [responsive]="responsiveSample">rwd</lu-grid-column>
 	<lu-grid-column [responsive]="${responsiveInline}">rwd</lu-grid-column>${cols}
 </lu-grid>`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<
 	GridComponent & GridColumnComponent & { modeMedia: boolean; modeContainer: boolean; repeatCols: number; responsiveMediaConfig: string; responsiveContainerConfig: string }

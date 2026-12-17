@@ -1,5 +1,7 @@
 # avatar
 
+> User picture or initials (`lu-user-picture`), alone or in a group.
+
 ## Import
 
 ```typescript

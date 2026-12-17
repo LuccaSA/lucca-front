@@ -1,3 +1,10 @@
+### 22.1.4
+
+#### Fixed
+
+- In a filter pill, a select without a `clueChange` listener no longer shows its read-only search field.
+- On Firefox, the scrollbar of a paginated panel no longer disappears when a page of options loads.
+
 ### 22.1.3
 
 #### Fixed

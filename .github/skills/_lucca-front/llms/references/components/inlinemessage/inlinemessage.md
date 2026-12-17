@@ -1,5 +1,7 @@
 # inlinemessage
 
+> Short help, success or error message under a field or an element.
+
 ## Import
 
 ```typescript

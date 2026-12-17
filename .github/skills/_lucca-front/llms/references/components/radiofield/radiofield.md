@@ -11,6 +11,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Group of radio buttons (`lu-radio-group-input`).
+
 ## Import
 
 ```typescript

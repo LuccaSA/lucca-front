@@ -1,5 +1,7 @@
 # newbadge
 
+> Badge that flags a new feature.
+
 ## Import
 
 ```typescript

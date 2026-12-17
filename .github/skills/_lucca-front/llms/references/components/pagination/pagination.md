@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Pagination of a list, default or compact.
+
 ## Import
 
 ```typescript

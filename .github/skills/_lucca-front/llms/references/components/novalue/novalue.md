@@ -1,5 +1,7 @@
 # novalue
 
+> Dash shown in place of an empty value, read as "not filled in" by screen readers.
+
 ## Import
 
 ```typescript

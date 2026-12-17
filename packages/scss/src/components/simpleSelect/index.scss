@@ -57,6 +57,12 @@
 			@include filterPill;
 		}
 
+		// A select nobody searches has no search to show: in a filter pill, its field would read as a broken search.
+		// The field is masked rather than removed, its input stays the focused combobox driving the options.
+		&.mod-filterPill:has(.selectPanel.mod-noSearch) {
+			@include filterPillNotSearchable;
+		}
+
 		&.is-searchFilled {
 			@include searchFilled;
 		}

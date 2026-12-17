@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Icon inside a decorative bubble shape.
+
 ## Import
 
 ```typescript

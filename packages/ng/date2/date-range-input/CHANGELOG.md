@@ -1,3 +1,11 @@
+### 22.1.4
+
+#### Fixed
+
+- Escape on an open calendar closes the calendar only, no longer the dialog around it.
+- The form field label no longer gets `role="presentation"`, which a `label` element does not allow.
+- The component compiles when bound with signal forms (`[formField]`) to a field without a `min()` or `max()` rule.
+
 ### 22.1.3
 
 #### Fixed

@@ -1,5 +1,7 @@
 # divider
 
+> Horizontal or vertical separator line.
+
 ## Import
 
 ```typescript

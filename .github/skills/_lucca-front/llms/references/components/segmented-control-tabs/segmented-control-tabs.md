@@ -1,5 +1,7 @@
 # segmented-control-tabs
 
+> Segmented control that switches between tab panels.
+
 ## Import
 
 ```typescript

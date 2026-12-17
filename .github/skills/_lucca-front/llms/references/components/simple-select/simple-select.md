@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Select with one value, searchable and paged, fed by options or an API directive.
+
 ## Import
 
 ```typescript

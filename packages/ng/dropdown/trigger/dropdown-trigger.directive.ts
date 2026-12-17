@@ -1,5 +1,5 @@
 import { ConnectionPositionPair, HorizontalConnectionPos, OriginConnectionPosition, OverlayConnectionPosition, VerticalConnectionPos } from '@angular/cdk/overlay';
-import { DestroyRef, Directive, effect, inject, input, OnInit, TemplateRef, Type } from '@angular/core';
+import { DestroyRef, Directive, effect, inject, input, linkedSignal, OnInit, TemplateRef, Type } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isNil, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { ALuPopoverPanel, LuPopoverAlignment } from '@lucca-front/ng/popover';
@@ -28,11 +28,13 @@ export class LuDropdownTriggerDirective<_T> implements OnInit {
 
 	constructor() {
 		this.popover2.luPopoverNoCloseButton.set(true);
-		if (!this.popover2.customPositions()?.length) {
-			effect(() => {
-				this.popover2.customPositions.set(this.legacyPositionBuilder(this.popover2.luPopoverPositionRef()));
-			});
-		}
+		effect(() => {
+			// Inputs are not bound yet in the constructor: positions given by the consumer are checked here, and win
+			if (this.popover2.customPositionsInput()?.length) {
+				return;
+			}
+			this.popover2.customPositions.set(this.legacyPositionBuilder(this.popover2.luPopoverPositionRef()));
+		});
 
 		ɵeffectWithDeps([this.inputPanel], (p) => {
 			if (isNil(p)) {
@@ -51,7 +53,21 @@ export class LuDropdownTriggerDirective<_T> implements OnInit {
 	/** how the panel will be aligned with the target, allowed values: top, bottom, left, right
 	 * @deprecated prefer using customPositions instead
 	 * */
-	luDropdownAlignment: LuPopoverAlignment = 'right';
+	readonly alignmentInput = input<LuPopoverAlignment>('right', { alias: 'luDropdownAlignment' });
+
+	// Also settable from code, as the field it replaces
+	readonly #alignment = linkedSignal(() => this.alignmentInput());
+
+	/** how the panel will be aligned with the target, allowed values: top, bottom, left, right
+	 * @deprecated prefer using customPositions instead
+	 * */
+	get luDropdownAlignment(): LuPopoverAlignment {
+		return this.#alignment();
+	}
+
+	set luDropdownAlignment(alignment: LuPopoverAlignment) {
+		this.#alignment.set(alignment);
+	}
 
 	ngOnInit(): void {
 		if (isNil(this.popover2.luPopoverPosition())) {

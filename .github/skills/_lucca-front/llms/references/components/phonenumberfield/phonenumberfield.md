@@ -11,6 +11,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Phone number field with a country prefix.
+
 ## Import
 
 ```typescript

@@ -1,5 +1,7 @@
 # numericbadge
 
+> Badge showing a count.
+
 ## Import
 
 ```typescript

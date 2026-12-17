@@ -9,8 +9,6 @@
   - Injection tokens
   - Pipes
   - Services
-- core-select/legal-entities (`@lucca-front/ng/core-select/legal-entities`)
-  - Injection tokens
 - department (`@lucca-front/ng/department`)
   - Services
 - dialog/testing (`@lucca-front/ng/dialog/testing`)
@@ -143,14 +141,6 @@ bind to a string with iso 26001 format YYYY-MM-DD
 - `getDate(d: string): number`
 - `getDay(d: string): number`
 - `add(d: string, count: number, granularity: LuDateGranularity): string`
-
-## core-select/legal-entities (`@lucca-front/ng/core-select/legal-entities`)
-
-### Injection tokens
-
-| Token | Type | Description |
-|-------|------|-------------|
-| `ARCHIVED_LEGAL_ENTITIES_CONTEXT` | `ArchivedLegalEntitiesContext` | — |
 
 ## department (`@lucca-front/ng/department`)
 

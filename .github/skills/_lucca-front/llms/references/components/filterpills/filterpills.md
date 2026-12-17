@@ -18,6 +18,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Filter pills to filter a listing, with single or multiple choice.
+
 ## Import
 
 ```typescript

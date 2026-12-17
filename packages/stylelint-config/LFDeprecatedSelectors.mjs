@@ -1149,6 +1149,12 @@ export default [
 		actions: `Remplacer la directive \`*SoftwareIconWrapperItem\` par \`*luSoftwareIconWrapperItem\`, la classe \`SoftwareIconWrapperItemDirective\` reste la même.`,
 	},
 	{
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5823.
+		name: 'Form field',
+		versionDeprecated: '22.1.4',
+		actions: `Retirer l’input Angular \`rolePresentationLabel\` de \`<lu-form-field>\`, sans remplacement : il n’a plus d’effet, un élément \`label\` n’accepte aucun rôle.`,
+	},
+	{
 		// Mass selection row of the index table, removed without replacement
 		// SEE https://github.com/LuccaSA/lucca-front/blob/1a140ec515e5a903e06e55106a7eb4a536279bd1/packages/scss/src/components/indexTable/index.scss#L31.
 		// SEE https://github.com/LuccaSA/lucca-front/blob/1a140ec515e5a903e06e55106a7eb4a536279bd1/packages/scss/src/components/indexTable/mods.scss#L354.

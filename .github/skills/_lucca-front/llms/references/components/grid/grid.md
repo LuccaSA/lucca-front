@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Layout grid with columns, for page or form layouts.
+
 ## Import
 
 ```typescript

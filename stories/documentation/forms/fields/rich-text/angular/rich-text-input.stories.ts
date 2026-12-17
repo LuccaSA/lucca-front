@@ -13,7 +13,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 import { cleanupTemplate, useControlledStoryModel, generateInputs, intlArgType } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/RichTextInput/Angular',
 	decorators: [
 		moduleMetadata({
@@ -65,14 +65,16 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<RichTextInputComponent & { value: string; disabled: boolean; required: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { value, disabled, required, presentation, ...inputArgs } = args;
 		return {
 			props: { model: useControlledStoryModel(value), disabled, required },
-			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, argTypes)}>
+			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, meta.argTypes)}>
 	<lu-rich-text-input luWithMarkdownFormatter
-	${generateInputs(inputArgs, argTypes)}
+	${generateInputs(inputArgs, meta.argTypes)}
 		[(ngModel)]="model.example" [disabled]="disabled" [required]="required">
 			<lu-rich-text-input-toolbar />
 	</lu-rich-text-input>
@@ -96,13 +98,13 @@ export const Basic: StoryObj<RichTextInputComponent & { value: string; disabled:
 };
 
 export const RequiredWithNoInitialValue: StoryObj<RichTextInputComponent & { value: string; disabled: boolean; required: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { value, disabled, required, presentation, ...inputArgs } = args;
 		return {
 			props: { model: useControlledStoryModel(value), disabled, required },
-			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, argTypes)}>
+			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, meta.argTypes)}>
 	<lu-rich-text-input luWithMarkdownFormatter
-	${generateInputs(inputArgs, argTypes)}
+	${generateInputs(inputArgs, meta.argTypes)}
 		[(ngModel)]="model.example" [disabled]="disabled" [required]="required">
 			<lu-rich-text-input-toolbar />
 	</lu-rich-text-input>
@@ -126,13 +128,13 @@ export const RequiredWithNoInitialValue: StoryObj<RichTextInputComponent & { val
 };
 
 export const WithTagPluginWithNoInitialValue: StoryObj<RichTextInputComponent & { value: string; disabled: boolean; required: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { value, disabled, required, presentation, ...inputArgs } = args;
 		return {
 			props: { model: useControlledStoryModel(value), disabled, required },
-			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, argTypes)}>
+			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, meta.argTypes)}>
 	<lu-rich-text-input luWithHtmlFormatter
-	${generateInputs(inputArgs, argTypes)}
+	${generateInputs(inputArgs, meta.argTypes)}
 	[(ngModel)]="model.example" [disabled]="disabled" [required]="required">
 		<lu-rich-text-input-toolbar />
 		<lu-rich-text-plugin-tag [tags]="[
@@ -185,13 +187,13 @@ export const WithTagPluginWithNoInitialValue: StoryObj<RichTextInputComponent & 
 };
 
 export const WithHtmlFormatter: StoryObj<RichTextInputComponent & { value: string; disabled: boolean; required: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { value, disabled, required, presentation, ...inputArgs } = args;
 		return {
 			props: { model: useControlledStoryModel(value), disabled, required },
-			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, argTypes)}>
+			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, meta.argTypes)}>
 	<lu-rich-text-input luWithHtmlFormatter
-	${generateInputs(inputArgs, argTypes)}
+	${generateInputs(inputArgs, meta.argTypes)}
 		[(ngModel)]="model.example" [disabled]="disabled" [required]="required">
 			<lu-rich-text-input-toolbar />
 	</lu-rich-text-input>
@@ -215,13 +217,13 @@ export const WithHtmlFormatter: StoryObj<RichTextInputComponent & { value: strin
 };
 
 export const WithTagPlugin: StoryObj<RichTextInputComponent & { value: string; disabled: boolean; required: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { value, disabled, required, presentation, ...inputArgs } = args;
 		return {
 			props: { model: useControlledStoryModel(value), disabled, required },
-			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, argTypes)}>
+			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, meta.argTypes)}>
 	<lu-rich-text-input luWithHtmlFormatter
-	${generateInputs(inputArgs, argTypes)}
+	${generateInputs(inputArgs, meta.argTypes)}
 	[(ngModel)]="model.example" [disabled]="disabled" [required]="required">
 		<lu-rich-text-input-toolbar />
 		<lu-rich-text-plugin-tag [tags]="[
@@ -277,13 +279,13 @@ export const WithTagPlugin: StoryObj<RichTextInputComponent & { value: string; d
 };
 
 export const WithTagPluginMarkdown: StoryObj<RichTextInputComponent & { value: string; disabled: boolean; required: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { value, disabled, required, presentation, ...inputArgs } = args;
 		return {
 			props: { model: useControlledStoryModel(value), disabled, required },
-			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, argTypes)}>
+			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, meta.argTypes)}>
 	<lu-rich-text-input luWithMarkdownTagsFormatter
-	${generateInputs(inputArgs, argTypes)}
+	${generateInputs(inputArgs, meta.argTypes)}
 		[(ngModel)]="model.example" [disabled]="disabled" [required]="required">
 			<lu-rich-text-input-toolbar />
 			<lu-rich-text-plugin-tag [tags]="[
@@ -336,13 +338,13 @@ export const WithTagPluginMarkdown: StoryObj<RichTextInputComponent & { value: s
 };
 
 export const WithTagPluginPlainText: StoryObj<RichTextInputComponent & { value: string; disabled: boolean; required: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { value, disabled, required, presentation, ...inputArgs } = args;
 		return {
 			props: { model: useControlledStoryModel(value), disabled, required },
-			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, argTypes)}>
+			template: cleanupTemplate(`<lu-form-field label="Label" ${generateInputs({ presentation }, meta.argTypes)}>
 	<lu-rich-text-input luWithPlainTextTagsFormatter
-	${generateInputs(inputArgs, argTypes)}
+	${generateInputs(inputArgs, meta.argTypes)}
 		[(ngModel)]="model.example" [disabled]="disabled" [required]="required">
 			<lu-rich-text-plugin-tag [tags]="[
 																	{
@@ -379,16 +381,16 @@ export const WithTagPluginPlainText: StoryObj<RichTextInputComponent & { value: 
 };
 
 export const WithTagPluginMarkdownContentChange: StoryObj<RichTextInputComponent & { value: string; valueFr: string; disabled: boolean; required: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { value: valueEn, valueFr, disabled, required, presentation, ...inputArgs } = args;
 		const value = valueEn;
 		return {
 			props: { model: useControlledStoryModel(value), disabled, required },
 			template: cleanupTemplate(`<button luButton="outlined" size="S" (click)="model.example='${valueEn}';">EN</button>
 				<button luButton="outlined" size="S" (click)="model.example='${valueFr}';">FR</button>
-				<lu-form-field label="Label" ${generateInputs({ presentation }, argTypes)}>
+				<lu-form-field label="Label" ${generateInputs({ presentation }, meta.argTypes)}>
 	<lu-rich-text-input luWithMarkdownTagsFormatter
-	${generateInputs(inputArgs, argTypes)}
+	${generateInputs(inputArgs, meta.argTypes)}
 		[(ngModel)]="model.example" [disabled]="disabled" [required]="required">
 			<lu-rich-text-input-toolbar />
 			<lu-rich-text-plugin-tag [tags]="[

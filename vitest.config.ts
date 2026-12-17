@@ -41,7 +41,7 @@ export default mergeConfig(createBaseConfig(__dirname), {
 				test: {
 					name: 'llms-skill',
 					environment: 'node',
-					include: ['scripts/llms-skill/**/*.spec.mjs'],
+					include: ['scripts/llms-skill/**/*.spec.mjs', 'scripts/release/**/*.spec.mjs'],
 				},
 			},
 			// Skills generator project: pure Node specs for scripts/generate-skills

@@ -1,5 +1,7 @@
 # container
 
+> Container that centers the content and caps its width.
+
 ## Import
 
 ```typescript

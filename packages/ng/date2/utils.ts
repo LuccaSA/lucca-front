@@ -65,7 +65,9 @@ function stringToDateISO(value: string): Date {
 
 export function transformDateInputToDate(value: null | undefined): null;
 export function transformDateInputToDate(value: Date | string): Date;
-export function transformDateInputToDate(value: Date | string | null): Date | null;
+// Last overload: the one Angular reads to type the inputs using this transform, so it must accept undefined,
+// which signal forms bind to min and max when the field has no such rule
+export function transformDateInputToDate(value: Date | string | null | undefined): Date | null;
 export function transformDateInputToDate(value: Date | null | undefined | string): Date | null {
 	if (isNil(value)) {
 		return null;

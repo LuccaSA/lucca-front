@@ -18,6 +18,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Filter bar of a listing page: filter pills and view selector.
+
 ## Import
 
 ```typescript

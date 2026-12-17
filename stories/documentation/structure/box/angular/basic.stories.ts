@@ -7,7 +7,7 @@ import { HiddenArgType } from '@/helpers/common-arg-types';
 import { IconsList } from '@/stories/icons-list';
 import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Box/Angular/Basic',
 	argTypes: {
 		theme: {
@@ -108,7 +108,7 @@ export default {
 			return story();
 		},
 	],
-	render: ({ killed, fancyTheme: _fancyTheme, bubble, illustration, ...args }, { argTypes }) => {
+	render: ({ killed, fancyTheme: _fancyTheme, bubble, illustration, ...args }) => {
 		// Ornaments only apply to fancy themes: keep them out of the displayed code otherwise
 		const inputs = String(args['theme'] ?? '').startsWith('fancy') ? { ...args, bubble, illustration } : args;
 		return {
@@ -117,10 +117,12 @@ export default {
 				onKilled: () => killed?.(),
 			},
 			// `killed` is deprecated and only emits on a killable box: don't advertise it in the displayed code otherwise
-			template: cleanupTemplate(`<lu-box ${generateInputs(inputs, argTypes)}${args['killable'] ? ' (killed)="onKilled()"' : ''}>Custom content</lu-box>`),
+			template: cleanupTemplate(`<lu-box ${generateInputs(inputs, meta.argTypes)}${args['killable'] ? ' (killed)="onKilled()"' : ''}>Custom content</lu-box>`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<BoxComponent & { fancyTheme: boolean }> = {
 	args: {

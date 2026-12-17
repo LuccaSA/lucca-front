@@ -11,6 +11,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Button or button-styled link that triggers an action (`luButton`).
+
 ## Import
 
 ```typescript

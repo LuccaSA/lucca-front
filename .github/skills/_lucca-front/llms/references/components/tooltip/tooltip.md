@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Tooltip on hover or focus (`luTooltip`).
+
 ## Import
 
 ```typescript

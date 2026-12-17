@@ -1,5 +1,7 @@
 # tile
 
+> User tile: picture, name and role (`lu-user-tile`).
+
 ## Import
 
 ```typescript

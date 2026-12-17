@@ -1,5 +1,7 @@
 # reorder
 
+> Drag-and-drop and keyboard reordering of a CDK drop list (`luReorder`, `lu-reorder-handle`).
+
 ## Import
 
 ```typescript

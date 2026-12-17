@@ -27,7 +27,7 @@ import { IconComponent } from '@lucca/prisme/icon';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/FiltersPills/FilterBar/Angular/Basic',
 	decorators: [
 		moduleMetadata({
@@ -173,7 +173,7 @@ export default {
 		},
 		intl: intlArgType(luFilterPillsTranslations, 'LuFilterPillsLabel'),
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const actionButton = args['actionButton'] ? `<button type="submit" size="S" luButton="outlined">Exporter</button>` : '';
 		const applyFiltersButton = args['manualApply'] ? `<button type="submit" size="S" luButton="ghost" palette="product">Appliquer les filtres</button>` : '';
 		const periodFilter = args['optionalFilter']
@@ -317,17 +317,18 @@ ${saveViewDropdownTemplate}`,
 	},
 } as Meta;
 
-export const Basic: StoryObj<
-	FilterBarComponent & { views: boolean; saveView: boolean; filterViewSelector: boolean; optionalFilter: boolean; groupedOptionalFilters: boolean; actionButton: boolean }
-> = {
-	args: {
-		views: false,
-		saveView: false,
-		filterViewSelector: false,
-		optionalFilter: false,
-		groupedOptionalFilters: false,
-		actionButton: false,
-		manualApply: false,
-		resultsCount: null,
-	},
-};
+export default meta;
+
+export const Basic: StoryObj<FilterBarComponent & { views: boolean; saveView: boolean; filterViewSelector: boolean; optionalFilter: boolean; groupedOptionalFilters: boolean; actionButton: boolean }> =
+	{
+		args: {
+			views: false,
+			saveView: false,
+			filterViewSelector: false,
+			optionalFilter: false,
+			groupedOptionalFilters: false,
+			actionButton: false,
+			manualApply: false,
+			resultsCount: null,
+		},
+	};

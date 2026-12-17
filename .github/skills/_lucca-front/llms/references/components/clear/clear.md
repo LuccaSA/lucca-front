@@ -1,5 +1,7 @@
 # clear
 
+> Button that clears the value of an optional field.
+
 ## Import
 
 ```typescript

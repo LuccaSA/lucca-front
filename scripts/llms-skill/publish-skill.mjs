@@ -61,11 +61,25 @@ export function rewriteRemoteLinks(content, fileRel, remoteBase) {
 	});
 }
 
-/** llms.txt index (llmstxt.org) over the skill's files, given as POSIX paths relative to the skill folder. */
-export function renderIndex(minor, files, { ref, linkRemoteOnly }) {
+export const COMPONENT_PAGE = /^references\/components\/([^/]+)\/\1\.md$/;
+
+/** The one-line `> ` description the generator writes at the top of a component page, before its first section. */
+export function readDescription(page) {
+	return /^> (.+)$/m.exec(page.split(/^## /m)[0])?.[1].trim() ?? null;
+}
+
+/**
+ * llms.txt index (llmstxt.org) over the skill's files, given as POSIX paths relative to the skill folder.
+ * `descriptions` maps a component page to its description.
+ */
+export function renderIndex(minor, files, { ref, linkRemoteOnly, descriptions = {} }) {
 	const href = (path) => (linkRemoteOnly && isRemoteOnly(path) ? `${deployedSkillUrl(ref)}/${path}` : `llms/${path}`);
 	const link = (path) => `- [${path}](${href(path)})`;
-	const components = files.filter((f) => /^references\/components\/([^/]+)\/\1\.md$/.test(f));
+	const components = files.filter((f) => COMPONENT_PAGE.test(f));
+	const componentLink = (path) => {
+		const description = descriptions[path];
+		return `- [${COMPONENT_PAGE.exec(path)[1]}](${href(path)})${description ? `: ${description}` : ''}`;
+	};
 	const section = (title, prefix) => {
 		const entries = files.filter((f) => f.startsWith(prefix));
 		return entries.length ? [`## ${title}`, '', ...entries.map(link), ''] : [];
@@ -73,7 +87,7 @@ export function renderIndex(minor, files, { ref, linkRemoteOnly }) {
 	return [
 		`# Lucca Front ${minor}`,
 		'',
-		`> Documentation of Lucca Front ${minor} (@lucca-front/ng, @lucca-front/scss, Prisme design system), written in French. Read SKILL.md first: it resolves the installed patch and routes to the references below.`,
+		`> Documentation of Lucca Front ${minor} (@lucca-front/ng, @lucca-front/scss, Prisme design system), written in French. To write code, pick the components that fit the need from their descriptions below, then read each one's page (API, deprecations, changelog) and the \`.component.md\` (examples) its "Related files" section lists. SKILL.md says how to resolve \`{version}\` in Storybook links, and what to read for design, CSS tokens and UX writing.`,
 		'',
 		'## Guide',
 		'',
@@ -81,7 +95,7 @@ export function renderIndex(minor, files, { ref, linkRemoteOnly }) {
 		'',
 		'## Components',
 		'',
-		...components.map(link),
+		...components.map(componentLink),
 		'',
 		...section('Documentation', 'references/documentation/'),
 		...section('Tools', 'references/tools/'),
@@ -165,7 +179,10 @@ function publish(targetName) {
 		cpSync(skillDir, join(outDir, 'llms'), { recursive: true });
 	}
 	const documented = manifest.followsCode ? ref.replace(/^v/, '') : manifest.minor;
-	writeFileSync(join(outDir, 'llms.txt'), renderIndex(documented, files, { ref, linkRemoteOnly: target.linkRemoteOnly }));
+	const descriptions = Object.fromEntries(
+		files.filter((f) => COMPONENT_PAGE.test(f)).map((f) => [f, readDescription(readFileSync(join(skillDir, f), 'utf8'))]),
+	);
+	writeFileSync(join(outDir, 'llms.txt'), renderIndex(documented, files, { ref, linkRemoteOnly: target.linkRemoteOnly, descriptions }));
 
 	if (target.pack) {
 		const packed = packedFiles(outDir);

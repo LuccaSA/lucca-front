@@ -17,6 +17,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> File upload: drop zone and list of uploaded files (`@lucca-front/ng/file-upload`).
+
 ## Import
 
 ```typescript

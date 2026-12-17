@@ -33,7 +33,7 @@ interface CardBasicStory extends CardArgs {
 
 const defaultCardArgs: CardArgs = { heading: 'Title', content: 'Card content', action: 'link', disabled: false };
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Card2/Angular/Basic',
 	argTypes: {
 		heading: {
@@ -162,11 +162,8 @@ export default {
 		}),
 		applicationConfig({ providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] }),
 	],
-	render: (
-		{ headingLevel, size, bubbleIcon, richContent, wrapper, grid, plain, cards, wrapperHeadingLevel, wrapperSize, wrapperAction, dragAndDrop, luReorder, ...cardArgs }: CardBasicStory,
-		{ argTypes },
-	) => {
-		const cardInputs = wrapper ? '' : generateInputs({ headingLevel: `${headingLevel}`, size }, argTypes);
+	render: ({ headingLevel, size, bubbleIcon, richContent, wrapper, grid, plain, cards, wrapperHeadingLevel, wrapperSize, wrapperAction, dragAndDrop, luReorder, ...cardArgs }: CardBasicStory) => {
+		const cardInputs = wrapper ? '' : generateInputs({ headingLevel: `${headingLevel}`, size }, meta.argTypes);
 		const draggable = wrapper && dragAndDrop;
 		const getCardTemplate = ({ heading, content, action, disabled }: CardArgs) => {
 			const bubbleIconAttr = !richContent && bubbleIcon ? ` bubbleIcon="${bubbleIcon}"` : '';
@@ -223,6 +220,8 @@ ${cardsTemplate}${wrapperActionTemplate}
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

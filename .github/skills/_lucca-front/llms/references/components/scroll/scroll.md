@@ -1,5 +1,7 @@
 # scroll
 
+> Directive that emits on scroll, top and bottom reached (`luScroll`).
+
 ## Import
 
 ```typescript

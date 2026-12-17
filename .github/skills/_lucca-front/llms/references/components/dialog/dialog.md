@@ -23,6 +23,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Dialog window opened by a service or a directive, with header, content and footer, in several sizes or as a drawer.
+
 ## Import
 
 ```typescript

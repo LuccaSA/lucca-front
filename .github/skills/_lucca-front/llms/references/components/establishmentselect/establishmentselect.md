@@ -1,5 +1,7 @@
 # establishmentselect
 
+> Deprecated establishment select; use `simple-select` or `multi-select` with `core-select-establishment`.
+
 ## Import
 
 ```typescript

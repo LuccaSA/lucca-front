@@ -286,7 +286,6 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 		});
 
 		if (this.#formFieldRef) {
-			this.#formFieldRef.rolePresentationLabel.set(true);
 			this.label = computed(() => this.#formFieldRef?.label());
 		}
 

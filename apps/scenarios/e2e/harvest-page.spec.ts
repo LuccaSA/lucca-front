@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, expectNoAxeViolations, mainLayoutBannerFalsePositive, test } from './fixtures';
+import { expect, expectNoAxeViolations, shellKnownViolations, test } from './fixtures';
 
 // Harvest 1 of the fictional data set
 const harvestName = 'Fève ancienne, Mirabelle ancienne';
@@ -15,7 +15,7 @@ test('A harvest of the planning opens on its own page', async ({ page }) => {
 		await expect(page).toHaveURL('/harvests/1');
 		await expect(page).toHaveTitle(harvestName);
 		await expect(pageHeading(page)).toBeVisible();
-		await expectNoAxeViolations(page, { knownViolations: [mainLayoutBannerFalsePositive] });
+		await expectNoAxeViolations(page, { knownViolations: shellKnownViolations });
 	});
 
 	await test.step('The browser goes back to the planning', async () => {

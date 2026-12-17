@@ -18,7 +18,7 @@ import { generateInputs } from '@/helpers/stories';
 
 const me = { id: 66, picture: null, department: { id: 3, name: 'Commercial' }, firstName: 'Pierre', lastName: 'Durand' };
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/PageHeader/Angular/Basic',
 	component: PageHeaderComponent,
 	argTypes: {
@@ -100,7 +100,7 @@ export default {
 			providers: [provideRouter([{ path: 'iframe.html', redirectTo: '', pathMatch: 'full' }]), provideHttpClient(), provideCoreSelectCurrentUserId(() => 66)],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { breadcrumbs, actions, navigation, backAction, titleActions, leading, trailing, trailingWithImpersonation, ...otherArgs } = args;
 		const titleActionsContainer = titleActions
 			? `
@@ -167,7 +167,7 @@ export default {
 				: ``;
 		if (breadcrumbsContainer || backActionContainer || leadingContainer || titleActionsContainer || trailingContainer || trailingWithImpersonation || actionsContainer || navigationContainer) {
 			return {
-				template: `<lu-page-header${generateInputs(otherArgs, argTypes)}>${breadcrumbsContainer}${backActionContainer}${leadingContainer}${titleActionsContainer}${trailingContainer}${actionsContainer}${navigationContainer}
+				template: `<lu-page-header${generateInputs(otherArgs, meta.argTypes)}>${breadcrumbsContainer}${backActionContainer}${leadingContainer}${titleActionsContainer}${trailingContainer}${actionsContainer}${navigationContainer}
 </lu-page-header>`,
 				props: {
 					example: me,
@@ -176,11 +176,13 @@ export default {
 			};
 		} else {
 			return {
-				template: `<lu-page-header${generateInputs(otherArgs, argTypes)} />`,
+				template: `<lu-page-header${generateInputs(otherArgs, meta.argTypes)} />`,
 			};
 		}
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic = {
 	args: {

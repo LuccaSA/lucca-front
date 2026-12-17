@@ -8,3 +8,6 @@
 @forward '@lucca-front/icons/src/main';
 @forward '@lucca-front/scss/src/main';
 @forward '@lucca-front/ng/styles/main';
+
+// Components used through their HTML & CSS markup, with no Angular component to bring their styles
+@forward '@lucca-front/scss/src/components/navside';

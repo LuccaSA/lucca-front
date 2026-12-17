@@ -25,7 +25,7 @@ import { BASE_PICKER_SIZE, luTimePickerTranslations, TimePickerComponent } from 
 ```
 
 ```html
-<lu-form-field [label]="labelID" [rolePresentationLabel]="true">
+<lu-form-field [label]="labelID">
 	<lu-time-picker
 		label="Label"
 		required
@@ -53,7 +53,7 @@ import { BASE_PICKER_SIZE, DURATION_PICKER_UNIT, DurationPickerComponent, luDura
 ```
 
 ```html
-<lu-form-field [rolePresentationLabel]="true" label="Label">
+<lu-form-field label="Label">
 	<lu-duration-picker
 		label="Label"
 		required
@@ -68,7 +68,7 @@ import { BASE_PICKER_SIZE, DURATION_PICKER_UNIT, DurationPickerComponent, luDura
 ```
 
 ```html
-<lu-form-field [rolePresentationLabel]="true" label="Label">
+<lu-form-field label="Label">
 	<lu-duration-picker
 		label="Label"
 		required

@@ -1,5 +1,7 @@
 # ornament
 
+> Decorative illustration on a bubble (`lu-ornament`).
+
 ## Import
 
 ```typescript

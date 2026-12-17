@@ -1,5 +1,7 @@
 # progress-bar
 
+> Progress bar of an ongoing task, determinate or not.
+
 ## Import
 
 ```typescript

@@ -8,7 +8,7 @@ import { CheckboxInputComponent } from '@lucca-front/ng/forms';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/CheckboxField/Angular',
 	decorators: [
 		moduleMetadata({
@@ -83,8 +83,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<CheckboxInputComponent & FormFieldComponent & { required: boolean }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, presentation, ...inputArgs } = args;
 		const model = useStoryModel(false);
 		return {
@@ -99,9 +101,9 @@ export const Basic: StoryObj<CheckboxInputComponent & FormFieldComponent & { req
 					size,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-checkbox-input [(ngModel)]="model.example"${generateInputs(inputArgs, argTypes)} />
+	<lu-checkbox-input [(ngModel)]="model.example"${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {

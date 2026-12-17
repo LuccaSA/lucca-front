@@ -10,6 +10,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Multi-line text field (`lu-textarea-input`).
+
 ## Import
 
 ```typescript

@@ -16,7 +16,7 @@ export default {
 			imports: [LuTooltipModule, AsyncPipe],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			props: {
 				txt$: timer(0, 1000).pipe(map((value) => (value % 2 ? '✨Updated' : '👋 Hello'))),
@@ -26,7 +26,7 @@ export default {
 	type="button"
 	class="button"
 	[luTooltip]="txt$ | async"
-	${generateInputs(args, argTypes)}
+	${generateInputs(args)}
 >Tooltip au survol</button>
 `,
 		};

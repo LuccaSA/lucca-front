@@ -11,6 +11,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Interface icon (`lu-icon`), from the Lucca icon font.
+
 ## Import
 
 ```typescript

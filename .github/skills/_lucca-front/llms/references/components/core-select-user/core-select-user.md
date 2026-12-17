@@ -1,5 +1,7 @@
 # core-select-user
 
+> User options for `simple-select` and `multi-select`, loaded from the Lucca API, with a user option template.
+
 ## Import
 
 ```typescript

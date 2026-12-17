@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Loading spinner for a block, a page or a full screen.
+
 ## Import
 
 ```typescript
