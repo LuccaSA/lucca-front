@@ -1,7 +1,7 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { coerceArray } from '@angular/cdk/coercion';
 import { CDK_DROP_LIST_GROUP, CdkDrag, CdkDropList } from '@angular/cdk/drag-drop';
-import { afterNextRender, DestroyRef, Directive, inject, Injector, input, output } from '@angular/core';
+import { afterNextRender, ApplicationRef, DestroyRef, Directive, inject, Injector, input, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { intlInputOptions, IntlParamsPipe, luBooleanAttribute } from '@lucca-front/ng/core';
 import { ReorderRegistry } from './reorder.registry';
@@ -24,6 +24,8 @@ export class ReorderDirective<T = unknown> {
 	readonly #announcer = inject(LiveAnnouncer);
 
 	readonly #injector = inject(Injector);
+
+	readonly #appRef = inject(ApplicationRef);
 
 	#missingListLabelWarned = false;
 
@@ -78,6 +80,10 @@ export class ReorderDirective<T = unknown> {
 					{ injector: this.#injector },
 				);
 			}
+
+			// The CDK has just removed the offsets it applied to the other items while sorting: the list has to show its new order
+			// before the next frame, or it shows its old order for one frame, the dropped item over one of its neighbours
+			this.#appRef.tick();
 		});
 	}
 
