@@ -7,7 +7,7 @@
 		> :has(+ p > br:only-child) {
 			margin-block-end: 0;
 
-			&:is(ul, ol) > :last-child {
+			&:is(ul, ol) :last-child:not(.textFlow li:not(:last-child) *) {
 				margin-block-end: 0;
 			}
 		}
@@ -19,7 +19,7 @@
 		> p:has(> br:only-child) + * {
 			margin-block-start: 0;
 
-			&:is(ul, ol) > :first-child {
+			&:is(ul, ol) :first-child:not(.textFlow li:not(:first-child) *) {
 				margin-block-start: 0;
 			}
 		}
