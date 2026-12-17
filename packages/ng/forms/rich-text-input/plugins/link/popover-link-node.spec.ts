@@ -1,8 +1,6 @@
-import { TemplateRef, ViewContainerRef } from '@angular/core';
 import { $generateNodesFromDOM } from '@lexical/html';
 import { $isLinkNode, AutoLinkNode, LinkNode } from '@lexical/link';
 import { $cloneWithProperties, $getRoot, createEditor, LexicalEditor, LexicalNode, ParagraphNode } from 'lexical';
-import { LinkTemplateContext } from './link-template-context';
 import { $createPopoverAutoLinkNode, $isPopoverAutoLinkNode, PopoverAutoLinkNode } from './popover-autolink-node';
 import { $createPopoverLinkNode, $isPopoverLinkNode, PopoverLinkNode } from './popover-link-node';
 
@@ -76,22 +74,19 @@ describe(PopoverLinkNode.name, () => {
 	});
 
 	it('should keep its fields when cloned', () => {
-		const viewContainerRef = {} as ViewContainerRef;
-		const templateRef = {} as TemplateRef<LinkTemplateContext>;
 		const readClone = (link: PopoverLinkNode | PopoverAutoLinkNode) => {
 			const clone = $cloneWithProperties(link);
-			return { url: clone.getURL(), title: clone.getTitle(), viewContainerRef: clone.getViewContainerRef(), templateRef: clone.getTemplateRef() };
+			return { url: clone.getURL(), title: clone.getTitle() };
 		};
 		let clones: unknown[] = [];
 		editor.update(
 			() => {
-				const refs = { ...attributes, viewContainerRef, templateRef };
-				clones = [readClone($createPopoverLinkNode('https://lucca.fr', refs)), readClone($createPopoverAutoLinkNode('https://lucca.fr', refs))];
+				clones = [readClone($createPopoverLinkNode('https://lucca.fr', attributes)), readClone($createPopoverAutoLinkNode('https://lucca.fr', attributes))];
 			},
 			{ discrete: true },
 		);
 
-		const expected = { url: 'https://lucca.fr', title: 'Lucca', viewContainerRef, templateRef };
+		const expected = { url: 'https://lucca.fr', title: 'Lucca' };
 		expect(clones).toEqual([expected, expected]);
 	});
 

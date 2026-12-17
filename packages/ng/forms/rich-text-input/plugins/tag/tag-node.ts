@@ -1,6 +1,5 @@
 import {
 	$createTextNode,
-	$getNodeByKey,
 	booleanValue,
 	COMMAND_PRIORITY_NORMAL,
 	DecoratorNode,
@@ -11,23 +10,10 @@ import {
 	type LexicalNode,
 	type NodeKey,
 	nodeSchema,
-	SerializedLexicalNode,
-	Spread,
 	stringValue,
 } from 'lexical';
 
-import { ViewContainerRef } from '@angular/core';
-import { ChipComponent } from '@lucca-front/ng/chip';
-import { NodeViews } from '../../utils';
-
-export type SerializedTagNode = Spread<
-	{
-		tagKey?: string;
-		tagDescription?: string;
-		disabled?: boolean;
-	},
-	SerializedLexicalNode
->;
+import { renderNodeView } from '../../utils';
 
 const tagNodeSchema = nodeSchema<TagNode>()({
 	tagKey: stringValue(),
@@ -39,24 +25,11 @@ export class TagNode extends DecoratorNode<string> {
 	#tagKey: string;
 	#tagDescription?: string;
 	#disabled: boolean;
-	#viewContainerRef?: ViewContainerRef;
-
-	setViewContainerRef(vcr: ViewContainerRef): this {
-		const self = this.getWritable();
-		self.#viewContainerRef = vcr;
-		return self;
-	}
-
-	getViewContainerRef(): ViewContainerRef | undefined {
-		return this.#viewContainerRef;
-	}
-
-	constructor(tagKey = '', viewContainerRef?: ViewContainerRef, tagDescription?: string, disabled = false, key?: NodeKey) {
+	constructor(tagKey = '', tagDescription?: string, disabled = false, key?: NodeKey) {
 		super(key);
 		this.#tagKey = tagKey;
 		this.#tagDescription = tagDescription;
 		this.#disabled = disabled;
-		this.#viewContainerRef = viewContainerRef;
 	}
 
 	getDisabled(): boolean {
@@ -104,7 +77,6 @@ export class TagNode extends DecoratorNode<string> {
 		this.#tagKey = prevNode.#tagKey;
 		this.#tagDescription = prevNode.#tagDescription;
 		this.#disabled = prevNode.#disabled;
-		this.#viewContainerRef = prevNode.#viewContainerRef;
 	}
 
 	/**
@@ -114,47 +86,16 @@ export class TagNode extends DecoratorNode<string> {
 		return this.getTextContent();
 	}
 
+	// Editable, the tag plugin renders it as a chip; read-only, it shows its description.
 	override createDOM(_config: EditorConfig, editor: LexicalEditor): HTMLElement {
-		if (this.#viewContainerRef) {
-			if (!editor.isEditable()) {
-				const span = document.createElement('span');
-				span.textContent = this.#tagDescription ?? this.#tagKey;
-				return span;
-			}
-			// Always create a new component, stale ones are destroyed by `NodeViews`
-			const componentRef = this.#viewContainerRef.createComponent(ChipComponent);
-			const nodeKey = this.getKey();
-
-			// Set inputs on the component instance
-			componentRef.setInput('unkillable', false);
-			componentRef.setInput('palette', 'product');
-			componentRef.setInput('disabled', this.#disabled);
-
-			// Get the component's DOM element
-			const componentElement = componentRef.location.nativeElement as HTMLElement;
-			const textNode = document.createTextNode(this.#tagDescription ?? this.#tagKey);
-			componentElement.insertBefore(textNode, componentElement.firstChild);
-			componentElement.classList.add('mod-S');
-			componentElement.classList.add('richTextField-content-chip');
-			this.#viewContainerRef.injector.get(NodeViews).track(nodeKey, componentElement, componentRef);
-
-			// Add click handler ONLY to the delete button, not the whole chip
-			componentRef.instance.kill.subscribe(() => {
-				editor.update(() => {
-					$getNodeByKey(nodeKey)?.remove();
-				});
-			});
-
-			// Return the component's DOM element
-			return componentElement;
+		if (!editor.isEditable()) {
+			return createSpan(this.#tagDescription ?? this.#tagKey);
 		}
-		const element = document.createElement('span');
-		element.textContent = this.getTextContent();
-		return element;
+		return renderNodeView(this, editor) ?? createSpan(this.getTextContent());
 	}
 
 	override updateDOM(prevNode: TagNode, _dom: HTMLElement, _config: EditorConfig): boolean {
-		return this.#tagDescription !== prevNode.#tagDescription || this.#tagKey !== prevNode.#tagKey || this.#disabled !== prevNode.#disabled || this.#viewContainerRef !== prevNode.#viewContainerRef;
+		return this.#tagDescription !== prevNode.#tagDescription || this.#tagKey !== prevNode.#tagKey || this.#disabled !== prevNode.#disabled;
 	}
 
 	override exportDOM(): DOMExportOutput {
@@ -166,6 +107,12 @@ export class TagNode extends DecoratorNode<string> {
 		// node must have text content or it will be ignored when formatting
 		return `{{${this.#tagKey}}}`;
 	}
+}
+
+function createSpan(text: string): HTMLElement {
+	const span = document.createElement('span');
+	span.textContent = text;
+	return span;
 }
 
 function domConversionFunction(domNode: Node): DOMConversion {
@@ -203,8 +150,8 @@ function domConversionFunction(domNode: Node): DOMConversion {
 	};
 }
 
-export function $createTagNode(key = '', viewContainerRef?: ViewContainerRef, description?: string): TagNode {
-	return new TagNode(key, viewContainerRef, description);
+export function $createTagNode(key = '', description?: string): TagNode {
+	return new TagNode(key, description);
 }
 
 export function $isTagNode(node: LexicalNode | null | undefined): node is TagNode {

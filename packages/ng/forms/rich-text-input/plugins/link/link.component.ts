@@ -11,7 +11,8 @@ import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { $getSelection, $isRangeSelection, LexicalEditor } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
-import { getSelectedNode, NodeViews } from '../../utils';
+import { getSelectedNode, NodeView, NodeViews } from '../../utils';
+import { LinkTemplateContext } from './link-template-context';
 import { LinkDialogComponent } from './link-dialog';
 import { FORMAT_LINK, registerLink, registerLinkSelectionChange } from './link.command';
 import { $createPopoverLinkNode, PopoverLinkNode } from './popover-link-node';
@@ -61,8 +62,8 @@ export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 		this.isEditable.set(editor.isEditable());
 		this.#registeredCommands = mergeRegister(
 			registerLink(editor),
-			this.#nodeViews.registerCleanup(editor, PopoverLinkNode),
-			this.#nodeViews.registerCleanup(editor, PopoverAutoLinkNode),
+			this.#nodeViews.register(editor, PopoverLinkNode, (node) => this.#renderLink(node, false)),
+			this.#nodeViews.register(editor, PopoverAutoLinkNode, (node) => this.#renderLink(node, true)),
 			registerLinkSelectionChange(editor, (isLink) => this.active.set(isLink)),
 			registerAutoLink(editor, {
 				matchers: [createLinkMatcherWithRegExp(URL_REGEX, (text) => (text.startsWith('http') ? text : `https://${text}`)), createLinkMatcherWithRegExp(EMAIL_REGEX, (text) => `mailto:${text}`)],
@@ -84,8 +85,6 @@ export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 						rel: node.getRel(),
 						target: node.getTarget(),
 						title: node.getTitle(),
-						viewContainerRef: this.#viewContainerRef,
-						templateRef: this.linkNodeTemplate(),
 					}),
 				withKlass: PopoverLinkNode,
 			},
@@ -96,8 +95,6 @@ export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 						rel: node.getRel(),
 						target: node.getTarget(),
 						title: node.getTitle(),
-						viewContainerRef: this.#viewContainerRef,
-						templateRef: this.linkNodeTemplate(),
 					}),
 				withKlass: PopoverAutoLinkNode,
 			},
@@ -106,6 +103,20 @@ export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 
 	ngOnDestroy() {
 		this.#registeredCommands();
+	}
+
+	// Always a new view, as Lexical injects the link text inside: stale ones are destroyed by `NodeViews`
+	#renderLink(node: PopoverLinkNode | PopoverAutoLinkNode, isAutoLink: boolean): NodeView {
+		const context: LinkTemplateContext = {
+			href: node.sanitizeUrl(node.getURL()),
+			title: node.getTitle() ?? undefined,
+			target: node.getTarget() ?? undefined,
+			key: node.getKey(),
+			isAutoLink,
+		};
+		const view = this.#viewContainerRef.createEmbeddedView(this.linkNodeTemplate(), context);
+		view.detectChanges();
+		return { element: view.rootNodes[0] as HTMLElement, view };
 	}
 
 	dispatchCommand() {
