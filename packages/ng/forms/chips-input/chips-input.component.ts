@@ -4,7 +4,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ChipComponent } from '@lucca-front/ng/chip';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { IntlParamsPipe, intlInputOptions, luBooleanAttribute } from '@lucca-front/ng/core';
-import { InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { LU_TEXTFIELD_TRANSLATIONS } from '../text-input/text-input.translate';
 import { LU_CHIPS_INPUT_TRANSLATIONS } from './chips-input.translate';
 
@@ -21,7 +21,7 @@ const SEPARATOR = ',';
 
 @Component({
 	selector: 'lu-chips-input',
-	imports: [ChipComponent, ClearComponent, InputDirective, IntlParamsPipe, ɵPresentationDisplayDefaultDirective],
+	imports: [ChipComponent, ClearComponent, InputDirective, IntlParamsPipe, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent],
 	templateUrl: './chips-input.component.html',
 	styleUrl: './chips-input.component.scss',
 	providers: [
