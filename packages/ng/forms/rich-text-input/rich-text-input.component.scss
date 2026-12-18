@@ -1,2 +1,27 @@
 @use '@lucca-front/scss/src/components/richText';
 @use '@lucca-front/scss/src/components/textFlow';
+
+// The markdown formatter preserves new lines, so a blank line is an empty paragraph: its own line is the gap between its neighbours
+:is(.richTextField-content, .richTextField-presentation) {
+	@layer components {
+		> :has(+ p > br:only-child) {
+			margin-block-end: 0;
+
+			&:is(ul, ol) :last-child:not(.textFlow li:not(:last-child) *) {
+				margin-block-end: 0;
+			}
+		}
+
+		> p:has(> br:only-child) {
+			margin-block: 0;
+		}
+
+		> p:has(> br:only-child) + * {
+			margin-block-start: 0;
+
+			&:is(ul, ol) :first-child:not(.textFlow li:not(:first-child) *) {
+				margin-block-start: 0;
+			}
+		}
+	}
+}
