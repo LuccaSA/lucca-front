@@ -32,7 +32,7 @@ export default {
 			control: {
 				type: 'select',
 			},
-			description: 'Image en arrière plan, en bas du côté "début" (gauche en LTR, droite en RTL). Accepte aussi une URL pour une illustration personnalisée.',
+			description: 'Image en arrière-plan, en bas côté début (gauche en LTR). Accepte aussi l’URL d’une illustration personnalisée.',
 			table: { category: 'inputs' },
 		},
 		backgroundStartEnd: {
@@ -40,7 +40,7 @@ export default {
 			control: {
 				type: 'select',
 			},
-			description: 'Image en arrière plan, en haut du côté "fin" (droite en LTR, gauche en RTL). Accepte aussi une URL pour une illustration personnalisée.',
+			description: 'Image en arrière-plan, en haut côté fin (droite en LTR). Accepte aussi l’URL d’une illustration personnalisée.',
 			table: { category: 'inputs' },
 		},
 		foregroundStartEnd: {
@@ -48,7 +48,7 @@ export default {
 			control: {
 				type: 'select',
 			},
-			description: 'Image au premier plan, en haut du côté "fin" (droite en LTR, gauche en RTL). Accepte aussi une URL pour une illustration personnalisée.',
+			description: 'Image au premier plan, en haut côté fin (droite en LTR). Accepte aussi l’URL d’une illustration personnalisée.',
 			table: { category: 'inputs' },
 		},
 		foregroundEndStart: {
@@ -56,7 +56,7 @@ export default {
 			control: {
 				type: 'select',
 			},
-			description: 'Image au premier plan, en bas du côté "début" (gauche en LTR, droite en RTL). Accepte aussi une URL pour une illustration personnalisée.',
+			description: 'Image au premier plan, en bas côté début (gauche en LTR). Accepte aussi l’URL d’une illustration personnalisée.',
 			table: { category: 'inputs' },
 		},
 		size: {

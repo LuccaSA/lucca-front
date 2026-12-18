@@ -15,7 +15,8 @@ import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { StoryModelDisplayComponent } from '../../../../helpers/story-model-display.component';
-import { intlArgType } from '@/helpers/stories';
+import { intlArgType, setStoryOptions } from '@/helpers/stories';
+import { IconsList } from '@/stories/icons-list';
 
 const meta = {
 	title: 'Documentation/Forms/FiltersPills/FilterPills/Angular',
@@ -50,10 +51,13 @@ const meta = {
 			table: { category: 'inputs' },
 		},
 		placeholder: {
+			control: { type: 'text' },
 			description: 'Remplace le texte affiché lorsque le filtre est vide.',
 			table: { category: 'inputs' },
 		},
 		icon: {
+			options: setStoryOptions(IconsList.filter((i) => !i.deprecated).map((i) => i.icon)),
+			control: { type: 'select' },
 			description: 'Remplace l’icône affichée à droite du filtre.',
 			table: { category: 'inputs' },
 		},
@@ -61,10 +65,12 @@ const meta = {
 			description: 'Affiche une croix pour réinitialiser le filtre si celui-ci est renseigné.',
 			table: { category: 'inputs (select, date)' },
 		},
-		filterPillLabelPlural: {
-			description:
-				'[Story] Dans le cas d’un multi select, le label affiché lorsque plusieurs éléments sont sélectionnés est fourni par l’input `filterPillLabelPluralFn`, une fonction recevant le nombre d’éléments sélectionnés. Ce contrôle alimente le nom utilisé par cette fonction.',
-			table: { category: 'story' },
+		defaultValue: {
+			description: 'Valeur par défaut du filtre, restaurée par la croix. Le formulaire doit déjà la contenir à l’initialisation.',
+			control: {
+				type: 'boolean',
+			},
+			table: { category: 'inputs (select, date)' },
 		},
 		disabled: {
 			description: 'Désactive le filtre « Légume (multi) », renseigné avec une valeur : un filtre désactivé ne peut pas être vidé.',
@@ -73,22 +79,32 @@ const meta = {
 			},
 			table: { category: 'inputs (multi-select)' },
 		},
+		filterPillLabelPluralFn: {
+			description: 'Fonction qui reçoit le nombre d’éléments sélectionnés et renvoie le label affiché quand il y en a plusieurs.',
+			table: { category: 'inputs (multi-select)', type: { summary: '(count: number) => string | LuPluralForms' } },
+		},
 		intl: intlArgType(luFilterPillsTranslations, 'LuFilterPillsLabel'),
 	},
 	render: (args) => {
 		const clearableProperty = args['clearable'] ? '' : 'clearable="false" ';
 		const disabledPill = args['disabled'] ? 'disabled' : '';
+		const withDefault = !!args['defaultValue'];
+		const multiDefault = withDefault && !args['disabled'];
 		const label = args['label'];
-		const filterPillLabelPlural = args['filterPillLabelPlural'];
+		const filterPillLabelPlural = args['filterPillLabelPluralFn'];
 		const placeholder = args['placeholder'] ? ` placeholder="${args['placeholder']}"` : '';
 		const icon = args['icon'] ? ` icon="${args['icon']}"` : '';
 		return {
 			props: {
-				simpleSelect: null,
-				multiSelect: [],
+				simpleSelect: withDefault ? allLegumes[0] : null,
+				multiSelect: multiDefault ? allLegumes.slice(0, 2) : [],
+				defaultLegume: allLegumes[0],
+				defaultLegumes: allLegumes.slice(0, 2),
+				defaultDate: new Date(2025, 0, 1),
+				defaultPeriod: { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) },
 				disabledLegumes: [allLegumes[0]],
-				date: null,
-				dateRange: null,
+				date: withDefault ? new Date(2025, 0, 1) : null,
+				dateRange: withDefault ? { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) } : null,
 				legumes: allLegumes,
 				legumesPluralFn: (count: number) => `${count} ${filterPillLabelPlural}`,
 				treeLegumesPluralFn: (count: number) => `${count} légumes`,
@@ -106,10 +122,10 @@ const meta = {
 	<lu-checkbox-input [ngModel]="false"></lu-checkbox-input>
 </lu-filter-pill>
 <lu-filter-pill label="${label} (multi)" name="legume"${placeholder}${icon}>
-	<lu-multi-select [ngModel]="${args['disabled'] ? 'disabledLegumes' : '[]'}" ${clearableProperty}[options]="legumes | filterLegumes:clue" [totalCount]="legumes.length" (clueChange)="clue = $event" [filterPillLabelPluralFn]="legumesPluralFn" ${disabledPill} />
+	<lu-multi-select ${args['disabled'] ? '[ngModel]="disabledLegumes"' : '[(ngModel)]="multiSelect"'} ${multiDefault ? '[defaultValue]="defaultLegumes" ' : ''}${clearableProperty}[options]="legumes | filterLegumes:clue" [totalCount]="legumes.length" (clueChange)="clue = $event" [filterPillLabelPluralFn]="legumesPluralFn" ${disabledPill} />
 </lu-filter-pill>
 <lu-filter-pill label="Legume (simple)" name="department">
-	<lu-simple-select [ngModel]="null" ${clearableProperty}[options]="legumes | filterLegumes:clue" />
+	<lu-simple-select [(ngModel)]="simpleSelect" ${withDefault ? '[defaultValue]="defaultLegume" ' : ''}${clearableProperty}[options]="legumes | filterLegumes:clue" />
 </lu-filter-pill>
 <lu-filter-pill label="Départements" name="departments">
 	<lu-multi-select [ngModel]="[]" ${clearableProperty}[filterPillLabelPluralFn]="departmentsPluralFn" departments />
@@ -121,10 +137,10 @@ const meta = {
 	<lu-multi-select [ngModel]="[]" ${clearableProperty}[filterPillLabelPluralFn]="treeLegumesPluralFn" [treeSelect]="groupingFn" [options]="legumes" />
 </lu-filter-pill>
 <lu-filter-pill label="Date de début">
-	<lu-date-input [ngModel]="null" ${clearableProperty}/>
+	<lu-date-input [(ngModel)]="date" ${withDefault ? '[defaultValue]="defaultDate" ' : ''}${clearableProperty}/>
 </lu-filter-pill>
 <lu-filter-pill label="Période">
-	<lu-date-range-input ${clearableProperty}[(ngModel)]="dateRange" />
+	<lu-date-range-input ${withDefault ? '[defaultValue]="defaultPeriod" ' : ''}${clearableProperty}[(ngModel)]="dateRange" />
 </lu-filter-pill>`,
 			styles: [
 				`
@@ -140,10 +156,12 @@ const meta = {
 
 export default meta;
 
-export const Basic: StoryObj<FilterPillComponent & { clearable: boolean; filterPillLabelPlural: string }> = {
+export const Basic: StoryObj<FilterPillComponent & { clearable: boolean; defaultValue: boolean; disabled: boolean; filterPillLabelPluralFn: string }> = {
 	args: {
-		clearable: true,
 		label: 'Légume',
-		filterPillLabelPlural: 'légumes',
+		clearable: true,
+		defaultValue: false,
+		disabled: false,
+		filterPillLabelPluralFn: 'légumes',
 	},
 };

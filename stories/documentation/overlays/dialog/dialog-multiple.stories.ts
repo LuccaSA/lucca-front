@@ -188,7 +188,7 @@ export const WithoutPopoverTopLayer: StoryObj = {
 		docs: {
 			description: {
 				story:
-					'An app can opt out of the cdk popover top layer, for instance to keep its toasts above dialogs. The backdrop is then a sibling of the overlay wrapper instead of one of its children: the dialogs must stack all the same.',
+					'Une application peut désactiver le top layer popover du CDK, par exemple pour garder ses toasts au-dessus des dialogs. Le backdrop devient alors un frère du wrapper de l’overlay au lieu d’un de ses enfants : les dialogs doivent s’empiler de la même façon.',
 			},
 		},
 	},
@@ -247,7 +247,7 @@ export const WithSelect: StoryObj = {
 	parameters: {
 		docs: {
 			description: {
-				story: 'Below the XS breakpoint, a select opens as a sheet. Over a `stacked` dialog, the sheet joins the stack: the dialogs below recede by one level each.',
+				story: 'Sous le breakpoint XS, un select s’ouvre en sheet. Au-dessus d’une dialog `stacked`, la sheet rejoint la pile : chaque dialog en dessous recule d’un niveau.',
 			},
 		},
 	},

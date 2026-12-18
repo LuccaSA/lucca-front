@@ -154,7 +154,7 @@ La doc garde l'élément déprécié : il doit se voir, pas disparaître. Cherch
 
 **Documentation** (`stories/documentation/`) :
 
-- Input, output ou model : l'argType reste visible, dans sa catégorie (`inputs`…) et avec son control ; sa `description` commence par `[Deprecated] <action>.` (« Remplacé par <code>x</code>. », « Sans remplacement : … »). Jamais `table: { disable: true }`.
+- Input, output ou model : l'argType reste visible, avec son control, mais passe dans la catégorie `deprecated 💀` (`table: { category: 'deprecated 💀' }`, outputs compris), toujours affichée en dernier (`.storybook/plugins/argtypes-category-order.ts`) ; sa `description` commence par `[Deprecated] <action>.` (« Remplacé par <code>x</code>. », « Sans remplacement : … »). Jamais `table: { disable: true }`.
 - Valeur dépréciée d'un input : finir la `description` de l'argType par « La valeur <code>x</code> est dépréciée au profit de <code>y</code>. ».
 - Composant entier : `parameters.docs.description.component` commence par `⚠️ Déprécié : <action>.` ; la story reste.
 

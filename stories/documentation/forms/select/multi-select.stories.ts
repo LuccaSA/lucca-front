@@ -75,6 +75,15 @@ const generateStory = getStoryGenerator<LuMultiSelectInputStoryComponent>({
 	argTypes: {
 		...coreSelectStory.argTypes,
 		selectedLegumes: HiddenArgType,
+		selectedEstablishment: HiddenArgType,
+		selectedDepartments: HiddenArgType,
+		selectedLegalEntities: HiddenArgType,
+		selectedLegalEntitiesEstablishments: HiddenArgType,
+		keepSearchAfterSelection: {
+			control: { type: 'boolean' },
+			description: 'Permet de poursuivre la recherche après une sélection',
+			table: { category: 'inputs' },
+		},
 		valuesTpl: HiddenArgType,
 		panelHeaderTpl: HiddenArgType,
 		optionKey: HiddenArgType,
@@ -107,6 +116,9 @@ export const SelectAll = generateStory({
 		'@lucca-front/ng/core-select': ['LuCoreSelectTotalCountDirective'],
 	},
 	storyPartial: {
+		argTypes: {
+			legumeSelection: HiddenArgType,
+		},
 		args: {
 			legumeSelection: { mode: 'none' },
 			keepSearchAfterSelection: false,
@@ -173,7 +185,7 @@ export const InputWidth = generateStory({
 				name: '↳ widthOnInput',
 				if: { arg: 'width', truthy: true },
 				control: { type: 'boolean' },
-				description: 'Applique la largeur sur le select plutôt que sur le <lu-form-field>, afin que le label et le message d’aide conservent toute la largeur disponible.',
+				description: 'Applique la largeur au select plutôt qu’au <lu-form-field> : le label et le message d’aide gardent toute la largeur.',
 				table: { category: 'inputs' },
 			},
 		},
@@ -205,8 +217,8 @@ export const WithFormField = generateStory({
 			keepSearchAfterSelection: false,
 		},
 		argTypes: {
-			clearable: { control: { type: 'boolean' } },
-			maxValuesShown: { control: { type: 'number' } },
+			clearable: { control: { type: 'boolean' }, table: { category: 'inputs' } },
+			maxValuesShown: { control: { type: 'number' }, table: { category: 'inputs' } },
 		},
 	},
 });
@@ -585,6 +597,9 @@ export const Tree = generateStory({
 		'@lucca-front/ng/tree-select': ['TreeSelectDirective'],
 	},
 	storyPartial: {
+		argTypes: {
+			groupingFn: HiddenArgType,
+		},
 		args: {
 			groupingFn: (legume: ILegume, items: ILegume[]) => {
 				const parent = items.find((l) => l.color === legume.color);

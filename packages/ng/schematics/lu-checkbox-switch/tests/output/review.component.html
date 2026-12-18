@@ -1,0 +1,19 @@
+<lu-form-field label="One rule per entity">
+	<lu-checkbox-input [(ngModel)]="rule" />
+</lu-form-field>
+<lu-form-field label="Field">
+	<lu-switch-input [(ngModel)]="field" data-test-id="field" />
+</lu-form-field>
+<lu-form-field [label]="checkboxLabel1">
+	<ng-template #checkboxLabel1><strong>{{ module.name }}</strong> ({{ module.id }})</ng-template>
+	<lu-checkbox-input [(ngModel)]="rich" />
+</lu-form-field>
+<lu-form-field [label]="checkboxLabel2" [luTooltip]="help" luTooltipPosition="above">
+	<ng-template #checkboxLabel2><span translate="TRANSLATED"></span></ng-template>
+	<lu-checkbox-input [(ngModel)]="translated" />
+</lu-form-field>
+<fieldset class="form-fieldset">
+	<lu-form-field label="In a fieldset">
+		<lu-switch-input [(ngModel)]="grouped" />
+	</lu-form-field>
+</fieldset>

@@ -18,7 +18,6 @@ import {
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { CheckboxInputComponent, TextInputComponent } from '@lucca-front/ng/forms';
 import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
-import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 import { SegmentedControlComponent, SegmentedControlFilterComponent } from '@lucca-front/ng/segmented-control';
 import { SegmentedControlTabsComponent, SegmentedControlTabsPanelComponent } from '@lucca-front/ng/segmented-control-tabs';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
@@ -45,7 +44,6 @@ const meta = {
 				FilterPillAddonBeforeDirective,
 				FormFieldComponent,
 				TextInputComponent,
-				NumericBadgeComponent,
 				LuCoreSelectApiV4Directive,
 				LuCoreSelectDepartmentsDirective,
 				LuMultiSelectInputComponent,
@@ -88,7 +86,7 @@ const meta = {
 		},
 		filterViewSelector: {
 			name: '↳ filterViewSelector',
-			description: '[Story] Bascule la sélection de vue en dropdown (grand nombre de vues).',
+			description: '[Story] Sélection de vue en dropdown, pour beaucoup de vues. <code>isViewEditable</code> indique les vues modifiables.',
 			control: {
 				type: 'boolean',
 			},
@@ -118,15 +116,14 @@ const meta = {
 		},
 		optional: {
 			name: '↳ optional',
-			description:
-				'Rend disponible le filtre via le bouton d’ajout de filtre. Celui-ci est masqué par défaut. Lorsqu’un filtre est optionnel, celui-ci doit obligatoirement porter un attribut <code>name</code>.',
+			description: 'Rend le filtre disponible via le bouton d’ajout de filtre, masqué par défaut. Le filtre doit alors avoir un <code>name</code>.',
 			control: false,
 			if: { arg: 'optionalFilter', truthy: true },
 			table: { category: 'inputs (filter-pill)' },
 		},
 		name: {
 			name: '↳ name',
-			description: 'Dans le cas d’un filtre optionnel, permet de faire le lien entre la liste de filtres disponibles et l’affichage du filtre.',
+			description: 'Relie un filtre optionnel à son entrée dans la liste des filtres disponibles.',
 			control: false,
 			if: { arg: 'optionalFilter', truthy: true },
 			table: { category: 'inputs (filter-pill)' },
@@ -140,7 +137,7 @@ const meta = {
 		},
 		groupedOptionalFilters: {
 			name: '↳ groupedOptionalFilters',
-			description: 'Ajoute d’autres FilterPills optionnelles, réparties en groupes via l’input `grouping` de la FilterPill. Une pill sans `grouping` reste hors groupe.',
+			description: 'Ajoute des FilterPills optionnelles, groupées par leur input `grouping`. Une pill sans `grouping` reste hors groupe.',
 			control: {
 				type: 'boolean',
 			},
@@ -155,16 +152,14 @@ const meta = {
 			table: { category: 'story' },
 		},
 		manualApply: {
-			description:
-				'Indique que les résultats ne se mettent à jour qu’après une action explicite (ici un bouton « Appliquer les filtres »), pour ne plus annoncer aux technologies d’assistance que la liste se met à jour automatiquement.',
+			description: 'À activer quand les résultats ne changent qu’après une action explicite : les lecteurs d’écran ne l’annoncent plus.',
 			control: {
 				type: 'boolean',
 			},
 			table: { category: 'inputs' },
 		},
 		resultsCount: {
-			description:
-				'Nombre de résultats correspondant aux filtres, affiché à la fin de la FilterBar (avant l’addon `luFilterPillAddonAfter`) et annoncé aux technologies d’assistance quand il change. `null` le masque.',
+			description: 'Nombre de résultats affiché en fin de FilterBar, annoncé aux technologies d’assistance s’il change. `null` le masque.',
 			control: {
 				type: 'number',
 				min: 0,
@@ -187,7 +182,7 @@ const meta = {
 		<lu-date-input [(ngModel)]="exampleHireDate" />
 	</lu-filter-pill>
 	<lu-filter-pill label="Départements" optional name="optionalDepartments" grouping="Organisation">
-		<lu-multi-select [ngModel]="[]" departments filterPillLabelPlural="départements" />
+		<lu-multi-select [ngModel]="[]" departments [filterPillLabelPluralFn]="departmentsPluralFn" />
 	</lu-filter-pill>
 	<lu-filter-pill label="Établissement" optional name="optionalEstablishment" grouping="Organisation">
 		<lu-simple-select [ngModel]="null" apiV4="/organization/structure/api/establishments" />
@@ -253,15 +248,14 @@ const meta = {
 				? `<lu-filter-view-selector
 			*luFilterPillAddonBefore
 			[views]="filterViews"
+			[isViewEditable]="isCustomView"
 			[(selectedView)]="selectedFilterView"
 			(renameView)="renameView($event)"
 			(deleteView)="deleteView($event)"
 		/>`
 				: `<lu-segmented-control *luFilterPillAddonBefore [(ngModel)]="example">
-		<ng-template #label0>Tous <lu-numeric-badge [value]="12" /></ng-template>
-		<ng-template #label2>Approuvés <lu-numeric-badge [value]="3" /></ng-template>
-		<lu-segmented-control-filter [label]="label0" value="0" />
-		<lu-segmented-control-filter [label]="label2" value="2" />
+		<lu-segmented-control-filter label="Tous" [numericBadge]="12" value="0" />
+		<lu-segmented-control-filter label="Approuvés" [numericBadge]="3" value="2" />
 		${saveViewTab}
 	</lu-segmented-control>`
 			: '';
@@ -287,6 +281,8 @@ const meta = {
 				filterViews,
 				// Reference the actual array element so it matches (the selector compares views by reference).
 				selectedFilterView: filterViews[0],
+				// Only the custom view can be renamed or deleted, like the SegmentedControl variant.
+				isCustomView: (view: (typeof filterViews)[number]) => view.id === 3,
 				renameView: (view: (typeof filterViews)[number]) => args['renameView']?.(view),
 				deleteView: (view: (typeof filterViews)[number]) => args['deleteView']?.(view),
 			},

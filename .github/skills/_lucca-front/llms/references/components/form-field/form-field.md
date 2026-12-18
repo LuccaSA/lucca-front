@@ -50,7 +50,7 @@ import { FormFieldComponent, InputDirective, PresentationDisplayDirective } from
 | `inlineMessageState` | `inlineMessageState` | `InlineMessageState \| null` | `null` | — | — | Modifie l’état de l’inline message. |
 | `size` | `size` | `FormFieldSize \| null` | `null` | — | — | — |
 | `extraDescribedBy` | `extraDescribedBy` | `string` | `''` | — | — | — |
-| `counter` | `counter` | `number` | `0` | — | `luNumberAttribute` | Nombre de caractères maximum autorisés pour un champ de type texte. A seulement un impact sur l’interface et doit être c… |
+| `counter` | `counter` | `number` | `0` | — | `luNumberAttribute` | Nombre maximum de caractères affiché sous le champ. Indicatif : la limite se règle aussi sur le FormControl. |
 | `presentation` | `presentation` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 
 #### Models (two-way binding)

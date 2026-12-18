@@ -10,13 +10,20 @@ import { AsyncPipe } from '@angular/common';
 export default {
 	title: 'Documentation/Forms/Fields/[Test] Form Field Async Loading',
 	component: FormFieldComponent,
+	argTypes: {
+		rolePresentationLabel: {
+			type: 'boolean',
+			description: '[Deprecated] Sans remplacement : n’a plus d’effet, un élément <code>label</code> n’accepte aucun rôle.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
+	},
 	decorators: [
 		moduleMetadata({
 			imports: [FormFieldComponent, InputDirective, BrowserAnimationsModule, FormsModule, ReactiveFormsModule, AsyncPipe],
 		}),
 	],
 	render: (args) => {
-		const { required, label, ...fieldArgs } = args;
+		const { label, ...fieldArgs } = args;
 		return {
 			props: {
 				label,
@@ -53,10 +60,9 @@ Loading...
 	},
 } as Meta;
 
-export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
+export const Template: StoryObj<FormFieldComponent> = {
 	args: {
 		label: 'Label',
-		required: true,
 		hiddenLabel: false,
 		inlineMessage: 'Helper Text',
 		errorInlineMessage: 'Error helper text',
@@ -64,6 +70,13 @@ export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
 		tooltip: 'You expected me to be helpful but this is a story!',
 		invalid: false,
 		counter: null,
+		inline: false,
+		presentation: false,
+		AI: false,
+		iconAIalt: '',
+		iconAItooltip: '',
+		tag: '',
+		extraDescribedBy: '',
 		rolePresentationLabel: false,
 	},
 };

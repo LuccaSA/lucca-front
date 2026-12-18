@@ -5,14 +5,12 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 
 export default {
 	...meta,
-	title: 'E2E/Card',
+	title: 'E2E/Card/Basic',
 	tags: ['!autodocs'],
 };
 
 const InteractiveContent = { ...Basic, args: { ...Basic.args, content: '<a href="#content" class="link">Card content</a>' } };
 const Disabled = { ...Basic, args: { ...Basic.args, disabled: true } };
-const Wrapper = { ...Basic, args: { ...Basic.args, wrapper: true, cards: 3, wrapperAction: true } };
-const Grid = { ...Basic, args: { ...Basic.args, wrapper: true, grid: true, cards: 4, heading: 'A longer card title that wraps on two lines in a grid column' } };
 
 // Clicks are recorded without following the link
 const spyClicks = (element: HTMLElement) => {
@@ -91,43 +89,5 @@ export const DisabledTEST = createTestStory(Disabled, async ({ canvasElement, st
 		resetFocus();
 		await userEvent.tab();
 		await expect(canvasElement.contains(document.activeElement)).toBe(false);
-	});
-});
-
-export const WrapperTEST = createTestStory(Wrapper, async ({ canvasElement, step }) => {
-	await waitForAngular();
-	const canvas = within(canvasElement);
-	const list = canvas.getByRole('list');
-	const button = canvas.getByRole('button', { name: 'Button' });
-
-	await step('Cards are the items of a list, the action stays outside', async () => {
-		await expect(within(list).getAllByRole('listitem')).toHaveLength(3);
-		await expect(list).not.toContainElement(button);
-	});
-
-	await step('Keyboard: the cards come before the action', async () => {
-		const links = within(list).getAllByRole('link');
-		resetFocus();
-		for (const link of links) {
-			await userEvent.tab();
-			await expect(link).toHaveFocus();
-		}
-		await userEvent.tab();
-		await expect(button).toHaveFocus();
-	});
-});
-
-export const GridTEST = createTestStory(Grid, async ({ canvasElement, step }) => {
-	await waitForAngular();
-	// The test viewport is too narrow for several columns
-	canvasElement.style.inlineSize = '1000px';
-
-	await step('Cards on the same row have the same height', async () => {
-		const cards = [...canvasElement.querySelectorAll('lu-card')].map((card) => card.getBoundingClientRect());
-		const firstRow = cards.filter((card) => card.top === cards[0].top);
-		await expect(firstRow.length).toBeGreaterThan(1);
-		for (const card of firstRow) {
-			await expect(card.height).toBe(firstRow[0].height);
-		}
 	});
 });

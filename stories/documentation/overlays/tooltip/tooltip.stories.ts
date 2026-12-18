@@ -11,7 +11,7 @@ const meta = {
 	title: 'Documentation/Overlays/Tooltip/Basic',
 	argTypes: {
 		luTooltipEnterDelay: {
-			description: 'Délai d’apparition du tooltip (en ms). La valeur `0` (valeur par défaut de l’input) applique le délai par défaut de 300 ms : il n’est pas possible de supprimer ce délai.',
+			description: 'Délai d’apparition du tooltip, en ms. `0` applique le délai par défaut de 300 ms, qui ne peut pas être supprimé.',
 			control: { type: 'number' },
 			table: {
 				category: 'inputs',
@@ -19,8 +19,7 @@ const meta = {
 			},
 		},
 		luTooltipLeaveDelay: {
-			description:
-				'Délai de disparition du tooltip après la fin du survol (en ms). La valeur `0` (valeur par défaut de l’input) applique le délai par défaut de 100 ms : il n’est pas possible de supprimer ce délai.',
+			description: 'Délai de disparition du tooltip après le survol, en ms. `0` applique le délai par défaut de 100 ms.',
 			control: { type: 'number' },
 			table: {
 				category: 'inputs',
@@ -53,7 +52,7 @@ const meta = {
 			},
 		},
 		luTooltipOnlyForDisplay: {
-			description: 'Affiche un tooltip non restituée par les lecteurs d’écran. À utiliser si la réstitution est déjà portée par l’élément déclencheur (ex. une icône avec attribut `alt`)',
+			description: 'Tooltip non restitué par les lecteurs d’écran, quand l’élément déclencheur porte déjà l’information (ex. `alt`).',
 			control: { type: 'boolean' },
 			table: {
 				category: 'inputs',
@@ -61,7 +60,7 @@ const meta = {
 			},
 		},
 		luTooltipAnchor: {
-			description: 'Élément par rapport auquel le tooltip est positionné, à la place de l’élément déclencheur (voir l’exemple « Tooltip affiché avec un host séparé »).',
+			description: 'Élément sur lequel le tooltip se positionne, à la place de l’élément déclencheur.',
 			control: false,
 			table: {
 				category: 'inputs',
@@ -77,7 +76,7 @@ const meta = {
 			},
 		},
 		id: {
-			description: 'Identifiant de l’élément déclencheur, utilisé pour construire l’identifiant du tooltip référencé par `aria-describedby`. Généré automatiquement par défaut.',
+			description: 'Identifiant du déclencheur, qui sert à construire celui du tooltip référencé par `aria-describedby`. Généré par défaut.',
 			control: false,
 			table: {
 				category: 'inputs',
@@ -162,5 +161,6 @@ export const Basic: StoryObj<LuTooltipTriggerDirective> = {
 		luTooltipDisabled: false,
 		luTooltipPosition: 'above',
 		luTooltipOnlyForDisplay: false,
+		luTooltipWhenEllipsis: false,
 	},
 };

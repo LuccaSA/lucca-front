@@ -26,9 +26,9 @@ import { ImpersonationComponent } from '@lucca-front/ng/impersonation';
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `enableFormerEmployees` | `enableFormerEmployees` | `boolean` | `false` | — | `luBooleanAttribute` | Inclus les collaborateurs partis |
-| `operationIds` | `operationIds` | `readonly number[] \| null` | `null` | — | — | ⚠️ **Déprécié** : use `uniqueOperationIds` instead [Deprecated] Remplacé par uniqueOperationIds. Restreint les utilisateurs à ceux accessibles via ces opérations, dans le … |
-| `uniqueOperationIds` | `uniqueOperationIds` | `readonly number[] \| null` | `null` | — | — | Restreint les utilisateurs à ceux accessibles via ces opérations uniques ; prioritaire sur operationIds / appInstanceId,… |
-| `appInstanceId` | `appInstanceId` | `unknown` | `null` | — | `luNullableNumberAttribute` | ⚠️ **Déprécié** : use `uniqueOperationIds` instead [Deprecated] Remplacé par uniqueOperationIds. Instance d'application dans laquelle les operationIds sont résolus ; sans … |
+| `operationIds` | `operationIds` | `readonly number[] \| null` | `null` | — | — | ⚠️ **Déprécié** : use `uniqueOperationIds` instead [Deprecated] Remplacé par uniqueOperationIds. Opérations qui restreignent les utilisateurs, dans l’appInstanceId. |
+| `uniqueOperationIds` | `uniqueOperationIds` | `readonly number[] \| null` | `null` | — | — | Restreint les utilisateurs à ceux accessibles via ces opérations uniques. Prioritaire sur operationIds et appInstanceId. |
+| `appInstanceId` | `appInstanceId` | `unknown` | `null` | — | `luNullableNumberAttribute` | ⚠️ **Déprécié** : use `uniqueOperationIds` instead [Deprecated] Remplacé par uniqueOperationIds. Instance d’application où sont résolus les operationIds. |
 
 #### Outputs
 

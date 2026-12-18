@@ -18,7 +18,7 @@ import { TreeSelectDirective, TreeBranchComponent } from '@lucca-front/ng/tree-s
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `groupingFnInput` | `treeSelect` | `TreeGroupingFn<T>` | — | ✅ | — | Fonction de regroupement appelée pour chaque option avec la liste de toutes les options : elle retourne l’option parente… |
+| `groupingFnInput` | `treeSelect` | `TreeGroupingFn<T>` | — | ✅ | — | Fonction qui retourne l’option parente d’une option, ou `null` pour une option racine. |
 | `collapsableInput` | `collapsable` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `parentStandsForChildrenInput` | `parentStandsForChildren` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 

@@ -25,8 +25,7 @@ const meta = {
 		},
 		metadata: {
 			control: { type: 'object' },
-			description:
-				'Informations courtes affichées avant le chevron, visible panneau replié. Un tableau de chaînes est affiché sous forme de listing inline. Un template peut être passé pour les cas particuliers : il est rendu dans la zone cliquable et ne doit donc contenir aucun élément interactif. [PortalContent]',
+			description: 'Infos courtes avant le chevron, panneau replié. Un template ne doit contenir aucun élément interactif. [PortalContent]',
 			table: { category: 'inputs', type: { summary: 'string[] | PortalContent' } },
 		},
 		open: {

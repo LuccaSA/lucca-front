@@ -110,12 +110,12 @@ export default {
 			table: { category: 'inputs (luDialogConfig)', defaultValue: { summary: 'M' } },
 		},
 		panelClasses: {
+			control: { type: 'object' },
 			description: 'Permet d’ajouter des classes CSS à la racine de la fenêtre de dialogue.',
 			table: { category: 'inputs (luDialogConfig)' },
 		},
 		alert: {
-			description:
-				'Transforme la fenêtre de dialogue en alerte en obligeant l’utilisateur à faire un choix. L’utilisateur ne peut alors plus la fermer en cliquant sur le backdrop ou en appuyant sur la touche Échap.',
+			description: 'Transforme la fenêtre en alerte : l’utilisateur doit faire un choix, sans pouvoir la fermer par le backdrop ou Échap.',
 			table: { category: 'inputs (luDialogConfig)', defaultValue: { summary: 'false' } },
 		},
 		modal: {
@@ -129,13 +129,12 @@ export default {
 			control: {
 				type: 'text',
 			},
-			description: 'Nom accessible de la fenêtre de dialogue, à renseigner en l’absence de `lu-dialog-header` (remplace `aria-labelledby` par `aria-label`).',
+			description: 'Nom accessible de la fenêtre de dialogue, à renseigner en l’absence de `lu-dialog-header`.',
 			table: { category: 'inputs (luDialogConfig)' },
 		},
 		canDismiss: {
 			control: false,
-			description:
-				'Fonction appelée avant la fermeture par annulation (Échap, backdrop, bouton de fermeture) : la fenêtre n’est fermée que si elle renvoie `true` (ou un `Observable<boolean>` qui émet `true`).',
+			description: 'Fonction appelée avant une fermeture par annulation : la fenêtre ne se ferme que si elle renvoie `true`.',
 			table: { category: 'inputs (luDialogConfig)', type: { summary: '() => boolean | Observable<boolean>' } },
 		},
 		fancyIllustration: {
@@ -148,6 +147,7 @@ export default {
 			table: { category: 'inputs' },
 		},
 		fancyIllustrationUrl: {
+			control: { type: 'text' },
 			if: { arg: 'mode', eq: 'fancy' },
 			description: 'Surcharge l’illustration avec une URL personnalisée.',
 			table: { category: 'inputs' },
@@ -163,7 +163,7 @@ export default {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Indique que la fenêtre de dialogue peut être empilée sur une autre : les fenêtres sous-jacentes sont alors décalées visuellement (voir la story Multiple).',
+			description: 'Indique que la fenêtre de dialogue peut s’empiler sur une autre : les fenêtres en dessous sont décalées.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		intl: intlArgType(luDialogHeaderTranslations, 'LuDialogHeaderTranslations', 'lu-dialog-header'),
@@ -174,6 +174,8 @@ export const Basic: StoryObj = {
 	args: {
 		size: 'M',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 		panelClasses: [],
 		surfaceDefault: false,
@@ -213,6 +215,8 @@ export const Focus: StoryObj = {
 	args: {
 		size: 'S',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 		autoFocus: 'first-tabbable',
 	},
@@ -259,6 +263,8 @@ export const WithForm: StoryObj = {
 	args: {
 		size: 'S',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 		autoFocus: 'first-tabbable',
 	},
@@ -297,6 +303,8 @@ export const WithAction: StoryObj = {
 	args: {
 		size: 'S',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 	},
 };
@@ -331,6 +339,7 @@ export const Fancy: StoryObj = {
 			table: { category: 'inputs' },
 		},
 		fancyIllustrationUrl: {
+			control: { type: 'text' },
 			if: { arg: 'mode', eq: 'fancy' },
 			description: 'Surcharge l’illustration avec une URL personnalisée.',
 			table: { category: 'inputs' },
@@ -365,6 +374,8 @@ export const Fancy: StoryObj = {
 		mode: 'fancy',
 		fancyIllustration: 'install',
 		fancyIllustrationUrl: '',
+		modal: true,
+		stacked: false,
 	},
 };
 
@@ -414,6 +425,8 @@ export const WithTabs: StoryObj = {
 	args: {
 		size: 'S',
 		alert: false,
+		modal: true,
+		stacked: false,
 		mode: 'default',
 	},
 };

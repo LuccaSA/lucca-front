@@ -148,9 +148,6 @@ export default [
 			* \`*XL\` => \`*600\`
 			* \`*XXL\` => \`*800\`
 		`,
-		urls: {
-			schematics: 'https://github.com/LuccaSA/lucca-front/tree/master/packages/ng/schematics/tokens-spacing',
-		},
 	},
 	{
 		// SEE https://regex101.com/r/lu9vUK.

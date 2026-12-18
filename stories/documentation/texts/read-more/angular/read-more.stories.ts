@@ -35,11 +35,11 @@ const meta = {
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		plainText: {
-			description: 'Affiche les retours à la ligne (`\\n`) du contenu au lieu de les fusionner en espaces. Destiné à du texte brut, comme la valeur d’un textarea.',
+			description: 'Affiche les retours à la ligne (`\\n`) du contenu, pour du texte brut comme la valeur d’un textarea.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		innerContent: {
-			description: 'Passe le contenu de l’exemple via l’input `innerContent` (`string | null`, injecté en innerHTML) au lieu de le projeter dans le composant.',
+			description: 'Passe le contenu par l’input `innerContent` (injecté en innerHTML) au lieu de le projeter.',
 			table: { category: 'story' },
 		},
 		content: {
