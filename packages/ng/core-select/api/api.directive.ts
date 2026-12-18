@@ -66,14 +66,14 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 	/**
 	 * Return the options for the given params and page
 	 */
-	protected abstract getOptions(params: TParams, page: number): Observable<TOption[]>;
+	protected abstract getOptions(params: TParams, page: number): Observable<readonly TOption[]>;
 
 	/**
 	 * Return every option of a group, ignoring pagination, so the group "select all" acts on the whole
 	 * group and not only on the pages already loaded. Override it in directives that set a grouping;
 	 * left undefined, the panel keeps its default behaviour and toggles the rendered options only.
 	 */
-	protected getGroupOptions?: (group: unknown) => Observable<TOption[]>;
+	protected getGroupOptions?: (group: unknown) => Observable<readonly TOption[]>;
 
 	#lastClue?: string;
 	#lastPage?: number;
@@ -117,7 +117,7 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 									this.#lastPage = page;
 								}
 							}),
-							map(({ items }) => items as readonly TOption[]),
+							map(({ items }) => items),
 						),
 					),
 				);
@@ -176,9 +176,9 @@ export abstract class ALuCoreSelectApiDirective<TOption, TParams = Record<string
 		this.#lastPage = undefined;
 	}
 
-	protected getOptionsPage(params: TParams, page: number): Observable<{ items: TOption[]; isLastPage: boolean }> {
+	protected getOptionsPage(params: TParams, page: number): Observable<{ items: readonly TOption[]; isLastPage: boolean }> {
 		return this.getOptions(params, page).pipe(
-			catchError(() => of([] as TOption[])),
+			catchError(() => of([] as readonly TOption[])),
 			map((items) => ({ items, isLastPage: items.length < this.pageSize })),
 		);
 	}

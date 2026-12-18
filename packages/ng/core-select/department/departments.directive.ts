@@ -39,7 +39,7 @@ export class LuCoreSelectDepartmentsDirective<T extends ILuDepartment = ILuDepar
 		super.ngOnInit();
 	}
 
-	protected override getOptionsPage(params: Record<string, string | number | boolean> | null, page: number): Observable<{ items: TreeNode<T>[]; isLastPage: boolean }> {
+	protected override getOptionsPage(params: Record<string, string | number | boolean> | null, page: number): Observable<{ items: readonly TreeNode<T>[]; isLastPage: boolean }> {
 		if (page > 0) {
 			return of({ items: [], isLastPage: true });
 		}
@@ -47,7 +47,7 @@ export class LuCoreSelectDepartmentsDirective<T extends ILuDepartment = ILuDepar
 		return super.getOptionsPage(params, page).pipe(map((result) => ({ ...result, isLastPage: true })));
 	}
 
-	protected override getOptions(params: Record<string, string | number | boolean> | null): Observable<TreeNode<T>[]> {
+	protected override getOptions(params: Record<string, string | number | boolean> | null): Observable<readonly TreeNode<T>[]> {
 		// The department tree endpoint is not searchable, so we fetch the whole tree and filter it
 		// client-side by the current clue. `currentClue$` is set by `buildParamsFromClue` right before
 		// this call, so it reflects the clue driving this query (empty clue keeps the full tree).

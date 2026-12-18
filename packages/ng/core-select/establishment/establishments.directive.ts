@@ -86,7 +86,7 @@ export class LuCoreSelectEstablishmentsDirective<T extends LuCoreSelectEstablish
 	 * legal unit instead, page by page, so "select all" covers the options that are not rendered yet.
 	 * Groups are only displayed when the clue is empty, hence the clue-less params.
 	 */
-	protected override getGroupOptions = (legalUnitId: unknown): Observable<T[]> => this.#getLegalUnitOptions(legalUnitId as number, 0);
+	protected override getGroupOptions = (legalUnitId: unknown): Observable<readonly T[]> => this.#getLegalUnitOptions(legalUnitId as number, 0);
 
 	#getLegalUnitOptions(legalUnitId: number, page: number): Observable<T[]> {
 		const params = { ...this.#restrictionParams(), legalUnitId, sort: 'name' };
@@ -99,7 +99,7 @@ export class LuCoreSelectEstablishmentsDirective<T extends LuCoreSelectEstablish
 		);
 	}
 
-	protected override getOptions(params: Record<string, string | number | boolean> | null, page: number): Observable<T[]> {
+	protected override getOptions(params: Record<string, string | number | boolean> | null, page: number): Observable<readonly T[]> {
 		const options$ = this.httpClient
 			.get<T[] | { items: T[] }>(this.url(), {
 				params: {

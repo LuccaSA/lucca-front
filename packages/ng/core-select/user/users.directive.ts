@@ -164,7 +164,7 @@ export class LuCoreSelectUsersDirective<T extends LuCoreSelectUser = LuCoreSelec
 		return this.me$.pipe(take(1));
 	}
 
-	protected getOptions(params: Record<string, string | number | boolean>, page: number): Observable<T[]> {
+	protected getOptions(params: Record<string, string | number | boolean>, page: number): Observable<readonly T[]> {
 		return this.httpClient
 			.get<ILuApiCollectionResponse<{ item: T }>>(this.urlOrDefault(), {
 				params: {
@@ -179,7 +179,7 @@ export class LuCoreSelectUsersDirective<T extends LuCoreSelectUser = LuCoreSelec
 		params: Record<string, string | number | boolean>,
 		page: number,
 	): Observable<{
-		items: LuCoreSelectWithAdditionnalInformation<T>[];
+		items: readonly LuCoreSelectWithAdditionnalInformation<T>[];
 		isLastPage: boolean;
 	}> {
 		const hasClue = !!params['clue'];

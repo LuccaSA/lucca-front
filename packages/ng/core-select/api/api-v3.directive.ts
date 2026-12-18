@@ -55,7 +55,7 @@ export class LuCoreSelectApiV3Directive<T extends ILuApiItem> extends ALuCoreSel
 		map((res) => res.data?.count ?? 0),
 	);
 
-	protected override getOptions(params: Record<string, string | number | boolean>, page: number): Observable<T[]> {
+	protected override getOptions(params: Record<string, string | number | boolean>, page: number): Observable<readonly T[]> {
 		return this.url$.pipe(
 			take(1),
 			switchMap((url) =>

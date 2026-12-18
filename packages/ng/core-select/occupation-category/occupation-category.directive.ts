@@ -40,7 +40,7 @@ export class LuCoreSelectOccupationCategoriesDirective<T extends LuCoreSelectOcc
 		});
 	}
 
-	protected override getOptions(params: Record<string, string | number | boolean> | null, page: number): Observable<T[]> {
+	protected override getOptions(params: Record<string, string | number | boolean> | null, page: number): Observable<readonly T[]> {
 		return this.httpClient
 			.get<T[] | { items: T[] }>(this.url(), {
 				params: {

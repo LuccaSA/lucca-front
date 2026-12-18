@@ -24,7 +24,7 @@ class TestDirective extends ALuCoreSelectApiDirective<TestEntity> {
 
 	protected override optionKey = (option: TestEntity) => option.id;
 
-	public override getOptions(): Observable<TestEntity[]> {
+	public override getOptions(): Observable<readonly TestEntity[]> {
 		return of([{ id: 1, name: 'test' }]);
 	}
 
@@ -36,7 +36,7 @@ class TestDirective extends ALuCoreSelectApiDirective<TestEntity> {
 		params: Record<string, string | number | boolean>,
 		page: number,
 	): Observable<{
-		items: TestEntity[];
+		items: readonly TestEntity[];
 		isLastPage: boolean;
 	}> {
 		return super.getOptionsPage(params, page);
@@ -221,6 +221,28 @@ describe('ALuCoreSelectApiDirective', () => {
 			{ id: 4, name: 'test 4' },
 			{ id: 5, name: 'test 5' },
 		]);
+	}));
+
+	it('should accumulate pages that getOptions returns frozen', fakeAsync(() => {
+		tick(); // Component initialization uses a setTimeout :see_no_evil:
+		testApi.setPageSize(2);
+		const firstPage = Object.freeze([
+			{ id: 1, name: 'test 1' },
+			{ id: 2, name: 'test 2' },
+		]);
+		const lastPage = Object.freeze([{ id: 3, name: 'test 3' }]);
+
+		getOptionsSpy.mockReturnValue(of(firstPage));
+		select.clueChanged('test');
+		fixture.detectChanges();
+		tick(10); // Wait for panel to be opened
+		tick(MAGIC_DEBOUNCE_DURATION);
+
+		getOptionsSpy.mockReturnValue(of(lastPage));
+		select.nextPage$.next();
+		tick();
+
+		expect(select.dataSourceOptions()).toEqual([...firstPage, ...lastPage]);
 	}));
 
 	it('should allow multiple emission on same page', fakeAsync(() => {

@@ -55,7 +55,7 @@ export class LuCoreSelectJobQualificationsDirective<T extends LuCoreSelectJobQua
 	 * instead, page by page, so "select all" covers the options that are not rendered yet. Groups are
 	 * only displayed when the clue is empty, hence the clue-less params.
 	 */
-	protected override getGroupOptions = (jobId: unknown): Observable<T[]> => this.#getJobOptions(jobId as number, 0);
+	protected override getGroupOptions = (jobId: unknown): Observable<readonly T[]> => this.#getJobOptions(jobId as number, 0);
 
 	#getJobOptions(jobId: number, page: number): Observable<T[]> {
 		const params = { ...this.filters(), 'job.id': jobId, sort: 'level.position' };
@@ -68,7 +68,7 @@ export class LuCoreSelectJobQualificationsDirective<T extends LuCoreSelectJobQua
 		);
 	}
 
-	protected override getOptions(params: Record<string, string | number | boolean> | null, page: number): Observable<T[]> {
+	protected override getOptions(params: Record<string, string | number | boolean> | null, page: number): Observable<readonly T[]> {
 		return this.httpClient
 			.get<T[] | { items: T[] }>(this.url(), {
 				params: {

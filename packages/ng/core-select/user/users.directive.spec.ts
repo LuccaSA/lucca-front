@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ChangeDetectionStrategy, Component, Directive, forwardRef, viewChild } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { skip } from 'rxjs';
+import { type Observable, of, skip } from 'rxjs';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { MAGIC_DEBOUNCE_DURATION } from '../api/api.directive';
@@ -196,6 +196,24 @@ describe('LuCoreSelectUsersDirective', () => {
 
 		// Assert (Page 2)
 		expect(simpleSelect.dataSourceOptions()).toEqual([meUser, ...page1, ...page2.filter((u) => u.id !== CURRENT_USER_ID)]);
+		httpTestingController.verify();
+	}));
+
+	it('should prepend "me" to a page that getOptions returns frozen', fakeAsync(() => {
+		usersDirective.setPageSize(3);
+		const meUser = createUser(CURRENT_USER_ID);
+		const frozenPage = Object.freeze([createUser(1), meUser, createUser(3)]);
+		vi.spyOn(usersDirective as unknown as { getOptions: () => Observable<readonly LuCoreSelectUser[]> }, 'getOptions').mockReturnValue(of(frozenPage));
+
+		simpleSelect.openPanel();
+		fixture.detectChanges();
+		tick();
+
+		httpTestingController.expectOne(`/api/v3/users/search?fields=${fields}&id=${CURRENT_USER_ID}`).flush(usersResponse([meUser]));
+		fixture.detectChanges();
+		tick();
+
+		expect(simpleSelect.dataSourceOptions()).toEqual([meUser, createUser(1), createUser(3)]);
 		httpTestingController.verify();
 	}));
 

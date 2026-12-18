@@ -54,7 +54,7 @@ export class LuCoreSelectLegalUnitsDirective<T extends LuCoreSelectLegalUnit = L
 		});
 	}
 
-	protected override getOptions(params: Record<string, string | number | boolean> | null, page: number): Observable<T[]> {
+	protected override getOptions(params: Record<string, string | number | boolean> | null, page: number): Observable<readonly T[]> {
 		return this.httpClient
 			.get<{ items: T[] }>(this.url(), {
 				params: {
