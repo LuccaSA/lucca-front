@@ -15,7 +15,11 @@ Suivre les étapes avec `TodoWrite` (une tâche par étape applicable), et s'arr
 
 ## Étape 0 — Cadrer la version
 
-Sans argument, demander la version et s'arrêter. Sinon, lire le contexte de la release :
+Sans argument, demander la version et s'arrêter.
+
+Mineure ou majeure déjà sortie (`git fetch --quiet origin --tags`, puis `git tag -l vX.Y.0` non vide) : ne pas lancer le contexte complet, qui échouerait (version taguée, milestone sans doute fermé). Lancer `node scripts/release/context.mjs X.Y --sync-only`, l'annoncer en une ligne, puis passer directement à l'étape 3 bis et au rapport final.
+
+Sinon, lire le contexte de la release :
 
 ```bash
 node scripts/release/context.mjs $ARGUMENTS
