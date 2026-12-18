@@ -38,9 +38,10 @@ const meta = {
 			table: { category: 'inputs (form-field)' },
 		},
 		size: {
-			options: setStoryOptions(FORM_FIELD_SIZE),
+			// The field has no XS size
+			options: setStoryOptions(FORM_FIELD_SIZE.filter((size) => size !== 'XS')),
 			control: { type: 'select' },
-			description: 'Modifie la taille du champ.',
+			description: 'Modifie la taille du champ : M ou S.',
 			table: { category: 'inputs (form-field)' },
 		},
 		width: {
