@@ -108,7 +108,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:40dd1397ec5d681363a031de65a273aeec171a3c685f03133cd474ef41884dac
+  content_hash: sha256:c6230dee38b56f8afbba74ceb3db18f5df205e683166a195313d10589e362f8b
 - kind: project-relative
   target: claude
   value: .claude/skills/deprecate
@@ -144,7 +144,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a39453eea058fcc948689fb2f91d07ddfefa11df1d2bc73385dea2e72ff7b729
+  content_hash: sha256:87a6fa0dc6d6b3d25ac391e77dd699c3722a8ad9832304b9c617a180f1fc7b6d
 - kind: project-relative
   target: claude
   value: .claude/skills/generate-e2e-test
@@ -756,7 +756,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:40dd1397ec5d681363a031de65a273aeec171a3c685f03133cd474ef41884dac
+  content_hash: sha256:c6230dee38b56f8afbba74ceb3db18f5df205e683166a195313d10589e362f8b
 - kind: project-relative
   target: copilot
   value: .agents/skills/deprecate
@@ -792,7 +792,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a39453eea058fcc948689fb2f91d07ddfefa11df1d2bc73385dea2e72ff7b729
+  content_hash: sha256:87a6fa0dc6d6b3d25ac391e77dd699c3722a8ad9832304b9c617a180f1fc7b6d
 - kind: project-relative
   target: copilot
   value: .agents/skills/generate-e2e-test
@@ -1469,9 +1469,9 @@ local_deployed_file_hashes:
   .agents/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
   .agents/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
   .agents/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
-  .agents/skills/create-feature-issue/SKILL.md: sha256:40dd1397ec5d681363a031de65a273aeec171a3c685f03133cd474ef41884dac
+  .agents/skills/create-feature-issue/SKILL.md: sha256:c6230dee38b56f8afbba74ceb3db18f5df205e683166a195313d10589e362f8b
   .agents/skills/deprecate/SKILL.md: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
-  .agents/skills/draft-component-api/SKILL.md: sha256:a39453eea058fcc948689fb2f91d07ddfefa11df1d2bc73385dea2e72ff7b729
+  .agents/skills/draft-component-api/SKILL.md: sha256:87a6fa0dc6d6b3d25ac391e77dd699c3722a8ad9832304b9c617a180f1fc7b6d
   .agents/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
   .agents/skills/generate-migration-skill/SKILL.md: sha256:fad430f92d8e718cb7b42239fd0759983176bef912df5113344b1d973defbada
   .agents/skills/generate-migration-skill/references/template.md: sha256:f730e7d6f2ec6b19095982d1efe9fe598c3c0ed38d0605184e9f65a50fcc7ce5
@@ -1523,9 +1523,9 @@ local_deployed_file_hashes:
   .claude/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
   .claude/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
   .claude/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
-  .claude/skills/create-feature-issue/SKILL.md: sha256:40dd1397ec5d681363a031de65a273aeec171a3c685f03133cd474ef41884dac
+  .claude/skills/create-feature-issue/SKILL.md: sha256:c6230dee38b56f8afbba74ceb3db18f5df205e683166a195313d10589e362f8b
   .claude/skills/deprecate/SKILL.md: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
-  .claude/skills/draft-component-api/SKILL.md: sha256:a39453eea058fcc948689fb2f91d07ddfefa11df1d2bc73385dea2e72ff7b729
+  .claude/skills/draft-component-api/SKILL.md: sha256:87a6fa0dc6d6b3d25ac391e77dd699c3722a8ad9832304b9c617a180f1fc7b6d
   .claude/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
   .claude/skills/generate-migration-skill/SKILL.md: sha256:fad430f92d8e718cb7b42239fd0759983176bef912df5113344b1d973defbada
   .claude/skills/generate-migration-skill/references/template.md: sha256:f730e7d6f2ec6b19095982d1efe9fe598c3c0ed38d0605184e9f65a50fcc7ce5

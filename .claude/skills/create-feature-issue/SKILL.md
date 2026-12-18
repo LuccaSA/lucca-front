@@ -63,7 +63,7 @@ Si un lien Figma est fourni, en tirer les points visuels via le MCP Figma (`get_
 
 L’issue embarque une image, choisie dans cet ordre :
 
-1. **Image principale de la guideline** : la première image du `.md` exporté (en général la vue d’ensemble, juste sous l’introduction), si l’export `.zip` la contient. Un `.md` seul n’a pas ses images.
+1. **Image principale de la guideline** : la première image du `.md` exporté (en général la vue d’ensemble, juste sous l’introduction), si l’export `.zip` la contient. Un `.md` seul n’a pas ses images. La copier dans le scratchpad (`<scratchpad>/issue-visual.<ext>`) : les dossiers de l’export Notion ont des espaces dans leur nom, qu’un chemin de corps markdown ne supporte pas, et le chemin doit être le même dans le corps et dans `--attach`.
 2. **Sinon, capture Figma d’une variante représentative** : `get_screenshot` sur la variante par défaut et remplie du component set (ex. `size=M, state=default, content=filled`), repérée avec `get_metadata`. Jamais le component set entier, illisible dès qu’il a beaucoup de variantes. Télécharger le PNG dans le scratchpad (`curl -f -L -o <scratchpad>/issue-visual.png "<image_url>"`) : l’URL renvoyée est temporaire, elle ne va jamais dans l’issue.
 3. **Sinon**, garder le placeholder `📸 Visuals to add`.
 
@@ -129,7 +129,7 @@ Pour chaque candidat plausible, lire le titre et le début du corps (`gh issue v
 - **Issue liée** : continuer, et la mentionner dans le corps (`Related to #xxx`).
 - **Doublon** : présenter l’issue ou la PR (lien + une phrase sur ce qu’elle couvre), puis demander via `AskUserQuestion` :
   - **Créer quand même** (avec `Related to #xxx` dans le corps) ;
-  - **Compléter l’existante** : mettre à jour **sa description**, jamais par un commentaire. Réécrire le corps au format de l’étape 4 en gardant ce qu’il contient déjà (Intention d’origine, liens existants, par ex. une page de discovery à côté de la guideline), montrer le nouveau corps, et ne l’appliquer (`gh issue edit <n> --body-file`) qu’après validation, en sauvegardant l’ancien corps dans le scratchpad. Proposer ensuite milestone, colonne et priorité comme à l’étape 6 (`gh issue edit <n> --milestone`, puis l’ajout au Project de l’étape 7) ;
+  - **Compléter l’existante** : mettre à jour **sa description**, jamais par un commentaire. Réécrire le corps au format de l’étape 4 en gardant ce qu’il contient déjà (Intention d’origine, liens existants, par ex. une page de discovery à côté de la guideline), montrer le nouveau corps, et ne l’appliquer qu’après validation, en sauvegardant l’ancien corps dans le scratchpad : `gh issue edit <n> --body-file <fichier>`, plus `--attach "<chemin absolu du visuel>"` si un nouveau visuel est ajouté (même prérequis de version et même vérification qu’à l’étape 7 : plus aucun chemin local dans le corps). Proposer ensuite milestone, colonne et priorité comme à l’étape 6, en partant de ce que l’issue a déjà (`gh issue view <n> --json milestone,projectItems`) : une milestone ou une colonne existante est proposée en premier et n’est jamais remplacée sans le dire (`gh issue edit <n> --milestone`, puis l’ajout au Project de l’étape 7) ;
   - **Annuler**.
 
 ## 4. Rédiger
@@ -174,7 +174,7 @@ Règles :
 - `Key points` donne une **vision rapide du périmètre** : une ligne = une fonctionnalité nommée (variante, option, sous-composant, comportement), avec au plus une précision courte. Les règles de détail (couleurs, tokens, espacements, ombres, règles de rédaction) restent dans la guideline, que l’issue référence. Quand la section `API proposal` est présente, `Key points` ne répète pas ce que son tableau porte déjà (une option qui est un input, un état géré par un input) : il garde les comportements que l’API n’exprime pas (interactions clavier, règles d’ajout ou de suppression, intégration à un autre composant) ;
 - omettre une ligne de lien absente (pas de `Figma: -`) ; le visuel (voir étape 2, « Visuel ») est référencé par son **chemin absolu**, le même que dans `--attach` : `gh` le remplace par l’URL de l’image envoyée. Sans visuel, mettre à sa place le placeholder `> [!NOTE]` / `> 📸 Visuals to add`, **visible** dans l’issue affichée (jamais un commentaire HTML, invisible hors édition) ;
 - la section `API proposal` n’apparaît que si `draft-component-api` a tourné (lien Figma fourni). Elle reprend, traduits en anglais, le contrat consolidé après la revue des questions (colonne `Note` comprise si elle apporte quelque chose) et les seules questions restées « à trancher avec le design » ; pas de signature TS, pas de renommages Figma. C’est une section à part entière, **jamais repliée** (pas de `<details>`) : elle est importante pour la relecture. Elle reste marquée comme brouillon par la note `Draft, to be discussed.` ;
-- signaler un risque de breaking change par le label `:boom: Breaking change` et dans la section `API proposal` ; les contraintes (a11y, cas limites) restent dans la guideline.
+- signaler un breaking change par le label `:boom: Breaking change` et par une ligne dans `Key points` (dans la section `API proposal` si elle existe), et un impact accessibilité par une ligne dans `Key points` ; les autres contraintes (cas limites) restent dans la guideline.
 
 ## 5. Proposer les métadonnées
 
@@ -202,8 +202,10 @@ Taxonomie à jour : `gh label list --repo LuccaSA/lucca-front --limit 100`.
   ```
 - **Project** : chaque cycle a son Project GitHub, nommé `Release <X.Y>` (`Release 22.3`, puis `Release 22.4`…), dont le numéro change à chaque cycle. Ne jamais coder le numéro en dur : le retrouver par son titre, qui doit être exactement `Release <milestone choisie>` (ignorer le gabarit `Release XX.X [Template]`). Pas de Project à ce nom (milestone de patch, aucune milestone) → pas de question de colonne, et le dire dans le message final.
 
+  Lire un Project demande déjà le scope `read:project` du token `gh` (`project` l’inclut) : le vérifier ici avec `gh auth status`. Sans lui, ne pas poser les questions de colonne et de priorité, et donner dans le message final la commande pour l’activer (`gh auth refresh -h github.com -s project`).
+
   ```bash
-  gh project list --owner LuccaSA --format json -q '.projects[] | select(.title == "Release <milestone>") | "\(.number) \(.id)"'
+  gh project list --owner LuccaSA --limit 500 --format json -q '.projects[] | select(.title == "Release <milestone>") | "\(.number) \(.id)"'
   gh project field-list <number> --owner LuccaSA --format json -q '.fields[] | select(.name == "Status" or .name == "Priority") | {name, id, options}'
   ```
 
