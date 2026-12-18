@@ -66,6 +66,11 @@ export interface AttributeHost {
 	sidecar?: boolean;
 	/** Checks `required` on the value a sidecar directive makes the component publish, when it is not a plain one */
 	requiredValidator?: ValidatorFn;
+	/**
+	 * Attributes of the hosts providing what the directive injects (`totalCount` or `users` for `withSelectAll`): the
+	 * directive is not applied, with a warning, while the element has none of them
+	 */
+	requiresOneOf?: { attributes: readonly string[]; warning: string };
 }
 
 /**
@@ -98,6 +103,8 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 	const appRef = injector.get(ApplicationRef);
 	const activated = new Map<HTMLElement, ActivatedElement>();
 	const rejected = new WeakSet<HTMLElement>();
+	// Elements warned about a missing attribute, by host
+	const warned = new WeakMap<HTMLElement, Set<AttributeHost>>();
 	// Elements this function created a component on, which Angular marks as its own
 	const hostedElements = new WeakSet<HTMLElement>();
 	const selector = hosts.map(({ attribute }) => `[${attribute}]`).join(',');
@@ -105,8 +112,19 @@ export function activateAttributeHosts(injector: EnvironmentInjector, hosts: rea
 	const hostAttributes = new Set(hosts.map(({ attribute }) => attribute.toLowerCase()));
 
 	const isCustomElement = (element: HTMLElement) => element.localName.includes('-');
+	const hasRequiredAttribute = (element: HTMLElement, host: AttributeHost) => {
+		if (!host.requiresOneOf || host.requiresOneOf.attributes.some((attribute) => element.hasAttribute(attribute))) {
+			return true;
+		}
+		const warnedHosts = warned.get(element) ?? new Set<AttributeHost>();
+		if (!warnedHosts.has(host)) {
+			warned.set(element, warnedHosts.add(host));
+			console.warn(host.requiresOneOf.warning, element);
+		}
+		return false;
+	};
 	const appliedHosts = (element: HTMLElement) =>
-		hosts.filter((host) => !!host.sidecar === isCustomElement(element) && element.hasAttribute(host.attribute) && hasRequiredInput(element, host, injector));
+		hosts.filter((host) => !!host.sidecar === isCustomElement(element) && element.hasAttribute(host.attribute) && hasRequiredInput(element, host, injector) && hasRequiredAttribute(element, host));
 	const keyOf = (applied: readonly AttributeHost[]) => applied.map(({ attribute }) => attribute).join(' ');
 
 	const activate = (element: HTMLElement, force = false) => {
