@@ -32,7 +32,7 @@ Classe CSS : `.breadcrumbs`
 ```
 
 ```html
-<nav class="breadcrumbs" aria-describedby="breadcrumbs-title">
+<nav class="breadcrumbs" aria-labelledby="breadcrumbs-title">
 	<p id="breadcrumbs-title" class="pr-u-mask">Breadcrumbs</p>
 	<ol class="breadcrumbs-list">
 		<li class="breadcrumbs-list-item"><a href="#" class="breadcrumbs-list-item-action">You</a></li>
