@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { form, FormField, minLength, required } from '@angular/forms/signals';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -585,5 +586,82 @@ describe(ChipsInputComponent.name, () => {
 		inputElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: clearButton }));
 		// Assert
 		expect(control.touched).toBe(false);
+	});
+});
+
+@Component({
+	selector: 'lu-chips-input-signal-host',
+	imports: [FormField, ChipsInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `<lu-chips-input hasClearer [formField]="valuesForm" />`,
+})
+class ChipsInputSignalHostComponent {
+	readonly values = signal<string[]>(['a']);
+	// The native required validator accepts an empty array: minLength rejects it
+	readonly valuesForm = form(this.values, (path) => {
+		required(path);
+		minLength(path, 1);
+	});
+}
+
+describe(`${ChipsInputComponent.name} with signal forms`, () => {
+	let fixture: ComponentFixture<ChipsInputSignalHostComponent>;
+	let host: ChipsInputSignalHostComponent;
+	let element: HTMLElement;
+
+	const press = (key: string) => {
+		element.querySelector('input')!.dispatchEvent(new KeyboardEvent('keydown', { key, cancelable: true }));
+		fixture.detectChanges();
+	};
+
+	const type = (text: string) => {
+		const input = element.querySelector('input')!;
+		input.value = text;
+		input.dispatchEvent(new Event('input'));
+		fixture.detectChanges();
+	};
+
+	const chipValues = () => Array.from(element.querySelectorAll('.chipsField-chip .chip-content')).map((chip) => chip.textContent?.trim());
+
+	beforeEach(async () => {
+		TestBed.configureTestingModule({ imports: [ChipsInputSignalHostComponent] });
+		fixture = TestBed.createComponent(ChipsInputSignalHostComponent);
+		host = fixture.componentInstance;
+		element = fixture.nativeElement as HTMLElement;
+		fixture.detectChanges();
+		await fixture.whenStable();
+	});
+
+	it('should display the value of the form, and follow its changes', async () => {
+		// Assert
+		expect(chipValues()).toEqual(['a']);
+		// Act
+		host.values.set(['b', 'c']);
+		fixture.detectChanges();
+		await fixture.whenStable();
+		// Assert
+		expect(chipValues()).toEqual(['b', 'c']);
+	});
+
+	it('should write the added and removed chips into the form, and update its validation', () => {
+		// Act
+		type('b');
+		press('Enter');
+		// Assert
+		expect(host.values()).toEqual(['a', 'b']);
+		// Act
+		element.querySelector<HTMLElement>('.chipsField-clear')!.click();
+		fixture.detectChanges();
+		// Assert
+		expect(host.values()).toEqual([]);
+		expect(host.valuesForm().invalid()).toBe(true);
+	});
+
+	it('should mark the field as touched when the focus leaves it', () => {
+		// Act
+		element.querySelector('input')!.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
+		fixture.detectChanges();
+		// Assert
+		expect(host.valuesForm().touched()).toBe(true);
 	});
 });
