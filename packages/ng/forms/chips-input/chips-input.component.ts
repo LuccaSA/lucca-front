@@ -42,6 +42,9 @@ function hasModifier(event: KeyboardEvent): boolean {
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChipsInputComponent implements ControlValueAccessor {
+	/**
+	 * Overrides the default labels of the field: the clear button, the delete buttons and the announcements
+	 */
 	readonly intl = input(...intlInputOptions(LU_TEXTFIELD_TRANSLATIONS, LU_CHIPS_INPUT_TRANSLATIONS));
 
 	readonly inputElementRef = viewChild.required<ElementRef<HTMLInputElement>>('inputElement');
