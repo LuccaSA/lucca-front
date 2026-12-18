@@ -1,0 +1,13 @@
+<lu-form-field label="Shared template">
+	<lu-switch-input [(ngModel)]="a" />
+</lu-form-field>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="b" value="42" (change)="pick($event)" />
+	<span class="checkbox-label">Value read by the handler</span>
+</label>
+<lu-form-field label="Value never read">
+	<lu-checkbox-input [(ngModel)]="c" (change)="refresh()" />
+</lu-form-field>
+<lu-form-field label="Name that the handler may read">
+	<lu-checkbox-input formControlName="d" (change)="pick($event)" />
+</lu-form-field>

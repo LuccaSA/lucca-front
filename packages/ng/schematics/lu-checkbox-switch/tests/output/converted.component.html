@@ -1,0 +1,24 @@
+<form [formGroup]="form">
+	<lu-form-field label="I accept the terms">
+		<lu-checkbox-input formControlName="terms" (change)="onChange($event)" />
+	</lu-form-field>
+	<lu-form-field label="{{ i18n.ACTIVE() }} ({{ count }})" class="pr-u-marginTop200" size="S">
+		<lu-switch-input [formControl]="active" />
+	</lu-form-field>
+</form>
+<lu-form-field label="{{ 'all' | translate }}" class="palette-neutral" *ngIf="visible">
+	<!-- Keeps its comment -->
+	<lu-checkbox-input name="all" [mixed]="partial" [ngModel]="all" (ngModelChange)="toggle($event)" [disabled]="locked" />
+</lu-form-field>
+@for (item of items; track item.id) {
+	<lu-form-field [label]="item.name" hiddenLabel class="grid-column" style="--grid-colspan: 1; --grid-align: center" data-qa="item">
+		<lu-switch-input [(ngModel)]="item.active" [ngModelOptions]="{ standalone: true }" />
+	</lu-form-field>
+}
+<lu-form-field label="{{ name }}" hiddenLabel>
+	<lu-checkbox-input [(ngModel)]="masked" />
+</lu-form-field>
+<lu-form-field [label]="switchLabel1">
+	<ng-template #switchLabel1>{{ labels["quoted"] }}</ng-template>
+	<lu-switch-input [(ngModel)]="quoted" />
+</lu-form-field>
