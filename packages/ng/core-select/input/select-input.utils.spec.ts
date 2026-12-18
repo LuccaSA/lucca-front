@@ -1,7 +1,7 @@
 import { fakeAsync, tick } from '@angular/core/testing';
 import type { Mock } from 'vitest';
 import { BehaviorSubject, delay, EMPTY, Observable, of, ReplaySubject, Subject, throwError } from 'rxjs';
-import { SelectDataSource } from '../select.model';
+import { SelectDataSource, SelectDataSourcePage } from '../select.model';
 import { buildOptionsFromDataSource, BuildOptionsFromDataSourceDeps } from './select-input.utils';
 
 interface TestOption {
@@ -569,6 +569,237 @@ describe('buildOptionsFromDataSource', () => {
 		}));
 	});
 
+	describe('cursor pagination', () => {
+		const carrot: TestOption = { id: 1, name: 'Carrot' };
+		const leek: TestOption = { id: 2, name: 'Leek' };
+		const turnip: TestOption = { id: 3, name: 'Turnip' };
+
+		type CursorDs = SelectDataSource<TestOption> & { getOptions: Mock };
+
+		/** Answers the given pages in order, whatever is asked: an `Error` makes the request fail */
+		function createCursorDs(answers: (SelectDataSourcePage<TestOption> | Error)[]): CursorDs {
+			const remaining = [...answers];
+			return {
+				getOptions: vi.fn(() => {
+					const answer = remaining.shift();
+					return !answer || answer instanceof Error ? throwError(() => answer ?? new Error('Unexpected request')) : of(answer).pipe(delay(10));
+				}),
+			};
+		}
+
+		function open(ds: CursorDs) {
+			const { deps, isPanelOpen$, clue$, nextPage$, setLoading } = createDeps();
+			const emitted: (readonly TestOption[])[] = [];
+			const sub = buildOptionsFromDataSource(ds, deps).subscribe((options) => emitted.push(options));
+			isPanelOpen$.next(true);
+			clue$.next('');
+			tick(10);
+			return {
+				clue$,
+				setLoading,
+				options: () => emitted[emitted.length - 1],
+				scroll: () => {
+					nextPage$.next();
+					tick(10);
+				},
+				close: () => sub.unsubscribe(),
+			};
+		}
+
+		it('should pass the cursor of a page back to get the next one', fakeAsync(() => {
+			const ds = createCursorDs([{ items: [carrot], nextCursor: 'a' }, { items: [leek], nextCursor: 'b' }, { items: [turnip] }]);
+
+			const select = open(ds);
+			select.scroll();
+			select.scroll();
+
+			// toStrictEqual: the first request must not carry a `cursor` key at all
+			expect(ds.getOptions.mock.calls).toStrictEqual([[{ clue: '', page: 0 }], [{ clue: '', page: 1, cursor: 'a' }], [{ clue: '', page: 2, cursor: 'b' }]]);
+			expect(select.options()).toEqual([carrot, leek, turnip]);
+
+			select.close();
+		}));
+
+		it.each([null, undefined, ''])(
+			'should stop as soon as the next cursor is %j',
+			fakeAsync((nextCursor: string | null | undefined) => {
+				const ds = createCursorDs([{ items: [carrot], nextCursor }]);
+
+				const select = open(ds);
+				select.scroll();
+
+				expect(ds.getOptions).toHaveBeenCalledTimes(1);
+				expect(select.options()).toEqual([carrot]);
+				expect(select.setLoading).toHaveBeenLastCalledWith(false);
+
+				select.close();
+			}),
+		);
+
+		it('should load the page after an empty one without waiting for a scroll', fakeAsync(() => {
+			const ds = createCursorDs([
+				{ items: [], nextCursor: 'a' },
+				{ items: [], nextCursor: 'b' },
+				{ items: [carrot], nextCursor: 'c' },
+			]);
+
+			const select = open(ds);
+			// Still loading between two empty pages, so the panel doesn't show its empty message
+			expect(select.setLoading).toHaveBeenLastCalledWith(true);
+			tick(20);
+
+			expect(ds.getOptions).toHaveBeenCalledTimes(3);
+			expect(ds.getOptions).toHaveBeenLastCalledWith({ clue: '', page: 2, cursor: 'b' });
+			expect(select.options()).toEqual([carrot]);
+			expect(select.setLoading).toHaveBeenLastCalledWith(false);
+
+			select.close();
+		}));
+
+		it('should stop when an empty page answers the cursor it was asked with', fakeAsync(() => {
+			const ds = createCursorDs([
+				{ items: [], nextCursor: 'a' },
+				{ items: [], nextCursor: 'a' },
+			]);
+
+			const select = open(ds);
+			tick(100);
+
+			expect(ds.getOptions).toHaveBeenCalledTimes(2);
+			expect(select.setLoading).toHaveBeenLastCalledWith(false);
+
+			select.close();
+		}));
+
+		it('should not ask for a page twice when its cursor does not move forward', fakeAsync(() => {
+			const ds = createCursorDs([
+				{ items: [carrot], nextCursor: 'a' },
+				{ items: [leek], nextCursor: 'a' },
+			]);
+
+			const select = open(ds);
+			select.scroll();
+			select.scroll();
+
+			expect(ds.getOptions).toHaveBeenCalledTimes(2);
+			expect(select.options()).toEqual([carrot, leek]);
+
+			select.close();
+		}));
+
+		it('should start again without a cursor when the clue changes', fakeAsync(() => {
+			const ds = createCursorDs([
+				{ items: [carrot], nextCursor: 'a' },
+				{ items: [leek], nextCursor: 'b' },
+			]);
+
+			const select = open(ds);
+			select.clue$.next('leek');
+			tick(10);
+
+			expect(ds.getOptions.mock.lastCall).toStrictEqual([{ clue: 'leek', page: 0 }]);
+			expect(select.options()).toEqual([leek]);
+
+			select.close();
+		}));
+
+		it('should ask for the same cursor again after a failure', fakeAsync(() => {
+			const ds = createCursorDs([{ items: [carrot], nextCursor: 'a' }, new Error('API error'), { items: [leek] }]);
+
+			const select = open(ds);
+			select.scroll(); // fails
+			select.scroll();
+
+			expect(ds.getOptions).toHaveBeenNthCalledWith(2, { clue: '', page: 1, cursor: 'a' });
+			expect(ds.getOptions).toHaveBeenNthCalledWith(3, { clue: '', page: 2, cursor: 'a' });
+			expect(select.options()).toEqual([carrot, leek]);
+
+			select.close();
+		}));
+
+		it('should stop after two failures in a row and keep the loaded options', fakeAsync(() => {
+			const ds = createCursorDs([{ items: [carrot], nextCursor: 'a' }, new Error('API error'), new Error('API error')]);
+
+			const select = open(ds);
+			select.scroll();
+			select.scroll();
+			select.scroll();
+
+			expect(ds.getOptions).toHaveBeenCalledTimes(3);
+			expect(select.options()).toEqual([carrot]);
+			expect(select.setLoading).toHaveBeenLastCalledWith(false);
+
+			select.close();
+		}));
+
+		describe('when a page refreshes its cursor before the next one is asked for', () => {
+			/** First page under the control of the test, followed by a last page */
+			function openRefreshedPage(...cursors: (string | null)[]) {
+				const page$ = new ReplaySubject<SelectDataSourcePage<TestOption>>(1);
+				const ds: CursorDs = { getOptions: vi.fn(({ page }) => (page === 0 ? page$ : of({ items: [leek] }))) };
+				const select = open(ds);
+				cursors.forEach((nextCursor) => page$.next({ items: [carrot], nextCursor }));
+				return { ds, select, page$ };
+			}
+
+			it('should send the latest cursor', fakeAsync(() => {
+				const { ds, select } = openRefreshedPage('a', 'b');
+
+				select.scroll();
+
+				expect(ds.getOptions).toHaveBeenCalledTimes(2);
+				expect(ds.getOptions).toHaveBeenLastCalledWith({ clue: '', page: 1, cursor: 'b' });
+
+				select.close();
+			}));
+
+			it('should not ask for a page once the cursor is gone', fakeAsync(() => {
+				const { ds, select } = openRefreshedPage('a', null);
+
+				select.scroll();
+
+				expect(ds.getOptions).toHaveBeenCalledTimes(1);
+
+				select.close();
+			}));
+
+			it('should paginate again when the last page gets a cursor', fakeAsync(() => {
+				const { ds, select } = openRefreshedPage(null, 'a');
+
+				select.scroll();
+
+				expect(ds.getOptions).toHaveBeenLastCalledWith({ clue: '', page: 1, cursor: 'a' });
+				expect(select.options()).toEqual([carrot, leek]);
+
+				select.close();
+			}));
+
+			it('should keep the latest cursor when the refresh fails', fakeAsync(() => {
+				const { ds, select, page$ } = openRefreshedPage('a');
+				page$.error(new Error('API error'));
+
+				select.scroll();
+
+				expect(ds.getOptions).toHaveBeenLastCalledWith({ clue: '', page: 1, cursor: 'a' });
+
+				select.close();
+			}));
+		});
+
+		it('should keep updating the last page when its data source refreshes it', fakeAsync(() => {
+			const page$ = new ReplaySubject<SelectDataSourcePage<TestOption>>(1);
+			const ds: CursorDs = { getOptions: vi.fn(() => page$) };
+			page$.next({ items: [carrot] });
+
+			const select = open(ds);
+			page$.next({ items: [carrot, leek] });
+
+			expect(select.options()).toEqual([carrot, leek]);
+
+			select.close();
+		}));
+	});
+
 	describe('non paginated data source', () => {
 		function createWholeListDs(options$: Observable<readonly TestOption[]>): SelectDataSource<TestOption> & { getOptions: Mock } {
 			return { getOptions: vi.fn(() => options$), paginated: false };
@@ -603,6 +834,22 @@ describe('buildOptionsFromDataSource', () => {
 				{ id: 1, name: 'A' },
 				{ id: 2, name: 'B' },
 			]);
+
+			sub.unsubscribe();
+		}));
+
+		it('should read the items of a cursor page', fakeAsync(() => {
+			const { deps, isPanelOpen$, clue$ } = createDeps();
+			const ds: SelectDataSource<TestOption> = { getOptions: () => of({ items: [{ id: 1, name: 'A' }], nextCursor: 'a' }), paginated: false };
+			const emitted: (readonly TestOption[])[] = [];
+
+			const sub = buildOptionsFromDataSource(ds, deps).subscribe((options) => emitted.push(options));
+
+			isPanelOpen$.next(true);
+			clue$.next('');
+			tick();
+
+			expect(emitted[emitted.length - 1]).toEqual([{ id: 1, name: 'A' }]);
 
 			sub.unsubscribe();
 		}));

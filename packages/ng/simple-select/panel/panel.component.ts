@@ -117,14 +117,14 @@ export class LuSelectPanelComponent<T> implements AfterViewInit, CoreSelectPanel
 	});
 
 	private readonly sheetViewport = viewChild<unknown, ElementRef<HTMLElement>>('sheetViewport', { read: ElementRef });
+	private readonly popoverLayout = viewChild(LuSelectPanelLayoutComponent);
 
 	constructor() {
-		// Only the sheet needs the viewport filled by hand: it is sized to its own content, so a first
-		// page that doesn't reach its maximum height leaves nothing to scroll and `onScroll` — the only
-		// thing that asks for the next page — never fires. The popover panel caps its content at 20rem,
-		// which a page of options always overflows, so there it already works on its own.
+		// A page that doesn't fill the viewport leaves nothing to scroll, so `onScroll` — the only thing
+		// that asks for the next page — never fires: the sheet is sized to its own content, and a short
+		// page, like one a cursor API filters after paginating, doesn't reach the popover's 20rem cap either
 		ɵfillScrollViewport({
-			viewport: computed(() => this.sheetViewport()?.nativeElement),
+			viewport: computed(() => this.sheetViewport()?.nativeElement ?? this.popoverLayout()?.viewport()?.nativeElement),
 			optionCount: computed(() => this.dataSourceOptions().length),
 			loading: this.loading,
 			nextPage: () => this.panelRef.nextPage.emit(),

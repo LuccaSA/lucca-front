@@ -849,8 +849,13 @@ describe(`${LuSimpleSelectInputComponent.name} bottom sheet`, () => {
 			}
 		}
 
+		afterEach(() => vi.restoreAllMocks());
+
 		it('should keep asking for the next page while the sheet has nothing to scroll, and stop once the options are exhausted', async () => {
 			// Arrange
+			// happy-dom does not lay out, so a viewport with nothing to scroll is simulated
+			vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(400);
+			vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
 			const { fixture, select } = createPaginatedSelect(true);
 
 			// Act
@@ -865,8 +870,10 @@ describe(`${LuSimpleSelectInputComponent.name} bottom sheet`, () => {
 			expect(fixture.componentInstance.nextPageCount).toBe(3);
 		});
 
-		it('should leave pagination to the scroll handler above the XS breakpoint', async () => {
-			// Arrange
+		it('should keep asking for the next page while the popover has nothing to scroll either', async () => {
+			// Arrange: happy-dom does not lay out, so a viewport with nothing to scroll is simulated
+			vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(400);
+			vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
 			const { fixture, select } = createPaginatedSelect(false);
 
 			// Act
@@ -875,7 +882,24 @@ describe(`${LuSimpleSelectInputComponent.name} bottom sheet`, () => {
 			TestBed.inject(ApplicationRef).tick();
 			await drainPageRequests(fixture);
 
-			// Assert: the popover caps its content at 20rem, which a page of options always overflows.
+			// Assert: a short page doesn't reach the popover's 20rem cap, which leaves it nothing to scroll too.
+			expect(fixture.componentInstance.options.length).toBe(25);
+			expect(fixture.componentInstance.nextPageCount).toBe(3);
+		});
+
+		it('should leave pagination to the scroll handler once the popover can scroll', async () => {
+			// Arrange: happy-dom does not lay out, so the overflow is simulated
+			vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(500);
+			vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
+			const { fixture, select } = createPaginatedSelect(false);
+
+			// Act
+			select.openPanel();
+			fixture.detectChanges();
+			TestBed.inject(ApplicationRef).tick();
+			await drainPageRequests(fixture);
+
+			// Assert
 			expect(fixture.componentInstance.nextPageCount).toBe(0);
 		});
 	});

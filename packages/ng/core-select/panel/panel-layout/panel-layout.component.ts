@@ -1,5 +1,5 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { booleanAttribute, ChangeDetectionStrategy, Component, input, output, ViewEncapsulation } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, input, output, viewChild, ViewEncapsulation } from '@angular/core';
 
 /**
  * Shared floating surface for the simple/multi select panels.
@@ -32,4 +32,7 @@ export class LuSelectPanelLayoutComponent {
 
 	/** Emitted when the scroll content is scrolled (used to trigger pagination). */
 	readonly scrolled = output<Event>();
+
+	/** Scroll content, measured by the panels to request the next page while it has nothing to scroll. */
+	readonly viewport = viewChild<ElementRef<HTMLElement>>('viewport');
 }

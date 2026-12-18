@@ -4,7 +4,23 @@ import { Observable } from 'rxjs';
 
 export interface SelectDataSourceParams {
 	clue: string;
+	/** Index of the request for the current clue, starting at 0. A cursor data source can ignore it. */
 	page: number;
+	/**
+	 * `nextCursor` returned by the previous page for the same clue. Absent for the first page, hence after
+	 * a clue or params change too, and for a data source that paginates by page number.
+	 */
+	cursor?: string;
+}
+
+/** Page returned by a data source that paginates by cursor, instead of a plain array. */
+export interface SelectDataSourcePage<TOption> {
+	items: readonly TOption[];
+	/**
+	 * Cursor of the next page, passed back as `cursor`. `null`, `undefined` or `''` on the last page.
+	 * A page answering the very cursor it was asked with is the last one too.
+	 */
+	nextCursor?: string | null;
 }
 
 export interface SelectDataSource<TOption, TGroup = never> {
@@ -25,7 +41,14 @@ export interface SelectDataSource<TOption, TGroup = never> {
 	 * @default true
 	 */
 	paginated?: boolean;
-	getOptions(params: SelectDataSourceParams): Observable<readonly TOption[]>;
+	/**
+	 * Returns the options of a page:
+	 * - a plain array to paginate by page number: the select stops after two empty pages in a row
+	 * - a {@link SelectDataSourcePage} to paginate by cursor: the select passes `nextCursor` back as
+	 *   `params.cursor` and stops when there is none. It requests the page after an empty one right away,
+	 *   since an empty page leaves nothing to scroll
+	 */
+	getOptions(params: SelectDataSourceParams): Observable<readonly TOption[] | SelectDataSourcePage<TOption>>;
 	/**
 	 * Optional post-processing applied to the whole list of loaded options (all pages accumulated),
 	 * every time it changes. Use it for decorations that can't be computed page by page —
