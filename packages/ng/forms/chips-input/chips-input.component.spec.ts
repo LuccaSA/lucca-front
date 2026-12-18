@@ -3,15 +3,17 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ChipsInputComponent } from './chips-input.component';
+import { ChipsInputType } from './chips-input.type';
 
 @Component({
 	selector: 'lu-chips-input-host',
 	imports: [ReactiveFormsModule, ChipsInputComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	template: `<lu-chips-input hasClearer [formControl]="control" [unkillableValues]="unkillableValues" [isChipValid]="isChipValid" />`,
+	template: `<lu-chips-input hasClearer [type]="type" [formControl]="control" [unkillableValues]="unkillableValues" [isChipValid]="isChipValid" />`,
 })
 class ChipsInputHostComponent {
 	readonly control = new FormControl<string[]>([]);
+	type: ChipsInputType = 'text';
 	unkillableValues: string[] = [];
 	isChipValid: ((value: string) => boolean) | null = null;
 }
@@ -61,10 +63,16 @@ describe(ChipsInputComponent.name, () => {
 		inputElement.setSelectionRange(position, position);
 	};
 
-	it.each(['Enter', ','])('should add the typed value as a chip on %s', (key) => {
+	it.each([
+		['text', 'Enter'],
+		['email', 'Enter'],
+		['email', ','],
+		['email', ';'],
+		['email', ' '],
+	] as const)('should add the typed value as a chip in a %s field on "%s"', (fieldType, key) => {
 		// Arrange
-		setup();
-		type('  marie@example.com ');
+		setup((h) => (h.type = fieldType));
+		type('marie@example.com');
 		// Act
 		const event = press(key);
 		// Assert
@@ -72,6 +80,17 @@ describe(ChipsInputComponent.name, () => {
 		expect(inputElement.value).toBe('');
 		expect(event.defaultPrevented).toBe(true);
 		expect(chips().map((chip) => chip.querySelector('.chip-content')?.textContent?.trim())).toEqual(['marie@example.com']);
+	});
+
+	it.each([',', ';', ' '])('should type "%s" in the text of a text field', (key) => {
+		// Arrange
+		setup();
+		type('3');
+		// Act
+		const event = press(key);
+		// Assert
+		expect(event.defaultPrevented).toBe(false);
+		expect(control.value).toEqual([]);
 	});
 
 	it('should let Tab move the focus, even with typed text', () => {
@@ -143,11 +162,11 @@ describe(ChipsInputComponent.name, () => {
 		expect(inputElement.value).toBe('');
 	});
 
-	it('should turn every entry of a pasted list into a chip, the last one included', () => {
+	it('should turn every entry of a dropped list into a chip in an email field, the last one included', () => {
 		// Arrange
-		setup();
+		setup((h) => (h.type = 'email'));
 		// Act
-		type('a, b,, c');
+		type('a, b,; c');
 		// Assert
 		expect(control.value).toEqual(['a', 'b', 'c']);
 		expect(inputElement.value).toBe('');
@@ -172,9 +191,28 @@ describe(ChipsInputComponent.name, () => {
 		expect(inputElement.value).toBe('');
 	});
 
-	it('should split a pasted text along with the text typed around the caret', () => {
+	it('should split a pasted list on commas, semicolons and spaces in an email field', () => {
+		// Arrange
+		setup((h) => (h.type = 'email'));
+		// Act
+		paste('a@example.com, b@example.com;c@example.com d@example.com');
+		// Assert
+		expect(control.value).toEqual(['a@example.com', 'b@example.com', 'c@example.com', 'd@example.com']);
+	});
+
+	it('should keep the commas and spaces of a pasted text in a text field', () => {
 		// Arrange
 		setup();
+		// Act
+		const event = paste('12, rue de la Paix');
+		// Assert
+		expect(event.defaultPrevented).toBe(false);
+		expect(control.value).toEqual([]);
+	});
+
+	it('should split a pasted text along with the text typed around the caret', () => {
+		// Arrange
+		setup((h) => (h.type = 'email'));
 		type('ab');
 		inputElement.setSelectionRange(1, 1);
 		// Act

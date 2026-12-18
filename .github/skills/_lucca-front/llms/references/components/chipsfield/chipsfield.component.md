@@ -10,7 +10,7 @@
 import { JsonPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
-import { ChipsInputComponent, luTextfieldTranslations } from '@lucca-front/ng/forms';
+import { CHIPS_INPUT_TYPE, ChipsInputComponent, ChipsInputType, luTextfieldTranslations } from '@lucca-front/ng/forms';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 ```
 
@@ -22,6 +22,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 		[disabled]="disabled"
 		[isChipValid]="isChipValid"
 		[unkillableValues]="unkillableValues"
+		type="email"
 		hasClearer
 	/>
 </lu-form-field>
@@ -82,7 +83,9 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 	</div>
 	<div class="inlineMessage" id="IDmessage">
 		<span aria-hidden="true" class="lucca-icon inlineMessage-statusIcon"></span>
-		<p class="inlineMessage-content">Appuyez sur Entrée ou virgule pour valider chaque adresse.</p>
+		<p class="inlineMessage-content">
+			Appuyez sur Entrée, virgule, point-virgule ou espace pour valider chaque adresse.
+		</p>
 	</div>
 </div>
 ```

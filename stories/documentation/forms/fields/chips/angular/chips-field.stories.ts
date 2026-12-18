@@ -3,13 +3,19 @@ import { StoryModelDisplayComponent } from '@/helpers/story-model-display.compon
 import { JsonPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
-import { ChipsInputComponent, luTextfieldTranslations } from '@lucca-front/ng/forms';
+import { CHIPS_INPUT_TYPE, ChipsInputComponent, ChipsInputType, luTextfieldTranslations } from '@lucca-front/ng/forms';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 type ChipsFieldStory = ChipsInputComponent & FormFieldComponent & { value: string[]; required: boolean; disabled: boolean; validateEmails: boolean };
 
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+// The keys that validate a chip depend on the type of the field
+const HELP: Record<ChipsInputType, string> = {
+	text: 'Appuyez sur Entrée pour valider chaque valeur.',
+	email: 'Appuyez sur Entrée, virgule, point-virgule ou espace pour valider chaque adresse.',
+};
 
 const meta = {
 	title: 'Documentation/Forms/Fields/ChipsField/Angular',
@@ -67,6 +73,12 @@ const meta = {
 			description: 'Désactive le champ.',
 			table: { category: 'inputs (ngModel)' },
 		},
+		type: {
+			options: CHIPS_INPUT_TYPE,
+			control: { type: 'select' },
+			description: 'Valide une chip avec EntrÃ©e seule (`text`), ou aussi virgule, point-virgule et espace (`email`), y compris au collage.',
+			table: { category: 'inputs', defaultValue: { summary: "'text'" } },
+		},
 		placeholder: {
 			description: 'Texte affiché dans le champ tant que rien n’est saisi.',
 			table: { category: 'inputs' },
@@ -104,9 +116,11 @@ export const Basic: StoryObj<ChipsFieldStory> = {
 	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, required, disabled, value, validateEmails, unkillableValues, ...inputArgs } = args;
 		const model = useControlledStoryModel(value);
+		// Without a message of its own, the story explains the keys of the selected type
+		const message = inlineMessage || HELP[inputArgs.type ?? 'text'];
 		return {
 			props: { model, required, disabled, isChipValid: validateEmails ? isEmail : null, unkillableValues },
-			template: cleanupTemplate(`<lu-form-field ${generateInputs({ label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation }, meta.argTypes)}>
+			template: cleanupTemplate(`<lu-form-field ${generateInputs({ label, hiddenLabel, tooltip, inlineMessage: message, inlineMessageState, size, width, presentation }, meta.argTypes)}>
 	<lu-chips-input [(ngModel)]="model.example" [required]="required" [disabled]="disabled" [isChipValid]="isChipValid" [unkillableValues]="unkillableValues"${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`),
@@ -116,11 +130,12 @@ export const Basic: StoryObj<ChipsFieldStory> = {
 		label: 'Destinataires',
 		hiddenLabel: false,
 		tooltip: '',
-		inlineMessage: 'Appuyez sur Entrée ou virgule pour valider chaque adresse.',
+		inlineMessage: '',
 		inlineMessageState: null,
 		presentation: false,
 		required: true,
 		disabled: false,
+		type: 'email',
 		placeholder: '',
 		hasClearer: true,
 		unkillableValues: ['contact@example.com'],

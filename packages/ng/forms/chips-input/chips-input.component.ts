@@ -7,22 +7,19 @@ import { IntlParamsPipe, intlInputOptions, luBooleanAttribute } from '@lucca-fro
 import { InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { LU_TEXTFIELD_TRANSLATIONS } from '../text-input/text-input.translate';
 import { LU_CHIPS_INPUT_TRANSLATIONS } from './chips-input.translate';
+import { ChipsInputType } from './chips-input.type';
 
 /**
- * Keys validating the text typed in the field into a new chip without leaving it.
- * Tab is not one of them: leaving the field validates the text, so Tab validates and moves the focus at once.
+ * Delimiters of each type of field. Enter always validates the typed text, and so does leaving the field:
+ * Tab is not a delimiter, so that it validates and moves the focus at once.
+ * - `keys`: typed, they validate the text into a new chip without leaving the field, and are never typed in the text.
+ * - `entries`: split a pasted or dropped text into several chips. Line breaks always do, for a list copied from a column or a document.
+ *   A free text may contain commas ("3,5", "12, rue de la Paix"): only email addresses are split on them.
  */
-const VALIDATION_KEYS = ['Enter', ','];
-
-/**
- * Separator splitting a pasted text into several chips.
- */
-const SEPARATOR = ',';
-
-/**
- * Splits a pasted text into entries: on the separator, and on line breaks for a list copied from a column or a document
- */
-const PASTED_ENTRIES_SEPARATOR = /[,\r\n]/;
+const DELIMITERS: Record<ChipsInputType, { keys: readonly string[]; entries: RegExp }> = {
+	text: { keys: [], entries: /[\r\n]/ },
+	email: { keys: [',', ';', ' '], entries: /[,;\s]/ },
+};
 
 function hasModifier(event: KeyboardEvent): boolean {
 	return event.altKey || event.ctrlKey || event.metaKey;
@@ -52,6 +49,12 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	protected readonly optionalInputElementRef = viewChild<ElementRef<HTMLInputElement>>('inputElement');
 
 	protected readonly chipItems = viewChildren<ElementRef<HTMLElement>>('chipItem');
+
+	/**
+	 * Kind of values entered, which sets the keys validating a chip and the separators of a pasted list.
+	 * `text`: Enter only, a pasted list is split on line breaks. `email`: Enter, comma, semicolon and space, a pasted list is split on them too.
+	 */
+	readonly type = input<ChipsInputType>('text');
 
 	/**
 	 * Placeholder of the text input, displayed while nothing is typed
@@ -91,6 +94,8 @@ export class ChipsInputComponent implements ControlValueAccessor {
 			invalid: isChipValid ? !isChipValid(value) : false,
 		}));
 	});
+
+	readonly #delimiters = computed(() => DELIMITERS[this.type()]);
 
 	protected readonly hasRemovableChips = computed(() => this.chips().some((chip) => !chip.unkillable));
 
@@ -135,12 +140,19 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	protected onKeydown(event: KeyboardEvent): void {
 		const text = this.text();
 
-		if (VALIDATION_KEYS.includes(event.key) && !event.shiftKey && !event.isComposing) {
+		if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
 			// Without text, Enter submits the form, as in any field
-			if (text.trim() || event.key === SEPARATOR) {
+			if (text.trim()) {
 				event.preventDefault();
 				this.#commitText();
 			}
+			return;
+		}
+
+		if (this.#delimiters().keys.includes(event.key) && !event.isComposing) {
+			// A delimiter is never typed in the text
+			event.preventDefault();
+			this.#commitText();
 			return;
 		}
 
@@ -188,9 +200,10 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	protected onInput(event: Event): void {
 		const text = (event.target as HTMLInputElement).value;
 		// During an IME composition, the text is not final yet: it is split once the composition ends
-		if (text.includes(SEPARATOR) && !(event as InputEvent).isComposing) {
-			// A typed comma never gets here (see onKeydown), nor a pasted one (see onPaste): this text was dropped, and every entry of the list becomes a chip
-			this.#addValues(text.split(SEPARATOR));
+		const entries = this.#delimiters().entries;
+		if (entries.test(text) && !(event as InputEvent).isComposing) {
+			// A typed delimiter never gets here (see onKeydown), nor a pasted one (see onPaste): this text was dropped, and every entry of the list becomes a chip
+			this.#addValues(text.split(entries));
 			this.#setText('');
 			return;
 		}
@@ -200,7 +213,8 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	protected onPaste(event: ClipboardEvent): void {
 		const pasted = event.clipboardData?.getData('text/plain') ?? '';
 		// A single-line input drops the line breaks of a pasted text: the list is split before the browser joins its entries
-		if (!PASTED_ENTRIES_SEPARATOR.test(pasted)) {
+		const entries = this.#delimiters().entries;
+		if (!entries.test(pasted)) {
 			return;
 		}
 		event.preventDefault();
@@ -209,7 +223,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		const start = inputElement.selectionStart ?? text.length;
 		const end = inputElement.selectionEnd ?? text.length;
 		// Every entry of the list becomes a chip, along with the text around the caret
-		this.#addValues((text.slice(0, start) + pasted + text.slice(end)).split(PASTED_ENTRIES_SEPARATOR));
+		this.#addValues((text.slice(0, start) + pasted + text.slice(end)).split(entries));
 		this.#setText('');
 	}
 

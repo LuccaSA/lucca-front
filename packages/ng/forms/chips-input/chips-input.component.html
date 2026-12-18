@@ -28,6 +28,7 @@
 			class="chipsField-input"
 			[class.is-filled]="text() !== ''"
 			autocomplete="off"
+			[attr.inputmode]="type() === 'email' ? 'email' : null"
 			[placeholder]="placeholder()"
 			[disabled]="disabledInternal()"
 			(keydown)="onKeydown($event)"

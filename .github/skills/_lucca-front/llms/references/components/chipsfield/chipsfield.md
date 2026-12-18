@@ -19,6 +19,7 @@ import { ChipsInputComponent } from '@lucca-front/ng/forms';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
+| `type` | `type` | `'text' \| 'email'` | `'text'` | — | — | — |
 | `placeholder` | `placeholder` | `string` | `''` | — | — | — |
 | `hasClearer` | `hasClearer` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `unkillableValues` | `unkillableValues` | `readonly string[]` | `[]` | — | — | — |

@@ -73,6 +73,7 @@ Directory of the names shared across components. Before naming a new input, chec
 | `presentation`       | `boolean`                              | Turns the form field into non-editable text.                                                                                                                          | `readonly` (native attribute)                       |
 | `unkillableValues`   | `readonly string[]`                    | Values whose chip cannot be removed. They must be part of the field value.                                                                                            |                                                     |
 | `isChipValid`        | `((value: string) => boolean) \| null` | Tells whether a value is valid. A rejected value is still added, as a chip in error.                                                                                  | `chipValidator` (suggests an Angular `ValidatorFn`) |
+| `type`               | union (`'text'`, `'email'`…)           | Kind of value entered in the field, which adapts its behavior (keyboard, delimiters…).                                                                                | `mode`, `kind`                                      |
 
 ### Tables
 
