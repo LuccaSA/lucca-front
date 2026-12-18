@@ -113,6 +113,13 @@
 		"zeroheightPagePath": "3960bc",
 		"description": "Removable or clickable chip, for a selected value or a filter."
 	},
+	"chipsfield": {
+		"ngPackageOverride": "forms",
+		"ngSelectors": [
+			"lu-chips-input"
+		],
+		"description": "Field where each typed value becomes a chip (`lu-chips-input`), such as a list of email addresses."
+	},
 	"clear": {
 		"zeroheightPagePath": "80fb2d",
 		"description": "Button that clears the value of an optional field."
