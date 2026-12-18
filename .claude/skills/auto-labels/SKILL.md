@@ -47,7 +47,7 @@ Ne proposer un label que si sa règle s'applique clairement ; aucun label est un
 | `📦 Date` | date, date2 (date input, date range input, calendar), time |
 | `📦 Selects` | core-select, simple-select, multi-select, tree-select, select, option, listbox, selects user / department / establishment / api |
 | `📦 FilterBar & FilterPill` | filter-pills, filter bar |
-| `🧩 Rich text input` | forms/rich-text-input |
+| `📦 Rich text input` | forms/rich-text-input |
 | `👥 Accessibility` | porte surtout sur l'accessibilité : lecteur d'écran, contraste, lisibilité, clavier, focus, ARIA |
 
 ### Sur les PR seulement

@@ -191,7 +191,7 @@ Taxonomie à jour : `gh label list --repo LuccaSA/lucca-front --limit 100`.
   | `📦 Date` | date input, date range, calendar, time picker |
   | `📦 Selects` | core-select, simple-select, multi-select, listbox, option |
   | `📦 FilterBar & FilterPill` | filter bar, filter pill |
-  | `🧩 Rich text input` | rich text / markdown input |
+  | `📦 Rich text input` | rich text / markdown input |
 
   Aucune famille si le composant n’entre dans aucune case (ex. Box, Tag). Ne pas inventer de label : la liste de référence est `gh label list`.
 - **État** si pertinent : `🎨 Design sync`, `:eyes: Discovery`, `:boom: Breaking change`.
