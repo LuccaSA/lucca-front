@@ -43,4 +43,25 @@ describe('text-size Migration', () => {
 		// Assert
 		expectTree(tree).toMatchTree(expectedTree);
 	});
+
+	it('should neither migrate nor report an ignored template of a migrated component', async () => {
+		// Arrange
+		const tree = createTreeFromFolder(path.join(testsRoot, 'input'));
+		const expectedTree = createTreeFromFolder(path.join(testsRoot, 'output'));
+		const files: Record<string, string> = {
+			'.gitignore': '*.generated.html\n',
+			'generated-view.component.ts': "import { Component } from '@angular/core';\n\n@Component({ selector: 'app-generated-view', templateUrl: './generated-view.generated.html' })\nexport class GeneratedViewComponent {}",
+			'generated-view.generated.html': '<p class="u-textS">Generated</p>',
+		};
+		Object.entries(files).forEach(([file, content]) => {
+			tree.create(file, content);
+			expectedTree.create(file, content);
+		});
+
+		// Act
+		await runSchematic('collection', collectionPath, 'text-size', { skipInstall: true }, tree);
+
+		// Assert
+		expectTree(tree).toMatchTree(expectedTree);
+	});
 });
