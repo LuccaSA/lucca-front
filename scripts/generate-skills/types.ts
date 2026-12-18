@@ -284,7 +284,11 @@ export interface StorybookGroup {
 	slug: string;
 	category: string;
 	stories: StorybookStory[];
+	/** Docs entry linked from the component page: the group's first, or the one of its story family. */
 	docsEntry: StorybookDocsEntry | null;
+	/** Every docs entry of the group, in index order: two families sharing a group each have theirs
+	 * (`Documentation/Forms/Date/Calendar` and `Documentation/Forms/Date2/Calendar`). */
+	docsEntries: StorybookDocsEntry[];
 }
 
 // ─── Story source code ───────────────────────────────────────────────────────
