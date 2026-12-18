@@ -48,6 +48,8 @@ Ne proposer un label que si sa règle s'applique clairement ; aucun label est un
 | `📦 Selects` | core-select, simple-select, multi-select, tree-select, select, option, listbox, selects user / department / establishment / api |
 | `📦 FilterBar & FilterPill` | filter-pills, filter bar |
 | `📦 Rich text input` | forms/rich-text-input |
+| `📦 Forms` | forms et champs hors familles plus précises (Date, Selects, Rich text input) : form-field, fieldset, form, text / textarea / number / file inputs, checkbox, radio, switch, chips, color-picker |
+| `📦 Layout` | app-layout, main-layout, page-header, navigation (side, horizontal), section, footer |
 | `👥 Accessibility` | porte surtout sur l'accessibilité : lecteur d'écran, contraste, lisibilité, clavier, focus, ARIA |
 
 ### Sur les PR seulement

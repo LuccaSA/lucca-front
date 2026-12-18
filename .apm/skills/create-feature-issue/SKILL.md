@@ -182,7 +182,7 @@ Taxonomie à jour : `gh label list --repo LuccaSA/lucca-front --limit 100`.
 
 - **Type** : toujours `Feature` (issue type GitHub, pas un label).
 - **Compétence** (un, parfois deux) : `👥 UI` (HTML/CSS), `👥 Front` (Angular), `👥 Accessibility`.
-- **Famille** : à ajouter dès que le composant relève d’une catégorie, en plus du label de compétence. Les catégories évoluent : **toujours relire la liste à jour** (`gh label list`) et considérer tous les labels de famille qui y figurent (préfixés `📦` ou `🧩`), y compris ceux absents du tableau ci-dessous, qui n’est qu’un repère :
+- **Famille** : à ajouter dès que le composant relève d’une catégorie, en plus du label de compétence. Les catégories évoluent : **toujours relire la liste à jour** (`gh label list`) et considérer tous les labels de famille qui y figurent (préfixés `📦`), y compris ceux absents du tableau ci-dessous, qui n’est qu’un repère :
 
   | Label | Composants typiques |
   |---|---|
@@ -192,6 +192,8 @@ Taxonomie à jour : `gh label list --repo LuccaSA/lucca-front --limit 100`.
   | `📦 Selects` | core-select, simple-select, multi-select, listbox, option |
   | `📦 FilterBar & FilterPill` | filter bar, filter pill |
   | `📦 Rich text input` | rich text / markdown input |
+  | `📦 Forms` | form field, fieldset, text / number / file inputs, checkbox, radio, chips (hors Date, Selects, Rich text input) |
+  | `📦 Layout` | app layout, main layout, page header, navigation, section, footer |
 
   Aucune famille si le composant n’entre dans aucune case (ex. Box, Tag). Ne pas inventer de label : la liste de référence est `gh label list`.
 - **État** si pertinent : `🎨 Design sync`, `:eyes: Discovery`, `:boom: Breaking change`.
