@@ -6,6 +6,7 @@ import { By } from '@angular/platform-browser';
 import { SELECT_RESPONSIVE_DIALOG } from '@lucca-front/ng/core-select';
 import { DialogComponent, LuDialogService } from '@lucca-front/ng/dialog';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
+import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { vi } from 'vitest';
 import { LuSimpleSelectInputComponent } from './select-input.component';
@@ -171,6 +172,29 @@ class StackedDialogHostComponent {
 	`,
 })
 class DialogHostComponent {
+	readonly select = viewChild.required(LuSimpleSelectInputComponent<Entity>);
+
+	selected: Entity | null = null;
+
+	options: Entity[] = options;
+}
+
+@Component({
+	selector: 'lu-simple-select-popover-in-stacked-dialog-host',
+	imports: [FormsModule, LuSimpleSelectInputComponent, DialogComponent, PopoverDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `
+		<lu-dialog stacked>
+			<button type="button" [luPopover2]="content">Open</button>
+			<ng-template #content>
+				<lu-simple-select [ngModel]="selected" [options]="options" />
+			</ng-template>
+		</lu-dialog>
+	`,
+})
+class PopoverInStackedDialogHostComponent {
+	readonly popover = viewChild.required(PopoverDirective);
+
 	readonly select = viewChild.required(LuSimpleSelectInputComponent<Entity>);
 
 	selected: Entity | null = null;
@@ -929,6 +953,44 @@ describe(`${LuSimpleSelectInputComponent.name} bottom sheet`, () => {
 			// Assert
 			expect(sheetWrapper()).not.toBeNull();
 			expect(sheetWrapper()).not.toHaveClass('mod-stacked');
+		});
+
+		it('should join the stack of the dialog holding the select when another overlay opened after it', () => {
+			// Arrange: a popup, or a sheet still in its closing animation, comes between the dialog and the sheet
+			const select = openDialog(StackedDialogHostComponent);
+			openDialog(DialogHostComponent);
+
+			// Act
+			select.openPanel();
+
+			// Assert
+			expect(sheetWrapper()).toHaveClass('mod-stacked');
+		});
+
+		it('should stay flat in a dialog that is not stacked when a stacked one opened after it', () => {
+			// Arrange
+			const select = openDialog(DialogHostComponent);
+			openDialog(StackedDialogHostComponent);
+
+			// Act
+			select.openPanel();
+
+			// Assert
+			expect(sheetWrapper()).not.toHaveClass('mod-stacked');
+		});
+
+		it('should join the stack of the dialog when the select is in a popover opened from it', () => {
+			// Arrange: the popover content is rendered next to the dialog in the overlay container, not inside it
+			const dialogRef = TestBed.inject(LuDialogService).open({ content: PopoverInStackedDialogHostComponent });
+			TestBed.inject(ApplicationRef).tick();
+			dialogRef.instance!.popover().openPopover();
+			TestBed.inject(ApplicationRef).tick();
+
+			// Act
+			dialogRef.instance!.select().openPanel();
+
+			// Assert
+			expect(sheetWrapper()).toHaveClass('mod-stacked');
 		});
 
 		it('should stay flat with no dialog underneath', () => {
