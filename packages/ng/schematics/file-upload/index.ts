@@ -13,7 +13,7 @@ export default (options?: SchematicContextOpts): Rule => {
 		// Templates are reached through their component: rendering a FileEntry or a wrapper needs the
 		// matching symbol in the `imports` of the component that owns the template.
 		tree.visit((path, entry) => {
-			if (isIgnoredPath(path) || !entry) {
+			if (isIgnoredPath(path, tree) || !entry) {
 				return;
 			}
 

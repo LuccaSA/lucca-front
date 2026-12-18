@@ -40,7 +40,7 @@ export class CssMapper {
 		const { postcssSelectorParser } = await import('../lib/local-deps/postcss-selector-parser.js');
 		const { postCss } = await import('../lib/local-deps/postcss.js');
 		this.tree.visit((path, entry) => {
-			if (isIgnoredPath(path) || !entry) {
+			if (isIgnoredPath(path, this.tree) || !entry) {
 				return;
 			}
 			if (path.endsWith('.scss')) {

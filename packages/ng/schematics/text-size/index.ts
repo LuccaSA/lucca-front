@@ -16,7 +16,7 @@ export default (options?: SchematicContextOpts): Rule => {
 
 		// Components first: their templates are migrated with the element context.
 		tree.visit((path, entry) => {
-			if (isIgnoredPath(path) || !entry) {
+			if (isIgnoredPath(path, tree) || !entry) {
 				return;
 			}
 
@@ -27,7 +27,7 @@ export default (options?: SchematicContextOpts): Rule => {
 
 		// Then what no component template reached: stylesheets and loose HTML files are only listed.
 		tree.visit((path, entry) => {
-			if (isIgnoredPath(path) || !entry || state.templates.has(path)) {
+			if (isIgnoredPath(path, tree) || !entry || state.templates.has(path)) {
 				return;
 			}
 

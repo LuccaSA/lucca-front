@@ -17,7 +17,7 @@ export default (options?: SchematicContextOpts): Rule => {
 
 		// Templates are reached through their component: the new components go into its `imports`.
 		tree.visit((path, entry) => {
-			if (isIgnoredPath(path) || !entry) {
+			if (isIgnoredPath(path, tree) || !entry) {
 				return;
 			}
 
@@ -47,7 +47,7 @@ function findOverrides(tree: Tree): string[] {
 
 	// Sources only: a `.css` file is most often a build output.
 	tree.visit((path, entry) => {
-		if (isIgnoredPath(path) || !entry || !/\.(scss|sass)$/.test(path)) {
+		if (isIgnoredPath(path, tree) || !entry || !/\.(scss|sass)$/.test(path)) {
 			return;
 		}
 

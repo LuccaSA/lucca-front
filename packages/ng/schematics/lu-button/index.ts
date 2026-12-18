@@ -13,7 +13,7 @@ export default (options?: SchematicContextOpts): Rule => {
 		await currentSchematicContext.init(context, options);
 
 		tree.visit((path, entry) => {
-			if (isIgnoredPath(path) || !entry) {
+			if (isIgnoredPath(path, tree) || !entry) {
 				return;
 			}
 			if ( path.endsWith('.ts') && !path.endsWith('.d.ts')) {

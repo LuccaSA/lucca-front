@@ -71,7 +71,7 @@ export class DeprecatedMapper {
 
 	run() {
 		this.tree.visit((path, entry) => {
-			if (isIgnoredPath(path) || !entry) {
+			if (isIgnoredPath(path, this.tree) || !entry) {
 				return;
 			}
 

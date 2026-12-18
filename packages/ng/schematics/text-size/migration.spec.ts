@@ -17,15 +17,21 @@ describe('text-size Migration', () => {
 		expectTree(tree).toMatchTree(expectedTree);
 	});
 
-	it('should neither migrate nor report the files of build outputs', async () => {
+	it.each([
+		['the usual build folder, without a .gitignore', 'dist', undefined],
+		['a build folder listed in the root .gitignore', 'build', '/build\n'],
+	])('should neither migrate nor report the files of %s', async (_, folder, gitignore) => {
 		// Arrange
 		const tree = createTreeFromFolder(path.join(testsRoot, 'input'));
 		const expectedTree = createTreeFromFolder(path.join(testsRoot, 'output'));
-		const buildFiles = {
-			'dist/app/styles.css': '.pr-u-textS { font-size: 14px; }',
-			'dist/app/index.html': '<p class="u-textS">Built</p>',
-			'dist/app/main.component.ts': "@Component({ selector: 'app-main', template: '<p class=\"u-textS\">Built</p>' })\nexport class MainComponent {}",
+		const buildFiles: Record<string, string> = {
+			[`${folder}/app/styles.css`]: '.pr-u-textS { font-size: 14px; }',
+			[`${folder}/app/index.html`]: '<p class="u-textS">Built</p>',
+			[`${folder}/app/main.component.ts`]: "@Component({ selector: 'app-main', template: '<p class=\"u-textS\">Built</p>' })\nexport class MainComponent {}",
 		};
+		if (gitignore) {
+			buildFiles['.gitignore'] = gitignore;
+		}
 		Object.entries(buildFiles).forEach(([file, content]) => {
 			tree.create(file, content);
 			expectedTree.create(file, content);

@@ -13,7 +13,7 @@ export default (options?: SchematicContextOpts): Rule => {
 		// Templates are reached through their component: migrating a list depends on the `(cdkDropListDropped)`
 		// handler of the component, and `ReorderDirective` has to be added to its `imports`.
 		tree.visit((path, entry) => {
-			if (isIgnoredPath(path) || !entry) {
+			if (isIgnoredPath(path, tree) || !entry) {
 				return;
 			}
 

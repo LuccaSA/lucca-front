@@ -33,7 +33,7 @@ export default (options?: SchematicContextOpts): Rule => {
 
 		// Templates are reached through their component: the new components go into its `imports`.
 		tree.visit((path, entry) => {
-			if (isIgnoredPath(path) || !entry) {
+			if (isIgnoredPath(path, tree) || !entry) {
 				return;
 			}
 
@@ -64,7 +64,7 @@ function findLabelCss(tree: Tree): LabelCss | null {
 	let found: LabelCss | null = null;
 
 	tree.visit((path, entry) => {
-		if (isIgnoredPath(path) || !entry || !/\.(s?css|sass)$|\/(angular|project)\.json$/.test(path)) {
+		if (isIgnoredPath(path, tree) || !entry || !/\.(s?css|sass)$|\/(angular|project)\.json$/.test(path)) {
 			return;
 		}
 

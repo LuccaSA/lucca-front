@@ -6,6 +6,8 @@ import { installLocalDependencies } from './local-deps/installer';
 // @ts-ignore
 export type AngularCompilerLib = typeof import('@angular/compiler');
 
+export type IgnoreLib = typeof import('./local-deps/ignore.js').ignore;
+
 export interface SchematicContextOpts {
 	dryRun?: boolean;
 	skipInstall?: boolean;
@@ -33,6 +35,8 @@ export class LfSchematicContext {
 	// Can't use JS private here because it creates a conflict with CommonJS and await import
 	private _angularCompiler!: AngularCompilerLib;
 
+	private _ignore!: IgnoreLib;
+
 	async init(context: SchematicContext, opts?: SchematicContextOpts): Promise<void> {
 		if (opts) {
 			this.dryRun = opts.dryRun ?? defaultSchematicContextOpts.dryRun;
@@ -43,6 +47,8 @@ export class LfSchematicContext {
 			installLocalDependencies(context);
 		}
 		this._angularCompiler = await import('@angular/compiler');
+		// Loaded once the local dependencies are installed: a static import would fail before.
+		this._ignore = (await import('./local-deps/ignore.js')).ignore;
 	}
 
 	get angularCompiler(): AngularCompilerLib {
@@ -50,6 +56,13 @@ export class LfSchematicContext {
 			throw new Error('Angular compiler library not initialized, make sure to call init() before using it.');
 		}
 		return this._angularCompiler;
+	}
+
+	get ignore(): IgnoreLib {
+		if (!this._ignore) {
+			throw new Error('ignore library not initialized, make sure to call init() before using it.');
+		}
+		return this._ignore;
 	}
 
 	error(message: string): void {
