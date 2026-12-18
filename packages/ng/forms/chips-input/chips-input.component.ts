@@ -4,7 +4,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ChipComponent } from '@lucca-front/ng/chip';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { IntlParamsPipe, intlInputOptions, luBooleanAttribute } from '@lucca-front/ng/core';
-import { InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
+import { FormFieldComponent, InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { LU_TEXTFIELD_TRANSLATIONS } from '../text-input/text-input.translate';
 import { LU_CHIPS_INPUT_TRANSLATIONS } from './chips-input.translate';
 import { ChipsInputType } from './chips-input.type';
@@ -97,6 +97,13 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	});
 
 	readonly #delimiters = computed(() => DELIMITERS[this.type()]);
+
+	readonly #formField = inject(FormFieldComponent, { optional: true });
+
+	/**
+	 * The list of chips is named after the field, like the input: a delete button reached with Tab says which field it belongs to
+	 */
+	protected readonly listLabelledBy = computed(() => this.#formField?.ariaLabelledBy().join(' ') || null);
 
 	protected readonly hasRemovableChips = computed(() => this.chips().some((chip) => !chip.unkillable));
 

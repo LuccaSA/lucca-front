@@ -4,7 +4,7 @@
 		<!-- The list comes before the input, as displayed, so that the focus order follows the visual order -->
 		@if (chips().length > 0) {
 			<!-- role="list" keeps the list semantics that some screen readers drop without list styles -->
-			<ul class="chipsField-list" role="list">
+			<ul class="chipsField-list" role="list" [attr.aria-labelledby]="listLabelledBy()">
 				@for (chip of chips(); track chip.value; let index = $index) {
 					<li class="chipsField-listItem" #chipItem (keydown)="onChipKeydown($event, index)">
 						<lu-chip

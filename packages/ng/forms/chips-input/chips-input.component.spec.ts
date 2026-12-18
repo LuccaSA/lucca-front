@@ -4,6 +4,17 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ChipsInputComponent } from './chips-input.component';
 import { ChipsInputType } from './chips-input.type';
+import { FormFieldComponent } from '@lucca-front/ng/form-field';
+
+@Component({
+	selector: 'lu-chips-input-field-host',
+	imports: [ReactiveFormsModule, ChipsInputComponent, FormFieldComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `<lu-form-field label="Recipients"><lu-chips-input [formControl]="control" /></lu-form-field>`,
+})
+class ChipsInputFieldHostComponent {
+	readonly control = new FormControl<string[]>(['a']);
+}
 
 @Component({
 	selector: 'lu-chips-input-host',
@@ -497,6 +508,21 @@ describe(ChipsInputComponent.name, () => {
 		press('Enter');
 		// Assert
 		expect(announce).not.toHaveBeenCalled();
+	});
+
+	it('should name the list of chips after the label of the field, like the input', async () => {
+		// Arrange
+		TestBed.configureTestingModule({ imports: [ChipsInputFieldHostComponent] });
+		const fieldFixture = TestBed.createComponent(ChipsInputFieldHostComponent);
+		// Act
+		await fieldFixture.whenStable();
+		fieldFixture.detectChanges();
+		// Assert
+		const element = fieldFixture.nativeElement as HTMLElement;
+		const labelledBy = element.querySelector('.chipsField-list')!.getAttribute('aria-labelledby');
+		expect(labelledBy).toBeTruthy();
+		expect(labelledBy).toBe(element.querySelector('input')!.getAttribute('aria-labelledby'));
+		expect(element.querySelector(`#${labelledBy!.split(' ')[0]}`)?.textContent).toContain('Recipients');
 	});
 
 	it('should name each delete button after its chip', () => {
