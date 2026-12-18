@@ -1,15 +1,9 @@
-import { IconComponent } from '@lucca-front/ng/icon';
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
+import { Meta, StoryObj } from '@storybook/angular-vite';
 
 interface BasicStory {}
 
 export default {
 	title: 'Documentation/Structure/BoxDisclosure/HTML&CSS/Basic',
-	decorators: [
-		moduleMetadata({
-			imports: [IconComponent],
-		}),
-	],
 	argTypes: {},
 } as Meta;
 
@@ -26,7 +20,7 @@ function getTemplate(args: BasicStory): string {
 				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
 			</ul>
 		</span>
-		<lu-icon class="boxDisclosure-summary-chevron" icon="arrowChevronBottom" />
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
 	</summary>
 	<div class="boxDisclosure-details">Custom content</div>
 </details>`;

@@ -94,4 +94,16 @@ describe('renderStoryTemplates', () => {
 
 		expect(renderStoryTemplates(source, new Map())).toEqual(['<img src="https://cdn.lucca.fr/avatars/finn.png" />']);
 	});
+
+	it('evaluates the helpers exported by a file next to the story', () => {
+		// As a stub, `getCardTemplate` coerced to '' and published an empty `<lu-card-wrapper>`.
+		const source = `
+			import { getCardTemplate } from './card-template';
+			export default { title: 'X' };
+			export const Basic = { render: () => ({ template: \`<lu-card-wrapper>\${getCardTemplate('Title')}</lu-card-wrapper>\` }) };
+		`;
+		const sibling = 'export const getCardTemplate = (title: string) => `<lu-card>${title}</lu-card>`;';
+
+		expect(renderStoryTemplates(source, new Map(), 5, (id) => (id === './card-template' ? sibling : null))).toEqual(['<lu-card-wrapper><lu-card>Title</lu-card></lu-card-wrapper>']);
+	});
 });

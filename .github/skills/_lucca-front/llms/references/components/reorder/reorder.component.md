@@ -18,7 +18,6 @@
 import { CdkDrag, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { LOCALE_ID, signal } from '@angular/core';
 import { LuReorderTranslations, luReorderTranslations, ReorderDirective, ReorderEvent, ReorderHandleComponent, ReorderItemLabelDirective } from '@lucca-front/ng/reorder';
-import { EDGES_EXCLUDED_ARG_TYPE, formatReorderEvent } from './connected-lists.helpers';
 ```
 
 ```html
@@ -39,7 +38,6 @@ import { EDGES_EXCLUDED_ARG_TYPE, formatReorderEvent } from './connected-lists.h
 import { signal } from '@angular/core';
 import { ReorderEvent } from '@lucca-front/ng/reorder';
 import { TagComponent } from '@lucca-front/ng/tag';
-import { acceptAll, CONNECTED_LISTS_ARG_TYPES, CONNECTED_LISTS_DECORATORS, refuseAll, formatReorderEvent, reorder, ReorderConnectedListsStory, STYLES } from './connected-lists.helpers';
 ```
 
 ```html
@@ -82,7 +80,6 @@ import { acceptAll, CONNECTED_LISTS_ARG_TYPES, CONNECTED_LISTS_DECORATORS, refus
 ```js
 import { signal } from '@angular/core';
 import { ReorderEvent } from '@lucca-front/ng/reorder';
-import { CONNECTED_LISTS_ARG_TYPES, CONNECTED_LISTS_DECORATORS, formatReorderEvent, reorder, ReorderConnectedListsStory, STYLES } from './connected-lists.helpers';
 ```
 
 ```html
@@ -117,7 +114,6 @@ import { CONNECTED_LISTS_ARG_TYPES, CONNECTED_LISTS_DECORATORS, formatReorderEve
 import { CdkDrag, CdkDropList, DropListOrientation, moveItemInArray } from '@angular/cdk/drag-drop';
 import { LOCALE_ID, signal } from '@angular/core';
 import { ReorderDirective, ReorderEvent, ReorderFlow, ReorderHandleComponent, ReorderItemLabelDirective } from '@lucca-front/ng/reorder';
-import { EDGES_EXCLUDED_ARG_TYPE, formatReorderEvent } from './connected-lists.helpers';
 ```
 
 ```html

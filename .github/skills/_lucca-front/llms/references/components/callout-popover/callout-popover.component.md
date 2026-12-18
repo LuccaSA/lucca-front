@@ -20,6 +20,7 @@ Component selector : `lu-callout-popover`
 
 ```js
 import { CalloutPopoverComponent, CalloutFeedbackListComponent, CalloutFeedbackItemComponent, CalloutFeedbackItemDescriptionDirective } from "@lucca-front/ng/callout";
+import { ButtonComponent } from '@lucca-front/ng/button';
 ```
 
 ```html

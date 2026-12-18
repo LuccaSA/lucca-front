@@ -25,6 +25,7 @@ Dans le cas d'un appel API ne rentrant pas dans le moule habituel, il est néces
 ```js
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
+import { LuOptionDirective } from '@lucca-front/ng/core-select';
 ```
 
 ```html
