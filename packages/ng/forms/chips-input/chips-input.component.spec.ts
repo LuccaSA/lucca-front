@@ -175,16 +175,15 @@ describe(ChipsInputComponent.name, () => {
 		expect(host.querySelector('.chipsField-list')).toBeNull();
 	});
 
-	it('should not add a value twice', () => {
+	it('should not add a value twice from a pasted list', () => {
 		// Arrange
 		setup();
 		control.setValue(['a']);
-		type('a');
+		fixture.detectChanges();
 		// Act
-		press('Enter');
+		paste('a\nb\nb');
 		// Assert
-		expect(control.value).toEqual(['a']);
-		expect(inputElement.value).toBe('');
+		expect(control.value).toEqual(['a', 'b']);
 	});
 
 	it('should turn every entry of a dropped list into a chip in an email field, the last one included', () => {
@@ -497,17 +496,48 @@ describe(ChipsInputComponent.name, () => {
 		]);
 	});
 
-	it('should not announce a value already in the list', () => {
+	it('should keep a value already in the list in the input on Enter, and announce it', () => {
 		// Arrange
 		setup();
 		control.setValue(['a']);
 		fixture.detectChanges();
 		const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce').mockResolvedValue();
-		// Act
 		type('a');
-		press('Enter');
+		// Act
+		const event = press('Enter');
 		// Assert
-		expect(announce).not.toHaveBeenCalled();
+		expect(event.defaultPrevented).toBe(true);
+		expect(control.value).toEqual(['a']);
+		expect(inputElement.value).toBe('a');
+		expect(announce.mock.calls).toEqual([['a is already in the list', 'polite']]);
+	});
+
+	it('should drop a value already in the list when the focus leaves the field', () => {
+		// Arrange
+		setup();
+		control.setValue(['a']);
+		fixture.detectChanges();
+		type('a');
+		// Act
+		inputElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
+		fixture.detectChanges();
+		// Assert
+		expect(control.value).toEqual(['a']);
+		expect(inputElement.value).toBe('');
+	});
+
+	it('should announce the chips removed by the clear button', () => {
+		// Arrange
+		setup((h) => (h.unkillableValues = ['c']));
+		control.setValue(['a', 'b', 'c']);
+		fixture.detectChanges();
+		const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce').mockResolvedValue();
+		// Act
+		host.querySelector<HTMLElement>('.chipsField-clear')!.click();
+		fixture.detectChanges();
+		// Assert
+		expect(control.value).toEqual(['c']);
+		expect(announce.mock.calls).toEqual([['2 values deleted', 'polite']]);
 	});
 
 	it('should name the list of chips after the label of the field, like the input', async () => {

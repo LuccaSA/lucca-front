@@ -2,6 +2,8 @@ export const Translations = {
 	fr: {
 		deleteChip: 'Supprimer {{value}}',
 		chipDeleted: '{{value}} supprimé',
+		chipsDeleted: '{{count}} valeurs supprimées',
+		chipAlreadyAdded: '{{value}} est déjà dans la liste',
 		chipAdded: '{{value}} ajouté',
 		chipAddedInvalid: '{{value}} ajouté, format invalide',
 		chipsAdded: '{{count}} valeurs ajoutées',
@@ -10,6 +12,8 @@ export const Translations = {
 	en: {
 		deleteChip: 'Delete {{value}}',
 		chipDeleted: '{{value}} deleted',
+		chipsDeleted: '{{count}} values deleted',
+		chipAlreadyAdded: '{{value}} is already in the list',
 		chipAdded: '{{value}} added',
 		chipAddedInvalid: '{{value}} added, invalid format',
 		chipsAdded: '{{count}} values added',

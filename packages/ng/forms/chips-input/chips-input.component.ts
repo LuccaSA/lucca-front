@@ -155,7 +155,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 			// Without text, Enter submits the form, as in any field
 			if (text.trim()) {
 				event.preventDefault();
-				this.#commitText();
+				this.#validateText();
 			}
 			return;
 		}
@@ -163,7 +163,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		if (this.#delimiters().keys.includes(event.key) && !event.isComposing) {
 			// A delimiter is never typed in the text
 			event.preventDefault();
-			this.#commitText();
+			this.#validateText();
 			return;
 		}
 
@@ -262,8 +262,16 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	}
 
 	protected clearValues(): void {
-		this.#updateValues(this.values().filter((value) => this.unkillableValues().includes(value)));
+		const values = this.values().filter((value) => this.unkillableValues().includes(value));
+		const removed = this.values().filter((value) => !values.includes(value));
+		this.#updateValues(values);
 		this.focusInput();
+		// The focus goes back to the input, which says nothing about the chips that are gone
+		if (removed.length === 1) {
+			this.#announce(this.intl().chipDeleted, { value: removed[0] });
+		} else if (removed.length > 1) {
+			this.#announce(this.intl().chipsDeleted, { count: removed.length });
+		}
 	}
 
 	/**
@@ -319,6 +327,19 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	#announce(label: string, params: Record<string, string | number>): void {
 		void this.#announcer.announce(this.#intlParams.transform(label, params), 'polite');
+	}
+
+	/**
+	 * Enter or a delimiter validates the text. A value already in the list stays in the input instead of disappearing
+	 * without becoming a chip, so that the user sees it was not added.
+	 */
+	#validateText(): void {
+		const value = this.text().trim();
+		if (value && this.values().includes(value)) {
+			this.#announce(this.intl().chipAlreadyAdded, { value });
+			return;
+		}
+		this.#commitText();
 	}
 
 	#commitText(): void {
