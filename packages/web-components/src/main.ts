@@ -14,6 +14,7 @@ import { LuSkipLinksComponent } from '@lucca-front/ng/a11y';
 import { BoxComponent } from '@lucca-front/ng/box';
 import { CalloutFeedbackItemComponent, CalloutFeedbackListComponent, CalloutPopoverComponent } from '@lucca-front/ng/callout';
 import { CardActionDirective, CardComponent, CardWrapperComponent } from '@lucca-front/ng/card';
+import { LuCoreSelectTotalCountDirective } from '@lucca-front/ng/core-select';
 import { LuCoreSelectDepartmentsDirective } from '@lucca-front/ng/core-select/department';
 import { LuCoreSelectEstablishmentsDirective } from '@lucca-front/ng/core-select/establishment';
 import { LuCoreSelectLegalEntitiesEstablishmentsDirective, luLegalEntityEstablishmentRequired } from '@lucca-front/ng/core-select/legal-entity-establishment';
@@ -33,7 +34,7 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 import { PhoneNumberInputComponent } from '@lucca-front/ng/forms/phone-number-input';
 import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
 import { ListboxComponent, OptionComponent } from '@lucca-front/ng/listbox';
-import { LuMultiSelectInputComponent } from '@lucca-front/ng/multi-select';
+import { LuMultiSelectInputComponent, LuMultiSelectionValidators, LuMultiSelectWithSelectAllDirective } from '@lucca-front/ng/multi-select';
 import { ReadMoreComponent } from '@lucca-front/ng/read-more';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { ScrollBoxComponent } from '@lucca-front/ng/scroll-box';
@@ -212,6 +213,22 @@ const ATTRIBUTE_HOSTS: AttributeHost[] = [
 		sidecar: true,
 		requiredValidator: luLegalEntityEstablishmentRequired,
 		inputs: ['filters', 'operationIds', 'uniqueOperationIds', 'appInstanceId', 'searchDelimiter'],
+	},
+	{
+		// Publishes `{ mode, values }`: the options the page gives need `totalCount` too, the API directives give their own
+		attribute: 'withSelectAll',
+		type: LuMultiSelectWithSelectAllDirective,
+		sidecar: true,
+		requiredValidator: LuMultiSelectionValidators.required,
+		// A bare attribute gives no callback
+		inputs: [{ name: 'withSelectAllDisplayerLabelFn', transform: (value) => (typeof value === 'function' ? value : undefined) }],
+	},
+	{
+		attribute: 'totalCount',
+		type: LuCoreSelectTotalCountDirective,
+		sidecar: true,
+		requiredInput: 'totalCount',
+		inputs: [{ name: 'totalCount', transform: (value) => (value === null || value === '' || isNaN(Number(value)) ? null : Number(value)) }],
 	},
 	{
 		attribute: 'luUserPopover',

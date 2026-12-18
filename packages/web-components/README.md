@@ -39,7 +39,7 @@ npm run build:web-components   # → dist/web-components/bundle.{js,css}
 - Angular outputs are dispatched as `CustomEvent`s with the same name, once listened with `addEventListener`. As in a template, some components change when an output is listened: `clueChange` makes a select searchable, `deleteFile` shows the delete button of a file entry.
 - Elements render once the page is parsed, so properties set by page scripts are there from the first render.
 - Nested elements work as in a template (`lu-grid-column` in `lu-grid`, an input in `lu-filter-pill`), and classes set by the page (`pr-u-*`…) are kept.
-- Directives and formatters keep their Angular attribute: `luWithMarkdownFormatter` on `lu-rich-text-input`, `luTooltip`, `luDropdown`, `luPopover2` or `luUserPopover` on a native element, `users` or `treeSelect` on a select (see below).
+- Directives and formatters keep their Angular attribute: `luWithMarkdownFormatter` on `lu-rich-text-input`, `luTooltip`, `luDropdown`, `luPopover2` or `luUserPopover` on a native element, `users`, `withSelectAll` or `treeSelect` on a select (see below).
 - `<html lang>` sets the locale (translations, date formats).
 - `<html data-product>` sets the product range: `pagga`, `poplee`, `coreHR`, `timmi`, `cleemy` or `cc` (the Lucca brand without it). It replaces the product palette (`--palettes-product-*`) and the illustration colors, as the `$product` SCSS setting does at build time. It only works on the root element.
 - `window.Prisme` lists the available elements, the bundle `version`, and the `dialog` and `toasts` services. Its `data` stands for the APIs (see [Selects with API data](#selects-with-api-data)): it exists as soon as the bundle script runs, the services once the elements are defined.
@@ -246,6 +246,27 @@ Prototypes have no API: the users, departments, establishments, and legal entiti
 ```
 
 `legalEntitiesEstablishments`, on `lu-multi-select` only, lists the legal units of `Prisme.data.establishments` as legal entities, with their establishments folded under them.
+
+`withSelectAll`, on `lu-multi-select` only, adds "Select all" at the top of the panel, in a field as in a filter pill. It needs the number of options: `users`, `departments` and `establishments` give it, options set by the page need `totalCount`.
+
+```html
+<lu-multi-select withSelectAll totalCount="3" id="fruits"></lu-multi-select>
+<lu-multi-select users withSelectAll id="team"></lu-multi-select>
+<script>
+  fruits.options = [
+    { id: 1, name: 'Apple' },
+    { id: 2, name: 'Pear' },
+    { id: 3, name: 'Plum' },
+  ];
+  // The text of the field, from the number of options selected: without it, the field reads "2 undefined"
+  for (const select of [fruits, team]) {
+    select.withSelectAllDisplayerLabelFn = (count) => ({ one: `${count} selected`, other: `${count} selected` });
+  }
+  // Not an array: { mode: 'all' } or { mode: 'none' }, else the options checked ('include') or unchecked ('exclude')
+  fruits.value = { mode: 'exclude', values: [{ id: 2, name: 'Pear' }] };
+  fruits.addEventListener('valueChange', (event) => console.log(event.detail.mode, event.detail.values));
+</script>
+```
 
 `users`, `departments`, `establishments` and `treeSelect` are the Angular directives, created next to the select's component: their inputs are attributes or properties with the Angular name (`displayMeOption="false"`, `enableFormerEmployees`, `filters`…). Their URLs are fixed, as `Prisme.data` only answers the default ones.
 
