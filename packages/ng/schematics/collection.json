@@ -164,6 +164,14 @@
         "description": "Remplacement du `.label` déprécié par Numeric badge, Status badge ou Tag, avec un rapport de migration."
       }
     },
+    "lu-checkbox-switch": {
+      "description": "Replace the deprecated .checkbox and .switch with lu-checkbox-input and lu-switch-input in a lu-form-field, and write a migration report",
+      "factory": "./lu-checkbox-switch/index",
+      "schema": "./lu-checkbox-switch/schema.json",
+      "documentation": {
+        "description": "Remplacement des `.checkbox` et `.switch` dépréciés par `<lu-checkbox-input>` et `<lu-switch-input>` dans un `<lu-form-field>`, avec un rapport de migration."
+      }
+    },
     "reorder": {
       "description": "Make cdkDropList lists accessible with luReorder: keyboard and menu moves, announcements",
       "factory": "./reorder/index",

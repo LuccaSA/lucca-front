@@ -1263,6 +1263,7 @@ export default [
 		actions: `Remplacer par [Checkbox](https://prisme.lucca.io/94310e217/p/42c88e-checkbox).`,
 		urls: {
 			prisme: 'https://prisme.lucca.io/94310e217/p/04061d-checkbox',
+			schematics: 'https://github.com/LuccaSA/lucca-front/tree/master/packages/ng/schematics/lu-checkbox-switch',
 		},
 	},
 	{
@@ -1316,6 +1317,7 @@ export default [
 		actions: `Remplacer par [Switch](https://prisme.lucca.io/94310e217/p/39c7b7-switch).`,
 		urls: {
 			prisme: 'https://prisme.lucca.io/94310e217/p/15149b-switch',
+			schematics: 'https://github.com/LuccaSA/lucca-front/tree/master/packages/ng/schematics/lu-checkbox-switch',
 		},
 	},
 	{

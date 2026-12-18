@@ -1,5 +1,6 @@
 | Description | Versions | Commande |
 | --- | --- | --- |
+| Remplacement des `.checkbox` et `.switch` dépréciés par `<lu-checkbox-input>` et `<lu-switch-input>` dans un `<lu-form-field>`, avec un rapport de migration. | Prochaine version | `ng g @lucca-front/ng:lu-checkbox-switch` |
 | Remplacement du `.label` déprécié par Numeric badge, Status badge ou Tag, avec un rapport de migration. | 22.2+ | `ng g @lucca-front/ng:lu-label` |
 | Remplacement des classes dépréciées `.menu` par Horizontal navigation (`.horizontalNavigation`). | 22.2+ | `ng g @lucca-front/ng:menu` |
 | Remplacement des tirets saisis à la main dans les cellules vides des tableaux Lucca Front par `lu-no-value`. | 22.2+ | `ng g @lucca-front/ng:no-value` |
