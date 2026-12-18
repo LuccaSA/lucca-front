@@ -16,11 +16,18 @@ import { ChipsInputType } from './chips-input.type';
  * - `entries`: split a pasted or dropped text into several chips. Line breaks and tabs always do, for a list copied from a document,
  *   or from a column or a row of a spreadsheet.
  *   A free text may contain commas ("3,5", "12, rue de la Paix"): only email addresses are split on them.
+ *   A pasted list of addresses with display names keeps only the addresses (see `BRACKETED_ADDRESS`).
  */
 const DELIMITERS: Record<ChipsInputType, { keys: readonly string[]; entries: RegExp }> = {
 	text: { keys: [], entries: /[\t\r\n]/ },
 	email: { keys: [',', ';', ' '], entries: /[,;\s]/ },
 };
+
+/**
+ * An address between angle brackets, as a mail client copies it after the display name: `Dupont, Marie <marie.dupont@example.com>`.
+ * The capturing group keeps the address when the text is split on it.
+ */
+const BRACKETED_ADDRESS = /<([^<>]*@[^<>]*)>/;
 
 function hasModifier(event: KeyboardEvent): boolean {
 	return event.altKey || event.ctrlKey || event.metaKey;
@@ -217,10 +224,9 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	protected onInput(event: Event): void {
 		const text = (event.target as HTMLInputElement).value;
 		// During an IME composition, the text is not final yet: it is split once the composition ends
-		const entries = this.#delimiters().entries;
-		if (entries.test(text) && !(event as InputEvent).isComposing) {
+		if (this.#isList(text) && !(event as InputEvent).isComposing) {
 			// A typed delimiter never gets here (see onKeydown), nor a pasted one (see onPaste): this text was dropped, and every entry of the list becomes a chip
-			this.#addValues(text.split(entries));
+			this.#addValues(this.#splitEntries(text));
 			this.#setText('');
 			return;
 		}
@@ -230,8 +236,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	protected onPaste(event: ClipboardEvent): void {
 		const pasted = event.clipboardData?.getData('text/plain') ?? '';
 		// A single-line input drops the line breaks of a pasted text: the list is split before the browser joins its entries
-		const entries = this.#delimiters().entries;
-		if (!entries.test(pasted)) {
+		if (!this.#isList(pasted)) {
 			return;
 		}
 		event.preventDefault();
@@ -240,7 +245,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		const start = inputElement.selectionStart ?? text.length;
 		const end = inputElement.selectionEnd ?? text.length;
 		// Every entry of the list becomes a chip, along with the text around the caret
-		this.#addValues((text.slice(0, start) + pasted + text.slice(end)).split(entries));
+		this.#addValues(this.#splitEntries(text.slice(0, start) + pasted + text.slice(end)));
 		this.#setText('');
 	}
 
@@ -353,6 +358,27 @@ export class ChipsInputComponent implements ControlValueAccessor {
 			this.#addValues([this.text()]);
 		}
 		this.#setText('');
+	}
+
+	#isList(text: string): boolean {
+		return this.#delimiters().entries.test(text) || (this.type() === 'email' && BRACKETED_ADDRESS.test(text));
+	}
+
+	#splitEntries(text: string): string[] {
+		const entries = this.#delimiters().entries;
+		if (this.type() !== 'email' || !BRACKETED_ADDRESS.test(text)) {
+			return text.split(entries);
+		}
+		// A list copied from a mail client puts a display name before each address, which may contain commas and spaces:
+		// only the addresses are kept, the ones between angle brackets and the bare ones in between, which hold an @
+		return text.split(BRACKETED_ADDRESS).flatMap((part, index) =>
+			index % 2 === 1
+				? [part]
+				: part
+						.replace(/"[^"]*"/g, '')
+						.split(entries)
+						.filter((entry) => entry.includes('@')),
+		);
 	}
 
 	#addValues(texts: string[]): void {

@@ -30,9 +30,10 @@ Status: accepted · PR #5767
 
 - Enter validates the typed text in both; an email field also validates on comma, semicolon and space, which are then never typed in the text;
 - a pasted list is split on line breaks and tabs, as copied from a document or from a column or a row of a spreadsheet, and also on the delimiters of an email field;
+- in an email field, a pasted list with display names, as copied from a mail client (`Dupont, Marie <marie.dupont@example.com>; …`), keeps only the addresses: the ones between angle brackets, and the bare ones in between;
 - leaving the input turns the typed text into a chip, unless the focus goes to a chip.
 
-**Consequences** — Tab validates the text and moves to the next field in a single press. A free value is never split by a comma.
+**Consequences** — Tab validates the text and moves to the next field in a single press. A free value is never split by a comma. Splitting an email field on commas, semicolons and spaces never cuts an address, which can contain none of them as an `<input type="email">` defines it: only display names can, and they are dropped when the addresses are between angle brackets. Without angle brackets, nothing tells a name from an invalid address: its pieces show as invalid chips.
 
 **Rejected options** — Other delimiters, and Tab as a delimiter:
 

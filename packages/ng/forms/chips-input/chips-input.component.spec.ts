@@ -225,6 +225,43 @@ describe(ChipsInputComponent.name, () => {
 		expect(control.value).toEqual(['a@example.com', 'b@example.com', 'c@example.com', 'd@example.com']);
 	});
 
+	it('should keep only the addresses of a pasted list with display names in an email field', () => {
+		// Arrange
+		setup((h) => (h.type = 'email'));
+		// Act
+		paste('Dupont, Marie <marie.dupont@example.com>; Martin, Paul <paul.martin@example.com>');
+		// Assert
+		expect(control.value).toEqual(['marie.dupont@example.com', 'paul.martin@example.com']);
+	});
+
+	it('should keep the bare addresses and drop the quoted display names of a pasted list in an email field', () => {
+		// Arrange
+		setup((h) => (h.type = 'email'));
+		// Act
+		paste('"Dupont, Marie" <marie.dupont@example.com>, lea@example.com; "lea@example.com" <lea@example.com>');
+		// Assert
+		expect(control.value).toEqual(['marie.dupont@example.com', 'lea@example.com']);
+	});
+
+	it('should keep a pasted address with a display name even without separator in an email field', () => {
+		// Arrange
+		setup((h) => (h.type = 'email'));
+		// Act
+		const event = paste('<marie.dupont@example>');
+		// Assert
+		expect(event.defaultPrevented).toBe(true);
+		expect(control.value).toEqual(['marie.dupont@example']);
+	});
+
+	it('should keep the angle brackets of a pasted text in a text field', () => {
+		// Arrange
+		setup();
+		// Act
+		paste('Dupont, Marie <marie.dupont@example.com>\nLyon');
+		// Assert
+		expect(control.value).toEqual(['Dupont, Marie <marie.dupont@example.com>', 'Lyon']);
+	});
+
 	it('should split a pasted row of a spreadsheet on tabs in a text field', () => {
 		// Arrange
 		setup();

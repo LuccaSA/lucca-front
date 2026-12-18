@@ -25,7 +25,7 @@ export const EmailTEST = createTestStory(Email, async ({ canvasElement, step }) 
 	});
 
 	await step('Mouse: removes a chip with its delete button', async () => {
-		await userEvent.click(deleteButton(canvasElement, 'paul.martin@example'));
+		await userEvent.click(deleteButton(canvasElement, 'paul.martin@example, format invalide'));
 		await waitForAngular();
 		await expect(modelValue(canvasElement)).toEqual(['marie.dupont@example.com', 'contact@example.com']);
 		await expect(input).toHaveFocus();
@@ -43,6 +43,13 @@ export const EmailTEST = createTestStory(Email, async ({ canvasElement, step }) 
 		await waitForAngular();
 		await expect(modelValue(canvasElement)).toContain('e@example.com');
 		await expect(modelValue(canvasElement)).toContain('f@example.com');
+		await expect(input).toHaveValue('');
+	});
+
+	await step('Keyboard: a pasted list with display names keeps only the addresses', async () => {
+		await userEvent.paste('Dupont, Lea <lea.dupont@example.com>; Martin, Hugo <hugo.martin@example.com>');
+		await waitForAngular();
+		await expect(modelValue(canvasElement).slice(-2)).toEqual(['lea.dupont@example.com', 'hugo.martin@example.com']);
 		await expect(input).toHaveValue('');
 	});
 
