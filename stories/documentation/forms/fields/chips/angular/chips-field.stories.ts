@@ -1,28 +1,26 @@
 import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions, useControlledStoryModel } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 import { JsonPipe } from '@angular/common';
+import { LOCALE_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
-import { CHIPS_INPUT_TYPE, ChipsInputComponent, ChipsInputType, luTextfieldTranslations } from '@lucca-front/ng/forms';
+import { CHIPS_INPUT_TYPE, ChipsInputComponent, luTextfieldTranslations } from '@lucca-front/ng/forms';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
+import { KbdComponent } from '@lucca-front/ng/kbd';
+import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 type ChipsFieldStory = ChipsInputComponent & FormFieldComponent & { value: string[]; required: boolean; disabled: boolean; validateEmails: boolean };
 
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
-// The keys that validate a chip depend on the type of the field
-const HELP: Record<ChipsInputType, string> = {
-	text: 'Appuyez sur Entrée pour valider chaque valeur.',
-	email: 'Appuyez sur Entrée, virgule, point-virgule ou espace pour valider chaque adresse.',
-};
-
 const meta = {
 	title: 'Documentation/Forms/Fields/ChipsField/Angular',
 	decorators: [
 		moduleMetadata({
-			imports: [ChipsInputComponent, FormFieldComponent, FormsModule, StoryModelDisplayComponent, JsonPipe],
+			imports: [ChipsInputComponent, FormFieldComponent, FormsModule, KbdComponent, StoryModelDisplayComponent, JsonPipe],
 		}),
+		// The story is written in French: the keys and the labels of the field follow
+		applicationConfig({ providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] }),
 	],
 	argTypes: {
 		label: {
@@ -112,34 +110,63 @@ const meta = {
 
 export default meta;
 
-export const Basic: StoryObj<ChipsFieldStory> = {
-	render: (args) => {
-		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, required, disabled, value, validateEmails, unkillableValues, ...inputArgs } = args;
-		const model = useControlledStoryModel(value);
-		// Without a message of its own, the story explains the keys of the selected type
-		const message = inlineMessage || HELP[inputArgs.type ?? 'text'];
-		return {
-			props: { model, required, disabled, isChipValid: validateEmails ? isEmail : null, unkillableValues },
-			template: cleanupTemplate(`<lu-form-field ${generateInputs({ label, hiddenLabel, tooltip, inlineMessage: message, inlineMessageState, size, width, presentation }, meta.argTypes)}>
+const render: StoryObj<ChipsFieldStory>['render'] = (args) => {
+	const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, required, disabled, value, validateEmails, unkillableValues, ...inputArgs } = args;
+	const model = useControlledStoryModel(value);
+	return {
+		props: { model, required, disabled, isChipValid: validateEmails ? isEmail : null, unkillableValues, inlineMessage, type: inputArgs.type },
+		// Without a message of its own, the field explains the keys that validate a chip, which depend on its type
+		// A span keeps the spaces around the keys: the content of a templated inline message is laid out with flex
+		template: cleanupTemplate(`<ng-template #help>
+	@if (type === 'email') {
+		<span>Appuyez sur <lu-kbd keys="Enter" />, <lu-kbd keys="," />, <lu-kbd keys=";" /> ou <lu-kbd keys=" " /> pour valider chaque adresse.</span>
+	} @else {
+		<span>Appuyez sur <lu-kbd keys="Enter" /> pour valider chaque valeur.</span>
+	}
+</ng-template>
+<lu-form-field [inlineMessage]="inlineMessage || help" ${generateInputs({ label, hiddenLabel, tooltip, inlineMessageState, size, width, presentation }, meta.argTypes)}>
 	<lu-chips-input [(ngModel)]="model.example" [required]="required" [disabled]="disabled" [isChipValid]="isChipValid" [unkillableValues]="unkillableValues"${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`),
-		};
-	},
+	};
+};
+
+const commonArgs = {
+	hiddenLabel: false,
+	tooltip: '',
+	inlineMessage: '',
+	inlineMessageState: null,
+	presentation: false,
+	required: true,
+	disabled: false,
+	placeholder: '',
+	hasClearer: true,
+};
+
+export const Email: StoryObj<ChipsFieldStory> = {
+	render,
 	args: {
+		...commonArgs,
 		label: 'Destinataires',
-		hiddenLabel: false,
-		tooltip: '',
-		inlineMessage: '',
-		inlineMessageState: null,
-		presentation: false,
-		required: true,
-		disabled: false,
 		type: 'email',
-		placeholder: '',
-		hasClearer: true,
 		unkillableValues: ['contact@example.com'],
 		value: ['marie.dupont@example.com', 'paul.martin@example', 'contact@example.com'],
 		validateEmails: true,
+	},
+};
+
+// Free values may contain commas and spaces: a text field keeps them in the chip
+export const Text: StoryObj<ChipsFieldStory> = {
+	render,
+	argTypes: {
+		validateEmails: { table: { disable: true } },
+	},
+	args: {
+		...commonArgs,
+		label: 'Mots-clés',
+		type: 'text',
+		unkillableValues: [],
+		value: ['Paris, 15e', 'Télétravail', '3,5 jours'],
+		validateEmails: false,
 	},
 };

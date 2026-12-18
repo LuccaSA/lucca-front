@@ -1,5 +1,12 @@
 # chipsfield — Code & Implementation
 
+**Sommaire**
+
+- Angular
+  - Field
+- HTML/CSS
+  - Field
+
 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-forms-fields-chipsfield-angular--docs)
 
 ## Angular
@@ -8,21 +15,79 @@
 
 ```js
 import { JsonPipe } from '@angular/common';
+import { LOCALE_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
-import { CHIPS_INPUT_TYPE, ChipsInputComponent, ChipsInputType, luTextfieldTranslations } from '@lucca-front/ng/forms';
+import { CHIPS_INPUT_TYPE, ChipsInputComponent, luTextfieldTranslations } from '@lucca-front/ng/forms';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
+import { KbdComponent } from '@lucca-front/ng/kbd';
 ```
 
 ```html
-<lu-form-field>
+<ng-template #help>
+	@if (type === "email") {
+		<span>
+			Appuyez sur
+			<lu-kbd keys="Enter" />
+			,
+			<lu-kbd keys="," />
+			,
+			<lu-kbd keys=";" />
+			ou
+			<lu-kbd keys=" " />
+			pour valider chaque adresse.
+		</span>
+	} @else {
+		<span>
+			Appuyez sur
+			<lu-kbd keys="Enter" />
+			pour valider chaque valeur.
+		</span>
+	}
+</ng-template>
+<lu-form-field [inlineMessage]="inlineMessage || help">
 	<lu-chips-input
 		[(ngModel)]="model.example"
 		[required]="required"
 		[disabled]="disabled"
 		[isChipValid]="isChipValid"
 		[unkillableValues]="unkillableValues"
+		hasClearer
 		type="email"
+	/>
+</lu-form-field>
+<pr-story-model-display>{{ model.example | json }}</pr-story-model-display>
+```
+
+```html
+<ng-template #help>
+	@if (type === "email") {
+		<span>
+			Appuyez sur
+			<lu-kbd keys="Enter" />
+			,
+			<lu-kbd keys="," />
+			,
+			<lu-kbd keys=";" />
+			ou
+			<lu-kbd keys=" " />
+			pour valider chaque adresse.
+		</span>
+	} @else {
+		<span>
+			Appuyez sur
+			<lu-kbd keys="Enter" />
+			pour valider chaque valeur.
+		</span>
+	}
+</ng-template>
+<lu-form-field [inlineMessage]="inlineMessage || help">
+	<lu-chips-input
+		[(ngModel)]="model.example"
+		[required]="required"
+		[disabled]="disabled"
+		[isChipValid]="isChipValid"
+		[unkillableValues]="unkillableValues"
 		hasClearer
 	/>
 </lu-form-field>
@@ -39,6 +104,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 @forward '@lucca-front/scss/src/components/clear';
 @forward '@lucca-front/scss/src/components/formLabel';
 @forward '@lucca-front/scss/src/components/inlineMessage';
+@forward '@lucca-front/scss/src/components/kbd';
 ```
 
 ```html
@@ -84,7 +150,20 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 	<div class="inlineMessage" id="IDmessage">
 		<span aria-hidden="true" class="lucca-icon inlineMessage-statusIcon"></span>
 		<p class="inlineMessage-content">
-			Appuyez sur Entrée, virgule, point-virgule ou espace pour valider chaque adresse.
+			Appuyez sur
+			<span class="kbdWrapper">
+				<kbd class="kbd">
+					<span aria-hidden="true" class="lucca-icon icon-arrowEnter mod-XXS"></span>
+					<span class="pr-u-mask">Entrée</span>
+				</kbd>
+			</span>
+			,
+			<span class="kbdWrapper"><kbd class="kbd">,</kbd></span>
+			,
+			<span class="kbdWrapper"><kbd class="kbd">;</kbd></span>
+			ou
+			<span class="kbdWrapper"><kbd class="kbd">Espace</kbd></span>
+			pour valider chaque adresse.
 		</p>
 	</div>
 </div>
