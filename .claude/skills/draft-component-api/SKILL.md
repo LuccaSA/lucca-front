@@ -16,7 +16,8 @@ Ce skill produit, **dans la conversation**, une proposition de contrat d’inter
 Ce skill est lancé automatiquement par `create-feature-issue` dès qu’un lien Figma est fourni. Dans ce cas :
 
 - ne pas redemander les sources ni relire la guideline : utiliser celles déjà collectées (sauter l’étape 1 et la lecture de l’étape 3) ;
-- produire la proposition complète (étape 8) comme d’habitude : `create-feature-issue` en reprend le tableau et les questions ouvertes dans l’issue, et garde les renommages Figma dans la conversation ;
+- produire la proposition complète (étape 8) comme d’habitude, **puis faire la revue des questions ouvertes** (une par une, via `AskUserQuestion`) avant de rendre la main : l’appel depuis un autre skill ne la dispense pas. Chaque question a, en plus des options, une option **« À trancher avec le design »** : la question reste alors ouverte ;
+- rendre le **contrat consolidé** et les seules questions restées ouvertes : `create-feature-issue` reprend le tableau et ces questions dans l’issue, et garde les renommages Figma dans la conversation ;
 - ne pas proposer d’ouvrir une issue dans les suites possibles.
 
 ## 1. Collecter les sources
