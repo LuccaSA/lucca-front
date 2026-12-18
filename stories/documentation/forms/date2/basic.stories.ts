@@ -57,7 +57,7 @@ const meta = {
 		},
 		getCellInfo: {
 			control: false,
-			description: 'Fonction appelée pour chaque cellule afin de personnaliser son statut : classes, désactivation, sélection (voir la story SelectDay).',
+			description: 'Fonction appelée pour chaque cellule pour personnaliser son statut : classes, désactivation, sélection.',
 			table: { category: 'inputs', type: { summary: '(date: Date, displayMode: CalendarMode | null) => CellStatus' } },
 		},
 		date: {

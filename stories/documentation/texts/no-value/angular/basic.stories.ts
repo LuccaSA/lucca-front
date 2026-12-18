@@ -20,8 +20,7 @@ export default {
 	argTypes: {
 		alt: {
 			control: { type: 'text' },
-			description:
-				'Texte lu par les lecteurs d’écran à la place du tiret. Par défaut, « Non renseigné », et rien quand le tiret est le seul contenu d’une cellule de tableau (le lecteur d’écran l’annonce déjà vide). Une chaîne vide ne lit rien.',
+			description: 'Texte lu par les lecteurs d’écran à la place du tiret. Par défaut : « Non renseigné ».',
 			table: { category: 'inputs', type: { summary: 'string' } },
 		},
 		tableCell: {

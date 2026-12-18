@@ -87,7 +87,7 @@ const meta = {
 			table: { category: 'inputs (form-field)' },
 		},
 		counter: {
-			description: 'Indique le nombre de caractères maximum du champ. Cette information n’est présente qu’à titre indicatif. La longueur du champ doit également être limitée via formControl.',
+			description: 'Nombre maximum de caractères, à titre indicatif : la longueur doit aussi être limitée par le FormControl.',
 			table: { category: 'inputs (form-field)', defaultValue: { summary: '0' } },
 		},
 		disableSpellcheck: {

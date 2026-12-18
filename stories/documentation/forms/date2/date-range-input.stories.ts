@@ -60,7 +60,7 @@ const meta = {
 		calendarMode: {
 			control: 'select',
 			options: setStoryOptions(CALENDAR_MODE),
-			description: 'Vue affichée par le calendrier à l’ouverture (jour, mois ou année), indépendamment du mode de sélection. Vaut `mode` par défaut. Two-way.',
+			description: 'Vue du calendrier à l’ouverture (jour, mois ou année), indépendante du mode de sélection. Vaut `mode` par défaut.',
 			table: { category: 'models', type: { summary: 'CalendarMode | null' } },
 		},
 		focusedDate: {
@@ -93,8 +93,9 @@ const meta = {
 			table: { category: 'inputs' },
 		},
 		shortcuts: {
+			control: false,
 			description: 'Définit une liste de sélection rapide de périodes',
-			table: { category: 'inputs' },
+			table: { category: 'inputs', type: { summary: 'CalendarShortcut[]' } },
 		},
 		hasTodayButton: {
 			description: 'Ajoute un bouton pour sélectionner la date du jour.',
@@ -155,6 +156,8 @@ export default meta;
 export const Basic: StoryObj<DateRangeInputComponent & { selected: DateRange; presentation: boolean }> = {
 	args: {
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',
@@ -205,6 +208,8 @@ export const WithShortcuts: StoryObj<DateRangeInputComponent & { selected: DateR
 	},
 	args: {
 		hideToday: false,
+		hasTodayButton: false,
+		placeholder: '',
 		hideWeekend: false,
 		clearable: false,
 		clearBehavior: 'clear',

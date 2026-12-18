@@ -1,7 +1,7 @@
 import { createTestStory } from '@/helpers/stories';
 import { pickDay, waitForAngular } from '@/helpers/test';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
-import meta, { Basic, DefaultValue } from '@/stories/forms/filter-pills/angular/date-filter-pill.stories';
+import meta, { Basic } from '@/stories/forms/filter-pills/angular/date-filter-pill.stories';
 import { DateRange } from '@lucca-front/ng/date2';
 import { FilterPillComponent } from '@lucca-front/ng/filter-pills';
 import { StoryObj } from '@storybook/angular-vite';
@@ -10,6 +10,31 @@ export default {
 	...meta,
 	title: 'E2E/FilterPill/Date',
 	tags: ['!autodocs'],
+};
+
+// Variant kept for the tests only: the documentation shows the default value through the `defaultValue` control of the FilterPills story
+const DefaultValue: StoryObj<FilterPillComponent> = {
+	render: () => {
+		return {
+			props: {
+				defaultDate: new Date(2025, 0, 1),
+				example: new Date(2025, 0, 1),
+				defaultPeriod: { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) },
+				examplePeriod: { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) },
+			},
+			template: `<lu-filter-pill label="Date de début" name="startDate">
+<lu-date-input [(ngModel)]="example" [defaultValue]="defaultDate" /></lu-filter-pill>
+
+<pr-story-model-display>{{ example }}</pr-story-model-display>
+
+<hr class="divider pr-u-marginBlock400" />
+
+<lu-filter-pill label="Période" name="periode"><lu-date-range-input [(ngModel)]="examplePeriod" [defaultValue]="defaultPeriod" /></lu-filter-pill>
+
+<pr-story-model-display>{{ examplePeriod | json }}</pr-story-model-display>
+`,
+		};
+	},
 };
 
 export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) => {

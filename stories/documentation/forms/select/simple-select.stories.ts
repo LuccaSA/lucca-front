@@ -111,7 +111,7 @@ export const InputWidth = generateStory({
 				name: '↳ widthOnInput',
 				if: { arg: 'width', truthy: true },
 				control: { type: 'boolean' },
-				description: 'Applique la largeur sur le select plutôt que sur le <lu-form-field>, afin que le label et le message d’aide conservent toute la largeur disponible.',
+				description: 'Applique la largeur au select plutôt qu’au <lu-form-field> : le label et le message d’aide gardent toute la largeur.',
 				table: { category: 'inputs' },
 			},
 		},
@@ -142,7 +142,7 @@ export const WithFormField = generateStory({
 	},
 	storyPartial: {
 		argTypes: {
-			clearable: { control: { type: 'boolean' } },
+			clearable: { control: { type: 'boolean' }, table: { category: 'inputs' } },
 		},
 	},
 });
@@ -613,6 +613,9 @@ export const Tree = generateStory({
 		'@lucca-front/ng/tree-select': ['TreeSelectDirective'],
 	},
 	storyPartial: {
+		argTypes: {
+			groupingFn: HiddenArgType,
+		},
 		args: {
 			groupingFn: (legume: ILegume, items: ILegume[]) => {
 				const parent = items.find((l) => l.color === legume.color);

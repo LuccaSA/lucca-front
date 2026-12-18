@@ -41,7 +41,7 @@ const meta = {
 			table: { category: 'inputs' },
 		},
 		noOverflow: {
-			description: 'Désactive le défilement horizontal du tableau. Celui-ci prendra alors la place nécessaire pour afficher tout son contenu.',
+			description: 'Désactive le défilement horizontal : le tableau prend la place nécessaire pour afficher tout son contenu.',
 			table: { category: 'inputs' },
 		},
 		sticky: {

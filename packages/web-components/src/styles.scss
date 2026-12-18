@@ -9,6 +9,13 @@
 @use '@lucca-front/scss/src/main-all' as scss;
 @use '../../ng/styles/main' as ng;
 
+// Set by `legalEntitiesEstablishments` on its host, which is not the select here: the directive is created next to it.
+@layer mods {
+	.multiSelect[legalEntitiesEstablishments] {
+		--components-multiSelect-displayerChip-maxInlineSize: 12rem;
+	}
+}
+
 // `<html data-product="cleemy">` switches the product range at runtime, as `$product` does at build time (see `commons/vars`).
 @layer base {
 	@each $range in config.$palettesOtherProduct {

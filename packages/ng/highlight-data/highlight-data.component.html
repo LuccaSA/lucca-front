@@ -1,11 +1,24 @@
-<dl class="highlightData-content">
-	<dt class="highlightData-content-title"><ng-container *luPortal="heading()" /></dt>
-	<dd class="highlightData-content-value"><ng-container *luPortal="value()" /></dd>
-	@if (subText(); as subText) {
-		<dd class="highlightData-content-subText"><ng-container *luPortal="subText" /></dd>
-	}
-	<dd class="highlightData-content-action"><ng-content /></dd>
-</dl>
+@if (heading(); as heading) {
+	<dl class="highlightData-content">
+		<dt class="highlightData-content-title"><ng-container *luPortal="heading" /></dt>
+		<dd class="highlightData-content-value"><ng-container *luPortal="value()" /></dd>
+		@if (subText(); as subText) {
+			<dd class="highlightData-content-subText"><ng-container *luPortal="subText" /></dd>
+		}
+		<dd class="highlightData-content-action"><ng-container *ngTemplateOutlet="action" /></dd>
+	</dl>
+} @else {
+	<!-- Without a heading, nothing describes the value: a description list would expose an empty term -->
+	<div class="highlightData-content">
+		<div class="highlightData-content-value"><ng-container *luPortal="value()" /></div>
+		@if (subText(); as subText) {
+			<div class="highlightData-content-subText"><ng-container *luPortal="subText" /></div>
+		}
+		<div class="highlightData-content-action"><ng-container *ngTemplateOutlet="action" /></div>
+	</div>
+}
+
+<ng-template #action><ng-content /></ng-template>
 
 @if (bubble() || illustration()) {
 	<div class="highlightData-illustrations">

@@ -45,6 +45,22 @@ export default {
 			control: false,
 			table: { category: 'outputs', type: { summary: 'ReorderEvent' } },
 		},
+		infos: {
+			description: 'Affiche des informations complémentaires (`resourceCardInfos`).',
+			table: { category: 'story' },
+		},
+		content: {
+			description: 'Affiche un contenu (`resourceCardContent`).',
+			table: { category: 'story' },
+		},
+		illustration: {
+			description: 'Affiche une illustration (`resourceCardIllustration`).',
+			table: { category: 'story' },
+		},
+		action: {
+			description: 'Affiche une action secondaire (`resourceCardAction`).',
+			table: { category: 'story' },
+		},
 	},
 	decorators: [
 		moduleMetadata({

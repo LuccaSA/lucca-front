@@ -47,8 +47,8 @@ import { DateInputComponent } from '@lucca-front/ng/date2';
 | `calendarModeInput` | `calendarMode` | `CalendarMode \| null` | `null` | — | — | — |
 | `autocomplete` | `autocomplete` | `AutoFill` | `'off'` | — | — | — |
 | `placeholder` | `placeholder` | `string` | — | — | — | — |
-| `disableOverflow` | `disableOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `hideOverflow` | `hideOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `disableOverflow` | `disableOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | Empêche la sélection des jours du mois précédent ou suivant sur la vue du mois en cours. |
+| `hideOverflow` | `hideOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | Masque les jours du mois précédent ou suivant sur la vue du mois en cours. |
 | `widthAuto` | `widthAuto` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `humanized` | `humanized` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `defaultValue` | `defaultValue` | `unknown` | `null` | — | `transformDateInputToDate` | — |

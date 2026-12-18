@@ -14,7 +14,7 @@ export default {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Désactive les liens des sections 2 à 4 via l’attribut HTML `disabled` posé sur les `<a>` (ni le composant ni la directive n’exposent d’input dédié).',
+			description: 'Désactive les liens des sections 2 à 4 via l’attribut HTML `disabled` des `<a>`.',
 			table: { category: 'story' },
 		},
 	},

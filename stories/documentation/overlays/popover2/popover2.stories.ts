@@ -165,6 +165,7 @@ export const Basic: StoryObj<PopoverStoryArgs> = {
 		luPopoverDisabled: false,
 		luPopoverPosition: 'above',
 		luPopoverNoCloseButton: false,
+		luPopoverBackdrop: false,
 		luPopoverMaxBlockSize: '',
 		luPopoverMaxInlineSize: '',
 	},

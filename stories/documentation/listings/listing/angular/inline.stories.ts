@@ -98,6 +98,9 @@ export const Template: StoryObj<Omit<ListingComponent, 'size'> & ListingItemComp
 	args: {
 		type: '',
 		divider: false,
+		ordered: false,
+		orderedFancy: false,
+		reversed: false,
 		defaultIcon: 'heart',
 		icon: 'foodCroissant',
 		size: '',

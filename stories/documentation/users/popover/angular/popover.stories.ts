@@ -41,29 +41,44 @@ export default {
 	},
 } as Meta;
 
-const triggerAttributes = `type="button" class="userPopover_trigger" [luUserPopover]="luUserPopover" [luUserPopoverDisabled]="luUserPopoverDisabled" [luPopoverOpenDelay]="luPopoverOpenDelay" [luPopoverCloseDelay]="luPopoverCloseDelay" translate="no"`;
-
-export const Basic: StoryObj<UserPopoverStory & { customContent: string }> = {
-	render: ({ customContent, ...args }) => ({
-		props: args,
-		template: customContent
-			? `<button ${triggerAttributes} [luUserPopoverCustomContent]="customContent">{{ luUserPopover | luUserDisplay: 'lf' }}</button>
-<ng-template #customContent let-user>${customContent}</ng-template>`
-			: `<button ${triggerAttributes}>{{ luUserPopover | luUserDisplay: 'lf' }}</button>`,
-	}),
+export const Basic: StoryObj<UserPopoverStory & { luUserPopoverCustomContent: string }> = {
+	render: ({ luUserPopoverCustomContent, ...args }) => {
+		// Only the inputs set to a non-default value are written, to keep the displayed source short
+		const attributes = [
+			'type="button"',
+			'class="userPopover_trigger"',
+			'[luUserPopover]="luUserPopover"',
+			args.luUserPopoverDisabled ? '[luUserPopoverDisabled]="true"' : '',
+			args.luPopoverOpenDelay !== 300 ? `luPopoverOpenDelay="${args.luPopoverOpenDelay}"` : '',
+			args.luPopoverCloseDelay !== 100 ? `luPopoverCloseDelay="${args.luPopoverCloseDelay}"` : '',
+			luUserPopoverCustomContent ? '[luUserPopoverCustomContent]="customContent"' : '',
+			'translate="no"',
+		]
+			.filter(Boolean)
+			.join(' ');
+		const customContentTemplate = luUserPopoverCustomContent ? `\n<ng-template #customContent let-user>${luUserPopoverCustomContent}</ng-template>` : '';
+		return {
+			props: args,
+			template: `<button ${attributes}>{{ luUserPopover | luUserDisplay: 'lf' }}</button>${customContentTemplate}`,
+		};
+	},
 	argTypes: {
-		customContent: { control: { type: 'text' }, description: 'Template content, `user` is available in the template context.' },
+		luUserPopoverCustomContent: {
+			control: { type: 'text' },
+			description: 'Ajoute un contenu personnalisé en bas de la popover. Le collaborateur est disponible avec `let-user`.',
+			table: { category: 'inputs', type: { summary: 'TemplateRef<LuUserPopoverCustomContentContext> | null' }, defaultValue: { summary: 'null' } },
+		},
 	},
 	args: {
 		luUserPopover: finn,
 		luUserPopoverDisabled: false,
 		luPopoverOpenDelay: 300,
 		luPopoverCloseDelay: 100,
-		customContent: '',
+		luUserPopoverCustomContent: '',
 	},
 	parameters: {
 		controls: {
-			include: ['luUserPopover', 'luUserPopoverDisabled', 'luPopoverOpenDelay', 'luPopoverCloseDelay', 'customContent'],
+			include: ['luUserPopover', 'luUserPopoverDisabled', 'luPopoverOpenDelay', 'luPopoverCloseDelay', 'luUserPopoverCustomContent'],
 		},
 	},
 };

@@ -5,6 +5,7 @@ import { mergeConfig, UserConfig } from 'vite';
 import { dirname } from 'path';
 
 import { fileURLToPath } from 'url';
+import { argTypesCategoryOrder } from './plugins/argtypes-category-order';
 
 /**
  * This function is used to resolve the absolute path of a package.
@@ -30,6 +31,13 @@ const config: StorybookConfig = {
 	staticDirs: ['./public'],
 	viteFinal: async (config) => {
 		const userConfig: UserConfig = {
+			// In dev, `@storybook/addon-docs/blocks` is pre-bundled: the optimizer runs its own plugins.
+			plugins: [argTypesCategoryOrder()],
+			optimizeDeps: {
+				rolldownOptions: {
+					plugins: [argTypesCategoryOrder()],
+				},
+			},
 			// Mirror the CSS pipeline the published package ships (sass + autoprefixer, see build.js).
 			css: {
 				transformer: 'postcss',
