@@ -3,7 +3,7 @@ import { createSourceFile, forEachChild, isIdentifier, ScriptTarget } from 'type
 import { createVisitor, replaceComponentInput, replaceComponentInputName, updateAngularTemplate } from './angular-template';
 import { applyUpdates, FileUpdate, updateContent } from './file-update';
 import { HtmlAst, HtmlAstVisitor, removeAttributeUpdate } from './html-ast';
-import { migrateFile } from './schematics';
+import { isIgnoredPath, migrateFile } from './schematics';
 
 /**
  * Describes how to migrate a deprecated HTML input attribute on a given element selector:
@@ -71,7 +71,7 @@ export class DeprecatedMapper {
 
 	run() {
 		this.tree.visit((path, entry) => {
-			if (path.includes('node_modules') || !entry) {
+			if (isIgnoredPath(path) || !entry) {
 				return;
 			}
 

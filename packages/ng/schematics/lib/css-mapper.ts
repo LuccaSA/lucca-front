@@ -6,7 +6,7 @@ import { applyUpdates, FileUpdate, updateContent } from './file-update';
 import { HtmlAst, HtmlAstVisitor, updateCssClassNames } from './html-ast';
 import { currentSchematicContext } from './lf-schematic-context';
 import { expand } from './schematic.utils';
-import { migrateFile } from './schematics';
+import { isIgnoredPath, migrateFile } from './schematics';
 import { PostCssLib, PostCssScssLib, PostCssSelectorParserLib, updateCSSClassNamesInRules, updateCSSVariableNames, updateMixinNames, updateRgbaToTransparentize } from './scss-ast';
 import { replaceStringLiterals } from './typescript-ast';
 
@@ -40,7 +40,7 @@ export class CssMapper {
 		const { postcssSelectorParser } = await import('../lib/local-deps/postcss-selector-parser.js');
 		const { postCss } = await import('../lib/local-deps/postcss.js');
 		this.tree.visit((path, entry) => {
-			if (path.includes('node_modules') || !entry) {
+			if (isIgnoredPath(path) || !entry) {
 				return;
 			}
 			if (path.endsWith('.scss')) {

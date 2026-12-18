@@ -24,6 +24,7 @@ import {
 	currentSchematicContext,
 	HtmlAst,
 	HtmlAstVisitor,
+	isIgnoredPath,
 	migrateFile,
 	PostCssScssLib,
 	PostCssSelectorParserLib,
@@ -115,7 +116,7 @@ export default (options?: SchematicContextOpts): Rule => {
 		// `.menu` and `.pageHeader.mod-withMenu` depend on their context: migrated first, while the children still
 		// carry their deprecated names, which prove the context.
 		tree.visit((path, entry) => {
-			if (path.includes('node_modules') || !entry || LUCCA_UI_PATH.test(path)) {
+			if (isIgnoredPath(path) || !entry || LUCCA_UI_PATH.test(path)) {
 				return;
 			}
 			if (path.endsWith('.html')) {
@@ -165,7 +166,7 @@ function conflictingPackage(tree: Tree): string | undefined {
 function collectStylesWithMenuTemplate(tree: Tree): Set<string> {
 	const styles = new Set<string>();
 	tree.visit((path, entry) => {
-		if (path.includes('node_modules') || !entry || !path.endsWith('.ts') || path.endsWith('.d.ts')) {
+		if (isIgnoredPath(path) || !entry || !path.endsWith('.ts') || path.endsWith('.d.ts')) {
 			return;
 		}
 		for (const component of parseComponents(path, entry.content.toString())) {
