@@ -26,8 +26,8 @@ node -p "try { require(require('os').homedir() + '/.claude/auto-labels.state.jso
 Sans fichier, le passage couvre les 7 derniers jours. Lister ensuite, `<since>` étant cette date :
 
 ```bash
-gh pr list -R LuccaSA/lucca-front --state open --search "created:>=<since>" --limit 100 --json number,title,body,files,labels,headRefName
-gh issue list -R LuccaSA/lucca-front --state open --search "created:>=<since>" --limit 100 --json number,title,body,labels,issueType
+gh pr list -R LuccaSA/lucca-front --state open --search "created:>=<since>" --limit 1000 --json number,title,body,files,labels,headRefName
+gh issue list -R LuccaSA/lucca-front --state open --search "created:>=<since>" --limit 1000 --json number,title,body,labels,issueType
 ```
 
 Écarter les PR de sync (`chore/sync-*`) et de release (`release/*`) : leurs changements sont déjà labellisés sur leurs propres PR.
@@ -104,7 +104,7 @@ gh issue edit <n> -R LuccaSA/lucca-front --add-label "<label>"
 Puis, sans numéro passé en argument, enregistrer l'heure de début notée à l'étape 1 (pas l'heure de fin, pour ne pas sauter les items créés pendant le passage) :
 
 ```bash
-printf '{ "since": "%s" }\n' "<heure de début>" > ~/.claude/auto-labels.state.json
+mkdir -p ~/.claude && printf '{ "since": "%s" }\n' "<heure de début>" > ~/.claude/auto-labels.state.json
 ```
 
 Sans validation, ne rien poser et ne pas toucher à la date.

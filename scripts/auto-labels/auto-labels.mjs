@@ -32,9 +32,10 @@ export function titleLabels(title) {
 	return [...(TYPE_LABELS[type] ?? []), ...(match.groups.breaking ? [BREAKING] : [])];
 }
 
-/** Deprecate when an added line of the diff marks something as deprecated. */
+/** Deprecate when an added line of a published package marks something as deprecated (not a skill or a script that talks about it). */
 export function diffLabels(files) {
-	const deprecates = files.some(({ patch = '' }) =>
+	const deprecates = files.some(({ filename, patch = '' }) =>
+		filename.startsWith('packages/') &&
 		patch.split('\n').some((line) => line.startsWith('+') && !line.startsWith('+++') && DEPRECATION.test(line)),
 	);
 	return deprecates ? [DEPRECATE] : [];
@@ -47,7 +48,8 @@ function plan(kind, number, steps) {
 
 	if (kind === 'pr') {
 		const { head } = ghJson(`repos/${REPO}/pulls/${number}`)[0];
-		// A sync or release pull request carries changes already labeled on their own pull requests
+		// A sync or release pull request carries changes already labeled on their own pull requests: the diff rule skips it.
+		// The title rule does not: a sync pull request is Technical, and a release title (`Release X.Y`) matches no type.
 		const aggregate = head.ref.startsWith('chore/sync-') || head.ref.startsWith('release/');
 		if (steps.includes('title')) add(titleLabels(item.title));
 		if (steps.includes('diff') && !aggregate) add(diffLabels(ghJson(`repos/${REPO}/pulls/${number}/files?per_page=100`)));
@@ -68,17 +70,10 @@ function apply(number, labels, dryRun) {
 	if (!dryRun) gh('api', '--method', 'POST', `repos/${REPO}/issues/${number}/labels`, ...labels.flatMap((l) => ['-f', `labels[]=${l}`]));
 }
 
-/** What to run for a GitHub event: the title rules when the title can have changed, the diff rule when the code can have changed */
+/** Both rules run on every event: a pending run can be replaced by a later one, which must still catch up on the title and the diff. */
 function fromEvent() {
 	const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-	const steps = {
-		opened: ['title', 'diff'],
-		reopened: ['title', 'diff'],
-		ready_for_review: ['title', 'diff'],
-		edited: event.changes?.title ? ['title'] : [],
-		synchronize: ['diff'],
-	}[event.action] ?? [];
-	return { kind: 'pr', number: event.pull_request.number, steps };
+	return { kind: 'pr', number: event.pull_request.number, steps: ['title', 'diff'] };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
