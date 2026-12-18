@@ -5,29 +5,50 @@
 - Import
 - Basic Usage
 - API Reference
+  - BoxDisclosureComponent (component)
   - BoxComponent (component)
   - Injection tokens
+- Type definitions
 - Related files
 - Changelog
   - 22.0.5
   - 22.0.0
   - Notes de release (ZeroHeight)
 
-> Container that groups content on a background, optionally dismissible or with an arrow.
+> Container that groups content on a background: dismissible or with an arrow up to 22.1; from 22.2, with a heading, themes and an illustration, and collapsible as `lu-box-disclosure`.
 
 ## Import
 
 ```typescript
-import { BoxComponent } from '@lucca-front/ng/box';
+import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 ```
 
 ## Basic Usage
 
 ```html
-<lu-box (killed)="onKilled()">Lorem ipsum dolor sit amet</lu-box>
+<lu-box heading="Title" subheading="Subheading" headingLevel="3">Custom content</lu-box>
 ```
 
 ## API Reference
+
+### BoxDisclosureComponent (component)
+
+**Selector:** `lu-box-disclosure`
+
+#### Inputs
+
+| Property | Binding name | Type | Default | Required | Transform | Description |
+|----------|-------------|------|---------|----------|-----------|-------------|
+| `theme` | `theme` | `'white' \| 'neutral' \| 'sunken' \| 'fancyWhite' \| 'fancyLight' \| 'fancyDark'` | `'white'` | — | — | Couleur de fond de la box. Les thèmes fancy* mettent la box en avant. |
+| `heading` | `heading` | `PortalContent` | — | ✅ | — | Titre de la box. [PortalContent] |
+| `subheading` | `subheading` | `PortalContent` | — | — | — | Sous-titre affiché sous le titre. [PortalContent] |
+| `metadata` | `metadata` | `string[] \| PortalContent` | — | — | — | Infos courtes avant le chevron, panneau replié. Un template ne doit contenir aucun élément interactif. [PortalContent] |
+
+#### Models (two-way binding)
+
+| Property | Type | Required | Notes |
+|----------|------|----------|-------|
+| `open` | `unknown` | — | — |
 
 ### BoxComponent (component)
 
@@ -38,16 +59,24 @@ import { BoxComponent } from '@lucca-front/ng/box';
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `toggle` | `toggle` | `boolean` | `false` | — | `luBooleanAttribute` | Applique le style « toggle » (classe mod-toggle, dépréciée). Préférer withArrow. |
-| `neutral` | `neutral` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un fond gris. |
-| `killable` | `killable` | `boolean` | `false` | — | `luBooleanAttribute` | Ajoute un bouton de fermeture. |
-| `withArrow` | `withArrow` | `boolean` | `false` | — | `luBooleanAttribute` | Ajoute une flèche pointant vers le champ placé au-dessus de la box (voir la story Arrow). |
+| `theme` | `theme` | `'white' \| 'neutral' \| 'sunken' \| 'fancyWhite' \| 'fancyLight' \| 'fancyDark'` | `'white'` | — | — | Couleur de fond de la box. Les thèmes fancy* mettent la box en avant. |
+| `size` | `size` | `'M' \| 'S'` | `'M'` | — | — | Taille de la box. La taille S réduit le titre, le sous-titre et l’illustration. |
+| `heading` | `heading` | `PortalContent` | — | — | — | Titre de la box. [PortalContent] |
+| `subheading` | `subheading` | `PortalContent` | — | — | — | Sous-titre affiché sous le titre. [PortalContent] |
+| `bubbleIcon` | `bubbleIcon` | `LuccaIcon` | — | — | — | Icône décorative dans une bulle avant le titre. Pour un autre contenu, projeter un élément boxHeaderStartSlot. |
+| `headingLevel` | `headingLevel` | `number` | `3` | — | `luNumberAttribute` | Niveau sémantique du titre. Vaut 3 par défaut : à changer si le titre de la box n’est pas un h3 dans la page. |
+| `bubble` | `bubble` | `OrnamentBubble \| number` | `undefined` | — | `luOptionalNumberAttribute` | Bulle décorative affichée à droite. Disponible uniquement sur les thèmes fancy*. |
+| `illustration` | `illustration` | `OrnamentIllustration \| string` | — | — | — | Illustration affichée à droite, ou URL d’une image. Seulement sur les thèmes fancy*. |
+| `neutral` | `neutral` | `boolean` | `false` | — | `luBooleanAttribute` | ⚠️ **Déprécié** : use `theme="neutral"` instead Applique un fond gris. |
+| `toggle` | `toggle` | `boolean` | `false` | — | `luBooleanAttribute` | ⚠️ **Déprécié** : the box is not interactive anymore  |
+| `killable` | `killable` | `boolean` | `false` | — | `luBooleanAttribute` | ⚠️ **Déprécié** : the box is not interactive anymore  |
+| `withArrow` | `withArrow` | `boolean` | `false` | — | `luBooleanAttribute` | ⚠️ **Déprécié** : the box doesn't point to another element anymore  |
 
 #### Outputs
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
-| `killed` | `killed` | `void` | — |
+| `killed` | `killed` | `void` | ⚠️ **Déprécié** : the box is not interactive anymore |
 
 ### Injection tokens
 
@@ -55,15 +84,19 @@ import { BoxComponent } from '@lucca-front/ng/box';
 |-------|------|-------------|
 | `LU_BOX_TRANSLATIONS` | `unknown` | — |
 
+## Type definitions
+
+- [`LuccaIcon`](../../types/LuccaIcon.md) — 601 available values
+
 ## Related files
 
 - 📝 [Code & implementation](./box.component.md)
 
-- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-box-angular-arrow--docs)
+- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-box-angular-basic--docs)
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 

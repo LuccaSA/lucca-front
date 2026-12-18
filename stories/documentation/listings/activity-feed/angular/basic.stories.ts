@@ -33,7 +33,7 @@ interface ActivityFeedBasicStory {
 	datePipeFormat: string;
 }
 
-export default {
+const meta = {
 	title: 'Documentation/Listings/Activity feed/Angular/Basic',
 	argTypes: {
 		statusStep: {
@@ -56,7 +56,7 @@ export default {
 		},
 		updated: {
 			control: 'boolean',
-			description: 'Présente une étape avec des valeurs modifiées grâce aux sous-composant <code>lu-activity-feed-update</code> et <code>lu-activity-feed-update-item</code>.',
+			description: 'Étape avec des valeurs modifiées, via <code>lu-activity-feed-update</code> et <code>lu-activity-feed-update-item</code>.',
 			table: { category: 'story' },
 		},
 		attachedContent: {
@@ -128,6 +128,8 @@ export default {
 	],
 } as Meta;
 
+export default meta;
+
 function getTemplate(args: ActivityFeedBasicStory, argTypes: ArgTypes): string {
 	const { label, avatarPlaceholder, status, datePipeFormat } = args;
 	const statusSteps = args.statusStep
@@ -191,9 +193,9 @@ function getTemplate(args: ActivityFeedBasicStory, argTypes: ArgTypes): string {
 </lu-activity-feed>`;
 }
 
-const Template = (args: ActivityFeedBasicStory, { argTypes }: { argTypes: ArgTypes }) => ({
+const Template = (args: ActivityFeedBasicStory) => ({
 	props: { user: args.user, date: new Date() },
-	template: getTemplate(args, argTypes),
+	template: getTemplate(args, meta.argTypes),
 });
 
 export const Basic: StoryObj<ActivityFeedBasicStory> = {

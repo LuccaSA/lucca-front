@@ -168,6 +168,17 @@ export class MultilanguageInputComponent implements ControlValueAccessor {
 		this.disabledInternal.set(isDisabled);
 	}
 
+	// Rows are replaced rather than mutated: the emitted array has to be a new one for signal forms to notice the change.
+	protected updateRowValue(cultureCode: string, value: string): void {
+		const translations = this.model();
+		if (translations.some((row) => row.cultureCode === cultureCode)) {
+			this.model.set(translations.map((row) => (row.cultureCode === cultureCode ? { ...row, value } : row)));
+		} else {
+			this.model.set([...translations, { cultureCode, value }]);
+		}
+		this.valueChange();
+	}
+
 	valueChange(): void {
 		this.onChange?.(this.model());
 	}

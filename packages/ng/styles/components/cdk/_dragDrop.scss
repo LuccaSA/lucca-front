@@ -8,6 +8,10 @@
 		box-shadow: none;
 	}
 
+	&.card2 {
+		--components-card2-before-backgroundColor: transparent;
+	}
+
 	&.dataTable-body-row {
 		box-shadow: none;
 
@@ -30,6 +34,17 @@
 
 .cdk-drag-handle {
 	cursor: move;
+}
+
+// The CDK sets it on the drag preview and placeholder: also set here for their static markup, in the HTML stories
+.cdk-drag-preview,
+.cdk-drag-placeholder {
+	pointer-events: none;
+}
+
+// From the press on a handle: the CDK prevents selecting text once the drag has started, but not before
+.cdk-drop-list:has(.cdk-drag-handle:active) {
+	user-select: none;
 }
 
 .dragDrop-card {
@@ -72,6 +87,19 @@
 	border-radius: var(--pr-t-border-radius-default);
 	rotate: 1deg;
 	cursor: grabbing;
+
+	// stylelint-disable-next-line selector-disallowed-list -- .resourceCard is deprecated.
+	&.resourceCard {
+		--components-resourceCard-before-backgroundColor: transparent;
+	}
+
+	// The CDK resets the preview padding, in a layer that overrides the components
+	&.card2 {
+		--components-card2-before-backgroundColor: transparent;
+
+		padding: var(--pr-t-spacings-150) var(--pr-t-spacings-200);
+		border-radius: var(--pr-t-border-radius-structure);
+	}
 
 	&.dataTable-body-row {
 		display: table;

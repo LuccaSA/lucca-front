@@ -10,28 +10,10 @@ import {
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { DOCUMENT } from '@angular/common';
-import {
-	afterRenderEffect,
-	booleanAttribute,
-	computed,
-	DestroyRef,
-	Directive,
-	effect,
-	EffectRef,
-	ElementRef,
-	inject,
-	Injector,
-	input,
-	linkedSignal,
-	numberAttribute,
-	OnDestroy,
-	Renderer2,
-	signal,
-	untracked,
-} from '@angular/core';
+import { afterRenderEffect, computed, DestroyRef, Directive, effect, EffectRef, ElementRef, inject, Injector, input, linkedSignal, OnDestroy, Renderer2, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { SafeHtml } from '@angular/platform-browser';
-import { getPushPanelViewportMargin, isNil, isNotNil, ɵeffectWithDeps } from '@lucca/prisme/core';
+import { getPushPanelViewportMargin, isNil, isNotNil, luBooleanAttribute, luNumberAttribute, ɵeffectWithDeps } from '@lucca/prisme/core';
 import { startWith, timer } from 'rxjs';
 import { debounce, filter, map, tap } from 'rxjs/operators';
 import { LuTooltipPanelComponent } from '../panel';
@@ -41,6 +23,9 @@ import { TooltipVisibilityObserver } from './tooltip-visibility.observer';
 export interface LuTooltipAnchorRef {
 	getElementRef(): ElementRef;
 }
+
+/** `describe` fills the description of the trigger for screen readers, without displaying the tooltip */
+type TooltipAction = 'open' | 'describe' | 'close';
 
 let nextId = 0;
 
@@ -69,28 +54,28 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 	readonly prTooltip = linkedSignal<string | SafeHtml>(() => this.prTooltipInput());
 	readonly tooltipContent = computed(() => this.luTooltip() || this.prTooltip());
 
-	readonly luTooltipEnterDelay = input(0, { transform: numberAttribute });
-	readonly prTooltipEnterDelay = input(300, { transform: numberAttribute });
+	readonly luTooltipEnterDelay = input(0, { transform: luNumberAttribute });
+	readonly prTooltipEnterDelay = input(300, { transform: luNumberAttribute });
 	readonly tooltipEnterDelay = computed(() => this.luTooltipEnterDelay() || this.prTooltipEnterDelay());
 
-	readonly luTooltipLeaveDelay = input(0, { transform: numberAttribute });
-	readonly prTooltipLeaveDelay = input(100, { transform: numberAttribute });
+	readonly luTooltipLeaveDelay = input(0, { transform: luNumberAttribute });
+	readonly prTooltipLeaveDelay = input(100, { transform: luNumberAttribute });
 	readonly tooltipLeaveDelay = computed(() => this.luTooltipLeaveDelay() || this.prTooltipLeaveDelay());
 
-	readonly luTooltipDisabled = input(false, { transform: booleanAttribute });
-	readonly prTooltipDisabled = input(false, { transform: booleanAttribute });
+	readonly luTooltipDisabled = input(false, { transform: luBooleanAttribute });
+	readonly prTooltipDisabled = input(false, { transform: luBooleanAttribute });
 	readonly tooltipDisabled = computed(() => this.prTooltipDisabled() || this.luTooltipDisabled());
 
-	readonly luTooltipOnlyForDisplay = input(false, { transform: booleanAttribute });
-	readonly prTooltipOnlyForDisplay = input(false, { transform: booleanAttribute });
+	readonly luTooltipOnlyForDisplay = input(false, { transform: luBooleanAttribute });
+	readonly prTooltipOnlyForDisplay = input(false, { transform: luBooleanAttribute });
 	readonly tooltipOnlyForDisplay = computed(() => this.prTooltipOnlyForDisplay() || this.luTooltipOnlyForDisplay());
 
 	readonly luTooltipPosition = input<TooltipPosition | null>(null);
 	readonly prTooltipPosition = input<TooltipPosition>('above');
 	readonly tooltipPosition = computed(() => this.luTooltipPosition() ?? this.prTooltipPosition());
 
-	readonly luTooltipWhenEllipsisInput = input(false, { alias: 'luTooltipWhenEllipsis', transform: booleanAttribute });
-	readonly prTooltipWhenEllipsisInput = input(false, { alias: 'prTooltipWhenEllipsis', transform: booleanAttribute });
+	readonly luTooltipWhenEllipsisInput = input(false, { alias: 'luTooltipWhenEllipsis', transform: luBooleanAttribute });
+	readonly prTooltipWhenEllipsisInput = input(false, { alias: 'prTooltipWhenEllipsis', transform: luBooleanAttribute });
 
 	readonly luTooltipWhenEllipsis = linkedSignal(() => this.luTooltipWhenEllipsisInput());
 	readonly prTooltipWhenEllipsis = linkedSignal(() => this.prTooltipWhenEllipsisInput());
@@ -142,10 +127,10 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 	readonly #measurementRequest = signal<{ host: HTMLElement; cloneStyles: Record<string, string> } | null>(null);
 	readonly #preparedMeasurement = signal<{ host: HTMLElement; clone: HTMLDivElement } | null>(null);
 
-	readonly #action = signal<'open' | 'close' | null>(null);
-	readonly #realAction = linkedSignal<'open' | 'close' | null, 'open' | 'close' | null>({
+	readonly #action = signal<TooltipAction | null>(null);
+	readonly #realAction = linkedSignal<TooltipAction | null, TooltipAction | null>({
 		source: this.#action,
-		computation: (action, previous): 'open' | 'close' | null => {
+		computation: (action, previous): TooltipAction | null => {
 			if (!action || action === 'close') {
 				return action;
 			}
@@ -156,17 +141,17 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 				return previous?.value ?? null;
 			}
 
-			if (this.tooltipWhenEllipsis()) {
+			if (action === 'open' && this.tooltipWhenEllipsis()) {
 				return this.#hasEllipsis() ? 'open' : (previous?.value ?? null);
 			}
 
-			return 'open';
+			return action;
 		},
 	});
 
 	#effectRef?: EffectRef;
 
-	// panel of the tooltip while it is attached, see onEscape
+	// panel of the tooltip while it is displayed, see onEscape and attachTooltip
 	#panel?: LuTooltipPanelComponent;
 
 	// pane the focus moved into when it last left this trigger, or null
@@ -182,10 +167,12 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 		toObservable(this.#realAction)
 			.pipe(
 				filter(isNotNil),
-				debounce((action) => timer(action === 'open' ? 0 : this.tooltipLeaveDelay())),
+				debounce((action) => timer(action === 'close' ? this.tooltipLeaveDelay() : 0)),
 				tap((action) => {
 					if (action === 'open') {
-						this.attachTooltip();
+						this.attachTooltip(true);
+					} else if (action === 'describe' && this.ariaDescribedBy() !== null) {
+						this.attachTooltip(false);
 					} else {
 						this.closeTooltip();
 					}
@@ -218,6 +205,7 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 						this.onEscape(event);
 					}
 				}),
+				listen('keyup', (event: KeyboardEvent) => this.#onKeyup(event)),
 			];
 			onCleanup(() => unlisten.forEach((fn) => fn()));
 		});
@@ -362,8 +350,28 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 			return;
 		}
 
-		if (this.#host.nativeElement.getAttribute('aria-expanded') !== 'true') {
+		this.#followFocus();
+	}
+
+	#onKeyup(event: KeyboardEvent): void {
+		// The browser starts showing the focus at the first key press, without a new focus event.
+		if (this.#action() === 'describe' && event.key !== 'Escape') {
+			this.#followFocus();
+		}
+	}
+
+	#followFocus(): void {
+		if (this.#host.nativeElement.getAttribute('aria-expanded') === 'true') {
+			return;
+		}
+
+		// A focus the browser does not show follows a mouse click, such as a menu opened with the mouse
+		// that focuses its first item: the pointer did not reach the trigger, so the tooltip stays closed.
+		const trigger = this.#resolveTriggerAnchorElement() ?? this.#host.nativeElement;
+		if (trigger.matches(':focus-visible')) {
 			this.#action.set('open');
+		} else if (this.#action() !== 'open') {
+			this.#action.set('describe');
 		}
 	}
 
@@ -451,13 +459,20 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 		return overlayRef;
 	}
 
-	private attachTooltip(): void {
+	private attachTooltip(displayed: boolean): void {
 		// A pending debounced 'open' is flushed when `toObservable(#realAction)` completes on
 		// destroy (`debounce` re-emits the held value on completion), i.e. AFTER ngOnDestroy has
 		// disposed the overlay. Opening then would recreate an overlay anchored to a detached
 		// host — pinned to the viewport's top-left corner — that nothing would ever dispose.
-		if (this.#destroyed || this.overlayRef?.hasAttached()) {
+		if (this.#destroyed) {
 			return;
+		}
+		if (this.overlayRef?.hasAttached()) {
+			if (isNotNil(this.#panel) === displayed) {
+				return;
+			}
+			// attached anew, so that the position and the enter delay start from the actual opening
+			this.closeTooltip();
 		}
 		const trigger = this.#resolveTriggerAnchorElement() ?? this.#host.nativeElement;
 		// A late opening (enter delay, debounced action) must not show a tooltip for a trigger that is gone meanwhile
@@ -471,7 +486,9 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 		overlayRef.updatePositionStrategy(position);
 		const portal = new ComponentPortal(LuTooltipPanelComponent);
 		const ref = overlayRef.attach(portal);
-		this.#panel = ref.instance;
+		this.#panel = displayed ? ref.instance : undefined;
+		// `aria-describedby` still reads the content of a hidden element
+		overlayRef.overlayElement.style.visibility = displayed ? '' : 'hidden';
 		ref.instance.enterDelay.set(this.tooltipEnterDelay());
 		position.positionChanges
 			.pipe(

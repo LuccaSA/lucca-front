@@ -4,6 +4,7 @@
 
 - Import
 - API Reference
+  - SegmentedControlFilterLabelDirective (directive)
   - SegmentedControlFilterComponent (component)
   - SegmentedControlComponent (component)
 - Related files
@@ -17,10 +18,14 @@
 ## Import
 
 ```typescript
-import { SegmentedControlFilterComponent, SegmentedControlComponent } from '@lucca-front/ng/segmented-control';
+import { SegmentedControlFilterLabelDirective, SegmentedControlFilterComponent, SegmentedControlComponent } from '@lucca-front/ng/segmented-control';
 ```
 
 ## API Reference
+
+### SegmentedControlFilterLabelDirective (directive)
+
+**Selector:** `[luSegmentedControlFilterLabel]`
 
 ### SegmentedControlFilterComponent (component)
 
@@ -32,7 +37,8 @@ import { SegmentedControlFilterComponent, SegmentedControlComponent } from '@luc
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive le filtre. |
 | `value` | `value` | `T` | — | ✅ | — | Valeur du filtre (obligatoire). |
-| `label` | `label` | `PortalContent` | — | — | — | Libellé du filtre. |
+| `label` | `label` | `PortalContent` | — | — | — | Libellé du filtre. Contenu riche : directive luSegmentedControlFilterLabel (l’input prévaut). |
+| `numericBadge` | `numericBadge` | `unknown` | `null` | — | `luNullableNumberAttribute` | Affiche un Numeric Badge après le libellé, généralement un compteur. |
 
 ### SegmentedControlComponent (component)
 
@@ -54,7 +60,7 @@ import { SegmentedControlFilterComponent, SegmentedControlComponent } from '@luc
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 

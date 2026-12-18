@@ -1,3 +1,13 @@
+### 22.2.0
+
+#### Added
+
+- `luFormFieldInlineMessage` and `luFormFieldErrorInlineMessage` directives to project the inline messages, as an alternative to their template inputs.
+
+#### Removed
+
+- `--component-textField-fontSize` and `--component-textField-lineHeight` CSS variables, deprecated since 20.1.0 — use `--component-textField-font` instead.
+
 ### 22.1.4
 
 #### Deprecated

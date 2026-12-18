@@ -13,6 +13,14 @@ interface ResourceCardHTMLBasicStory {
 
 export default {
 	title: 'Documentation/Structure/Resource Card/HTML&CSS/Drag and drop',
+	parameters: {
+		docs: {
+			description: {
+				component:
+					'⚠️ Déprécié : remplacer par le composant Card (`<lu-card>`, classe `.card2`) ; plusieurs cartes vont dans un `<lu-card-wrapper>` (`.card2Wrapper`). Le glisser-déposer n’a pas encore d’équivalent : il arrivera bientôt dans Card avec le composant Reorder.',
+			},
+		},
+	},
 	argTypes: {
 		size: {
 			options: setStoryOptions(RESOURCE_CARD_SIZE),
@@ -59,9 +67,10 @@ function getTemplate(args: ResourceCardHTMLBasicStory) {
 		<section class="resourceCard${sizeAttr}" #resourceCard1>
 			<div class="resourceCard-layout">
 				<div class="resourceCard-layout-before">
-					<div class="button resourceCard-layout-before-button">
+					<button type="button" class="button resourceCard-layout-before-button" aria-expanded="false" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowLeft Alt+ArrowDown Alt+ArrowRight">
 						<span aria-hidden="true" class="lucca-icon icon-dotsDrag"></span>
-					</div>${beforeTpl}
+						<span class="pr-u-mask">Déplacer « Lorem ipsum dolor »</span>
+					</button>${beforeTpl}
 				</div>
 				<header class="resourceCard-layout-header">
 					<h3 class="resourceCard-layout-header-title">
@@ -73,9 +82,10 @@ function getTemplate(args: ResourceCardHTMLBasicStory) {
 		<section class="resourceCard${sizeAttr} cdk-drag-preview" #resourceCard1>
 			<div class="resourceCard-layout">
 				<div class="resourceCard-layout-before">
-					<div class="button resourceCard-layout-before-button">
+					<button type="button" class="button resourceCard-layout-before-button" aria-expanded="false" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowLeft Alt+ArrowDown Alt+ArrowRight">
 						<span aria-hidden="true" class="lucca-icon icon-dotsDrag"></span>
-					</div>${beforeTpl}
+						<span class="pr-u-mask">Déplacer « Lorem ipsum dolor »</span>
+					</button>${beforeTpl}
 				</div>
 				<header class="resourceCard-layout-header">
 					<h3 class="resourceCard-layout-header-title">
@@ -87,9 +97,10 @@ function getTemplate(args: ResourceCardHTMLBasicStory) {
 		<section class="resourceCard${sizeAttr} cdk-drag-placeholder" #resourceCard1>
 			<div class="resourceCard-layout">
 				<div class="resourceCard-layout-before">
-					<div class="button resourceCard-layout-before-button">
+					<button type="button" class="button resourceCard-layout-before-button" aria-expanded="false" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowLeft Alt+ArrowDown Alt+ArrowRight">
 						<span aria-hidden="true" class="lucca-icon icon-dotsDrag"></span>
-					</div>${beforeTpl}
+						<span class="pr-u-mask">Déplacer « Lorem ipsum dolor »</span>
+					</button>${beforeTpl}
 				</div>
 				<header class="resourceCard-layout-header">
 					<h3 class="resourceCard-layout-header-title">
@@ -108,6 +119,7 @@ const Template = (args: ResourceCardHTMLBasicStory) => ({
 });
 
 export const Basic: StoryObj<ResourceCardHTMLBasicStory> = {
+	name: 'Reorder',
 	args: {
 		size: '',
 		infos: false,

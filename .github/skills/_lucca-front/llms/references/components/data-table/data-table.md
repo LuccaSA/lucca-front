@@ -5,6 +5,7 @@
 - Import
 - Basic Usage
 - API Reference
+  - DataTableBodyGroupDirective (directive)
   - DataTableBodyComponent (component)
   - DataTableRowCellHeaderComponent (component)
   - DataTableRowCellComponent (component)
@@ -27,7 +28,7 @@
 ## Import
 
 ```typescript
-import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCellComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowComponent, DataTableComponent } from '@lucca-front/ng/data-table';
+import { DataTableBodyGroupDirective, DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCellComponent, DataTableFootComponent, DataTableHeadComponent, DataTableRowComponent, DataTableComponent } from '@lucca-front/ng/data-table';
 ```
 
 ## Basic Usage
@@ -38,6 +39,10 @@ import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCe
 ```
 
 ## API Reference
+
+### DataTableBodyGroupDirective (directive)
+
+**Selector:** `[luDataTableBodyGroup]`
 
 ### DataTableBodyComponent (component)
 
@@ -68,7 +73,7 @@ import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCe
 | `align` | `align` | `DataTableAlign \| null` | `null` | — | — | Aligne le contenu des cellules horizontalement. Posé sur une cellule d’en-tête, il s’applique à toute la colonne. |
 | `sort` | `sort` | `DataTableSort \| null` | `null` | — | — | Définit l’état de tri d’une cellule d’en-tête. |
 | `fixedWidth` | `fixedWidth` | `string \| null` | `null` | — | — | — |
-| `inlineSize` | `inlineSize` | `string \| null` | `null` | — | — | Modifie la largeur d’une colonne lorsque layoutFixed est activé. La valeur est définie par inlineSizeValue dans la story… |
+| `inlineSize` | `inlineSize` | `string \| null` | `null` | — | — | Largeur d’une colonne quand layoutFixed est activé, définie par inlineSizeValue dans la story. |
 | `sortWithEllipsis` | `sortWithEllipsis` | `boolean` | `false` | — | `luBooleanAttribute` | Tronque le libellé du header avec une ellipsis si la colonne n’offre pas assez de largeur. |
 
 #### Outputs
@@ -136,8 +141,8 @@ import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCe
 | `cellBorder` | `cellBorder` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `nested` | `nested` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `drag` | `drag` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `noOverflow` | `noOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive le défilement horizontal du tableau. Celui-ci prendra alors la place nécessaire pour afficher tout son contenu… |
-| `empty` | `empty` | `boolean` | `false` | — | `luBooleanAttribute` | Indique que le tableau est vide : la table passe en role="presentation" et l’en-tête devient inert. L’empty state lui-mê… |
+| `noOverflow` | `noOverflow` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive le défilement horizontal : le tableau prend la place nécessaire pour afficher tout son contenu. |
+| `empty` | `empty` | `boolean` | `false` | — | `luBooleanAttribute` | Indique que le tableau est vide. L’empty state est à projeter dans une ligne du tbody. |
 | `responsive` | `responsive` | `ResponsiveConfig<'layoutFixed', true>` | — | — | — | — |
 | `verticalAlign` | `verticalAlign` | `DataTableVerticalAlign \| null` | `null` | — | — | Aligne le contenu des cellules verticalement. |
 | `stickyColsStart` | `stickyColsStart` | `number` | `0` | — | `luNumberAttribute` | Nombre de colonnes figées depuis la gauche. Limité à 1 avec l’usage de colspan. |
@@ -158,7 +163,7 @@ import { DataTableBodyComponent, DataTableRowCellHeaderComponent, DataTableRowCe
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

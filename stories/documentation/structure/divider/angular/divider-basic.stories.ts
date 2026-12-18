@@ -40,7 +40,7 @@ export default {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Ajoute `role="separator"` au composant pour qu’il soit restitué comme un séparateur par les technologies d’assistance. Son éventuel contenu textuel ne sera alors plus restitué.',
+			description: 'Ajoute `role="separator"` pour les technologies d’assistance. Le texte éventuel du divider n’est alors plus restitué.',
 			table: { category: 'inputs' },
 		},
 		button: {

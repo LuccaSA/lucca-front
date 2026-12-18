@@ -17,7 +17,7 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Listings/Data table/Angular/Overflow',
 	argTypes: {
 		cols: {
@@ -41,7 +41,7 @@ export default {
 			table: { category: 'inputs' },
 		},
 		noOverflow: {
-			description: 'Désactive le défilement horizontal du tableau. Celui-ci prendra alors la place nécessaire pour afficher tout son contenu.',
+			description: 'Désactive le défilement horizontal : le tableau prend la place nécessaire pour afficher tout son contenu.',
 			table: { category: 'inputs' },
 		},
 		sticky: {
@@ -91,7 +91,7 @@ export default {
 		}),
 	],
 
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { cols, sticky, lines, stickyColsStart, stickyColsEnd, pagination, noOverflow, group, groupButtonAlt, expanded, ...inputArgs } = args;
 
 		const text = 'cell';
@@ -157,6 +157,8 @@ export default {
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj = {
 	args: {

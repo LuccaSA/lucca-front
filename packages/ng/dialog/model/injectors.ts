@@ -3,8 +3,8 @@ import { inject } from '@angular/core';
 import { ɵDialogDataFlag, ɵDialogResultFlag } from './dialog-config';
 import { LuDialogRef, LuDialogSelfRef } from './dialog-ref';
 
-export function injectDialogData<TData>(): TData & ɵDialogDataFlag {
-	return inject<TData & ɵDialogDataFlag>(DIALOG_DATA);
+export function injectDialogData<TData>(): (NonNullable<TData> & ɵDialogDataFlag<TData>) | Extract<TData, null | undefined> {
+	return inject<(NonNullable<TData> & ɵDialogDataFlag<TData>) | Extract<TData, null | undefined>>(DIALOG_DATA);
 }
 
 export function injectDialogRef<R = void>(): LuDialogSelfRef<R> & ɵDialogResultFlag<R> {

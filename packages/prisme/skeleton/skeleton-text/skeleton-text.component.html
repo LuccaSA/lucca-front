@@ -1,0 +1,9 @@
+@for (width of widths(); track $index) {
+	<span
+		class="skeleton-item"
+		[class]="textClass()"
+		[class.mod-alignCenter]="align() === 'center'"
+		[class.mod-alignRight]="align() === 'end'"
+		[style.--components-skeleton-text-width]="width"
+	></span>
+}

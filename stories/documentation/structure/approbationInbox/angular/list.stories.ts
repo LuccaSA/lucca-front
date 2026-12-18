@@ -25,7 +25,7 @@ import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { generateInputs, intlArgType, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Approbation Inbox/Angular/List',
 	argTypes: {
 		label: {
@@ -34,7 +34,7 @@ export default {
 			table: { category: 'inputs' },
 		},
 		detailsComponent: {
-			description: 'Référence du composant <code>lu-approbation-inbox-detail</code> associé, affiché dans une modale lorsqu’un élément est ouvert sous le breakpoint M. Requis.',
+			description: 'Composant <code>lu-approbation-inbox-detail</code> associé, ouvert dans une modale sous le breakpoint M. Requis.',
 			control: false,
 			table: { category: 'inputs', type: { summary: 'ApprobationInboxDetailComponent' } },
 		},
@@ -170,7 +170,7 @@ export default {
 			],
 		}),
 	],
-	render: ({ filterBar, group, groupLabel, visual, rightContent, center, selected, itemCount, itemLabel, current, icons, submitEvent, resetEvent, forwardEvent, ...args }, { argTypes }) => {
+	render: ({ filterBar, group, groupLabel, visual, rightContent, center, selected, itemCount, itemLabel, current, icons, submitEvent, resetEvent, forwardEvent, ...args }) => {
 		const centerParam = center ? ` center` : ``;
 		const selectedParam = selected ? ` [checked]="true"` : ``;
 		const currentParam = current ? ` current` : ``;
@@ -229,11 +229,13 @@ export default {
 				resetEvent,
 				forwardEvent,
 			},
-			template: `<lu-approbation-inbox-list${generateInputs(args, argTypes)} [detailsComponent]="detailRef" (submitEvent)="submitEvent($event)" (resetEvent)="resetEvent($event)" (forwardEvent)="forwardEvent($event)">${filterBarTpl}${groupTpl}</lu-approbation-inbox-list>
+			template: `<lu-approbation-inbox-list${generateInputs(args, meta.argTypes)} [detailsComponent]="detailRef" (submitEvent)="submitEvent($event)" (resetEvent)="resetEvent($event)" (forwardEvent)="forwardEvent($event)">${filterBarTpl}${groupTpl}</lu-approbation-inbox-list>
 <lu-approbation-inbox-detail #detailRef />`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<
 	ApprobationInboxListComponent & {
@@ -269,5 +271,6 @@ export const Basic: StoryObj<
 		itemCount: 1,
 		emptyIllustration: 'magnifyingGlass',
 		emptyResetButton: false,
+		label: '',
 	},
 };
