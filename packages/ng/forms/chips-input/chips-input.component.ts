@@ -26,6 +26,12 @@ function hasModifier(event: KeyboardEvent): boolean {
 	return event.altKey || event.ctrlKey || event.metaKey;
 }
 
+/**
+ * Field where each typed value becomes a chip. Its value is the list of the chips.
+ *
+ * With signal forms, the `required` validator accepts an empty list: add `minLength(path, 1)` to require at least one chip,
+ * and keep `required(path)` so that the field is marked as required.
+ */
 @Component({
 	selector: 'lu-chips-input',
 	imports: [ChipComponent, ClearComponent, InputDirective, IntlParamsPipe, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent],

@@ -65,7 +65,7 @@ const meta = {
 			table: { category: 'inputs (form-field)' },
 		},
 		required: {
-			description: 'Marque le champ comme obligatoire.',
+			description: 'Marque le champ comme obligatoire. En signal forms, ajouter `minLength(path, 1)` : `required` accepte une liste vide.',
 			table: { category: 'inputs (ngModel)' },
 		},
 		disabled: {
