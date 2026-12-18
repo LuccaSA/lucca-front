@@ -576,7 +576,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:75ef2f89405ceb796ffb2b90800d59d6e32c33eb30576ae5f19f7759f7ab0f3a
+  content_hash: sha256:cd529b194187a2cbdd712cf1a6af0ac38878841822fe0bb9d456655cf5c3847a
 - kind: project-relative
   target: claude
   value: .claude/skills/release/scripts/new-inputs.sh
@@ -1224,7 +1224,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:75ef2f89405ceb796ffb2b90800d59d6e32c33eb30576ae5f19f7759f7ab0f3a
+  content_hash: sha256:cd529b194187a2cbdd712cf1a6af0ac38878841822fe0bb9d456655cf5c3847a
 - kind: project-relative
   target: copilot
   value: .agents/skills/release/scripts/new-inputs.sh
@@ -1508,7 +1508,7 @@ local_deployed_file_hashes:
   .agents/skills/recette-pr-fix/scripts/lib/storybook.mjs: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
   .agents/skills/recette-pr-fix/scripts/prove.mjs: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
   .agents/skills/recette-pr-fix/scripts/regression-check.mjs: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
-  .agents/skills/release/SKILL.md: sha256:75ef2f89405ceb796ffb2b90800d59d6e32c33eb30576ae5f19f7759f7ab0f3a
+  .agents/skills/release/SKILL.md: sha256:cd529b194187a2cbdd712cf1a6af0ac38878841822fe0bb9d456655cf5c3847a
   .agents/skills/release/scripts/new-inputs.sh: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
   .agents/skills/update-components-changelog/SKILL.md: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
   .agents/skills/update-deprecated-doc/SKILL.md: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
@@ -1562,7 +1562,7 @@ local_deployed_file_hashes:
   .claude/skills/recette-pr-fix/scripts/lib/storybook.mjs: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
   .claude/skills/recette-pr-fix/scripts/prove.mjs: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
   .claude/skills/recette-pr-fix/scripts/regression-check.mjs: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
-  .claude/skills/release/SKILL.md: sha256:75ef2f89405ceb796ffb2b90800d59d6e32c33eb30576ae5f19f7759f7ab0f3a
+  .claude/skills/release/SKILL.md: sha256:cd529b194187a2cbdd712cf1a6af0ac38878841822fe0bb9d456655cf5c3847a
   .claude/skills/release/scripts/new-inputs.sh: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
   .claude/skills/update-components-changelog/SKILL.md: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
   .claude/skills/update-deprecated-doc/SKILL.md: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041

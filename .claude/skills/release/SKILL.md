@@ -197,6 +197,8 @@ Après la sortie, lancer `node scripts/release/context.mjs X.Y --sync-only` et l
 
 Avant de pousser, compiler la branche de sync (`node node_modules/typescript/bin/tsc -p packages/ng/tsconfig.src.json --noEmit`, erreurs `TS6059` et `schematics/` mises à part) : un merge sans conflit peut ne plus compiler quand `release/A.B` a changé une signature que du code de `master` utilise. Montrer la correction proposée avant de l'appliquer.
 
+Puis lancer `npm run skills:update` et commiter ce qu'il modifie (`chore(skills): regenerate the LLM docs after the sync`)  : le commit de merge peut laisser la documentation LLM périmée, en particulier la colonne de version des schematics (`references/migrations.md`), qui change avec le tag de X.Y (vu sur #5972). Sinon le check « Skill in sync with the code » échoue.
+
 ---
 
 ## Étape 4 — Utilitaire highlight-prisme (mineure / majeure)
