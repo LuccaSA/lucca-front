@@ -75,7 +75,8 @@ const meta = {
 		type: {
 			options: CHIPS_INPUT_TYPE,
 			control: { type: 'select' },
-			description: 'Valide une chip avec EntrÃ©e seule (`text`), ou aussi virgule, point-virgule et espace (`email`), y compris au collage.',
+			description:
+				'Valide une chip avec Entrée seule (`text`), ou aussi virgule, point-virgule et espace (`email`), y compris au collage. En `email`, une liste collée avec des noms (`Dupont, Marie <marie.dupont@example.com>`) ne garde que les adresses.',
 			table: { category: 'inputs', defaultValue: { summary: "'text'" } },
 		},
 		placeholder: {

@@ -69,7 +69,8 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	/**
 	 * Kind of values entered, which sets the keys validating a chip and the separators of a pasted list.
-	 * `text`: Enter only, a pasted list is split on line breaks. `email`: Enter, comma, semicolon and space, a pasted list is split on them too.
+	 * `text`: Enter only, a pasted list is split on line breaks. `email`: Enter, comma, semicolon and space, a pasted list is split on them too;
+	 * when it comes with display names (`Dupont, Marie <marie.dupont@example.com>`), only the addresses are kept.
 	 */
 	readonly type = input<ChipsInputType>('text');
 
