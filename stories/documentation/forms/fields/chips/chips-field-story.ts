@@ -1,5 +1,5 @@
 // Shared by the Email and Text stories of the ChipsField. Not a story file: every export of a story file would become a story.
-import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions, useControlledStoryModel } from '@/helpers/stories';
+import { generateInputs, intlArgType, setStoryOptions, useControlledStoryModel } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 import { JsonPipe } from '@angular/common';
 import { LOCALE_ID } from '@angular/core';
@@ -130,14 +130,14 @@ export function chipsFieldRender(
 		const model = useControlledStoryModel(value);
 		return {
 			props: { model, required, disabled, isChipValid: validateEmails ? isChipValid : null, unkillableValues, inlineMessage },
-			template: cleanupTemplate(`<ng-template #help>
+			template: `<ng-template #help>
 	<span>${help}</span>
 </ng-template>
-<lu-form-field [inlineMessage]="inlineMessage || help" ${generateInputs({ label, hiddenLabel, tooltip, inlineMessageState, size, width, presentation }, argTypes)}>
+<lu-form-field [inlineMessage]="inlineMessage || help"${generateInputs({ label, hiddenLabel, tooltip, inlineMessageState, size, width, presentation }, argTypes)}>
 	<lu-chips-input type="${type}" [(ngModel)]="model.example" [required]="required" [disabled]="disabled"${isChipValid ? ' [isChipValid]="isChipValid"' : ''} [unkillableValues]="unkillableValues"${generateInputs(inputArgs, argTypes)} />
 </lu-form-field>
 
-<pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`),
+<pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`,
 		};
 	};
 }
