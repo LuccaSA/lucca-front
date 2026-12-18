@@ -8,7 +8,8 @@
 		@include multipleHover;
 	}
 
-	&:active {
+	// Pressing the chevron folds the row without selecting it: the row must not look pressed meanwhile
+	&:active:not(:has(.listboxOption-content-disclosure:active)) {
 		@include multipleActive;
 	}
 
@@ -23,7 +24,7 @@
 				@include multipleSelectedHover;
 			}
 
-			&:active {
+			&:active:not(:has(.listboxOption-content-disclosure:active)) {
 				@include multipleSelectedActive;
 			}
 		}
@@ -33,12 +34,16 @@
 		> .listboxOption-content {
 			@include multipleMixed;
 
+			.listboxOption-content-disclosure:hover:has(.listboxOption-content-disclosure-icon) {
+				@include selectedDisclosureHover;
+			}
+
 			&:hover,
 			&.is-hovered {
 				@include multipleMixedHover;
 			}
 
-			&:active {
+			&:active:not(:has(.listboxOption-content-disclosure:active)) {
 				@include multipleMixedActive;
 			}
 		}
@@ -132,6 +137,14 @@
 			}
 		}
 
+		&.mod-collapsable:not(.is-expanded) {
+			@include collapsed;
+		}
+
+		&.is-expanded {
+			@include expanded;
+		}
+
 		&[aria-hidden='true'] {
 			@include empty;
 		}
@@ -146,6 +159,10 @@
 			> .listboxOption-content {
 				@include selected;
 
+				.listboxOption-content-disclosure:hover:has(.listboxOption-content-disclosure-icon) {
+					@include selectedDisclosureHover;
+				}
+
 				&:hover {
 					.selectPanel.is-pointerNavigation & {
 						@include selectedHover;
@@ -158,7 +175,7 @@
 					}
 				}
 
-				&:active {
+				&:active:not(:has(.listboxOption-content-disclosure:active)) {
 					@include selectedActive;
 				}
 			}
@@ -203,7 +220,7 @@
 			}
 		}
 
-		&:active {
+		&:active:not(:has(.listboxOption-content-disclosure:active)) {
 			@include active;
 		}
 	}

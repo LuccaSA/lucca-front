@@ -162,13 +162,9 @@ export interface ZhFetchContext {
  * A transient failure falls back to the baseline when one exists (recorded for replay all the same);
  * without a baseline it still throws `TransientFetchError` and the caller records it.
  */
-export async function fetchZeroHeightPageGuarded(
-	pagePath: string,
-	zhReleaseId: number | null,
-	ctx: ZhFetchContext,
-): Promise<ZeroHeightData | null> {
+export async function fetchZeroHeightPageGuarded(pagePath: string, zhReleaseId: number | null, ctx: ZhFetchContext): Promise<ZeroHeightData | null> {
 	const cacheKey = `${zhReleaseId ?? 'latest'}:${pagePath}`;
-	if (runCache.has(cacheKey)) return runCache.get(cacheKey)!;
+	if (runCache.has(cacheKey)) return runCache.get(cacheKey);
 
 	const baselineRaw = readBaseline(pagePath, zhReleaseId);
 
@@ -236,7 +232,7 @@ export async function fetchZeroHeightPageGuarded(
 				status: 'shrink',
 				reason: `${reason} — baseline conservée (--accept-shrink pour entériner)`,
 			});
-			result = { raw: baselineRaw!, sections: parseSections(baselineRaw!) };
+			result = { raw: baselineRaw, sections: parseSections(baselineRaw) };
 		} else {
 			writeBaseline(pagePath, zhReleaseId, fresh.raw);
 			result = fresh;

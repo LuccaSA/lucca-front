@@ -8,7 +8,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions, useStoryModel } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/NumberFormatField/Angular',
 	decorators: [
 		moduleMetadata({
@@ -173,6 +173,8 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<
 	NumberFormatInputComponent & {
 		disabled: boolean;
@@ -180,7 +182,7 @@ export const Basic: StoryObj<
 		widthOnInput: boolean;
 	} & FormFieldComponent
 > = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, widthOnInput, prefix, suffix, ...inputArgs } = args;
 		const formFieldWidth = widthOnInput ? undefined : width;
 		const inputWidth = widthOnInput ? width : undefined;
@@ -197,9 +199,9 @@ export const Basic: StoryObj<
 					size,
 					width: formFieldWidth,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-number-format-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs({ ...inputArgs, width: inputWidth }, argTypes)} />
+	<lu-number-format-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs({ ...inputArgs, width: inputWidth }, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {
@@ -231,7 +233,7 @@ export const WithCurrency: StoryObj<
 		required: boolean;
 	} & FormFieldComponent
 > = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, prefix, suffix, ...inputArgs } = args;
 		const model = useStoryModel<number | null>(null);
 		return {
@@ -245,9 +247,9 @@ export const WithCurrency: StoryObj<
 					inlineMessageState,
 					size,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-number-format-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs(inputArgs, argTypes)} />
+	<lu-number-format-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {
@@ -279,7 +281,7 @@ export const WithUnitKm: StoryObj<
 		required: boolean;
 	} & FormFieldComponent
 > = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, prefix, suffix, ...inputArgs } = args;
 		const model = useStoryModel<number | null>(null);
 		return {
@@ -293,9 +295,9 @@ export const WithUnitKm: StoryObj<
 					inlineMessageState,
 					size,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-number-format-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs(inputArgs, argTypes)} />
+	<lu-number-format-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {
@@ -327,7 +329,7 @@ export const WithPercent: StoryObj<
 		required: boolean;
 	} & FormFieldComponent
 > = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, prefix, suffix, ...inputArgs } = args;
 		const model = useStoryModel<number | null>(null);
 		return {
@@ -341,9 +343,9 @@ export const WithPercent: StoryObj<
 					inlineMessageState,
 					size,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-number-format-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs(inputArgs, argTypes)} />
+	<lu-number-format-input [(ngModel)]="model.example"${prefix ? ' [prefix]="prefix"' : ''}${suffix ? ' [suffix]="suffix"' : ''}${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {

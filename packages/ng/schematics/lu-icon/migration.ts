@@ -82,7 +82,7 @@ export function migrateComponent(sourceFile: SourceFile, path: string, tree: Tre
 
 		});
 		// Add import if needed
-		applyToUpdateRecorder(tsUpdate, [insertTSImportIfNeeded(sourceFile, path, 'IconComponent', '@lucca-front/ng/icon'), insertAngularImportIfNeeded(sourceFile, path, 'IconComponent')]);
+		applyToUpdateRecorder(tsUpdate, [insertTSImportIfNeeded(sourceFile, path, 'IconComponent', '@lucca-front/ng/icon'), ...insertAngularImportIfNeeded(sourceFile, path, 'IconComponent')]);
 		tree.commitUpdate(tsUpdate);
 		if (!isInlineTemplate) {
 			tree.commitUpdate(templateUpdate);

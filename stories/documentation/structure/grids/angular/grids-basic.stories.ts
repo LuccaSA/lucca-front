@@ -4,7 +4,7 @@ import { cleanupTemplate, generateInputs, setStoryOptions } from '@/helpers/stor
 
 const OTHER_GAP = ['1px', '2em', '3%'];
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Grids/Angular/Basic',
 	argTypes: {
 		columns: {
@@ -142,7 +142,7 @@ export default {
 			imports: [GridComponent, GridColumnComponent],
 		}),
 	],
-	render: ({ colspan, rowspan, column, row, align, justify, repeatCols, semantic, gridColspan, gridRowspan, ...args }, { argTypes }) => {
+	render: ({ colspan, rowspan, column, row, align, justify, repeatCols, semantic, gridColspan, gridRowspan, ...args }) => {
 		const content = `col`;
 		const columnArgs = {
 			colspan: colspan === 1 ? null : colspan,
@@ -185,20 +185,22 @@ export default {
 		if (semantic) {
 			return {
 				styles: style,
-				template: cleanupTemplate(`<dl class="pr-u-descriptionListReset" lu-grid${generateInputs(args, argTypes)}${gridSpanArgs}>
-	<dt lu-grid-column${generateInputs(columnArgs, argTypes)}>story</dt>${colsSemantic}
+				template: cleanupTemplate(`<dl class="pr-u-descriptionListReset" lu-grid${generateInputs(args, meta.argTypes)}${gridSpanArgs}>
+	<dt lu-grid-column${generateInputs(columnArgs, meta.argTypes)}>story</dt>${colsSemantic}
 </dl>`),
 			};
 		} else {
 			return {
 				styles: style,
-				template: cleanupTemplate(`<lu-grid${generateInputs(args, argTypes)}${gridSpanArgs}>
-	<lu-grid-column${generateInputs(columnArgs, argTypes)}>story</lu-grid-column>${cols}
+				template: cleanupTemplate(`<lu-grid${generateInputs(args, meta.argTypes)}${gridSpanArgs}>
+	<lu-grid-column${generateInputs(columnArgs, meta.argTypes)}>story</lu-grid-column>${cols}
 </lu-grid>`),
 			};
 		}
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<GridComponent & GridColumnComponent & { repeatCols: number; semantic: boolean; gridColspan: number; gridRowspan: number }> = {
 	args: {

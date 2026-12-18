@@ -1,5 +1,7 @@
 # numbers
 
+> Formatting and alignment of numbers in tables, with the `luNumber` pipe (`@lucca-front/ng/number`).
+
 ## Related files
 
 - 📝 [Code & implementation](./numbers.component.md)

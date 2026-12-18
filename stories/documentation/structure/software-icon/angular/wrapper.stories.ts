@@ -4,7 +4,7 @@ import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Structure/Software icon/Angular/Wrapper',
 	argTypes: {
 		size: {
@@ -31,27 +31,29 @@ export default {
 			imports: [SoftwareIconComponent, SoftwareIconWrapperComponent, SoftwareIconWrapperItemDirective, LuTooltipTriggerDirective],
 		}),
 	],
-	render: ({ max, size, ...args }, { argTypes }) => {
+	render: ({ max, size, ...args }) => {
 		const maxArg = max ? ` max="${max}"` : ``;
 		const sizeArg = size ? ` size="${size}"` : ``;
 		return {
 			template: `<lu-software-icon-wrapper${maxArg}${sizeArg}>
-				<lu-software-icon *SoftwareIconWrapperItem icon="faces" iconAlt="Faces" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="ask-lucca" iconAlt="Ask Lucca" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="office" iconAlt="Office" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="sandbox" iconAlt="Sandbox" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="absences" iconAlt="Absences" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="business-expenses" iconAlt="Expenses" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="mood" iconAlt="Mood" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="invoices" iconAlt="Invoices" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="engagement" iconAlt="Engagement" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="timesheet" iconAlt="Timesheet" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="compensation" iconAlt="Compensation" />
-				<lu-software-icon *SoftwareIconWrapperItem icon="store" iconAlt="Store" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="faces" iconAlt="Faces" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="ask-lucca" iconAlt="Ask Lucca" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="office" iconAlt="Office" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="sandbox" iconAlt="Sandbox" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="absences" iconAlt="Absences" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="business-expenses" iconAlt="Expenses" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="mood" iconAlt="Mood" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="invoices" iconAlt="Invoices" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="engagement" iconAlt="Engagement" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="timesheet" iconAlt="Timesheet" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="compensation" iconAlt="Compensation" />
+				<lu-software-icon *luSoftwareIconWrapperItem icon="store" iconAlt="Store" />
 			</lu-software-icon-wrapper>`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<SoftwareIconWrapperComponent> = {
 	args: {

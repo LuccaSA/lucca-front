@@ -19,6 +19,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Menu of actions opened from a button (`lu-dropdown-menu`).
+
 ## Import
 
 ```typescript
@@ -106,6 +108,7 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `inputPanel` | `luDropdown` | `TemplateRef<unknown> \| Type<unknown> \| ALuPopoverPanel` | `undefined` | — | — | — |
+| `alignmentInput` | `luDropdownAlignment` | `LuPopoverAlignment` | `'right'` | — | — | ⚠️ **Déprécié** : prefer using customPositions instead  |
 
 ### Modules dépréciés
 
@@ -122,7 +125,7 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.1.2
 

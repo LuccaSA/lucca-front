@@ -116,6 +116,8 @@ Bouton → API : `./references/components/button/button.md`, Design : `./referen
 - core-select-department
 - core-select-establishment
 - core-select-job-qualification
+- core-select-legal-entities
+- core-select-legal-entity-establishment
 - core-select-occupation-category
 - core-select-user
 - data-presentation
@@ -170,6 +172,7 @@ Bouton → API : `./references/components/button/button.md`, Design : `./referen
 - multi-select
 - multilanguagefield
 - newbadge
+- novalue
 - number-format-input
 - number-input
 - numbers

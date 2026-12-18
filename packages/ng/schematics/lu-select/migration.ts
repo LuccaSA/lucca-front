@@ -168,13 +168,17 @@ function updateImports(sourceFile: SourceFile, selects: SelectContext[], path: s
 	// We need to use 3 updates because of inline template updates requiring sourceFile regen after each change
 	const update = tree.beginUpdate(path);
 	const imports = new Set(selects.filter((s) => !s.rejection).flatMap((select) => select.requiredImports || []));
-	imports.forEach((importToAdd) => {
-		if (importSource[importToAdd]) {
-			applyToUpdateRecorder(update, [insertTSImportIfNeeded(sourceFile, path, importToAdd, importSource[importToAdd]), insertAngularImportIfNeeded(sourceFile, path, importToAdd)]);
-		} else {
+	const importsToAdd = [...imports].filter((importToAdd) => {
+		if (!importSource[importToAdd]) {
 			console.error(`Can't add import for ${importToAdd} because source is unknown`);
 		}
+		return !!importSource[importToAdd];
 	});
+	// A single call for every symbol: separate calls would insert them at the same position.
+	applyToUpdateRecorder(update, [
+		...importsToAdd.map((importToAdd) => insertTSImportIfNeeded(sourceFile, path, importToAdd, importSource[importToAdd])),
+		...insertAngularImportIfNeeded(sourceFile, path, importsToAdd),
+	]);
 	tree.commitUpdate(update);
 	const componentsCleanupUpdate = tree.beginUpdate(path);
 	// Cleanup unused select component imports

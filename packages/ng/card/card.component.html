@@ -1,3 +1,6 @@
+@if (draggable) {
+	<lu-reorder-handle class="card2-handle" [size]="handleSize()" />
+}
 <div class="card2-illustration">
 	@if (bubbleIcon(); as bubbleIcon) {
 		<lu-bubble-icon [icon]="bubbleIcon" />

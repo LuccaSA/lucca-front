@@ -1,9 +1,12 @@
 // The keyboard highlight scrolls this host into view (see `scrollIntoViewOnceReady`): its scroll
 // margins keep the option clear of a sticky group header above it and of the sticky add option below it.
+// A tree row scrolls its own content instead, since this host holds its children: the content gets the same margins.
 :host {
 	@layer components {
 		--components-selectOption-scrollMarginBlockStart: var(--pr-t-spacings-50);
 		--components-selectOption-scrollMarginBlockEnd: var(--pr-t-spacings-50);
+		--components-listboxOption-content-scrollMarginBlock: var(--components-selectOption-scrollMarginBlockStart) var(--components-selectOption-scrollMarginBlockEnd);
+		--components-listboxOption-content-scrollMarginInline: var(--pr-t-spacings-50);
 
 		display: block;
 		scroll-margin-inline: var(--pr-t-spacings-50);

@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- The toolbar no longer shows up or moves while the field is removed with a leave animation.
+
 ### 22.1.2
 
 #### Fixed

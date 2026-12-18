@@ -19,6 +19,8 @@
 
 import vm from 'vm';
 import * as ts from 'typescript';
+// ts-node runs this script without the workspace path aliases, so @lucca-front/ng/core does not resolve here.
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports
 import { CDN_URL } from '../../../packages/ng/core/cdn';
 
 /** Strip a single layer of matching surrounding quotes from an AST default literal. */
@@ -61,6 +63,19 @@ function makeGenerateInputs(defaults: Map<string, string>) {
 			return `${acc} ${name}="${String(value)}"`;
 		}, '');
 	};
+}
+
+/** Faithful re-implementation of the repo's `mergeArgTypes` helper (@/helpers/stories.ts): a per-arg-type deep merge, like Storybook's. */
+function mergeArgTypes(...sources: Array<Record<string, any> | undefined>): Record<string, any> {
+	const isPlainObject = (value: unknown): value is Record<string, any> => typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype;
+	const deepMerge = (target: Record<string, any>, source: Record<string, any>): Record<string, any> => {
+		const result = { ...target };
+		for (const [key, value] of Object.entries(source)) {
+			result[key] = isPlainObject(result[key]) && isPlainObject(value) ? deepMerge(result[key], value) : value;
+		}
+		return result;
+	};
+	return sources.reduce<Record<string, any>>((merged, source) => (source ? deepMerge(merged, source) : merged), {});
 }
 
 /** Exposes the re-implemented helpers, and an inert stub for any helper this file does not know. */
@@ -143,6 +158,7 @@ function evaluateModule(source: string, defaults: Map<string, string>): Evaluate
 			// "is not a function" and cost 11 component pages their markup — every form field.
 			return withStubFallback({
 				generateInputs,
+				mergeArgTypes,
 				setStoryOptions: <T>(list: readonly T[]) => ['', ...(Array.isArray(list) ? list : [])],
 				cleanupTemplate: (t: string) => t,
 				generateMarkdownCodeBlock: () => '',

@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- The info separator no longer disappears in browsers without alternative text support for generated content.
+
 ### 22.0.0
 
 #### Added

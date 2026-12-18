@@ -7,7 +7,7 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 import { cleanupTemplate, generateInputs, setStoryOptions } from '../../../../helpers/stories';
 import { StoryModelDisplayComponent } from '../../../../helpers/story-model-display.component';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/DateInput/Angular',
 	decorators: [
 		moduleMetadata({
@@ -65,7 +65,7 @@ export default {
 			table: { category: 'inputs' },
 		},
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, min, max, selected, ...flags } = args;
 		return {
 			props: {
@@ -82,14 +82,16 @@ export default {
 					inlineMessageState,
 					size,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-<lu-date-input [(ngModel)]="selected" [min]="min" [max]="max" autocomplete="off" ${generateInputs(flags, argTypes)} />
+<lu-date-input [(ngModel)]="selected" [min]="min" [max]="max" autocomplete="off" ${generateInputs(flags, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ selected }}</pr-story-model-display>`),
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<DateInputComponent & FormFieldComponent & { selected: Date }> = {
 	args: {

@@ -1,6 +1,6 @@
 import { UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
 import { addons } from 'storybook/preview-api';
-import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fireEvent, screen, userEvent, waitFor, within } from 'storybook/test';
 
 export async function sleep(ms: number) {
 	await new Promise((resolve) => setTimeout(resolve, ms));
@@ -25,6 +25,27 @@ export async function updateStoryArgs(storyId: string, updatedArgs: Record<strin
  */
 export async function waitForAngular() {
 	await sleep(10);
+}
+
+/**
+ * Resizes the story frame below the XS breakpoint, where a select opens as a sheet, through Vitest's browser mode.
+ * Returns `null` anywhere else (the Storybook UI, most notably), where the frame cannot be resized.
+ */
+export async function resizeBelowExtraSmallBreakpoint(): Promise<(() => Promise<void>) | null> {
+	let page: typeof import('vitest/browser').page;
+	try {
+		({ page } = await import('vitest/browser'));
+	} catch {
+		return null;
+	}
+	const { innerWidth, innerHeight } = window;
+	await page.viewport(390, 844);
+	return () => page.viewport(innerWidth, innerHeight);
+}
+
+// Vitest does not load the global styles that turn these classes into levels: only the classes are checked.
+export function isStacked(dialog: HTMLElement): boolean {
+	return dialog.closest('.cdk-global-overlay-wrapper')?.classList.contains('mod-stacked') ?? false;
 }
 
 export async function expectNgModelDisplay(canvas: HTMLElement, expectedValue: string) {
@@ -113,6 +134,20 @@ export async function findPanelOptions(): Promise<HTMLElement[]> {
  */
 export function isSelectAllOption(option: HTMLElement): boolean {
 	return option.id.includes('select-all') || option.classList.contains('multiSelectAllDisplayer');
+}
+
+const arrowKeyCodes = { ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 } as const;
+
+/**
+ * Presses an arrow key on the focused element with the `keyCode` a browser sends. user-event leaves
+ * it to 0, and the CDK key managers that move the highlight in select panels or menus only read `keyCode`.
+ */
+export async function pressArrowKey(key: keyof typeof arrowKeyCodes): Promise<void> {
+	const target = document.activeElement ?? document.body;
+	const init = { key, code: key, keyCode: arrowKeyCodes[key], bubbles: true, cancelable: true };
+	await fireEvent.keyDown(target, init);
+	await fireEvent.keyUp(target, init);
+	await waitForAngular();
 }
 
 export async function clearInputs(inputs: HTMLElement[]) {

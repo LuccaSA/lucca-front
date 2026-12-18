@@ -21,6 +21,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Rich text field with formatting plugins (headings, lists, links…).
+
 ## Import
 
 ```typescript
@@ -140,7 +142,7 @@ import { ClearFormatComponent, HeadingsComponent, LinkComponent, ListStyleToolba
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 
@@ -156,6 +158,12 @@ import { ClearFormatComponent, HeadingsComponent, LinkComponent, ListStyleToolba
   ~ `hideToolbar` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Fixed
+
+- Tag chips of the toolbar show a pointer cursor on hover.
 
 #### 22.1.1
 

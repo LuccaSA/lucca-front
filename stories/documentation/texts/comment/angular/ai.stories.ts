@@ -14,19 +14,19 @@ export default {
 			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
 		}),
 	],
-	render: (_args, { argTypes }) => {
+	render: (_args) => {
 		return {
 			props: {
 				date: new Date(),
 			},
 			template: `<lu-comment-chat>
-	<lu-comment-block compact [avatar]="avatarAI"${generateInputs({}, argTypes)} authorName="Assistant IA">
+	<lu-comment-block compact [avatar]="avatarAI"${generateInputs({})} authorName="Assistant IA">
 		<ng-template #avatarAI>
 			<lu-user-picture AI />
 		</ng-template>
 		<lu-comment [date]="date" content="Bonjour, comment puis-je vous accompagner aujourd’hui ?" />
 	</lu-comment-block>
-	<lu-comment-block chatAnswer compact [avatar]="avatarTpl"${generateInputs({}, argTypes)} authorName="Chloé Alibert">
+	<lu-comment-block chatAnswer compact [avatar]="avatarTpl"${generateInputs({})} authorName="Chloé Alibert">
 		<ng-template #avatarTpl>
 			<lu-user-picture [user]="{firstName: 'Chloé', lastName: 'Alibert'}" />
 		</ng-template>

@@ -1,5 +1,7 @@
 # errorpage
 
+> Full-page error message with an illustration.
+
 ## Import
 
 ```typescript
@@ -34,7 +36,7 @@ import { ErrorPageComponent } from '@lucca-front/ng/error-page';
 
 ## Changelog
 
-_Aucun changement d'API entre v21.4.4 et v22.1.2._
+_Aucun changement d'API entre v21.4.4 et v22.1.3._
 
 ### Notes de release (ZeroHeight)
 

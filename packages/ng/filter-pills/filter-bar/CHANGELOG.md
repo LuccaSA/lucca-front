@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- `luFilterPillAddonBefore` and `luFilterPillAddonAfter` addons are removed when their directive is destroyed (under an `@if`, for instance).
+
 ### 22.1.0
 
 #### Added

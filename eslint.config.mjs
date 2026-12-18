@@ -9,6 +9,20 @@ import prettier from 'eslint-plugin-prettier/recommended';
 import typescript from 'typescript-eslint';
 import { defineConfig } from 'eslint/config';
 
+const restrictedImports = {
+	paths: ['rxjs/Rx', '@lucca-front/ng'],
+	patterns: [
+		{
+			regex: 'dist\/ng',
+			message: 'Use @lucca-front/ng/* instead.',
+		},
+		{
+			regex: '(\.\.\/)*packages\/ng',
+			message: 'Use @lucca-front/ng/* instead.',
+		},
+	],
+};
+
 export default defineConfig(
 	{
 		ignores: [
@@ -22,6 +36,10 @@ export default defineConfig(
 			// schematics && stories can be strictified
 			'packages/ng/schematics/**/*.ts',
 			'stories/**/*.ts',
+			// scenarios app: the host page is no Angular template, Playwright outputs are generated
+			'apps/scenarios/src/index.html',
+			'apps/scenarios/playwright-report/',
+			'apps/scenarios/test-results/',
 		],
 	},
 	{
@@ -80,22 +98,7 @@ export default defineConfig(
 					format: ['PascalCase', 'camelCase', 'UPPER_CASE'],
 				},
 			],
-			'@typescript-eslint/no-restricted-imports': [
-				'error',
-				{
-					paths: ['rxjs/Rx', '@lucca-front/ng'],
-					patterns: [
-						{
-							regex: 'dist\/ng',
-							message: 'Use @lucca-front/ng/* instead.',
-						},
-						{
-							regex: '(\.\.\/)*packages\/ng',
-							message: 'Use @lucca-front/ng/* instead.',
-						},
-					],
-				},
-			],
+			'@typescript-eslint/no-restricted-imports': ['error', restrictedImports],
 			'@typescript-eslint/no-unused-vars': [
 				'error',
 				{
@@ -146,6 +149,26 @@ export default defineConfig(
 		},
 	},
 	{
+		files: ['packages/prisme/**/*.ts'],
+		ignores: ['packages/prisme/core/transform/**'],
+		rules: {
+			'@typescript-eslint/no-restricted-imports': [
+				'error',
+				{
+					...restrictedImports,
+					paths: [
+						...restrictedImports.paths,
+						{
+							name: '@angular/core',
+							importNames: ['booleanAttribute', 'numberAttribute'],
+							message: 'Use luBooleanAttribute / luNumberAttribute from @lucca/prisme/core: they reject values the input cannot read.',
+						},
+					],
+				},
+			],
+		},
+	},
+	{
 		files: ['**/*.spec.ts', '**/*.spec.*.ts'],
 		rules: {
 			'@typescript-eslint/no-unsafe-call': 'off',
@@ -163,6 +186,14 @@ export default defineConfig(
 			'@angular-eslint/template/button-has-type': 'error',
 			'@angular-eslint/template/prefer-self-closing-tags': 'error',
 			'@angular-eslint/template/prefer-control-flow': 'error',
+		},
+	},
+	// Scenarios app: a consuming application, its own selectors use the `app` prefix
+	{
+		files: ['apps/scenarios/**/*.ts'],
+		rules: {
+			'@angular-eslint/component-selector': ['error', { type: 'element', prefix: 'app', style: 'kebab-case' }],
+			'@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: 'app', style: 'camelCase' }],
 		},
 	},
 	// Storybook

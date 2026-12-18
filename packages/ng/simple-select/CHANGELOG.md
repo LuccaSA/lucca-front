@@ -1,3 +1,17 @@
+### 22.1.4
+
+#### Fixed
+
+- In a filter pill, a select without a `clueChange` listener no longer shows its read-only search field.
+- On Firefox, the scrollbar of a paginated panel no longer disappears when a page of options loads.
+
+### 22.1.3
+
+#### Fixed
+
+- Option groups are named after their title again, instead of their whole content.
+- The value id no longer shares its prefix with `lu-multi-select`.
+
 ### 22.1.2
 
 #### Fixed

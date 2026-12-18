@@ -9,8 +9,6 @@
   - Injection tokens
   - Pipes
   - Services
-- core-select/legal-units (`@lucca-front/ng/core-select/legal-units`)
-  - Injection tokens
 - department (`@lucca-front/ng/department`)
   - Services
 - dialog/testing (`@lucca-front/ng/dialog/testing`)
@@ -97,7 +95,6 @@
 | Token | Type | Description |
 |-------|------|-------------|
 | `LU_NATIVE_DATE_ADAPTER_OPTIONS` | `ILuNativeDateAdapterOptions` | — |
-| `PORTAL_CONTEXT` | `unknown` | — |
 | `LOCALE_PLURAL_RULES` | `unknown` | — |
 
 ### Pipes
@@ -144,14 +141,6 @@ bind to a string with iso 26001 format YYYY-MM-DD
 - `getDate(d: string): number`
 - `getDay(d: string): number`
 - `add(d: string, count: number, granularity: LuDateGranularity): string`
-
-## core-select/legal-units (`@lucca-front/ng/core-select/legal-units`)
-
-### Injection tokens
-
-| Token | Type | Description |
-|-------|------|-------------|
-| `ARCHIVED_LEGAL_UNITS_CONTEXT` | `ArchivedLegalUnitsContext` | — |
 
 ## department (`@lucca-front/ng/department`)
 

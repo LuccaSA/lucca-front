@@ -117,7 +117,7 @@ export function resolveMinorVersion(minorStr: string): MinorResolution {
 		throw new Error(`Invalid minor version format: "${minorStr}". Expected "M.m" (e.g. "21.2") — the pipeline generates one skill per minor.`);
 	}
 	const { major, minor } = parsed;
-	const patchTags = listStableTags(major).filter((t) => parseVersion(t)!.minor === minor);
+	const patchTags = listStableTags(major).filter((t) => parseVersion(t).minor === minor);
 	if (patchTags.length === 0) {
 		throw new Error(`No stable git tag found for minor ${major}.${minor} (expected tags like v${major}.${minor}.0).`);
 	}
@@ -129,7 +129,7 @@ export function resolveMinorVersion(minorStr: string): MinorResolution {
 		patchTags,
 		technicalMinors: technicalMinorsCoveredBy(minorKey).map((t) => ({
 			...t,
-			patchTags: listStableTags(major).filter((tag) => parseVersion(tag)!.minor === parseMinor(t.minorKey)!.minor),
+			patchTags: listStableTags(major).filter((tag) => parseVersion(tag).minor === parseMinor(t.minorKey).minor),
 		})),
 	};
 }
@@ -188,31 +188,70 @@ export function documentedMinor(taggedMinor: string, preparedMinor: string | nul
 	return isNewer ? preparedMinor : taggedMinor;
 }
 
-/**
- * Resolves a git ref that is not a release (`HEAD`, or the tree `git write-tree` builds from the
- * index) to the minor of the last published tag it contains. The code and stories are read from the
- * ref; the name, the links and the changelogs stay those of that tag, which already exists and never
- * moves, so two commits between the same two tags write the same names.
- */
-export function resolveSourceVersion(ref: string, preparedMinor: string | null = null): MinorResolution {
-	const source = execFileSync('git', ['rev-parse', `${ref}^{tree}`], { encoding: 'utf-8' }).trim();
-	// A tree has no history: its tags are those of the commit it will be committed on top of.
-	const isTree = execFileSync('git', ['cat-file', '-t', ref], { encoding: 'utf-8' }).trim() === 'tree';
+/** The release PR of `X.Y.Z` declares its minor (only for a `.0`) and pins the changelogs to the last tag its branch contains. */
+export function releaseDeclaration(release: string, lastReachableTag: string): { minor: string | null; lastTag: string } {
+	const parsed = /^\d+\.\d+\.\d+$/.test(release) ? parseVersion(release) : null;
+	if (!parsed) {
+		throw new Error(`--release ${release} : attendu une version « X.Y.Z » (ex : 22.2.0, 22.1.4).`);
+	}
+	if (compareTags(lastReachableTag, `v${release}`) >= 0) {
+		throw new Error(`--release ${release} : la branche contient déjà ${lastReachableTag}, cette version est déjà sortie.`);
+	}
+	const tagged = parseVersion(lastReachableTag);
+	if (parsed.patch > 0 && (tagged?.major !== parsed.major || tagged?.minor !== parsed.minor)) {
+		throw new Error(`--release ${release} : un patch de ${parsed.major}.${parsed.minor} part d'une branche de cette ligne, pas de ${lastReachableTag}.`);
+	}
+	return { minor: parsed.patch === 0 ? `${parsed.major}.${parsed.minor}` : null, lastTag: lastReachableTag };
+}
+
+function reachableTags(ref: string, { includeOwnTags }: { includeOwnTags: boolean }): Set<string> {
 	const tagsOf = (args: string[]) =>
 		new Set(
 			execFileSync('git', ['tag', ...args, 'v*'], { encoding: 'utf-8', maxBuffer: 10 * 1024 * 1024 })
 				.split('\n')
 				.map((t) => t.trim()),
 		);
+	// A tree has no history: its tags are those of the commit it will be committed on top of.
+	const isTree = execFileSync('git', ['cat-file', '-t', ref], { encoding: 'utf-8' }).trim() === 'tree';
 	const reachable = tagsOf(['--merged', isTree ? 'HEAD' : ref]);
+	if (!includeOwnTags && !isTree) for (const ownTag of tagsOf(['--points-at', ref])) reachable.delete(ownTag);
+	return reachable;
+}
+
+/** The last published tag `ref` contains; `includeOwnTags` keeps those pointing at `ref` itself (a release declaration must see them). */
+export function lastReachableTag(ref: string, options: { includeOwnTags: boolean }): string | null {
+	const reachable = reachableTags(ref, options);
+	return (
+		listStableMajors()
+			.flatMap((major) => listStableTags(major))
+			.filter((t) => reachable.has(t))
+			.sort(compareTags)
+			.at(-1) ?? null
+	);
+}
+
+/**
+ * Resolves a git ref that is not a release (`HEAD`, or the tree `git write-tree` builds from the
+ * index) to the minor of the last published tag it documents. The code and stories are read from the
+ * ref; the name, the links and the changelogs stay those of that tag, which already exists and never
+ * moves, so two commits between the same two tags write the same names.
+ *
+ * `pinnedTag` (`--last-tag`, then kept in the committed manifest) is that tag. Without it, the last
+ * tag the ref contains is taken, and a tag cut after the commit rewrites every page of the next,
+ * unrelated commit: the release PR moves the pin instead, so the docs only change when it says so.
+ *
+ * `pinnedSince` (kept in the committed manifest, `undefined` when absent) is the previous-major tag
+ * the changelogs start from, pinned for the same reason: a maintenance tag of the previous major
+ * would otherwise rewrite the "depuis vX" of every page. Without it, the last one published is taken.
+ */
+export function resolveSourceVersion(ref: string, preparedMinor: string | null = null, pinnedTag: string | null = null, pinnedSince?: string | null): MinorResolution {
+	const source = execFileSync('git', ['rev-parse', `${ref}^{tree}`], { encoding: 'utf-8' }).trim();
+	if (pinnedTag && !(isStableTag(pinnedTag) && reachableTags(ref, { includeOwnTags: true }).has(pinnedTag))) {
+		throw new Error(`${pinnedTag} (--last-tag ou versions.json) n'est pas un tag publié contenu dans ${ref}.`);
+	}
 	// A tag cut on this very commit would rewrite its committed skill ("jusqu'à vX" on every page) and
 	// turn its CI red: the commit keeps the skill it was committed with, the next one picks the tag up.
-	if (!isTree) for (const ownTag of tagsOf(['--points-at', ref])) reachable.delete(ownTag);
-	const tag = listStableMajors()
-		.flatMap((major) => listStableTags(major))
-		.filter((t) => reachable.has(t))
-		.sort(compareTags)
-		.at(-1);
+	const tag = pinnedTag ?? lastReachableTag(ref, { includeOwnTags: false });
 	if (!tag) {
 		throw new Error(`${ref} ne contient aucun tag publié : impossible de nommer la skill.`);
 	}
@@ -222,7 +261,11 @@ export function resolveSourceVersion(ref: string, preparedMinor: string | null =
 	const minorKey = documentedMinor(taggedMinor, preparedMinor);
 	// A prepared minor has no tag yet: `tag` stays the last published one, where the changelogs stop.
 	const isPrepared = minorKey !== taggedMinor;
-	const { major, minor } = parseMinor(minorKey)!;
+	const { major, minor } = parseMinor(minorKey);
+	const sinceTag = pinnedSince === undefined ? previousMajorLastStableTag(major) : pinnedSince;
+	if (sinceTag && !(isStableTag(sinceTag) && parseVersion(sinceTag).major < major)) {
+		throw new Error(`${sinceTag} (sinceTag de versions.json) n'est pas un tag publié d'une majeure antérieure à la ${major}.`);
+	}
 	// A technical minor has no ZeroHeight release of its own: its design content is its covering minor's.
 	const zhMinor = getTechnicalMinor(minorKey)?.coveredBy ?? minorKey;
 	return {
@@ -233,6 +276,7 @@ export function resolveSourceVersion(ref: string, preparedMinor: string | null =
 			source,
 			storybookBaseUrl: STORYBOOK_URL_OF_INSTALLED_VERSION,
 			zhReleaseId: ZH_RELEASE_IDS[zhMinor] ?? null,
+			sinceTag,
 		},
 		patchTags: isPrepared ? [] : resolution.patchTags.filter((t) => compareTags(t, tag) <= 0),
 		technicalMinors: isPrepared ? [] : resolution.technicalMinors,
@@ -347,6 +391,11 @@ export function listStableTags(major: number): string[] {
 	return tags;
 }
 
+/** Whether a tag is a stable release that reached npm (see listStableTags). */
+function isStableTag(tag: string): boolean {
+	const version = parseVersion(tag);
+	return version !== null && listStableTags(version.major).includes(tag);
+}
 
 /** Majors that have at least one stable, published tag — descending. Cached, one git call. */
 let stableMajorsCache: number[] | null = null;
@@ -364,7 +413,7 @@ function listStableMajors(): number[] {
 					.map((t) => t.trim())
 					.filter((t) => /^v\d+\.\d+\.\d+$/.test(t))
 					.filter((t) => !UNPUBLISHED_TAGS.has(t))
-					.map((t) => parseVersion(t)!.major),
+					.map((t) => parseVersion(t).major),
 			),
 		].sort((a, b) => b - a);
 	} catch {

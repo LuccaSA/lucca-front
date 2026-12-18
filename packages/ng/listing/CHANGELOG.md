@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- Ordered list numbers no longer disappear in browsers without alternative text support for generated content.
+
 ### 22.1.1
 
 #### Added

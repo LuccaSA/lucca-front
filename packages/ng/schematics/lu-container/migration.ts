@@ -82,7 +82,7 @@ export function migrateComponent(sourceFile: SourceFile, path: string, tree: Tre
 
 		});
 		// Add import if needed
-		applyToUpdateRecorder(tsUpdate, [insertTSImportIfNeeded(sourceFile, path, 'ContainerComponent', '@lucca-front/ng/container'), insertAngularImportIfNeeded(sourceFile, path, 'ContainerComponent')]);
+		applyToUpdateRecorder(tsUpdate, [insertTSImportIfNeeded(sourceFile, path, 'ContainerComponent', '@lucca-front/ng/container'), ...insertAngularImportIfNeeded(sourceFile, path, 'ContainerComponent')]);
 		tree.commitUpdate(tsUpdate);
 		if (!isInlineTemplate) {
 			tree.commitUpdate(templateUpdate);

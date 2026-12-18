@@ -209,13 +209,13 @@ export default {
 		},
 		hx: {
 			control: false,
-			description: '[Déprécié] Utiliser <code>headingLevel</code>.',
-			table: { category: 'inputs (deprecated)' },
+			description: '[Deprecated] Remplacé par <code>headingLevel</code>.',
+			table: { category: 'inputs' },
 		},
 		hxStyle: {
 			control: false,
-			description: '[Déprécié] Utiliser <code>headingStyle</code>.',
-			table: { category: 'inputs (deprecated)' },
+			description: '[Deprecated] Remplacé par <code>headingStyle</code>.',
+			table: { category: 'inputs' },
 		},
 		heading: {
 			description: 'Titre du composant.',

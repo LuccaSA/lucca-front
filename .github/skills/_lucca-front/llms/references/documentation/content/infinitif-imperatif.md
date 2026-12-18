@@ -19,3 +19,19 @@ Infinitif et impératif peuvent être utilisés dans nos logiciels, les deux peu
 - **Do** : Nous utilisons l'impératif dans les descriptions pour guider l'utilisateur. Dans ce contexte, Lucca s'adresse à l'utilisateur.
 - **Do** : L'Empty state est aussi un message d'aide où Lucca s'adresse à l'utilisateur. Nous utilisons donc l'impératif.
 - **Do** : Nous utilisons l'impératif pour les titres seulement si l’utilisateur doit effectuer une action pour continuer le parcours.
+
+### Impératif : évitons les fausses politesses...
+
+| ❌ À éviter | ✅ À privilégier |
+| --- | --- |
+| « Veuillez procéder à l’approbation de cette absence. » | « Approuvez cette absence. » |
+| « Merci d’indiquer la date de fin de période d’essai. » | « Indiquez la date de fin de période d’essai. » |
+| « Vous pouvez saisir le code reçu. »  | « Saisissez le code reçu. » |
+
+### ... Et évitons l'injonction
+
+Ce qui sonne autoritaire, c’est l’obligation appuyée, pas le mode impératif.
+
+| ❌ À éviter | ✅ À privilégier |
+| --- | --- |
+| « Vous devez impérativement saisir le montant HT pour… » | « Saisissez le montant HT pour… » |

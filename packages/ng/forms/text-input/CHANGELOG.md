@@ -1,3 +1,10 @@
+### 22.1.3
+
+#### Fixed
+
+- The password toggle no longer looks like a native button in apps without global button CSS.
+- With ngx-mask 22.2.5, now accepted as a peer dependency, a masked input stays pristine and emits `valueChanges` once when its value is set from code.
+
 ### 22.1.0
 
 #### Added

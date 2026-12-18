@@ -1,5 +1,7 @@
 # switchfield
 
+> On/off switch field (`lu-switch-input`).
+
 ## Import
 
 ```typescript
@@ -20,7 +22,7 @@ import { SwitchInputComponent } from '@lucca-front/ng/forms';
 
 ## Changelog
 
-_Aucun changement d'API entre v21.4.4 et v22.1.2._
+_Aucun changement d'API entre v21.4.4 et v22.1.3._
 
 ### Notes de release (ZeroHeight)
 

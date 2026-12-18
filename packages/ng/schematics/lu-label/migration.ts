@@ -161,7 +161,7 @@ export function migrateComponent(path: string, content: string, tree: Tree, stat
 	symbols.forEach((symbol) => {
 		const updatedSourceFile = createSourceFile(path, tree.readText(path), ScriptTarget.ESNext);
 		const recorder = tree.beginUpdate(path);
-		applyToUpdateRecorder(recorder, [insertTSImportIfNeeded(updatedSourceFile, path, symbol, symbolEntrypoints[symbol]), insertAngularImportIfNeeded(updatedSourceFile, path, symbol)]);
+		applyToUpdateRecorder(recorder, [insertTSImportIfNeeded(updatedSourceFile, path, symbol, symbolEntrypoints[symbol]), ...insertAngularImportIfNeeded(updatedSourceFile, path, symbol)]);
 		tree.commitUpdate(recorder);
 	});
 

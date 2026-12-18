@@ -170,6 +170,7 @@ describe('LuMultiSelectInputComponent', () => {
 			getFixture: () => fixture,
 			exampleValue: [{ id: 1, name: 'test' }],
 			emptyValue: [],
+			toValue: (option) => [option],
 			clearerSelector: '.multipleSelect-clear',
 			inputBoundToClue: false,
 		});
@@ -580,6 +581,38 @@ describe('LuMultiSelectInputComponent', () => {
 				// Assert
 				expect((hostFixture.nativeElement as HTMLElement).querySelector('.multipleSelect-pill-displayer-chip')).toBeNull();
 			});
+		});
+	});
+
+	describe('null written while the panel is open', () => {
+		beforeEach(async () => {
+			fixture = createComponent();
+			fixture.componentRef.setInput('options', options);
+			fixture.componentInstance.writeValue([options[0]]);
+			fixture.detectChanges();
+			fixture.componentInstance.openPanel();
+			await waitForPanel(fixture.componentInstance);
+		});
+
+		it('should show no option as selected', () => {
+			// Act — as Angular forms do on reset()
+			fixture.componentInstance.writeValue(null);
+
+			// Assert
+			expect(fixture.componentInstance.panelRef?.instance.selectedOptions).toEqual([]);
+		});
+
+		it('should still select an option', () => {
+			// Arrange
+			const emitted: Entity[][] = [];
+			fixture.componentInstance.panelRef?.valueChanged.subscribe((value) => emitted.push(value));
+			fixture.componentInstance.writeValue(null);
+
+			// Act
+			fixture.componentInstance.panelRef?.instance.toggleOption(options[1]);
+
+			// Assert
+			expect(emitted).toEqual([[options[1]]]);
 		});
 	});
 

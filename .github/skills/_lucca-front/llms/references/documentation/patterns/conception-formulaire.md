@@ -71,6 +71,7 @@ Il n'est pas recommandé d'alterner les Fieldset avec ou sans titre.
 * Limitons le titre à 1-2 mots-clés maximum.
 * Évitons dans un titre les mots « Informations », « Contenu », « Données » : tout est information, contenu ou donnée sur un formulaire.
 * Si le titre n'est pas jugé assez explicite par les utilisateurs, on peut opter pour une question. Les mots-clefs doivent apparaître tôt dans l'intitulé de la section.
+* Tout groupe de champs qui porte un titre est un Fieldset, quelle que soit la longueur du formulaire. Nous n’utilisons jamais un titre de texte libre (`h2`, `h3`) au-dessus de champs : le titre et son sous-titre passent par le Fieldset.
 
 - **Do** : On peut se limiter aux seuls Dividers pour aérer les formulaires.
 - **Don't** : Sans Divider, ni titre de Textfield, les informations sont difficiles à parcourir.

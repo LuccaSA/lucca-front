@@ -587,4 +587,11 @@ export default [
 		versionDeprecated: '22.2.0',
 		actions: `\`--palettes-orchid-*\` => \`--palettes-grape-*\``,
 	},
+	{
+		// SEE https://github.com/LuccaSA/lucca-front/blob/29f3bc4998f13a25560a3923c8cc0f31c70b88d1/packages/scss/src/components/box/vars.scss#L2.
+		// SEE https://github.com/LuccaSA/lucca-front/pull/5562.
+		objectPattern: /--components-box-background(?![\w-])/,
+		versionDeprecated: '22.2.0',
+		actions: `Remplacer par \`--components-box-backgroundColor\`, ou par l’input \`theme\` de \`lu-box\` (classes \`.mod-*\` en HTML) pour un fond prévu par le design system.`,
+	},
 ];

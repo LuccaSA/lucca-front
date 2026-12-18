@@ -15,6 +15,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Container that groups content on a background: dismissible or with an arrow up to 22.1; from 22.2, with a heading, themes and an illustration, and collapsible as `lu-box-disclosure`.
+
 ## Import
 
 ```typescript
@@ -94,7 +96,7 @@ import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 

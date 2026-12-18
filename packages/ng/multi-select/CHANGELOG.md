@@ -1,3 +1,18 @@
+### 22.2.0
+
+#### Added
+
+- `multiSelectionRequired`: new signal forms validator, the counterpart of `LuMultiSelectionValidators.required`. It reports a `required` error when the multi-selection is empty, and marks the field as required.
+
+### 22.1.3
+
+#### Fixed
+
+- Option groups are named after their title again, instead of their whole content.
+- The "select all" group action is left out of the group label and announced as an option of its own.
+- Screen readers announce the "select all" header when it is the active option.
+- The value id no longer shares its prefix with `lu-simple-select`.
+
 ### 22.1.2
 
 #### Fixed

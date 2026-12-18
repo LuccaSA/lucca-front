@@ -1,3 +1,13 @@
+### 22.1.3
+
+#### Added
+
+- `listTree` icon.
+
+#### Fixed
+
+- Icons no longer disappear in browsers without alternative text support for generated content.
+
 ### 22.0.6
 
 #### Added

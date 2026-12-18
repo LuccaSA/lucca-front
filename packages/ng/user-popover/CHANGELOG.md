@@ -1,3 +1,9 @@
+### 22.1.3
+
+#### Fixed
+
+- Users without a name display an avatar placeholder.
+
 ### 22.1.0
 
 #### Added

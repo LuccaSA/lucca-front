@@ -42,7 +42,7 @@
 				}
 				@if (state() === "loading") {
 					<div class="fileEntry-status-content-inside">
-						<div class="fileEntry-status-content-inside-loading loading"></div>
+						<lu-loading class="fileEntry-status-content-inside-loading" />
 					</div>
 				}
 				@if (!previewUrl() && state() !== "loading") {

@@ -1,5 +1,5 @@
 import { isNil } from '@lucca-front/ng/core';
-import { Day, FirstWeekContainsDate, format, isSameDay, isSameMonth, isSameWeek, isSameYear, parse, startOfDecade, startOfMonth, startOfYear, WeekOptions } from 'date-fns';
+import { Day, FirstWeekContainsDate, isSameDay, isSameMonth, isSameWeek, isSameYear, lightFormat, parse, startOfDecade, startOfMonth, startOfYear, WeekOptions } from 'date-fns';
 import { CalendarWeekDay, CalendarWeekInfo } from './calendar.token';
 import { CalendarMode } from './calendar2/calendar-mode';
 import { OpenDateRange, OpenDateRangeInput } from './calendar2/open-date-range';
@@ -65,7 +65,9 @@ function stringToDateISO(value: string): Date {
 
 export function transformDateInputToDate(value: null | undefined): null;
 export function transformDateInputToDate(value: Date | string): Date;
-export function transformDateInputToDate(value: Date | string | null): Date | null;
+// Last overload: the one Angular reads to type the inputs using this transform, so it must accept undefined,
+// which signal forms bind to min and max when the field has no such rule
+export function transformDateInputToDate(value: Date | string | null | undefined): Date | null;
 export function transformDateInputToDate(value: Date | null | undefined | string): Date | null {
 	if (isNil(value)) {
 		return null;
@@ -83,7 +85,7 @@ export function transformDateToDateISO(value: Date | null): string | null {
 		return null;
 	}
 
-	return format(value, DATE_ISO_FORMAT);
+	return lightFormat(value, DATE_ISO_FORMAT);
 }
 
 function isDateRangeInput(value: OpenDateRangeInput | OpenDateRange): value is OpenDateRangeInput {

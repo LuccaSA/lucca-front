@@ -1,3 +1,13 @@
+### 22.1.3
+
+#### Changed
+
+- Styles aligned with Figma: disabled chips keep a light neutral background whatever their palette, clickable chips get hover, active and focus states, and focus rings use the product color.
+
+#### Fixed
+
+- The kill button of a `mod-product` chip no longer turns neutral on hover.
+
 ### 21.1.1
 
 #### Fixed

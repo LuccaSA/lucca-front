@@ -9,7 +9,7 @@ import { StoryModelDisplayComponent } from '@/helpers/story-model-display.compon
 
 import { generateInputs, intlArgType } from '../../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Time/Angular/TimeRangePicker',
 	decorators: [
 		moduleMetadata({
@@ -106,12 +106,14 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<TimeRangePickerComponent & FormFieldComponent & { required: boolean; presentation: boolean }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, presentation, ...inputArgs } = args;
 		return {
-			template: `<lu-form-field label="${label}"${generateInputs({ hiddenLabel, tooltip, inlineMessage, inlineMessageState, size: inputArgs.size, presentation }, argTypes)}>
-	<lu-time-range-picker${generateInputs(inputArgs, argTypes)} [(ngModel)]="example" />
+			template: `<lu-form-field label="${label}"${generateInputs({ hiddenLabel, tooltip, inlineMessage, inlineMessageState, size: inputArgs.size, presentation }, meta.argTypes)}>
+	<lu-time-range-picker${generateInputs(inputArgs, meta.argTypes)} [(ngModel)]="example" />
 </lu-form-field>
 
 <pr-story-model-display>{{ example | json }}</pr-story-model-display>

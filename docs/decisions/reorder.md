@@ -57,3 +57,28 @@ Status: accepted · PR #5753
 - The item under the pointer: it changes as soon as the item moves or the page scrolls, it is neither visible nor announced, and it does not exist on touch screens.
 
 **Revisit if** — A product needs to move items from another focusable element, such as the link of a card: a directive that the consumer sets on that element could declare the shortcuts and forward them to the handle.
+
+## 2026-12-07 — Text not selectable while a handle is pressed
+
+Status: accepted · PR #5850
+
+**Context** — Once a drag has started, the CDK prevents selecting text. Between the press on a handle and the start of the drag, a few pixels later, moving the pointer still selects the text of the list.
+
+**Decision** — While a handle is pressed, its list cannot have its text selected (`user-select: none`), in the CDK styles of Lucca Front, for every draggable list.
+
+**Consequences** — Out of drag and drop, text selection stays native.
+
+## 2026-12-07 — Drag preview and placeholder of a component styled in the CDK styles
+
+Status: accepted · PR #5850
+
+**Context** — The Angular CDK resets the padding and the background of its drag preview in a CSS layer that overrides the components. The background of a component can also hide the backgrounds of the drag preview and placeholder.
+
+**Decision** — The CDK styles of Lucca Front hold a rule per component for its drag preview and placeholder: restoring its padding or its radius, making its background transparent.
+
+**Consequences** — A value of the component, such as its padding, is written a second time, in the CDK styles.
+
+**Rejected options** — None of the other options fits:
+
+- `!important` on the padding of the component: `!important` is kept for utilities, and it would prevent apps from overriding the padding.
+- Declaring the CDK layer before the Lucca Front layers: it would fix every drag preview at once, but it changes all of them, including the components that already render well.

@@ -1,0 +1,4 @@
+name: textfield
+version: 2.0.0
+description: Replaces the deprecated Lucca Front textfield with lu-form-field, lu-text-input and lu-inline-message, only where the rendering stays the same
+author: Prisme

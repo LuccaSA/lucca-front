@@ -1,5 +1,7 @@
 # priority-level
 
+> Priority level of an item (which order to handle it).
+
 ## Import
 
 ```typescript
@@ -29,7 +31,7 @@ import { PriorityLevelComponent } from '@lucca-front/ng/priority-level';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.1.1
 

@@ -1,3 +1,15 @@
+### 22.1.4
+
+#### Fixed
+
+- Escape closes the dialog, popover or dropdown around a trigger once its tooltip is closed: the first Escape closes the tooltip, the next one the overlay.
+
+### 22.1.3
+
+#### Fixed
+
+- No longer throws in browsers that do not support `checkVisibility`.
+
 ### 22.1.1
 
 #### Fixed

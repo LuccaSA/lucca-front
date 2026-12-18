@@ -1,5 +1,7 @@
 # bubble-illustration
 
+> Illustration inside a bubble that follows the product palette.
+
 ## Import
 
 ```typescript
@@ -39,13 +41,20 @@ import { BubbleIllustrationComponent } from '@lucca-front/ng/bubble-illustration
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
 ~ `action` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Deprecated
+
+- `hearth` value of the `illustration` input — use `earth` instead.
+- `moodShoked` value of the `illustration` input — use `moodShocked` instead.
 
 #### 22.0.0
 

@@ -22,7 +22,8 @@ export default {
 } as Meta;
 
 export const Basic: StoryObj<PhoneNumberInputComponent & FormFieldComponent & { required: boolean; presentation: boolean; country: CountryCode | '' }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
+		const argTypes = Basic.argTypes;
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, errorInlineMessage, size, presentation, allowedCountries, countryChange, ...inputArgs } = args;
 		const model = useStoryModel('+12125550199');
 
@@ -32,7 +33,7 @@ export const Basic: StoryObj<PhoneNumberInputComponent & FormFieldComponent & { 
 				allowedCountries,
 				onCountryChange: (country: CountryCode) => countryChange?.(country),
 			},
-			template: cleanupTemplate(`<lu-form-field [rolePresentationLabel]="true" ${generateInputs(
+			template: cleanupTemplate(`<lu-form-field ${generateInputs(
 				{
 					label,
 					hiddenLabel,
@@ -117,7 +118,8 @@ export const Basic: StoryObj<PhoneNumberInputComponent & FormFieldComponent & { 
 		},
 		country: {
 			control: { type: 'text' },
-			description: 'Pays utilisé par défaut (code ISO, ex. <code>FR</code>). Alias de <code>defaultCountryCode</code>. Aucun pays par défaut. Le pays déduit du numéro ou sélectionné par l’utilisateur est prioritaire.',
+			description:
+				'Pays utilisé par défaut (code ISO, ex. <code>FR</code>). Alias de <code>defaultCountryCode</code>. Aucun pays par défaut. Le pays déduit du numéro ou sélectionné par l’utilisateur est prioritaire.',
 			table: { category: 'inputs', type: { summary: 'CountryCode' } },
 		},
 		allowedCountries: {

@@ -1,5 +1,7 @@
 # timelines
 
+> Vertical timeline of steps (HTML/CSS only).
+
 ## Related files
 
 - 📝 [Code & implementation](./timelines.component.md)

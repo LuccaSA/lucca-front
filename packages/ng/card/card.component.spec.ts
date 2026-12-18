@@ -1,5 +1,8 @@
+import { CdkDrag, CdkDropList } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { ReorderDirective, ReorderItemLabelDirective } from '@lucca-front/ng/reorder';
 import { CardActionDirective } from './action/card-action.directive';
 import { CardComponent } from './card.component';
 import { CardHeadingLevel } from './card.type';
@@ -49,6 +52,22 @@ class WrapperHostComponent {
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class IllustrationHostComponent {}
+
+@Component({
+	selector: 'lu-card-reorder-test',
+	imports: [CardComponent, CardActionDirective, CardWrapperComponent, CdkDropList, CdkDrag, ReorderDirective, ReorderItemLabelDirective],
+	template: `
+		<lu-card-wrapper cdkDropList luReorder [size]="size()">
+			<lu-card class="draggable" cdkDrag luReorderItemLabel="First"><a href="#" luCardAction>First</a></lu-card>
+			<lu-card class="draggable" cdkDrag luReorderItemLabel="Second"><a href="#" luCardAction>Second</a></lu-card>
+		</lu-card-wrapper>
+		<lu-card class="static"><a href="#" luCardAction>Static</a></lu-card>
+	`,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class ReorderHostComponent {
+	size = input<'S' | null>(null);
+}
 
 const heading = (card: Element) => card.querySelector('[role="heading"]');
 
@@ -148,6 +167,50 @@ describe(CardComponent.name, () => {
 			// Assert
 			expect(illustration('slot').querySelector('.custom')).not.toBeNull();
 			expect(illustration('slot').querySelector('lu-bubble-icon')).toBeNull();
+		});
+	});
+
+	describe('with cdkDrag', () => {
+		let fixture: ComponentFixture<ReorderHostComponent>;
+		let element: HTMLElement;
+
+		beforeEach(() => {
+			TestBed.configureTestingModule({ imports: [ReorderHostComponent] });
+			fixture = TestBed.createComponent(ReorderHostComponent);
+			element = fixture.nativeElement as HTMLElement;
+			fixture.detectChanges();
+		});
+
+		it('should display a reorder handle before the illustration of a draggable card only', () => {
+			// Assert
+			const [first] = Array.from(element.querySelectorAll('lu-card.draggable'));
+			expect(first.firstElementChild?.matches('lu-reorder-handle.card2-handle')).toBe(true);
+			expect(first.querySelector('lu-reorder-handle button')?.textContent?.trim()).toBe('Move "First"');
+			expect(element.querySelector('lu-card.static lu-reorder-handle')).toBeNull();
+		});
+
+		it('should size the handle after the card', () => {
+			// Assert
+			expect(element.querySelector('lu-reorder-handle button')?.classList.contains('mod-S')).toBe(true);
+
+			// Act
+			fixture.componentRef.setInput('size', 'S');
+			fixture.detectChanges();
+
+			// Assert
+			expect(element.querySelector('lu-reorder-handle button')?.classList.contains('mod-XS')).toBe(true);
+		});
+
+		it('should keep the drag preview in the wrapper list, to keep its layout', () => {
+			// Assert
+			const drags = fixture.debugElement.queryAll(By.directive(CdkDrag)).map((debugElement) => debugElement.injector.get(CdkDrag));
+			expect(drags.map((drag) => drag.previewContainer)).toEqual(['parent', 'parent']);
+		});
+
+		it('should sort the cards in the wrapper list', () => {
+			// Assert
+			const dropList = fixture.debugElement.query(By.directive(CdkDropList)).injector.get(CdkDropList);
+			expect(dropList.elementContainerSelector).toBe('.card2Wrapper-list');
 		});
 	});
 });

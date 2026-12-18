@@ -14,7 +14,7 @@ interface ChipBasicStory {
 	icon: LuccaIcon | null;
 }
 
-export default {
+const meta = {
 	title: 'Documentation/Listings/Chip/Angular/Basic',
 	argTypes: {
 		unkillable: {
@@ -85,6 +85,8 @@ export default {
 	],
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<ChipBasicStory> = {
 	args: {
 		unkillable: false,
@@ -95,8 +97,8 @@ export const Basic: StoryObj<ChipBasicStory> = {
 		state: '',
 		icon: null,
 	},
-	render: (args, { argTypes }) => ({
+	render: (args) => ({
 		props: args,
-		template: `<lu-chip${generateInputs(args, argTypes)} (kill)="kill($event)">Label</lu-chip>`,
+		template: `<lu-chip${generateInputs(args, meta.argTypes)} (kill)="kill($event)">Label</lu-chip>`,
 	}),
 };
