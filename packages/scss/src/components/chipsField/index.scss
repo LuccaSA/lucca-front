@@ -22,11 +22,3 @@
 		}
 	}
 }
-
-@layer mods {
-	.chipsField-chip {
-		&.is-selected {
-			@include chipSelected;
-		}
-	}
-}

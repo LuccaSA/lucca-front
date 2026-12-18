@@ -8,7 +8,6 @@ export const LU_CHIPS_INPUT_TRANSLATIONS = new InjectionToken('LuChipsInputTrans
 
 export interface LuChipsInputLabel {
 	deleteChip: string;
-	chipSelected: string;
 	chipDeleted: string;
 }
 

@@ -1,5 +1,5 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { ChangeDetectionStrategy, Component, computed, ElementRef, forwardRef, inject, input, LOCALE_ID, signal, viewChild, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, forwardRef, inject, input, LOCALE_ID, signal, viewChild, viewChildren, ViewEncapsulation } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ChipComponent } from '@lucca-front/ng/chip';
 import { ClearComponent } from '@lucca-front/ng/clear';
@@ -18,6 +18,10 @@ const VALIDATION_KEYS = ['Enter', ','];
  * Separator splitting a pasted text into several chips.
  */
 const SEPARATOR = ',';
+
+function hasModifier(event: KeyboardEvent): boolean {
+	return event.altKey || event.ctrlKey || event.metaKey;
+}
 
 @Component({
 	selector: 'lu-chips-input',
@@ -41,6 +45,8 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	// Not required: writeValue is first called before the view is created
 	protected readonly optionalInputElementRef = viewChild<ElementRef<HTMLInputElement>>('inputElement');
+
+	protected readonly chipItems = viewChildren<ElementRef<HTMLElement>>('chipItem');
 
 	/**
 	 * Placeholder of the text input, displayed while nothing is typed
@@ -71,11 +77,6 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	// Suffixed with Internal to avoid conflict with NgModel's disabled attribute
 	protected readonly disabledInternal = signal(false);
 
-	/**
-	 * Index of the chip selected by a first Backspace in the empty field, removed by the next one
-	 */
-	protected readonly selectedIndex = signal<number | null>(null);
-
 	protected readonly chips = computed(() => {
 		const unkillableValues = this.unkillableValues();
 		const isChipValid = this.isChipValid();
@@ -90,7 +91,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	readonly #listFormat = new Intl.ListFormat(inject(LOCALE_ID));
 
-	// The focus stays in the text input: selecting and removing a chip is announced to screen readers
+	// The focus moves away from the removed chip: its removal is announced to screen readers
 	readonly #announcer = inject(LiveAnnouncer);
 
 	readonly #intlParams = new IntlParamsPipe();
@@ -106,7 +107,6 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	writeValue(value: readonly string[] | null | undefined): void {
 		this.values.set(value ?? []);
-		this.selectedIndex.set(null);
 		// A reset also drops the text typed but not added yet, so that it cannot come back with the next Enter
 		this.#setText('');
 	}
@@ -139,15 +139,45 @@ export class ChipsInputComponent implements ControlValueAccessor {
 			return;
 		}
 
-		if (event.key === 'Backspace' && text === '') {
-			// A held key only selects a chip, so that it cannot remove several chips at once
-			if (!event.repeat) {
-				this.#handleBackspace();
+		// From the start of the text, Backspace and Left move the focus to the last chip that can be removed.
+		// A held key does not, so that holding Backspace cannot go on removing chips.
+		const toLastChip = event.key === 'Backspace' || (event.key === 'ArrowLeft' && !event.shiftKey);
+		if (toLastChip && !event.repeat && !hasModifier(event) && this.#isCaretAtStart()) {
+			const lastIndex = this.#removableIndexes().at(-1);
+			if (lastIndex !== undefined) {
+				event.preventDefault();
+				this.#focusChip(lastIndex);
 			}
+		}
+	}
+
+	/**
+	 * Keys on the delete button of a chip: Left and Right move between chips, Backspace and Delete remove the chip
+	 */
+	protected onChipKeydown(event: KeyboardEvent, index: number): void {
+		if (hasModifier(event)) {
 			return;
 		}
-
-		this.selectedIndex.set(null);
+		switch (event.key) {
+			case 'ArrowLeft':
+				event.preventDefault();
+				this.#focusChipOrInput(this.#previousRemovableIndex(index) ?? index);
+				break;
+			case 'ArrowRight':
+				event.preventDefault();
+				this.#focusChipOrInput(this.#nextRemovableIndex(index), 'start');
+				break;
+			case 'Backspace':
+			case 'Delete':
+				event.preventDefault();
+				// A held key removes a single chip
+				if (!event.repeat) {
+					// Backspace goes on towards the start of the list, Delete towards the input
+					const target = event.key === 'Backspace' ? (this.#previousRemovableIndex(index) ?? this.#nextRemovableIndex(index)) : this.#nextRemovableIndex(index);
+					this.#removeAt(index, target);
+				}
+				break;
+		}
 	}
 
 	protected onInput(event: Event): void {
@@ -162,50 +192,74 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		this.text.set(text);
 	}
 
-	protected onInputBlur(): void {
-		// Tab, a click elsewhere or on the submit button validates the text instead of losing it
-		this.#commitText();
-	}
-
 	protected onFocusout(event: FocusEvent): void {
 		// Moving the focus to a chip or to the clear button does not leave the field
 		const field = event.currentTarget as HTMLElement;
 		if (!field.contains(event.relatedTarget as Node | null)) {
+			// Tab, a click elsewhere or on the submit button validates the text instead of losing it
+			this.#commitText();
 			this.#onTouched();
 		}
 	}
 
-	protected removeAt(index: number): void {
-		const chip = this.chips()[index];
-		if (!chip || chip.unkillable || this.disabledInternal()) {
-			return;
-		}
-		this.selectedIndex.set(null);
-		this.#updateValues(this.values().filter((_, i) => i !== index));
-		this.focusInput();
-		this.#announce(this.intl().chipDeleted, chip.value);
+	protected onKill(index: number): void {
+		this.#removeAt(index);
 	}
 
 	protected clearValues(): void {
-		this.selectedIndex.set(null);
 		this.#updateValues(this.values().filter((value) => this.unkillableValues().includes(value)));
 		this.focusInput();
 	}
 
-	#handleBackspace(): void {
-		const selectedIndex = this.selectedIndex();
-		if (selectedIndex !== null) {
-			this.removeAt(selectedIndex);
+	/**
+	 * Removes a chip, after moving the focus to the chip of index `focusIndex` (the input without it).
+	 * The focus moves first: a removed element that has the focus leaves it nowhere, and does not always fire focusout.
+	 */
+	#removeAt(index: number, focusIndex?: number): void {
+		const chip = this.chips()[index];
+		if (!chip || chip.unkillable || this.disabledInternal()) {
 			return;
 		}
-		const chips = this.chips();
-		for (let index = chips.length - 1; index >= 0; index--) {
-			if (!chips[index].unkillable) {
-				this.selectedIndex.set(index);
-				this.#announce(this.intl().chipSelected, chips[index].value);
-				return;
-			}
+		this.#focusChipOrInput(focusIndex);
+		this.#updateValues(this.values().filter((_, i) => i !== index));
+		this.#announce(this.intl().chipDeleted, chip.value);
+	}
+
+	#removableIndexes(): number[] {
+		return this.chips().flatMap((chip, index) => (chip.unkillable ? [] : [index]));
+	}
+
+	#previousRemovableIndex(index: number): number | undefined {
+		return this.#removableIndexes()
+			.filter((i) => i < index)
+			.at(-1);
+	}
+
+	#nextRemovableIndex(index: number): number | undefined {
+		return this.#removableIndexes().find((i) => i > index);
+	}
+
+	#focusChip(index: number): void {
+		this.chipItems()[index]?.nativeElement.querySelector<HTMLElement>('.chip-kill')?.focus();
+	}
+
+	/**
+	 * Focuses the delete button of a chip, or the input when there is no chip to focus
+	 */
+	#focusChipOrInput(index: number | undefined, caret: 'start' | 'end' = 'end'): void {
+		if (index !== undefined) {
+			this.#focusChip(index);
+			return;
 		}
+		const inputElement = this.inputElementRef().nativeElement;
+		inputElement.focus();
+		const position = caret === 'start' ? 0 : inputElement.value.length;
+		inputElement.setSelectionRange(position, position);
+	}
+
+	#isCaretAtStart(): boolean {
+		const inputElement = this.inputElementRef().nativeElement;
+		return inputElement.selectionStart === 0 && inputElement.selectionEnd === 0;
 	}
 
 	#announce(label: string, value: string): void {
@@ -213,7 +267,6 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	}
 
 	#commitText(): void {
-		this.selectedIndex.set(null);
 		if (this.text().trim()) {
 			this.#addValues([this.text()]);
 		}

@@ -5,17 +5,16 @@
 		@if (chips().length > 0) {
 			<!-- role="list" keeps the list semantics that some screen readers drop without list styles -->
 			<ul class="chipsField-list" role="list">
-				@for (chip of chips(); track $index; let index = $index) {
-					<li class="chipsField-listItem">
+				@for (chip of chips(); track chip.value; let index = $index) {
+					<li class="chipsField-listItem" #chipItem (keydown)="onChipKeydown($event, index)">
 						<lu-chip
 							class="chipsField-chip"
-							[class.is-selected]="selectedIndex() === index"
 							[state]="chip.invalid ? 'critical' : null"
 							[unkillable]="chip.unkillable"
 							[disabled]="disabledInternal()"
 							[intl]="{ delete: intl().deleteChip | intlParams: { value: chip.value } }"
 							withEllipsis
-							(kill)="removeAt(index)"
+							(kill)="onKill(index)"
 							>{{ chip.value }}</lu-chip
 						>
 					</li>
@@ -32,7 +31,6 @@
 			[disabled]="disabledInternal()"
 			(keydown)="onKeydown($event)"
 			(input)="onInput($event)"
-			(blur)="onInputBlur()"
 		/>
 	</div>
 	@if (hasClearer() && hasRemovableChips() && !disabledInternal()) {

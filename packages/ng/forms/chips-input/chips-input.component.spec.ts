@@ -47,6 +47,20 @@ describe(ChipsInputComponent.name, () => {
 
 	const chips = () => Array.from(host.querySelectorAll<HTMLElement>('.chipsField-chip'));
 
+	const killButtons = () => Array.from(host.querySelectorAll<HTMLButtonElement>('.chip-kill'));
+
+	const pressOnChip = (index: number, key: string, init: KeyboardEventInit = {}) => {
+		const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...init });
+		killButtons()[index].dispatchEvent(event);
+		fixture.detectChanges();
+		return event;
+	};
+
+	const setCaret = (position: number) => {
+		inputElement.focus();
+		inputElement.setSelectionRange(position, position);
+	};
+
 	it.each(['Enter', ','])('should add the typed value as a chip on %s', (key) => {
 		// Arrange
 		setup();
@@ -70,16 +84,30 @@ describe(ChipsInputComponent.name, () => {
 		expect(event.defaultPrevented).toBe(false);
 	});
 
-	it('should add the typed value as a chip when the input loses the focus', () => {
+	it('should add the typed value as a chip when the focus leaves the field', () => {
 		// Arrange
 		setup();
 		type(' marie@example.com ');
 		// Act
-		inputElement.dispatchEvent(new Event('blur'));
+		inputElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
 		fixture.detectChanges();
 		// Assert
 		expect(control.value).toEqual(['marie@example.com']);
 		expect(inputElement.value).toBe('');
+	});
+
+	it('should keep the typed text when the focus moves to a chip', () => {
+		// Arrange
+		setup();
+		control.setValue(['a']);
+		fixture.detectChanges();
+		type('marie@example.com');
+		// Act
+		inputElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: killButtons()[0] }));
+		fixture.detectChanges();
+		// Assert
+		expect(control.value).toEqual(['a']);
+		expect(inputElement.value).toBe('marie@example.com');
 	});
 
 	it('should list the chips before the input, so that the focus order follows the visual order', () => {
@@ -135,46 +163,123 @@ describe(ChipsInputComponent.name, () => {
 		expect(chips()).toHaveLength(2);
 	});
 
-	it('should select the last chip on a first Backspace in the empty field, then remove it on the next one', () => {
+	it.each(['Backspace', 'ArrowLeft'])('should move the focus to the last chip on %s at the start of the input', (key) => {
 		// Arrange
 		setup();
 		control.setValue(['a', 'b']);
 		fixture.detectChanges();
+		type('text');
+		setCaret(0);
 		// Act
-		press('Backspace');
+		const event = press(key);
 		// Assert
-		expect(chips()[1].classList).toContain('is-selected');
+		expect(document.activeElement).toBe(killButtons()[1]);
+		expect(event.defaultPrevented).toBe(true);
 		expect(control.value).toEqual(['a', 'b']);
-		// Act
-		press('Backspace');
-		// Assert
-		expect(control.value).toEqual(['a']);
-		expect(host.querySelector('.is-selected')).toBeNull();
 	});
 
-	it('should unselect the chip when another key is pressed', () => {
+	it('should not move the focus when the caret is not at the start of the input', () => {
 		// Arrange
 		setup();
 		control.setValue(['a']);
 		fixture.detectChanges();
-		press('Backspace');
+		type('text');
+		setCaret(2);
 		// Act
-		press('Escape');
-		press('Backspace');
+		const event = press('ArrowLeft');
 		// Assert
-		expect(control.value).toEqual(['a']);
+		expect(document.activeElement).toBe(inputElement);
+		expect(event.defaultPrevented).toBe(false);
 	});
 
-	it('should skip unkillable chips on Backspace', () => {
+	it('should not move the focus on a held Backspace', () => {
+		// Arrange
+		setup();
+		control.setValue(['a']);
+		fixture.detectChanges();
+		setCaret(0);
+		// Act
+		press('Backspace', { repeat: true });
+		// Assert
+		expect(document.activeElement).toBe(inputElement);
+	});
+
+	it('should move the focus between chips with Left and Right, then back to the input', () => {
+		// Arrange
+		setup();
+		control.setValue(['a', 'b']);
+		fixture.detectChanges();
+		killButtons()[1].focus();
+		// Act
+		pressOnChip(1, 'ArrowLeft');
+		// Assert
+		expect(document.activeElement).toBe(killButtons()[0]);
+		// Act
+		pressOnChip(0, 'ArrowLeft');
+		// Assert
+		expect(document.activeElement).toBe(killButtons()[0]);
+		// Act
+		pressOnChip(0, 'ArrowRight');
+		pressOnChip(1, 'ArrowRight');
+		// Assert
+		expect(document.activeElement).toBe(inputElement);
+		expect(inputElement.selectionStart).toBe(0);
+	});
+
+	it('should skip unkillable chips', () => {
 		// Arrange
 		setup((h) => (h.unkillableValues = ['b']));
 		control.setValue(['a', 'b']);
 		fixture.detectChanges();
+		setCaret(0);
 		// Act
 		press('Backspace');
-		press('Backspace');
+		// Assert
+		expect(document.activeElement).toBe(killButtons()[0]);
+		expect(control.value).toEqual(['a', 'b']);
+	});
+
+	it('should remove the chip on Backspace and move the focus to the previous one', () => {
+		// Arrange
+		setup();
+		control.setValue(['a', 'b', 'c']);
+		fixture.detectChanges();
+		killButtons()[1].focus();
+		// Act
+		pressOnChip(1, 'Backspace');
+		// Assert
+		expect(control.value).toEqual(['a', 'c']);
+		expect(document.activeElement).toBe(killButtons()[0]);
+	});
+
+	it('should remove the chip on Delete and move the focus to the next one, then to the input', () => {
+		// Arrange
+		setup();
+		control.setValue(['a', 'b']);
+		fixture.detectChanges();
+		killButtons()[0].focus();
+		// Act
+		pressOnChip(0, 'Delete');
 		// Assert
 		expect(control.value).toEqual(['b']);
+		expect(document.activeElement).toBe(killButtons()[0]);
+		// Act
+		pressOnChip(0, 'Delete');
+		// Assert
+		expect(control.value).toEqual([]);
+		expect(document.activeElement).toBe(inputElement);
+	});
+
+	it('should remove a single chip on a held Backspace', () => {
+		// Arrange
+		setup();
+		control.setValue(['a', 'b']);
+		fixture.detectChanges();
+		killButtons()[1].focus();
+		// Act
+		pressOnChip(1, 'Backspace', { repeat: true });
+		// Assert
+		expect(control.value).toEqual(['a', 'b']);
 	});
 
 	it('should remove a chip with its kill button', () => {
@@ -237,20 +342,17 @@ describe(ChipsInputComponent.name, () => {
 		expect(host.querySelector('.chipsField-clear')).toBeNull();
 	});
 
-	it('should announce the chip selected then removed by Backspace', () => {
+	it('should announce the removed chip', () => {
 		// Arrange
 		setup();
 		control.setValue(['a', 'b']);
 		fixture.detectChanges();
 		const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce').mockResolvedValue();
+		killButtons()[1].focus();
 		// Act
-		press('Backspace');
-		press('Backspace');
+		pressOnChip(1, 'Backspace');
 		// Assert
-		expect(announce.mock.calls).toEqual([
-			['b selected. Press Backspace again to delete it.', 'polite'],
-			['b deleted', 'polite'],
-		]);
+		expect(announce.mock.calls).toEqual([['b deleted', 'polite']]);
 	});
 
 	it('should name each delete button after its chip', () => {
