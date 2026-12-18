@@ -28,14 +28,6 @@
       "schema": "./lu-text-input/schema.json",
       "documentation": false
     },
-    "tokens-spacings": {
-      "description": "Replace spacing tokens with new names.",
-      "factory": "./tokens-spacing/index",
-      "schema": "./tokens-spacing/schema.json",
-      "documentation": {
-        "description": "Application des nouveaux tokens spacings (ex. `.pr-u-margin100`, `--pr-t-spacings-100`, etc.)"
-      }
-    },
     "tokens-radius": {
       "description": "Replace radius tokens with new names.",
       "factory": "./tokens-radius/index",
@@ -50,14 +42,6 @@
       "schema": "./class-prefix/schema.json",
       "documentation": {
         "description": "Remplacement des préfixes des classes utilitaires `.u` → `.pr-u`."
-      }
-    },
-    "component-path": {
-      "description": "Update path component import",
-      "factory": "./component-path/index",
-      "schema": "./component-path/schema.json",
-      "documentation": {
-        "description": "Remplacement des imports pour Scrollbox, Segmented control et Status badge (homogénéisation des noms)"
       }
     },
     "deprecated-resolver": {
@@ -98,14 +82,6 @@
       "schema": "./alignment-utilities/schema.json",
       "documentation": {
         "description": "Remplacement des utilitaires d’alignement type `.pr-u-textRight` (physical) par `.pr-u-textAlignEnd` (logical)"
-      }
-    },
-    "action-icon": {
-      "description": "Replace actionIcon usages with button mod-onlyIcon",
-      "factory": "./action-icon/index",
-      "schema": "./action-icon/schema.json",
-      "documentation": {
-        "description": "Remplacement de `.actionIcon` par un bouton `.mod-onlyIcon`."
       }
     },
     "cdn-urls": {
@@ -162,6 +138,54 @@
       "schema": "./file-upload/schema.json",
       "documentation": {
         "description": "Migration du file upload : taille par défaut, affichage du `FileEntry` et `.fileEntryDisplayWrapper`."
+      }
+    },
+    "text-size": {
+      "description": "Replace the deprecated .(pr-)u-textXS~XXXL utilities with the body and heading utilities, and write a migration report",
+      "factory": "./text-size/index",
+      "schema": "./text-size/schema.json",
+      "documentation": {
+        "description": "Remplacement des utilitaires dépréciés `.(pr-)u-textXS` à `XXXL` par les utilitaires body et heading, avec un rapport de migration."
+      }
+    },
+    "menu": {
+      "description": "Migrate the deprecated .menu classes to .horizontalNavigation.",
+      "factory": "./menu/index",
+      "schema": "./menu/schema.json",
+      "documentation": {
+        "description": "Remplacement des classes dépréciées `.menu` par Horizontal navigation (`.horizontalNavigation`)."
+      }
+    },
+    "lu-label": {
+      "description": "Replace the deprecated .label with lu-numeric-badge, lu-status-badge or lu-tag, and write a migration report",
+      "factory": "./lu-label/index",
+      "schema": "./lu-label/schema.json",
+      "documentation": {
+        "description": "Remplacement du `.label` déprécié par Numeric badge, Status badge ou Tag, avec un rapport de migration."
+      }
+    },
+    "lu-checkbox-switch": {
+      "description": "Replace the deprecated .checkbox and .switch with lu-checkbox-input and lu-switch-input in a lu-form-field, and write a migration report",
+      "factory": "./lu-checkbox-switch/index",
+      "schema": "./lu-checkbox-switch/schema.json",
+      "documentation": {
+        "description": "Remplacement des `.checkbox` et `.switch` dépréciés par `<lu-checkbox-input>` et `<lu-switch-input>` dans un `<lu-form-field>`, avec un rapport de migration."
+      }
+    },
+    "reorder": {
+      "description": "Make cdkDropList lists accessible with luReorder: keyboard and menu moves, announcements",
+      "factory": "./reorder/index",
+      "schema": "./reorder/schema.json",
+      "documentation": {
+        "description": "Accessibilité des listes `cdkDropList` avec `luReorder` : déplacement au clavier et par menu, annonces aux lecteurs d’écran."
+      }
+    },
+    "no-value": {
+      "description": "Replace the dashes of empty Lucca Front table cells with the lu-no-value component",
+      "factory": "./no-value/index",
+      "schema": "./no-value/schema.json",
+      "documentation": {
+        "description": "Remplacement des tirets saisis à la main dans les cellules vides des tableaux Lucca Front par `lu-no-value`."
       }
     }
   }

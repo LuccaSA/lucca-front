@@ -12,6 +12,31 @@ export default {
 	tags: ['!autodocs'],
 };
 
+// Variant kept for the tests only: the documentation shows the default value through the `defaultValue` control of the FilterPills story
+const DefaultValue: StoryObj<FilterPillComponent> = {
+	render: () => {
+		return {
+			props: {
+				defaultDate: new Date(2025, 0, 1),
+				example: new Date(2025, 0, 1),
+				defaultPeriod: { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) },
+				examplePeriod: { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) },
+			},
+			template: `<lu-filter-pill label="Date de début" name="startDate">
+<lu-date-input [(ngModel)]="example" [defaultValue]="defaultDate" /></lu-filter-pill>
+
+<pr-story-model-display>{{ example }}</pr-story-model-display>
+
+<hr class="divider pr-u-marginBlock400" />
+
+<lu-filter-pill label="Période" name="periode"><lu-date-range-input [(ngModel)]="examplePeriod" [defaultValue]="defaultPeriod" /></lu-filter-pill>
+
+<pr-story-model-display>{{ examplePeriod | json }}</pr-story-model-display>
+`,
+		};
+	},
+};
+
 export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) => {
 	await waitForAngular();
 
@@ -52,8 +77,8 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 		const pill = canvas.getByRole('button', { name: /Période/ });
 		await userEvent.click(pill);
 		await waitForAngular();
-		await pickDay(screen.getByLabelText('Start'), 10, true);
-		await pickDay(screen.getByLabelText('End'), 20, true);
+		await pickDay(screen.getByLabelText('Date de début', { selector: 'input' }), 10, true);
+		await pickDay(screen.getByLabelText('Date de fin', { selector: 'input' }), 20, true);
 		await userEvent.keyboard('{Escape}');
 		await waitForAngular();
 		await waitFor(() => expect(pill).toHaveAttribute('aria-expanded', 'false'));
@@ -101,7 +126,7 @@ export const PeriodStartDateOnlyTEST = createTestStory(periodWithSelection({ sta
 	await step('Opening the pill focuses the empty end field', async () => {
 		await userEvent.click(pill);
 		await waitForAngular();
-		await expect(screen.getByLabelText('End')).toHaveFocus();
+		await expect(screen.getByLabelText('Date de fin', { selector: 'input' })).toHaveFocus();
 	});
 
 	await step('The start date and every following date are highlighted', async () => {
@@ -129,7 +154,7 @@ export const PeriodEndDateOnlyTEST = createTestStory(periodWithSelection({ start
 		await userEvent.keyboard('{ArrowDown}');
 		await waitForAngular();
 		await expect(screen.getAllByRole('grid')[0]).toBeVisible();
-		await expect(screen.getByLabelText('Start')).toHaveFocus();
+		await expect(screen.getByLabelText('Date de début', { selector: 'input' })).toHaveFocus();
 		await expect(getDayButton(20).closest('td')).toHaveAttribute('aria-selected', 'true');
 	});
 
@@ -138,5 +163,78 @@ export const PeriodEndDateOnlyTEST = createTestStory(periodWithSelection({ start
 		await waitForAngular();
 		await expect(screen.queryAllByRole('grid')).toHaveLength(0);
 		await expect(getPillValue(canvasElement)).toMatch(/20\/06\/2025.*25\/06\/2025/);
+	});
+});
+
+export const DefaultValueTEST = createTestStory(DefaultValue, async ({ canvasElement, step }) => {
+	await waitForAngular();
+
+	const canvas = within(canvasElement);
+	const datePill = canvas.getByRole('button', { name: /Date de début/ });
+	const periodPill = canvas.getByRole('button', { name: /Période/ });
+	const getModelDisplay = (index: number) => canvas.getAllByTestId('pr-ng-model')[index];
+	const queryClearer = (pill: HTMLElement) => within(pill.closest('.filterPillWrapper') as HTMLElement).queryByRole('button', { name: /Vider ce champ/ });
+	// Dates are serialized in the time zone of the browser: compare the model with its initial display
+	const defaultDateModel = getModelDisplay(0).textContent?.trim();
+	const defaultPeriodModel = getModelDisplay(1).textContent?.trim();
+
+	await step('Pills holding their default value display it as neutral, without clear button', async () => {
+		await expect(datePill).toHaveTextContent('01/01/2025');
+		await expect(datePill).toHaveClass('is-default');
+		await expect(queryClearer(datePill)).not.toBeInTheDocument();
+
+		await expect(periodPill).toHaveTextContent(/01\/01\/2025.*31\/01\/2025/);
+		await expect(periodPill).toHaveClass('is-default');
+		await expect(queryClearer(periodPill)).not.toBeInTheDocument();
+	});
+
+	await step('Picking another date makes the pill active', async () => {
+		await userEvent.click(datePill);
+		await waitForAngular();
+		await pickDay(screen.getByTestId('lu-date-input'), 15);
+		await userEvent.keyboard('{Escape}');
+		await waitForAngular();
+		await waitFor(() => expect(datePill).toHaveAttribute('aria-expanded', 'false'));
+
+		await expect(datePill).toHaveTextContent('15/01/2025');
+		await expect(datePill).not.toHaveClass('is-default');
+		await expect(getModelDisplay(0).textContent?.trim()).not.toBe(defaultDateModel);
+		await expect(queryClearer(datePill)).toBeInTheDocument();
+	});
+
+	await step('Clearing the date restores its default value', async () => {
+		await userEvent.click(queryClearer(datePill) as HTMLElement);
+		await waitForAngular();
+
+		await expect(datePill).toHaveTextContent('01/01/2025');
+		await expect(datePill).toHaveClass('is-default');
+		await expect(getModelDisplay(0).textContent?.trim()).toBe(defaultDateModel);
+		await expect(queryClearer(datePill)).not.toBeInTheDocument();
+		await expect(datePill).toHaveFocus();
+	});
+
+	await step('Picking another period makes the pill active', async () => {
+		await userEvent.click(periodPill);
+		await waitForAngular();
+		await pickDay(screen.getByLabelText('Date de début', { selector: 'input' }), 10, true);
+		await pickDay(screen.getByLabelText('Date de fin', { selector: 'input' }), 20, true);
+		await userEvent.keyboard('{Escape}');
+		await waitForAngular();
+		await waitFor(() => expect(periodPill).toHaveAttribute('aria-expanded', 'false'));
+
+		await expect(periodPill).toHaveTextContent(/10\/01\/2025.*20\/01\/2025/);
+		await expect(periodPill).not.toHaveClass('is-default');
+		await expect(getModelDisplay(1).textContent?.trim()).not.toBe(defaultPeriodModel);
+		await expect(queryClearer(periodPill)).toBeInTheDocument();
+	});
+
+	await step('Clearing the period restores its default value', async () => {
+		await userEvent.click(queryClearer(periodPill) as HTMLElement);
+		await waitForAngular();
+
+		await expect(periodPill).toHaveTextContent(/01\/01\/2025.*31\/01\/2025/);
+		await expect(periodPill).toHaveClass('is-default');
+		await expect(getModelDisplay(1).textContent?.trim()).toBe(defaultPeriodModel);
+		await expect(queryClearer(periodPill)).not.toBeInTheDocument();
 	});
 });

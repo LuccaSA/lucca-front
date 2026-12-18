@@ -129,6 +129,11 @@ import { provideLuRichTextMarkdownFormatter } from '@lucca-front/ng/forms/rich-t
 import { provideLuRichTextHTMLFormatter } from '@lucca-front/ng/forms/rich-text-input/formatters/html';
 import { RichTextInputComponent, RichTextInputToolbarComponent, RichTextPluginTagComponent } from '@lucca-front/ng/forms/rich-text-input';
 import { provideLuRichTextPlainTextFormatter } from '@lucca-front/ng/forms/rich-text-input/formatters/plain-textplain-text';
+import { ButtonComponent } from '@lucca-front/ng/button';
+import { DividerComponent } from '@lucca-front/ng/divider';
+import { HtmlFormatterDirective } from '@lucca-front/ng/forms/rich-text-input/formatters/html';
+import { MarkdownFormatterDirective, MarkdownFormatterWithTagsDirective } from '@lucca-front/ng/forms/rich-text-input/formatters/markdown';
+import { PlainTextFormatterWithTagsDirective } from '@lucca-front/ng/forms/rich-text-input/formatters/plain-text';
 ```
 
 ```html

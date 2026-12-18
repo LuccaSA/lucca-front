@@ -57,6 +57,18 @@ class FilterPillHostComponent {
 	formControl = new FormControl<DateRange | null>(null);
 }
 
+const defaultRange: DateRange = { start: new Date(2025, 0, 1), end: new Date(2025, 0, 31) };
+
+@Component({
+	template: `<lu-filter-pill label="Période"><lu-date-range-input [formControl]="formControl" [defaultValue]="defaultValue" /></lu-filter-pill>`,
+	imports: [ReactiveFormsModule, DateRangeInputComponent, FilterPillComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class DefaultValueFilterPillHostComponent {
+	readonly defaultValue = { ...defaultRange };
+	readonly formControl = new FormControl<DateRange | null>({ ...defaultRange });
+}
+
 @Component({
 	template: `<form [formGroup]="form"><lu-date-range-input formControlName="range" /></form>`,
 	imports: [ReactiveFormsModule, DateRangeInputComponent],
@@ -116,6 +128,15 @@ describe('DateRangeInputComponent', () => {
 
 		return fixture;
 	}
+
+	it('should name the start and end inputs in the locale of the app', () => {
+		const fixture = createFormControlHost(new FormControl<DateRange | null>(null));
+
+		const labelOf = (field: 'start' | 'end') => (fixture.nativeElement as HTMLElement).querySelector(`label[for="${getInput(fixture, field).id}"]`)?.textContent?.trim();
+
+		expect(labelOf('start')).toBe('Date de début');
+		expect(labelOf('end')).toBe('Date de fin');
+	});
 
 	it('should not called ngModelChange at init if null value', () => {
 		const ngModelChangeCallback = vi.fn();
@@ -772,6 +793,43 @@ describe('DateRangeInputComponent', () => {
 			const fixture = createFilterPillHost({ end: new Date(2025, 5, 20) });
 
 			expect(getPillValue(fixture)).toBe('jusqu’au 20/06/2025');
+		});
+	});
+
+	describe('defaultValue in a filter pill', () => {
+		function createDefaultValueHost(): { fixture: ComponentFixture<DefaultValueFilterPillHostComponent>; pill: FilterPillComponent; pillButton: HTMLElement } {
+			TestBed.configureTestingModule({
+				imports: [DefaultValueFilterPillHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const fixture = TestBed.createComponent(DefaultValueFilterPillHostComponent);
+			fixture.detectChanges();
+			return {
+				fixture,
+				pill: fixture.debugElement.query(By.directive(FilterPillComponent)).componentInstance as FilterPillComponent,
+				pillButton: (fixture.nativeElement as HTMLElement).querySelector('.filterPill') as HTMLElement,
+			};
+		}
+
+		it('should display the pill as neutral while it holds its default value', () => {
+			const { fixture, pillButton } = createDefaultValueHost();
+
+			expect(pillButton.classList).toContain('is-default');
+			expect((fixture.nativeElement as HTMLElement).querySelector('lu-clear')).toBeNull();
+		});
+
+		it('should restore the default value when clearing the pill', () => {
+			const { fixture, pill, pillButton } = createDefaultValueHost();
+			fixture.componentInstance.formControl.setValue({ start: new Date(2025, 5, 1), end: new Date(2025, 5, 30) });
+			fixture.detectChanges();
+
+			expect(pillButton.classList).not.toContain('is-default');
+
+			pill.clear();
+			fixture.detectChanges();
+
+			expect(fixture.componentInstance.formControl.value).toEqual(defaultRange);
+			expect(pillButton.classList).toContain('is-default');
 		});
 	});
 

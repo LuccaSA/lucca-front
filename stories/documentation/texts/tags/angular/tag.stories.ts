@@ -13,9 +13,10 @@ export default {
 			providers: [provideRouter([{ path: '**', children: [] }], withHashLocation())],
 		}),
 	],
-	render: (args, context) => {
+	render: (args) => {
+		const argTypes = Template.argTypes;
 		return {
-			template: `<lu-tag${generateInputs(args, context.argTypes)} />`,
+			template: `<lu-tag${generateInputs(args, argTypes)} />`,
 		};
 	},
 } as Meta;
@@ -69,7 +70,7 @@ export const Template: StoryObj<TagComponent> = {
 			table: { category: 'inputs' },
 		},
 		label: {
-			description: 'Modifie le texte affiché par le composant.',
+			description: 'Modifie le texte affiché par le composant. [PortalContent]',
 			table: { category: 'inputs' },
 		},
 	},

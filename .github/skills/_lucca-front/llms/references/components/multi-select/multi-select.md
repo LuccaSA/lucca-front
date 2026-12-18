@@ -40,7 +40,8 @@ import { LuMultiSelectContentDisplayerComponent, LuMultiSelectCounterDisplayerCo
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `selected` | `selected` | `T[]` | `[]` | — | — | — |
-| `label` | `label` | `string` | — | ✅ | — | — |
+| `label` | `label` | `string` | — | — | — | ⚠️ **Déprécié** : use labelFn  |
+| `labelFn` | `labelFn` | `(count: number) => string \| LuPluralForms` | — | — | — | — |
 
 ### LuMultiSelectDefaultDisplayerComponent (component)
 
@@ -88,7 +89,7 @@ import { LuMultiSelectContentDisplayerComponent, LuMultiSelectCounterDisplayerCo
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `maxValuesShown` | `maxValuesShown` | `number` | `500` | — | `luNumberAttribute` | — |
+| `maxValuesShown` | `maxValuesShown` | `number` | `50` | — | `luNumberAttribute` | — |
 | `keepSearchAfterSelection` | `keepSearchAfterSelection` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `filterPillLabelPlural` | `filterPillLabelPlural` | `string` | — | — | — | ⚠️ **Déprécié** : use filterPillLabelPluralFn  |
 | `filterPillLabelPluralFn` | `filterPillLabelPluralFn` | `(count: number) => string \| LuPluralForms` | — | — | — | — |
@@ -115,7 +116,7 @@ import { LuMultiSelectContentDisplayerComponent, LuMultiSelectCounterDisplayerCo
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

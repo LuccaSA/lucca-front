@@ -170,7 +170,7 @@ describe(`${LuTooltipTriggerDirective.name}: delegated trigger`, () => {
 	}));
 
 	it('opens on delegate focus and closes on delegate blur', fakeAsync(() => {
-		fixture.componentInstance.delegateRef.nativeElement.dispatchEvent(new FocusEvent('focus'));
+		fixture.componentInstance.delegateRef.nativeElement.focus();
 		tick(150);
 		expect(directive.overlayRef?.hasAttached()).toBe(true);
 
@@ -261,7 +261,7 @@ describe(`${LuTooltipTriggerDirective.name}: Escape inside an overlay`, () => {
 		fixture.detectChanges();
 		const directive = directiveOf(fixture);
 		const host = fixture.nativeElement.querySelector('span') as HTMLElement;
-		host.dispatchEvent(new FocusEvent('focus'));
+		host.focus();
 		tick(150);
 		expect(directive.overlayRef?.hasAttached()).toBe(true);
 
@@ -275,7 +275,7 @@ describe(`${LuTooltipTriggerDirective.name}: Escape inside an overlay`, () => {
 		const fixture = TestBed.createComponent(PlainHostComponent);
 		fixture.detectChanges();
 		const host = fixture.nativeElement.querySelector('span') as HTMLElement;
-		host.dispatchEvent(new FocusEvent('focus'));
+		host.focus();
 		tick(150);
 		pressEscape(host);
 
@@ -294,11 +294,22 @@ describe(`${LuTooltipTriggerDirective.name}: Escape inside an overlay`, () => {
 		expect(escapesReceived).toHaveBeenCalledOnce();
 	}));
 
+	it('lets Escape close the overlay around it when the tooltip only describes its trigger', fakeAsync(() => {
+		const fixture = TestBed.createComponent(PlainHostComponent);
+		fixture.detectChanges();
+		const host = fixture.nativeElement.querySelector('span') as HTMLElement;
+		focusWithoutShowingIt(host);
+
+		pressEscape(host);
+
+		expect(escapesReceived).toHaveBeenCalledOnce();
+	}));
+
 	it('lets Escape close the overlay around it when the tooltip has no content to display', fakeAsync(() => {
 		const fixture = TestBed.createComponent(UnlabelledHostComponent);
 		fixture.detectChanges();
 		const host = fixture.nativeElement.querySelector('button') as HTMLElement;
-		host.dispatchEvent(new FocusEvent('focus'));
+		host.focus();
 		tick(150);
 
 		pressEscape(host);
@@ -598,6 +609,28 @@ function hoverOver(element: HTMLElement): void {
 	tick(150);
 }
 
+/** The tooltip can be attached only to describe its trigger, without being displayed */
+function isDisplayed(): boolean {
+	return bubble() !== null && bubble()?.closest<HTMLElement>('.cdk-overlay-pane')?.style.visibility !== 'hidden';
+}
+
+/**
+ * happy-dom shows every focus: a browser does not show one that follows a mouse click.
+ * Returns a function that makes it show the focus, as a key press does.
+ */
+function focusWithoutShowingIt(element: HTMLElement): () => void {
+	const matches = element.matches.bind(element);
+	const spy = vi.spyOn(element, 'matches').mockImplementation((selector) => selector !== ':focus-visible' && matches(selector));
+	element.focus();
+	tick(150);
+	return () => spy.mockRestore();
+}
+
+function releaseKey(element: HTMLElement, key: string): void {
+	element.dispatchEvent(new KeyboardEvent('keyup', { key, bubbles: true }));
+	tick(150);
+}
+
 function pressEscape(element: HTMLElement): void {
 	element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
 	tick(150);
@@ -719,12 +752,92 @@ describe(`${LuTooltipTriggerDirective.name}: accessibility`, () => {
 		expect(bubble()?.textContent).toBe('Water the leeks');
 	}));
 
+	it('does not open on a focus the browser does not show, as when a menu opened with the mouse focuses it, and still opens on hover', fakeAsync(() => {
+		const { trigger } = createGarden();
+		focusWithoutShowingIt(trigger);
+		expect(isDisplayed()).toBe(false);
+
+		hoverOver(trigger);
+		expect(isDisplayed()).toBe(true);
+	}));
+
+	it('describes its trigger without opening on a focus the browser does not show, until the focus leaves', fakeAsync(() => {
+		const { trigger } = createGarden();
+		focusWithoutShowingIt(trigger);
+
+		expect(document.getElementById(trigger.getAttribute('aria-describedby') ?? '')?.textContent?.trim()).toBe('Water the leeks');
+		expect(isDisplayed()).toBe(false);
+
+		trigger.blur();
+		tick(150);
+		expect(bubble()).toBeNull();
+	}));
+
+	it('attaches nothing on a focus the browser does not show with luTooltipOnlyForDisplay, as there is no description to fill', fakeAsync(() => {
+		const { trigger } = createGarden((host) => host.onlyForDisplay.set(true));
+		focusWithoutShowingIt(trigger);
+
+		expect(bubble()).toBeNull();
+	}));
+
+	it('stays open when a click gives its hovered trigger a focus the browser does not show', fakeAsync(() => {
+		const { trigger } = createGarden();
+		hoverOver(trigger);
+		focusWithoutShowingIt(trigger);
+
+		expect(isDisplayed()).toBe(true);
+	}));
+
+	it.each([false, true])(
+		'opens once a key press makes the browser show the focus (luTooltipOnlyForDisplay: %s)',
+		fakeAsync((onlyForDisplay: boolean) => {
+			const { trigger } = createGarden((host) => host.onlyForDisplay.set(onlyForDisplay));
+			const showFocus = focusWithoutShowingIt(trigger);
+
+			// a key that does not make the browser show the focus, such as a modifier
+			releaseKey(trigger, 'Control');
+			expect(isDisplayed()).toBe(false);
+
+			showFocus();
+			releaseKey(trigger, 'ArrowDown');
+			expect(isDisplayed()).toBe(true);
+		}),
+	);
+
+	it('does not open on the release of Escape, even when it makes the browser show the focus', fakeAsync(() => {
+		const { trigger } = createGarden();
+		const showFocus = focusWithoutShowingIt(trigger);
+
+		showFocus();
+		releaseKey(trigger, 'Escape');
+		expect(isDisplayed()).toBe(false);
+	}));
+
+	it('does not open again on a key press after an Escape', fakeAsync(() => {
+		const { trigger } = createGarden();
+		trigger.focus();
+		tick(150);
+		pressEscape(trigger);
+
+		releaseKey(trigger, 'ArrowDown');
+		expect(isDisplayed()).toBe(false);
+	}));
+
+	it('opens on a focus the browser shows, as when the keyboard reaches it', fakeAsync(() => {
+		const { trigger } = createGarden();
+
+		trigger.focus();
+		tick(150);
+
+		expect(bubble()?.textContent).toBe('Water the leeks');
+	}));
+
 	it('does not open on the focus of a trigger whose panel is expanded, and still opens on hover', fakeAsync(() => {
 		const fixture = TestBed.createComponent(ExpandedHostComponent);
 		fixture.detectChanges();
 		const trigger = triggerOf(fixture, 'Leeks');
 
-		trigger.dispatchEvent(new FocusEvent('focus'));
+		trigger.focus();
 		tick(150);
 		expect(bubble()).toBeNull();
 

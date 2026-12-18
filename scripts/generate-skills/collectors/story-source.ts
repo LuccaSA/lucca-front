@@ -8,7 +8,7 @@
 
 import path from 'path';
 import { ArgTypeDescription, ExtractedAPI, ExtractedInput, StorybookGroup, StorybookStory, StoryExample, StoryCollectionResult, VersionConfig } from '../types';
-import { renderStoryTemplates, renderBasicStoryTemplate } from './story-eval';
+import { renderStoryTemplates, renderBasicStoryTemplate, SiblingLoader } from './story-eval';
 import { listDirsAtTag, readAtTag } from './git-snapshot';
 
 /**
@@ -69,7 +69,7 @@ export function readStorySourceFromGit(
 			// case never reached the evaluator.
 			let templates = extracted.templates;
 			if (templates.length === 0 || templates.some((t) => t.includes('${'))) {
-				const rendered = renderStoryTemplates(content, componentDefaults);
+				const rendered = renderStoryTemplates(content, componentDefaults, undefined, siblingLoader(normalizedImport, version.source));
 				if (rendered && rendered.length > 0) templates = rendered;
 			}
 
@@ -97,7 +97,8 @@ export function readStorySourceFromGit(
 				name: displayName,
 				framework: story.framework,
 				importPath: story.importPath,
-				imports: extracted.imports,
+				// The helpers of a file next to the story are evaluated into the markup: their import is story plumbing.
+				imports: extracted.imports.filter((line) => !/['"]\.\/[^'"/]+['"]/.test(line)),
 				templates,
 			});
 		} catch {
@@ -245,7 +246,7 @@ export function readStoryTemplates(importPath: string, version: VersionConfig): 
 	if (templates.length > 0) return templates;
 
 	// Computed templates (`template: getTemplate()`) only exist once the story is evaluated.
-	const rendered = renderStoryTemplates(content, new Map());
+	const rendered = renderStoryTemplates(content, new Map(), undefined, siblingLoader(normalizedImport, version.source));
 	if (rendered && rendered.length > 0) return rendered;
 
 	// Last resort: the markup lives in a sibling .html file (templateUrl).
@@ -313,6 +314,11 @@ function readTemplateUrlFile(content: string, importPath: string, tag: string): 
 	}
 
 	return results;
+}
+
+/** Reads the `.ts` files next to a story, at the same git tag. */
+function siblingLoader(importPath: string, tag: string): SiblingLoader {
+	return (id) => gitShowFile(tag, path.posix.join(path.posix.dirname(importPath), `${id}.ts`));
 }
 
 /** Per-run cache: `git show` is invoked once per (tag, path) across both passes. */
@@ -665,7 +671,7 @@ export function extractBasicUsage(storybook: StorybookGroup | null, version: Ver
 		if (!content) return null;
 
 		// Prefer the evaluated render — it produces a real, fully-resolved snippet.
-		const rendered = renderBasicStoryTemplate(content, componentDefaults);
+		const rendered = renderBasicStoryTemplate(content, componentDefaults, siblingLoader(normalizedImport, version.source));
 		if (rendered) {
 			const cleaned = cleanBasicTemplate(rendered);
 			if (cleaned) return cleaned;

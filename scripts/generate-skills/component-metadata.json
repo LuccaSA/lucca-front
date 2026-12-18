@@ -33,7 +33,11 @@
 	},
 	"box": {
 		"zeroheightPagePath": "1926ca",
-		"description": "Container that groups content on a background, optionally dismissible or with an arrow."
+		"storybookFamilies": [
+			"Documentation/Structure/Box",
+			"Documentation/Structure/BoxDisclosure"
+		],
+		"description": "Container that groups content on a background: dismissible or with an arrow up to 22.1; from 22.2, with a heading, themes and an illustration, and collapsible as `lu-box-disclosure`."
 	},
 	"breadcrumbs": {
 		"zeroheightPagePath": "691d7f",
@@ -97,6 +101,10 @@
 	},
 	"card": {
 		"zeroheightPagePath": "878482",
+		"storybookFamilies": [
+			"Documentation/Structure/Card2",
+			"Documentation/Listings/Table/Card"
+		],
 		"description": "Card container: HTML/CSS only up to 22.1, `lu-card` from 22.2."
 	},
 	"checkbox": {
@@ -166,6 +174,20 @@
 			"lu-simple-select[jobQualifications]"
 		],
 		"description": "Job qualification options for `simple-select` and `multi-select`, loaded from the Lucca API."
+	},
+	"core-select-legal-entities": {
+		"ngPackageOverride": "core-select/legal-entities",
+		"ngSelectors": [
+			"lu-simple-select[legalEntities]"
+		],
+		"description": "Legal entity options for `simple-select` and `multi-select`, loaded from the Lucca API, optionally with archived legal entities."
+	},
+	"core-select-legal-entity-establishment": {
+		"ngPackageOverride": "core-select/legal-entity-establishment",
+		"ngSelectors": [
+			"lu-multi-select[legalEntitiesEstablishments]"
+		],
+		"description": "Legal entity and establishment options in one `multi-select`, loaded from the Lucca API."
 	},
 	"core-select-occupation-category": {
 		"ngPackageOverride": "core-select/occupation-category",
@@ -246,7 +268,7 @@
 			"lu-duration-picker"
 		],
 		"scssComponent": "",
-		"description": "Duration field in hours and minutes."
+		"description": "Duration field in hours and minutes, or in days from 22.2."
 	},
 	"empty-state": {
 		"zeroheightPagePath": "49b0ef",
@@ -619,6 +641,9 @@
 	},
 	"skeleton": {
 		"zeroheightPagePath": "4819e2",
+		"storybookFamilies": [
+			"Documentation/Loaders/Skeleton"
+		],
 		"description": "Placeholders that mimic the page while it loads."
 	},
 	"skiplinks": {

@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Fixed
+
+- Paragraphs, lists and headings of the editor and its read-only view keep their spacing in apps that don't load the global textFlow CSS.
+
 ### 22.1.3
 
 #### Fixed

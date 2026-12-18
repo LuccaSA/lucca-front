@@ -4,7 +4,7 @@ import { LuUserPictureModule } from '@lucca-front/ng/user';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '../../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Texts/Comment/Angular/Basic',
 	decorators: [
 		moduleMetadata({
@@ -14,7 +14,7 @@ export default {
 			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const avatar = args['noAvatar'] ? '' : '[avatar]="avatarTpl" ';
 
 		const { authorName, compact, small, chatAnswer, size } = args;
@@ -41,14 +41,14 @@ export default {
 					size,
 					authorName,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
 	<ng-template #avatarTpl>
 		<lu-user-picture [user]="{firstName: 'Marie', lastName: 'Bragoulet'}" />
 	</ng-template>
-	<lu-comment [date]="date"${generateInputs(commentParams, argTypes)} content="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Temporibus a veniam necessitatibus aut facilis repellendus provident nulla iste neque ex?" />
-	<lu-comment [date]="date"${generateInputs(commentParams, argTypes)} content="Lorem ipsum dolor sit amet." />
-	<lu-comment [date]="date"${generateInputs(commentParams, argTypes)} content="${richContent}" />
+	<lu-comment [date]="date"${generateInputs(commentParams, meta.argTypes)} content="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Temporibus a veniam necessitatibus aut facilis repellendus provident nulla iste neque ex?" />
+	<lu-comment [date]="date"${generateInputs(commentParams, meta.argTypes)} content="Lorem ipsum dolor sit amet." />
+	<lu-comment [date]="date"${generateInputs(commentParams, meta.argTypes)} content="${richContent}" />
 </lu-comment-block>`,
 		};
 	},
@@ -108,6 +108,8 @@ export default {
 		},
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj = {
 	args: {

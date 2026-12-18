@@ -22,7 +22,8 @@ export default {
 } as Meta;
 
 export const Basic: StoryObj<PhoneNumberInputComponent & FormFieldComponent & { required: boolean; presentation: boolean; country: CountryCode | '' }> = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
+		const argTypes = Basic.argTypes;
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, errorInlineMessage, size, presentation, allowedCountries, countryChange, ...inputArgs } = args;
 		const model = useStoryModel('+12125550199');
 
@@ -66,7 +67,7 @@ export const Basic: StoryObj<PhoneNumberInputComponent & FormFieldComponent & { 
 			control: {
 				type: 'text',
 			},
-			description: 'Modifie le label du champ. Également transmis à l’input <code>label</code> de <code>lu-phone-number-input</code>, qui en a besoin pour l’accessibilité de ses contrôles internes.',
+			description: 'Label du champ, aussi transmis à <code>lu-phone-number-input</code> pour l’accessibilité de ses contrôles internes.',
 			table: { category: 'inputs (form-field)' },
 		},
 		required: {
@@ -117,7 +118,7 @@ export const Basic: StoryObj<PhoneNumberInputComponent & FormFieldComponent & { 
 		},
 		country: {
 			control: { type: 'text' },
-			description: 'Pays utilisé par défaut (code ISO, ex. <code>FR</code>). Alias de <code>defaultCountryCode</code>. Aucun pays par défaut. Le pays déduit du numéro ou sélectionné par l’utilisateur est prioritaire.',
+			description: 'Pays par défaut (code ISO, ex. <code>FR</code>). Le pays déduit du numéro ou choisi par l’utilisateur est prioritaire.',
 			table: { category: 'inputs', type: { summary: 'CountryCode' } },
 		},
 		allowedCountries: {

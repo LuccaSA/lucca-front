@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- `defaultValue` input: in a filter pill, the field keeps a neutral look and has no clear button while it holds this value, and clearing it restores this value.
+
 ### 22.1.4
 
 #### Fixed

@@ -73,7 +73,8 @@ import { CalloutActionsComponent, CalloutFeedbackItemDescriptionDirective, Callo
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `heading` | `heading` | `PortalContent` | — | — | — | Ajoute un titre au callout. [PortalContent] |
-| `hx` | `hx` | `unknown` | `null` | — | `luNumberAttribute` | — |
+| `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
+| `hx` | `hx` | `unknown` | `null` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead  |
 | `palette` | `palette` | `Palette` | `'none'` | — | — | Applique une palette de couleurs au callout. |
 | `size` | `size` | `'M' \| 'S'` | — | — | — | Modifie la taille du callout. |
 | `state` | `state` | `'success' \| 'warning' \| 'error'` | — | — | — | État du callout. |
@@ -107,7 +108,7 @@ import { CalloutActionsComponent, CalloutFeedbackItemDescriptionDirective, Callo
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

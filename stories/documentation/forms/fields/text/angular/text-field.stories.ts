@@ -1,5 +1,5 @@
 import { HiddenArgType } from '@/helpers/common-arg-types';
-import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions, useStoryModel } from '@/helpers/stories';
+import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions, useStoryModel, mergeArgTypes } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 
 import { AsyncPipe } from '@angular/common';
@@ -11,7 +11,7 @@ import { luTextfieldTranslations, TextInputComponent } from '@lucca-front/ng/for
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/TextField/Angular',
 	decorators: [
 		moduleMetadata({
@@ -80,6 +80,7 @@ export default {
 			table: { category: 'inputs', defaultValue: { summary: 'text' } },
 		},
 		valueAlignRight: {
+			control: { type: 'boolean' },
 			description: 'Aligne la valeur du champ à droite.',
 			table: { category: 'inputs' },
 		},
@@ -108,7 +109,7 @@ export default {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Applique la largeur sur l’input plutôt que sur le FormField, afin que le label et le message d’aide conservent toute la largeur disponible.',
+			description: 'Applique la largeur à l’input plutôt qu’au FormField : le label et le message d’aide gardent toute la largeur.',
 			table: { category: 'inputs' },
 		},
 		AI: {
@@ -144,7 +145,7 @@ export default {
 			table: { category: 'inputs' },
 		},
 		counter: {
-			description: 'Indique le nombre de caractères maximum du champ. Cette information n’est présente qu’à titre indicatif. La longueur du champ doit également être limitée via formControl.',
+			description: 'Nombre maximum de caractères, à titre indicatif : la longueur doit aussi être limitée par le FormControl.',
 			control: { type: 'number' },
 			table: { category: 'inputs (form-field)', defaultValue: { summary: '0' } },
 		},
@@ -187,9 +188,13 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<TextInputComponent & { disabled: boolean; required: boolean; widthOnInput: boolean } & FormFieldComponent> = {
-	render: (args, { argTypes }) => {
-		const { counter, label, hiddenLabel, tooltip, tag, inlineMessage, inlineMessageState, size, width, widthOnInput, AI, iconAItooltip, iconAIalt, presentation, prefix, suffix, blur, ...inputArgs } = args;
+	render: (args) => {
+		const argTypes = meta.argTypes;
+		const { counter, label, hiddenLabel, tooltip, tag, inlineMessage, inlineMessageState, size, width, widthOnInput, AI, iconAItooltip, iconAIalt, presentation, prefix, suffix, blur, ...inputArgs } =
+			args;
 		const model = useStoryModel('Example value');
 		const formFieldWidth = widthOnInput ? undefined : width;
 		const inputWidth = widthOnInput ? width : undefined;
@@ -258,8 +263,13 @@ export const IBANFormat: StoryObj<TextInputComponent & { disabled: boolean; requ
 	argTypes: {
 		prefix: HiddenArgType,
 		suffix: HiddenArgType,
+		AI: HiddenArgType,
+		iconAIalt: HiddenArgType,
+		iconAItooltip: HiddenArgType,
+		presentation: HiddenArgType,
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
+		const argTypes = mergeArgTypes(meta.argTypes, IBANFormat.argTypes);
 		const { counter, label, hiddenLabel, tooltip, tag, inlineMessage, inlineMessageState, size, width, blur, ...inputArgs } = args;
 		const model = useStoryModel('');
 		return {
@@ -321,8 +331,13 @@ export const PasswordVisiblity: StoryObj<
 		type: HiddenArgType,
 		prefix: HiddenArgType,
 		suffix: HiddenArgType,
+		AI: HiddenArgType,
+		iconAIalt: HiddenArgType,
+		iconAItooltip: HiddenArgType,
+		presentation: HiddenArgType,
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
+		const argTypes = mergeArgTypes(meta.argTypes, PasswordVisiblity.argTypes);
 		const { counter, label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, blur, ...inputArgs } = args;
 		const model = useStoryModel('');
 		return {
@@ -373,7 +388,13 @@ export const WithPrefixAndSuffix: StoryObj<
 		required: boolean;
 	} & FormFieldComponent
 > = {
-	render: (args, { argTypes }) => {
+	argTypes: {
+		AI: HiddenArgType,
+		iconAIalt: HiddenArgType,
+		iconAItooltip: HiddenArgType,
+	},
+	render: (args) => {
+		const argTypes = meta.argTypes;
 		const { counter, label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, prefix, suffix, presentation, blur, ...inputArgs } = args;
 		const model = useStoryModel('42');
 		return {
@@ -449,15 +470,16 @@ export const AI: StoryObj<FormFieldComponent & TextInputComponent> = {
 		valueAlignRight: HiddenArgType,
 		type: HiddenArgType,
 	},
-	render: (args, { argTypes }) => {
-		const { label, AI, iconAItooltip, iconAIalt, inlineMessage, presentation, prefix, suffix, blur, ...inputArgs } = args;
+	render: (args) => {
+		const argTypes = mergeArgTypes(meta.argTypes, AI.argTypes);
+		const { label, AI: aiEnabled, iconAItooltip, iconAIalt, inlineMessage, presentation, prefix, suffix, blur, ...inputArgs } = args;
 		const model = useStoryModel('');
 		return {
 			props: { model, prefix, suffix, onBlur: (event: FocusEvent) => blur?.(event) },
 			template: cleanupTemplate(`<lu-form-field${generateInputs(
 				{
 					label,
-					AI,
+					AI: aiEnabled,
 					iconAItooltip,
 					iconAIalt,
 					inlineMessage,

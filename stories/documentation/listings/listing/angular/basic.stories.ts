@@ -27,7 +27,8 @@ export default {
 		}),
 	],
 
-	render: (args: ListingBasicStory, context) => {
+	render: (args: ListingBasicStory) => {
+		const argTypes = Template.argTypes;
 		const { type, checklist, ordered, orderedFancy, icons, defaultIcon, icon, start, reversed, palette, ...inputs } = args;
 		const checklistParam = args.type === 'checklist' ? ` checklist` : ``;
 		const orderedParam = args.type === 'ordered' ? ` ordered` : ``;
@@ -39,7 +40,7 @@ export default {
 		const reversedParam = args.reversed ? ` reversed` : ``;
 		const paletteParam = palette ? ` palette="${palette}"` : ``;
 		return {
-			template: `<lu-listing${checklistParam}${orderedParam}${orderedFancyParam}${startParam}${reversedParam}${iconsParam}${defaultIconParam}${paletteParam}${generateInputs(inputs, context.argTypes)}>
+			template: `<lu-listing${checklistParam}${orderedParam}${orderedFancyParam}${startParam}${reversedParam}${iconsParam}${defaultIconParam}${paletteParam}${generateInputs(inputs, argTypes)}>
 	<lu-listing-item>item</lu-listing-item>
 	<lu-listing-item${iconParam}>item</lu-listing-item>
 	<lu-listing-item>
@@ -63,8 +64,7 @@ export const Template: StoryObj<Omit<ListingComponent, 'size'> & ListingItemComp
 			control: {
 				type: 'select',
 			},
-			description:
-				'[Story] Modifie le type de liste en activant l’input booléen correspondant : <code>checklist</code>, <code>ordered</code>, <code>orderedFancy</code> ou <code>icons</code>.<br>[v21.2] <code>orderedFancy</code>',
+			description: '[Story] Type de liste : <code>checklist</code>, <code>ordered</code>, <code>orderedFancy</code> ou <code>icons</code>.<br>[v21.2] <code>orderedFancy</code>',
 			table: { category: 'story' },
 		},
 		defaultIcon: {
@@ -138,5 +138,7 @@ export const Template: StoryObj<Omit<ListingComponent, 'size'> & ListingItemComp
 		start: 1,
 		reversed: false,
 		size: '',
+		divider: false,
+		inline: false,
 	},
 };

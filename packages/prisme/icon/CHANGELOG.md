@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Changed
+
+- `AI` input accepts `undefined`, read as `false`.
+
 ### 22.1.3
 
 #### Added

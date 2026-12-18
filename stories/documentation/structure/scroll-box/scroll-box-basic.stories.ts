@@ -9,7 +9,7 @@ export default {
 	argTypes: {
 		vertical: {
 			control: false,
-			description: 'Calcule la visibilité du premier et du dernier élément sur l’axe vertical plutôt qu’horizontal. À utiliser lorsque le contenu de la scroll box défile verticalement.',
+			description: 'Calcule la visibilité des éléments sur l’axe vertical. Pour une scroll box qui défile verticalement.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 	},

@@ -33,7 +33,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 | `alt` | `alt` | `string` | — | — | — | Information restituée par le lecteur d’écran. |
 | `size` | `size` | `'XXS' \| 'XS' \| 'S' \| 'M' \| 'L' \| 'XL' \| 'XXL'` | — | — | — | Modifie la taille de l'icône. |
 | `color` | `color` | `'product' \| 'error' \| 'warning' \| 'success' \| 'light' \| 'placeholder' \| 'inherit'` | `'inherit'` | — | — | Modifie la couleur de l’icône. |
-| `AI` | `AI` | `boolean, boolean \| `${boolean}` \| ''` | `false` | — | `booleanAttribute` | [v20.3] Applique les couleurs IA. |
+| `AI` | `AI` | `boolean` | `false` | — | `luBooleanAttribute` | [v20.3] Applique les couleurs IA. |
 
 ## Type definitions
 
@@ -47,7 +47,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

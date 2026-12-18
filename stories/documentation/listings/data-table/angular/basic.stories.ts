@@ -5,6 +5,7 @@ import {
 	DATA_TABLE_SORT,
 	DATA_TABLE_VERTICAL_ALIGN,
 	DataTableBodyComponent,
+	DataTableBodyGroupDirective,
 	DataTableComponent,
 	DataTableFootComponent,
 	DataTableHeadComponent,
@@ -25,12 +26,11 @@ import { intlArgType, setStoryOptions } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Listings/Data table/Angular/Basic',
 	argTypes: {
 		empty: {
-			description:
-				'Indique que le tableau est vide : la table passe en <code>role="presentation"</code> et l’en-tête devient <code>inert</code>. L’empty state lui-même doit être projeté dans une ligne du <code>tbody</code> (voir la story).',
+			description: 'Indique que le tableau est vide. L’empty state est à projeter dans une ligne du <code>tbody</code>.',
 			table: { category: 'inputs' },
 		},
 		sort: {
@@ -125,13 +125,6 @@ export default {
 			table: { category: 'story' },
 		},
 		stickyHeader: HiddenArgType,
-		hover: {
-			control: {
-				type: 'boolean',
-			},
-			description: '[Deprecated] Sans remplacement : une ligne sans action ne doit pas avoir d’effet de survol.',
-			table: { category: 'inputs' },
-		},
 		cellBorder: {
 			control: {
 				type: 'boolean',
@@ -143,14 +136,13 @@ export default {
 			control: {
 				type: 'boolean',
 			},
-			description:
-				'Applique une largeur fixe aux colonnes. La largeur d’une colonne peut être redéfinie via <code>inlineSize</code> sur <code>th[luDataTableCell]</code> (<code>fixedWidth</code> en est un équivalent, <code>inlineSize</code> est prioritaire).',
+			description: 'Fixe la largeur des colonnes. Une colonne se règle avec <code>inlineSize</code> sur <code>th[luDataTableCell]</code>.',
 			table: { category: 'inputs' },
 		},
 		inlineSize: {
 			name: '↳ inlineSize',
 			if: { arg: 'layoutFixed', truthy: true },
-			description: 'Modifie la largeur d’une colonne lorsque <code>layoutFixed</code> est activé. La valeur est définie par <code>inlineSizeValue</code> dans la story.',
+			description: 'Largeur d’une colonne quand <code>layoutFixed</code> est activé, définie par <code>inlineSizeValue</code> dans la story.',
 			table: { category: 'inputs (th[luDataTableCell])' },
 		},
 		inlineSizeValue: {
@@ -170,7 +162,13 @@ export default {
 			control: {
 				type: 'boolean',
 			},
-			description: 'Présente un groupe de lignes dans la story, via l’input <code>group</code> (<code>PortalContent</code>) de <code>tbody[luDataTableBody]</code>.',
+			description: 'Présente un groupe de lignes dans la story, avec son libellé passé par l’input <code>group</code>.',
+			table: { category: 'story' },
+		},
+		richContent: {
+			name: '↳ richContent',
+			if: { arg: 'group', truthy: true },
+			description: 'Remplace l’input <code>group</code> par un contenu riche projeté avec la directive <code>luDataTableBodyGroup</code>.',
 			table: { category: 'story' },
 		},
 		editable: {
@@ -203,6 +201,14 @@ export default {
 		},
 		drag: HiddenArgType,
 		intl: intlArgType(luDataTableTranslations, 'LuDataTableTranslations', 'tr[luDataTableRow]'),
+		hover: {
+			type: 'boolean',
+			control: {
+				type: 'boolean',
+			},
+			description: '[Deprecated] Sans remplacement : une ligne sans action ne doit pas avoir d’effet de survol.',
+			table: { category: 'deprecated 💀' },
+		},
 	},
 	decorators: [
 		moduleMetadata({
@@ -210,6 +216,7 @@ export default {
 				DataTableComponent,
 				DataTableHeadComponent,
 				DataTableBodyComponent,
+				DataTableBodyGroupDirective,
 				DataTableFootComponent,
 				DataTableRowComponent,
 				DataTableRowCellComponent,
@@ -226,7 +233,7 @@ export default {
 			],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const {
 			cols,
 			actions,
@@ -235,6 +242,7 @@ export default {
 			verticalAlign,
 			align,
 			group,
+			richContent,
 			expanded,
 			groupButtonAlt,
 			tfoot,
@@ -274,7 +282,7 @@ export default {
 		const selectableLabelHeadAttr = selectable ? ` selectedLabel="${selectedLabelHead}"` : ``;
 		const mixedAttr = mixed ? ` mixed` : ``;
 		const disabledAttr = disabled ? ` disabled` : ``;
-		const groupAttr = group ? ` groupButtonAlt="${groupButtonAlt}" [group]="samplePortalContent"` : ``;
+		const groupAttr = group ? ` groupButtonAlt="${groupButtonAlt}"${richContent ? `` : ` group="Group"`}` : ``;
 		const expandedAttr = expanded ? ` [expanded]="true"` : ``;
 		const emptyAttr = empty ? ` empty` : ``;
 		const alignAttr = align ? ` align="${align}"` : ``;
@@ -326,13 +334,11 @@ export default {
 				</lu-form-field>
 			`
 			: text;
-		const samplePortalContentTpl = group
-			? `
-<ng-template #samplePortalContent>
-	Group
-	<lu-numeric-badge [value]="${lines}" />
-</ng-template>`
-			: ``;
+		const groupTpl =
+			group && richContent
+				? `
+		<ng-container luDataTableBodyGroup>Group <lu-numeric-badge [value]="${lines}" /></ng-container>`
+				: ``;
 		const tfootTpl = tfoot
 			? `
 	<tfoot luDataTableFoot>
@@ -347,7 +353,7 @@ export default {
 			? `<tr luDataTableRow>
 			<th luDataTableCell colspan="${cols}">
 				<lu-empty-state-section
-					hx="3"
+					headingLevel="3"
 					illustration="magnifyingGlass"
 					heading="Empty State"
 					description="Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus."
@@ -372,14 +378,16 @@ export default {
 			<th luDataTableCell${inlineSizeAttr}${sortAttr}${sortWithEllipsisAttr}${alignAttr}>${textHeader}</th>
 		</tr>
 	</thead>
-	<tbody luDataTableBody${groupAttr}${expandedAttr}>
+	<tbody luDataTableBody${groupAttr}${expandedAttr}>${groupTpl}
 		${tbodyTpl}
 	</tbody>${tfootTpl}${paginationTpl}
 </lu-data-table>
-${samplePortalContentTpl}${modelEditableDisplayer}`,
+${modelEditableDisplayer}`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj = {
 	args: {
@@ -403,6 +411,7 @@ export const Basic: StoryObj = {
 		selectedLabel: 'Sélectionner cette ligne',
 		selectedLabelHead: 'Sélectionner toutes les lignes',
 		group: false,
+		richContent: false,
 		groupButtonAlt: 'Afficher X lignes supplémentaires',
 		expanded: false,
 		editable: false,

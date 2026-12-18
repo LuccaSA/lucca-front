@@ -11,7 +11,7 @@ import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
 import { TreeSelectDirective } from '@lucca-front/ng/tree-select';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/TreeSelect',
 	decorators: [
 		moduleMetadata({
@@ -32,13 +32,12 @@ export default {
 	],
 	argTypes: {
 		treeSelect: {
-			description:
-				'Fonction de regroupement appelée pour chaque option avec la liste de toutes les options : elle retourne l’option parente, ou `null` pour une option racine. À poser sur un `lu-simple-select` ou un `lu-multi-select`.',
+			description: 'Fonction qui retourne l’option parente d’une option, ou `null` pour une option racine.',
 			control: false,
 			table: { category: 'inputs', type: { summary: 'TreeGroupingFn<T>', detail: '(value: T, array: T[]) => T | null' } },
 		},
 	},
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			props: {
 				allLegumes: allLegumes,
@@ -59,8 +58,10 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const AllImplementations: StoryObj = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		return {
 			props: {
 				allLegumes: allLegumes,

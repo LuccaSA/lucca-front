@@ -79,7 +79,8 @@
 			@include noContent;
 		}
 
-		&:has(.horizontalNavigation) {
+		// Only the dialog tabs pattern, whose panels scroll: a plain horizontal navigation inside the content must not stop it from scrolling
+		&:has(.horizontalNavigationWrapper) {
 			@include withHorizontalNavigation;
 		}
 

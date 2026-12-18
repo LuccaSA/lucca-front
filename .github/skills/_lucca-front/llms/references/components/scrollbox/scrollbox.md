@@ -33,7 +33,7 @@ import { ScrollBoxComponent } from '@lucca-front/ng/scroll-box';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `vertical` | `vertical` | `boolean` | `false` | — | `luBooleanAttribute` | Calcule la visibilité du premier et du dernier élément sur l’axe vertical plutôt qu’horizontal. À utiliser lorsque le co… |
+| `vertical` | `vertical` | `boolean` | `false` | — | `luBooleanAttribute` | Calcule la visibilité des éléments sur l’axe vertical. Pour une scroll box qui défile verticalement. |
 
 ## Related files
 
@@ -43,7 +43,7 @@ import { ScrollBoxComponent } from '@lucca-front/ng/scroll-box';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.3`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

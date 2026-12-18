@@ -1,0 +1,26 @@
+<lu-form-field [label]='prefix + "name"' hiddenLabel>
+	<lu-checkbox-input [(ngModel)]="a" />
+</lu-form-field>
+<lu-form-field label='The "name"' hiddenLabel>
+	<lu-checkbox-input [(ngModel)]="a" />
+</lu-form-field>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" />
+	<span class="checkbox-label" #caption>Reference on the label</span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" />
+	<span class="checkbox-label"><strong #inner>Reference in the label</strong></span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" />
+	<span class="checkbox-label">@let shared = a; {{ shared }}</span>
+</label>
+<button type="button" (click)="caption.scrollIntoView(); inner.scrollIntoView()">{{ shared }}</button>
+<lu-form-field [label]="checkboxLabel1">
+	<ng-template #checkboxLabel1><strong #local>{{ local.id }}</strong></ng-template>
+	<lu-checkbox-input [(ngModel)]="a" />
+</lu-form-field>
+<lu-form-field label="Two words {{ 'ACME  Europe' | translate }}">
+	<lu-checkbox-input [(ngModel)]="a" />
+</lu-form-field>

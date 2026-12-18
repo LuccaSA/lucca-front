@@ -1,4 +1,5 @@
 import { InjectionToken, Injector } from '@angular/core';
+import { ValidatorFn } from '@angular/forms';
 
 /**
  * The child nodes the page wrote in a custom element, before its component replaced them.
@@ -19,6 +20,43 @@ export interface ElementComponent {
 export interface ElementComponentHost {
 	[ELEMENT_COMPONENT](): ElementComponent | null;
 }
+
+/**
+ * Set on a registered custom element given directives by the page (`users` on `lu-simple-select`): the injector of the
+ * directives, created next to its component. The component and its views inject them from there, as from their own
+ * element in a template.
+ */
+export const ELEMENT_SIDECAR = Symbol('elementSidecar');
+
+export interface ElementSidecarHost {
+	[ELEMENT_SIDECAR]?: Injector;
+}
+
+/**
+ * Called once the sidecar directives of a registered custom element are created: they can replace how its component reads
+ * and publishes its value, and what `required` checks.
+ */
+export const ELEMENT_SIDECAR_CREATED = Symbol('elementSidecarCreated');
+
+export interface ElementSidecarCreatedHost {
+	[ELEMENT_SIDECAR_CREATED](requiredValidator?: ValidatorFn): void;
+}
+
+/**
+ * Destroys the component of a registered custom element and creates it again, with the inputs the page set: its sidecar
+ * directives configured it (data source, templates), and their replacements start from a fresh component.
+ */
+export const ELEMENT_RECREATE = Symbol('elementRecreate');
+
+export interface ElementRecreateHost {
+	[ELEMENT_RECREATE](): void;
+}
+
+/**
+ * Called each time a registered custom element creates its component, which Angular Elements recreates when the element
+ * is moved.
+ */
+export const elementConnectedHooks = new Set<(element: HTMLElement) => void>();
 
 /**
  * Set on an element the page wrote in another one, which projects it in a template rendered later (the popover of a
