@@ -1,0 +1,32 @@
+name: Auto labels
+
+# Adds labels to pull requests: the type and Breaking change from the title, Deprecate from the diff.
+# The labels that need judgment (component family, accessibility, priority…) are added by the auto-labels skill, run by hand.
+# c-3po adds labels too, from the changed paths (.github/c-3po.yml, auto-labels).
+# Never removes a label, and never adds back one someone removed. Rules: scripts/auto-labels/auto-labels.mjs.
+# pull_request_target so that pull requests from forks can be labeled too: the job checks out the base branch only, never the pull request's code.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, edited, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: auto-labels-${{ github.event.pull_request.number }}
+
+jobs:
+  auto-labels:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write # labels go through the issues API
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/auto-labels
+      - run: node scripts/auto-labels/auto-labels.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

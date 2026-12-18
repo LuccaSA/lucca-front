@@ -194,7 +194,7 @@ Taxonomie à jour : `gh label list --repo LuccaSA/lucca-front --limit 100`.
   | `🧩 Rich text input` | rich text / markdown input |
 
   Aucune famille si le composant n’entre dans aucune case (ex. Box, Tag). Ne pas inventer de label : la liste de référence est `gh label list`.
-- **État** si pertinent : `🎨 Design sync`, `:eyes: Discovery`, `:boom: Breaking change`, `🔰 Good first issue`.
+- **État** si pertinent : `🎨 Design sync`, `:eyes: Discovery`, `:boom: Breaking change`.
 - **Milestone** : jamais d’office, c’est l’utilisateur qui choisit (voir étape 6). Lister les milestones ouvertes :
 
   ```bash
