@@ -1,4 +1,5 @@
 @mixin vars {
+	--components-dataTable-wrapper-overflow: auto;
 	--components-dataTable-cell-padding-inline: var(--pr-t-spacings-150);
 	--components-dataTable-cell-paddingInlineStart: var(--components-dataTable-cell-padding-inline);
 	--components-dataTable-cell-padding-block: var(--pr-t-spacings-100);

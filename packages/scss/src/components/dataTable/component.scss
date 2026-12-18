@@ -19,7 +19,7 @@
 		.dataTableWrapper {
 			border-radius: var(--components-dataTable-borderRadius);
 			border: 1px solid var(--commons-border-200);
-			overflow: auto;
+			overflow: var(--components-dataTable-wrapper-overflow);
 			contain: paint; // Fix overflow on webkit when table has scroll
 			background-color: var(--components-dataTable-cell-background);
 			display: block;
