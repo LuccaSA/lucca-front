@@ -16,7 +16,7 @@ export default {
 } as Meta;
 
 function chip(value: string, { critical = false, unkillable = false, disabled = false } = {}): string {
-	const kill = unkillable ? '' : `<button type="button" class="chip-kill"><span class="pr-u-mask">Supprimer ${value}</span></button>`;
+	const kill = unkillable ? '' : `<button type="button" class="chip-kill"><span class="pr-u-mask">Supprimer ${value}${critical ? ', format invalide' : ''}</span></button>`;
 	const icon = critical ? `<span aria-hidden="true" class="lucca-icon icon-signError"></span><span class="pr-u-mask">Erreur</span>` : '';
 	return `<li class="chipsField-listItem"><span class="chipsField-chip chip${critical ? ' palette-critical' : ''}${disabled ? ' is-disabled' : ''}">${icon}<span class="chip-content pr-u-ellipsis">${value}</span>${kill}</span></li>`;
 }
@@ -29,12 +29,12 @@ function getTemplate({ S, invalid, disabled }: ChipsFieldBasicStory): string {
 	<label class="formLabel" id="IDlabel" for="ID">Destinataires</label>
 	<div class="chipsField">
 		<div class="chipsField-content">
-			<ul class="chipsField-list" role="list">
+			<ul class="chipsField-list" role="list" aria-labelledby="IDlabel">
 				${chips.join('\n\t\t\t\t')}
 			</ul>
 			<input type="text" id="ID" class="chipsField-input" autocomplete="off" aria-labelledby="IDlabel" aria-describedby="IDmessage" aria-invalid="${invalid}"${disabled ? ' disabled' : ''} />
 		</div>
-		${disabled ? '' : '<button type="button" class="chipsField-clear clear"><span class="pr-u-mask">Effacer</span></button>'}
+		${disabled ? '' : '<button type="button" class="chipsField-clear clear"><span class="pr-u-mask">Vider ce champ</span></button>'}
 	</div>
 	<div class="inlineMessage${invalid ? ' is-error' : ''}" id="IDmessage">
 		<span aria-hidden="true" class="lucca-icon inlineMessage-statusIcon"></span>

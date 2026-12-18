@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { ChipsInputComponent } from '@lucca-front/ng/forms';
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
+import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
@@ -34,7 +34,11 @@ class ChipsFieldStory {
 export default {
 	title: 'QA/ChipsField',
 	component: ChipsFieldStory,
-	decorators: [moduleMetadata({ entryComponents: [ChipsFieldStory] })],
+	decorators: [
+		moduleMetadata({ entryComponents: [ChipsFieldStory] }),
+		// The HTML columns are written in French: the Angular ones follow
+		applicationConfig({ providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] }),
+	],
 } as Meta;
 
 export const Basic: StoryObj<ChipsFieldStory> = {

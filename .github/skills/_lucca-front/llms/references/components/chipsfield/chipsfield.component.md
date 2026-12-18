@@ -112,7 +112,7 @@ import { KbdComponent } from '@lucca-front/ng/kbd';
 	<label class="formLabel" id="IDlabel" for="ID">Destinataires</label>
 	<div class="chipsField">
 		<div class="chipsField-content">
-			<ul class="chipsField-list" role="list">
+			<ul class="chipsField-list" role="list" aria-labelledby="IDlabel">
 				<li class="chipsField-listItem">
 					<span class="chipsField-chip chip">
 						<span class="chip-content pr-u-ellipsis">marie.dupont@example.com</span>
@@ -127,7 +127,7 @@ import { KbdComponent } from '@lucca-front/ng/kbd';
 						<span class="pr-u-mask">Erreur</span>
 						<span class="chip-content pr-u-ellipsis">paul.martin@example</span>
 						<button type="button" class="chip-kill">
-							<span class="pr-u-mask">Supprimer paul.martin@example</span>
+							<span class="pr-u-mask">Supprimer paul.martin@example, format invalide</span>
 						</button>
 					</span>
 				</li>
@@ -145,7 +145,7 @@ import { KbdComponent } from '@lucca-front/ng/kbd';
 				aria-invalid="false"
 			/>
 		</div>
-		<button type="button" class="chipsField-clear clear"><span class="pr-u-mask">Effacer</span></button>
+		<button type="button" class="chipsField-clear clear"><span class="pr-u-mask">Vider ce champ</span></button>
 	</div>
 	<div class="inlineMessage" id="IDmessage">
 		<span aria-hidden="true" class="lucca-icon inlineMessage-statusIcon"></span>

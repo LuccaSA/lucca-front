@@ -36,10 +36,10 @@
 			@for (size of sizes; track size) {
 				<td>
 					<div class="form-field" [class.mod-S]="size === 'S'">
-						<label class="formLabel" for="html-filled-{{ size }}">Destinataires</label>
+						<label class="formLabel" id="html-filled-{{ size }}-label" for="html-filled-{{ size }}">Destinataires</label>
 						<div class="chipsField">
 							<div class="chipsField-content">
-								<ul class="chipsField-list" role="list">
+								<ul class="chipsField-list" role="list" aria-labelledby="html-filled-{{ size }}-label">
 									<li class="chipsField-listItem">
 										<span class="chipsField-chip chip"
 											><span class="chip-content pr-u-ellipsis">marie.dupont&#64;example.com</span
@@ -50,10 +50,10 @@
 									</li>
 									<li class="chipsField-listItem">
 										<span class="chipsField-chip chip palette-critical"
-											><span aria-hidden="true" class="lucca-icon icon-signError"></span
+											><span aria-hidden="true" class="lucca-icon icon-signError"></span><span class="pr-u-mask">Erreur</span
 											><span class="chip-content pr-u-ellipsis">paul.martin&#64;example</span
 											><button type="button" class="chip-kill">
-												<span class="pr-u-mask">Supprimer paul.martin&#64;example</span>
+												<span class="pr-u-mask">Supprimer paul.martin&#64;example, format invalide</span>
 											</button></span
 										>
 									</li>
@@ -63,7 +63,7 @@
 								</ul>
 								<input type="text" id="html-filled-{{ size }}" class="chipsField-input" />
 							</div>
-							<button type="button" class="chipsField-clear clear"><span class="pr-u-mask">Effacer</span></button>
+							<button type="button" class="chipsField-clear clear"><span class="pr-u-mask">Vider ce champ</span></button>
 						</div>
 					</div>
 				</td>
@@ -79,10 +79,12 @@
 			@for (size of sizes; track size) {
 				<td>
 					<div class="form-field" [class.mod-S]="size === 'S'">
-						<label class="formLabel is-error" for="html-invalid-{{ size }}">Destinataires</label>
+						<label class="formLabel is-error" for="html-invalid-{{ size }}"
+							>Destinataires<sup class="formLabel-required" aria-hidden="true">*</sup></label
+						>
 						<div class="chipsField">
 							<div class="chipsField-content">
-								<input type="text" id="html-invalid-{{ size }}" class="chipsField-input" aria-invalid="true" />
+								<input type="text" id="html-invalid-{{ size }}" class="chipsField-input" aria-invalid="true" aria-required="true" />
 							</div>
 						</div>
 						<div class="inlineMessage is-error">
@@ -103,10 +105,10 @@
 			@for (size of sizes; track size) {
 				<td>
 					<div class="form-field" [class.mod-S]="size === 'S'">
-						<label class="formLabel" for="html-disabled-{{ size }}">Destinataires</label>
+						<label class="formLabel" id="html-disabled-{{ size }}-label" for="html-disabled-{{ size }}">Destinataires</label>
 						<div class="chipsField">
 							<div class="chipsField-content">
-								<ul class="chipsField-list" role="list">
+								<ul class="chipsField-list" role="list" aria-labelledby="html-disabled-{{ size }}-label">
 									<li class="chipsField-listItem">
 										<span class="chipsField-chip chip is-disabled"
 											><span class="chip-content pr-u-ellipsis">marie.dupont&#64;example.com</span></span
