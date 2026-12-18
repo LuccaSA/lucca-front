@@ -200,6 +200,15 @@ describe(ChipsInputComponent.name, () => {
 		expect(control.value).toEqual(['a@example.com', 'b@example.com', 'c@example.com', 'd@example.com']);
 	});
 
+	it('should split a pasted row of a spreadsheet on tabs in a text field', () => {
+		// Arrange
+		setup();
+		// Act
+		paste('Paris, 15e\tLyon\t3,5 jours');
+		// Assert
+		expect(control.value).toEqual(['Paris, 15e', 'Lyon', '3,5 jours']);
+	});
+
 	it('should keep the commas and spaces of a pasted text in a text field', () => {
 		// Arrange
 		setup();
@@ -431,6 +440,49 @@ describe(ChipsInputComponent.name, () => {
 		pressOnChip(1, 'Backspace');
 		// Assert
 		expect(announce.mock.calls).toEqual([['b deleted', 'polite']]);
+	});
+
+	it('should announce the added chip, and whether its format is invalid', () => {
+		// Arrange
+		setup((h) => (h.isChipValid = (value) => value.includes('@')));
+		const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce').mockResolvedValue();
+		// Act
+		type('a@example.com');
+		press('Enter');
+		type('b');
+		press('Enter');
+		// Assert
+		expect(announce.mock.calls).toEqual([
+			['a@example.com added', 'polite'],
+			['b added, invalid format', 'polite'],
+		]);
+	});
+
+	it('should announce the number of chips added by a pasted list, and how many are invalid', () => {
+		// Arrange
+		setup((h) => (h.isChipValid = (value) => value.includes('@')));
+		const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce').mockResolvedValue();
+		// Act
+		paste('a@example.com\nb@example.com');
+		paste('c@example.com\nd\ne');
+		// Assert
+		expect(announce.mock.calls).toEqual([
+			['2 values added', 'polite'],
+			['3 values added, 2 with an invalid format', 'polite'],
+		]);
+	});
+
+	it('should not announce a value already in the list', () => {
+		// Arrange
+		setup();
+		control.setValue(['a']);
+		fixture.detectChanges();
+		const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce').mockResolvedValue();
+		// Act
+		type('a');
+		press('Enter');
+		// Assert
+		expect(announce).not.toHaveBeenCalled();
 	});
 
 	it('should name each delete button after its chip', () => {

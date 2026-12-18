@@ -13,11 +13,12 @@ import { ChipsInputType } from './chips-input.type';
  * Delimiters of each type of field. Enter always validates the typed text, and so does leaving the field:
  * Tab is not a delimiter, so that it validates and moves the focus at once.
  * - `keys`: typed, they validate the text into a new chip without leaving the field, and are never typed in the text.
- * - `entries`: split a pasted or dropped text into several chips. Line breaks always do, for a list copied from a column or a document.
+ * - `entries`: split a pasted or dropped text into several chips. Line breaks and tabs always do, for a list copied from a document,
+ *   or from a column or a row of a spreadsheet.
  *   A free text may contain commas ("3,5", "12, rue de la Paix"): only email addresses are split on them.
  */
 const DELIMITERS: Record<ChipsInputType, { keys: readonly string[]; entries: RegExp }> = {
-	text: { keys: [], entries: /[\r\n]/ },
+	text: { keys: [], entries: /[\t\r\n]/ },
 	email: { keys: [',', ';', ' '], entries: /[,;\s]/ },
 };
 
@@ -257,7 +258,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		}
 		this.#focusChipOrInput(focusIndex);
 		this.#updateValues(this.values().filter((_, i) => i !== index));
-		this.#announce(this.intl().chipDeleted, chip.value);
+		this.#announce(this.intl().chipDeleted, { value: chip.value });
 	}
 
 	#removableIndexes(): number[] {
@@ -297,8 +298,8 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		return inputElement.selectionStart === 0 && inputElement.selectionEnd === 0;
 	}
 
-	#announce(label: string, value: string): void {
-		void this.#announcer.announce(this.#intlParams.transform(label, { value }), 'polite');
+	#announce(label: string, params: Record<string, string | number>): void {
+		void this.#announcer.announce(this.#intlParams.transform(label, params), 'polite');
 	}
 
 	#commitText(): void {
@@ -318,8 +319,24 @@ export class ChipsInputComponent implements ControlValueAccessor {
 					values.push(value);
 				}
 			});
-		if (values.length !== this.values().length) {
+		const added = values.slice(this.values().length);
+		if (added.length > 0) {
 			this.#updateValues(values);
+			this.#announceAdded(added);
+		}
+	}
+
+	/**
+	 * The text disappears from the input once it becomes a chip: the new chips are announced, along with the invalid ones
+	 */
+	#announceAdded(added: string[]): void {
+		const isChipValid = this.isChipValid();
+		const invalidCount = isChipValid ? added.filter((value) => !isChipValid(value)).length : 0;
+		const intl = this.intl();
+		if (added.length === 1) {
+			this.#announce(invalidCount ? intl.chipAddedInvalid : intl.chipAdded, { value: added[0] });
+		} else {
+			this.#announce(invalidCount ? intl.chipsAddedInvalid : intl.chipsAdded, { count: added.length, invalidCount });
 		}
 	}
 
