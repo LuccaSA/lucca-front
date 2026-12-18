@@ -1,0 +1,45 @@
+<div class="skeleton is-loading">
+	<span class="skeleton-item"></span>
+	<span class="skeleton-item pr-u-bodyS" style="--components-skeleton-text-width: 50%"></span>
+	<div class="skeleton-item pr-u-h2 mod-alignCenter" style="--components-skeleton-text-width: 8rem;"></div>
+	<span class="skeleton-item mod-alignRight u-textXS"> </span>
+	<span class="skeleton-item pr-u-textL pr-u-width100%"></span>
+	<span class="skeleton-item pr-u-textXL"></span>
+</div>
+
+<div class="skeleton is-loading mod-dark pr-u-displayFlex pr-u-gap100" aria-hidden="true">
+	<span class="skeleton-item mod-circle mod-L pr-u-flexShrink0"></span>
+	<span class="skeleton-item mod-square"></span>
+	<span class="skeleton-item mod-square mod-M"></span>
+	<span class="skeleton-item"></span>
+</div>
+
+<section id="card" class="card skeleton is-loading mod-dark">
+	<h3 class="card-title">Title</h3>
+	<h3 class="skeleton-item pr-u-marginBlockEnd100"></h3>
+	<p class="skeleton-item pr-u-margin0"></p>
+</section>
+
+<div class="skeleton is-loading">
+	<span class="skeleton-item mod-square mod-XL" style="--components-skeleton-shape-width: 100%"></span>
+	<span class="skeleton-item mod-square" style="width: 2.75rem; height: 6rem"></span>
+	<span class="skeleton-item mod-square pr-u-marginBlockEnd100" [style.--components-skeleton-shape-height.px]="height"></span>
+	<span class="skeleton-item mod-dark" style="inline-size: 10ch"></span>
+</div>
+
+<div class="skeleton is-loading">
+	@for (line of lines; track line) {
+		<span class="skeleton-item" [style.--components-skeleton-text-width.%]="60"></span>
+		<span class="skeleton-item" [style.--components-skeleton-text-width]="'40%'"></span>
+		<span class="skeleton-item" [style.--components-skeleton-text-width]="getRandomPercent()"></span>
+		<span class="skeleton-item" [style.--components-skeleton-text-width.px]="line.width"></span>
+		<span class="skeleton-item" [style]="'--components-skeleton-text-width: 33%'"></span>
+	}
+	<span *ngFor="let line of lines" class="skeleton-item" data-testid="line"></span>
+</div>
+
+<table class="dataTable skeleton is-loading">
+	<tr>
+		<td><span class="skeleton-item"></span></td>
+	</tr>
+</table>

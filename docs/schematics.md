@@ -2,6 +2,7 @@
 
 | Description | Versions | Commande |
 | --- | --- | --- |
+| Remplacement des skeletons HTML (`.skeleton`) par `<lu-skeleton-text>` et `<lu-skeleton-shape>`, avec un rapport de migration. | Prochaine version | `ng g @lucca-front/ng:lu-skeleton` |
 | Remplacement du `.label` déprécié par Numeric badge, Status badge ou Tag, avec un rapport de migration. | 22.2+ | `ng g @lucca-front/ng:lu-label` |
 | Remplacement des classes dépréciées `.menu` par Horizontal navigation (`.horizontalNavigation`). | 22.2+ | `ng g @lucca-front/ng:menu` |
 | Remplacement des tirets saisis à la main dans les cellules vides des tableaux Lucca Front par `lu-no-value`. | 22.2+ | `ng g @lucca-front/ng:no-value` |

@@ -1,0 +1,40 @@
+<div class="skeleton" [class.is-loading]="isLoading">
+	<span class="skeleton-item">{{ name }}</span>
+</div>
+
+<div class="skeleton is-loading" [class]="{ 'mod-dark': isDark }">
+	<span class="skeleton-item"></span>
+</div>
+
+<div [class.skeleton]="isLoading" class="is-loading">
+	<span class="skeleton-item"></span>
+</div>
+
+<div class="skeleton is-loading">
+	<span class="skeleton-item"></span>
+	<span class="skeleton-item app-custom"></span>
+	<span class="skeleton-item" appRandomWidth></span>
+	<span class="skeleton-item" style="opacity: 0.5"></span>
+	<span class="skeleton-item" [class.pr-u-h2]="isTitle"></span>
+	<span class="skeleton-item mod-square" [style.--components-skeleton-shape-width.%]="width"></span>
+</div>
+
+<div class="skeleton is-loading">
+	<p class="skeleton-item"></p>
+	<li class="skeleton-item"></li>
+</div>
+
+<div class="skeleton is-loading">
+	<span class="skeleton-item"></span>
+	<ng-container *ngTemplateOutlet="lines" />
+</div>
+
+<lu-skeleton-data-table class="skeleton is-loading" [cols]="2" [rows]="2" />
+
+<ng-template #lines>
+	<span class="skeleton-item"></span>
+</ng-template>
+
+<div class="skeleton is-loading" style="--components-skeleton-text-width: 50%">
+	<span class="skeleton-item"></span>
+</div>
