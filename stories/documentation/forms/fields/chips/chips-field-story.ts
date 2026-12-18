@@ -130,12 +130,12 @@ export function chipsFieldRender(
 		const model = useControlledStoryModel(value);
 		return {
 			props: { model, required, disabled, isChipValid: validateEmails ? isChipValid : null, unkillableValues, inlineMessage },
-			template: `<ng-template #help>
-	<span>${help}</span>
-</ng-template>
-<lu-form-field [inlineMessage]="inlineMessage || help"${generateInputs({ label, hiddenLabel, tooltip, inlineMessageState, size, width, presentation }, argTypes)}>
+			template: `<lu-form-field [inlineMessage]="inlineMessage || help"${generateInputs({ label, hiddenLabel, tooltip, inlineMessageState, size, width, presentation }, argTypes)}>
 	<lu-chips-input type="${type}" [(ngModel)]="model.example" [required]="required" [disabled]="disabled"${isChipValid ? ' [isChipValid]="isChipValid"' : ''} [unkillableValues]="unkillableValues"${generateInputs(inputArgs, argTypes)} />
 </lu-form-field>
+<ng-template #help>
+	<span>${help}</span>
+</ng-template>
 
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`,
 		};
