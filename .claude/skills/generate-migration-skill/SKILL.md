@@ -110,5 +110,5 @@ La version n'est pas encore publiée : on teste avec les schematics buildés en 
 ## Étape 6 — PR
 
 1. Commiter le skill, puis demander à l'auteur si la PR est prête à être relue (sinon `--draft`).
-2. Ouvrir la PR vers `release/X.Y` : titre `chore: add the lucca-front-migrate-X-Y skill`, template par défaut, milestone `X.Y`, labels `:hammer: Technical` et `🤖 Produced by AI`. La description dit ce que fait le skill en une phrase, sur quels projets il a été simulé, et de quelles PR de schematic il dépend.
+2. Ouvrir la PR vers `release/X.Y` : titre `chore: add the lucca-front-migrate-X-Y skill`, template par défaut, milestone `X.Y`, label `:hammer: Technical`. La description dit ce que fait le skill en une phrase, sur quels projets il a été simulé, et de quelles PR de schematic il dépend.
 3. Les corrections de schematic de l'Étape 3 partent dans leurs propres PR `fix`, avec `/recette-pr-fix`.

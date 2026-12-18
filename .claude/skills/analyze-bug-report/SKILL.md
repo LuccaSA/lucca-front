@@ -38,7 +38,7 @@ Les deux exclusions s'appliquent à **tous** les compteurs et listes de PR FIX (
 Vérifier d'abord que les labels n'ont pas changé : `gh label list --repo LuccaSA/lucca-front --limit 200`.
 
 - **Criticité** : uniquement `🔴 P0 - Urgent` (release au plus vite), `🟠 P1 - Important` (prochaine release de fix), `🟡 P2 - Subsidiary` (faible priorité), et **non trié** (aucun des trois). Ne pas utiliser `Severity HIGH`/`Severity MEDIUM`, ni inférer un bug depuis ces labels : le bug, c'est le type `Bug`.
-- **Sujets** : ne pas se fier aux labels de sujet (`📦 Date`, `📦 Selects`, `🧩 Rich text input`, `👥 …`), appliqués de façon incohérente. Les sujets se mesurent sur le code corrigé (§5) ; ces labels ne sont au mieux qu'un indice.
+- **Sujets** : ne pas se fier aux labels de sujet (`📦 Date`, `📦 Selects`, `📦 Rich text input`, `👥 …`), appliqués de façon incohérente. Les sujets se mesurent sur le code corrigé (§5) ; ces labels ne sont au mieux qu'un indice.
 
 ## Méthode
 
