@@ -80,13 +80,13 @@ export default {
 			description: 'Valeurs affichées sous forme de chips non effaçables. Elles doivent faire partie de la valeur du champ.',
 			table: { category: 'inputs', type: { summary: 'readonly string[]' } },
 		},
-		chipValidator: {
+		isChipValid: {
 			control: false,
-			description: 'Indique si une valeur respecte le format attendu. Une valeur refusée est ajoutée sous forme de chip en erreur.',
+			description: 'Indique si une valeur est valide. Une valeur refusée reste dans la valeur, en chip en erreur : à filtrer à l’envoi.',
 			table: { category: 'inputs', type: { summary: '((value: string) => boolean) | null' } },
 		},
 		validateEmails: {
-			description: 'Exemple : passe à `chipValidator` une fonction qui vérifie que chaque valeur est une adresse e-mail.',
+			description: 'Exemple : passe à `isChipValid` une fonction qui vérifie que chaque valeur est une adresse e-mail.',
 			table: { category: 'story' },
 		},
 		intl: intlArgType(luTextfieldTranslations, 'LuTextfieldLabel'),
@@ -98,9 +98,9 @@ export const Basic: StoryObj<ChipsFieldStory> = {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, required, disabled, validateEmails, ...inputArgs } = args;
 		const model = useStoryModel<string[]>(['marie.dupont@example.com', 'paul.martin@example', 'contact@example.com']);
 		return {
-			props: { model, required, disabled, chipValidator: validateEmails ? isEmail : null, unkillableValues: ['contact@example.com'] },
+			props: { model, required, disabled, isChipValid: validateEmails ? isEmail : null, unkillableValues: ['contact@example.com'] },
 			template: cleanupTemplate(`<lu-form-field ${generateInputs({ label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation }, argTypes)}>
-	<lu-chips-input [(ngModel)]="model.example" [required]="required" [disabled]="disabled" [chipValidator]="chipValidator" [unkillableValues]="unkillableValues"${generateInputs(inputArgs, argTypes)} />
+	<lu-chips-input [(ngModel)]="model.example" [required]="required" [disabled]="disabled" [isChipValid]="isChipValid" [unkillableValues]="unkillableValues"${generateInputs(inputArgs, argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`),
 		};
@@ -109,7 +109,7 @@ export const Basic: StoryObj<ChipsFieldStory> = {
 		label: 'Destinataires',
 		hiddenLabel: false,
 		tooltip: '',
-		inlineMessage: 'Appuyez sur Entrée, Tab ou virgule pour valider chaque adresse.',
+		inlineMessage: 'Appuyez sur Entrée ou virgule pour valider chaque adresse.',
 		inlineMessageState: null,
 		presentation: false,
 		required: true,

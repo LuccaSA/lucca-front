@@ -62,7 +62,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	 * Tells whether a value has the expected format (an email address, for example).
 	 * A value it rejects is still added, as a chip in error state: it is up to the form to ignore or reject it on submit.
 	 */
-	readonly chipValidator = input<((value: string) => boolean) | null>(null);
+	readonly isChipValid = input<((value: string) => boolean) | null>(null);
 
 	protected readonly values = signal<readonly string[]>([]);
 
@@ -78,11 +78,11 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	protected readonly chips = computed(() => {
 		const unkillableValues = this.unkillableValues();
-		const chipValidator = this.chipValidator();
+		const isChipValid = this.isChipValid();
 		return this.values().map((value) => ({
 			value,
 			unkillable: unkillableValues.includes(value),
-			invalid: chipValidator ? !chipValidator(value) : false,
+			invalid: isChipValid ? !isChipValid(value) : false,
 		}));
 	});
 

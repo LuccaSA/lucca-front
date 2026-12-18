@@ -8,12 +8,12 @@ import { ChipsInputComponent } from './chips-input.component';
 	selector: 'lu-chips-input-host',
 	imports: [ReactiveFormsModule, ChipsInputComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	template: `<lu-chips-input hasClearer [formControl]="control" [unkillableValues]="unkillableValues" [chipValidator]="chipValidator" />`,
+	template: `<lu-chips-input hasClearer [formControl]="control" [unkillableValues]="unkillableValues" [isChipValid]="isChipValid" />`,
 })
 class ChipsInputHostComponent {
 	readonly control = new FormControl<string[]>([]);
 	unkillableValues: string[] = [];
-	chipValidator: ((value: string) => boolean) | null = null;
+	isChipValid: ((value: string) => boolean) | null = null;
 }
 
 describe(ChipsInputComponent.name, () => {
@@ -214,7 +214,7 @@ describe(ChipsInputComponent.name, () => {
 
 	it('should display the values rejected by the validator as chips in error', () => {
 		// Arrange
-		setup((h) => (h.chipValidator = (value) => value.includes('@')));
+		setup((h) => (h.isChipValid = (value) => value.includes('@')));
 		// Act
 		control.setValue(['a@example.com', 'b']);
 		fixture.detectChanges();

@@ -22,7 +22,7 @@ import { ChipsInputComponent } from '@lucca-front/ng/forms';
 | `placeholder` | `placeholder` | `string` | `''` | — | — | — |
 | `hasClearer` | `hasClearer` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `unkillableValues` | `unkillableValues` | `readonly string[]` | `[]` | — | — | — |
-| `chipValidator` | `chipValidator` | `((value: string) => boolean) \| null` | `null` | — | — | — |
+| `isChipValid` | `isChipValid` | `((value: string) => boolean) \| null` | `null` | — | — | — |
 
 ## Related files
 

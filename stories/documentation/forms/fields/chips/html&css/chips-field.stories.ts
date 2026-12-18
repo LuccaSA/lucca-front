@@ -38,7 +38,7 @@ function getTemplate({ S, invalid, disabled }: ChipsFieldBasicStory): string {
 	</div>
 	<div class="inlineMessage${invalid ? ' is-error' : ''}" id="IDmessage">
 		<span aria-hidden="true" class="lucca-icon inlineMessage-statusIcon"></span>
-		<p class="inlineMessage-content">Appuyez sur Entrée, Tab ou virgule pour valider chaque adresse.</p>
+		<p class="inlineMessage-content">Appuyez sur Entrée ou virgule pour valider chaque adresse.</p>
 	</div>
 </div>`;
 }

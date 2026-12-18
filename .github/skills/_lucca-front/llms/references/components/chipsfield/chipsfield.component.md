@@ -20,7 +20,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 		[(ngModel)]="model.example"
 		[required]="required"
 		[disabled]="disabled"
-		[chipValidator]="chipValidator"
+		[isChipValid]="isChipValid"
 		[unkillableValues]="unkillableValues"
 		hasClearer
 	/>
@@ -82,7 +82,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 	</div>
 	<div class="inlineMessage" id="IDmessage">
 		<span aria-hidden="true" class="lucca-icon inlineMessage-statusIcon"></span>
-		<p class="inlineMessage-content">Appuyez sur Entrée, Tab ou virgule pour valider chaque adresse.</p>
+		<p class="inlineMessage-content">Appuyez sur Entrée ou virgule pour valider chaque adresse.</p>
 	</div>
 </div>
 ```
