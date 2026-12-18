@@ -534,6 +534,38 @@ describe(ChipsInputComponent.name, () => {
 		]);
 	});
 
+	it('should keep a single pasted value already in the list in the input, and announce it', () => {
+		// Arrange
+		setup((h) => (h.type = 'email'));
+		control.setValue(['marie.dupont@example.com']);
+		fixture.detectChanges();
+		const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce').mockResolvedValue();
+		// Act
+		paste('Dupont, Marie <marie.dupont@example.com>');
+		// Assert
+		expect(control.value).toEqual(['marie.dupont@example.com']);
+		expect(inputElement.value).toBe('marie.dupont@example.com');
+		expect(announce.mock.calls).toEqual([['marie.dupont@example.com is already in the list', 'polite']]);
+	});
+
+	it('should announce the pasted values already in the list, alone or along with the added ones', () => {
+		// Arrange
+		setup();
+		control.setValue(['a', 'b']);
+		fixture.detectChanges();
+		const announce = vi.spyOn(TestBed.inject(LiveAnnouncer), 'announce').mockResolvedValue();
+		// Act
+		paste('a\nb');
+		paste('a\nc\nd');
+		// Assert
+		expect(control.value).toEqual(['a', 'b', 'c', 'd']);
+		expect(inputElement.value).toBe('');
+		expect(announce.mock.calls).toEqual([
+			['2 already in the list', 'polite'],
+			['2 values added, 1 already in the list', 'polite'],
+		]);
+	});
+
 	it('should keep a value already in the list in the input on Enter, and announce it', () => {
 		// Arrange
 		setup();

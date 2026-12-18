@@ -26,7 +26,3 @@ import { ChipsInputComponent } from '@lucca-front/ng/forms';
 | `isChipValid` | `isChipValid` | `((value: string) => boolean) \| null` | `null` | — | — | — |
 
 ## Related files
-
-- 📝 [Code & implementation](./chipsfield.component.md)
-
-- 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-forms-fields-chipsfield-angular--docs)

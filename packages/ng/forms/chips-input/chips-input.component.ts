@@ -69,8 +69,8 @@ export class ChipsInputComponent implements ControlValueAccessor {
 
 	/**
 	 * Kind of values entered, which sets the keys validating a chip and the separators of a pasted list.
-	 * `text`: Enter only, a pasted list is split on line breaks. `email`: Enter, comma, semicolon and space, a pasted list is split on them too;
-	 * when it comes with display names (`Dupont, Marie <marie.dupont@example.com>`), only the addresses are kept.
+	 * `text`: Enter only; a pasted list is split on line breaks and tabs. `email`: Enter, comma, semicolon and space; a pasted list is split on them too,
+	 * and on line breaks and tabs; when it comes with display names (`Dupont, Marie <marie.dupont@example.com>`), only the addresses are kept.
 	 */
 	readonly type = input<ChipsInputType>('text');
 
@@ -227,8 +227,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		// During an IME composition, the text is not final yet: it is split once the composition ends
 		if (this.#isList(text) && !(event as InputEvent).isComposing) {
 			// A typed delimiter never gets here (see onKeydown), nor a pasted one (see onPaste): this text was dropped, and every entry of the list becomes a chip
-			this.#addValues(this.#splitEntries(text));
-			this.#setText('');
+			this.#addList(this.#splitEntries(text));
 			return;
 		}
 		this.text.set(text);
@@ -246,8 +245,7 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		const start = inputElement.selectionStart ?? text.length;
 		const end = inputElement.selectionEnd ?? text.length;
 		// Every entry of the list becomes a chip, along with the text around the caret
-		this.#addValues(this.#splitEntries(text.slice(0, start) + pasted + text.slice(end)));
-		this.#setText('');
+		this.#addList(this.#splitEntries(text.slice(0, start) + pasted + text.slice(end)));
 	}
 
 	protected onInputBlur(event: FocusEvent): void {
@@ -382,6 +380,31 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		);
 	}
 
+	/**
+	 * A pasted or dropped list. Like a typed value, a single value already in the list stays in the input, so that the user sees it was not added.
+	 * Otherwise the values already in the list are left out, and the announcement counts them.
+	 */
+	#addList(texts: string[]): void {
+		const values = this.values();
+		const entries = [...new Set(texts.map((text) => text.trim()).filter((value) => value !== ''))];
+		const added = entries.filter((value) => !values.includes(value));
+		const duplicates = entries.filter((value) => values.includes(value));
+		if (added.length > 0) {
+			this.#updateValues([...values, ...added]);
+		}
+		this.#setText(added.length === 0 && duplicates.length === 1 ? duplicates[0] : '');
+		const intl = this.intl();
+		if (added.length === 0) {
+			if (duplicates.length === 1) {
+				this.#announce(intl.chipAlreadyAdded, { value: duplicates[0] });
+			} else if (duplicates.length > 1) {
+				this.#announce(intl.chipsAlreadyAdded, { count: duplicates.length });
+			}
+			return;
+		}
+		this.#announceAdded(added, duplicates.length);
+	}
+
 	#addValues(texts: string[]): void {
 		const values = [...this.values()];
 		texts
@@ -402,15 +425,16 @@ export class ChipsInputComponent implements ControlValueAccessor {
 	/**
 	 * The text disappears from the input once it becomes a chip: the new chips are announced, along with the invalid ones
 	 */
-	#announceAdded(added: string[]): void {
+	#announceAdded(added: string[], duplicateCount = 0): void {
 		const isChipValid = this.isChipValid();
 		const invalidCount = isChipValid ? added.filter((value) => !isChipValid(value)).length : 0;
 		const intl = this.intl();
-		if (added.length === 1) {
-			this.#announce(invalidCount ? intl.chipAddedInvalid : intl.chipAdded, { value: added[0] });
-		} else {
-			this.#announce(invalidCount ? intl.chipsAddedInvalid : intl.chipsAdded, { count: added.length, invalidCount });
-		}
+		const label =
+			added.length === 1
+				? this.#intlParams.transform(invalidCount ? intl.chipAddedInvalid : intl.chipAdded, { value: added[0] })
+				: this.#intlParams.transform(invalidCount ? intl.chipsAddedInvalid : intl.chipsAdded, { count: added.length, invalidCount });
+		const duplicates = duplicateCount ? this.#intlParams.transform(intl.chipsAlreadyAdded, { count: duplicateCount }) : '';
+		void this.#announcer.announce(duplicates ? `${label}, ${duplicates}` : label, 'polite');
 	}
 
 	#updateValues(values: string[]): void {

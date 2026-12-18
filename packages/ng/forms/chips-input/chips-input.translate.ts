@@ -12,6 +12,7 @@ export interface LuChipsInputLabel {
 	chipDeleted: string;
 	chipsDeleted: string;
 	chipAlreadyAdded: string;
+	chipsAlreadyAdded: string;
 	chipAdded: string;
 	chipAddedInvalid: string;
 	chipsAdded: string;
