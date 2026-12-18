@@ -1,4 +1,4 @@
-import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions, useStoryModel } from '@/helpers/stories';
+import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions, useControlledStoryModel } from '@/helpers/stories';
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 import { JsonPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,11 +7,11 @@ import { ChipsInputComponent, luTextfieldTranslations } from '@lucca-front/ng/fo
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
-type ChipsFieldStory = ChipsInputComponent & FormFieldComponent & { required: boolean; disabled: boolean; validateEmails: boolean };
+type ChipsFieldStory = ChipsInputComponent & FormFieldComponent & { value: string[]; required: boolean; disabled: boolean; validateEmails: boolean };
 
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/ChipsField/Angular',
 	decorators: [
 		moduleMetadata({
@@ -76,7 +76,7 @@ export default {
 			table: { category: 'inputs' },
 		},
 		unkillableValues: {
-			control: false,
+			control: { type: 'object' },
 			description: 'Valeurs affichées sous forme de chips non effaçables. Elles doivent faire partie de la valeur du champ.',
 			table: { category: 'inputs', type: { summary: 'readonly string[]' } },
 		},
@@ -84,6 +84,11 @@ export default {
 			control: false,
 			description: 'Indique si une valeur est valide. Une valeur refusée reste dans la valeur, en chip en erreur : à filtrer à l’envoi.',
 			table: { category: 'inputs', type: { summary: '((value: string) => boolean) | null' } },
+		},
+		value: {
+			control: { type: 'object' },
+			description: 'Valeur initiale du champ.',
+			table: { category: 'story' },
 		},
 		validateEmails: {
 			description: 'Exemple : passe à `isChipValid` une fonction qui vérifie que chaque valeur est une adresse e-mail.',
@@ -93,14 +98,16 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<ChipsFieldStory> = {
-	render: (args, { argTypes }) => {
-		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, required, disabled, validateEmails, ...inputArgs } = args;
-		const model = useStoryModel<string[]>(['marie.dupont@example.com', 'paul.martin@example', 'contact@example.com']);
+	render: (args) => {
+		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, required, disabled, value, validateEmails, unkillableValues, ...inputArgs } = args;
+		const model = useControlledStoryModel(value);
 		return {
-			props: { model, required, disabled, isChipValid: validateEmails ? isEmail : null, unkillableValues: ['contact@example.com'] },
-			template: cleanupTemplate(`<lu-form-field ${generateInputs({ label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation }, argTypes)}>
-	<lu-chips-input [(ngModel)]="model.example" [required]="required" [disabled]="disabled" [isChipValid]="isChipValid" [unkillableValues]="unkillableValues"${generateInputs(inputArgs, argTypes)} />
+			props: { model, required, disabled, isChipValid: validateEmails ? isEmail : null, unkillableValues },
+			template: cleanupTemplate(`<lu-form-field ${generateInputs({ label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation }, meta.argTypes)}>
+	<lu-chips-input [(ngModel)]="model.example" [required]="required" [disabled]="disabled" [isChipValid]="isChipValid" [unkillableValues]="unkillableValues"${generateInputs(inputArgs, meta.argTypes)} />
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`),
 		};
@@ -116,6 +123,8 @@ export const Basic: StoryObj<ChipsFieldStory> = {
 		disabled: false,
 		placeholder: '',
 		hasClearer: true,
+		unkillableValues: ['contact@example.com'],
+		value: ['marie.dupont@example.com', 'paul.martin@example', 'contact@example.com'],
 		validateEmails: true,
 	},
 };
