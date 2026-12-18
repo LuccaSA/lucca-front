@@ -4,7 +4,8 @@
  * and what it touches. Prints one JSON object, or `{ "error": … }` with exit code 1.
  *
  * Usage: node scripts/release/context.mjs <version> [--no-fetch] [--sync-only]   (22.1, 22.1.0, v22.1.0, 22.0.6)
- * `--sync-only` only computes the `syncTargets` of a patch, even once it is tagged.
+ * `--sync-only` only computes the `syncTargets`, even once the version is tagged: run it once the version is in `master`
+ * (patch PR or release PR merged), since a release branch that contained `master` no longer does.
  */
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -171,7 +172,7 @@ function sourceBranch(release) {
 }
 
 function syncTargetsOf(release, source, tags) {
-	return release.type === 'patch' && source === 'origin/master'
+	return source === 'origin/master' || release.type !== 'patch' // A patch from vX.Y-lts backports a fix already on master
 		? syncCandidates(
 				lines(git('branch', '-r', '--list', 'origin/release/*')).map((b) => b.replace('origin/release/', '')),
 				release,
@@ -207,7 +208,6 @@ export function releaseContext(input, { fetch = true, syncOnly = false } = {}) {
 	const release = parseRelease(input);
 	if (fetch) git('fetch', '--quiet', 'origin', '--tags', '--prune');
 	if (syncOnly) {
-		if (release.type !== 'patch') throw new Error(`--sync-only : ${release.version} n'est pas un patch.`);
 		const source = sourceBranch(release);
 		return { version: release.version, source, syncTargets: syncTargetsOf(release, source, lines(git('tag', '-l', 'v*'))) };
 	}
