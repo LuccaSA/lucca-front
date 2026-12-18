@@ -247,7 +247,7 @@ Prototypes have no API: the users, departments, establishments, and legal entiti
 
 `legalEntitiesEstablishments`, on `lu-multi-select` only, lists the legal units of `Prisme.data.establishments` as legal entities, with their establishments folded under them.
 
-`withSelectAll`, on `lu-multi-select` only, adds "Select all" at the top of the panel, in a field as in a filter pill. It needs the number of options: `users`, `departments` and `establishments` give it, options set by the page need `totalCount`.
+`withSelectAll`, on `lu-multi-select` only, adds "Select all" at the top of the panel, in a field as in a filter pill. It needs the number of options: `users`, `departments` and `establishments` give it, options set by the page need `totalCount`. Without it, the select has no "Select all" and a warning in the console.
 
 ```html
 <lu-multi-select withSelectAll totalCount="3" id="fruits"></lu-multi-select>

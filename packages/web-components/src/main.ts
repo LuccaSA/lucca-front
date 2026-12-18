@@ -215,11 +215,16 @@ const ATTRIBUTE_HOSTS: AttributeHost[] = [
 		inputs: ['filters', 'operationIds', 'uniqueOperationIds', 'appInstanceId', 'searchDelimiter'],
 	},
 	{
-		// Publishes `{ mode, values }`: the options the page gives need `totalCount` too, the API directives give their own
+		// Publishes `{ mode, values }`
 		attribute: 'withSelectAll',
 		type: LuMultiSelectWithSelectAllDirective,
 		sidecar: true,
 		requiredValidator: LuMultiSelectionValidators.required,
+		// Injects the number of options, which Angular reports as NG0201 only
+		requiresOneOf: {
+			attributes: ['totalCount', 'users', 'departments', 'establishments'],
+			warning: 'withSelectAll needs the number of options: set totalCount on a select given its options, or use it with users, departments or establishments.',
+		},
 		// A bare attribute gives no callback
 		inputs: [{ name: 'withSelectAllDisplayerLabelFn', transform: (value) => (typeof value === 'function' ? value : undefined) }],
 	},
