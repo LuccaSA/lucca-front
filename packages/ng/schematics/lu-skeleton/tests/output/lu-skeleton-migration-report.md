@@ -6,12 +6,17 @@ Line numbers refer to the files before the migration.
 
 | File:line | Status | Reason |
 |---|---|---|
+| aliased.component.ts:6 | converted |  |
 | converted.component.html:1 | converted |  |
 | converted.component.html:10 | converted |  |
 | converted.component.html:17 | converted |  |
 | converted.component.html:23 | converted |  |
 | converted.component.html:30 | converted |  |
 | converted.component.html:41 | converted |  |
+| converted.component.html:47 | converted |  |
+| converted.component.html:49 | converted |  |
+| converted.component.html:54 | converted |  |
+| inline-styles.component.ts:5 | to review | styles overrides the skeleton, check that it still applies |
 | inline.component.ts:7 | converted |  |
 | module.component.ts:5 | to review | standalone: false, import SkeletonTextComponent in the NgModule |
 | not-converted.component.html:1 | not converted | the loading state is dynamic; content in .skeleton-item |
@@ -23,8 +28,11 @@ Line numbers refer to the files before the migration.
 | not-converted.component.html:32 | not converted | no .skeleton-item inside |
 | not-converted.component.html:35 | not converted | .skeleton-item without a .skeleton around it in this template |
 | not-converted.component.html:38 | not converted | --components-skeleton-* set on div, the components would not inherit it |
+| not-converted.component.html:42 | not converted | a class binding may add .skeleton-item inside |
+| not-converted.component.html:48 | not converted | the loading state is dynamic |
 | overridden.component.html:1 | to review | overridden.component.scss overrides the skeleton, check that it still applies |
 | quoted.component.ts:5 | not converted | inline template between quotes, use backticks |
+| shared-imports.component.ts:6 | to review | imports is not an array, add SkeletonTextComponent to it by hand |
 
 ## Style overrides
 

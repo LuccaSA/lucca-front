@@ -26,6 +26,10 @@ export default (options?: SchematicContextOpts): Rule => {
 			}
 		});
 
+		// Converted blocks are no longer found on a second run: what was left to review there must not be lost.
+		const previous = tree.exists(REPORT_PATH) ? readPendingReviews(tree.readText(REPORT_PATH), entries) : [];
+		entries.push(...previous);
+
 		if (entries.length === 0) {
 			context.logger.info('No HTML skeleton found in the templates.');
 			return;
@@ -41,6 +45,26 @@ export default (options?: SchematicContextOpts): Rule => {
 		context.logger.info(buildSummary(entries));
 	};
 };
+
+const previousRun = 'from a previous run';
+
+/** `to review` rows of an earlier report, for the blocks this run does not report again. */
+function readPendingReviews(report: string, entries: SkeletonReportEntry[]): SkeletonReportEntry[] {
+	return report.split('\n').flatMap((row) => {
+		const [, file, line, reasons] = row.match(/^\| (.+):(\d+) \| to review \| (.*) \|$/) ?? [];
+
+		if (!file || entries.some((entry) => entry.file === file && entry.line === Number(line))) {
+			return [];
+		}
+
+		const pending = reasons
+			.split(/(?<!\\); /)
+			.map((reason) => reason.replace(/\\\|/g, '|'))
+			.filter((reason) => reason !== previousRun);
+
+		return [{ file, line: Number(line), status: 'to review' as const, reasons: [...pending, previousRun] }];
+	});
+}
 
 function findOverrides(tree: Tree): string[] {
 	const overrides: string[] = [];

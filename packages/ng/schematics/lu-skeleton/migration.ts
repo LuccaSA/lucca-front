@@ -4,9 +4,24 @@ import { Tree } from '@angular-devkit/schematics';
 import type { TmplAstElement } from '@angular/compiler';
 import { applyToUpdateRecorder } from '@schematics/angular/utility/change';
 import { posix } from 'path';
-import { createSourceFile, ScriptTarget } from 'typescript';
+import {
+	createSourceFile,
+	Expression,
+	isArrayLiteralExpression,
+	isCallExpression,
+	isDecorator,
+	isIdentifier,
+	isImportDeclaration,
+	isNamedImports,
+	isObjectLiteralExpression,
+	isPropertyAssignment,
+	isStringLiteralLike,
+	ScriptTarget,
+	SourceFile,
+} from 'typescript';
 import {
 	applyUpdates,
+	createVisitor,
 	currentSchematicContext,
 	extractNgTemplates,
 	extractNgTemplatesIncludingHtml,
@@ -75,6 +90,8 @@ interface Skeleton {
 	items: TmplAstElement[];
 	/** Where the items may come from when the block has none. */
 	hasOutlet: boolean;
+	/** An element whose class binding may add `skeleton-item`: it would lose its styles with the root. */
+	hasBoundItem: boolean;
 }
 
 /** `templates` holds the external templates already migrated, with the symbols each of them needs: several components can share one. */
@@ -124,7 +141,7 @@ export function migrateComponent(path: string, content: string, tree: Tree, entr
 				entry.reasons.push(note);
 			});
 
-	const styles = getOverridingStyles(path, content, tree);
+	const styles = getOverridingStyles(path, sourceFile, tree);
 
 	if (styles.length > 0) {
 		addNote(`${styles.join(', ')} overrides the skeleton, check that it still applies`);
@@ -132,6 +149,11 @@ export function migrateComponent(path: string, content: string, tree: Tree, entr
 
 	if (/standalone\s*:\s*false/.test(content)) {
 		addNote(`standalone: false, import ${[...symbols].join(', ')} in the NgModule`);
+		return result;
+	}
+
+	if (hasOpaqueImports(sourceFile)) {
+		addNote(`imports is not an array, add ${[...symbols].join(', ')} to it by hand`);
 		return result;
 	}
 
@@ -146,7 +168,9 @@ export function migrateComponent(path: string, content: string, tree: Tree, entr
 	symbols.forEach((symbol) => {
 		const updatedSourceFile = createSourceFile(path, tree.readText(path), ScriptTarget.ESNext);
 		const recorder = tree.beginUpdate(path);
-		applyToUpdateRecorder(recorder, [insertTSImportIfNeeded(updatedSourceFile, path, symbol, entrypoint), ...insertAngularImportIfNeeded(updatedSourceFile, path, symbol)]);
+		// An existing import may give the symbol another name: the component imports that one.
+		const localName = getLocalName(updatedSourceFile, symbol);
+		applyToUpdateRecorder(recorder, [insertTSImportIfNeeded(updatedSourceFile, path, symbol, entrypoint), ...insertAngularImportIfNeeded(updatedSourceFile, path, localName)]);
 		tree.commitUpdate(recorder);
 	});
 
@@ -177,7 +201,9 @@ function migrateTemplate(template: string, context: TemplateContext): string {
 			}
 
 			if (isSkeleton(template, node)) {
-				skeletons.set(node, { root: node, items: [], hasOutlet: false });
+				skeletons.set(node, { root: node, items: [], hasOutlet: false, hasBoundItem: false });
+			} else if (getAttributes(template, node).some(isItemBinding)) {
+				ancestors.filter((ancestor) => skeletons.has(ancestor)).forEach((ancestor) => (skeletons.get(ancestor)!.hasBoundItem = true));
 			} else if (getClasses(node).includes('skeleton-item')) {
 				const root = ancestors.find((ancestor) => skeletons.has(ancestor));
 
@@ -191,7 +217,8 @@ function migrateTemplate(template: string, context: TemplateContext): string {
 
 		skeletons.forEach((skeleton) => {
 			const customized = skeleton.items.flatMap((item) => getAncestors(item, parents)).find((ancestor) => getAttributes(template, ancestor).some(({ source }) => source.includes('--components-skeleton-')));
-			const isDark = [skeleton.root, ...getAncestors(skeleton.root, parents)].some((element) => isSkeleton(template, element) && getClasses(element).includes('mod-dark'));
+			// Every .skeleton declares its own palette: an outer dark one does not make it dark.
+			const isDark = getClasses(skeleton.root).includes('mod-dark');
 			const migration = migrateSkeleton(template, skeleton, isDark, customized, context);
 
 			if ('blockers' in migration) {
@@ -209,7 +236,7 @@ function migrateTemplate(template: string, context: TemplateContext): string {
 type SkeletonMigration = { blockers: string[] } | { updates: FileUpdate[]; symbols: string[] };
 
 /** A block is converted as a whole: the remaining items would need the classes of the root, which would then apply twice to the components. */
-function migrateSkeleton(template: string, { root, items, hasOutlet }: Skeleton, isDark: boolean, customized: TmplAstElement | undefined, context: TemplateContext): SkeletonMigration {
+function migrateSkeleton(template: string, { root, items, hasOutlet, hasBoundItem }: Skeleton, isDark: boolean, customized: TmplAstElement | undefined, context: TemplateContext): SkeletonMigration {
 	const blockers: string[] = [];
 
 	// The new attributes hold double quotes.
@@ -224,6 +251,10 @@ function migrateSkeleton(template: string, { root, items, hasOutlet }: Skeleton,
 
 	if (hasOutlet) {
 		blockers.push('holds a template outlet or projected content, which may contain .skeleton-item');
+	}
+
+	if (hasBoundItem) {
+		blockers.push('a class binding may add .skeleton-item inside');
 	}
 
 	// The components declare these variables themselves: they no longer inherit them.
@@ -415,7 +446,7 @@ function migrateItem(template: string, item: TmplAstElement, isDark: boolean): I
 		}
 
 		// The host is inline: its block margins would be ignored.
-		if (hostClasses.some((cls) => cls.includes('margin')) && !hostClasses.includes('pr-u-displayBlock')) {
+		if ([...hostClasses, ...hostStyles].some((declaration) => declaration.includes('margin')) && !hostClasses.includes('pr-u-displayBlock')) {
 			hostClasses.push('pr-u-displayBlock');
 		}
 	} else {
@@ -443,12 +474,51 @@ function migrateItem(template: string, item: TmplAstElement, isDark: boolean): I
 	return { content: `<${[name, ...attributes].join(' ')} />`, symbol: shape ? shapeSymbol : textSymbol };
 }
 
-/** Style sheets of the component that target the skeleton classes. */
-function getOverridingStyles(path: string, content: string, tree: Tree): string[] {
-	return [...content.matchAll(/['"`]([^'"`\n]+\.(?:scss|sass))['"`]/g)]
+/** Style sheets of the component, inline `styles` included, that target the skeleton classes. */
+function getOverridingStyles(path: string, sourceFile: SourceFile, tree: Tree): string[] {
+	const files = [...sourceFile.getFullText().matchAll(/['"`]([^'"`\n]+\.(?:scss|sass))['"`]/g)]
 		.map(([, url]) => posix.join(posix.dirname(path), url))
 		.filter((file) => tree.exists(file) && findStyleOverrides(tree.readText(file)).length > 0)
 		.map((file) => posix.basename(file));
+	const inline = getComponentProperties(sourceFile, 'styles').some((styles) => findStyleOverrides(styles.getText(sourceFile)).length > 0);
+
+	return inline ? [...files, 'styles'] : files;
+}
+
+/** Initializers of a metadata property, in every @Component of the file. */
+function getComponentProperties(sourceFile: SourceFile, name: string): Expression[] {
+	const initializers: Expression[] = [];
+
+	sourceFile.forEachChild(
+		createVisitor(isDecorator, (decorator) => {
+			const call = decorator.expression;
+			const metadata = isCallExpression(call) && isIdentifier(call.expression) && call.expression.text === 'Component' ? call.arguments[0] : undefined;
+
+			if (metadata && isObjectLiteralExpression(metadata)) {
+				metadata.properties
+					.filter(isPropertyAssignment)
+					.filter((property) => isIdentifier(property.name) && property.name.text === name)
+					.forEach((property) => initializers.push(property.initializer));
+			}
+		}),
+	);
+
+	return initializers;
+}
+
+/** `imports: SHARED_IMPORTS` cannot be completed: the new components would be out of the compilation scope. */
+function hasOpaqueImports(sourceFile: SourceFile): boolean {
+	return getComponentProperties(sourceFile, 'imports').some((imports) => !isArrayLiteralExpression(imports));
+}
+
+function getLocalName(sourceFile: SourceFile, symbol: string): string {
+	const specifier = sourceFile.statements
+		.filter(isImportDeclaration)
+		.filter((declaration) => isStringLiteralLike(declaration.moduleSpecifier) && declaration.moduleSpecifier.text === entrypoint)
+		.flatMap((declaration) => (declaration.importClause?.namedBindings && isNamedImports(declaration.importClause.namedBindings) ? declaration.importClause.namedBindings.elements : []))
+		.find((element) => (element.propertyName ?? element.name).text === symbol);
+
+	return specifier?.name.text ?? symbol;
 }
 
 export function findStyleOverrides(styles: string): Array<{ line: number; source: string }> {
@@ -461,8 +531,13 @@ function isSkeleton(template: string, element: TmplAstElement): boolean {
 	return getClasses(element).includes('skeleton') || getAttributes(template, element).some(({ name, value }) => name === '[class.skeleton]' || (/^\[(class|ngClass)\]$/.test(name) && /['"`\s]skeleton['"`\s]/.test(value)));
 }
 
+/** What a whole-class binding holds is unknown: it may remove `is-loading` or add `mod-dark`. */
 function isLoadingBinding({ name, value }: RawAttribute): boolean {
-	return /^\[class\.(skeleton|is-loading|mod-dark)\]$/.test(name) || (/^\[(class|ngClass)\]$/.test(name) && /skeleton|is-loading|mod-dark/.test(value)) || (name === 'class' && value.includes('{{'));
+	return /^\[class\.(skeleton|is-loading|mod-dark)\]$/.test(name) || /^\[(class|ngClass|attr\.class)\]$/.test(name) || (name === 'class' && value.includes('{{'));
+}
+
+function isItemBinding({ name, value }: RawAttribute): boolean {
+	return name === '[class.skeleton-item]' || ((/^\[(class|ngClass|attr\.class)\]$/.test(name) || (name === 'class' && value.includes('{{'))) && value.includes('skeleton-item'));
 }
 
 function isOutlet(template: string, node: TemplateNode): boolean {

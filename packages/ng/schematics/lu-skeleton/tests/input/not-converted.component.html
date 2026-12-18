@@ -38,3 +38,13 @@
 <div class="skeleton is-loading" style="--components-skeleton-text-width: 50%">
 	<span class="skeleton-item"></span>
 </div>
+
+<div class="skeleton is-loading">
+	<span class="skeleton-item"></span>
+	<span [class.skeleton-item]="isLoading"></span>
+	<span class="skeleton-item {{ extraClass }}"></span>
+</div>
+
+<div class="skeleton is-loading" [ngClass]="classes">
+	<span class="skeleton-item"></span>
+</div>
