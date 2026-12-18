@@ -567,6 +567,17 @@ describe(ChipsInputComponent.name, () => {
 		expect(labels).toEqual(['Delete a@example.com', 'Delete b@example.com']);
 	});
 
+	it('should say in the name of a delete button that its chip is invalid', () => {
+		// Arrange
+		setup((h) => (h.isChipValid = (value) => value.includes('@')));
+		// Act
+		control.setValue(['a@example.com', 'invalid']);
+		fixture.detectChanges();
+		// Assert
+		const labels = Array.from(host.querySelectorAll('.chip-kill')).map((button) => button.textContent?.trim());
+		expect(labels).toEqual(['Delete a@example.com', 'Delete invalid, invalid format']);
+	});
+
 	it('should mark the control as touched when the focus leaves the field', () => {
 		// Arrange
 		setup();

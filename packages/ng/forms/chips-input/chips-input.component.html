@@ -12,7 +12,7 @@
 							[state]="chip.invalid ? 'critical' : null"
 							[unkillable]="chip.unkillable"
 							[disabled]="disabledInternal()"
-							[intl]="{ delete: intl().deleteChip | intlParams: { value: chip.value } }"
+							[intl]="{ delete: (chip.invalid ? intl().deleteInvalidChip : intl().deleteChip) | intlParams: { value: chip.value } }"
 							withEllipsis
 							(kill)="onKill(index)"
 							>{{ chip.value }}</lu-chip
