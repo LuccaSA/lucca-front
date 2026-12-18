@@ -82,8 +82,8 @@ export const OptionalFilterTEST = createTestStory({ ...Basic, name: 'Optional fi
 	await step('The displayed optional pill can be filled', async () => {
 		await userEvent.click(getPeriodPill());
 		await waitForAngular();
-		await pickDay(screen.getByLabelText('Start'), 10, true);
-		await pickDay(screen.getByLabelText('End'), 20, true);
+		await pickDay(screen.getByLabelText('Date de début', { selector: 'input' }), 10, true);
+		await pickDay(screen.getByLabelText('Date de fin', { selector: 'input' }), 20, true);
 		await userEvent.keyboard('{Escape}');
 		await waitForAngular();
 		await waitFor(() => expect(getPeriodPill()).toHaveAttribute('aria-expanded', 'false'));

@@ -129,6 +129,15 @@ describe('DateRangeInputComponent', () => {
 		return fixture;
 	}
 
+	it('should name the start and end inputs in the locale of the app', () => {
+		const fixture = createFormControlHost(new FormControl<DateRange | null>(null));
+
+		const labelOf = (field: 'start' | 'end') => (fixture.nativeElement as HTMLElement).querySelector(`label[for="${getInput(fixture, field).id}"]`)?.textContent?.trim();
+
+		expect(labelOf('start')).toBe('Date de début');
+		expect(labelOf('end')).toBe('Date de fin');
+	});
+
 	it('should not called ngModelChange at init if null value', () => {
 		const ngModelChangeCallback = vi.fn();
 
