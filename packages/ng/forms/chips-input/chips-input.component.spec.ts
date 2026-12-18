@@ -115,6 +115,19 @@ describe(ChipsInputComponent.name, () => {
 		expect(inputElement.value).toBe('');
 	});
 
+	it('should add the typed value as a chip when Tab moves the focus to the clear button', () => {
+		// Arrange
+		setup();
+		control.setValue(['a']);
+		fixture.detectChanges();
+		type('b');
+		// Act
+		inputElement.dispatchEvent(new FocusEvent('blur', { relatedTarget: host.querySelector('.chipsField-clear') }));
+		fixture.detectChanges();
+		// Assert
+		expect(control.value).toEqual(['a', 'b']);
+	});
+
 	it('should keep the typed text when the focus moves to a chip', () => {
 		// Arrange
 		setup();
@@ -122,6 +135,7 @@ describe(ChipsInputComponent.name, () => {
 		fixture.detectChanges();
 		type('marie@example.com');
 		// Act
+		inputElement.dispatchEvent(new FocusEvent('blur', { relatedTarget: killButtons()[0] }));
 		inputElement.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: killButtons()[0] }));
 		fixture.detectChanges();
 		// Assert

@@ -228,11 +228,20 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		this.#setText('');
 	}
 
+	protected onInputBlur(event: FocusEvent): void {
+		// Tab, a click elsewhere or on the submit button validates the text instead of losing it.
+		// Left and Backspace move the focus to a chip without validating it: the text is still there when the focus comes back.
+		const target = event.relatedTarget as Element | null;
+		if (!target?.closest('.chipsField-list')) {
+			this.#commitText();
+		}
+	}
+
 	protected onFocusout(event: FocusEvent): void {
 		// Moving the focus to a chip or to the clear button does not leave the field
 		const field = event.currentTarget as HTMLElement;
 		if (!field.contains(event.relatedTarget as Node | null)) {
-			// Tab, a click elsewhere or on the submit button validates the text instead of losing it
+			// The text may have been kept while the focus was on a chip
 			this.#commitText();
 			this.#onTouched();
 		}
