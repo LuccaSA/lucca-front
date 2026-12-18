@@ -19,6 +19,11 @@ const VALIDATION_KEYS = ['Enter', ','];
  */
 const SEPARATOR = ',';
 
+/**
+ * Splits a pasted text into entries: on the separator, and on line breaks for a list copied from a column or a document
+ */
+const PASTED_ENTRIES_SEPARATOR = /[,\r\n]/;
+
 function hasModifier(event: KeyboardEvent): boolean {
 	return event.altKey || event.ctrlKey || event.metaKey;
 }
@@ -184,12 +189,28 @@ export class ChipsInputComponent implements ControlValueAccessor {
 		const text = (event.target as HTMLInputElement).value;
 		// During an IME composition, the text is not final yet: it is split once the composition ends
 		if (text.includes(SEPARATOR) && !(event as InputEvent).isComposing) {
-			// A typed comma never gets here (see onKeydown): this text was pasted, and every entry of the list becomes a chip
+			// A typed comma never gets here (see onKeydown), nor a pasted one (see onPaste): this text was dropped, and every entry of the list becomes a chip
 			this.#addValues(text.split(SEPARATOR));
 			this.#setText('');
 			return;
 		}
 		this.text.set(text);
+	}
+
+	protected onPaste(event: ClipboardEvent): void {
+		const pasted = event.clipboardData?.getData('text/plain') ?? '';
+		// A single-line input drops the line breaks of a pasted text: the list is split before the browser joins its entries
+		if (!PASTED_ENTRIES_SEPARATOR.test(pasted)) {
+			return;
+		}
+		event.preventDefault();
+		const inputElement = this.inputElementRef().nativeElement;
+		const text = inputElement.value;
+		const start = inputElement.selectionStart ?? text.length;
+		const end = inputElement.selectionEnd ?? text.length;
+		// Every entry of the list becomes a chip, along with the text around the caret
+		this.#addValues((text.slice(0, start) + pasted + text.slice(end)).split(PASTED_ENTRIES_SEPARATOR));
+		this.#setText('');
 	}
 
 	protected onFocusout(event: FocusEvent): void {

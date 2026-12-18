@@ -32,6 +32,7 @@
 			[disabled]="disabledInternal()"
 			(keydown)="onKeydown($event)"
 			(input)="onInput($event)"
+			(paste)="onPaste($event)"
 		/>
 	</div>
 	@if (hasClearer() && hasRemovableChips() && !disabledInternal()) {

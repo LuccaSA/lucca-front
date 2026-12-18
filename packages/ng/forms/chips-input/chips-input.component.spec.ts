@@ -153,6 +153,46 @@ describe(ChipsInputComponent.name, () => {
 		expect(inputElement.value).toBe('');
 	});
 
+	const paste = (text: string) => {
+		const event = new Event('paste', { cancelable: true });
+		Object.defineProperty(event, 'clipboardData', { value: { getData: () => text } });
+		inputElement.dispatchEvent(event);
+		fixture.detectChanges();
+		return event;
+	};
+
+	it('should turn every line of a pasted text into a chip', () => {
+		// Arrange
+		setup();
+		// Act
+		const event = paste('test1\r\ntest2\ntest3\n');
+		// Assert
+		expect(event.defaultPrevented).toBe(true);
+		expect(control.value).toEqual(['test1', 'test2', 'test3']);
+		expect(inputElement.value).toBe('');
+	});
+
+	it('should split a pasted text along with the text typed around the caret', () => {
+		// Arrange
+		setup();
+		type('ab');
+		inputElement.setSelectionRange(1, 1);
+		// Act
+		paste('1,2');
+		// Assert
+		expect(control.value).toEqual(['a1', '2b']);
+	});
+
+	it('should let the browser paste a text without separator', () => {
+		// Arrange
+		setup();
+		// Act
+		const event = paste('marie@example.com');
+		// Assert
+		expect(event.defaultPrevented).toBe(false);
+		expect(control.value).toEqual([]);
+	});
+
 	it('should display the value written by the form', () => {
 		// Arrange
 		setup();
