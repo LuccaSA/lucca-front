@@ -42,11 +42,14 @@
 		}
 
 		.chipsField-chip.chip {
-			@include chip.product;
-
 			min-inline-size: 0;
 			max-inline-size: 100%;
 			cursor: default;
+
+			// The palettes are declared in the base layer: a chip in error state would otherwise keep the product palette
+			&:not(.palette-critical, .palette-warning) {
+				@include chip.product;
+			}
 		}
 
 		// As in Figma, the max size applies to the content of the chip, whether it has a delete button or not
