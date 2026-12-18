@@ -26,6 +26,7 @@
 			#inputElement
 			type="text"
 			class="chipsField-input"
+			[class.is-filled]="text() !== ''"
 			autocomplete="off"
 			[placeholder]="placeholder()"
 			[disabled]="disabledInternal()"

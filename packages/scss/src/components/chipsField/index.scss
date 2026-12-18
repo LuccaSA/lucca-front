@@ -16,6 +16,10 @@
 			@include invalid;
 		}
 
+		&:has(.chipsField-listItem) {
+			@include filled;
+		}
+
 		&.is-disabled,
 		&:has(.chipsField-input:disabled) {
 			@include disabled;
