@@ -106,6 +106,7 @@ Bouton → API : `./references/components/button/button.md`, Design : `./referen
 - card
 - checkbox
 - chip
+- chipsfield
 - clear
 - code
 - color

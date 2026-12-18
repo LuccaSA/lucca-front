@@ -1,0 +1,28 @@
+@use 'exports' as *;
+
+.chipsField {
+	@layer components {
+		@include vars;
+		@include component;
+	}
+
+	@layer mods {
+		&.mod-S {
+			@include S;
+		}
+
+		&.is-invalid,
+		&:has(.chipsField-input[aria-invalid='true']) {
+			@include invalid;
+		}
+
+		&:has(.chipsField-listItem) {
+			@include filled;
+		}
+
+		&.is-disabled,
+		&:has(.chipsField-input:disabled) {
+			@include disabled;
+		}
+	}
+}
