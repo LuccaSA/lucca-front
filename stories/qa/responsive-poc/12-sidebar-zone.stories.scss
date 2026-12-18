@@ -1,0 +1,9 @@
+@use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
+
+// What an application writes, scoped to this story
+@include segmentedControl.responsive('container', $scope: '.pocSidebarZoneStory');
+
+.pocSidebarZoneStory-sidebar {
+	border-inline-end: 1px solid var(--palettes-neutral-300);
+	min-block-size: 100%;
+}

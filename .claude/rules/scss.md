@@ -57,10 +57,10 @@ Un `.mod-*` ou `.is-*` ne vit **jamais seul** : il est toujours rattaché à un 
 Tout le style vit dans des `@layer`, ordonnés de la priorité la plus basse à la plus haute :
 
 ```
-reset → base → components → mods → product → utils
+reset → base → components → responsive → mods → product → utils
 ```
 
-Lucca Front utilise toutes les couches sauf `product`, réservée au CSS des applications consommatrices.
+Lucca Front utilise toutes les couches sauf `product`, réservée au CSS des applications consommatrices. `responsive` ne reçoit que les appels de la mixin `responsive` des composants (voir « Composant qui suit la largeur d’une zone ») ; une application qui déclare elle-même l’ordre des couches doit l’y inclure.
 
 ## Structure de fichiers d'un composant SCSS
 
@@ -73,6 +73,7 @@ Chaque composant de `packages/scss/src/components/<name>/` suit le modèle canon
 ├── vars.scss        ← custom properties (mixin `vars`)
 ├── mods.scss        ← variantes .mod-*
 ├── states.scss      ← états .is-*
+├── responsive.scss  ← mixin `responsive` (facultatif)
 └── exports.scss     ← ré-export des mixins
 ```
 
@@ -133,6 +134,34 @@ Utiliser **exclusivement** les propriétés logiques (le codebase est ~100 % log
 - **Media queries** : directement dans la déclaration concernée, jamais dans un fichier ou une section à part (évite le code mort). Des mixins usuelles existent dans Lucca Front.
 - **Mixins** : avec parcimonie (risque « pelote de laine ») — réservées au code partagé à de nombreux endroits (dégradé de fond, style erreur…).
 - **Utilities** `u-*` : déclarations universelles (marges, alignement, couleurs…), **seul endroit autorisé pour `!important`**, à utiliser en bout de chaîne uniquement.
+- **Noms Sass privés** : une variable, un mixin ou une fonction interne à son module prend le préfixe `_` (`$_x`) ; Sass ne l’expose pas aux autres fichiers.
+
+## Composant qui suit la largeur d’une zone
+
+Facultatif : un composant dont le rendu change avec la largeur peut permettre aux applications de suivre la largeur d’une zone (container query) plutôt que celle de l’écran. Le comportement par défaut ne change pas. Le modèle est dans `_sample/`, l’implémentation de référence dans `footer/`, le pourquoi dans `docs/decisions/responsive.md`.
+
+- **États** : chaque état de largeur (`narrow`, `wide`, `vertical`…) est un mixin de `mods.scss` qui ne pose que des variables CSS, suivi immédiatement de son complément `notX`, qui pose les mêmes variables avec leurs valeurs de base. Le nom d’un état décrit ce que fait le composant, jamais une largeur.
+- **`vars.scss`** : `@use 'mods' as defaults;`, puis `@include defaults.notX;` en tête du mixin `vars`. Les valeurs de base ne sont écrites qu’une fois.
+- **`index.scss`** : la règle `@media` par défaut se place dans `@layer components`, après `@include component;`, et lit son palier dans `responsive.scss` (`media.max(responsive.$narrowMaxDefault)`).
+- **`responsive.scss`** : les paliers par défaut (`$narrowMaxDefault`…) et la mixin `responsive`. Ses paramètres sont `$at`, `$containerName`, `$scope`, et pour chaque état `$xMin`, `$xMax`, `$xInverted`. Elle écrit chaque état et son complément avec `media.query`, dans `@layer responsive`, enveloppé dans `@at-root (without: layer)` : un appel écrit dans `@layer product` ne place pas ses règles au-dessus des mods.
+- **`exports.scss`** : `@forward 'responsive' hide $narrowMaxDefault;`. Les paliers par défaut ne sont pas exposés aux applications.
+- Les mods (`.mod-narrow`…) et les contextes (`.dialog .footer`) qui touchent les mêmes variables restent dans `@layer mods`, au-dessus de la mixin.
+- Un mod qui fixe une valeur que l’état fait aussi varier (un titre plus petit, des boutons sur toute la largeur…) ne la pose pas directement : il lit une variable que l’état et son complément posent. Le mod étant dans `@layer mods`, au-dessus de la mixin, il l’emporterait sinon sur l’appel de l’application.
+
+```scss
+// mods.scss
+@mixin page {
+	--components-emptyState-content-heading-font: var(--components-emptyState-page-heading-font);
+}
+
+@mixin compact {
+	--components-emptyState-page-heading-font: var(--pr-t-font-heading-2);
+}
+
+@mixin notCompact {
+	--components-emptyState-page-heading-font: var(--pr-t-font-heading-1);
+}
+```
 
 ## Support navigateur
 
@@ -212,6 +241,7 @@ lu-progress-stepper,
 - [ ] Media queries dans leur contexte
 - [ ] Aucune fonctionnalité CSS hors *Baseline widely available*, sauf en amélioration progressive
 - [ ] Style réparti dans les bons fichiers (`vars` / `component` / `mods` / `states`)
+- [ ] Composant qui suit la largeur d’une zone : `X` et `notX` côte à côte dans `mods.scss`, paliers par défaut lus depuis `responsive.scss` et masqués dans `exports.scss`
 - [ ] Nouveau composant enregistré dans `highlight-prisme.scss`
 - [ ] Composant Angular associé : `styleUrl` renseigné et `@use '@lucca-front/scss/src/components/<name>'` présent dans le `.component.scss`
 - [ ] Styles des classes Prisme écrites en HTML dans le template importés, sauf si un composant Angular du même template les apporte déjà ; aucun `@use` pour un composant Angular embarqué (`<lu-*>`, `luButton`…)

@@ -2,7 +2,11 @@
 // The mixin can be empty, but not the file.
 // CSS variables begin with `--components-componentName-`.
 
+@use 'mods' as defaults;
+
 @mixin vars {
+	@include defaults.notNarrow;
+
 	--components-sample-property1: value;
 	--components-sample-property2: value;
 }

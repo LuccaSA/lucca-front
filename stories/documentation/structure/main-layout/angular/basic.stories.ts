@@ -22,6 +22,8 @@ interface MainLayoutAngularBasicStory {
 	illustrationEndStart: string;
 	palette: string;
 	responsive: 'wideM' | '';
+	contentZone: boolean;
+	sidebarZone: boolean;
 }
 
 export default {
@@ -116,6 +118,18 @@ export default {
 			description: 'Modifie le comportement responsive du layout.',
 			table: { category: 'inputs', defaultValue: { summary: 'null' } },
 		},
+		sidebarZone: {
+			name: '↳ sidebarZone',
+			if: { arg: 'sidebar', truthy: true },
+			description:
+				'Déclare le panneau latéral comme zone (`container-name: zone`, `container-type: inline-size`) et lui donne une largeur de 20rem quand le layout est en ligne (`--components-mainLayout-sidebar-inlineSizeWide`).',
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
+		},
+		contentZone: {
+			description:
+				'Déclare le contenu comme zone (`container-name: zone`, `container-type: inline-size`) : les composants dont l’application appelle la mixin `responsive` suivent sa largeur plutôt que celle de l’écran.',
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
+		},
 	},
 	decorators: [
 		moduleMetadata({
@@ -149,6 +163,8 @@ export default {
 		const illustrationEndStartParam = args.illustrationEndStart ? ` illustrationEndStart="${args.illustrationEndStart}"` : ``;
 		const paletteParam = args.palette ? ` palette="${args.palette}"` : ``;
 		const responsiveParam = args.responsive ? ` responsive="${args.responsive}"` : ``;
+		const contentZoneParam = args.contentZone ? ` contentZone` : ``;
+		const sidebarZoneParam = args.sidebar && args.sidebarZone ? ` sidebarZone` : ``;
 		const sidebarContainer = args.sidebar
 			? `
 		<ng-container mainLayoutSidebar>sidebar</ng-container>`
@@ -231,7 +247,7 @@ export default {
 				`,
 			],
 			template: `
-	<lu-main-layout${headerStickyParam}${footerStickyParam}${bubblesStartEndParam}${bubblesEndStartParam}${illustrationStartEndParam}${illustrationEndStartParam}${paletteParam}${responsiveParam}>${sidebarContainer}${headerContainer}
+	<lu-main-layout${headerStickyParam}${footerStickyParam}${bubblesStartEndParam}${bubblesEndStartParam}${illustrationStartEndParam}${illustrationEndStartParam}${paletteParam}${responsiveParam}${contentZoneParam}${sidebarZoneParam}>${sidebarContainer}${headerContainer}
 		${content}
 		${footerContainer}
 	</lu-main-layout>`,
@@ -255,5 +271,7 @@ export const Basic = {
 		illustrationEndStart: '',
 		palette: '',
 		responsive: '',
+		contentZone: false,
+		sidebarZone: false,
 	},
 };

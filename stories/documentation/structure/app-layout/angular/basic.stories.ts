@@ -4,6 +4,7 @@ import { cleanupTemplate } from '@/helpers/stories';
 
 interface AppLayoutAngularBasicStory {
 	mobileNavSideBottom: boolean;
+	mainZone: boolean;
 }
 
 export default {
@@ -14,6 +15,12 @@ export default {
 			description: 'Déplace la navigation latérale en bas de l’écran sur mobile.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
+		mainZone: {
+			control: 'boolean',
+			description:
+				'Déclare la zone principale comme zone nommée `main` (`container-name: main`, `container-type: inline-size`) : les layouts dont l’application appelle la mixin `responsive` (lu-main-layout) suivent sa largeur plutôt que celle de l’écran.',
+			table: { category: 'inputs', defaultValue: { summary: 'false' } },
+		},
 	},
 	decorators: [
 		moduleMetadata({
@@ -22,6 +29,7 @@ export default {
 	],
 	render: (args: AppLayoutAngularBasicStory) => {
 		const mobileNavSideBottomAttribute = args.mobileNavSideBottom ? ` mobileNavSideBottom` : ``;
+		const mainZoneAttribute = args.mainZone ? ` mainZone` : ``;
 
 		return {
 			styles: [
@@ -86,7 +94,7 @@ export default {
 			],
 			template: cleanupTemplate(
 				`
-<lu-app-layout${mobileNavSideBottomAttribute}>
+<lu-app-layout${mobileNavSideBottomAttribute}${mainZoneAttribute}>
 	<ng-container appLayoutBanner>banner</ng-container>
 	<ng-container appLayoutNavSide>navSide</ng-container>
 	main
@@ -100,5 +108,6 @@ export default {
 export const Basic = {
 	args: {
 		mobileNavSideBottom: false,
+		mainZone: false,
 	},
 };

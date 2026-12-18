@@ -1,5 +1,11 @@
 @mixin wide {
 	--components-mainLayout-flexDirection: row;
+	--components-mainLayout-sidebar-inlineSize: var(--components-mainLayout-sidebar-inlineSizeWide);
+}
+
+@mixin notWide {
+	--components-mainLayout-flexDirection: column;
+	--components-mainLayout-sidebar-inlineSize: auto;
 }
 
 @mixin stickyHeaderHorizontal {
@@ -35,4 +41,32 @@
 	--components-mainLayout-bubblesStartEndBlockSize: 174px;
 	--components-mainLayout-bubblesEndStartBlockSize: 174px;
 	--components-mainLayout-bubblesStartEndSvgInsetInlineEnd: -1.5rem;
+}
+
+@mixin notNarrow {
+	--components-mainLayout-bubblesStartEndSvgInlineSize: 216px;
+	--components-mainLayout-bubblesEndStartSvgInlineSize: 248px;
+	--components-mainLayout-bubblesStartEndBlockSize: 232px;
+	--components-mainLayout-bubblesEndStartBlockSize: 232px;
+	--components-mainLayout-bubblesStartEndSvgInsetInlineEnd: -1rem;
+}
+
+@mixin contentZone {
+	--components-mainLayout-content-containerName: zone;
+	--components-mainLayout-content-containerType: inline-size;
+}
+
+@mixin sidebarZone {
+	--components-mainLayout-sidebar-containerName: zone;
+	--components-mainLayout-sidebar-containerType: inline-size;
+	--components-mainLayout-sidebar-inlineSizeWide: 20rem;
+}
+
+// Vertical margins of the blocks, from XS: a page spacing, set by the responsive mixin of the container when the application calls it
+@mixin spacedBlocks {
+	--components-mainLayout-content-inside-block-firstLastOfType-marginBlock: var(--pr-t-spacings-300);
+}
+
+@mixin notSpacedBlocks {
+	--components-mainLayout-content-inside-block-firstLastOfType-marginBlock: var(--pr-t-spacings-200);
 }

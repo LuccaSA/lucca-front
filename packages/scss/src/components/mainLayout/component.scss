@@ -27,6 +27,8 @@
 			overflow-y: auto;
 			flex-shrink: 0;
 			inline-size: var(--components-mainLayout-sidebar-inlineSize);
+			container-name: var(--components-mainLayout-sidebar-containerName);
+			container-type: var(--components-mainLayout-sidebar-containerType);
 			position: relative;
 
 			&:focus-visible {
@@ -45,6 +47,8 @@
 			position: relative;
 			min-inline-size: 0;
 			min-block-size: 0;
+			container-name: var(--components-mainLayout-content-containerName);
+			container-type: var(--components-mainLayout-content-containerType);
 
 			&:has(> .mainLayout-content-inside:focus-visible) {
 				&::after {

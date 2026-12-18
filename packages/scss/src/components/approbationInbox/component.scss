@@ -11,8 +11,8 @@
 	@at-root ($atRoot) {
 		.approbationInbox-list {
 			inline-size: var(--components-approbationInbox-list-inlineSize);
-			block-size: calc(100% - var(--pr-t-spacings-300) * 2);
-			margin-block: var(--pr-t-spacings-300);
+			block-size: calc(100% - var(--pr-t-spacings-300) - var(--components-approbationInbox-list-marginBlockEnd));
+			margin-block: var(--pr-t-spacings-300) var(--components-approbationInbox-list-marginBlockEnd);
 			margin-inline: var(--components-approbationInbox-list-marginInlineStart) var(--components-approbationInbox-list-marginInlineEnd);
 			display: flex;
 			flex-direction: column;
@@ -101,7 +101,7 @@
 		}
 
 		.approbationInbox-detail {
-			display: flex;
+			display: var(--components-approbationInbox-detail-display);
 			flex-direction: column;
 			gap: var(--components-approbationInbox-detail-gap);
 			flex-grow: 1;

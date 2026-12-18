@@ -1,10 +1,14 @@
 <lu-container class="approbationInbox-detail-container">
-	<ng-container *ngTemplateOutlet="headerTpl" />
+	@if (!openedInDialog()) {
+		<ng-container *ngTemplateOutlet="headerTpl" />
+	}
 	<ng-template #headerTpl>
 		<ng-content select="[approbationInboxDetailHeader]" />
 	</ng-template>
 	<div class="approbationInbox-detail-main">
-		<ng-container *ngTemplateOutlet="contentTpl" />
+		@if (!openedInDialog()) {
+			<ng-container *ngTemplateOutlet="contentTpl" />
+		}
 		<ng-template #contentTpl>
 			<ng-content />
 		</ng-template>

@@ -5,3 +5,13 @@
 @mixin sampleModifierA {
 	--components-sample-property1: otherValue;
 }
+
+// Width states (optional): only for a component that can follow the width of a zone, see `responsive.scss`.
+// Each state is directly followed by its complement, which sets the same variables to their base values.
+@mixin narrow {
+	--components-sample-direction: column;
+}
+
+@mixin notNarrow {
+	--components-sample-direction: row;
+}

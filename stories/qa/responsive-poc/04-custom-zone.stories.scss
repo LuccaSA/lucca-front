@@ -1,0 +1,25 @@
+@use './poc-shell.component';
+@use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
+
+// What an application writes, scoped to this story
+@include segmentedControl.responsive('container', $scope: '.pocCustomZoneStory');
+
+// Custom application layout, same as step 3, with a zone this time
+.pocCustomZoneStory-layout {
+	display: flex;
+
+	// Sticks to the edges of the Storybook canvas, whose padding is 1rem
+	margin-block-start: -1rem;
+	margin-inline: -1rem;
+}
+
+.pocCustomZoneStory-main {
+	flex-grow: 1;
+	padding: var(--pr-t-spacings-100);
+}
+
+.pocCustomZoneStory-aside {
+	border-inline-start: 1px solid var(--palettes-neutral-300);
+	flex-shrink: 0;
+	inline-size: 20rem;
+}

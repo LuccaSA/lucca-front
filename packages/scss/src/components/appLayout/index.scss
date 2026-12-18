@@ -12,6 +12,10 @@
 	}
 
 	@layer mods {
+		&.mod-mainZone {
+			@include mainZone;
+		}
+
 		@include media.max('S') {
 			&.mod-mobileNavSideBottom {
 				@include mobileNavSideBottom;

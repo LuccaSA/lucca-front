@@ -1,4 +1,9 @@
+@use 'mods' as defaults;
+
 @mixin vars {
+	@include defaults.notNarrow;
+	@include defaults.notCompact;
+
 	--components-emptyState-container-maxWidth: calc(100vi - var(--commons-navSide-width) - 7rem);
 	--components-emptyState-container-left: calc(var(--commons-navSide-width) + var(--pr-t-spacings-400));
 	--components-emptyState-container-position: static;

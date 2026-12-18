@@ -1,0 +1,47 @@
+@use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods';
+
+$narrowMaxDefault: 'XS';
+
+@mixin responsive($at: 'container', $containerName: 'zone', $narrowMin: null, $narrowMax: null, $narrowInverted: false, $scope: null) {
+	@if not $narrowMin and not $narrowMax {
+		$narrowMax: $narrowMaxDefault;
+	}
+
+	$selector: '.fancyBox';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .fancyBox';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .fancyBox';
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	// Out of any layer the call is written in: the output belongs to the layers of Lucca Front
+	@at-root (without: layer) {
+		// stylelint-disable-next-line layer-name-pattern
+		@layer #{config.$layers};
+
+		@layer responsive {
+			#{$selector} {
+				@if $at == none {
+					@include mods.notNarrow;
+				} @else {
+					@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
+						@include mods.narrow;
+					}
+
+					@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
+						@include mods.notNarrow;
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,15 +1,30 @@
-@use 'exports' as *;
 @use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
+
+@use 'exports' as *;
 
 .filterBar {
 	@layer components {
 		@include vars;
 		@include component;
+
+		@include media.max(responsive.$narrowMaxDefault) {
+			@include narrow;
+		}
 	}
 
 	@layer mods {
-		@include media.max(XS) {
-			@include narrow;
+		// Vertical only when forced: not with the width of the screen or of a zone
+		.filterBar-segmentedControl.segmentedControl,
+		.filterBar-scrollBox-tabs .segmentedControl {
+			&:not(.mod-vertical) {
+				--components-segmentedControl-direction: row;
+			}
+		}
+
+		// Here in mods: wins over the calls of the segmented control mixin, in the responsive layer
+		.filterBar-segmentedControl.segmentedControl:not(.mod-vertical) {
+			--components-segmentedControl-width: var(--components-filterBar-segmentedControl-width);
 		}
 
 		@include media.pointer(coarse) {

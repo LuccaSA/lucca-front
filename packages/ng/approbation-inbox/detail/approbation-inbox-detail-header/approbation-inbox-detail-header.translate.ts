@@ -8,6 +8,7 @@ export const LU_APPROBATION_INBOX_DETAIL_HEADER_TRANSLATIONS = new InjectionToke
 
 export interface LuApprobationInboxDetailHeaderTranslations {
 	delegation: string;
+	dialogTitle: string;
 	overdue: string;
 }
 

@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { generateId, intlInputOptions, IntlParamsPipe } from '@lucca-front/ng/core';
 import { LuDialogRef } from '@lucca-front/ng/dialog';
 import { StatusBadgeComponent } from '@lucca-front/ng/status-badge';
@@ -35,6 +35,12 @@ export class ApprobationInboxHeaderComponent {
 	readonly intl = input(...intlInputOptions(LU_APPROBATION_INBOX_DETAIL_HEADER_TRANSLATIONS));
 
 	readonly actions = viewChild<TemplateRef<unknown>>('actionsTpl');
+
+	/**
+	 * POC — not meant to be merged as is (fix to bring from master).
+	 * The projected actions can only be rendered in one place: while the footer of the dialog shows them, the header does not.
+	 */
+	readonly openedInDialog = signal(false);
 
 	readonly titleId = `approbationInboxListTitle-${generateId()}`;
 }

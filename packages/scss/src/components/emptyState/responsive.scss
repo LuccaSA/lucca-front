@@ -1,0 +1,72 @@
+@use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods';
+
+$narrowMaxDefault: 'S';
+$compactMaxDefault: 'XXS';
+
+// The states only change the empty state page and its illustration
+@mixin responsive(
+	$at: 'container',
+	$containerName: 'zone',
+	$narrowMin: null,
+	$narrowMax: null,
+	$narrowInverted: false,
+	$compactMin: null,
+	$compactMax: null,
+	$compactInverted: false,
+	$scope: null
+) {
+	@if not $narrowMin and not $narrowMax {
+		$narrowMax: $narrowMaxDefault;
+	}
+
+	@if not $compactMin and not $compactMax {
+		$compactMax: $compactMaxDefault;
+	}
+
+	$selector: '.emptyState';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .emptyState';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .emptyState';
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	// Out of any layer the call is written in: the output belongs to the layers of Lucca Front
+	@at-root (without: layer) {
+		// stylelint-disable-next-line layer-name-pattern
+		@layer #{config.$layers};
+
+		@layer responsive {
+			#{$selector} {
+				@if $at == none {
+					@include mods.notNarrow;
+					@include mods.notCompact;
+				} @else {
+					@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
+						@include mods.narrow;
+					}
+
+					@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
+						@include mods.notNarrow;
+					}
+
+					@include media.query(($compactMin, $compactMax), $inverted: $compactInverted, $at: $at, $name: $name) {
+						@include mods.compact;
+					}
+
+					@include media.query(($compactMin, $compactMax), $inverted: not $compactInverted, $at: $at, $name: $name) {
+						@include mods.notCompact;
+					}
+				}
+			}
+		}
+	}
+}

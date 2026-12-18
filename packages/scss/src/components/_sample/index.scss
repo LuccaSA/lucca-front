@@ -4,11 +4,18 @@
 // Modifiers and states are optional and must be prefixed by `.mod-` and `.is-`.
 
 @use 'exports' as *;
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
 
 .sample {
 	@layer components {
 		@include vars;
 		@include component;
+
+		// Default width behaviour (optional), based on the screen
+		@include media.max(responsive.$narrowMaxDefault) {
+			@include narrow;
+		}
 	}
 
 	@layer mods {
