@@ -47,6 +47,8 @@ export interface ComponentEntry {
 	/** Declared story family — set only to break a grouping collision between two different components.
 	 * See `restrictToStoryFamily`. */
 	storybookFamily?: string;
+	/** Story families gathered on the page, from any Storybook group. See `collectStoryFamilies`. */
+	storybookFamilies?: string[];
 	/** ZeroHeight page path segment, e.g. "098404-button". Stable across releases. */
 	zeroheightPagePath?: string;
 	/** Angular package name (from @lucca-front/ng/<package>), e.g. "button". Omit for CSS-only components.
@@ -284,7 +286,11 @@ export interface StorybookGroup {
 	slug: string;
 	category: string;
 	stories: StorybookStory[];
+	/** Docs entry linked from the component page: the group's first, or the one of its story family. */
 	docsEntry: StorybookDocsEntry | null;
+	/** Every docs entry of the group, in index order: two families sharing a group each have theirs
+	 * (`Documentation/Forms/Date/Calendar` and `Documentation/Forms/Date2/Calendar`). */
+	docsEntries: StorybookDocsEntry[];
 }
 
 // ─── Story source code ───────────────────────────────────────────────────────

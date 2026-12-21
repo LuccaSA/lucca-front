@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DecorativePalette, luBooleanAttribute, Palette, PortalContent, PortalDirective } from '@lucca/prisme/core';
 import { IconComponent, LuccaIcon } from '@lucca/prisme/icon';
@@ -19,7 +19,11 @@ export class TagComponent {
 	 */
 	readonly label = input<PortalContent | null>(null);
 
-	readonly labelIsString = computed(() => typeof this.label() === 'string');
+	// Anything that is neither a template nor a component is rendered as text, so a number still displays
+	readonly labelIsText = computed(() => {
+		const label = this.label();
+		return !(label instanceof TemplateRef) && typeof label !== 'function';
+	});
 
 	/**
 	 * Which size should the tag be? Defaults to medium

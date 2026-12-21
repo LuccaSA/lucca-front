@@ -77,8 +77,8 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 		const pill = canvas.getByRole('button', { name: /Période/ });
 		await userEvent.click(pill);
 		await waitForAngular();
-		await pickDay(screen.getByLabelText('Start'), 10, true);
-		await pickDay(screen.getByLabelText('End'), 20, true);
+		await pickDay(screen.getByLabelText('Date de début', { selector: 'input' }), 10, true);
+		await pickDay(screen.getByLabelText('Date de fin', { selector: 'input' }), 20, true);
 		await userEvent.keyboard('{Escape}');
 		await waitForAngular();
 		await waitFor(() => expect(pill).toHaveAttribute('aria-expanded', 'false'));
@@ -126,7 +126,7 @@ export const PeriodStartDateOnlyTEST = createTestStory(periodWithSelection({ sta
 	await step('Opening the pill focuses the empty end field', async () => {
 		await userEvent.click(pill);
 		await waitForAngular();
-		await expect(screen.getByLabelText('End')).toHaveFocus();
+		await expect(screen.getByLabelText('Date de fin', { selector: 'input' })).toHaveFocus();
 	});
 
 	await step('The start date and every following date are highlighted', async () => {
@@ -154,7 +154,7 @@ export const PeriodEndDateOnlyTEST = createTestStory(periodWithSelection({ start
 		await userEvent.keyboard('{ArrowDown}');
 		await waitForAngular();
 		await expect(screen.getAllByRole('grid')[0]).toBeVisible();
-		await expect(screen.getByLabelText('Start')).toHaveFocus();
+		await expect(screen.getByLabelText('Date de début', { selector: 'input' })).toHaveFocus();
 		await expect(getDayButton(20).closest('td')).toHaveAttribute('aria-selected', 'true');
 	});
 
@@ -216,8 +216,8 @@ export const DefaultValueTEST = createTestStory(DefaultValue, async ({ canvasEle
 	await step('Picking another period makes the pill active', async () => {
 		await userEvent.click(periodPill);
 		await waitForAngular();
-		await pickDay(screen.getByLabelText('Start'), 10, true);
-		await pickDay(screen.getByLabelText('End'), 20, true);
+		await pickDay(screen.getByLabelText('Date de début', { selector: 'input' }), 10, true);
+		await pickDay(screen.getByLabelText('Date de fin', { selector: 'input' }), 20, true);
 		await userEvent.keyboard('{Escape}');
 		await waitForAngular();
 		await waitFor(() => expect(periodPill).toHaveAttribute('aria-expanded', 'false'));

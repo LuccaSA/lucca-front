@@ -4,7 +4,7 @@
 			<lu-icon [icon]="icon" />
 		}
 		<span class="tag-content" [class.pr-u-mask]="hiddenLabel()">
-			@if (labelIsString()) {
+			@if (labelIsText()) {
 				<ng-container>{{ label() }}</ng-container>
 			} @else if (label(); as label) {
 				<ng-container *luPortal="label" />
@@ -18,7 +18,7 @@
 		}
 		@if (withEllipsis()) {
 			<span class="tag-content pr-u-ellipsis" [class.pr-u-mask]="hiddenLabel()" prTooltip prTooltipWhenEllipsis>
-				@if (labelIsString()) {
+				@if (labelIsText()) {
 					<ng-container>{{ label() }}</ng-container>
 				} @else if (label(); as label) {
 					<ng-container *luPortal="label" />
@@ -26,7 +26,7 @@
 			</span>
 		} @else {
 			<span class="tag-content" [class.pr-u-mask]="hiddenLabel()">
-				@if (labelIsString()) {
+				@if (labelIsText()) {
 					<ng-container>{{ label() }}</ng-container>
 				} @else if (label(); as label) {
 					<ng-container *luPortal="label" />

@@ -1,4 +1,4 @@
 name: checkbox-switch
-version: 1.0.0
-description: Replaces the deprecated Lucca Front checkbox and switch with lu-checkbox-input and lu-switch-input
+version: 1.1.0
+description: Replaces the deprecated Lucca Front checkbox, switch and radio with lu-checkbox-input, lu-switch-input and lu-radio-group-input
 author: Prisme

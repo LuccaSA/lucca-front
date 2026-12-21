@@ -85,7 +85,8 @@ const meta = {
 		applicationConfig({ providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }] }),
 	],
 	render: ({ headingLevel, size, bubbleIcon, richContent, ...cardArgs }: CardBasicStory) => {
-		const cardInputs = generateInputs({ headingLevel: `${headingLevel}`, size }, meta.argTypes);
+		// `M` is the rendering without a size: the input only takes `S`
+		const cardInputs = generateInputs({ headingLevel: `${headingLevel}`, size: size === 'M' ? null : size }, meta.argTypes);
 		const bubbleIconAttr = !richContent && bubbleIcon ? ` bubbleIcon="${bubbleIcon}"` : '';
 		const headerStart = richContent ? '<lu-bubble-icon cardHeaderStartSlot icon="app" bubbleDirection="left" />' : '';
 		return {

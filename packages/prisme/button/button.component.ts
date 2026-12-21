@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, contentChild, ElementRef, inject, input, signal, ViewEncapsulation } from '@angular/core';
-import { luBooleanAttribute, Palette, PrClass, ɵeffectWithDeps } from '@lucca/prisme/core';
+import { ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, ElementRef, inject, input, Renderer2, signal, ViewEncapsulation } from '@angular/core';
+import { luBooleanAttribute, Palette, PrClass, ɵeffectWithDeps, ɵHOST_DESCRIPTION } from '@lucca/prisme/core';
 import { IconComponent } from '@lucca/prisme/icon';
 import { ButtonSize, ButtonState, ButtonType } from './button.type';
 
@@ -14,7 +14,7 @@ import { ButtonSize, ButtonState, ButtonType } from './button.type';
 	host: {
 		class: 'button',
 		'[class.is-error]': 'notifyError()',
-		'[attr.disabled]': "isDisabled() ? '' : null",
+		'[attr.disabled]': "isDisabled() && !isFocusableWhenDisabled() ? '' : null",
 		'(click)': 'triggerErrorIfNeeded()',
 		'(animationend)': 'notifyError.set(false)',
 	},
@@ -22,6 +22,9 @@ import { ButtonSize, ButtonState, ButtonType } from './button.type';
 export class ButtonComponent {
 	#prClass = inject(PrClass);
 	#elementRef = inject<ElementRef<HTMLButtonElement>>(ElementRef);
+	#hostDescription = inject(ɵHOST_DESCRIPTION, { self: true, optional: true });
+	#isLink = this.#elementRef.nativeElement.tagName === 'A';
+	#renderer = inject(Renderer2);
 
 	readonly notifyError = signal(false);
 
@@ -36,7 +39,8 @@ export class ButtonComponent {
 	readonly block = input(false, { transform: luBooleanAttribute });
 
 	/**
-	 * Disables the Button. Also applied automatically when `state` is `loading`
+	 * Disables the Button. Also applied automatically when `state` is `loading`.
+	 * When the Button has a tooltip, is loading or is a link, it stays focusable and is disabled with `aria-disabled`: its clicks are ignored
 	 */
 	readonly disabled = input(false, { transform: luBooleanAttribute });
 
@@ -76,6 +80,15 @@ export class ButtonComponent {
 	readonly buttonType = computed(() => this.luButton() || this.prButton());
 
 	readonly isDisabled = computed(() => this.disabled() || this.state() === 'loading');
+
+	/**
+	 * A disabled button with a tooltip stays focusable so that the tooltip can explain why it is disabled,
+	 * and a loading button stays focusable so that the focus is not lost while it loads.
+	 * A link has no native disabled state: the `disabled` attribute has no effect on it.
+	 */
+	protected readonly isFocusableWhenDisabled = computed(() => this.#isLink || this.state() === 'loading' || !!this.#hostDescription?.describesHost());
+
+	readonly #setsAriaDisabled = computed(() => this.isDisabled() && this.isFocusableWhenDisabled());
 
 	readonly iconComponentRef = contentChild<IconComponent, ElementRef<HTMLElement>>(IconComponent, { read: ElementRef });
 
@@ -127,6 +140,38 @@ export class ButtonComponent {
 	}
 
 	constructor() {
+		// Capture phase: runs before the click listeners of the consumer on this element (`(click)`, `routerLink`…),
+		// and stops the event before it bubbles to its ancestors. preventDefault() cancels the browser default action: form submission,
+		// including implicit submission with Enter in a field, and link navigation. A middle click on a link fires auxclick instead of click.
+		const blockDisabledClick = (event: Event) => {
+			if (this.isDisabled()) {
+				event.preventDefault();
+				event.stopImmediatePropagation();
+			}
+		};
+		const host = this.#elementRef.nativeElement;
+		const events = ['click', 'auxclick'];
+		events.forEach((type) => host.addEventListener(type, blockDisabledClick, { capture: true }));
+		inject(DestroyRef).onDestroy(() => events.forEach((type) => host.removeEventListener(type, blockDisabledClick, { capture: true })));
+
+		// Set imperatively rather than through a host binding, which would remove an aria-disabled set by the consumer,
+		// statically or through a binding that Angular does not rewrite as long as its value does not change.
+		// The consumer value is restored once the button no longer sets the attribute itself.
+		ɵeffectWithDeps([this.#setsAriaDisabled], (setsAriaDisabled, onCleanup) => {
+			if (!setsAriaDisabled) {
+				return;
+			}
+			const consumerAriaDisabled = host.getAttribute('aria-disabled');
+			this.#renderer.setAttribute(host, 'aria-disabled', 'true');
+			onCleanup(() => {
+				if (consumerAriaDisabled === null) {
+					this.#renderer.removeAttribute(host, 'aria-disabled');
+				} else {
+					this.#renderer.setAttribute(host, 'aria-disabled', consumerAriaDisabled);
+				}
+			});
+		});
+
 		ɵeffectWithDeps([this.state], (state) => {
 			if (state) {
 				this.triggerErrorIfNeeded();

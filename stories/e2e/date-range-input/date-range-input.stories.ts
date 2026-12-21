@@ -14,8 +14,8 @@ export default {
 export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) => {
 	const canvas = within(canvasElement);
 	await waitForAngular();
-	const startInput = canvas.getByLabelText('Start');
-	const endInput = canvas.getByLabelText('End');
+	const startInput = canvas.getByLabelText('Date de début', { selector: 'input' });
+	const endInput = canvas.getByLabelText('Date de fin', { selector: 'input' });
 	const today = new Date();
 
 	await step('Select start and end date', async () => {
@@ -75,8 +75,8 @@ async function pickDayInOpenCalendar(day: number): Promise<void> {
 export const StartDateOnlyTEST = createTestStory(withSelection('Start date only', { start: new Date(2025, 5, 10), end: null }), async ({ canvasElement, step }) => {
 	await waitForAngular();
 	const canvas = within(canvasElement);
-	const startInput = canvas.getByLabelText('Start');
-	const endInput = canvas.getByLabelText('End');
+	const startInput = canvas.getByLabelText('Date de début', { selector: 'input' });
+	const endInput = canvas.getByLabelText('Date de fin', { selector: 'input' });
 
 	await step('Keyboard: ArrowDown opens the calendar and Escape closes it', async () => {
 		endInput.focus();
@@ -115,8 +115,8 @@ export const StartDateOnlyTEST = createTestStory(withSelection('Start date only'
 export const StartDateOnlyEditStartTEST = createTestStory(withSelection('Start date only edit start', { start: new Date(2025, 5, 10), end: null }), async ({ canvasElement, step }) => {
 	await waitForAngular();
 	const canvas = within(canvasElement);
-	const startInput = canvas.getByLabelText('Start');
-	const endInput = canvas.getByLabelText('End');
+	const startInput = canvas.getByLabelText('Date de début', { selector: 'input' });
+	const endInput = canvas.getByLabelText('Date de fin', { selector: 'input' });
 
 	await step('Picking a date from the filled start field replaces the start date', async () => {
 		await userEvent.click(startInput);
@@ -132,8 +132,8 @@ export const StartDateOnlyEditStartTEST = createTestStory(withSelection('Start d
 export const StartDateOnlyKeyboardTEST = createTestStory(withSelection('Start date only keyboard', { start: new Date(2025, 5, 10), end: null }), async ({ canvasElement, step }) => {
 	await waitForAngular();
 	const canvas = within(canvasElement);
-	const startInput = canvas.getByLabelText('Start');
-	const endInput = canvas.getByLabelText('End');
+	const startInput = canvas.getByLabelText('Date de début', { selector: 'input' });
+	const endInput = canvas.getByLabelText('Date de fin', { selector: 'input' });
 
 	await step('Keyboard: picking a date from the end field completes the range', async () => {
 		endInput.focus();
@@ -153,8 +153,8 @@ export const StartDateOnlyKeyboardTEST = createTestStory(withSelection('Start da
 export const EndDateOnlyTEST = createTestStory(withSelection('End date only', { start: null, end: new Date(2025, 5, 20) }), async ({ canvasElement, step }) => {
 	await waitForAngular();
 	const canvas = within(canvasElement);
-	const startInput = canvas.getByLabelText('Start');
-	const endInput = canvas.getByLabelText('End');
+	const startInput = canvas.getByLabelText('Date de début', { selector: 'input' });
+	const endInput = canvas.getByLabelText('Date de fin', { selector: 'input' });
 
 	await step('Clicking the empty start field opens the calendar', async () => {
 		await userEvent.click(startInput);
@@ -181,8 +181,8 @@ export const EndDateOnlyTEST = createTestStory(withSelection('End date only', { 
 export const EndDateOnlyInvertedTEST = createTestStory(withSelection('End date only inverted', { start: null, end: new Date(2025, 5, 20) }), async ({ canvasElement, step }) => {
 	await waitForAngular();
 	const canvas = within(canvasElement);
-	const startInput = canvas.getByLabelText('Start');
-	const endInput = canvas.getByLabelText('End');
+	const startInput = canvas.getByLabelText('Date de début', { selector: 'input' });
+	const endInput = canvas.getByLabelText('Date de fin', { selector: 'input' });
 
 	await step('Picking a start date after the end date inverts the bounds', async () => {
 		await userEvent.click(startInput);
@@ -197,8 +197,8 @@ export const EndDateOnlyInvertedTEST = createTestStory(withSelection('End date o
 export const EmptyRangeFromEndTEST = createTestStory(withSelection('Empty range from end', undefined), async ({ canvasElement, step }) => {
 	await waitForAngular();
 	const canvas = within(canvasElement);
-	const startInput = canvas.getByLabelText('Start');
-	const endInput = canvas.getByLabelText('End');
+	const startInput = canvas.getByLabelText('Date de début', { selector: 'input' });
+	const endInput = canvas.getByLabelText('Date de fin', { selector: 'input' });
 
 	await step('Picking a date from the end field fills the end date', async () => {
 		await userEvent.click(endInput);

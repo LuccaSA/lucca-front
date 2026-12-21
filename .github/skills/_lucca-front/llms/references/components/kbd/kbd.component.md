@@ -6,6 +6,18 @@
 
 Component selector : `lu-kbd`
 
+### Combination
+
+```html
+<lu-kbd [keys]="['Control', 'S']" />
+```
+
+### Key
+
+```html
+<lu-kbd keys="Escape" />
+```
+
 ## HTML/CSS
 
 ### Combination

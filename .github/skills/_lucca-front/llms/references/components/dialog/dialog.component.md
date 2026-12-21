@@ -305,6 +305,9 @@ import { HorizontalNavigationComponent, HorizontalNavigationTabComponent } from 
 import { FormComponent } from '@lucca-front/ng/form';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { CheckboxInputComponent, TextInputComponent } from '@lucca-front/ng/forms';
+import { ButtonComponent } from '@lucca-front/ng/button';
+import { DialogCloseDirective, DialogComponent, DialogContentComponent, DialogDismissDirective, DialogFooterComponent, DialogHeaderComponent, DialogOpenDirective } from '@lucca-front/ng/dialog';
+import { IconComponent } from '@lucca-front/ng/icon';
 ```
 
 ```ts

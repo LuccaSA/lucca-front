@@ -1,0 +1,29 @@
+<span class="link mod-icon">Not a link</span>
+
+<a class="link" (click)="select()">Select all</a>
+
+<a class="link" href="/report" target="_blank">Report</a>
+
+<a class="link mod-S" href="#">Small</a>
+
+<a class="link" href="#" [translate]="'APP.LINK'"></a>
+
+<a class="link" [routerLink]="'/users'" routerLinkActive="is-active">Users</a>
+
+<button class="link" [disabled]="busy" (click)="save()">Save</button>
+
+<a class="link" href="/app"><button luButton>Request access</button></a>
+
+<a class="link" href="#" [ngClass]="classes">Dynamic</a>
+
+<button type="button" class="link pr-u-textDecorationNone" (click)="loadMore()">Load more</button>
+
+<a class="link" href="">Empty</a>
+
+<a class="link" href="/home" #homeLink (click)="homeLink.focus()">Home</a>
+
+<li routerLinkActive="is-active"><a class="link" routerLink="/home">Home</a></li>
+
+<a class="link mod-icon" href="https://www.example.com" target="_blank" rel="noopener sponsored">Sponsor<span aria-hidden="true" class="lucca-icon icon-arrowExternal"></span></a>
+
+<a class="link mod-icon" href="https://www.example.com" target="_blank">Doc <lu-icon icon="arrowExternal" *ngIf="showIcon" /></a>

@@ -1,5 +1,5 @@
 import type { Rule } from '@angular-devkit/schematics';
-import { currentSchematicContext, migrateFile, SchematicContextOpts } from '../lib';
+import { currentSchematicContext, isIgnoredPath, migrateFile, SchematicContextOpts } from '../lib';
 import { hasTextSizeToken, migrateComponent, reportOccurrences, TextSizeMigrationState, TextSizeReportEntry } from './migration';
 
 // Nx need to see "@angular-devkit/schematics" in order to run this migration correctly (see https://github.com/nrwl/nx/blob/d9fed4b832bf01d1b9a44ae9e486a5e5cd2d2253/packages/nx/src/command-line/migrate/migrate.ts#L1729-L1738)
@@ -16,7 +16,7 @@ export default (options?: SchematicContextOpts): Rule => {
 
 		// Components first: their templates are migrated with the element context.
 		tree.visit((path, entry) => {
-			if (path.includes('node_modules') || !entry) {
+			if (isIgnoredPath(path, tree) || !entry) {
 				return;
 			}
 
@@ -27,7 +27,7 @@ export default (options?: SchematicContextOpts): Rule => {
 
 		// Then what no component template reached: stylesheets and loose HTML files are only listed.
 		tree.visit((path, entry) => {
-			if (path.includes('node_modules') || !entry || state.templates.has(path)) {
+			if (isIgnoredPath(path, tree) || !entry || state.templates.has(path)) {
 				return;
 			}
 

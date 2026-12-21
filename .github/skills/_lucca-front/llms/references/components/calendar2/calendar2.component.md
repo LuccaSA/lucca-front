@@ -18,6 +18,8 @@
   - Basic html
   - Week html
 
+📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-forms-date2-calendar--docs)
+
 ## Angular
 
 ### Decade
