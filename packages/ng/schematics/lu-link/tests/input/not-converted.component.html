@@ -1,0 +1,19 @@
+<span class="link mod-icon">Not a link</span>
+
+<a class="link" (click)="select()">Select all</a>
+
+<a class="link" href="/report" target="_blank">Report</a>
+
+<a class="link mod-S" href="#">Small</a>
+
+<a class="link" href="#" [translate]="'APP.LINK'"></a>
+
+<a class="link" [routerLink]="'/users'" routerLinkActive="is-active">Users</a>
+
+<button class="link" [disabled]="busy" (click)="save()">Save</button>
+
+<a class="link" href="/app"><button luButton>Request access</button></a>
+
+<a class="link" href="#" [ngClass]="classes">Dynamic</a>
+
+<button type="button" class="link pr-u-textDecorationNone" (click)="loadMore()">Load more</button>
