@@ -26,7 +26,6 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isNil } from '@lucca-front/ng/core';
 import { ALuPickerPanel } from '@lucca-front/ng/picker';
-import { luTransformPopover } from '@lucca-front/ng/popover';
 import { merge, of } from 'rxjs';
 import { delay, map, share, take } from 'rxjs/operators';
 import { ALuOptionItem } from '../item/option-item.model';
@@ -359,7 +358,6 @@ export abstract class ALuOptionPickerComponent<T, O extends import('../item/opti
 	selector: 'lu-option-picker',
 	templateUrl: './option-picker.component.html',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	animations: [luTransformPopover],
 	exportAs: 'LuOptionPicker',
 	imports: [OverlayModule, A11yModule],
 	providers: [
