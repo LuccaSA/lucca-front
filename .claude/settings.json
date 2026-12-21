@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/skills/recette-pr-fix/scripts/gate.mjs\" --check"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/skills/qa-fix-check/scripts/gate.mjs\" --check"
           }
         ]
       }
