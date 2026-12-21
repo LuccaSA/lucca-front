@@ -2,13 +2,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { collectStoryFamilies, restrictToStoryFamily } from './storybook';
 import { StorybookGroup } from '../types';
 
-function group(titles: string[], docsTitle?: string): StorybookGroup {
+function group(titles: string[], ...docsTitles: string[]): StorybookGroup {
+	const docsEntries = docsTitles.map((title, i) => ({ id: `d${i}`, title, url: '' }));
 	return {
 		storybookName: 'Checkbox',
 		slug: 'checkbox',
 		category: 'Forms',
 		stories: titles.map((title, i) => ({ id: `s${i}`, name: `S${i}`, title, url: '', importPath: '', framework: 'angular', frameworkConfident: true })),
-		docsEntry: docsTitle ? { id: 'd', title: docsTitle, url: '' } : null,
+		docsEntry: docsEntries[0] ?? null,
+		docsEntries,
 	};
 }
 
@@ -60,6 +62,24 @@ describe('restrictToStoryFamily', () => {
 		);
 
 		expect(g!.docsEntry).toBeNull();
+	});
+
+	it('links the docs entry of its own family when the group keeps the other one first', () => {
+		// The calendar group holds the lu-calendar and lu-calendar2 families: its first docs entry is lu-calendar's.
+		const titles = ['Documentation/Forms/Date/Calendar', 'Documentation/Forms/Date2/Calendar', 'Documentation/Forms/Date2/Calendar/HTML'];
+		const g = restrictToStoryFamily(group(titles, ...titles), 'Documentation/Forms/Date2/Calendar', 'calendar2');
+
+		expect(g!.docsEntry?.title).toBe('Documentation/Forms/Date2/Calendar');
+	});
+
+	it('links the docs entry of its own family even when every story belongs to it', () => {
+		const g = restrictToStoryFamily(
+			group(['Documentation/Forms/Date2/Calendar'], 'Documentation/Forms/Date/Calendar', 'Documentation/Forms/Date2/Calendar'),
+			'Documentation/Forms/Date2/Calendar',
+			'calendar2',
+		);
+
+		expect(g!.docsEntry?.title).toBe('Documentation/Forms/Date2/Calendar');
 	});
 });
 

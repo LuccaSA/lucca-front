@@ -136,10 +136,10 @@ export interface DiscoveredComponent {
  *
  * @param storybookMap - The grouped storybook index (already fetched)
  * @param version - Version config for git tag access
+ * @param metadata - The component metadata map, `component-metadata.json` by default
  * @returns Array of discovered components with their entries
  */
-export function discoverComponents(storybookMap: Map<string, StorybookGroup>, version: VersionConfig): DiscoveredComponent[] {
-	const metadata = loadMetadataMap();
+export function discoverComponents(storybookMap: Map<string, StorybookGroup>, version: VersionConfig, metadata: MetadataMap = loadMetadataMap()): DiscoveredComponent[] {
 	const ngPackages = listNgPackages(version.source);
 
 	console.log(`  🔍 Discovery: ${storybookMap.size} Storybook groups, ${ngPackages.size} ng packages, ${Object.keys(metadata).length} metadata entries`);
