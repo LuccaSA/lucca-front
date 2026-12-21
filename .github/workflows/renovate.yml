@@ -18,8 +18,7 @@ jobs:
     # Épinglé sur un SHA plutôt que @main : une modification du workflow
     # réutilisable ne part pas d'un coup sur tous les repos sans relecture.
     # Renovate met ce pin à jour tout seul (manager github-actions).
-    uses: LuccaSA/renovate-config/.github/workflows/renovate-run.yml@558640ca9430b1bd975c4845b15a826c21903df1 # main
+    uses: LuccaSA/PublicWorkflows/.github/workflows/renovate-run-public.yaml@442fdfb9010ec5c34425ad1b8ea633ddded3101e # main
     with:
-      caller_repository: ${{ github.repository }}
       dry_run: false
     secrets: inherit
