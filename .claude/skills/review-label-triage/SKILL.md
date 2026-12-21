@@ -1,9 +1,9 @@
 ---
-name: auto-labels
-description: "Propose les labels qui demandent du jugement (famille de composants, accessibilité, documentation Prisme, compétences, design, discovery, priorité) sur les pull requests et issues de Lucca Front ouvertes depuis le dernier passage, dans un seul tableau, puis les pose une fois le tableau validé. Complète le workflow `auto-labels.yml`, qui pose seul les labels déductibles du titre et du diff. À lancer quand l'utilisateur demande de labelliser / trier les nouvelles PR ou issues, ou invoque /auto-labels (avec ou sans numéros)."
+name: review-label-triage
+description: "Propose les labels qui demandent du jugement (famille de composants, accessibilité, documentation Prisme, compétences, design, discovery, priorité) sur les pull requests et issues de Lucca Front ouvertes depuis le dernier passage, dans un seul tableau, puis les pose une fois le tableau validé. Complète le workflow `auto-labels.yml`, qui pose seul les labels déductibles du titre et du diff. À lancer quand l'utilisateur demande de labelliser / trier les nouvelles PR ou issues, ou invoque /review-label-triage (avec ou sans numéros)."
 ---
 
-# auto-labels
+# review-label-triage
 
 Objectif : poser sur les nouvelles PR et issues les labels qu'aucune règle fixe ne peut déduire.
 
@@ -15,7 +15,7 @@ Prérequis : `gh` authentifié avec un compte qui peut poser des labels sur Lucc
 
 ## 1. Choisir les items
 
-Avec des numéros (`/auto-labels 5951 5970`) : traiter ces items seulement, ouverts ou non, et ne pas toucher à la date du dernier passage.
+Avec des numéros (`/review-label-triage 5951 5970`) : traiter ces items seulement, ouverts ou non, et ne pas toucher à la date du dernier passage.
 
 Sans numéro : les items ouverts créés depuis le dernier passage. Noter l'heure de début (`date -u +%Y-%m-%dT%H:%M:%SZ`), puis lire la date :
 

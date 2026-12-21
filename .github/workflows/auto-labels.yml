@@ -1,7 +1,7 @@
 name: Auto labels
 
 # Adds labels to pull requests: the type and Breaking change from the title, Deprecate from the diff.
-# The labels that need judgment (component family, accessibility, priority…) are added by the auto-labels skill, run by hand.
+# The labels that need judgment (component family, accessibility, priority…) are added by the review-label-triage skill, run by hand.
 # c-3po adds labels too, from the changed paths (.github/c-3po.yml, auto-labels).
 # Never removes a label, and never adds back one someone removed. Rules: scripts/auto-labels/auto-labels.mjs.
 # On pull requests from forks or Dependabot, the token is read-only and no label can be added: none were opened from a fork lately.

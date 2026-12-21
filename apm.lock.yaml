@@ -57,24 +57,6 @@ deployments:
   content_hash: sha256:5371c5c01a5627ecacea9f4d91ec6aec54a0fe89de34a836eccedcf4486274ee
 - kind: project-relative
   target: claude
-  value: .claude/skills/auto-labels
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/auto-labels/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:73849799ed3587816f86a3a92ee810975330d375dd8850577f9c19922c1ea1a7
-- kind: project-relative
-  target: claude
   value: .claude/skills/breaking-luccasa
   runtime: null
   scope: project
@@ -606,6 +588,24 @@ deployments:
   content_hash: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
 - kind: project-relative
   target: claude
+  value: .claude/skills/review-label-triage
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-label-triage/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:746408b851ee77c9ac9d16250fdf71f636749c29020a76b120b523b89fbcdd82
+- kind: project-relative
+  target: claude
   value: .claude/skills/update-components-changelog
   runtime: null
   scope: project
@@ -721,24 +721,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:5371c5c01a5627ecacea9f4d91ec6aec54a0fe89de34a836eccedcf4486274ee
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/auto-labels
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/auto-labels/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:73849799ed3587816f86a3a92ee810975330d375dd8850577f9c19922c1ea1a7
 - kind: project-relative
   target: copilot
   value: .agents/skills/breaking-luccasa
@@ -1272,6 +1254,24 @@ deployments:
   content_hash: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
 - kind: project-relative
   target: copilot
+  value: .agents/skills/review-label-triage
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/review-label-triage/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:746408b851ee77c9ac9d16250fdf71f636749c29020a76b120b523b89fbcdd82
+- kind: project-relative
+  target: copilot
   value: .agents/skills/update-components-changelog
   runtime: null
   scope: project
@@ -1357,8 +1357,6 @@ local_deployed_files:
 - .agents/skills/analyze-bug-report/scripts/bug-report.sh
 - .agents/skills/audit-pr
 - .agents/skills/audit-pr/SKILL.md
-- .agents/skills/auto-labels
-- .agents/skills/auto-labels/SKILL.md
 - .agents/skills/breaking-luccasa
 - .agents/skills/breaking-luccasa/SKILL.md
 - .agents/skills/breaking-luccasa/scripts/extract-surface.mjs
@@ -1418,6 +1416,8 @@ local_deployed_files:
 - .agents/skills/release
 - .agents/skills/release/SKILL.md
 - .agents/skills/release/scripts/new-inputs.sh
+- .agents/skills/review-label-triage
+- .agents/skills/review-label-triage/SKILL.md
 - .agents/skills/update-components-changelog
 - .agents/skills/update-components-changelog/SKILL.md
 - .agents/skills/update-deprecated-doc
@@ -1432,8 +1432,6 @@ local_deployed_files:
 - .claude/skills/analyze-bug-report/scripts/bug-report.sh
 - .claude/skills/audit-pr
 - .claude/skills/audit-pr/SKILL.md
-- .claude/skills/auto-labels
-- .claude/skills/auto-labels/SKILL.md
 - .claude/skills/breaking-luccasa
 - .claude/skills/breaking-luccasa/SKILL.md
 - .claude/skills/breaking-luccasa/scripts/extract-surface.mjs
@@ -1493,6 +1491,8 @@ local_deployed_files:
 - .claude/skills/release
 - .claude/skills/release/SKILL.md
 - .claude/skills/release/scripts/new-inputs.sh
+- .claude/skills/review-label-triage
+- .claude/skills/review-label-triage/SKILL.md
 - .claude/skills/update-components-changelog
 - .claude/skills/update-components-changelog/SKILL.md
 - .claude/skills/update-deprecated-doc
@@ -1506,7 +1506,6 @@ local_deployed_file_hashes:
   .agents/skills/analyze-bug-report/SKILL.md: sha256:48133fa57fe924a958c6b372741a61be9c42c54d649c514c904698f752031f51
   .agents/skills/analyze-bug-report/scripts/bug-report.sh: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
   .agents/skills/audit-pr/SKILL.md: sha256:5371c5c01a5627ecacea9f4d91ec6aec54a0fe89de34a836eccedcf4486274ee
-  .agents/skills/auto-labels/SKILL.md: sha256:73849799ed3587816f86a3a92ee810975330d375dd8850577f9c19922c1ea1a7
   .agents/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
   .agents/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
   .agents/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
@@ -1551,6 +1550,7 @@ local_deployed_file_hashes:
   .agents/skills/recette-pr-fix/scripts/regression-check.mjs: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
   .agents/skills/release/SKILL.md: sha256:dbe94e6831107364f5affd541b8682269091271c1a14b63c374df021e1673e7e
   .agents/skills/release/scripts/new-inputs.sh: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
+  .agents/skills/review-label-triage/SKILL.md: sha256:746408b851ee77c9ac9d16250fdf71f636749c29020a76b120b523b89fbcdd82
   .agents/skills/update-components-changelog/SKILL.md: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
   .agents/skills/update-deprecated-doc/SKILL.md: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
   .agents/skills/update-deprecated-doc/scripts/components.mjs: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
@@ -1561,7 +1561,6 @@ local_deployed_file_hashes:
   .claude/skills/analyze-bug-report/SKILL.md: sha256:48133fa57fe924a958c6b372741a61be9c42c54d649c514c904698f752031f51
   .claude/skills/analyze-bug-report/scripts/bug-report.sh: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
   .claude/skills/audit-pr/SKILL.md: sha256:5371c5c01a5627ecacea9f4d91ec6aec54a0fe89de34a836eccedcf4486274ee
-  .claude/skills/auto-labels/SKILL.md: sha256:73849799ed3587816f86a3a92ee810975330d375dd8850577f9c19922c1ea1a7
   .claude/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
   .claude/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
   .claude/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
@@ -1606,6 +1605,7 @@ local_deployed_file_hashes:
   .claude/skills/recette-pr-fix/scripts/regression-check.mjs: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
   .claude/skills/release/SKILL.md: sha256:dbe94e6831107364f5affd541b8682269091271c1a14b63c374df021e1673e7e
   .claude/skills/release/scripts/new-inputs.sh: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
+  .claude/skills/review-label-triage/SKILL.md: sha256:746408b851ee77c9ac9d16250fdf71f636749c29020a76b120b523b89fbcdd82
   .claude/skills/update-components-changelog/SKILL.md: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
   .claude/skills/update-deprecated-doc/SKILL.md: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
   .claude/skills/update-deprecated-doc/scripts/components.mjs: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0

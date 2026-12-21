@@ -1,5 +1,5 @@
 // Adds the labels that follow from fixed rules to a pull request, never removes any, and never adds back a label someone removed.
-// The labels that need judgment (component family, accessibility, priority…) are added by the auto-labels skill.
+// The labels that need judgment (component family, accessibility, priority…) are added by the review-label-triage skill.
 // Run by .github/workflows/auto-labels.yml; locally: `node scripts/auto-labels/auto-labels.mjs pr <number> [--dry-run]`.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
