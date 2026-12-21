@@ -75,6 +75,7 @@
     "@lexical/plain-text": "^0.54.0",
     "@lexical/rich-text": "^0.54.0",
     "@lexical/selection": "^0.54.0",
+    "@lexical/text": "^0.54.0",
     "@lexical/utils": "^0.54.0",
     "date-fns": "^3.6.0",
     "isomorphic-dompurify": "^2.34.0",

@@ -207,6 +207,9 @@
     "@lexical/selection": {
       "optional": true
     },
+    "@lexical/text": {
+      "optional": true
+    },
     "@lexical/utils": {
       "optional": true
     }
