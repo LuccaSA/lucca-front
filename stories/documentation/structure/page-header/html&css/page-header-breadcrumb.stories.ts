@@ -19,7 +19,7 @@ function getTemplate(args: PageHeaderBreadcrumbStory): string {
 	const sticky = args.sticky ? `mod-sticky` : '';
 
 	return `<header class="pageHeader mod-withBreadcrumbs ${sticky}">
-	<nav class="breadcrumbs" aria-describedby="breadcrumbs-title">
+	<nav class="breadcrumbs" aria-labelledby="breadcrumbs-title">
 		<p id="breadcrumbs-title" class="pr-u-mask">Breadcrumbs</p>
 		<ol class="breadcrumbs-list">
 			<li class="breadcrumbs-list-item"><a class="breadcrumbs-list-item-action">Page 0</a></li>
