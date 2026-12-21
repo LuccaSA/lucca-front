@@ -32,7 +32,13 @@ Line numbers refer to the files before the migration.
 | not-converted.component.html:15 | not converted | interactive content inside the link |
 | not-converted.component.html:17 | not converted | [ngClass] on the link, its classes are unknown |
 | not-converted.component.html:19 | not converted | class pr-u-textDecorationNone, luLink underlines .link-text, which it does not reach |
+| not-converted.component.html:21 | not converted | empty href, luLink would drop it |
+| not-converted.component.html:23 | not converted | template reference #homeLink would point to LinkComponent instead of the element |
+| not-converted.component.html:25 | not converted | routerLinkActive on an ancestor does not see the router link of luLink |
+| not-converted.component.html:27 | not converted | rel="noopener sponsored", luLink only sets noopener noreferrer |
+| not-converted.component.html:29 | not converted | unexpected markup around .link-text or the external icon: a condition, a directive or another attribute on it would be lost |
 | overridden.component.html:1 | to review | overridden.component.scss styles .link, check that it still applies |
+| quoted.component.ts:5 | not converted | inline template between quotes, use backticks |
 | shared-imports.component.ts:6 | to review | imports is not an array, add LinkComponent to it by hand |
 
 ## Style overrides

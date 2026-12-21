@@ -28,6 +28,7 @@ import {
 	insertAngularImportIfNeeded,
 	insertTSImportIfNeeded,
 	isInterestingNode,
+	TemplateNode,
 	updateContent,
 } from '../lib';
 
@@ -161,8 +162,16 @@ function migrateTemplate(template: string, context: TemplateContext): string {
 		return template;
 	}
 
+	// The new attributes hold double quotes.
+	const quoted = /["']/.test(context.fileContent.charAt(context.offset - 1));
+
 	return updateContent(template, (updates) => {
-		new HtmlAst(template).visitNodes((node) => {
+		const parents = new Map<TemplateNode, TemplateNode | undefined>();
+
+		new HtmlAst(template).visitNodes((node, parent) => {
+			// Parents are visited first: the whole ancestor chain is known when a link is reached.
+			parents.set(node, parent);
+
 			if (!isInterestingNode(node) || !getClasses(node).includes('link')) {
 				return;
 			}
@@ -174,7 +183,8 @@ function migrateTemplate(template: string, context: TemplateContext): string {
 				return;
 			}
 
-			const migration = migrateLink(template, node, attributes);
+			const activeAncestor = getAncestors(node, parents).some((ancestor) => getAttributes(template, ancestor).some(({ name }) => routerLinkConsumers.test(name)));
+			const migration = migrateLink(template, node, attributes, { quoted, activeAncestor });
 			const start = context.offset + node.startSourceSpan.start.offset;
 			const entry = { file: context.file.replace(/^\//, ''), line: context.fileContent.slice(0, start).split('\n').length };
 
@@ -193,7 +203,7 @@ function migrateTemplate(template: string, context: TemplateContext): string {
 type LinkMigration = { blockers: string[] } | { updates: Array<{ position: number; oldContent: string; newContent: string }>; notes: string[] };
 
 /** A link is converted only when every part of it is understood: anything else is reported and left untouched. */
-function migrateLink(template: string, element: TmplAstElement, attributes: RawAttribute[]): LinkMigration {
+function migrateLink(template: string, element: TmplAstElement, attributes: RawAttribute[], { quoted, activeAncestor }: { quoted: boolean; activeAncestor: boolean }): LinkMigration {
 	const blockers: string[] = [];
 	const notes: string[] = [];
 	const inputs: string[] = [];
@@ -208,6 +218,15 @@ function migrateLink(template: string, element: TmplAstElement, attributes: RawA
 		return { blockers: [`${element.name}.link, luLink only applies to a and button`] };
 	}
 
+	if (quoted) {
+		blockers.push('inline template between quotes, use backticks');
+	}
+
+	// RouterLinkActive looks for RouterLink in its descendants, and luLink only extends it.
+	if (activeAncestor) {
+		blockers.push('routerLinkActive on an ancestor does not see the router link of luLink');
+	}
+
 	if (element.name === 'a' && !hasHref) {
 		blockers.push('a without href, it cannot be focused: use a button');
 	}
@@ -220,7 +239,7 @@ function migrateLink(template: string, element: TmplAstElement, attributes: RawA
 	const content = getContent(inner, external);
 
 	if (content === null) {
-		blockers.push('unexpected markup around .link-text or the external icon');
+		blockers.push('unexpected markup around .link-text or the external icon: a condition, a directive or another attribute on it would be lost');
 	}
 
 	if (isBlank && !external) {
@@ -258,6 +277,11 @@ function migrateLink(template: string, element: TmplAstElement, attributes: RawA
 			blockers.push(`${name} does not see the router link of luLink`);
 		} else if (name === '[disabled]' && element.name === 'button') {
 			blockers.push('[disabled] would go to luLink, the button would no longer be disabled natively');
+		} else if (/^(href|routerLink|\[(href|routerLink|attr\.href)\])$/.test(name) && /^\s*(''|"")?\s*$/.test(value)) {
+			// luLink only keeps a destination that is not empty: the link would lose its href.
+			blockers.push(`empty ${name}, luLink would drop it`);
+		} else if (name.startsWith('#') || name.startsWith('ref-')) {
+			blockers.push(`template reference ${name} would point to LinkComponent instead of the element`);
 		} else if (name === 'routerLink') {
 			inputs.unshift(`luLink="${value}"`);
 		} else if (name === '[routerLink]') {
@@ -266,7 +290,9 @@ function migrateLink(template: string, element: TmplAstElement, attributes: RawA
 			keptAttributes.push(`[href]=${source.slice(source.indexOf('=') + 1).trim()}`);
 		} else if (hostAttributes.test(name)) {
 			// `luLink` sets target and rel on external links, and removes them otherwise. A blank target is reported above.
-			if (!(isBlank && ['target', 'rel'].includes(name))) {
+			if (name === 'rel' && isBlank && value.split(/\s+/).some((token) => token && !['noopener', 'noreferrer'].includes(token))) {
+				blockers.push(`rel="${value}", luLink only sets noopener noreferrer`);
+			} else if (!(isBlank && ['target', 'rel'].includes(name))) {
 				blockers.push(`${name} on the link, luLink sets it itself`);
 			}
 		} else {
@@ -306,13 +332,22 @@ function getContent(inner: string, external: boolean): string | null {
 	let content = inner;
 
 	if (external) {
-		const withoutIcon = content
-			.replace(/<span[^>]*\bicon-arrowExternal\b[^>]*>\s*<\/span\s*>/, '')
-			.replace(/<lu-icon\b[^>]*arrowExternal[^>]*?(\/>|>\s*<\/lu-icon>)/, '')
-			.replace(/<span[^>]*class="(pr-)?u-mask"[^>]*>[^<]*<\/span\s*>/, '')
-			.replace(/<span[^>]*class="link-icon"[^>]*>\s*<\/span\s*>/, '');
+		// Only the documented markup goes: a condition, a tooltip or a size on it would be lost with it.
+		const withoutIcon = [
+			{ element: /<span\b([^>]*\bicon-arrowExternal\b[^>]*)>\s*<\/span\s*>/, allowed: /^(aria-hidden="true"|class="lucca-icon icon-arrowExternal")$/ },
+			{ element: /<lu-icon\b([^>]*arrowExternal[^>]*?)(?:\/>|>\s*<\/lu-icon\s*>)/, allowed: /^(icon="arrowExternal"|\[icon\]="'arrowExternal'"|alt="[^"]*"|\[alt\]="[^"]*")$/ },
+			{ element: /<span\b([^>]*class="(?:pr-)?u-mask"[^>]*)>[^<]*<\/span\s*>/, allowed: /^class="(pr-)?u-mask"$/ },
+			{ element: /<span\b([^>]*class="link-icon"[^>]*)>\s*<\/span\s*>/, allowed: /^class="link-icon"$/ },
+		].reduce<string | null>((html, { element, allowed }) => {
+			const match = html?.match(element);
+			if (!html || !match) {
+				return html;
+			}
+			const attributes = [...match[1].matchAll(/[^\s=]+(?:\s*=\s*("[^"]*"|'[^']*'))?/g)].map(([attribute]) => attribute);
+			return attributes.every((attribute) => allowed.test(attribute)) ? html.replace(match[0], '') : null;
+		}, content);
 
-		if (externalIcon.test(withoutIcon)) {
+		if (withoutIcon === null || externalIcon.test(withoutIcon)) {
 			return null;
 		}
 		content = withoutIcon;
@@ -387,6 +422,16 @@ function getLocalName(sourceFile: SourceFile): string {
 		.find((element) => (element.propertyName ?? element.name).text === symbol);
 
 	return specifier?.name.text ?? symbol;
+}
+
+function getAncestors(node: TemplateNode, parents: Map<TemplateNode, TemplateNode | undefined>): TmplAstElement[] {
+	const ancestors: TmplAstElement[] = [];
+	for (let ancestor = parents.get(node); ancestor; ancestor = parents.get(ancestor)) {
+		if (isInterestingNode(ancestor)) {
+			ancestors.push(ancestor);
+		}
+	}
+	return ancestors;
 }
 
 function getClasses(element: TmplAstElement): string[] {

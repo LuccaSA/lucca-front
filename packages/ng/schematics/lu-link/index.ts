@@ -1,5 +1,5 @@
 import type { Rule, Tree } from '@angular-devkit/schematics';
-import { currentSchematicContext, migrateFile, SchematicContextOpts } from '../lib';
+import { currentSchematicContext, isIgnoredPath, migrateFile, SchematicContextOpts } from '../lib';
 import { findStyleOverrides, LinkReportEntry, LinkStatus, migrateComponent } from './migration';
 
 // Nx need to see "@angular-devkit/schematics" in order to run this migration correctly (see https://github.com/nrwl/nx/blob/d9fed4b832bf01d1b9a44ae9e486a5e5cd2d2253/packages/nx/src/command-line/migrate/migrate.ts#L1729-L1738)
@@ -17,7 +17,7 @@ export default (options?: SchematicContextOpts): Rule => {
 
 		// Templates are reached through their component: LinkComponent goes into its `imports`.
 		tree.visit((path, entry) => {
-			if (path.includes('node_modules') || !entry) {
+			if (isIgnoredPath(path, tree) || !entry) {
 				return;
 			}
 
@@ -27,7 +27,7 @@ export default (options?: SchematicContextOpts): Rule => {
 		});
 
 		// Converted links are no longer found on a second run: what was left to review there must not be lost.
-		const previous = tree.exists(REPORT_PATH) ? readPendingReviews(tree.readText(REPORT_PATH), entries) : [];
+		const previous = tree.exists(REPORT_PATH) ? readPendingReviews(tree.readText(REPORT_PATH)) : [];
 		entries.push(...previous);
 
 		if (entries.length === 0) {
@@ -48,12 +48,15 @@ export default (options?: SchematicContextOpts): Rule => {
 
 const previousRun = 'from a previous run';
 
-/** `to review` rows of an earlier report, for the links this run does not report again. */
-function readPendingReviews(report: string, entries: LinkReportEntry[]): LinkReportEntry[] {
+/**
+ * `to review` rows of an earlier report. A converted link is never reported again, and the first run moves the lines:
+ * a file and a line cannot tell whether a row of this run is about the same link, so they are all kept.
+ */
+function readPendingReviews(report: string): LinkReportEntry[] {
 	return report.split('\n').flatMap((row) => {
 		const [, file, line, reasons] = row.match(/^\| (.+):(\d+) \| to review \| (.*) \|$/) ?? [];
 
-		if (!file || entries.some((entry) => entry.file === file && entry.line === Number(line))) {
+		if (!file) {
 			return [];
 		}
 
@@ -71,7 +74,7 @@ function findOverrides(tree: Tree): string[] {
 
 	// Sources only: a `.css` file is most often a build output.
 	tree.visit((path, entry) => {
-		if (path.includes('node_modules') || !entry || !/\.(scss|sass)$/.test(path)) {
+		if (isIgnoredPath(path, tree) || !entry || !/\.(scss|sass)$/.test(path)) {
 			return;
 		}
 
