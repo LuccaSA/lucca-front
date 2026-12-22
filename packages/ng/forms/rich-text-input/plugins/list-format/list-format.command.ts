@@ -1,7 +1,7 @@
 import { $getSelection, $isRangeSelection, COMMAND_PRIORITY_NORMAL, createCommand, INSERT_PARAGRAPH_COMMAND, KEY_ENTER_COMMAND, LexicalEditor } from 'lexical';
 import { $handleListInsertParagraph, $insertList, $removeList, ListNode, ListType } from '@lexical/list';
 import { $getNearestNodeOfType, mergeRegister } from '@lexical/utils';
-import { getSelectedNode, registerSelectionStateListener } from '../../utils';
+import { getSelectedNode } from '../../utils';
 
 export const FORMAT_LIST = createCommand<ListType>('FORMAT_LIST');
 
@@ -50,8 +50,4 @@ export function registerListsGlobal(editor: LexicalEditor) {
 			COMMAND_PRIORITY_NORMAL,
 		),
 	);
-}
-
-export function registerListsSelectionChange(editor: LexicalEditor, type: ListType, onselectionchange: (isList: boolean) => void) {
-	return registerSelectionStateListener(editor, (selection) => $getNearestNodeOfType(getSelectedNode(selection), ListNode)?.getListType() === type, onselectionchange);
 }

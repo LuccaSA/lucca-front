@@ -1,8 +1,6 @@
-import { $createParagraphNode, $getSelection, COMMAND_PRIORITY_NORMAL, CommandPayloadType, createCommand, LexicalEditor } from 'lexical';
+import { $createParagraphNode, $getSelection, COMMAND_PRIORITY_NORMAL, createCommand, LexicalEditor } from 'lexical';
 import { $setBlocksType } from '@lexical/selection';
-import { $createHeadingNode, HeadingNode } from '@lexical/rich-text';
-import { $getNearestNodeOfType } from '@lexical/utils';
-import { getSelectedNode, registerSelectionStateListener } from '../../utils';
+import { $createHeadingNode } from '@lexical/rich-text';
 
 export const FORMAT_HEADINGS = createCommand<'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'paragraph'>('FORMAT_HEADINGS');
 
@@ -24,8 +22,4 @@ export function registerHeadings(editor: LexicalEditor) {
 		},
 		COMMAND_PRIORITY_NORMAL,
 	);
-}
-
-export function registerHeadingsSelectionChange(editor: LexicalEditor, onselectionchange: (type: CommandPayloadType<typeof FORMAT_HEADINGS>) => void) {
-	return registerSelectionStateListener(editor, (selection) => $getNearestNodeOfType(getSelectedNode(selection), HeadingNode)?.getTag() ?? 'paragraph', onselectionchange);
 }

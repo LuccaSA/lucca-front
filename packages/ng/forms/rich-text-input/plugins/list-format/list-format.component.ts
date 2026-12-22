@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, ElementRef, forwardRef, input, OnDestroy, signal, viewChild } from '@angular/core';
-import { ListType } from '@lexical/list';
-import { mergeRegister } from '@lexical/utils';
+import { ListNode, ListType } from '@lexical/list';
+import { $getNearestNodeOfType } from '@lexical/utils';
 import { LuccaIcon } from '@lucca-front/icons';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { LexicalEditor } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
-import { FORMAT_LIST, registerListsSelectionChange } from './list-format.command';
+import { getSelectedNode, registerSelectionStateListener } from '../../utils';
+import { FORMAT_LIST } from './list-format.command';
 
 @Component({
 	selector: 'lu-rich-text-plugin-list',
@@ -41,7 +42,11 @@ export class ListFormatComponent implements OnDestroy, RichTextPluginComponent {
 
 	setEditorInstance(editor: LexicalEditor): void {
 		this.#editor = editor;
-		this.#registeredCommands = mergeRegister(registerListsSelectionChange(editor, this.format(), (hasFormat) => this.active.set(hasFormat)));
+		this.#registeredCommands = registerSelectionStateListener(
+			editor,
+			(selection) => $getNearestNodeOfType(getSelectedNode(selection), ListNode)?.getListType() === this.format(),
+			(hasFormat) => this.active.set(hasFormat),
+		);
 	}
 
 	ngOnDestroy() {

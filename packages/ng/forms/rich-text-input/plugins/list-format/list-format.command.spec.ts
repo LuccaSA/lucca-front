@@ -1,9 +1,9 @@
 import { $createListItemNode, $createListNode, ListItemNode, ListNode } from '@lexical/list';
 import { registerRichText } from '@lexical/rich-text';
-import { mergeRegister } from '@lexical/utils';
+import { $getNearestNodeOfType, mergeRegister } from '@lexical/utils';
 import { $createParagraphNode, $createTextNode, $getRoot, createEditor, KEY_ENTER_COMMAND, LexicalEditor } from 'lexical';
-import { INITIAL_UPDATE_TAG } from '../../utils';
-import { FORMAT_LIST, registerListsGlobal, registerListsSelectionChange } from './list-format.command';
+import { getSelectedNode, INITIAL_UPDATE_TAG, registerSelectionStateListener } from '../../utils';
+import { FORMAT_LIST, registerListsGlobal } from './list-format.command';
 
 describe('registerListsGlobal', () => {
 	// Do not mock LexicalEditor: the command handlers are the behaviour under test
@@ -85,7 +85,11 @@ describe('registerListsGlobal', () => {
 
 		beforeEach(() => {
 			isBulletList = undefined;
-			unregisterState = registerListsSelectionChange(editor, 'bullet', (isList) => (isBulletList = isList));
+			unregisterState = registerSelectionStateListener(
+				editor,
+				(selection) => $getNearestNodeOfType(getSelectedNode(selection), ListNode)?.getListType() === 'bullet',
+				(isList) => (isBulletList = isList),
+			);
 		});
 
 		afterEach(() => unregisterState());

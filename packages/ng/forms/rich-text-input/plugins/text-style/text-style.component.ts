@@ -5,7 +5,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { FORMAT_TEXT_COMMAND, LexicalEditor, TextFormatType } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
-import { registerFormatSelectionChange } from './text-style.command';
+import { registerSelectionStateListener } from '../../utils';
 
 @Component({
 	selector: 'lu-rich-text-plugin-text-style',
@@ -39,7 +39,11 @@ export class TextStyleComponent implements OnDestroy, RichTextPluginComponent {
 
 	setEditorInstance(editor: LexicalEditor): void {
 		this.#editor = editor;
-		this.#registeredCommands = registerFormatSelectionChange(this.#editor, this.format(), (hasFormat) => this.active.set(hasFormat));
+		this.#registeredCommands = registerSelectionStateListener(
+			editor,
+			(selection) => selection.hasFormat(this.format()),
+			(hasFormat) => this.active.set(hasFormat),
+		);
 	}
 
 	ngOnDestroy() {

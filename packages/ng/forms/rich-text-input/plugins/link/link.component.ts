@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, forwardRef, inject, input, OnDestroy, signal, TemplateRef, viewChild, ViewContainerRef } from '@angular/core';
-import { AutoLinkNode, createLinkMatcherWithRegExp, LinkNode, registerAutoLink } from '@lexical/link';
+import { $isLinkNode, AutoLinkNode, createLinkMatcherWithRegExp, LinkNode, registerAutoLink } from '@lexical/link';
 import { $getNearestNodeOfType, mergeRegister } from '@lexical/utils';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { intlInputOptions } from '@lucca-front/ng/core';
@@ -11,10 +11,10 @@ import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { $getSelection, $isRangeSelection, LexicalEditor } from 'lexical';
 import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-text-input.component';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
-import { getSelectedNode, LexicalNodeView, LexicalNodeViews } from '../../utils';
+import { getSelectedNode, LexicalNodeView, LexicalNodeViews, registerSelectionStateListener } from '../../utils';
 import { LinkTemplateContext } from './link-template-context';
 import { LinkDialogComponent } from './link-dialog';
-import { FORMAT_LINK, registerLink, registerLinkSelectionChange } from './link.command';
+import { FORMAT_LINK, registerLink } from './link.command';
 import { $createPopoverLinkNode, PopoverLinkNode } from './popover-link-node';
 import { $createPopoverAutoLinkNode, $isPopoverAutoLinkNode, PopoverAutoLinkNode } from './popover-autolink-node';
 
@@ -64,7 +64,14 @@ export class LinkComponent implements OnDestroy, RichTextPluginComponent {
 			registerLink(editor),
 			this.#nodeViews.register(editor, PopoverLinkNode, (node) => this.#renderLink(node, false)),
 			this.#nodeViews.register(editor, PopoverAutoLinkNode, (node) => this.#renderLink(node, true)),
-			registerLinkSelectionChange(editor, (isLink) => this.active.set(isLink)),
+			registerSelectionStateListener(
+				editor,
+				(selection) => {
+					const node = getSelectedNode(selection);
+					return $isLinkNode(node) || $isLinkNode(node.getParent());
+				},
+				(isLink) => this.active.set(isLink),
+			),
 			registerAutoLink(editor, {
 				matchers: [createLinkMatcherWithRegExp(URL_REGEX, (text) => (text.startsWith('http') ? text : `https://${text}`)), createLinkMatcherWithRegExp(EMAIL_REGEX, (text) => `mailto:${text}`)],
 				changeHandlers: [],
