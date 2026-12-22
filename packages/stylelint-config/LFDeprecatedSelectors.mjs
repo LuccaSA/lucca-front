@@ -1249,7 +1249,7 @@ export default [
 				* \`luScaleAnimationFactory\` => \`pr-u-animatedScaleIn<Direction>\` et \`pr-u-animatedScaleOut<Direction>\` (\`Top\`, \`Right\`, \`Bottom\`, \`Left\`)
 				* \`luSlideAnimationFactory\` => \`pr-u-animatedSlideIn<Direction>\` et \`pr-u-animatedSlideOut<Direction>\` (\`Top\`, \`Right\`, \`Bottom\`, \`Left\`)
 				* durées => \`--commons-animations-duration\` ou \`.mod-animation-duration-fast\` / \`.mod-animation-duration-slow\`
-			* \`luTransformPopover\` : à retirer des \`animations\`, les panels de Lucca Front n’en ont plus besoin
+			* \`luTransformPopover\` : à retirer des \`animations\`, les panels de Lucca Front n’en ont plus besoin ; un panel maison utilise \`animate.enter="pr-u-animatedZoomIn"\` et \`animate.leave="pr-u-animatedFadeOut"\`
 			* \`luTransformTooltip\` : à retirer, sans remplacement
 		`,
 	},
