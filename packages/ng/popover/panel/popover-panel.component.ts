@@ -15,7 +15,6 @@ import { ALuPopoverPanel, ILuPopoverPanel, LuPopoverScrollStrategy } from './pop
 @Component({
 	selector: 'lu-popover',
 	templateUrl: './popover-panel.component.html',
-	styleUrl: './popover-panel.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [NgTemplateOutlet, OverlayModule, A11yModule],
 	exportAs: 'LuPopoverPanel',

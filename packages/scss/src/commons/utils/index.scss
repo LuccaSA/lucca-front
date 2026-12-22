@@ -26,6 +26,14 @@
 		@extend %animatedScaleOut;
 	}
 
+	&ZoomIn {
+		@extend %animatedZoomIn;
+	}
+
+	&ZoomOut {
+		@extend %animatedZoomOut;
+	}
+
 	&ScaleInTop {
 		@extend %animatedScaleInTop;
 	}
@@ -141,6 +149,13 @@
 			@include keyframe.scaleIn;
 		}
 
+		&ZoomIn,
+		&ZoomOut {
+			animation-name: zoomIn;
+
+			@include keyframe.zoomIn;
+		}
+
 		&ScaleInTop,
 		&ScaleOutTop {
 			animation-name: scaleInTop;
@@ -223,7 +238,8 @@
 		&ScaleOutTop,
 		&ScaleOutRight,
 		&ScaleOutBottom,
-		&ScaleOutLeft {
+		&ScaleOutLeft,
+		&ZoomOut {
 			animation-direction: reverse;
 		}
 	}

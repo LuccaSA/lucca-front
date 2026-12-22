@@ -14,6 +14,8 @@ export default {
 				'FadeOut',
 				'ScaleIn',
 				'ScaleOut',
+				'ZoomIn',
+				'ZoomOut',
 				'ScaleInTop',
 				'ScaleOutTop',
 				'ScaleInRight',
