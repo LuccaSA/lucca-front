@@ -1,0 +1,17 @@
+// Played by `LuDialogRef` before it removes the dialog: the pane plays its closing animation, the backdrop fades out.
+@mixin leaving {
+	animation-name: var(--components-dialog-animationClosing);
+	animation-fill-mode: forwards;
+	pointer-events: none;
+}
+
+// The backdrop opacity is `!important`, which an animation cannot override: its colour fades instead.
+@mixin backdropLeaving {
+	animation: dialogBackdropLeaving var(--components-dialog-animationDuration, var(--commons-animations-durations-standard)) forwards;
+
+	@keyframes dialogBackdropLeaving {
+		to {
+			background-color: transparent;
+		}
+	}
+}

@@ -68,8 +68,7 @@ export class LuDialogRef<C = unknown, TData = LuDialogData<C>> {
 			.pipe(take(1))
 			.subscribe((close) => {
 				if (close) {
-					this.detachSubscription?.unsubscribe();
-					this.cdkRef.close(DISMISSED_VALUE);
+					this.leave(DISMISSED_VALUE);
 				}
 			});
 	}
@@ -100,8 +99,34 @@ export class LuDialogRef<C = unknown, TData = LuDialogData<C>> {
 	}
 
 	close(res: LuDialogResult<C>): void {
+		this.leave(res);
+	}
+
+	#leaving = false;
+
+	/**
+	 * @internal
+	 * Closes the dialog once its closing animation (`.dialog.is-leaving`) is over: CDK removes the overlay at once on close, too early for any leave animation.
+	 * Without an animation to wait for (none in the styles, or no Web Animations API), it closes at once.
+	 */
+	leave(res: LuDialogResult<C> | typeof DISMISSED_VALUE): void {
+		if (this.#leaving) {
+			return;
+		}
+		this.#leaving = true;
 		this.detachSubscription?.unsubscribe();
-		this.cdkRef.close(res);
+
+		const { overlayElement, backdropElement } = this.cdkRef.overlayRef;
+		overlayElement.classList.add('is-leaving');
+		backdropElement?.classList.add('is-leaving');
+
+		// Read after the class is set, so the closing animation is already in the list
+		const animations = typeof overlayElement.getAnimations === 'function' ? overlayElement.getAnimations() : [];
+		if (animations.length === 0) {
+			this.cdkRef.close(res);
+			return;
+		}
+		void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => this.cdkRef.close(res));
 	}
 
 	resize(size: LuDialogSize): void {
