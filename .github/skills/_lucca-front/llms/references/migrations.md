@@ -10,6 +10,7 @@
 
 | Codemod | Commande | Effet |
 |---------|----------|-------|
+| lu-card | `ng generate @lucca-front/ng:lu-card` | Replace the deprecated lu-resource-card with lu-card, and write a migration report |
 | lu-checkbox-switch | `ng generate @lucca-front/ng:lu-checkbox-switch` | Replace the deprecated .checkbox and .switch with lu-checkbox-input and lu-switch-input in a lu-form-field, and write a migration report |
 | lu-label | `ng generate @lucca-front/ng:lu-label` | Replace the deprecated .label with lu-numeric-badge, lu-status-badge or lu-tag, and write a migration report |
 | lu-link | `ng generate @lucca-front/ng:lu-link` | Replace HTML links (.link) with the luLink component, and write a migration report |
@@ -29,6 +30,7 @@
 | deprecated-resolver | `ng generate @lucca-front/ng:deprecated-resolver` | Migrate deprecated NgModules, types and input output. | 21.3 |
 | file-upload | `ng generate @lucca-front/ng:file-upload` | Migrate file upload usages: size default, FileEntry rendering and fileEntryDisplayWrapper | 22.0.3 |
 | lu-button | `ng generate @lucca-front/ng:lu-button` | Migrate CSS-only buttons to the new luButton component | 20.1 |
+| lu-card | `ng generate @lucca-front/ng:lu-card` | Replace the deprecated lu-resource-card with lu-card, and write a migration report | — |
 | lu-checkbox-switch | `ng generate @lucca-front/ng:lu-checkbox-switch` | Replace the deprecated .checkbox and .switch with lu-checkbox-input and lu-switch-input in a lu-form-field, and write a migration report | — |
 | lu-container | `ng generate @lucca-front/ng:lu-container` | Migrate HTML container to the new lu-container component | 21.1 |
 | lu-grid | `ng generate @lucca-front/ng:lu-grid` | Migrate HTML grid to the new lu-grid component | 21.3 |

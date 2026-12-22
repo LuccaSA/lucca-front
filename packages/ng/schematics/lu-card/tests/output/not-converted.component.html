@@ -1,0 +1,53 @@
+<lu-resource-card>
+	<a href="/a" luResourceCardAction>Infos</a>
+	<div resourceCardInfos><lu-status-badge label="Active" /></div>
+</lu-resource-card>
+
+<lu-resource-card>
+	<a href="/b" luResourceCardAction>Action</a>
+	<button type="button" luButton resourceCardAction>Edit</button>
+</lu-resource-card>
+
+<lu-resource-card draggable>
+	<a href="/c" luResourceCardAction>Draggable</a>
+</lu-resource-card>
+
+<lu-resource-card-wrapper cdkDropList draggable>
+	<lu-resource-card cdkDrag>
+		<a href="/d" luResourceCardAction>In a list</a>
+	</lu-resource-card>
+</lu-resource-card-wrapper>
+
+<lu-resource-card-wrapper>
+	<div class="app-row">
+		<lu-resource-card>
+			<a href="/e" luResourceCardAction>In a div</a>
+		</lu-resource-card>
+	</div>
+</lu-resource-card-wrapper>
+
+<lu-resource-card>Plain title</lu-resource-card>
+
+<lu-resource-card>
+	<a href="/f" luResourceCardAction>Title</a> and more
+</lu-resource-card>
+
+<lu-resource-card>
+	<a href="/g" luResourceCardAction disabled>Disabled</a>
+</lu-resource-card>
+
+<lu-resource-card grid>
+	<a href="/h" luResourceCardAction>Alone in a grid</a>
+</lu-resource-card>
+
+<lu-resource-card #resource>
+	<a href="/i" luResourceCardAction>Referenced</a>
+</lu-resource-card>
+
+<lu-resource-card>
+	@if (url) {
+		<a [href]="url" luResourceCardAction>Conditional</a>
+	}
+</lu-resource-card>
+
+<ng-template #title><a href="/j" luResourceCardAction>Projected</a></ng-template>

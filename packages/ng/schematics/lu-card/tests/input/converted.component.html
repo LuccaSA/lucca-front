@@ -1,0 +1,18 @@
+<lu-resource-card-wrapper grid size="S">
+	@for (item of items; track item.id) {
+		<lu-resource-card headingLevel="2" grid>
+			<div resourceCardIllustration><lu-icon icon="officeBuilding" /></div>
+			<a [routerLink]="item.url" luResourceCardAction>{{ item.name }}</a>
+			<p resourceCardContent>{{ item.description }}</p>
+		</lu-resource-card>
+	}
+</lu-resource-card-wrapper>
+
+<lu-resource-card size="S" class="app-card">
+	<button type="button" luResourceCardAction [disabled]="locked" (click)="open()">Open</button>
+</lu-resource-card>
+
+<lu-resource-card>
+	<a href="/settings" luResourceCardAction>Settings</a>
+	<ng-container resourceCardContent> {{ description }}</ng-container>
+</lu-resource-card>
