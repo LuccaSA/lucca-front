@@ -1237,6 +1237,22 @@ export default [
 		versionDeprecated: '22.2.0',
 		actions: `Remplacer l’input \`level\` par \`headingLevel\`.`,
 	},
+	{
+		// Angular animations of Lucca Front, built on @angular/animations, which Angular deprecates
+		// SEE https://github.com/LuccaSA/lucca-front/issues/5961.
+		name: 'Animations',
+		versionDeprecated: '22.3.0',
+		versionDeleted: '23.0.0',
+		actions: `
+			* \`@lucca-front/ng/animations\` => \`animate.enter\` / \`animate.leave\` d’Angular avec les utilitaires CSS \`pr-u-animated*\` :
+				* \`luFadeAnimationFactory\` => \`animate.enter="pr-u-animatedFadeIn"\` et \`animate.leave="pr-u-animatedFadeOut"\`
+				* \`luScaleAnimationFactory\` => \`pr-u-animatedScaleIn<Direction>\` et \`pr-u-animatedScaleOut<Direction>\` (\`Top\`, \`Right\`, \`Bottom\`, \`Left\`)
+				* \`luSlideAnimationFactory\` => \`pr-u-animatedSlideIn<Direction>\` et \`pr-u-animatedSlideOut<Direction>\` (\`Top\`, \`Right\`, \`Bottom\`, \`Left\`)
+				* durées => \`--commons-animations-duration\` ou \`.mod-animation-duration-fast\` / \`.mod-animation-duration-slow\`
+			* \`luTransformPopover\` : à retirer des \`animations\`, les panels de Lucca Front n’en ont plus besoin
+			* \`luTransformTooltip\` : à retirer, sans remplacement
+		`,
+	},
 
 	// Deprecated components, including their children (`.textfield-input`…)
 	// Keep them after the entries targeting their children, so those messages win.

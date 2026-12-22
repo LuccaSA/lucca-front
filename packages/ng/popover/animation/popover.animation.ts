@@ -1,5 +1,8 @@
 import { trigger, state, style, animate, transition, AnimationTriggerMetadata } from '@angular/animations';
 
+/**
+ * @deprecated since 22.3.0: `@angular/animations` is deprecated by Angular; this export will be removed in 23.0.0. Remove it from your `animations`: Lucca Front panels no longer need it. A panel of your own animates with Angular's `animate.enter` / `animate.leave`.
+ */
 export const luTransformPopover: AnimationTriggerMetadata = trigger('transformPopover', [
 	state(
 		'enter',

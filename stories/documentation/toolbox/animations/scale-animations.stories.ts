@@ -69,6 +69,14 @@ export default {
 	title: 'Documentation/Toolbox/Animations/Scale',
 	component: ScaleAnimationStory,
 	decorators: [applicationConfig({ providers: [provideAnimations()] })],
+	parameters: {
+		docs: {
+			description: {
+				component:
+					'⚠️ Déprécié : `@lucca-front/ng/animations` repose sur `@angular/animations`, déprécié par Angular, et sera supprimé en 23.0. Utiliser `animate.enter="pr-u-animatedScaleIn<Direction>"` et `animate.leave="pr-u-animatedScaleOut<Direction>"` (`Top`, `Right`, `Bottom`, `Left`).',
+			},
+		},
+	},
 } as Meta;
 
 const template = (args: ScaleAnimationStory) => ({

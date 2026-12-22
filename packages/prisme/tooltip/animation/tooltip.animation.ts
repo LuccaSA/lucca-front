@@ -1,5 +1,8 @@
 import { trigger, state, style, animate, transition, AnimationTriggerMetadata } from '@angular/animations';
 
+/**
+ * @deprecated since 22.3.0: `@angular/animations` is deprecated by Angular; this export will be removed in 23.0.0. Remove it: the tooltip does not use it.
+ */
 export const luTransformTooltip: AnimationTriggerMetadata = trigger('transformTooltip', [
 	state(
 		'enter',
