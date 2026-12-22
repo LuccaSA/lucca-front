@@ -1,6 +1,5 @@
 // Enter and leave animations of the panel, played by Angular's `animate.enter` / `animate.leave`
 // (they replaced the `transformPopover` trigger of `@angular/animations`, with the same timings).
-// stylelint-disable-next-line selector-disallowed-list -- .lu-popover-panel is deprecated
 .lu-popover-panel {
 	@layer mods {
 		&.is-entering {
