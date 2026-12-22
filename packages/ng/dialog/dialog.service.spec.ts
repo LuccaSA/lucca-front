@@ -62,6 +62,34 @@ class GardenShedDialogComponent {
 
 type GardenDialogConfig = Omit<LuDialogConfig<GardenDialogComponent>, 'content'>;
 
+/**
+ * Stands in for the Web Animations API, missing from happy-dom: every element matching `selector` plays one closing animation, finished on demand.
+ */
+function mockClosingAnimations(selector = '.is-leaving'): { finish: () => Promise<void>; restore: () => void } {
+	const original = Object.getOwnPropertyDescriptor(Element.prototype, 'getAnimations');
+	let finishAnimation!: () => void;
+	const finished = new Promise<void>((resolve) => (finishAnimation = resolve));
+	Object.defineProperty(Element.prototype, 'getAnimations', {
+		configurable: true,
+		value: function (this: Element) {
+			return this.matches(selector) ? [{ finished } as unknown as Animation] : [];
+		},
+	});
+	return {
+		finish: async () => {
+			finishAnimation();
+			await new Promise((resolve) => setTimeout(resolve));
+		},
+		restore: () => {
+			if (original) {
+				Object.defineProperty(Element.prototype, 'getAnimations', original);
+			} else {
+				delete (Element.prototype as Partial<Element>).getAnimations;
+			}
+		},
+	};
+}
+
 describe(LuDialogService.name, () => {
 	let service: LuDialogService;
 
@@ -283,6 +311,18 @@ describe(LuDialogService.name, () => {
 			expect(dismissed).toHaveBeenCalledOnce();
 		});
 
+		it('should ignore a close coming after the navigation closed the dialog', () => {
+			// Arrange
+			const ref = open();
+			goBack();
+
+			// Act
+			const close = () => ref.close('Carrot');
+
+			// Assert
+			expect(close).not.toThrow();
+		});
+
 		it('should keep the dialog open when closeOnNavigation is turned off, as routed dialogs do', () => {
 			// Arrange
 			open({ cdkConfigOverride: { closeOnNavigation: false } });
@@ -417,6 +457,102 @@ describe(LuDialogService.name, () => {
 			expect(openWhileRefused).toBe(true);
 			expect(dialogElement()).toBeNull();
 			expect(canClose).not.toHaveBeenCalled();
+		});
+	});
+
+	describe('with a closing animation', () => {
+		let animations: ReturnType<typeof mockClosingAnimations>;
+
+		afterEach(() => animations.restore());
+
+		it('should keep the dialog until its closing animation is over', async () => {
+			// Arrange
+			animations = mockClosingAnimations();
+			const ref = open();
+			const closed = vi.fn();
+			ref.closed$.subscribe(closed);
+
+			// Act
+			ref.close('Carrot');
+
+			// Assert
+			expect(panel()?.classList).toContain('is-leaving');
+			expect(overlay().querySelector('.dialog_backdrop')?.classList).toContain('is-leaving');
+			expect(dialogElement()).not.toBeNull();
+			expect(closed).not.toHaveBeenCalled();
+
+			await animations.finish();
+			expect(dialogElement()).toBeNull();
+			expect(closed).toHaveBeenCalledExactlyOnceWith('Carrot');
+		});
+
+		it('should wait for the backdrop animation too', async () => {
+			// Arrange
+			animations = mockClosingAnimations('.dialog_backdrop.is-leaving');
+			const ref = open();
+
+			// Act
+			ref.dismiss();
+
+			// Assert
+			expect(dialogElement()).not.toBeNull();
+			await animations.finish();
+			expect(dialogElement()).toBeNull();
+		});
+
+		it('should not run canClose again while the dialog is closing', async () => {
+			// Arrange
+			animations = mockClosingAnimations();
+			const canClose = vi.fn(() => true);
+			const ref = open({ canClose });
+
+			// Act
+			ref.dismiss();
+			pressEscape();
+			clickBackdrop();
+			ref.dismiss();
+			await animations.finish();
+
+			// Assert
+			expect(canClose).toHaveBeenCalledOnce();
+			expect(dialogElement()).toBeNull();
+		});
+
+		it('should not start closing when closePredicate refuses, and close once it allows it', async () => {
+			// Arrange
+			animations = mockClosingAnimations();
+			let allowed = false;
+			const ref = open({ cdkConfigOverride: { closePredicate: () => allowed } });
+
+			// Act
+			ref.close('Carrot');
+
+			// Assert
+			expect(panel()?.classList).not.toContain('is-leaving');
+			allowed = true;
+			ref.close('Leek');
+			await animations.finish();
+			expect(dialogElement()).toBeNull();
+		});
+
+		it('should stay open, ready to close again, when closePredicate refuses at the end of the animation', async () => {
+			// Arrange
+			animations = mockClosingAnimations();
+			let allowed = true;
+			const ref = open({ cdkConfigOverride: { closePredicate: () => allowed } });
+
+			// Act
+			ref.close('Carrot');
+			allowed = false;
+			await animations.finish();
+
+			// Assert
+			expect(dialogElement()).not.toBeNull();
+			expect(panel()?.classList).not.toContain('is-leaving');
+			allowed = true;
+			ref.close('Leek');
+			await animations.finish();
+			expect(dialogElement()).toBeNull();
 		});
 	});
 
