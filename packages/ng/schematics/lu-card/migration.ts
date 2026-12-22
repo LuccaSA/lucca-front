@@ -9,6 +9,7 @@ import {
 	createSourceFile,
 	Expression,
 	ImportDeclaration,
+	ImportSpecifier,
 	isArrayLiteralExpression,
 	isCallExpression,
 	isDecorator,
@@ -18,6 +19,7 @@ import {
 	isObjectLiteralExpression,
 	isPropertyAssignment,
 	isStringLiteralLike,
+	NamedImports,
 	Node,
 	ScriptTarget,
 	SourceFile,
@@ -160,6 +162,11 @@ export function migrateComponent(path: string, content: string, tree: Tree, entr
 		return result;
 	}
 
+	if (hasUnnamedImport(sourceFile, entrypoint)) {
+		addNote(`${entrypoint} is imported without named imports, import ${symbols} by hand`);
+		return result;
+	}
+
 	if (hasOpaqueImports(sourceFile)) {
 		addNote(`imports is not an array, add ${symbols} to it by hand`);
 		return result;
@@ -228,7 +235,8 @@ function migrateTemplate(template: string, context: TemplateContext): string {
 		for (const analysis of cards) {
 			const parentWrapper = wrapperOf(analysis.node);
 			if (parentWrapper) {
-				const grid = getAttributes(template, parentWrapper).some(({ name }) => name === 'grid');
+				// Only a static true value is known: `grid="false"` and interpolations may not enable it.
+				const grid = getAttributes(template, parentWrapper).some(({ name, value }) => name === 'grid' && ['', 'true'].includes(value));
 				analysis.blockers = analysis.blockers.filter((blocker) => !(grid && blocker === gridBlocker));
 			}
 
@@ -288,9 +296,11 @@ function analyzeCard(template: string, node: TmplAstElement): Analysis {
 
 		if (dragAndDrop.test(name)) {
 			blockers.push(`${name}, drag and drop goes through cdkDrag and luReorder with lu-card`);
-		} else if (name === 'grid' && value !== 'false') {
+		} else if (name === 'grid' && ['', 'true'].includes(value)) {
 			// The layout of a card in a grid wrapper: lu-card takes it from lu-card-wrapper.
 			blockers.push(gridBlocker);
+			updates.push(removeAttribute(template, node, attribute));
+		} else if (name === 'grid' && value === 'false') {
 			updates.push(removeAttribute(template, node, attribute));
 		} else if (name === '[grid]' || name === 'grid') {
 			blockers.push(`${name} on a card, lu-card takes its layout from lu-card-wrapper`);
@@ -352,6 +362,18 @@ function analyzeCardChild(template: string, child: TemplateNode, actions: TmplAs
 		}
 		if (element.name === 'a' && names.some((name) => /^\[?disabled\]?$/.test(name))) {
 			return 'disabled on the link, remove its href instead: luCardAction has no disabled input';
+		}
+		const reference = names.find((name) => name.startsWith('#') || name.startsWith('ref-'));
+		if (reference) {
+			return `template reference ${reference} on the action would point to the element instead of ResourceCard${element.name === 'a' ? 'Link' : 'Button'}Component`;
+		}
+		const disabled = attributes.find(({ name }) => name === 'disabled');
+		if (disabled && disabled.value.includes('{{')) {
+			return 'interpolated disabled on the action, the native attribute disables the button whatever its value';
+		}
+		if (disabled?.value === 'false') {
+			// The old input read it as false: the native attribute would disable the button.
+			updates.push(removeAttribute(template, element, disabled));
 		}
 		updates.push(renameAttribute(template, element, attributes.find(({ name }) => name === action)!, 'luCardAction'));
 		return null;
@@ -433,6 +455,10 @@ function findNonCards(nodes: TemplateNode[]): string[] {
 			const groups = ('groups' in node ? node.groups : node.cases) as Array<{ children: TemplateNode[] }>;
 			return groups.flatMap((group) => findNonCards(group.children));
 		}
+		// An outlet renders content the template does not show.
+		if (isOutlet(node)) {
+			return ['ngTemplateOutlet or ngComponentOutlet'];
+		}
 		if (node instanceof compiler.TmplAstTemplate && node.tagName && node.tagName !== 'ng-template') {
 			return findNonCards(node.children);
 		}
@@ -445,8 +471,23 @@ function findNonCards(nodes: TemplateNode[]): string[] {
 			}
 			return [node.name];
 		}
-		return node instanceof compiler.TmplAstTemplate ? ['ng-template'] : ['@defer'];
+		if (node instanceof compiler.TmplAstTemplate) {
+			return ['ng-template'];
+		}
+		if (node instanceof compiler.TmplAstContent) {
+			return ['ng-content'];
+		}
+		if (node instanceof compiler.TmplAstDeferredBlock) {
+			return ['@defer'];
+		}
+		// `@let` renders nothing.
+		return node instanceof compiler.TmplAstLetDeclaration ? [] : ['unknown content'];
 	});
+}
+
+function isOutlet(node: TemplateNode): boolean {
+	const { attributes = [], inputs = [], templateAttrs = [] } = node as { attributes?: Array<{ name: string }>; inputs?: Array<{ name: string }>; templateAttrs?: Array<{ name: string }> };
+	return [...attributes, ...inputs, ...templateAttrs].some(({ name }) => /^ng(Template|Component)Outlet$/.test(name));
 }
 
 function renameTag(template: string, node: TmplAstElement, name: string): FileUpdate[] {
@@ -519,15 +560,29 @@ function hasOpaqueImports(sourceFile: SourceFile): boolean {
 	return getComponentProperties(sourceFile, 'imports').some((imports) => !isArrayLiteralExpression(imports));
 }
 
-function getImportDeclaration(sourceFile: SourceFile, module: string): ImportDeclaration | undefined {
-	return sourceFile.statements.filter(isImportDeclaration).find((declaration) => isStringLiteralLike(declaration.moduleSpecifier) && declaration.moduleSpecifier.text === module);
+function getImportDeclarations(sourceFile: SourceFile, module: string): ImportDeclaration[] {
+	return sourceFile.statements.filter(isImportDeclaration).filter((declaration) => isStringLiteralLike(declaration.moduleSpecifier) && declaration.moduleSpecifier.text === module);
+}
+
+/** The declaration importing `symbol` from `module`, and its specifier: a file may import an entrypoint more than once. */
+function findImport(sourceFile: SourceFile, module: string, symbol: string): { declaration: ImportDeclaration; specifier: ImportSpecifier } | undefined {
+	for (const declaration of getImportDeclarations(sourceFile, module)) {
+		const bindings = declaration.importClause?.namedBindings;
+		const specifier = bindings && isNamedImports(bindings) ? bindings.elements.find((element) => (element.propertyName ?? element.name).text === symbol) : undefined;
+		if (specifier) {
+			return { declaration, specifier };
+		}
+	}
+	return undefined;
+}
+
+/** `import * as Cards` or `import '…'`: the import helpers only complete named imports. */
+function hasUnnamedImport(sourceFile: SourceFile, module: string): boolean {
+	return getImportDeclarations(sourceFile, module).some((declaration) => !declaration.importClause?.namedBindings || !isNamedImports(declaration.importClause.namedBindings));
 }
 
 function getLocalName(sourceFile: SourceFile, module: string, symbol: string): string {
-	const bindings = getImportDeclaration(sourceFile, module)?.importClause?.namedBindings;
-	const specifier = bindings && isNamedImports(bindings) ? bindings.elements.find((element) => (element.propertyName ?? element.name).text === symbol) : undefined;
-
-	return specifier?.name.text ?? symbol;
+	return findImport(sourceFile, module, symbol)?.specifier.name.text ?? symbol;
 }
 
 /**
@@ -536,13 +591,14 @@ function getLocalName(sourceFile: SourceFile, module: string, symbol: string): s
  */
 function removeSymbol(content: string, path: string, symbol: string): string | null {
 	const sourceFile = createSourceFile(path, content, ScriptTarget.ESNext, true);
-	const declaration = getImportDeclaration(sourceFile, oldEntrypoint);
-	const bindings = declaration?.importClause?.namedBindings;
-	const specifier = bindings && isNamedImports(bindings) ? bindings.elements.find((element) => (element.propertyName ?? element.name).text === symbol) : undefined;
+	const found = findImport(sourceFile, oldEntrypoint, symbol);
 
-	if (!declaration || !specifier) {
+	if (!found) {
 		return content;
 	}
+
+	const { declaration, specifier } = found;
+	const bindings = declaration.importClause!.namedBindings as NamedImports;
 
 	const local = specifier.name.text;
 	const usages: Node[] = [];
@@ -564,7 +620,7 @@ function removeSymbol(content: string, path: string, symbol: string): string | n
 	}
 
 	const updates = inImports.map(({ imports, element }) => removeListItem(content, imports.elements, element));
-	const elements = isNamedImports(bindings!) ? bindings!.elements : [];
+	const elements = bindings.elements;
 
 	if (elements.length === 1) {
 		let end = declaration.getEnd();

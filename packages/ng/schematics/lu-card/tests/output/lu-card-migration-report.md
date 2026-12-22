@@ -12,10 +12,12 @@ Line numbers refer to the files before the migration.
 | converted.component.html:3 | converted |  |
 | converted.component.html:11 | converted |  |
 | converted.component.html:15 | converted |  |
+| converted.component.html:20 | converted |  |
 | inline.component.ts:6 | converted |  |
 | mixed.component.html:1 | converted |  |
 | mixed.component.html:5 | not converted | resourceCardInfos, lu-card has no place for infos next to the title |
 | module.component.ts:5 | to review | standalone: false, import CardComponent, CardActionDirective in the NgModule |
+| namespace.component.ts:7 | to review | @lucca-front/ng/card is imported without named imports, import CardComponent, CardActionDirective by hand |
 | not-converted.component.html:1 | not converted | resourceCardInfos, lu-card has no place for infos next to the title |
 | not-converted.component.html:6 | not converted | resourceCardAction, lu-card has no place for an action next to the title |
 | not-converted.component.html:11 | not converted | draggable, drag and drop goes through cdkDrag and luReorder with lu-card |
@@ -30,9 +32,14 @@ Line numbers refer to the files before the migration.
 | not-converted.component.html:43 | not converted | template reference #resource would point to CardComponent instead of ResourceCardComponent |
 | not-converted.component.html:47 | not converted | control flow or projected content in the card, check where its content goes; no luResourceCardAction in the title, lu-card needs a link or a button |
 | not-converted.component.html:53 | not converted | luResourceCardAction outside a lu-resource-card, migrate it with its card |
+| not-converted.component.html:55 | not converted | a card in it is not converted |
+| not-converted.component.html:56 | not converted | grid on a card outside a grid wrapper, lu-card has no equivalent |
+| not-converted.component.html:61 | not converted | template reference #cardAction on the action would point to the element instead of ResourceCardButtonComponent |
+| not-converted.component.html:65 | not converted | ngTemplateOutlet or ngComponentOutlet in the wrapper, lu-card-wrapper lists cards only |
 | overridden.component.html:1 | to review | overridden.component.scss styles the resource card, check that it still applies |
 | queried.component.ts:6 | to review | ResourceCardComponent is still used in queried.component.ts, outside the imports |
 | shared-imports.component.ts:6 | to review | imports is not an array, add CardComponent, CardActionDirective to it by hand |
+| split-imports.component.ts:9 | converted |  |
 
 ## Style overrides
 

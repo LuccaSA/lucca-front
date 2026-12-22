@@ -51,3 +51,17 @@
 </lu-resource-card>
 
 <ng-template #title><a href="/j" luResourceCardAction>Projected</a></ng-template>
+
+<lu-resource-card-wrapper grid="false">
+	<lu-resource-card grid>
+		<a href="/k" luResourceCardAction>Not a grid</a>
+	</lu-resource-card>
+</lu-resource-card-wrapper>
+
+<lu-resource-card>
+	<button type="button" luResourceCardAction #cardAction (click)="cardAction.disabled()">Referenced action</button>
+</lu-resource-card>
+
+<lu-resource-card-wrapper>
+	<ng-container [ngTemplateOutlet]="cards" />
+</lu-resource-card-wrapper>
