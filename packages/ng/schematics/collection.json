@@ -164,6 +164,14 @@
         "description": "Remplacement du `.label` déprécié par Numeric badge, Status badge ou Tag, avec un rapport de migration."
       }
     },
+    "lu-card": {
+      "description": "Replace the deprecated lu-resource-card with lu-card, and write a migration report",
+      "factory": "./lu-card/index",
+      "schema": "./lu-card/schema.json",
+      "documentation": {
+        "description": "Remplacement de `lu-resource-card` (déprécié) par `lu-card`, avec un rapport de migration."
+      }
+    },
     "lu-link": {
       "description": "Replace HTML links (.link) with the luLink component, and write a migration report",
       "factory": "./lu-link/index",
