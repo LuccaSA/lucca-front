@@ -12,7 +12,7 @@ deployments:
   content_hash: sha256:1009bc6e904f6cb7cad693afc467b9836b9aaf4166de73948707e4a319b69825
 - kind: project-relative
   target: claude
-  value: .claude/skills/analyze-bug-report
+  value: .claude/skills/debt-bug-analysis
   runtime: null
   scope: project
   owners:
@@ -21,43 +21,25 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/analyze-bug-report/SKILL.md
+  value: .claude/skills/debt-bug-analysis/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
+  content_hash: sha256:53db669a77cef3d9660b47e4156af8019f59e524a4a23e83ab4474571f4e4294
 - kind: project-relative
   target: claude
-  value: .claude/skills/analyze-bug-report/scripts/bug-report.sh
+  value: .claude/skills/debt-bug-analysis/scripts/bug-report.sh
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
+  content_hash: sha256:6f396eec2686af0977b7730d7fc68dd791825807b8ae9f4bb454efd6b787ff7b
 - kind: project-relative
   target: claude
-  value: .claude/skills/audit-pr
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/audit-pr/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:5371c5c01a5627ecacea9f4d91ec6aec54a0fe89de34a836eccedcf4486274ee
-- kind: project-relative
-  target: claude
-  value: .claude/skills/breaking-luccasa
+  value: .claude/skills/dev-deprecation
   runtime: null
   scope: project
   owners:
@@ -66,34 +48,16 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/breaking-luccasa/SKILL.md
+  value: .claude/skills/dev-deprecation/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
+  content_hash: sha256:29ab1b9510d82a886b05619a142ecc496a818ada12cf6f22d74553dd007c033f
 - kind: project-relative
   target: claude
-  value: .claude/skills/breaking-luccasa/scripts/extract-surface.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
-- kind: project-relative
-  target: claude
-  value: .claude/skills/breaking-luccasa/scripts/search-usages.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
-- kind: project-relative
-  target: claude
-  value: .claude/skills/create-feature-issue
+  value: .claude/skills/dev-life-cycle-update
   runtime: null
   scope: project
   owners:
@@ -102,70 +66,52 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/create-feature-issue/SKILL.md
+  value: .claude/skills/dev-life-cycle-update/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:5c0678f453811777c20b061dddc1378d6b627c3ac9ea9ea5048380d7cdb12299
+  content_hash: sha256:36c1c61c4ae160d75263d87eba55d4511152ec83c61b1f98dfeb57bcab3567b9
 - kind: project-relative
   target: claude
-  value: .claude/skills/deprecate
+  value: .claude/skills/dev-life-cycle-update/scripts/components.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
 - kind: project-relative
   target: claude
-  value: .claude/skills/deprecate/SKILL.md
+  value: .claude/skills/dev-life-cycle-update/scripts/generate.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
+  content_hash: sha256:e5a258a851861398e5a711df19c8a9003ceb0472af5d1f83a55481176db1c387
 - kind: project-relative
   target: claude
-  value: .claude/skills/draft-component-api
+  value: .claude/skills/dev-life-cycle-update/scripts/links.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
 - kind: project-relative
   target: claude
-  value: .claude/skills/draft-component-api/SKILL.md
+  value: .claude/skills/dev-life-cycle-update/scripts/nom.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a205c55290f8240eb15597ca7ce0654da3d3cdad74d2e34b125ff918545495fb
+  content_hash: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
 - kind: project-relative
   target: claude
-  value: .claude/skills/generate-e2e-test
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-e2e-test/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-migration-skill
+  value: .claude/skills/doc-story-writing
   runtime: null
   scope: project
   owners:
@@ -174,52 +120,16 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/generate-migration-skill/SKILL.md
+  value: .claude/skills/doc-story-writing/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:fad430f92d8e718cb7b42239fd0759983176bef912df5113344b1d973defbada
+  content_hash: sha256:b638942a6e08e20a9a782bd93e3f6e9d1cc8ff7b06a775457a36741d832b67e0
 - kind: project-relative
   target: claude
-  value: .claude/skills/generate-migration-skill/references/template.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f730e7d6f2ec6b19095982d1efe9fe598c3c0ed38d0605184e9f65a50fcc7ce5
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-migration-skill/scripts/dry-run.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:a9d31127003b02cb3f485369c76f7ca80afe30685a0f25de11cc9c245b0dd120
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-migration-skill/scripts/list-version-prs.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-migration-skill/scripts/publish-skill.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:96dfe0d743a976106d05baf01ff68f7ea2148d336e8992cb2055ccb92bf5ba1a
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-story
+  value: .claude/skills/qa-feature-check
   runtime: null
   scope: project
   owners:
@@ -228,7 +138,25 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/generate-story-qa
+  value: .claude/skills/qa-feature-check/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:0d45cda78f60650e725ebbbfd781b8ea200d21ee0639ffbd2f5753cb70981b7f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/qa-feature-check/scripts/feature-context.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:20764786f54cd67ad8cb9e5a11f1bb8f370225d200241b0aed484a7acc05d214
+- kind: project-relative
+  target: claude
+  value: .claude/skills/qa-fix-check
   runtime: null
   scope: project
   owners:
@@ -237,286 +165,34 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/generate-story-qa/SKILL.md
+  value: .claude/skills/qa-fix-check/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
+  content_hash: sha256:0fd0c4b998bbc4bbc7c906c5ae9031182cb9759cc0b5541d53a97462f567ad5f
 - kind: project-relative
   target: claude
-  value: .claude/skills/generate-story/SKILL.md
+  value: .claude/skills/qa-fix-check/scripts/branch-context.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
+  content_hash: sha256:992c71413c3d583f4cb82561daeb65799fb948974da366216b41dbcca9e7e4a0
 - kind: project-relative
   target: claude
-  value: .claude/skills/generate-test
+  value: .claude/skills/qa-fix-check/scripts/gate.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:f3f51429984c1402627114dbcf07a305b29a4d42e232d0f4978118e843c078d7
 - kind: project-relative
   target: claude
-  value: .claude/skills/generate-test/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:c715db7bbef11f83c8f1d48884403f43b4f1871871bdd8a742871af6d03b915b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-version-changelog-markdown
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-version-changelog-markdown/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:b8b896da428099f04be64aaacd4814d8e256ce110e27fbb1abf0e7bd2f0cfc7d
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-version-changelog-markdown/references/breaking.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-version-changelog-markdown/references/classification.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-version-changelog-markdown/references/examples.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-version-changelog-markdown/references/naming.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
-- kind: project-relative
-  target: claude
-  value: .claude/skills/generate-version-changelog-markdown/references/writing.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
-- kind: project-relative
-  target: claude
-  value: .claude/skills/pr-todo
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/pr-todo/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:46e6ff0a66d90248bb7594cdd078c8560155a4af954c6f164f3bb51d12b91ce3
-- kind: project-relative
-  target: claude
-  value: .claude/skills/pr-todo/scripts/extra.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:1cee3f7a765030885805433374fcd84aaa89708bd74dbf73a935a291d2a04c2b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/pr-todo/scripts/gh.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
-- kind: project-relative
-  target: claude
-  value: .claude/skills/pr-todo/scripts/mine.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
-- kind: project-relative
-  target: claude
-  value: .claude/skills/pr-todo/scripts/pr-todo.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:0013d70d2066ee2ce1c0ad195db005f9b195f136ff770a6cccb460ebd898fd05
-- kind: project-relative
-  target: claude
-  value: .claude/skills/pr-todo/scripts/recap.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:e7e5885a06edcd88631a387c22340c4c079a391832c3a5e9731ae83504f37317
-- kind: project-relative
-  target: claude
-  value: .claude/skills/pr-todo/scripts/review.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/qa-luccasa
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/qa-luccasa/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:e2eb2e70a8349fb11930c99e7526cbb6d7e927187fae95e83fb76fc062ba123f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/qa-luccasa/scripts/lib.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
-- kind: project-relative
-  target: claude
-  value: .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:a82c8d5d428b84f093abb2ec24edb1351b7da10d70784ec3c55d14d1f805ded7
-- kind: project-relative
-  target: claude
-  value: .claude/skills/qa-luccasa/scripts/qa-luccasa.test.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:e59464e9708d9f3fde8a891e3d32fcce83d07c82f7a0313a66562cbe959a3b60
-- kind: project-relative
-  target: claude
-  value: .claude/skills/recette-pr-feature
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/recette-pr-feature/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f0f18ddd0a2dcb445bac0a2a4a5dd0427c336dd5893812699c92d9dec0d699e0
-- kind: project-relative
-  target: claude
-  value: .claude/skills/recette-pr-feature/scripts/feature-context.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:5c3579a148031da973d2ca6f7f87342ff26d5817e5c5a19ac1c4ea894b9b530f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/recette-pr-fix
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/recette-pr-fix/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
-- kind: project-relative
-  target: claude
-  value: .claude/skills/recette-pr-fix/scripts/branch-context.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
-- kind: project-relative
-  target: claude
-  value: .claude/skills/recette-pr-fix/scripts/gate.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:1b846688024ad40bf653ba44a4f7c84f08234b4cbb2ccc759565bbc6af4ce06d
-- kind: project-relative
-  target: claude
-  value: .claude/skills/recette-pr-fix/scripts/lib/a11y.mjs
+  value: .claude/skills/qa-fix-check/scripts/lib/a11y.mjs
   runtime: null
   scope: project
   owners:
@@ -525,7 +201,7 @@ deployments:
   content_hash: sha256:1a6cbfe49d18481ca0d84dd03e1a5d7838860e1e4633677a5ad9f40a3d47fcfb
 - kind: project-relative
   target: claude
-  value: .claude/skills/recette-pr-fix/scripts/lib/capture.mjs
+  value: .claude/skills/qa-fix-check/scripts/lib/capture.mjs
   runtime: null
   scope: project
   owners:
@@ -534,7 +210,7 @@ deployments:
   content_hash: sha256:3d605530d0af6dadf82c866d3d2e7e52dd616c6332aa11a34e0624c3776edf3a
 - kind: project-relative
   target: claude
-  value: .claude/skills/recette-pr-fix/scripts/lib/storybook.mjs
+  value: .claude/skills/qa-fix-check/scripts/lib/storybook.mjs
   runtime: null
   scope: project
   owners:
@@ -543,7 +219,7 @@ deployments:
   content_hash: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
 - kind: project-relative
   target: claude
-  value: .claude/skills/recette-pr-fix/scripts/prove.mjs
+  value: .claude/skills/qa-fix-check/scripts/prove.mjs
   runtime: null
   scope: project
   owners:
@@ -552,13 +228,49 @@ deployments:
   content_hash: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
 - kind: project-relative
   target: claude
-  value: .claude/skills/recette-pr-fix/scripts/regression-check.mjs
+  value: .claude/skills/qa-fix-check/scripts/regression-check.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
+  content_hash: sha256:1c5a983ae6a75f6419f8369f1eb3c749aef9d1d0990a42fa4a7f54260a00cc32
+- kind: project-relative
+  target: claude
+  value: .claude/skills/qa-luccasa-breaking-check
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/qa-luccasa-breaking-check/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:4dbd1c2af570ff7d3ec9892054f837202c08df676ea3b899651f629f665fe87a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/qa-luccasa-breaking-check/scripts/extract-surface.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d651c0eff6a5803728d0f3fcc3fbf59f60d79e35050b8d7b0ef77be80e44a268
+- kind: project-relative
+  target: claude
+  value: .claude/skills/qa-luccasa-breaking-check/scripts/search-usages.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a3dfa656d8b93751fd173e0e931283a7bd2b865a411d0b298f7353d83198aa15
 - kind: project-relative
   target: claude
   value: .claude/skills/release
@@ -570,13 +282,193 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/release-component-changelogs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-component-changelogs/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:7899901d5599cbedc285b4963cc0745de3c3f399077cb6df8d189952afec92e6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-luccasa-qa
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-luccasa-qa/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:8bd8e4be10c4cbdaab1d43ea1973e5c35b68ac5e51708439dc92911dccfd2187
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-luccasa-qa/scripts/lib.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-luccasa-qa/scripts/qa-luccasa.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9f63ea8fbcbe638383986283bd8305285c85ef85a7b9a6ee24bb716ca46c41d3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-luccasa-qa/scripts/qa-luccasa.test.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:79b65f1ae6d23fe2c6288b7fb2f814ec51e35e2428fa8b17610109c4417512b3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-migration-skill-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-migration-skill-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:51de2fb636c4d1c3ba8d9150444225764d2bdfeb5a192ff553fde36ed12fe3e4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-migration-skill-writing/references/template.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:b63a7391dcec45f4318e27cc72789eac27ed41b083ccbe416615c889287b73ab
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-migration-skill-writing/scripts/dry-run.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2cd7c31cdfa46e4c5c7c701d6a8c44b58fd6b2faa2e6f9a7e2f053e81a745052
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-migration-skill-writing/scripts/list-version-prs.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:884db272ffc0718bbaa7b1ecf4849aab56e735b802d0a0bdf6ffcdae0a1cfec1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-migration-skill-writing/scripts/publish-skill.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:18effe3a81f58288eaeedb70817a0c8bbdec1e1846fed86e99979c7e43b934e5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-notes-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-notes-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:345f12be9ed9033982585d6435912b21fc11dc9ecbb65a6ed89588d4f76e7aa7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-notes-writing/references/breaking.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-notes-writing/references/classification.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-notes-writing/references/examples.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-notes-writing/references/naming.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
+- kind: project-relative
+  target: claude
+  value: .claude/skills/release-notes-writing/references/writing.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
+- kind: project-relative
+  target: claude
   value: .claude/skills/release/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:dbe94e6831107364f5affd541b8682269091271c1a14b63c374df021e1673e7e
+  content_hash: sha256:7f0af3ba61addeaa19b0b6b835026d6438b500c17f1142ff503b770b548555c9
 - kind: project-relative
   target: claude
   value: .claude/skills/release/scripts/new-inputs.sh
@@ -588,7 +480,7 @@ deployments:
   content_hash: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
 - kind: project-relative
   target: claude
-  value: .claude/skills/update-components-changelog
+  value: .claude/skills/review-pr-audit
   runtime: null
   scope: project
   owners:
@@ -597,16 +489,16 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/update-components-changelog/SKILL.md
+  value: .claude/skills/review-pr-audit/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
+  content_hash: sha256:ab11f98b6b1985bc0e4f1b465b239cd2998b027ccff249fd5f4484279e8a71cc
 - kind: project-relative
   target: claude
-  value: .claude/skills/update-deprecated-doc
+  value: .claude/skills/review-pr-todo
   runtime: null
   scope: project
   owners:
@@ -615,49 +507,157 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
-  value: .claude/skills/update-deprecated-doc/SKILL.md
+  value: .claude/skills/review-pr-todo/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
+  content_hash: sha256:1bcd75709fdbb3fc33914931774f91a62e4521bc6c1f45e7d93c5ed82d6a2932
 - kind: project-relative
   target: claude
-  value: .claude/skills/update-deprecated-doc/scripts/components.mjs
+  value: .claude/skills/review-pr-todo/scripts/extra.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
+  content_hash: sha256:951a995b19e41807663baaef54f1d0bf04ee6f98db05f1ebc5fc1cc3ddfb1a8d
 - kind: project-relative
   target: claude
-  value: .claude/skills/update-deprecated-doc/scripts/generate.mjs
+  value: .claude/skills/review-pr-todo/scripts/gh.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
+  content_hash: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
 - kind: project-relative
   target: claude
-  value: .claude/skills/update-deprecated-doc/scripts/links.mjs
+  value: .claude/skills/review-pr-todo/scripts/mine.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
+  content_hash: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
 - kind: project-relative
   target: claude
-  value: .claude/skills/update-deprecated-doc/scripts/nom.mjs
+  value: .claude/skills/review-pr-todo/scripts/pr-todo.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
+  content_hash: sha256:402f0a20f5006ddceb02beca9515fef045bbcd3f3d1efba03710ea254c3a6e7d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-pr-todo/scripts/recap.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:3a38c667fca8298c9dd727607c2bfbd54a71d0cc1f63074b2526bf590147829f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-pr-todo/scripts/review.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-component-api
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-component-api/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1aa8823caea0e101f795491d848d1f885cdd130979fbfbda924e55576cd4020c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-feature-issue
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-feature-issue/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d4a0178fdfd4cf0f06a8923457c5161ce9fb5d5e353b01e71f223c6592cc7033
+- kind: project-relative
+  target: claude
+  value: .claude/skills/test-e2e-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/test-e2e-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:0282d491a4e42ac4cb481d159d155d1340f82052e75d8f4cc2e9e953fc0f64ed
+- kind: project-relative
+  target: claude
+  value: .claude/skills/test-qa-story-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/test-qa-story-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:cd0785dbc5c0efb913c6398982e34e96d7d26a2b837886782520c2337de8c658
+- kind: project-relative
+  target: claude
+  value: .claude/skills/test-unit-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/test-unit-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:521d6504bc81407a6fb07af08d3905849a7d585a0a60378819ef46a5b151f287
 - kind: project-relative
   target: copilot
   value: .agents/skills/analyze-bug-report
@@ -678,69 +678,6 @@ deployments:
   content_hash: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
 - kind: project-relative
   target: copilot
-  value: .agents/skills/analyze-bug-report/scripts/bug-report.sh
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/audit-pr
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/audit-pr/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:5371c5c01a5627ecacea9f4d91ec6aec54a0fe89de34a836eccedcf4486274ee
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/breaking-luccasa
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/breaking-luccasa/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/breaking-luccasa/scripts/extract-surface.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/breaking-luccasa/scripts/search-usages.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
-- kind: project-relative
-  target: copilot
   value: .agents/skills/create-feature-issue
   runtime: null
   scope: project
@@ -759,7 +696,7 @@ deployments:
   content_hash: sha256:5c0678f453811777c20b061dddc1378d6b627c3ac9ea9ea5048380d7cdb12299
 - kind: project-relative
   target: copilot
-  value: .agents/skills/deprecate
+  value: .agents/skills/debt-bug-analysis
   runtime: null
   scope: project
   owners:
@@ -768,16 +705,25 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
-  value: .agents/skills/deprecate/SKILL.md
+  value: .agents/skills/debt-bug-analysis/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
+  content_hash: sha256:53db669a77cef3d9660b47e4156af8019f59e524a4a23e83ab4474571f4e4294
 - kind: project-relative
   target: copilot
-  value: .agents/skills/draft-component-api
+  value: .agents/skills/debt-bug-analysis/scripts/bug-report.sh
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6f396eec2686af0977b7730d7fc68dd791825807b8ae9f4bb454efd6b787ff7b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/dev-deprecation
   runtime: null
   scope: project
   owners:
@@ -786,16 +732,16 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
-  value: .agents/skills/draft-component-api/SKILL.md
+  value: .agents/skills/dev-deprecation/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a205c55290f8240eb15597ca7ce0654da3d3cdad74d2e34b125ff918545495fb
+  content_hash: sha256:29ab1b9510d82a886b05619a142ecc496a818ada12cf6f22d74553dd007c033f
 - kind: project-relative
   target: copilot
-  value: .agents/skills/generate-e2e-test
+  value: .agents/skills/dev-life-cycle-update
   runtime: null
   scope: project
   owners:
@@ -804,13 +750,67 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
-  value: .agents/skills/generate-e2e-test/SKILL.md
+  value: .agents/skills/dev-life-cycle-update/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
+  content_hash: sha256:36c1c61c4ae160d75263d87eba55d4511152ec83c61b1f98dfeb57bcab3567b9
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/dev-life-cycle-update/scripts/components.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/dev-life-cycle-update/scripts/generate.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:e5a258a851861398e5a711df19c8a9003ceb0472af5d1f83a55481176db1c387
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/dev-life-cycle-update/scripts/links.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/dev-life-cycle-update/scripts/nom.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-story-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/doc-story-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:b638942a6e08e20a9a782bd93e3f6e9d1cc8ff7b06a775457a36741d832b67e0
 - kind: project-relative
   target: copilot
   value: .agents/skills/generate-migration-skill
@@ -831,43 +831,7 @@ deployments:
   content_hash: sha256:fad430f92d8e718cb7b42239fd0759983176bef912df5113344b1d973defbada
 - kind: project-relative
   target: copilot
-  value: .agents/skills/generate-migration-skill/references/template.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f730e7d6f2ec6b19095982d1efe9fe598c3c0ed38d0605184e9f65a50fcc7ce5
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-migration-skill/scripts/dry-run.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:a9d31127003b02cb3f485369c76f7ca80afe30685a0f25de11cc9c245b0dd120
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-migration-skill/scripts/list-version-prs.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-migration-skill/scripts/publish-skill.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:96dfe0d743a976106d05baf01ff68f7ea2148d336e8992cb2055ccb92bf5ba1a
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-story
+  value: .agents/skills/qa-feature-check
   runtime: null
   scope: project
   owners:
@@ -876,7 +840,25 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
-  value: .agents/skills/generate-story-qa
+  value: .agents/skills/qa-feature-check/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:0d45cda78f60650e725ebbbfd781b8ea200d21ee0639ffbd2f5753cb70981b7f
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/qa-feature-check/scripts/feature-context.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:20764786f54cd67ad8cb9e5a11f1bb8f370225d200241b0aed484a7acc05d214
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/qa-fix-check
   runtime: null
   scope: project
   owners:
@@ -885,286 +867,34 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
-  value: .agents/skills/generate-story-qa/SKILL.md
+  value: .agents/skills/qa-fix-check/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
+  content_hash: sha256:0fd0c4b998bbc4bbc7c906c5ae9031182cb9759cc0b5541d53a97462f567ad5f
 - kind: project-relative
   target: copilot
-  value: .agents/skills/generate-story/SKILL.md
+  value: .agents/skills/qa-fix-check/scripts/branch-context.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
+  content_hash: sha256:992c71413c3d583f4cb82561daeb65799fb948974da366216b41dbcca9e7e4a0
 - kind: project-relative
   target: copilot
-  value: .agents/skills/generate-test
+  value: .agents/skills/qa-fix-check/scripts/gate.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:f3f51429984c1402627114dbcf07a305b29a4d42e232d0f4978118e843c078d7
 - kind: project-relative
   target: copilot
-  value: .agents/skills/generate-test/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:c715db7bbef11f83c8f1d48884403f43b4f1871871bdd8a742871af6d03b915b
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-version-changelog-markdown
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-version-changelog-markdown/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:b8b896da428099f04be64aaacd4814d8e256ce110e27fbb1abf0e7bd2f0cfc7d
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-version-changelog-markdown/references/breaking.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-version-changelog-markdown/references/classification.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-version-changelog-markdown/references/examples.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-version-changelog-markdown/references/naming.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/generate-version-changelog-markdown/references/writing.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pr-todo
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pr-todo/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:46e6ff0a66d90248bb7594cdd078c8560155a4af954c6f164f3bb51d12b91ce3
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pr-todo/scripts/extra.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:1cee3f7a765030885805433374fcd84aaa89708bd74dbf73a935a291d2a04c2b
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pr-todo/scripts/gh.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pr-todo/scripts/mine.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pr-todo/scripts/pr-todo.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:0013d70d2066ee2ce1c0ad195db005f9b195f136ff770a6cccb460ebd898fd05
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pr-todo/scripts/recap.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:e7e5885a06edcd88631a387c22340c4c079a391832c3a5e9731ae83504f37317
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pr-todo/scripts/review.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/qa-luccasa
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/qa-luccasa/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:e2eb2e70a8349fb11930c99e7526cbb6d7e927187fae95e83fb76fc062ba123f
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/qa-luccasa/scripts/lib.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/qa-luccasa/scripts/qa-luccasa.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:a82c8d5d428b84f093abb2ec24edb1351b7da10d70784ec3c55d14d1f805ded7
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/qa-luccasa/scripts/qa-luccasa.test.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:e59464e9708d9f3fde8a891e3d32fcce83d07c82f7a0313a66562cbe959a3b60
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/recette-pr-feature
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/recette-pr-feature/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f0f18ddd0a2dcb445bac0a2a4a5dd0427c336dd5893812699c92d9dec0d699e0
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/recette-pr-feature/scripts/feature-context.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:5c3579a148031da973d2ca6f7f87342ff26d5817e5c5a19ac1c4ea894b9b530f
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/recette-pr-fix
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/recette-pr-fix/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/recette-pr-fix/scripts/branch-context.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/recette-pr-fix/scripts/gate.mjs
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:1b846688024ad40bf653ba44a4f7c84f08234b4cbb2ccc759565bbc6af4ce06d
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/recette-pr-fix/scripts/lib/a11y.mjs
+  value: .agents/skills/qa-fix-check/scripts/lib/a11y.mjs
   runtime: null
   scope: project
   owners:
@@ -1173,7 +903,7 @@ deployments:
   content_hash: sha256:1a6cbfe49d18481ca0d84dd03e1a5d7838860e1e4633677a5ad9f40a3d47fcfb
 - kind: project-relative
   target: copilot
-  value: .agents/skills/recette-pr-fix/scripts/lib/capture.mjs
+  value: .agents/skills/qa-fix-check/scripts/lib/capture.mjs
   runtime: null
   scope: project
   owners:
@@ -1182,7 +912,7 @@ deployments:
   content_hash: sha256:3d605530d0af6dadf82c866d3d2e7e52dd616c6332aa11a34e0624c3776edf3a
 - kind: project-relative
   target: copilot
-  value: .agents/skills/recette-pr-fix/scripts/lib/storybook.mjs
+  value: .agents/skills/qa-fix-check/scripts/lib/storybook.mjs
   runtime: null
   scope: project
   owners:
@@ -1191,7 +921,7 @@ deployments:
   content_hash: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
 - kind: project-relative
   target: copilot
-  value: .agents/skills/recette-pr-fix/scripts/prove.mjs
+  value: .agents/skills/qa-fix-check/scripts/prove.mjs
   runtime: null
   scope: project
   owners:
@@ -1200,13 +930,49 @@ deployments:
   content_hash: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
 - kind: project-relative
   target: copilot
-  value: .agents/skills/recette-pr-fix/scripts/regression-check.mjs
+  value: .agents/skills/qa-fix-check/scripts/regression-check.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
+  content_hash: sha256:1c5a983ae6a75f6419f8369f1eb3c749aef9d1d0990a42fa4a7f54260a00cc32
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/qa-luccasa-breaking-check
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/qa-luccasa-breaking-check/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:4dbd1c2af570ff7d3ec9892054f837202c08df676ea3b899651f629f665fe87a
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/qa-luccasa-breaking-check/scripts/extract-surface.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d651c0eff6a5803728d0f3fcc3fbf59f60d79e35050b8d7b0ef77be80e44a268
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/qa-luccasa-breaking-check/scripts/search-usages.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a3dfa656d8b93751fd173e0e931283a7bd2b865a411d0b298f7353d83198aa15
 - kind: project-relative
   target: copilot
   value: .agents/skills/release
@@ -1218,13 +984,193 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
+  value: .agents/skills/release-component-changelogs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-component-changelogs/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:7899901d5599cbedc285b4963cc0745de3c3f399077cb6df8d189952afec92e6
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-luccasa-qa
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-luccasa-qa/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:8bd8e4be10c4cbdaab1d43ea1973e5c35b68ac5e51708439dc92911dccfd2187
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-luccasa-qa/scripts/lib.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-luccasa-qa/scripts/qa-luccasa.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9f63ea8fbcbe638383986283bd8305285c85ef85a7b9a6ee24bb716ca46c41d3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-luccasa-qa/scripts/qa-luccasa.test.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:79b65f1ae6d23fe2c6288b7fb2f814ec51e35e2428fa8b17610109c4417512b3
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-migration-skill-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-migration-skill-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:51de2fb636c4d1c3ba8d9150444225764d2bdfeb5a192ff553fde36ed12fe3e4
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-migration-skill-writing/references/template.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:b63a7391dcec45f4318e27cc72789eac27ed41b083ccbe416615c889287b73ab
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-migration-skill-writing/scripts/dry-run.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2cd7c31cdfa46e4c5c7c701d6a8c44b58fd6b2faa2e6f9a7e2f053e81a745052
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-migration-skill-writing/scripts/list-version-prs.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:884db272ffc0718bbaa7b1ecf4849aab56e735b802d0a0bdf6ffcdae0a1cfec1
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-migration-skill-writing/scripts/publish-skill.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:18effe3a81f58288eaeedb70817a0c8bbdec1e1846fed86e99979c7e43b934e5
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-notes-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-notes-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:345f12be9ed9033982585d6435912b21fc11dc9ecbb65a6ed89588d4f76e7aa7
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-notes-writing/references/breaking.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-notes-writing/references/classification.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-notes-writing/references/examples.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-notes-writing/references/naming.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/release-notes-writing/references/writing.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
+- kind: project-relative
+  target: copilot
   value: .agents/skills/release/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:dbe94e6831107364f5affd541b8682269091271c1a14b63c374df021e1673e7e
+  content_hash: sha256:7f0af3ba61addeaa19b0b6b835026d6438b500c17f1142ff503b770b548555c9
 - kind: project-relative
   target: copilot
   value: .agents/skills/release/scripts/new-inputs.sh
@@ -1236,7 +1182,7 @@ deployments:
   content_hash: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
 - kind: project-relative
   target: copilot
-  value: .agents/skills/update-components-changelog
+  value: .agents/skills/review-pr-audit
   runtime: null
   scope: project
   owners:
@@ -1245,16 +1191,16 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
-  value: .agents/skills/update-components-changelog/SKILL.md
+  value: .agents/skills/review-pr-audit/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
+  content_hash: sha256:ab11f98b6b1985bc0e4f1b465b239cd2998b027ccff249fd5f4484279e8a71cc
 - kind: project-relative
   target: copilot
-  value: .agents/skills/update-deprecated-doc
+  value: .agents/skills/review-pr-todo
   runtime: null
   scope: project
   owners:
@@ -1263,49 +1209,157 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
-  value: .agents/skills/update-deprecated-doc/SKILL.md
+  value: .agents/skills/review-pr-todo/SKILL.md
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
+  content_hash: sha256:1bcd75709fdbb3fc33914931774f91a62e4521bc6c1f45e7d93c5ed82d6a2932
 - kind: project-relative
   target: copilot
-  value: .agents/skills/update-deprecated-doc/scripts/components.mjs
+  value: .agents/skills/review-pr-todo/scripts/extra.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
+  content_hash: sha256:951a995b19e41807663baaef54f1d0bf04ee6f98db05f1ebc5fc1cc3ddfb1a8d
 - kind: project-relative
   target: copilot
-  value: .agents/skills/update-deprecated-doc/scripts/generate.mjs
+  value: .agents/skills/review-pr-todo/scripts/gh.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
+  content_hash: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
 - kind: project-relative
   target: copilot
-  value: .agents/skills/update-deprecated-doc/scripts/links.mjs
+  value: .agents/skills/review-pr-todo/scripts/mine.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
+  content_hash: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
 - kind: project-relative
   target: copilot
-  value: .agents/skills/update-deprecated-doc/scripts/nom.mjs
+  value: .agents/skills/review-pr-todo/scripts/pr-todo.mjs
   runtime: null
   scope: project
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
+  content_hash: sha256:402f0a20f5006ddceb02beca9515fef045bbcd3f3d1efba03710ea254c3a6e7d
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/review-pr-todo/scripts/recap.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:3a38c667fca8298c9dd727607c2bfbd54a71d0cc1f63074b2526bf590147829f
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/review-pr-todo/scripts/review.mjs
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/spec-component-api
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/spec-component-api/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1aa8823caea0e101f795491d848d1f885cdd130979fbfbda924e55576cd4020c
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/spec-feature-issue
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/spec-feature-issue/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d4a0178fdfd4cf0f06a8923457c5161ce9fb5d5e353b01e71f223c6592cc7033
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/test-e2e-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/test-e2e-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:0282d491a4e42ac4cb481d159d155d1340f82052e75d8f4cc2e9e953fc0f64ed
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/test-qa-story-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/test-qa-story-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:cd0785dbc5c0efb913c6398982e34e96d7d26a2b837886782520c2337de8c658
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/test-unit-writing
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/test-unit-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:521d6504bc81407a6fb07af08d3905849a7d585a0a60378819ef46a5b151f287
 - kind: project-relative
   target: copilot
   value: .github/instructions/scss.instructions.md
@@ -1318,256 +1372,265 @@ deployments:
 local_deployed_files:
 - .agents/skills/analyze-bug-report
 - .agents/skills/analyze-bug-report/SKILL.md
-- .agents/skills/analyze-bug-report/scripts/bug-report.sh
-- .agents/skills/audit-pr
-- .agents/skills/audit-pr/SKILL.md
-- .agents/skills/breaking-luccasa
-- .agents/skills/breaking-luccasa/SKILL.md
-- .agents/skills/breaking-luccasa/scripts/extract-surface.mjs
-- .agents/skills/breaking-luccasa/scripts/search-usages.mjs
 - .agents/skills/create-feature-issue
 - .agents/skills/create-feature-issue/SKILL.md
-- .agents/skills/deprecate
-- .agents/skills/deprecate/SKILL.md
-- .agents/skills/draft-component-api
-- .agents/skills/draft-component-api/SKILL.md
-- .agents/skills/generate-e2e-test
-- .agents/skills/generate-e2e-test/SKILL.md
+- .agents/skills/debt-bug-analysis
+- .agents/skills/debt-bug-analysis/SKILL.md
+- .agents/skills/debt-bug-analysis/scripts/bug-report.sh
+- .agents/skills/dev-deprecation
+- .agents/skills/dev-deprecation/SKILL.md
+- .agents/skills/dev-life-cycle-update
+- .agents/skills/dev-life-cycle-update/SKILL.md
+- .agents/skills/dev-life-cycle-update/scripts/components.mjs
+- .agents/skills/dev-life-cycle-update/scripts/generate.mjs
+- .agents/skills/dev-life-cycle-update/scripts/links.mjs
+- .agents/skills/dev-life-cycle-update/scripts/nom.mjs
+- .agents/skills/doc-story-writing
+- .agents/skills/doc-story-writing/SKILL.md
 - .agents/skills/generate-migration-skill
 - .agents/skills/generate-migration-skill/SKILL.md
-- .agents/skills/generate-migration-skill/references/template.md
-- .agents/skills/generate-migration-skill/scripts/dry-run.mjs
-- .agents/skills/generate-migration-skill/scripts/list-version-prs.mjs
-- .agents/skills/generate-migration-skill/scripts/publish-skill.mjs
-- .agents/skills/generate-story
-- .agents/skills/generate-story-qa
-- .agents/skills/generate-story-qa/SKILL.md
-- .agents/skills/generate-story/SKILL.md
-- .agents/skills/generate-test
-- .agents/skills/generate-test/SKILL.md
-- .agents/skills/generate-version-changelog-markdown
-- .agents/skills/generate-version-changelog-markdown/SKILL.md
-- .agents/skills/generate-version-changelog-markdown/references/breaking.md
-- .agents/skills/generate-version-changelog-markdown/references/classification.md
-- .agents/skills/generate-version-changelog-markdown/references/examples.md
-- .agents/skills/generate-version-changelog-markdown/references/naming.md
-- .agents/skills/generate-version-changelog-markdown/references/writing.md
-- .agents/skills/pr-todo
-- .agents/skills/pr-todo/SKILL.md
-- .agents/skills/pr-todo/scripts/extra.mjs
-- .agents/skills/pr-todo/scripts/gh.mjs
-- .agents/skills/pr-todo/scripts/mine.mjs
-- .agents/skills/pr-todo/scripts/pr-todo.mjs
-- .agents/skills/pr-todo/scripts/recap.mjs
-- .agents/skills/pr-todo/scripts/review.mjs
-- .agents/skills/qa-luccasa
-- .agents/skills/qa-luccasa/SKILL.md
-- .agents/skills/qa-luccasa/scripts/lib.mjs
-- .agents/skills/qa-luccasa/scripts/qa-luccasa.mjs
-- .agents/skills/qa-luccasa/scripts/qa-luccasa.test.mjs
-- .agents/skills/recette-pr-feature
-- .agents/skills/recette-pr-feature/SKILL.md
-- .agents/skills/recette-pr-feature/scripts/feature-context.mjs
-- .agents/skills/recette-pr-fix
-- .agents/skills/recette-pr-fix/SKILL.md
-- .agents/skills/recette-pr-fix/scripts/branch-context.mjs
-- .agents/skills/recette-pr-fix/scripts/gate.mjs
-- .agents/skills/recette-pr-fix/scripts/lib/a11y.mjs
-- .agents/skills/recette-pr-fix/scripts/lib/capture.mjs
-- .agents/skills/recette-pr-fix/scripts/lib/storybook.mjs
-- .agents/skills/recette-pr-fix/scripts/prove.mjs
-- .agents/skills/recette-pr-fix/scripts/regression-check.mjs
+- .agents/skills/qa-feature-check
+- .agents/skills/qa-feature-check/SKILL.md
+- .agents/skills/qa-feature-check/scripts/feature-context.mjs
+- .agents/skills/qa-fix-check
+- .agents/skills/qa-fix-check/SKILL.md
+- .agents/skills/qa-fix-check/scripts/branch-context.mjs
+- .agents/skills/qa-fix-check/scripts/gate.mjs
+- .agents/skills/qa-fix-check/scripts/lib/a11y.mjs
+- .agents/skills/qa-fix-check/scripts/lib/capture.mjs
+- .agents/skills/qa-fix-check/scripts/lib/storybook.mjs
+- .agents/skills/qa-fix-check/scripts/prove.mjs
+- .agents/skills/qa-fix-check/scripts/regression-check.mjs
+- .agents/skills/qa-luccasa-breaking-check
+- .agents/skills/qa-luccasa-breaking-check/SKILL.md
+- .agents/skills/qa-luccasa-breaking-check/scripts/extract-surface.mjs
+- .agents/skills/qa-luccasa-breaking-check/scripts/search-usages.mjs
 - .agents/skills/release
+- .agents/skills/release-component-changelogs
+- .agents/skills/release-component-changelogs/SKILL.md
+- .agents/skills/release-luccasa-qa
+- .agents/skills/release-luccasa-qa/SKILL.md
+- .agents/skills/release-luccasa-qa/scripts/lib.mjs
+- .agents/skills/release-luccasa-qa/scripts/qa-luccasa.mjs
+- .agents/skills/release-luccasa-qa/scripts/qa-luccasa.test.mjs
+- .agents/skills/release-migration-skill-writing
+- .agents/skills/release-migration-skill-writing/SKILL.md
+- .agents/skills/release-migration-skill-writing/references/template.md
+- .agents/skills/release-migration-skill-writing/scripts/dry-run.mjs
+- .agents/skills/release-migration-skill-writing/scripts/list-version-prs.mjs
+- .agents/skills/release-migration-skill-writing/scripts/publish-skill.mjs
+- .agents/skills/release-notes-writing
+- .agents/skills/release-notes-writing/SKILL.md
+- .agents/skills/release-notes-writing/references/breaking.md
+- .agents/skills/release-notes-writing/references/classification.md
+- .agents/skills/release-notes-writing/references/examples.md
+- .agents/skills/release-notes-writing/references/naming.md
+- .agents/skills/release-notes-writing/references/writing.md
 - .agents/skills/release/SKILL.md
 - .agents/skills/release/scripts/new-inputs.sh
-- .agents/skills/update-components-changelog
-- .agents/skills/update-components-changelog/SKILL.md
-- .agents/skills/update-deprecated-doc
-- .agents/skills/update-deprecated-doc/SKILL.md
-- .agents/skills/update-deprecated-doc/scripts/components.mjs
-- .agents/skills/update-deprecated-doc/scripts/generate.mjs
-- .agents/skills/update-deprecated-doc/scripts/links.mjs
-- .agents/skills/update-deprecated-doc/scripts/nom.mjs
+- .agents/skills/review-pr-audit
+- .agents/skills/review-pr-audit/SKILL.md
+- .agents/skills/review-pr-todo
+- .agents/skills/review-pr-todo/SKILL.md
+- .agents/skills/review-pr-todo/scripts/extra.mjs
+- .agents/skills/review-pr-todo/scripts/gh.mjs
+- .agents/skills/review-pr-todo/scripts/mine.mjs
+- .agents/skills/review-pr-todo/scripts/pr-todo.mjs
+- .agents/skills/review-pr-todo/scripts/recap.mjs
+- .agents/skills/review-pr-todo/scripts/review.mjs
+- .agents/skills/spec-component-api
+- .agents/skills/spec-component-api/SKILL.md
+- .agents/skills/spec-feature-issue
+- .agents/skills/spec-feature-issue/SKILL.md
+- .agents/skills/test-e2e-writing
+- .agents/skills/test-e2e-writing/SKILL.md
+- .agents/skills/test-qa-story-writing
+- .agents/skills/test-qa-story-writing/SKILL.md
+- .agents/skills/test-unit-writing
+- .agents/skills/test-unit-writing/SKILL.md
 - .claude/rules/scss.md
-- .claude/skills/analyze-bug-report
-- .claude/skills/analyze-bug-report/SKILL.md
-- .claude/skills/analyze-bug-report/scripts/bug-report.sh
-- .claude/skills/audit-pr
-- .claude/skills/audit-pr/SKILL.md
-- .claude/skills/breaking-luccasa
-- .claude/skills/breaking-luccasa/SKILL.md
-- .claude/skills/breaking-luccasa/scripts/extract-surface.mjs
-- .claude/skills/breaking-luccasa/scripts/search-usages.mjs
-- .claude/skills/create-feature-issue
-- .claude/skills/create-feature-issue/SKILL.md
-- .claude/skills/deprecate
-- .claude/skills/deprecate/SKILL.md
-- .claude/skills/draft-component-api
-- .claude/skills/draft-component-api/SKILL.md
-- .claude/skills/generate-e2e-test
-- .claude/skills/generate-e2e-test/SKILL.md
-- .claude/skills/generate-migration-skill
-- .claude/skills/generate-migration-skill/SKILL.md
-- .claude/skills/generate-migration-skill/references/template.md
-- .claude/skills/generate-migration-skill/scripts/dry-run.mjs
-- .claude/skills/generate-migration-skill/scripts/list-version-prs.mjs
-- .claude/skills/generate-migration-skill/scripts/publish-skill.mjs
-- .claude/skills/generate-story
-- .claude/skills/generate-story-qa
-- .claude/skills/generate-story-qa/SKILL.md
-- .claude/skills/generate-story/SKILL.md
-- .claude/skills/generate-test
-- .claude/skills/generate-test/SKILL.md
-- .claude/skills/generate-version-changelog-markdown
-- .claude/skills/generate-version-changelog-markdown/SKILL.md
-- .claude/skills/generate-version-changelog-markdown/references/breaking.md
-- .claude/skills/generate-version-changelog-markdown/references/classification.md
-- .claude/skills/generate-version-changelog-markdown/references/examples.md
-- .claude/skills/generate-version-changelog-markdown/references/naming.md
-- .claude/skills/generate-version-changelog-markdown/references/writing.md
-- .claude/skills/pr-todo
-- .claude/skills/pr-todo/SKILL.md
-- .claude/skills/pr-todo/scripts/extra.mjs
-- .claude/skills/pr-todo/scripts/gh.mjs
-- .claude/skills/pr-todo/scripts/mine.mjs
-- .claude/skills/pr-todo/scripts/pr-todo.mjs
-- .claude/skills/pr-todo/scripts/recap.mjs
-- .claude/skills/pr-todo/scripts/review.mjs
-- .claude/skills/qa-luccasa
-- .claude/skills/qa-luccasa/SKILL.md
-- .claude/skills/qa-luccasa/scripts/lib.mjs
-- .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs
-- .claude/skills/qa-luccasa/scripts/qa-luccasa.test.mjs
-- .claude/skills/recette-pr-feature
-- .claude/skills/recette-pr-feature/SKILL.md
-- .claude/skills/recette-pr-feature/scripts/feature-context.mjs
-- .claude/skills/recette-pr-fix
-- .claude/skills/recette-pr-fix/SKILL.md
-- .claude/skills/recette-pr-fix/scripts/branch-context.mjs
-- .claude/skills/recette-pr-fix/scripts/gate.mjs
-- .claude/skills/recette-pr-fix/scripts/lib/a11y.mjs
-- .claude/skills/recette-pr-fix/scripts/lib/capture.mjs
-- .claude/skills/recette-pr-fix/scripts/lib/storybook.mjs
-- .claude/skills/recette-pr-fix/scripts/prove.mjs
-- .claude/skills/recette-pr-fix/scripts/regression-check.mjs
+- .claude/skills/debt-bug-analysis
+- .claude/skills/debt-bug-analysis/SKILL.md
+- .claude/skills/debt-bug-analysis/scripts/bug-report.sh
+- .claude/skills/dev-deprecation
+- .claude/skills/dev-deprecation/SKILL.md
+- .claude/skills/dev-life-cycle-update
+- .claude/skills/dev-life-cycle-update/SKILL.md
+- .claude/skills/dev-life-cycle-update/scripts/components.mjs
+- .claude/skills/dev-life-cycle-update/scripts/generate.mjs
+- .claude/skills/dev-life-cycle-update/scripts/links.mjs
+- .claude/skills/dev-life-cycle-update/scripts/nom.mjs
+- .claude/skills/doc-story-writing
+- .claude/skills/doc-story-writing/SKILL.md
+- .claude/skills/qa-feature-check
+- .claude/skills/qa-feature-check/SKILL.md
+- .claude/skills/qa-feature-check/scripts/feature-context.mjs
+- .claude/skills/qa-fix-check
+- .claude/skills/qa-fix-check/SKILL.md
+- .claude/skills/qa-fix-check/scripts/branch-context.mjs
+- .claude/skills/qa-fix-check/scripts/gate.mjs
+- .claude/skills/qa-fix-check/scripts/lib/a11y.mjs
+- .claude/skills/qa-fix-check/scripts/lib/capture.mjs
+- .claude/skills/qa-fix-check/scripts/lib/storybook.mjs
+- .claude/skills/qa-fix-check/scripts/prove.mjs
+- .claude/skills/qa-fix-check/scripts/regression-check.mjs
+- .claude/skills/qa-luccasa-breaking-check
+- .claude/skills/qa-luccasa-breaking-check/SKILL.md
+- .claude/skills/qa-luccasa-breaking-check/scripts/extract-surface.mjs
+- .claude/skills/qa-luccasa-breaking-check/scripts/search-usages.mjs
 - .claude/skills/release
+- .claude/skills/release-component-changelogs
+- .claude/skills/release-component-changelogs/SKILL.md
+- .claude/skills/release-luccasa-qa
+- .claude/skills/release-luccasa-qa/SKILL.md
+- .claude/skills/release-luccasa-qa/scripts/lib.mjs
+- .claude/skills/release-luccasa-qa/scripts/qa-luccasa.mjs
+- .claude/skills/release-luccasa-qa/scripts/qa-luccasa.test.mjs
+- .claude/skills/release-migration-skill-writing
+- .claude/skills/release-migration-skill-writing/SKILL.md
+- .claude/skills/release-migration-skill-writing/references/template.md
+- .claude/skills/release-migration-skill-writing/scripts/dry-run.mjs
+- .claude/skills/release-migration-skill-writing/scripts/list-version-prs.mjs
+- .claude/skills/release-migration-skill-writing/scripts/publish-skill.mjs
+- .claude/skills/release-notes-writing
+- .claude/skills/release-notes-writing/SKILL.md
+- .claude/skills/release-notes-writing/references/breaking.md
+- .claude/skills/release-notes-writing/references/classification.md
+- .claude/skills/release-notes-writing/references/examples.md
+- .claude/skills/release-notes-writing/references/naming.md
+- .claude/skills/release-notes-writing/references/writing.md
 - .claude/skills/release/SKILL.md
 - .claude/skills/release/scripts/new-inputs.sh
-- .claude/skills/update-components-changelog
-- .claude/skills/update-components-changelog/SKILL.md
-- .claude/skills/update-deprecated-doc
-- .claude/skills/update-deprecated-doc/SKILL.md
-- .claude/skills/update-deprecated-doc/scripts/components.mjs
-- .claude/skills/update-deprecated-doc/scripts/generate.mjs
-- .claude/skills/update-deprecated-doc/scripts/links.mjs
-- .claude/skills/update-deprecated-doc/scripts/nom.mjs
+- .claude/skills/review-pr-audit
+- .claude/skills/review-pr-audit/SKILL.md
+- .claude/skills/review-pr-todo
+- .claude/skills/review-pr-todo/SKILL.md
+- .claude/skills/review-pr-todo/scripts/extra.mjs
+- .claude/skills/review-pr-todo/scripts/gh.mjs
+- .claude/skills/review-pr-todo/scripts/mine.mjs
+- .claude/skills/review-pr-todo/scripts/pr-todo.mjs
+- .claude/skills/review-pr-todo/scripts/recap.mjs
+- .claude/skills/review-pr-todo/scripts/review.mjs
+- .claude/skills/spec-component-api
+- .claude/skills/spec-component-api/SKILL.md
+- .claude/skills/spec-feature-issue
+- .claude/skills/spec-feature-issue/SKILL.md
+- .claude/skills/test-e2e-writing
+- .claude/skills/test-e2e-writing/SKILL.md
+- .claude/skills/test-qa-story-writing
+- .claude/skills/test-qa-story-writing/SKILL.md
+- .claude/skills/test-unit-writing
+- .claude/skills/test-unit-writing/SKILL.md
 - .github/instructions/scss.instructions.md
 local_deployed_file_hashes:
   .agents/skills/analyze-bug-report/SKILL.md: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
-  .agents/skills/analyze-bug-report/scripts/bug-report.sh: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
-  .agents/skills/audit-pr/SKILL.md: sha256:5371c5c01a5627ecacea9f4d91ec6aec54a0fe89de34a836eccedcf4486274ee
-  .agents/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
-  .agents/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
-  .agents/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
   .agents/skills/create-feature-issue/SKILL.md: sha256:5c0678f453811777c20b061dddc1378d6b627c3ac9ea9ea5048380d7cdb12299
-  .agents/skills/deprecate/SKILL.md: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
-  .agents/skills/draft-component-api/SKILL.md: sha256:a205c55290f8240eb15597ca7ce0654da3d3cdad74d2e34b125ff918545495fb
-  .agents/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
+  .agents/skills/debt-bug-analysis/SKILL.md: sha256:53db669a77cef3d9660b47e4156af8019f59e524a4a23e83ab4474571f4e4294
+  .agents/skills/debt-bug-analysis/scripts/bug-report.sh: sha256:6f396eec2686af0977b7730d7fc68dd791825807b8ae9f4bb454efd6b787ff7b
+  .agents/skills/dev-deprecation/SKILL.md: sha256:29ab1b9510d82a886b05619a142ecc496a818ada12cf6f22d74553dd007c033f
+  .agents/skills/dev-life-cycle-update/SKILL.md: sha256:36c1c61c4ae160d75263d87eba55d4511152ec83c61b1f98dfeb57bcab3567b9
+  .agents/skills/dev-life-cycle-update/scripts/components.mjs: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
+  .agents/skills/dev-life-cycle-update/scripts/generate.mjs: sha256:e5a258a851861398e5a711df19c8a9003ceb0472af5d1f83a55481176db1c387
+  .agents/skills/dev-life-cycle-update/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
+  .agents/skills/dev-life-cycle-update/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
+  .agents/skills/doc-story-writing/SKILL.md: sha256:b638942a6e08e20a9a782bd93e3f6e9d1cc8ff7b06a775457a36741d832b67e0
   .agents/skills/generate-migration-skill/SKILL.md: sha256:fad430f92d8e718cb7b42239fd0759983176bef912df5113344b1d973defbada
-  .agents/skills/generate-migration-skill/references/template.md: sha256:f730e7d6f2ec6b19095982d1efe9fe598c3c0ed38d0605184e9f65a50fcc7ce5
-  .agents/skills/generate-migration-skill/scripts/dry-run.mjs: sha256:a9d31127003b02cb3f485369c76f7ca80afe30685a0f25de11cc9c245b0dd120
-  .agents/skills/generate-migration-skill/scripts/list-version-prs.mjs: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
-  .agents/skills/generate-migration-skill/scripts/publish-skill.mjs: sha256:96dfe0d743a976106d05baf01ff68f7ea2148d336e8992cb2055ccb92bf5ba1a
-  .agents/skills/generate-story-qa/SKILL.md: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
-  .agents/skills/generate-story/SKILL.md: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
-  .agents/skills/generate-test/SKILL.md: sha256:c715db7bbef11f83c8f1d48884403f43b4f1871871bdd8a742871af6d03b915b
-  .agents/skills/generate-version-changelog-markdown/SKILL.md: sha256:b8b896da428099f04be64aaacd4814d8e256ce110e27fbb1abf0e7bd2f0cfc7d
-  .agents/skills/generate-version-changelog-markdown/references/breaking.md: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
-  .agents/skills/generate-version-changelog-markdown/references/classification.md: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
-  .agents/skills/generate-version-changelog-markdown/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
-  .agents/skills/generate-version-changelog-markdown/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
-  .agents/skills/generate-version-changelog-markdown/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
-  .agents/skills/pr-todo/SKILL.md: sha256:46e6ff0a66d90248bb7594cdd078c8560155a4af954c6f164f3bb51d12b91ce3
-  .agents/skills/pr-todo/scripts/extra.mjs: sha256:1cee3f7a765030885805433374fcd84aaa89708bd74dbf73a935a291d2a04c2b
-  .agents/skills/pr-todo/scripts/gh.mjs: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
-  .agents/skills/pr-todo/scripts/mine.mjs: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
-  .agents/skills/pr-todo/scripts/pr-todo.mjs: sha256:0013d70d2066ee2ce1c0ad195db005f9b195f136ff770a6cccb460ebd898fd05
-  .agents/skills/pr-todo/scripts/recap.mjs: sha256:e7e5885a06edcd88631a387c22340c4c079a391832c3a5e9731ae83504f37317
-  .agents/skills/pr-todo/scripts/review.mjs: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
-  .agents/skills/qa-luccasa/SKILL.md: sha256:e2eb2e70a8349fb11930c99e7526cbb6d7e927187fae95e83fb76fc062ba123f
-  .agents/skills/qa-luccasa/scripts/lib.mjs: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
-  .agents/skills/qa-luccasa/scripts/qa-luccasa.mjs: sha256:a82c8d5d428b84f093abb2ec24edb1351b7da10d70784ec3c55d14d1f805ded7
-  .agents/skills/qa-luccasa/scripts/qa-luccasa.test.mjs: sha256:e59464e9708d9f3fde8a891e3d32fcce83d07c82f7a0313a66562cbe959a3b60
-  .agents/skills/recette-pr-feature/SKILL.md: sha256:f0f18ddd0a2dcb445bac0a2a4a5dd0427c336dd5893812699c92d9dec0d699e0
-  .agents/skills/recette-pr-feature/scripts/feature-context.mjs: sha256:5c3579a148031da973d2ca6f7f87342ff26d5817e5c5a19ac1c4ea894b9b530f
-  .agents/skills/recette-pr-fix/SKILL.md: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
-  .agents/skills/recette-pr-fix/scripts/branch-context.mjs: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
-  .agents/skills/recette-pr-fix/scripts/gate.mjs: sha256:1b846688024ad40bf653ba44a4f7c84f08234b4cbb2ccc759565bbc6af4ce06d
-  .agents/skills/recette-pr-fix/scripts/lib/a11y.mjs: sha256:1a6cbfe49d18481ca0d84dd03e1a5d7838860e1e4633677a5ad9f40a3d47fcfb
-  .agents/skills/recette-pr-fix/scripts/lib/capture.mjs: sha256:3d605530d0af6dadf82c866d3d2e7e52dd616c6332aa11a34e0624c3776edf3a
-  .agents/skills/recette-pr-fix/scripts/lib/storybook.mjs: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
-  .agents/skills/recette-pr-fix/scripts/prove.mjs: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
-  .agents/skills/recette-pr-fix/scripts/regression-check.mjs: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
-  .agents/skills/release/SKILL.md: sha256:dbe94e6831107364f5affd541b8682269091271c1a14b63c374df021e1673e7e
+  .agents/skills/qa-feature-check/SKILL.md: sha256:0d45cda78f60650e725ebbbfd781b8ea200d21ee0639ffbd2f5753cb70981b7f
+  .agents/skills/qa-feature-check/scripts/feature-context.mjs: sha256:20764786f54cd67ad8cb9e5a11f1bb8f370225d200241b0aed484a7acc05d214
+  .agents/skills/qa-fix-check/SKILL.md: sha256:0fd0c4b998bbc4bbc7c906c5ae9031182cb9759cc0b5541d53a97462f567ad5f
+  .agents/skills/qa-fix-check/scripts/branch-context.mjs: sha256:992c71413c3d583f4cb82561daeb65799fb948974da366216b41dbcca9e7e4a0
+  .agents/skills/qa-fix-check/scripts/gate.mjs: sha256:f3f51429984c1402627114dbcf07a305b29a4d42e232d0f4978118e843c078d7
+  .agents/skills/qa-fix-check/scripts/lib/a11y.mjs: sha256:1a6cbfe49d18481ca0d84dd03e1a5d7838860e1e4633677a5ad9f40a3d47fcfb
+  .agents/skills/qa-fix-check/scripts/lib/capture.mjs: sha256:3d605530d0af6dadf82c866d3d2e7e52dd616c6332aa11a34e0624c3776edf3a
+  .agents/skills/qa-fix-check/scripts/lib/storybook.mjs: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
+  .agents/skills/qa-fix-check/scripts/prove.mjs: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
+  .agents/skills/qa-fix-check/scripts/regression-check.mjs: sha256:1c5a983ae6a75f6419f8369f1eb3c749aef9d1d0990a42fa4a7f54260a00cc32
+  .agents/skills/qa-luccasa-breaking-check/SKILL.md: sha256:4dbd1c2af570ff7d3ec9892054f837202c08df676ea3b899651f629f665fe87a
+  .agents/skills/qa-luccasa-breaking-check/scripts/extract-surface.mjs: sha256:d651c0eff6a5803728d0f3fcc3fbf59f60d79e35050b8d7b0ef77be80e44a268
+  .agents/skills/qa-luccasa-breaking-check/scripts/search-usages.mjs: sha256:a3dfa656d8b93751fd173e0e931283a7bd2b865a411d0b298f7353d83198aa15
+  .agents/skills/release-component-changelogs/SKILL.md: sha256:7899901d5599cbedc285b4963cc0745de3c3f399077cb6df8d189952afec92e6
+  .agents/skills/release-luccasa-qa/SKILL.md: sha256:8bd8e4be10c4cbdaab1d43ea1973e5c35b68ac5e51708439dc92911dccfd2187
+  .agents/skills/release-luccasa-qa/scripts/lib.mjs: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
+  .agents/skills/release-luccasa-qa/scripts/qa-luccasa.mjs: sha256:9f63ea8fbcbe638383986283bd8305285c85ef85a7b9a6ee24bb716ca46c41d3
+  .agents/skills/release-luccasa-qa/scripts/qa-luccasa.test.mjs: sha256:79b65f1ae6d23fe2c6288b7fb2f814ec51e35e2428fa8b17610109c4417512b3
+  .agents/skills/release-migration-skill-writing/SKILL.md: sha256:51de2fb636c4d1c3ba8d9150444225764d2bdfeb5a192ff553fde36ed12fe3e4
+  .agents/skills/release-migration-skill-writing/references/template.md: sha256:b63a7391dcec45f4318e27cc72789eac27ed41b083ccbe416615c889287b73ab
+  .agents/skills/release-migration-skill-writing/scripts/dry-run.mjs: sha256:2cd7c31cdfa46e4c5c7c701d6a8c44b58fd6b2faa2e6f9a7e2f053e81a745052
+  .agents/skills/release-migration-skill-writing/scripts/list-version-prs.mjs: sha256:884db272ffc0718bbaa7b1ecf4849aab56e735b802d0a0bdf6ffcdae0a1cfec1
+  .agents/skills/release-migration-skill-writing/scripts/publish-skill.mjs: sha256:18effe3a81f58288eaeedb70817a0c8bbdec1e1846fed86e99979c7e43b934e5
+  .agents/skills/release-notes-writing/SKILL.md: sha256:345f12be9ed9033982585d6435912b21fc11dc9ecbb65a6ed89588d4f76e7aa7
+  .agents/skills/release-notes-writing/references/breaking.md: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
+  .agents/skills/release-notes-writing/references/classification.md: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
+  .agents/skills/release-notes-writing/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
+  .agents/skills/release-notes-writing/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
+  .agents/skills/release-notes-writing/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
+  .agents/skills/release/SKILL.md: sha256:7f0af3ba61addeaa19b0b6b835026d6438b500c17f1142ff503b770b548555c9
   .agents/skills/release/scripts/new-inputs.sh: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
-  .agents/skills/update-components-changelog/SKILL.md: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
-  .agents/skills/update-deprecated-doc/SKILL.md: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
-  .agents/skills/update-deprecated-doc/scripts/components.mjs: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
-  .agents/skills/update-deprecated-doc/scripts/generate.mjs: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
-  .agents/skills/update-deprecated-doc/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
-  .agents/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
+  .agents/skills/review-pr-audit/SKILL.md: sha256:ab11f98b6b1985bc0e4f1b465b239cd2998b027ccff249fd5f4484279e8a71cc
+  .agents/skills/review-pr-todo/SKILL.md: sha256:1bcd75709fdbb3fc33914931774f91a62e4521bc6c1f45e7d93c5ed82d6a2932
+  .agents/skills/review-pr-todo/scripts/extra.mjs: sha256:951a995b19e41807663baaef54f1d0bf04ee6f98db05f1ebc5fc1cc3ddfb1a8d
+  .agents/skills/review-pr-todo/scripts/gh.mjs: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
+  .agents/skills/review-pr-todo/scripts/mine.mjs: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
+  .agents/skills/review-pr-todo/scripts/pr-todo.mjs: sha256:402f0a20f5006ddceb02beca9515fef045bbcd3f3d1efba03710ea254c3a6e7d
+  .agents/skills/review-pr-todo/scripts/recap.mjs: sha256:3a38c667fca8298c9dd727607c2bfbd54a71d0cc1f63074b2526bf590147829f
+  .agents/skills/review-pr-todo/scripts/review.mjs: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
+  .agents/skills/spec-component-api/SKILL.md: sha256:1aa8823caea0e101f795491d848d1f885cdd130979fbfbda924e55576cd4020c
+  .agents/skills/spec-feature-issue/SKILL.md: sha256:d4a0178fdfd4cf0f06a8923457c5161ce9fb5d5e353b01e71f223c6592cc7033
+  .agents/skills/test-e2e-writing/SKILL.md: sha256:0282d491a4e42ac4cb481d159d155d1340f82052e75d8f4cc2e9e953fc0f64ed
+  .agents/skills/test-qa-story-writing/SKILL.md: sha256:cd0785dbc5c0efb913c6398982e34e96d7d26a2b837886782520c2337de8c658
+  .agents/skills/test-unit-writing/SKILL.md: sha256:521d6504bc81407a6fb07af08d3905849a7d585a0a60378819ef46a5b151f287
   .claude/rules/scss.md: sha256:1009bc6e904f6cb7cad693afc467b9836b9aaf4166de73948707e4a319b69825
-  .claude/skills/analyze-bug-report/SKILL.md: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
-  .claude/skills/analyze-bug-report/scripts/bug-report.sh: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
-  .claude/skills/audit-pr/SKILL.md: sha256:5371c5c01a5627ecacea9f4d91ec6aec54a0fe89de34a836eccedcf4486274ee
-  .claude/skills/breaking-luccasa/SKILL.md: sha256:f738a088cd57428dca98ae07b2c6b03b8ae11f98fb3daf73912cb6bb87d61acc
-  .claude/skills/breaking-luccasa/scripts/extract-surface.mjs: sha256:7716f43349a211ef6c47e72d4bc13fded64dc01009b218737c84aba0d398fb2e
-  .claude/skills/breaking-luccasa/scripts/search-usages.mjs: sha256:1ffc7d444ce2b5a1d14c1a296e746d5a647dcf4ec82526fafb7f5c89be147a9c
-  .claude/skills/create-feature-issue/SKILL.md: sha256:5c0678f453811777c20b061dddc1378d6b627c3ac9ea9ea5048380d7cdb12299
-  .claude/skills/deprecate/SKILL.md: sha256:747d146e8b3223010bc7fb97ad4b0abd6dd66b5bbcded45ed3452ba7581a0413
-  .claude/skills/draft-component-api/SKILL.md: sha256:a205c55290f8240eb15597ca7ce0654da3d3cdad74d2e34b125ff918545495fb
-  .claude/skills/generate-e2e-test/SKILL.md: sha256:a2b9936f4418219e213f081842da10d192b1a29e90ee7e75b58276a04a78d752
-  .claude/skills/generate-migration-skill/SKILL.md: sha256:fad430f92d8e718cb7b42239fd0759983176bef912df5113344b1d973defbada
-  .claude/skills/generate-migration-skill/references/template.md: sha256:f730e7d6f2ec6b19095982d1efe9fe598c3c0ed38d0605184e9f65a50fcc7ce5
-  .claude/skills/generate-migration-skill/scripts/dry-run.mjs: sha256:a9d31127003b02cb3f485369c76f7ca80afe30685a0f25de11cc9c245b0dd120
-  .claude/skills/generate-migration-skill/scripts/list-version-prs.mjs: sha256:f09f351cb618fa2d09828b1b45072c5bf7ad6f695d273df1fc0b2dce17a5b4bf
-  .claude/skills/generate-migration-skill/scripts/publish-skill.mjs: sha256:96dfe0d743a976106d05baf01ff68f7ea2148d336e8992cb2055ccb92bf5ba1a
-  .claude/skills/generate-story-qa/SKILL.md: sha256:719043bf6135454235e673a4afd2e7b1eed1ba3924cf76af7cd340b5e1111ee5
-  .claude/skills/generate-story/SKILL.md: sha256:7833d627812cb886ddd1c374a6fd711e64dcbc51fe4e0bd9b0d96ce9fae55451
-  .claude/skills/generate-test/SKILL.md: sha256:c715db7bbef11f83c8f1d48884403f43b4f1871871bdd8a742871af6d03b915b
-  .claude/skills/generate-version-changelog-markdown/SKILL.md: sha256:b8b896da428099f04be64aaacd4814d8e256ce110e27fbb1abf0e7bd2f0cfc7d
-  .claude/skills/generate-version-changelog-markdown/references/breaking.md: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
-  .claude/skills/generate-version-changelog-markdown/references/classification.md: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
-  .claude/skills/generate-version-changelog-markdown/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
-  .claude/skills/generate-version-changelog-markdown/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
-  .claude/skills/generate-version-changelog-markdown/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
-  .claude/skills/pr-todo/SKILL.md: sha256:46e6ff0a66d90248bb7594cdd078c8560155a4af954c6f164f3bb51d12b91ce3
-  .claude/skills/pr-todo/scripts/extra.mjs: sha256:1cee3f7a765030885805433374fcd84aaa89708bd74dbf73a935a291d2a04c2b
-  .claude/skills/pr-todo/scripts/gh.mjs: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
-  .claude/skills/pr-todo/scripts/mine.mjs: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
-  .claude/skills/pr-todo/scripts/pr-todo.mjs: sha256:0013d70d2066ee2ce1c0ad195db005f9b195f136ff770a6cccb460ebd898fd05
-  .claude/skills/pr-todo/scripts/recap.mjs: sha256:e7e5885a06edcd88631a387c22340c4c079a391832c3a5e9731ae83504f37317
-  .claude/skills/pr-todo/scripts/review.mjs: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
-  .claude/skills/qa-luccasa/SKILL.md: sha256:e2eb2e70a8349fb11930c99e7526cbb6d7e927187fae95e83fb76fc062ba123f
-  .claude/skills/qa-luccasa/scripts/lib.mjs: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
-  .claude/skills/qa-luccasa/scripts/qa-luccasa.mjs: sha256:a82c8d5d428b84f093abb2ec24edb1351b7da10d70784ec3c55d14d1f805ded7
-  .claude/skills/qa-luccasa/scripts/qa-luccasa.test.mjs: sha256:e59464e9708d9f3fde8a891e3d32fcce83d07c82f7a0313a66562cbe959a3b60
-  .claude/skills/recette-pr-feature/SKILL.md: sha256:f0f18ddd0a2dcb445bac0a2a4a5dd0427c336dd5893812699c92d9dec0d699e0
-  .claude/skills/recette-pr-feature/scripts/feature-context.mjs: sha256:5c3579a148031da973d2ca6f7f87342ff26d5817e5c5a19ac1c4ea894b9b530f
-  .claude/skills/recette-pr-fix/SKILL.md: sha256:7578b23e5bcf7d28afa547f63d007ceec4463b2282ae25caf9b60d6f9013b6f9
-  .claude/skills/recette-pr-fix/scripts/branch-context.mjs: sha256:b1bb3a81895a0f763dacf66c078a2b4452d6abce3af5e0c757db97879f79594f
-  .claude/skills/recette-pr-fix/scripts/gate.mjs: sha256:1b846688024ad40bf653ba44a4f7c84f08234b4cbb2ccc759565bbc6af4ce06d
-  .claude/skills/recette-pr-fix/scripts/lib/a11y.mjs: sha256:1a6cbfe49d18481ca0d84dd03e1a5d7838860e1e4633677a5ad9f40a3d47fcfb
-  .claude/skills/recette-pr-fix/scripts/lib/capture.mjs: sha256:3d605530d0af6dadf82c866d3d2e7e52dd616c6332aa11a34e0624c3776edf3a
-  .claude/skills/recette-pr-fix/scripts/lib/storybook.mjs: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
-  .claude/skills/recette-pr-fix/scripts/prove.mjs: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
-  .claude/skills/recette-pr-fix/scripts/regression-check.mjs: sha256:c46ade835b6e405b63eb353f02a3c80507e085a0234ac98a97830d153a908719
-  .claude/skills/release/SKILL.md: sha256:dbe94e6831107364f5affd541b8682269091271c1a14b63c374df021e1673e7e
+  .claude/skills/debt-bug-analysis/SKILL.md: sha256:53db669a77cef3d9660b47e4156af8019f59e524a4a23e83ab4474571f4e4294
+  .claude/skills/debt-bug-analysis/scripts/bug-report.sh: sha256:6f396eec2686af0977b7730d7fc68dd791825807b8ae9f4bb454efd6b787ff7b
+  .claude/skills/dev-deprecation/SKILL.md: sha256:29ab1b9510d82a886b05619a142ecc496a818ada12cf6f22d74553dd007c033f
+  .claude/skills/dev-life-cycle-update/SKILL.md: sha256:36c1c61c4ae160d75263d87eba55d4511152ec83c61b1f98dfeb57bcab3567b9
+  .claude/skills/dev-life-cycle-update/scripts/components.mjs: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
+  .claude/skills/dev-life-cycle-update/scripts/generate.mjs: sha256:e5a258a851861398e5a711df19c8a9003ceb0472af5d1f83a55481176db1c387
+  .claude/skills/dev-life-cycle-update/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
+  .claude/skills/dev-life-cycle-update/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
+  .claude/skills/doc-story-writing/SKILL.md: sha256:b638942a6e08e20a9a782bd93e3f6e9d1cc8ff7b06a775457a36741d832b67e0
+  .claude/skills/qa-feature-check/SKILL.md: sha256:0d45cda78f60650e725ebbbfd781b8ea200d21ee0639ffbd2f5753cb70981b7f
+  .claude/skills/qa-feature-check/scripts/feature-context.mjs: sha256:20764786f54cd67ad8cb9e5a11f1bb8f370225d200241b0aed484a7acc05d214
+  .claude/skills/qa-fix-check/SKILL.md: sha256:0fd0c4b998bbc4bbc7c906c5ae9031182cb9759cc0b5541d53a97462f567ad5f
+  .claude/skills/qa-fix-check/scripts/branch-context.mjs: sha256:992c71413c3d583f4cb82561daeb65799fb948974da366216b41dbcca9e7e4a0
+  .claude/skills/qa-fix-check/scripts/gate.mjs: sha256:f3f51429984c1402627114dbcf07a305b29a4d42e232d0f4978118e843c078d7
+  .claude/skills/qa-fix-check/scripts/lib/a11y.mjs: sha256:1a6cbfe49d18481ca0d84dd03e1a5d7838860e1e4633677a5ad9f40a3d47fcfb
+  .claude/skills/qa-fix-check/scripts/lib/capture.mjs: sha256:3d605530d0af6dadf82c866d3d2e7e52dd616c6332aa11a34e0624c3776edf3a
+  .claude/skills/qa-fix-check/scripts/lib/storybook.mjs: sha256:f219550af5f5c0888b50865b79f032dfdb5bfc4c29342855d3a0d6ed6ad6217c
+  .claude/skills/qa-fix-check/scripts/prove.mjs: sha256:90b2bcbdfb09d9b6bf3d3a2f52f7afd1d3505cf38a81db166ce8d2c87b50a0b3
+  .claude/skills/qa-fix-check/scripts/regression-check.mjs: sha256:1c5a983ae6a75f6419f8369f1eb3c749aef9d1d0990a42fa4a7f54260a00cc32
+  .claude/skills/qa-luccasa-breaking-check/SKILL.md: sha256:4dbd1c2af570ff7d3ec9892054f837202c08df676ea3b899651f629f665fe87a
+  .claude/skills/qa-luccasa-breaking-check/scripts/extract-surface.mjs: sha256:d651c0eff6a5803728d0f3fcc3fbf59f60d79e35050b8d7b0ef77be80e44a268
+  .claude/skills/qa-luccasa-breaking-check/scripts/search-usages.mjs: sha256:a3dfa656d8b93751fd173e0e931283a7bd2b865a411d0b298f7353d83198aa15
+  .claude/skills/release-component-changelogs/SKILL.md: sha256:7899901d5599cbedc285b4963cc0745de3c3f399077cb6df8d189952afec92e6
+  .claude/skills/release-luccasa-qa/SKILL.md: sha256:8bd8e4be10c4cbdaab1d43ea1973e5c35b68ac5e51708439dc92911dccfd2187
+  .claude/skills/release-luccasa-qa/scripts/lib.mjs: sha256:926638796b645dfb030f74deecb6c29a851a26541240bc9d3e56dccc7b3829d1
+  .claude/skills/release-luccasa-qa/scripts/qa-luccasa.mjs: sha256:9f63ea8fbcbe638383986283bd8305285c85ef85a7b9a6ee24bb716ca46c41d3
+  .claude/skills/release-luccasa-qa/scripts/qa-luccasa.test.mjs: sha256:79b65f1ae6d23fe2c6288b7fb2f814ec51e35e2428fa8b17610109c4417512b3
+  .claude/skills/release-migration-skill-writing/SKILL.md: sha256:51de2fb636c4d1c3ba8d9150444225764d2bdfeb5a192ff553fde36ed12fe3e4
+  .claude/skills/release-migration-skill-writing/references/template.md: sha256:b63a7391dcec45f4318e27cc72789eac27ed41b083ccbe416615c889287b73ab
+  .claude/skills/release-migration-skill-writing/scripts/dry-run.mjs: sha256:2cd7c31cdfa46e4c5c7c701d6a8c44b58fd6b2faa2e6f9a7e2f053e81a745052
+  .claude/skills/release-migration-skill-writing/scripts/list-version-prs.mjs: sha256:884db272ffc0718bbaa7b1ecf4849aab56e735b802d0a0bdf6ffcdae0a1cfec1
+  .claude/skills/release-migration-skill-writing/scripts/publish-skill.mjs: sha256:18effe3a81f58288eaeedb70817a0c8bbdec1e1846fed86e99979c7e43b934e5
+  .claude/skills/release-notes-writing/SKILL.md: sha256:345f12be9ed9033982585d6435912b21fc11dc9ecbb65a6ed89588d4f76e7aa7
+  .claude/skills/release-notes-writing/references/breaking.md: sha256:1fa0417df912cb8de70e51741e3e35e34811651c6ceb95d04af99c273cb528eb
+  .claude/skills/release-notes-writing/references/classification.md: sha256:2cb1c4456853026f9b5bab3614137c449a941e926c585e0184ac3dce675d9d6b
+  .claude/skills/release-notes-writing/references/examples.md: sha256:c92edfa544f46d291bbb46a47599614cead2707fbf981b767129075dfbf926c9
+  .claude/skills/release-notes-writing/references/naming.md: sha256:d099b39823566f17aded97e168cbcafe3fb34f7d883d3e61b2f573f7def12088
+  .claude/skills/release-notes-writing/references/writing.md: sha256:aab0820b0223143c5700ba423cc1d8f851938c68ccc6ba70281bc2d1e2845a87
+  .claude/skills/release/SKILL.md: sha256:7f0af3ba61addeaa19b0b6b835026d6438b500c17f1142ff503b770b548555c9
   .claude/skills/release/scripts/new-inputs.sh: sha256:983cc2e1c193267d15f70d49258eaa6ba2e809ae1c4cee8bf673abf59573f893
-  .claude/skills/update-components-changelog/SKILL.md: sha256:971c3dcdfa5f190f25cf17e105e099a76c13335b955823f2008613f98d245592
-  .claude/skills/update-deprecated-doc/SKILL.md: sha256:27a5e11483a5f4dd928efe66f5e1fc144b4231e0c82169c254365578c431e041
-  .claude/skills/update-deprecated-doc/scripts/components.mjs: sha256:a137a939507488be6b64c3765ec6caad17234a18797132274f76295f7f0f12a0
-  .claude/skills/update-deprecated-doc/scripts/generate.mjs: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
-  .claude/skills/update-deprecated-doc/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
-  .claude/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
+  .claude/skills/review-pr-audit/SKILL.md: sha256:ab11f98b6b1985bc0e4f1b465b239cd2998b027ccff249fd5f4484279e8a71cc
+  .claude/skills/review-pr-todo/SKILL.md: sha256:1bcd75709fdbb3fc33914931774f91a62e4521bc6c1f45e7d93c5ed82d6a2932
+  .claude/skills/review-pr-todo/scripts/extra.mjs: sha256:951a995b19e41807663baaef54f1d0bf04ee6f98db05f1ebc5fc1cc3ddfb1a8d
+  .claude/skills/review-pr-todo/scripts/gh.mjs: sha256:5fe024f1c69e61813bf668ddf7de6ef9beeb10ad2c594797f25865fdb2dcfded
+  .claude/skills/review-pr-todo/scripts/mine.mjs: sha256:534f2183e8ec2b3c4fb0793738e1078271b012120b2c6657c9cf5198ea8e3973
+  .claude/skills/review-pr-todo/scripts/pr-todo.mjs: sha256:402f0a20f5006ddceb02beca9515fef045bbcd3f3d1efba03710ea254c3a6e7d
+  .claude/skills/review-pr-todo/scripts/recap.mjs: sha256:3a38c667fca8298c9dd727607c2bfbd54a71d0cc1f63074b2526bf590147829f
+  .claude/skills/review-pr-todo/scripts/review.mjs: sha256:80a40d2fcee52d255fb4fafaebf34cc96bf832b592b6d798dfc8427d993e3db0
+  .claude/skills/spec-component-api/SKILL.md: sha256:1aa8823caea0e101f795491d848d1f885cdd130979fbfbda924e55576cd4020c
+  .claude/skills/spec-feature-issue/SKILL.md: sha256:d4a0178fdfd4cf0f06a8923457c5161ce9fb5d5e353b01e71f223c6592cc7033
+  .claude/skills/test-e2e-writing/SKILL.md: sha256:0282d491a4e42ac4cb481d159d155d1340f82052e75d8f4cc2e9e953fc0f64ed
+  .claude/skills/test-qa-story-writing/SKILL.md: sha256:cd0785dbc5c0efb913c6398982e34e96d7d26a2b837886782520c2337de8c658
+  .claude/skills/test-unit-writing/SKILL.md: sha256:521d6504bc81407a6fb07af08d3905849a7d585a0a60378819ef46a5b151f287
   .github/instructions/scss.instructions.md: sha256:f34df9b086c1cf16dd66ad6ef83ce47998d61de495c64c40037e0d63ff2c499d

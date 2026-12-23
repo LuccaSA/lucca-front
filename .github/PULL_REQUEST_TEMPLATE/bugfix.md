@@ -20,7 +20,7 @@ Optional: root cause and where to start reading.
 
 Done by the author before asking for a review.
 
-<!-- With Claude Code, run the recette-pr-fix skill before opening the PR: it checks these points and posts the visual proof. -->
+<!-- With Claude Code, run the qa-fix-check skill before opening the PR: it checks these points and posts the visual proof. -->
 
 - [ ] Root cause is identified and understood
 - [ ] A test fails without the fix, or a before/after visual proof is posted

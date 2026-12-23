@@ -33,7 +33,7 @@ Annoncer en une ligne : type, branche source, `PREV_TAG`, étapes qui vont s'ex�
 
 ## Étape 1 — Changelog GitHub (tous types)
 
-Lancer le skill `generate-version-changelog-markdown` (outil `Skill`) avec la version du milestone (`22.1`, `22.0.6`…).
+Lancer le skill `release-notes-writing` (outil `Skill`) avec la version du milestone (`22.1`, `22.0.6`…).
 
 Il produit un bloc markdown à copier-coller : le reprendre tel quel dans le rapport final. Le garder aussi sous la main, les étapes 3 et 5 s'en servent (sections `✅ Actions required to update`, `💥`, `💀 Deprecated`, `🤖 Schematics`).
 
@@ -59,7 +59,7 @@ Si `withChangelog` est vide (release purement technique ou documentaire), le dir
 
 ### Mise à jour
 
-Appliquer le skill `update-components-changelog` à chacun de ces composants, avec **une seule adaptation** : la version `X.Y.Z` n'est pas encore taguée, mais c'est elle qu'on documente. Les commits de `<PREV_TAG>..origin/<branche source>` vont sous `### X.Y.Z`, au lieu d'être écartés comme « non publiés ». Les versions déjà publiées et non documentées suivent la règle normale du skill.
+Appliquer le skill `release-component-changelogs` à chacun de ces composants, avec **une seule adaptation** : la version `X.Y.Z` n'est pas encore taguée, mais c'est elle qu'on documente. Les commits de `<PREV_TAG>..origin/<branche source>` vont sous `### X.Y.Z`, au lieu d'être écartés comme « non publiés ». Les versions déjà publiées et non documentées suivent la règle normale du skill.
 
 Recouper avec le changelog de l'étape 1 : une entrée de composant sans PR correspondante dans le milestone (ou l'inverse) est signalée, pas tranchée en silence.
 
@@ -305,7 +305,7 @@ Un tableau, une ligne par changement : composant, changement, PR, proposition (s
 
 ### Skill de migration
 
-Une fois le choix fait, lancer le skill `generate-migration-skill` pour la version, avec la liste retenue : chaque schematic, existant ou à écrire, devient une étape « schematic » du skill `lucca-front-migrate-X-Y`, et chaque section devient une étape « manuelle ». Lui transmettre aussi ce qui a été écarté pour plus tard.
+Une fois le choix fait, lancer le skill `release-migration-skill-writing` pour la version, avec la liste retenue : chaque schematic, existant ou à écrire, devient une étape « schematic » du skill `lucca-front-migrate-X-Y`, et chaque section devient une étape « manuelle ». Lui transmettre aussi ce qui a été écarté pour plus tard.
 
 ---
 
