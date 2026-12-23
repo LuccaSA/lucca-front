@@ -20,7 +20,7 @@ describe('lu-callout Migration', () => {
 
 	it('should change nothing on a second run', async () => {
 		// Arrange
-		const files = ['/converted.component.html', '/converted.component.ts', '/loose.component.html', '/loose.component.ts', '/not-converted.component.html', '/not-converted.component.ts', '/inline.component.ts', '/aliased.component.ts'];
+		const files = ['/converted.component.html', '/converted.component.ts', '/loose.component.html', '/loose.component.ts', '/not-converted.component.html', '/not-converted.component.ts', '/inline.component.ts', '/quoted.component.ts', '/aliased.component.ts'];
 		const tree = createTreeFromFolder(path.join(testsRoot, 'output'));
 		const before = files.map((file) => tree.readText(file));
 

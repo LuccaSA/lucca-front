@@ -73,6 +73,8 @@ interface TemplateContext {
 	needs: Set<string>;
 	/** Whether a converted callout dropped a lu-icon: IconComponent may no longer be needed. */
 	droppedIcon: boolean;
+	/** Whether the template is an inline string between quotes: the new attributes hold double quotes, and escapes shift the offsets. */
+	quoted: boolean;
 	entries: CalloutReportEntry[];
 }
 
@@ -115,7 +117,7 @@ export function migrateComponent(path: string, content: string, tree: Tree, entr
 			files.add(file);
 
 			if (!templates.has(file)) {
-				const context: TemplateContext = { file, fileContent: template.content, offset: 0, needs: new Set(), droppedIcon: false, entries };
+				const context: TemplateContext = { file, fileContent: template.content, offset: 0, needs: new Set(), droppedIcon: false, quoted: false, entries };
 				const migrated = migrateTemplate(template.content, context);
 				templates.set(file, { needs: context.needs, droppedIcon: context.droppedIcon });
 
@@ -132,7 +134,7 @@ export function migrateComponent(path: string, content: string, tree: Tree, entr
 	const result = applyUpdates(
 		content,
 		extractNgTemplates(sourceFile).map((template) => {
-			const context: TemplateContext = { file: path, fileContent: content, offset: template.offsetStart, needs, droppedIcon: false, entries };
+			const context: TemplateContext = { file: path, fileContent: content, offset: template.offsetStart, needs, droppedIcon: false, quoted: /["']/.test(content.charAt(template.offsetStart - 1)), entries };
 			const newContent = migrateTemplate(template.content, context);
 			droppedIcon ||= context.droppedIcon;
 			migratedTemplates.push(newContent);
@@ -211,11 +213,14 @@ function migrateTemplate(template: string, context: TemplateContext): string {
 
 	return updateContent(template, (updates) => {
 		new HtmlAst(template).visitNodes((node) => {
-			if (!isInterestingNode(node) || !getClasses(node).includes('callout')) {
+			if (!isInterestingNode(node) || !(getClasses(node).includes('callout') || getInterpolatedClasses(template, node).includes('callout'))) {
 				return;
 			}
 
 			const analysis = analyzeCallout(template, node);
+			if (context.quoted) {
+				analysis.blockers.push('inline template between quotes, use backticks');
+			}
 			report(analysis, context);
 
 			if (analysis.blockers.length === 0 && analysis.update) {
@@ -261,7 +266,9 @@ function analyzeCallout(template: string, node: TmplAstElement): Analysis {
 	for (const attribute of getAttributes(template, node)) {
 		const { name, value } = attribute;
 
-		if (name === 'class') {
+		if (name === 'class' && value.includes('{{')) {
+			blockers.push('interpolated class, lu-callout sets its classes from its inputs');
+		} else if (name === 'class') {
 			classIndex = kept.length;
 			for (const cls of value.split(/\s+/).filter(Boolean)) {
 				const palette = cls.match(/^palette-(.+)$/)?.[1];
@@ -345,6 +352,14 @@ function analyzeCallout(template: string, node: TmplAstElement): Analysis {
 		const heading = analyzeTitle(template, title, blockers);
 		if (heading !== null) {
 			inputs.push(`heading="${heading}"`);
+			// A native heading keeps its level: without headingLevel, lu-callout renders its title as a paragraph.
+			const level = title.name.match(/^h([1-6])$/)?.[1];
+			if (level) {
+				inputs.push(`headingLevel="${level}"`);
+			}
+		}
+		if (getAttributes(template, node).some(({ name }) => name === 'i18n')) {
+			blockers.push('i18n on the callout, the title would leave the translated content: add i18n-heading by hand');
 		}
 		if (body.indexOf(title) > 0) {
 			blockers.push('title after the content, lu-callout shows it first');
@@ -364,6 +379,10 @@ function analyzeCallout(template: string, node: TmplAstElement): Analysis {
 		if (!description.endSourceSpan || description.endSourceSpan.start.offset === description.startSourceSpan.start.offset) {
 			blockers.push('empty callout-content-description, its content is set elsewhere');
 		}
+	}
+
+	if (descriptions.length > 1) {
+		blockers.push('several callout-content-description, unwrapping them would merge their paragraphs');
 	}
 
 	if (descriptions.length === 1 && body.length === 1 && blockers.length === 0) {
@@ -615,6 +634,12 @@ function isMeaningful(node: TemplateNode): boolean {
 
 function getClasses(node: TmplAstElement): string[] {
 	return (node.attributes.find((attribute: { name: string }) => attribute.name === 'class')?.value ?? '').split(/\s+/).filter(Boolean);
+}
+
+/** Static classes of a `class` attribute that also holds interpolations: Angular turns it into a binding. */
+function getInterpolatedClasses(template: string, node: TmplAstElement): string[] {
+	const value = getAttributes(template, node).find(({ name, value }) => name === 'class' && value.includes('{{'))?.value ?? '';
+	return value.replace(/\{\{[\s\S]*?\}\}/g, ' ').split(/\s+/).filter(Boolean);
 }
 
 function hasClass(node: TemplateNode, cls: string): boolean {

@@ -32,7 +32,11 @@ Line numbers refer to the files before the migration.
 | not-converted.component.html:25 | not converted | classes or attributes on callout-content-description, lu-callout renders its own |
 | not-converted.component.html:30 | not converted | callout without content |
 | not-converted.component.html:31 | not converted | (click) on the icon, lu-callout draws its own lu-icon |
+| not-converted.component.html:37 | not converted | interpolated class, lu-callout sets its classes from its inputs |
+| not-converted.component.html:38 | not converted | i18n on the callout, the title would leave the translated content: add i18n-heading by hand |
+| not-converted.component.html:44 | not converted | several callout-content-description, unwrapping them would merge their paragraphs |
 | overridden.component.html:1 | to review | content outside callout-content, check the rendering; overridden.component.scss styles the callout, check that it still applies |
+| quoted.component.ts:5 | not converted | inline template between quotes, use backticks |
 | shared-imports.component.ts:6 | to review | content outside callout-content, check the rendering; imports is not an array, add CalloutComponent to it by hand |
 
 ## Style overrides
