@@ -108,6 +108,14 @@
         "description": "Remplacement des loading HTML par `<lu-loading>`"
       }
     },
+    "lu-skeleton": {
+      "description": "Migrate HTML skeletons to lu-skeleton-text and lu-skeleton-shape, and write a migration report",
+      "factory": "./lu-skeleton/index",
+      "schema": "./lu-skeleton/schema.json",
+      "documentation": {
+        "description": "Remplacement des skeletons HTML (`.skeleton`) par `<lu-skeleton-text>` et `<lu-skeleton-shape>`, avec un rapport de migration."
+      }
+    },
     "lu-container": {
       "description": "Migrate HTML container to the new lu-container component",
       "factory": "./lu-container/index",

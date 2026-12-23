@@ -15,6 +15,7 @@
 | lu-checkbox-switch | `ng generate @lucca-front/ng:lu-checkbox-switch` | Replace the deprecated .checkbox and .switch with lu-checkbox-input and lu-switch-input in a lu-form-field, and write a migration report |
 | lu-label | `ng generate @lucca-front/ng:lu-label` | Replace the deprecated .label with lu-numeric-badge, lu-status-badge or lu-tag, and write a migration report |
 | lu-link | `ng generate @lucca-front/ng:lu-link` | Replace HTML links (.link) with the luLink component, and write a migration report |
+| lu-skeleton | `ng generate @lucca-front/ng:lu-skeleton` | Migrate HTML skeletons to lu-skeleton-text and lu-skeleton-shape, and write a migration report |
 | menu | `ng generate @lucca-front/ng:menu` | Migrate the deprecated .menu classes to .horizontalNavigation. |
 | no-value | `ng generate @lucca-front/ng:no-value` | Replace the dashes of empty Lucca Front table cells with the lu-no-value component |
 | reorder | `ng generate @lucca-front/ng:reorder` | Make cdkDropList lists accessible with luReorder: keyboard and menu moves, announcements |
@@ -41,6 +42,7 @@
 | lu-link | `ng generate @lucca-front/ng:lu-link` | Replace HTML links (.link) with the luLink component, and write a migration report | — |
 | lu-loading | `ng generate @lucca-front/ng:lu-loading` | Migrate HTML loading to the new lu-loading component | 21.1 |
 | lu-select | `ng generate @lucca-front/ng:lu-select` | Migrate lu-select into lu-simple-select and lu-multiple-select where possible. | 19.2 |
+| lu-skeleton | `ng generate @lucca-front/ng:lu-skeleton` | Migrate HTML skeletons to lu-skeleton-text and lu-skeleton-shape, and write a migration report | — |
 | lu-text-input | `ng generate @lucca-front/ng:lu-text-input` | Migrate deprecated textfield into lu-text-input where possible. | 21.0 |
 | menu | `ng generate @lucca-front/ng:menu` | Migrate the deprecated .menu classes to .horizontalNavigation. | 22.2 |
 | new-icons | `ng generate @lucca-front/ng:new-icons` | Replace old icon names with new ones. | 17.2 |
