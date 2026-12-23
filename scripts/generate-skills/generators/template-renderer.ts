@@ -271,7 +271,7 @@ function buildStoryContext(slug: string, example: StoryExample, scssImport?: str
 	// ZeroHeight can supply TypeScript for one.
 	const curated = example.zhTsImports ?? [];
 	const storyImports = isHtml ? [] : example.imports;
-	const tsLines = dedupe(curated.length > 0 ? [...curated, ...missingComponentImports(storyImports, curated)] : storyImports);
+	const tsLines = mergeImportsByModule(dedupe(curated.length > 0 ? [...curated, ...missingComponentImports(storyImports, curated)] : storyImports));
 
 	return {
 		slug,
@@ -285,6 +285,41 @@ function buildStoryContext(slug: string, example: StoryExample, scssImport?: str
 		scssImport: scssLines.length > 0 ? scssLines.join('\n') : undefined,
 		snippets: example.zhSnippets ?? [],
 	};
+}
+
+/**
+ * Merges the named imports of a same module into one line, keeping the order in which modules and
+ * symbols first appear. Several ZeroHeight tabs can land on the same example, each with its own
+ * import of the entrypoint: `modal` printed `ILuModalContent` from `@lucca-front/ng/modal` three
+ * times, which `dedupe` could not catch since the lines differ. Lines that are not plain named
+ * imports (`import type`, default or namespace imports) are kept as they are.
+ */
+export function mergeImportsByModule(lines: string[]): string[] {
+	const namedImport = /^import\s*\{([^}]*)\}\s*from\s*(['"])([^'"]+)\2;?$/;
+	const symbolsByModule = new Map<string, string[]>();
+	const output: (string | { module: string })[] = [];
+
+	for (const line of lines) {
+		const match = namedImport.exec(line.trim());
+		if (!match) {
+			output.push(line);
+			continue;
+		}
+		const module = match[3];
+		const symbols = match[1]
+			.split(',')
+			.map((name) => name.trim())
+			.filter(Boolean);
+		const known = symbolsByModule.get(module);
+		if (known) {
+			known.push(...symbols.filter((name) => !known.includes(name)));
+		} else {
+			symbolsByModule.set(module, [...symbols]);
+			output.push({ module });
+		}
+	}
+
+	return output.map((entry) => (typeof entry === 'string' ? entry : `import { ${symbolsByModule.get(entry.module).join(', ')} } from '${entry.module}';`));
 }
 
 /**

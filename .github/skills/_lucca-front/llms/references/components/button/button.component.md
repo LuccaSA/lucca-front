@@ -65,7 +65,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 La directive `luButton` peut être utilisée sur un élément `<button>`, tout comme sur un élément `<a>` si le style du bouton nécessite d'être appliqué sur ce dernier.
 
 ```js
-import { ButtonComponent } from "@lucca-front/ng/button";
+import { ButtonComponent } from '@lucca-front/ng/button';
 ```
 
 ```html
@@ -75,7 +75,7 @@ import { ButtonComponent } from "@lucca-front/ng/button";
 ### Counter
 
 ```js
-import { ButtonComponent } from "@lucca-front/ng/button";
+import { ButtonComponent } from '@lucca-front/ng/button';
 import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 ```
 
@@ -89,7 +89,7 @@ import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 ### Icon
 
 ```js
-import { ButtonComponent } from "@lucca-front/ng/button";
+import { ButtonComponent } from '@lucca-front/ng/button';
 import { IconComponent } from '@lucca-front/ng/icon';
 ```
 

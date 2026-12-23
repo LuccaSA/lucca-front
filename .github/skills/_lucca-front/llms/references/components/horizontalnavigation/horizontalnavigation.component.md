@@ -44,8 +44,7 @@ import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 ### Navigation tabs
 
 ```js
-import { HorizontalNavigationComponent, HorizontalNavigationTabComponent } from '@lucca-front/ng/horizontal-navigation';
-import { HorizontalNavigationLinkDirective } from '@lucca-front/ng/horizontal-navigation';
+import { HorizontalNavigationComponent, HorizontalNavigationTabComponent, HorizontalNavigationLinkDirective } from '@lucca-front/ng/horizontal-navigation';
 ```
 
 ```html

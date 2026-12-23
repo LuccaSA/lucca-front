@@ -10,8 +10,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { ILuModalContent } from '@lucca-front/ng/modal';
-import { LuSidepanel, LuSidepanelModule } from '@lucca-front/ng/sidepanel';
-import { ILuSidepanelContent, LuSidepanel, LuSidepanelModule } from '@lucca-front/ng/sidepanel';
+import { LuSidepanel, LuSidepanelModule, ILuSidepanelContent } from '@lucca-front/ng/sidepanel';
 ```
 
 ```html
@@ -33,7 +32,6 @@ import { ILuModalContent, LuModal, LuModalModule } from '@lucca-front/ng/modal';
 import { LuSidepanel, LuSidepanelModule } from '@lucca-front/ng/sidepanel';
 import { LuToastsModule, LuToastsService } from '@lucca-front/ng/toast';
 import { map, shareReplay, timer } from 'rxjs';
-import { LuSidepanelModule } from '@lucca-front/ng/sidepanel';
 ```
 
 ```html
