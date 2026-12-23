@@ -11,7 +11,7 @@ import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { HiddenArgType } from '../../../../../helpers/common-arg-types';
 import { generateInputs, InputAlias, intlArgType, SelectCommonAliasInput, setStoryOptions, useStoryModel } from '../../../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/Simple Select/Angular',
 	decorators: [
 		moduleMetadata({
@@ -31,6 +31,7 @@ export default {
 		},
 		required: {
 			description: 'Marque le champ comme obligatoire.',
+			table: { category: 'inputs (ngModel)' },
 		},
 		placeholder: {
 			description: 'Modifie le placeholder au champ.',
@@ -94,7 +95,7 @@ export default {
 			table: { category: 'inputs', defaultValue: { summary: '0' } },
 		},
 		ignorePresentation: {
-			description: 'Désactive l’affichage par défaut du mode présentation (`presentation` du `lu-form-field`), lorsqu’un composant parent fournit le sien.',
+			description: 'Désactive le mode présentation par défaut (`presentation` du `lu-form-field`) quand un parent fournit le sien.',
 			table: { category: 'inputs', defaultValue: { summary: 'false' } },
 		},
 		autocomplete: {
@@ -162,6 +163,8 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<
 	InputAlias<
 		LuSimpleSelectInputComponent<ILegume> &
@@ -172,7 +175,7 @@ export const Basic: StoryObj<
 		SelectCommonAliasInput
 	>
 > = {
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const { label, hiddenLabel, tooltip, inlineMessage, inlineMessageState, size, width, presentation, ...inputArgs } = args;
 		const model = useStoryModel<ILegume>(allLegumes[0]);
 		return {
@@ -188,9 +191,9 @@ export const Basic: StoryObj<
 					width,
 					presentation,
 				},
-				argTypes,
+				meta.argTypes,
 			)}>
-	<lu-simple-select ${generateInputs(inputArgs, argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()"
+	<lu-simple-select ${generateInputs(inputArgs, meta.argTypes)} (panelOpened)="panelOpened()" (panelClosed)="panelClosed()"
 		(highlightedOption)="highlightedOption($event)" (nextPage)="nextPage()" (addOption)="addOption($event)"
 		[options]="legumes | filterLegumes:clue"
 		(clueChange)="clue = $event; clueChange($event)"

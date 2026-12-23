@@ -1,0 +1,56 @@
+<div>
+	<lu-skeleton-text />
+	<lu-skeleton-text textStyle="bodyS" width="50%" />
+	<lu-skeleton-text textStyle="h2" width="8rem" align="center" />
+	<lu-skeleton-text textStyle="bodyXS" align="end" />
+	<lu-skeleton-text />
+	<lu-skeleton-text textStyle="h2" />
+</div>
+
+<div class="pr-u-displayFlex pr-u-gap100" aria-hidden="true">
+	<lu-skeleton-shape class="pr-u-flexShrink0" shape="circle" size="L" dark />
+	<lu-skeleton-shape dark />
+	<lu-skeleton-shape dark />
+	<lu-skeleton-text dark />
+</div>
+
+<section id="card" class="card is-loading mod-dark">
+	<h3 class="card-title">Title</h3>
+	<lu-skeleton-text class="pr-u-marginBlockEnd100" textStyle="h3" dark />
+	<lu-skeleton-text class="pr-u-margin0" dark />
+</section>
+
+<div>
+	<lu-skeleton-shape class="pr-u-displayBlock" style="inline-size: 100%; --components-skeleton-shape-width: 100%; --components-skeleton-shape-height: 3rem" />
+	<lu-skeleton-shape style="--components-skeleton-shape-width: 2.75rem; --components-skeleton-shape-height: 6rem" />
+	<lu-skeleton-shape class="pr-u-marginBlockEnd100 pr-u-displayBlock" [style.--components-skeleton-shape-height.px]="height" />
+	<lu-skeleton-text style="inline-size: 10ch" dark />
+</div>
+
+<div>
+	@for (line of lines; track line) {
+		<lu-skeleton-text width="60%" />
+		<lu-skeleton-text width="40%" />
+		<lu-skeleton-text [width]="getRandomPercent()" />
+		<lu-skeleton-text [width]="line.width + 'px'" />
+		<lu-skeleton-text width="33%" />
+	}
+	<lu-skeleton-text *ngFor="let line of lines" data-testid="line" />
+</div>
+
+<table class="dataTable is-loading">
+	<tr>
+		<td><lu-skeleton-text /></td>
+	</tr>
+</table>
+
+<div>
+	<lu-skeleton-text dark />
+	<div>
+		<lu-skeleton-text />
+	</div>
+</div>
+
+<div>
+	<lu-skeleton-shape class="pr-u-displayBlock" style="margin-block-end: 1rem" shape="circle" />
+</div>

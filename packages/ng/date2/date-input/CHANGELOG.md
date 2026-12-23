@@ -1,3 +1,23 @@
+### 22.2.0
+
+#### Added
+
+- `defaultValue` input: in a filter pill, the field keeps a neutral look and has no clear button while it holds this value, and clearing it restores this value.
+
+### 22.1.4
+
+#### Fixed
+
+- Escape on an open calendar closes the calendar only, no longer the dialog around it.
+- The calendar always keeps a day reachable by Tab, after a value is written into the field from outside and after zooming in on a period that starts before `min`.
+- The component compiles when bound with signal forms (`[formField]`) to a field without a `min()` or `max()` rule.
+
+### 22.1.3
+
+#### Fixed
+
+- The text field keeps its style outside a `lu-form-field` (in a filter pill, for instance).
+
 ### 22.1.1
 
 #### Fixed

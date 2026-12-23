@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Text cut after a few lines, with a link to show the rest.
+
 ## Import
 
 ```typescript
@@ -31,10 +33,10 @@ import { ReadMoreComponent } from '@lucca-front/ng/read-more';
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `lineClamp` | `lineClamp` | `number` | `5` | — | `luNumberAttribute` | Modifie le nombre de lignes affichées à l’état replié. |
 | `openOnly` | `openOnly` | `boolean` | `false` | — | `luBooleanAttribute` | Empêche la fermeture du composant en masquant le bouton "Lire moins" |
-| `plainText` | `plainText` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les retours à la ligne (`\ `) du contenu au lieu de les fusionner en espaces. Destiné à du texte brut, comme la … |
+| `plainText` | `plainText` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche les retours à la ligne (`\n`) du contenu, pour du texte brut comme la valeur d’un textarea. |
 | `textFlow` | `textFlow` | `boolean` | `false` | — | `luBooleanAttribute` | Applique les espacements du composant Text flow |
 | `surface` | `surface` | `ReadMoreSurface \| string \| null` | `null` | — | — | Modifie la couleur de fond sous le bouton "Lire plus / moins" |
-| `innerContent` | `innerContent` | `null \| string` | `null` | — | — | Passe le contenu de l’exemple via l’input `innerContent` (`string | null`, injecté en innerHTML) au lieu de le projeter … |
+| `innerContent` | `innerContent` | `null \| string` | `null` | — | — | — |
 
 ### Injection tokens
 
@@ -50,7 +52,7 @@ import { ReadMoreComponent } from '@lucca-front/ng/read-more';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 

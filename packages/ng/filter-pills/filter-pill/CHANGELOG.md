@@ -1,3 +1,15 @@
+### 22.2.0
+
+#### Added
+
+- A field holding its `defaultValue` (date inputs, simple and multi-selects) keeps the pill neutral and has no clear button.
+
+### 22.1.3
+
+#### Fixed
+
+- Icons, checkmarks and other generated content no longer disappear in browsers without alternative text support for generated content (Safari before 17.4, Firefox before 128).
+
 ### 22.1.0
 
 #### Added

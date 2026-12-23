@@ -6,6 +6,7 @@ import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { By } from '@angular/platform-browser';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { addDays } from 'date-fns';
+import type { Mock } from 'vitest';
 import { CalendarMode } from '../calendar2/calendar-mode';
 import { DATE_FORMAT, DateFormat } from '../date2.type';
 import { DateInputComponent } from './date-input.component';
@@ -55,6 +56,17 @@ class CalendarModeHostComponent {
 class CalendarModeTwoWayHostComponent {
 	readonly formControl = new FormControl<Date | null>(null);
 	readonly calendarMode = signal<CalendarMode | null>(null);
+}
+
+@Component({
+	template: `<lu-date-input [formControl]="formControl" [defaultValue]="defaultValue" [min]="min()" clearable />`,
+	imports: [ReactiveFormsModule, DateInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class DefaultValueHostComponent {
+	readonly defaultValue = new Date('2024-01-01T00:00:00.000Z');
+	readonly min = signal<Date | null>(null);
+	readonly formControl = new FormControl<Date | null>(new Date('2024-01-01T00:00:00.000Z'));
 }
 
 describe('DateInputComponent', () => {
@@ -526,6 +538,106 @@ describe('DateInputComponent', () => {
 		});
 	});
 
+	describe('Escape', () => {
+		let pageListener: Mock<(event: Event) => void>;
+
+		beforeEach(() => {
+			pageListener = vi.fn();
+			document.addEventListener('keydown', pageListener);
+		});
+
+		afterEach(() => document.removeEventListener('keydown', pageListener));
+
+		function pressEscape(input: HTMLInputElement): void {
+			input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+			fixture.detectChanges();
+		}
+
+		function getPopover(): PopoverDirective {
+			return fixture.debugElement.query(By.directive(PopoverDirective)).injector.get(PopoverDirective);
+		}
+
+		it('should close the calendar without letting Escape reach the page, so a dialog around the field stays open', () => {
+			// Arrange
+			const input = createHost(new FormControl<Date | null>(null));
+			input.focus();
+			input.click();
+			fixture.detectChanges();
+
+			// Act
+			pressEscape(input);
+
+			// Assert
+			expect(getPopover().opened()).toBe(false);
+			expect(pageListener).not.toHaveBeenCalled();
+		});
+
+		it('should let Escape reach the page when the calendar is closed, so a dialog around the field can close', () => {
+			// Arrange
+			const input = createHost(new FormControl<Date | null>(null));
+			input.focus();
+
+			// Act
+			pressEscape(input);
+
+			// Assert
+			expect(pageListener).toHaveBeenCalledOnce();
+		});
+	});
+
+	describe('day reachable by Tab', () => {
+		function openCalendar(input: HTMLInputElement): void {
+			input.focus();
+			input.click();
+			fixture.detectChanges();
+		}
+
+		function closeCalendar(): void {
+			fixture.debugElement.query(By.directive(PopoverDirective)).injector.get(PopoverDirective).close();
+			fixture.detectChanges();
+		}
+
+		// The calendar is rendered in the overlay container, outside of the fixture
+		function getTabbableCell(): HTMLButtonElement | null {
+			return document.querySelector('.calendar-table-body-row-cell-action[tabindex="0"]');
+		}
+
+		it('should give the Tab to the written day when a value is written after the calendar was opened', () => {
+			// Arrange
+			const formControl = new FormControl<Date | null>(new Date(2026, 9, 20));
+			const input = createHost(formControl);
+			openCalendar(input);
+			closeCalendar();
+
+			// Act
+			formControl.setValue(new Date(2026, 1, 10));
+			fixture.detectChanges();
+			openCalendar(input);
+
+			// Assert
+			expect(getTabbableCell()?.textContent).toContain('10');
+		});
+
+		it('should give the Tab to the first month after min when zooming in on a year', () => {
+			// Arrange
+			const input = createHost(new FormControl<Date | null>(new Date(2026, 11, 1)), new Date(2026, 10, 20));
+			openCalendar(input);
+			const dateInput = fixture.debugElement.query(By.directive(DateInputComponent)).componentInstance as DateInputComponent & { changeCalendarMode(calendarMode: CalendarMode | null): void };
+			dateInput.changeCalendarMode('year');
+			fixture.detectChanges();
+			const year2026 = [...document.querySelectorAll<HTMLButtonElement>('[luCalendar2Mode="year"]')].find((button) => button.textContent?.includes('2026'));
+
+			// Act
+			year2026?.click();
+			fixture.detectChanges();
+
+			// Assert
+			const tabbableCell = getTabbableCell();
+			expect(tabbableCell?.getAttribute('lucalendar2mode')).toBe('month');
+			expect(tabbableCell?.disabled).toBe(false);
+		});
+	});
+
 	describe('calendarMode', () => {
 		function createCalendarModeHost(): { host: ComponentFixture<CalendarModeHostComponent>; dateInput: DateInputComponent } {
 			TestBed.configureTestingModule({
@@ -606,6 +718,75 @@ describe('DateInputComponent', () => {
 
 			expect(host.componentInstance.calendarMode()).toBe('year');
 			expect(dateInput.calendarMode()).toBe('year');
+		});
+	});
+
+	describe('defaultValue', () => {
+		function createDefaultValueHost(): { host: ComponentFixture<DefaultValueHostComponent>; dateInput: DateInputComponent } {
+			TestBed.configureTestingModule({
+				imports: [DefaultValueHostComponent],
+				providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			});
+			const host = TestBed.createComponent(DefaultValueHostComponent);
+			host.detectChanges();
+			return { host, dateInput: host.debugElement.query(By.directive(DateInputComponent)).componentInstance as DateInputComponent };
+		}
+
+		function clearer(host: ComponentFixture<DefaultValueHostComponent>): HTMLElement | null {
+			return (host.nativeElement as HTMLElement).querySelector('lu-clear');
+		}
+
+		it('should not offer to clear the default value', () => {
+			const { host, dateInput } = createDefaultValueHost();
+
+			expect(dateInput.isFilterPillDefault()).toBe(true);
+			expect(clearer(host)).toBeNull();
+		});
+
+		it('should restore the default value when clearing', () => {
+			const { host, dateInput } = createDefaultValueHost();
+			host.componentInstance.formControl.setValue(new Date('2024-02-15T00:00:00.000Z'));
+			host.detectChanges();
+
+			expect(dateInput.isFilterPillDefault()).toBe(false);
+			expect(clearer(host)).not.toBeNull();
+
+			dateInput.clear();
+			host.detectChanges();
+
+			expect(host.componentInstance.formControl.value).toEqual(new Date('2024-01-01T00:00:00.000Z'));
+			expect(dateInput.isFilterPillDefault()).toBe(true);
+			expect(clearer(host)).toBeNull();
+		});
+
+		it('should not warn about a selectable default value', () => {
+			const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+			createDefaultValueHost();
+
+			expect(warn).not.toHaveBeenCalled();
+			warn.mockRestore();
+		});
+
+		it('should warn in dev mode about a default value out of the min and max', () => {
+			const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+			const { host } = createDefaultValueHost();
+
+			host.componentInstance.min.set(new Date('2024-06-01T00:00:00.000Z'));
+			host.detectChanges();
+
+			expect(warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('`defaultValue` should be a valid date between `min` and `max`'));
+			warn.mockRestore();
+		});
+
+		it('should not apply the default value when the control is reset to null', () => {
+			const { host, dateInput } = createDefaultValueHost();
+
+			host.componentInstance.formControl.setValue(null);
+			host.detectChanges();
+
+			expect(dateInput.selectedDate()).toBeNull();
+			expect(dateInput.isFilterPillDefault()).toBe(false);
 		});
 	});
 });

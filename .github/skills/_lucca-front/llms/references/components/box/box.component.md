@@ -3,15 +3,20 @@
 **Sommaire**
 
 - Angular
-  - Arrow
-  - Basic
+  - Box basic
+  - Box-disclosure basic
 - HTML/CSS
   - Arrow
   - Basic
+  - Bubble icon
   - Killable
+  - Size s
+  - Themes
   - Toggle
+  - Disclosure basic
+  - Disclosure themes
 
-📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-box-angular-arrow--docs)
+📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-box-angular-basic--docs)
 
 ## Angular
 
@@ -19,37 +24,41 @@ Mots-clés : boîte, conteneur, encadré
 
 Component selector : `lu-box`
 
-### Arrow
-
-```js
-import { BoxComponent } from '@lucca-front/ng/box';
-import { FormFieldComponent } from '@lucca-front/ng/form-field';
-import { RadioComponent, RadioGroupInputComponent } from '@lucca-front/ng/forms';
-```
-
-```html
-<lu-form-field label="Légende" hiddenLabel inline>
-	<lu-radio-group-input [(ngModel)]="example" arrow="neutral">
-		<lu-radio [value]="1">Option A</lu-radio>
-		<lu-radio [value]="2">Option B</lu-radio>
-		<lu-radio [value]="3">Option C</lu-radio>
-	</lu-radio-group-input>
-</lu-form-field>
-<lu-box withArrow neutral>
-	Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam illo nostrum tenetur expedita. Accusantium cumque nisi
-	excepturi eius corporis, iusto quaerat temporibus dolorum necessitatibus laboriosam quidem quibusdam quae aperiam!
-	Vitae!
-</lu-box>
-```
-
-### Basic
+### Box basic
 
 ```js
 import { BoxComponent } from '@lucca-front/ng/box';
 ```
 
 ```html
-<lu-box (killed)="onKilled()">Lorem ipsum dolor sit amet</lu-box>
+<lu-box heading="Title" subheading="Subheading" headingLevel="3">Custom content</lu-box>
+```
+
+### Box-disclosure basic
+
+```js
+import { BOX_THEME, BoxDisclosureComponent } from '@lucca-front/ng/box';
+import { StatusBadgeComponent } from '@lucca-front/ng/status-badge';
+```
+
+```html
+<lu-box-disclosure heading="Title" subheading="Subheading" [metadata]="metadata" (openChange)="onOpenChange($event)">
+	Custom content
+</lu-box-disclosure>
+```
+
+```html
+<lu-box-disclosure
+	heading="Title"
+	subheading="Subheading"
+	[metadata]="customMetadata"
+	(openChange)="onOpenChange($event)"
+>
+	Custom content
+</lu-box-disclosure>
+<ng-template #customMetadata>
+	<lu-status-badge label="Status" palette="success" />
+</ng-template>
 ```
 
 ## HTML/CSS
@@ -91,11 +100,7 @@ Classe CSS : `.box`
 		<div class="form-field-arrow mod-neutral"></div>
 	</div>
 </fieldset>
-<div class="box mod-withArrow mod-neutral">
-	Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam illo nostrum tenetur expedita. Accusantium cumque nisi
-	excepturi eius corporis, iusto quaerat temporibus dolorum necessitatibus laboriosam quidem quibusdam quae aperiam!
-	Vitae!
-</div>
+<div class="box mod-withArrow mod-neutral">Custom content</div>
 ```
 
 ### Basic
@@ -106,9 +111,54 @@ Classe CSS : `.box`
 
 ```html
 <div class="box">
-	Jujubes toppin gvueoat cake cake lemon drops chupa chups sweet roll. Macaroon icing tootsie roll bonbon dragée carrot
-	cake sweet roll. Pie gingerbread jelly beans cotton candy tart lollipop bonbon candy. Bonbon chocolate gingerbread
-	pastry.
+	<div class="box-header">
+		<div class="box-header-text">
+			<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+			<p class="box-header-text-subheading">Subheading</p>
+		</div>
+	</div>
+	<div class="box-slot">Custom content</div>
+</div>
+```
+
+### Bubble icon
+
+```css
+@forward '@lucca-front/scss/src/components/box';
+@forward '@lucca-front/scss/src/components/bubbleIcon';
+```
+
+```html
+<div class="box">
+	<div class="box-header">
+		<span class="bubbleIcon mod-left">
+			<svg
+				class="bubbleIcon-bubble"
+				xmlns="http://www.w3.org/2000/svg"
+				fill="none"
+				width="40"
+				height="40"
+				viewBox="0 0 40 40"
+			>
+				<path
+					class="bubbleIcon-bubble-pathInline"
+					d="M8.02234 5.62248C18.6681.122 39.722-6.44995 39.9931 13.4051c.146 10.9657-1.8566 32.8782-21.3314 24.8746C-1.892 29.8346-5.51213 12.491 8.02234 5.62248"
+				/>
+				<path
+					class="bubbleIcon-bubble-pathBlock"
+					d="M2.25264 16.3895C8.11117 6.4042 21.9332-9.59108 32.4637 7.57789c5.8129 9.48391 15.5505 29.55471-4.5465 32.07901C6.70786 42.3228-5.2602 28.9757 2.25264 16.3895"
+				/>
+			</svg>
+			<span class="bubbleIcon-icon">
+				<span aria-hidden="true" class="lucca-icon icon-fileCopy"></span>
+			</span>
+		</span>
+		<div class="box-header-text">
+			<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+			<p class="box-header-text-subheading">Subheading</p>
+		</div>
+	</div>
+	<div class="box-slot">Custom content</div>
 </div>
 ```
 
@@ -127,9 +177,131 @@ Classe CSS : `.box`
 			<span class="pr-u-mask">Close</span>
 		</button>
 	</div>
-	Jujubes toppin gvueoat cake cake lemon drops chupa chups sweet roll. Macaroon icing tootsie roll bonbon dragée carrot
-	cake sweet roll. Pie gingerbread jelly beans cotton candy tart lollipop bonbon candy. Bonbon chocolate gingerbread
-	pastry.
+	Custom content
+</div>
+```
+
+### Size s
+
+```css
+@forward '@lucca-front/scss/src/components/box';
+```
+
+```html
+<div class="box mod-S">
+	<div class="box-header">
+		<div class="box-header-text">
+			<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+			<p class="box-header-text-subheading">Subheading</p>
+		</div>
+	</div>
+	<div class="box-slot">Custom content</div>
+</div>
+```
+
+### Themes
+
+```css
+@forward '@lucca-front/scss/src/components/box';
+@forward '@lucca-front/scss/src/components/ornament';
+```
+
+```html
+<div class="box">
+	<div class="box-header">
+		<div class="box-header-text">
+			<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+			<p class="box-header-text-subheading">Subheading</p>
+		</div>
+	</div>
+	<div class="box-slot">Custom content</div>
+</div>
+<div class="box mod-neutral">
+	<div class="box-header">
+		<div class="box-header-text">
+			<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+			<p class="box-header-text-subheading">Subheading</p>
+		</div>
+	</div>
+	<div class="box-slot">Custom content</div>
+</div>
+<div class="box mod-sunken">
+	<div class="box-header">
+		<div class="box-header-text">
+			<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+			<p class="box-header-text-subheading">Subheading</p>
+		</div>
+	</div>
+	<div class="box-slot">Custom content</div>
+</div>
+<div class="box">
+	<div class="box-header">
+		<div class="box-header-text">
+			<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+			<p class="box-header-text-subheading">Subheading</p>
+		</div>
+	</div>
+	<div class="box-slot">Custom content</div>
+	<div class="box-illustrations">
+		<div class="ornament">
+			<div
+				class="ornament-back"
+				aria-hidden="true"
+				[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
+			></div>
+			<img
+				alt=""
+				class="ornament-front"
+				src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
+			/>
+		</div>
+	</div>
+</div>
+<div class="box mod-fancyLight">
+	<div class="box-header">
+		<div class="box-header-text">
+			<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+			<p class="box-header-text-subheading">Subheading</p>
+		</div>
+	</div>
+	<div class="box-slot">Custom content</div>
+	<div class="box-illustrations">
+		<div class="ornament">
+			<div
+				class="ornament-back"
+				aria-hidden="true"
+				[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
+			></div>
+			<img
+				alt=""
+				class="ornament-front"
+				src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
+			/>
+		</div>
+	</div>
+</div>
+<div class="box mod-fancyDark">
+	<div class="box-header">
+		<div class="box-header-text">
+			<div class="box-header-text-heading" role="heading" aria-level="2">Title</div>
+			<p class="box-header-text-subheading">Subheading</p>
+		</div>
+	</div>
+	<div class="box-slot">Custom content</div>
+	<div class="box-illustrations">
+		<div class="ornament">
+			<div
+				class="ornament-back"
+				aria-hidden="true"
+				[innerHtml]="'https://cdn.lucca.fr/transverse/prisme/visuals/ornament/bubbles/1.svg' | luSafeExternalSvg"
+			></div>
+			<img
+				alt=""
+				class="ornament-front"
+				src="https://cdn.lucca.fr/transverse/prisme/visuals/ornament/generic/piggy-bank.svg"
+			/>
+		</div>
+	</div>
 </div>
 ```
 
@@ -145,9 +317,123 @@ Classe CSS : `.box`
 	<input class="switch-input" type="checkbox" id="boxSwitch" checked disabled />
 	<label class="switch-label" for="boxSwitch">Switch</label>
 </div>
-<div class="box mod-toggle">
-	Jujubes toppin gvueoat cake cake lemon drops chupa chups sweet roll. Macaroon icing tootsie roll bonbon dragée carrot
-	cake sweet roll. Pie gingerbread jelly beans cotton candy tart lollipop bonbon candy. Bonbon chocolate gingerbread
-	pastry.
-</div>
+<div class="box mod-toggle">Custom content</div>
+```
+
+### Disclosure basic
+
+```css
+@forward '@lucca-front/scss/src/components/box';
+@forward '@lucca-front/scss/src/components/boxDisclosure';
+@forward '@lucca-front/scss/src/components/listing';
+```
+
+```html
+<details class="boxDisclosure">
+	<summary class="boxDisclosure-summary">
+		<span class="boxDisclosure-summary-text">
+			<span class="boxDisclosure-summary-text-heading">Title</span>
+			<span class="boxDisclosure-summary-text-subheading">Subheading</span>
+		</span>
+		<span class="boxDisclosure-summary-metadata">
+			<ul class="listing mod-inline mod-divider">
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+			</ul>
+		</span>
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
+	</summary>
+	<div class="boxDisclosure-details">Custom content</div>
+</details>
+```
+
+### Disclosure themes
+
+```css
+@forward '@lucca-front/scss/src/components/box';
+@forward '@lucca-front/scss/src/components/boxDisclosure';
+@forward '@lucca-front/scss/src/components/listing';
+```
+
+```html
+<details class="boxDisclosure">
+	<summary class="boxDisclosure-summary">
+		<span class="boxDisclosure-summary-text">
+			<span class="boxDisclosure-summary-text-heading">Title</span>
+			<span class="boxDisclosure-summary-text-subheading">Subheading</span>
+		</span>
+		<span class="boxDisclosure-summary-metadata">
+			<ul class="listing mod-inline mod-divider">
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+			</ul>
+		</span>
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
+	</summary>
+	<div class="boxDisclosure-details">Custom content</div>
+</details>
+<details class="boxDisclosure mod-neutral">
+	<summary class="boxDisclosure-summary">
+		<span class="boxDisclosure-summary-text">
+			<span class="boxDisclosure-summary-text-heading">Title</span>
+			<span class="boxDisclosure-summary-text-subheading">Subheading</span>
+		</span>
+		<span class="boxDisclosure-summary-metadata">
+			<ul class="listing mod-inline mod-divider">
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+			</ul>
+		</span>
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
+	</summary>
+	<div class="boxDisclosure-details">Custom content</div>
+</details>
+<details class="boxDisclosure mod-sunken">
+	<summary class="boxDisclosure-summary">
+		<span class="boxDisclosure-summary-text">
+			<span class="boxDisclosure-summary-text-heading">Title</span>
+			<span class="boxDisclosure-summary-text-subheading">Subheading</span>
+		</span>
+		<span class="boxDisclosure-summary-metadata">
+			<ul class="listing mod-inline mod-divider">
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+			</ul>
+		</span>
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
+	</summary>
+	<div class="boxDisclosure-details">Custom content</div>
+</details>
+<details class="boxDisclosure mod-fancyLight">
+	<summary class="boxDisclosure-summary">
+		<span class="boxDisclosure-summary-text">
+			<span class="boxDisclosure-summary-text-heading">Title</span>
+			<span class="boxDisclosure-summary-text-subheading">Subheading</span>
+		</span>
+		<span class="boxDisclosure-summary-metadata">
+			<ul class="listing mod-inline mod-divider">
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+			</ul>
+		</span>
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
+	</summary>
+	<div class="boxDisclosure-details">Custom content</div>
+</details>
+<details class="boxDisclosure mod-fancyDark">
+	<summary class="boxDisclosure-summary">
+		<span class="boxDisclosure-summary-text">
+			<span class="boxDisclosure-summary-text-heading">Title</span>
+			<span class="boxDisclosure-summary-text-subheading">Subheading</span>
+		</span>
+		<span class="boxDisclosure-summary-metadata">
+			<ul class="listing mod-inline mod-divider">
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+				<li class="listing-item"><div class="listing-item-content">Metadata</div></li>
+			</ul>
+		</span>
+		<span aria-hidden="true" class="boxDisclosure-summary-chevron lucca-icon icon-arrowChevronBottom"></span>
+	</summary>
+	<div class="boxDisclosure-details">Custom content</div>
+</details>
 ```

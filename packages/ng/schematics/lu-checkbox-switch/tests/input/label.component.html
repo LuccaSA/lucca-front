@@ -1,0 +1,31 @@
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" [attr.aria-label]='prefix + "name"' />
+	<span class="checkbox-label"></span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" aria-label='The "name"' />
+	<span class="checkbox-label"></span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" />
+	<span class="checkbox-label" #caption>Reference on the label</span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" />
+	<span class="checkbox-label"><strong #inner>Reference in the label</strong></span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" />
+	<span class="checkbox-label">@let shared = a; {{ shared }}</span>
+</label>
+<button type="button" (click)="caption.scrollIntoView(); inner.scrollIntoView()">{{ shared }}</button>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" />
+	<span class="checkbox-label"><strong #local>{{ local.id }}</strong></span>
+</label>
+<label class="checkbox">
+	<input class="checkbox-input" type="checkbox" [(ngModel)]="a" />
+	<span class="checkbox-label">
+		Two   words {{ 'ACME  Europe' | translate }}
+	</span>
+</label>

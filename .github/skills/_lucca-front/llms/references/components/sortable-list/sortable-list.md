@@ -1,5 +1,7 @@
 # sortable-list
 
+> List whose items can be reordered by drag and drop.
+
 ## Import
 
 ```typescript
@@ -28,7 +30,7 @@ import { SortableListItemComponent, SortableListComponent } from '@lucca-front/n
 | `clickable` | `clickable` | `boolean` | `false` | — | `luBooleanAttribute` | Rend les lignes cliquables. |
 | `unclearable` | `unclearable` | `boolean` | `false` | — | `luBooleanAttribute` | Masque la croix de suppression. |
 | `drag` | `drag` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche la poignée de déplacement de l’élément de liste. À combiner avec la directive `cdkDrag`. |
-| `small` | `small` | `boolean` | `false` | — | `luBooleanAttribute` | Modifie la taille du composant. |
+| `small` | `small` | `boolean` | `false` | — | `luBooleanAttribute` | Réduit l’élément. Posé sur chaque `lu-sortable-list-item`, il vaut aussi pour l’aperçu pendant le déplacement. |
 
 #### Outputs
 
@@ -44,7 +46,7 @@ import { SortableListItemComponent, SortableListComponent } from '@lucca-front/n
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `small` | `small` | `boolean` | `false` | — | `luBooleanAttribute` | Modifie la taille du composant. |
+| `small` | `small` | `boolean` | `false` | — | `luBooleanAttribute` | Réduit la taille de tous les éléments de la liste. L’input `small` de `lu-sortable-list-item` vise un seul élément. |
 
 ## Related files
 
@@ -54,7 +56,7 @@ import { SortableListItemComponent, SortableListComponent } from '@lucca-front/n
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

@@ -170,8 +170,57 @@ describe('LuMultiSelectInputComponent', () => {
 			getFixture: () => fixture,
 			exampleValue: [{ id: 1, name: 'test' }],
 			emptyValue: [],
+			toValue: (option) => [option],
 			clearerSelector: '.multipleSelect-clear',
 			inputBoundToClue: false,
+		});
+	});
+
+	describe('defaultValue', () => {
+		function clearer(): HTMLElement | null {
+			fixture.detectChanges();
+			return (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.multipleSelect-clear');
+		}
+
+		beforeEach(() => {
+			fixture = createComponent();
+			fixture.componentRef.setInput('clearable', true);
+			// Copies in another order, to check the comparison ignores order and references
+			fixture.componentRef.setInput('defaultValue', [{ ...options[1] }, { ...options[0] }]);
+			fixture.detectChanges();
+		});
+
+		it('should not offer to clear the default value', () => {
+			// Act
+			fixture.componentInstance.writeValue([options[0], options[1]]);
+
+			// Assert
+			expect(fixture.componentInstance.isFilterPillDefault()).toBe(true);
+			expect(clearer()).toBeNull();
+		});
+
+		it('should not consider duplicates of a default option as the default value', () => {
+			// Act
+			fixture.componentInstance.writeValue([options[0], options[0]]);
+
+			// Assert
+			expect(fixture.componentInstance.isFilterPillDefault()).toBe(false);
+			expect(clearer()).not.toBeNull();
+		});
+
+		it('should restore the default value when clearing', () => {
+			// Arrange
+			const onChange = vi.fn();
+			fixture.componentInstance.registerOnChange(onChange);
+			fixture.componentInstance.writeValue([options[0], options[2]]);
+
+			// Act
+			clearer()?.click();
+
+			// Assert
+			expect(onChange).toHaveBeenCalledExactlyOnceWith([options[1], options[0]]);
+			expect(fixture.componentInstance.isFilterPillDefault()).toBe(true);
+			expect(clearer()).toBeNull();
 		});
 	});
 
@@ -377,6 +426,27 @@ describe('LuMultiSelectInputComponent', () => {
 				expect(emittedSelectValues).toEqual([{ mode: 'all' }, { mode: 'none' }]);
 			});
 
+			it('should ignore the default value when clearing, as it is not supported with select all', async () => {
+				// Arrange
+				const { componentInstance } = fixture;
+				fixture.componentRef.setInput('defaultValue', [options[0]]);
+				componentInstance.openPanel();
+				await waitForPanel(componentInstance);
+				componentInstance.panelRef?.changeDetectorRef?.detectChanges();
+
+				// Act
+				selectAllDirective.setSelectAll(true);
+				TestBed.flushEffects();
+				selectAllDirective.clearValue({
+					stopPropagation: () => {},
+				} as Event);
+				TestBed.flushEffects();
+
+				// Assert
+				expect(emittedSelectValues).toEqual([{ mode: 'all' }, { mode: 'none' }]);
+				expect(componentInstance.isFilterPillDefault()).toBe(false);
+			});
+
 			it('should emit "none" selection when clicking on select all then unselect each option', async () => {
 				// Arrange
 				const { componentInstance } = fixture;
@@ -511,6 +581,38 @@ describe('LuMultiSelectInputComponent', () => {
 				// Assert
 				expect((hostFixture.nativeElement as HTMLElement).querySelector('.multipleSelect-pill-displayer-chip')).toBeNull();
 			});
+		});
+	});
+
+	describe('null written while the panel is open', () => {
+		beforeEach(async () => {
+			fixture = createComponent();
+			fixture.componentRef.setInput('options', options);
+			fixture.componentInstance.writeValue([options[0]]);
+			fixture.detectChanges();
+			fixture.componentInstance.openPanel();
+			await waitForPanel(fixture.componentInstance);
+		});
+
+		it('should show no option as selected', () => {
+			// Act — as Angular forms do on reset()
+			fixture.componentInstance.writeValue(null);
+
+			// Assert
+			expect(fixture.componentInstance.panelRef?.instance.selectedOptions).toEqual([]);
+		});
+
+		it('should still select an option', () => {
+			// Arrange
+			const emitted: Entity[][] = [];
+			fixture.componentInstance.panelRef?.valueChanged.subscribe((value) => emitted.push(value));
+			fixture.componentInstance.writeValue(null);
+
+			// Act
+			fixture.componentInstance.panelRef?.instance.toggleOption(options[1]);
+
+			// Assert
+			expect(emitted).toEqual([[options[1]]]);
 		});
 	});
 

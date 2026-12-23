@@ -23,6 +23,11 @@
 			display: flex;
 			justify-content: center;
 			align-items: center;
+
+			// Deprecated: an inline background color keeps white initials, use a `palette-*` class instead.
+			&[style*='background'] {
+				--components-avatar-picture-initials-color: var(--pr-t-color-text-reverse);
+			}
 		}
 
 		.avatar-picture-initials {
@@ -30,7 +35,7 @@
 			font-weight: var(--pr-t-font-fontWeight-bold);
 			font-family: var(--pr-t-font-family-brand);
 			line-height: 1;
-			color: var(--pr-t-color-text-reverse);
+			color: var(--components-avatar-picture-initials-color);
 			display: var(--components-avatar-picture-initials-display);
 		}
 

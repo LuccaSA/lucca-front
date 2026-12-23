@@ -23,11 +23,16 @@ const quotedNames = (source) => [...source.matchAll(/'([\w-]+)'/g)].map(([, name
  */
 function computedImageUrls() {
 	const fancyIllustrations = quotedNames(/DIALOG_FANCY_ILLUSTRATION = \[([^\]]+)\]/.exec(readSource('dialog/dialog.type.ts'))[1]);
+	const ornamentSource = readSource('ornament/ornament.type.ts');
+	const ornamentBubbles = /ORNAMENT_BUBBLE = \[([^\]]+)\]/.exec(ornamentSource)[1].match(/\d+/g);
+	const ornamentIllustrations = quotedNames(/ORNAMENT_ILLUSTRATION = \[([^\]]+)\]/.exec(ornamentSource)[1]);
 	return [
 		...getCountries().map((country) => `${CDN}/assets/misc/flags/${country}.svg`),
 		...['pdf', 'xls', 'xlsx', 'doc', 'csv', 'image', 'default'].map((icon) => `${CDN}/transverse/prisme/visuals/file-entry/${icon}.svg`),
 		`${CDN}/transverse/prisme/visuals/fancy-dialog/background-bubbles.svg`,
 		...fancyIllustrations.map((illustration) => `${CDN}/transverse/prisme/visuals/fancy-dialog/foreground-${illustration}.svg`),
+		...ornamentBubbles.map((bubble) => `${CDN}/transverse/prisme/visuals/ornament/bubbles/${bubble}.svg`),
+		...ornamentIllustrations.map((illustration) => `${CDN}/transverse/prisme/visuals/ornament/generic/${illustration}.svg`),
 		...quotedNames(readSource('bubble-illustration/bubble-illustration.ts')).map(
 			(illustration) => `${CDN}/transverse/prisme/visuals/bubble-illustration/${illustration}.svg`,
 		),

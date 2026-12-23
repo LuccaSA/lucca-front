@@ -12,17 +12,21 @@
   - SkeletonHeaderComponent (component)
   - SkeletonHighlightDataComponent (component)
   - SkeletonIndexTableComponent (component)
+  - SkeletonShapeComponent (component)
   - SkeletonTableComponent (component)
+  - SkeletonTextComponent (component)
   - SkeletonUserPopoverComponent (component)
 - Related files
 - Changelog
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Placeholders that mimic the page while it loads.
+
 ## Import
 
 ```typescript
-import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableComponent, SkeletonFancyBoxComponent, SkeletonFieldComponent, SkeletonHeaderComponent, SkeletonHighlightDataComponent, SkeletonIndexTableComponent, SkeletonTableComponent, SkeletonUserPopoverComponent } from '@lucca-front/ng/skeleton';
+import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableComponent, SkeletonFancyBoxComponent, SkeletonFieldComponent, SkeletonHeaderComponent, SkeletonHighlightDataComponent, SkeletonIndexTableComponent, SkeletonShapeComponent, SkeletonTableComponent, SkeletonTextComponent, SkeletonUserPopoverComponent } from '@lucca-front/ng/skeleton';
 ```
 
 ## API Reference
@@ -35,8 +39,8 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dark` | `dark` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `size` | `size` | `'XS' \| 'S' \| 'M'` | — | — | — | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un style foncé pour un usage sur fond gris. |
+| `size` | `size` | `'XS' \| 'S' \| 'M'` | — | — | — | Modifie la taille du composant. |
 
 ### SkeletonCardComponent (component)
 
@@ -46,7 +50,7 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `descriptionLines` | `descriptionLines` | `number` | `1` | — | `numberAttribute` | — |
+| `descriptionLines` | `descriptionLines` | `number` | `1` | — | `luNumberAttribute` | Nombre de lignes de contenu. |
 
 ### SkeletonDataTableComponent (component)
 
@@ -56,10 +60,10 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dataTableBodyOnly` | `dataTableBodyOnly` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `cols` | `cols` | `number` | `5` | — | `numberAttribute` | — |
-| `colsAlign` | `colsAlign` | `Record<number, SkeletonColsAlign>` | — | — | — | — |
-| `rows` | `rows` | `number` | `8` | — | `numberAttribute` | — |
+| `dataTableBodyOnly` | `dataTableBodyOnly` | `boolean` | `false` | — | `luBooleanAttribute` | N’affiche que les lignes du corps du data table (sans en-tête), pour un usage à l’intérieur d’un tableau existant. |
+| `cols` | `cols` | `number` | `5` | — | `luNumberAttribute` | Nombre de colonnes. |
+| `colsAlign` | `colsAlign` | `Record<number, SkeletonColsAlign>` | — | — | — | Alignement horizontal du contenu des colonnes. La clé correspond au numéro de la colonne (en partant de 0). |
+| `rows` | `rows` | `number` | `8` | — | `luNumberAttribute` | Nombre de lignes. |
 
 ### SkeletonFancyBoxComponent (component)
 
@@ -73,10 +77,10 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dark` | `dark` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `hiddenLabel` | `hiddenLabel` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `size` | `size` | `'XS' \| 'S' \| 'M'` | — | — | — | — |
-| `rows` | `rows` | `number` | `1` | — | `numberAttribute` | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un style foncé pour un usage sur fond gris. |
+| `hiddenLabel` | `hiddenLabel` | `boolean` | `false` | — | `luBooleanAttribute` | [v20.1] Masque le label. |
+| `size` | `size` | `'XS' \| 'S' \| 'M'` | — | — | — | Modifie la taille du composant. |
+| `rows` | `rows` | `number` | `1` | — | `luNumberAttribute` | Nombre de lignes. |
 
 ### SkeletonHeaderComponent (component)
 
@@ -86,7 +90,7 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dark` | `dark` | `boolean` | `false` | — | `booleanAttribute` | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un style foncé pour un usage sur fond gris. |
 
 ### SkeletonHighlightDataComponent (component)
 
@@ -96,7 +100,7 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `dark` | `dark` | `boolean` | `false` | — | `booleanAttribute` | — |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un style foncé pour un usage sur fond gris. |
 
 ### SkeletonIndexTableComponent (component)
 
@@ -106,10 +110,22 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `tableBodyOnly` | `tableBodyOnly` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `cols` | `cols` | `number` | `5` | — | `numberAttribute` | — |
-| `colsAlign` | `colsAlign` | `Record<number, SkeletonColsAlign>` | — | — | — | — |
-| `rows` | `rows` | `number` | `8` | — | `numberAttribute` | — |
+| `tableBodyOnly` | `tableBodyOnly` | `boolean` | `false` | — | `luBooleanAttribute` | N’affiche que les lignes du corps de l’index table (sans en-tête), pour un usage à l’intérieur d’un tableau existant. |
+| `cols` | `cols` | `number` | `5` | — | `luNumberAttribute` | Nombre de colonnes. |
+| `colsAlign` | `colsAlign` | `Record<number, SkeletonColsAlign>` | — | — | — | Alignement horizontal du contenu des colonnes. La clé correspond au numéro de la colonne (en partant de 0). |
+| `rows` | `rows` | `number` | `8` | — | `luNumberAttribute` | Nombre de lignes. |
+
+### SkeletonShapeComponent (component)
+
+**Selectors:** `lu-skeleton-shape`, `pr-skeleton-shape`
+
+#### Inputs
+
+| Property | Binding name | Type | Default | Required | Transform | Description |
+|----------|-------------|------|---------|----------|-----------|-------------|
+| `shape` | `shape` | `'square' \| 'circle'` | `'square'` | — | — | Modifie la forme du composant. |
+| `size` | `size` | `'XS' \| 'S' \| 'M' \| 'L' \| 'XL' \| 'XXL'` | `'M'` | — | — | Modifie la taille du composant. |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un style foncé pour un usage sur fond gris. |
 
 ### SkeletonTableComponent (component)
 
@@ -119,10 +135,24 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `tableBodyOnly` | `tableBodyOnly` | `boolean` | `false` | — | `booleanAttribute` | — |
-| `cols` | `cols` | `number` | `5` | — | `numberAttribute` | — |
-| `colsAlign` | `colsAlign` | `Record<number, SkeletonColsAlign>` | — | — | — | — |
-| `rows` | `rows` | `number` | `8` | — | `numberAttribute` | — |
+| `tableBodyOnly` | `tableBodyOnly` | `boolean` | `false` | — | `luBooleanAttribute` | N’affiche que les lignes du corps de l’index table (sans en-tête), pour un usage à l’intérieur d’un tableau existant. |
+| `cols` | `cols` | `number` | `5` | — | `luNumberAttribute` | Nombre de colonnes. |
+| `colsAlign` | `colsAlign` | `Record<number, SkeletonColsAlign>` | — | — | — | Alignement horizontal du contenu des colonnes. La clé correspond au numéro de la colonne (en partant de 0). |
+| `rows` | `rows` | `number` | `8` | — | `luNumberAttribute` | Nombre de lignes. |
+
+### SkeletonTextComponent (component)
+
+**Selectors:** `lu-skeleton-text`, `pr-skeleton-text`
+
+#### Inputs
+
+| Property | Binding name | Type | Default | Required | Transform | Description |
+|----------|-------------|------|---------|----------|-----------|-------------|
+| `lines` | `lines` | `number` | `1` | — | `luNumberAttribute` | Définit le nombre de lignes. |
+| `textStyle` | `textStyle` | `'bodyXS' \| 'bodyS' \| 'bodyM' \| 'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'` | `'bodyM'` | — | — | Applique aux lignes la typographie d’une taille de texte ou d’un titre. |
+| `width` | `width` | `'random' \| (string & {})` | — | — | — | Largeur de chaque ligne : longueur CSS (ex. 50%) ou « random ». Sans valeur, imite un paragraphe. |
+| `align` | `align` | `'start' \| 'center' \| 'end'` | `'start'` | — | — | Aligne horizontalement les lignes. |
+| `dark` | `dark` | `boolean` | `false` | — | `luBooleanAttribute` | Applique un style foncé pour un usage sur fond gris. |
 
 ### SkeletonUserPopoverComponent (component)
 
@@ -136,7 +166,7 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

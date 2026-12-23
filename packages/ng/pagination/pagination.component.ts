@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, effect, input, output, ViewEncapsulation } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { intlInputOptions, IntlParamsPipe, luBooleanAttribute, luOptionalNullableNumberAttribute } from '@lucca-front/ng/core';
 import { IconComponent } from '@lucca-front/ng/icon';
@@ -9,7 +10,7 @@ import { PaginationMod } from './pagination.type';
 	selector: 'lu-pagination',
 	templateUrl: './pagination.component.html',
 	styleUrl: './pagination.component.scss',
-	imports: [IconComponent, IntlParamsPipe, ButtonComponent],
+	imports: [IconComponent, IntlParamsPipe, ButtonComponent, NgTemplateOutlet],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
 })

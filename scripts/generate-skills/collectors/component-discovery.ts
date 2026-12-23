@@ -14,6 +14,7 @@ import { listDirsAtTag } from './git-snapshot';
 import fs from 'fs';
 import path from 'path';
 import { ComponentEntry, StorybookGroup, VersionConfig } from '../types';
+import { belongsToStoryFamily, storyFamilyRoot } from './storybook';
 
 // ─── Optional metadata map ──────────────────────────────────────────────────
 
@@ -32,8 +33,17 @@ export interface ComponentMetadata {
 	/** Storybook title of the component's story family, e.g. "Documentation/Forms/Checkbox". Opt-in, and only
 	 * needed when two genuinely different components collapse into one group — stating it discards the
 	 * stories of the other family. Leave unset: grouping several families of the *same* component together
-	 * is the useful default (`Documentation/Forms/Date2/DateInput` and `.../Fields/DateInput/Angular`). */
+	 * is the useful default (`Documentation/Forms/Date2/DateInput` and `.../Fields/DateInput/Angular`).
+	 * On an entry with no Storybook group of its own but an Angular entrypoint, it also names the group to
+	 * take stories from: the first group holding a story of that family (`calendar2` in `calendar`). */
 	storybookFamily?: string;
+	/** Storybook titles of every story family the page shows, e.g. `["Documentation/Structure/Box",
+	 * "Documentation/Structure/BoxDisclosure"]`, when the component is documented under several names. The
+	 * first one gives the Storybook link. Replaces the component's own group, so list its family too. */
+	storybookFamilies?: string[];
+	/** One line, in English, on what the component is for. Rendered at the top of `<slug>.md` and next to
+	 * its link in `llms.txt`, where an agent picks a component before opening any page. */
+	description?: string;
 }
 
 export type MetadataMap = Record<string, ComponentMetadata>;
@@ -126,13 +136,10 @@ export interface DiscoveredComponent {
  *
  * @param storybookMap - The grouped storybook index (already fetched)
  * @param version - Version config for git tag access
+ * @param metadata - The component metadata map, `component-metadata.json` by default
  * @returns Array of discovered components with their entries
  */
-export function discoverComponents(
-	storybookMap: Map<string, StorybookGroup>,
-	version: VersionConfig,
-): DiscoveredComponent[] {
-	const metadata = loadMetadataMap();
+export function discoverComponents(storybookMap: Map<string, StorybookGroup>, version: VersionConfig, metadata: MetadataMap = loadMetadataMap()): DiscoveredComponent[] {
 	const ngPackages = listNgPackages(version.source);
 
 	console.log(`  🔍 Discovery: ${storybookMap.size} Storybook groups, ${ngPackages.size} ng packages, ${Object.keys(metadata).length} metadata entries`);
@@ -144,9 +151,9 @@ export function discoverComponents(
 	// Storybook slugs that are legacy or contextual stories, not standalone components.
 	// They duplicate a real component under a different slug.
 	const EXCLUDED_SLUGS = new Set([
-		'radio',  // Legacy "Textfield Legacy/Radio" — use radiofield instead
+		'radio', // Legacy "Textfield Legacy/Radio" — use radiofield instead
 		'switch', // Isolated "Forms/Switch/Basic" — use switchfield instead
-		'icon',   // Contextual "Texts/Label/Icon" — use icons instead
+		'icon', // Contextual "Texts/Label/Icon" — use icons instead
 	]);
 
 	// Phase 1: Discover from Storybook groups
@@ -178,11 +185,13 @@ export function discoverComponents(
 			storybookSlug: sbSlug,
 			storybookPath: group.docsEntry?.title,
 			storybookFamily: meta?.storybookFamily,
+			storybookFamilies: meta?.storybookFamilies,
 			category: group.category,
 			ngPackage,
 			ngSelectors: meta?.ngSelectors,
 			scssComponent: meta?.scssComponent,
 			zeroheightPagePath: meta?.zeroheightPagePath,
+			description: meta?.description,
 		};
 
 		components.push({ slug: sbSlug, entry });
@@ -203,12 +212,20 @@ export function discoverComponents(
 		}
 		seenCompact.add(compact);
 
+		// A component whose stories share a Storybook group with another one (calendar2 in the calendar
+		// group) borrows that group through its storybookFamily.
+		const familyRoot = meta.storybookFamily ? storyFamilyRoot(meta.storybookFamily) : null;
+		const borrowed = familyRoot ? [...storybookMap.values()].find(({ stories }) => stories.some(({ title }) => belongsToStoryFamily(title, familyRoot))) : undefined;
 		const entry: ComponentEntry = {
-			category: 'Unknown',
+			storybookSlug: borrowed?.slug,
+			storybookFamily: meta.storybookFamily,
+			storybookFamilies: meta.storybookFamilies,
+			category: borrowed?.category ?? 'Unknown',
 			ngPackage,
 			ngSelectors: meta.ngSelectors,
 			scssComponent: meta.scssComponent,
 			zeroheightPagePath: meta.zeroheightPagePath,
+			description: meta.description,
 		};
 
 		components.push({ slug, entry });
@@ -218,8 +235,8 @@ export function discoverComponents(
 	components.sort((a, b) => a.slug.localeCompare(b.slug));
 
 	// Stats
-	const withNg = components.filter(c => c.entry.ngPackage).length;
-	const withZh = components.filter(c => c.entry.zeroheightPagePath).length;
+	const withNg = components.filter((c) => c.entry.ngPackage).length;
+	const withZh = components.filter((c) => c.entry.zeroheightPagePath).length;
 	if (metadataSkipped > 0) {
 		console.log(`  🚫 ${metadataSkipped} metadata-only entries sans ngPackage ignorées (composant absent de cette version)`);
 	}

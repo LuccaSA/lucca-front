@@ -1,0 +1,52 @@
+// Layout of the banner of Lucca applications, in the `product` layer like any stylesheet of an application
+@layer product {
+	.luccaBanner {
+		align-items: center;
+		background-color: var(--pr-t-elevation-surface-raised);
+		block-size: var(--commons-banner-height);
+		box-shadow: var(--pr-t-elevation-shadow-overflow);
+		display: flex;
+		gap: var(--pr-t-spacings-50);
+		justify-content: space-between;
+		padding: var(--pr-t-spacings-50);
+		position: relative;
+
+		// Above the page, as in applications. The app layout isolates it, so the overlays stay above it.
+		z-index: 9000;
+	}
+
+	.luccaBanner-container {
+		align-items: center;
+		display: flex;
+		gap: var(--pr-t-spacings-50);
+
+		&.mod-user {
+			padding-inline: var(--pr-t-spacings-100);
+		}
+	}
+
+	.luccaBanner-container-logo {
+		padding-inline: var(--pr-t-spacings-150);
+	}
+
+	// The current app, underlined with the palette of the product from the top edge of the banner
+	.luccaBanner-container-app {
+		position: relative;
+
+		&::before {
+			background-color: var(--palettes-product-700);
+			block-size: 3px;
+			border-end-end-radius: var(--pr-t-border-radius-default);
+			border-end-start-radius: var(--pr-t-border-radius-default);
+			content: '';
+			inset-block-start: calc(50% - var(--commons-banner-height) / 2);
+			inset-inline: var(--pr-t-spacings-250);
+			position: absolute;
+			transition: inset-inline var(--commons-animations-durations-standard) ease;
+		}
+
+		&:hover::before {
+			inset-inline: 0;
+		}
+	}
+}

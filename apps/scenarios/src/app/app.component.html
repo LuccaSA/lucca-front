@@ -1,0 +1,39 @@
+<lu-app-layout>
+	<!-- As in applications: the skip links, then the banner -->
+	<ng-container appLayoutBanner>
+		<lu-skip-links />
+		<app-banner />
+	</ng-container>
+	<!-- Side navigation of Lucca applications: the "Menu secondary" markup of Prisme, which has no Angular component -->
+	<div appLayoutNavSide class="navSide" [class.is-open]="menuOpened()">
+		<!-- The id is the target of the "internal navigation" link of lu-skip-links -->
+		<nav id="navSide" class="navSide-wrapper" tabindex="-1" aria-label="Scénarios">
+			<div class="navSide-mainSection">
+				<!-- Only displayed on small screens, where the navigation is folded -->
+				<div class="navSide-item mod-mobileToggle">
+					<button type="button" class="navSide-item-link" [attr.aria-expanded]="menuOpened()" (click)="menuOpened.set(!menuOpened())">
+						<span class="navSide-item-link-title">Menu</span>
+						<span aria-hidden="true" class="navSide-item-arrow lucca-icon icon-arrowChevronRight"></span>
+					</button>
+				</div>
+				<ul class="navSide-scrollWrapper">
+					@for (page of pages; track page.path) {
+						<li class="navSide-item">
+							<!-- Not exact: the link of a page stays current on its sub-pages, as its section -->
+							<a
+								class="navSide-item-link"
+								[routerLink]="page.path"
+								routerLinkActive="is-active"
+								ariaCurrentWhenActive="page"
+								(click)="menuOpened.set(false)"
+							>
+								<span class="navSide-item-link-title">{{ page.title }}</span>
+							</a>
+						</li>
+					}
+				</ul>
+			</div>
+		</nav>
+	</div>
+	<router-outlet />
+</lu-app-layout>

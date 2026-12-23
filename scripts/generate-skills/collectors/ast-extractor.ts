@@ -32,7 +32,6 @@ import {
 	VersionConfig,
 } from '../types';
 
-
 /**
  * Extracts the full API for an Angular package from a specific git tag.
  *
@@ -88,7 +87,7 @@ export function extractPackageAPI(ngPackage: string, version: VersionConfig, sil
 export function extractPackageSymbols(
 	ngPackage: string,
 	version: VersionConfig,
-): Pick<PackageAPI, 'providers' | 'tokens' | 'pipes' | 'services' | 'deprecatedModules'> & { hasComponents: boolean } | null {
+): (Pick<PackageAPI, 'providers' | 'tokens' | 'pipes' | 'services' | 'deprecatedModules'> & { hasComponents: boolean }) | null {
 	const collected = collectPackage(ngPackage, version, true);
 	if (!collected) return null;
 	const { apis, ...symbols } = collected;
@@ -125,7 +124,7 @@ const packageCache = new Map<string, CollectedPackage | null>();
 
 function collectPackage(ngPackage: string, version: VersionConfig, silent: boolean): CollectedPackage | null {
 	const cacheKey = `${ngPackage}@${version.source}`;
-	if (packageCache.has(cacheKey)) return copyCollected(packageCache.get(cacheKey)!);
+	if (packageCache.has(cacheKey)) return copyCollected(packageCache.get(cacheKey));
 
 	const collected = collectPackageUncached(ngPackage, version, silent);
 	packageCache.set(cacheKey, collected);
@@ -518,7 +517,10 @@ function extractClassBody(content: string, startIdx: number): string | null {
 function extractSelectors(decoratorBody: string): string[] {
 	const match = decoratorBody.match(/selector\s*:\s*['"`]([^'"`]+)['"`]/);
 	if (!match) return [];
-	return match[1].split(',').map((s) => sanitizeSelector(s.trim())).filter(Boolean);
+	return match[1]
+		.split(',')
+		.map((s) => sanitizeSelector(s.trim()))
+		.filter(Boolean);
 }
 
 /**
@@ -532,9 +534,15 @@ function sanitizeSelector(selector: string): string {
 	let depth = 0;
 	let out = '';
 	for (const c of selector) {
-		if (c === '[') { depth++; out += c; }
-		else if (c === ']') { if (depth > 0) { depth--; out += c; } /* else: unmatched, drop */ }
-		else out += c;
+		if (c === '[') {
+			depth++;
+			out += c;
+		} else if (c === ']') {
+			if (depth > 0) {
+				depth--;
+				out += c;
+			} /* else: unmatched, drop */
+		} else out += c;
 	}
 	return out.trim();
 }
@@ -555,12 +563,21 @@ function readBalancedDelim(s: string, openIdx: number, open: string, close: stri
 	let q: string | null = null;
 	for (let i = openIdx; i < s.length; i++) {
 		const c = s[i];
-		if (q) { if (c === q && s[i - 1] !== '\\') q = null; continue; }
-		if (c === '"' || c === "'" || c === '`') { q = c; continue; }
+		if (q) {
+			if (c === q && s[i - 1] !== '\\') q = null;
+			continue;
+		}
+		if (c === '"' || c === "'" || c === '`') {
+			q = c;
+			continue;
+		}
 		// Ignore the `>` of an arrow `=>` so function-typed generics like `input<(x) => Y>()` balance.
 		if (close === '>' && c === '>' && s[i - 1] === '=') continue;
 		if (c === open) depth++;
-		else if (c === close) { depth--; if (depth === 0) return i; }
+		else if (c === close) {
+			depth--;
+			if (depth === 0) return i;
+		}
 	}
 	return -1;
 }
@@ -585,16 +602,16 @@ export interface SignalMember {
 function findSignalMembers(classBody: string, fnName: string): SignalMember[] {
 	const out: SignalMember[] = [];
 	// Optional `: Type` annotation between the member name and `=` (e.g. `x: InputSignal<number> = input(…)`).
-	const re = new RegExp(
-		`(?:^|[\\n;{])[ \\t]*(?:(?:readonly|public|private|protected|override|declare|static)\\s+)*([A-Za-z_$][\\w$]*)\\s*(?::\\s*[^=;\\n]+)?\\s*=\\s*${fnName}\\b`,
-		'g',
-	);
+	const re = new RegExp(`(?:^|[\\n;{])[ \\t]*(?:(?:readonly|public|private|protected|override|declare|static)\\s+)*([A-Za-z_$][\\w$]*)\\s*(?::\\s*[^=;\\n]+)?\\s*=\\s*${fnName}\\b`, 'g');
 	let m: RegExpExecArray | null;
 	while ((m = re.exec(classBody)) !== null) {
 		let i = m.index + m[0].length; // just after fnName
 		let isRequired = false;
 		const reqMatch = /^\s*\.\s*required\b/.exec(classBody.slice(i));
-		if (reqMatch) { isRequired = true; i += reqMatch[0].length; }
+		if (reqMatch) {
+			isRequired = true;
+			i += reqMatch[0].length;
+		}
 
 		// optional balanced generic <...>
 		let generic: string | undefined;
@@ -602,7 +619,10 @@ function findSignalMembers(classBody: string, fnName: string): SignalMember[] {
 		if (ltMatch) {
 			const ltIdx = i + ltMatch[0].length - 1;
 			const gtIdx = readBalancedDelim(classBody, ltIdx, '<', '>');
-			if (gtIdx !== -1) { generic = classBody.slice(ltIdx + 1, gtIdx).trim(); i = gtIdx + 1; }
+			if (gtIdx !== -1) {
+				generic = classBody.slice(ltIdx + 1, gtIdx).trim();
+				i = gtIdx + 1;
+			}
 		}
 
 		// required '(' then balanced args
@@ -953,10 +973,7 @@ function inferTypeFromDefault(argsStr: string): string {
  *
  * Returns null when nothing resolves (type left untouched by the caller).
  */
-function resolveTypeExpansion(
-	type: string,
-	typeContext: string,
-): { type: string; expandedValues?: string[]; expandedTypeName?: string } | null {
+function resolveTypeExpansion(type: string, typeContext: string): { type: string; expandedValues?: string[]; expandedTypeName?: string } | null {
 	if (!type) return null;
 
 	// Pure alias.
@@ -1025,8 +1042,14 @@ function resolveTypeAlias(type: string, fullContent: string): string | null {
  * Example: `'a' | 'b' | 'c'` → `['a', 'b', 'c']`
  */
 function extractStringUnionValues(unionType: string): string[] | null {
-	const normalized = unionType.replace(/\s*\|\s*/g, '|').trim().replace(/^\|/, '');
-	const parts = normalized.split('|').map((p) => p.trim()).filter(Boolean);
+	const normalized = unionType
+		.replace(/\s*\|\s*/g, '|')
+		.trim()
+		.replace(/^\|/, '');
+	const parts = normalized
+		.split('|')
+		.map((p) => p.trim())
+		.filter(Boolean);
 	// All parts must be string literals (wrapped in single or double quotes)
 	if (parts.every((p) => /^['"][^'"]*['"]$/.test(p))) {
 		return parts.map((p) => p.slice(1, -1));

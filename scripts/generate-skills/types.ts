@@ -33,6 +33,8 @@ export interface VersionConfig {
 	zhReleaseId: number | null;
 	/** Storybook base URL for this exact fix, e.g. "https://lucca-front.lucca.io/v21.2.1/storybook". */
 	storybookBaseUrl: string;
+	/** Previous-major tag the per-component changelogs start from (null: none). Absent: the last one published. */
+	sinceTag?: string | null;
 }
 
 // ─── Component map ────────────────────────────────────────────────────────────
@@ -45,6 +47,8 @@ export interface ComponentEntry {
 	/** Declared story family — set only to break a grouping collision between two different components.
 	 * See `restrictToStoryFamily`. */
 	storybookFamily?: string;
+	/** Story families gathered on the page, from any Storybook group. See `collectStoryFamilies`. */
+	storybookFamilies?: string[];
 	/** ZeroHeight page path segment, e.g. "098404-button". Stable across releases. */
 	zeroheightPagePath?: string;
 	/** Angular package name (from @lucca-front/ng/<package>), e.g. "button". Omit for CSS-only components.
@@ -66,6 +70,8 @@ export interface ComponentEntry {
 	since?: string;
 	/** Maximum LF version where this component exists (exclusive). */
 	until?: string;
+	/** What the component is for, in one line (from component-metadata.json). */
+	description?: string;
 }
 
 export interface ComponentMap {
@@ -280,7 +286,11 @@ export interface StorybookGroup {
 	slug: string;
 	category: string;
 	stories: StorybookStory[];
+	/** Docs entry linked from the component page: the group's first, or the one of its story family. */
 	docsEntry: StorybookDocsEntry | null;
+	/** Every docs entry of the group, in index order: two families sharing a group each have theirs
+	 * (`Documentation/Forms/Date/Calendar` and `Documentation/Forms/Date2/Calendar`). */
+	docsEntries: StorybookDocsEntry[];
 }
 
 // ─── Story source code ───────────────────────────────────────────────────────
@@ -338,8 +348,18 @@ export interface StorySnippet {
 export interface StoryCollectionResult {
 	/** Individual story examples. */
 	examples: StoryExample[];
-	/** Merged input descriptions from argTypes across all stories (inputName → description). */
-	inputDescriptions: Map<string, string>;
+	/** Input descriptions from argTypes across all stories, in reading order (first match wins). */
+	inputDescriptions: ArgTypeDescription[];
+}
+
+/** An argType description, with the host it documents. */
+export interface ArgTypeDescription {
+	name: string;
+	description: string;
+	/** Host named by a per-host category (`inputs (form-field)` → `form-field`), null for the main host. */
+	host: string | null;
+	/** Every host named by a per-host category in the same story file: the main host is none of them. */
+	scopedHosts: string[];
 }
 
 // ─── ZeroHeight ──────────────────────────────────────────────────────────────
@@ -405,8 +425,10 @@ export interface SkillManifest {
 	minor: string;
 	/** Regenerated on every commit (`--ref`): the npm package that ships it is its version, the fields below are absent. */
 	followsCode?: true;
-	/** With `followsCode`: the last published tag the changelogs reach. The pre-commit hook regenerates when it moves. */
+	/** With `followsCode`: the last published tag the changelogs reach. Only a release PR moves it (`--last-tag`). */
 	lastTag?: string;
+	/** With `followsCode`: the previous-major tag the changelogs start from, moved along with `lastTag`. */
+	sinceTag?: string | null;
 	/** Latest published patch of the minor, e.g. "21.2.5" — what references/ documents. */
 	latestPatch?: string;
 	tag?: string;

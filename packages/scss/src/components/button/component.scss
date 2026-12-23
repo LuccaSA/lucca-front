@@ -56,10 +56,12 @@
 		}
 	}
 
-	&:hover {
-		// stylelint-disable-next-line declaration-property-value-disallowed-list -- Deprecated. Kept for consumer overrides.
-		--components-button-color: var(--palettes-0, var(--palettes-text, var(--palettes-product-0)));
-		--components-button-backgroundColor: var(--palettes-800, var(--palettes-product-800));
+	@media (hover: hover) {
+		&:hover {
+			// stylelint-disable-next-line declaration-property-value-disallowed-list -- Deprecated. Kept for consumer overrides.
+			--components-button-color: var(--palettes-0, var(--palettes-text, var(--palettes-product-0)));
+			--components-button-backgroundColor: var(--palettes-800, var(--palettes-product-800));
+		}
 	}
 
 	&:focus-visible {
@@ -71,14 +73,18 @@
 		--components-button-backgroundColor: var(--palettes-900, var(--palettes-product-900));
 	}
 
-	&:disabled {
+	// An aria-disabled button keeps pointer events, so that a tooltip can explain why it is disabled
+	&:is(:disabled, [aria-disabled='true']) {
 		--components-button-cursor: default;
 		--components-button-color: var(--palettes-neutral-500); // disabled token candidate
 		--components-button-backgroundColor: var(--commons-disabled-background);
-		--components-button-pointerEvents: none;
 
 		.numericBadge {
 			@include numericBadge.disabled;
 		}
+	}
+
+	&:disabled {
+		--components-button-pointerEvents: none;
 	}
 }

@@ -84,19 +84,20 @@ function groupStoriesByComponent(entries: any[], baseUrl: string): Map<string, S
 				category,
 				stories: [],
 				docsEntry: null,
+				docsEntries: [],
 			});
 		}
 
-		const group = groups.get(key)!;
+		const group = groups.get(key);
 
 		if (type === 'docs') {
-			if (!group.docsEntry) {
-				group.docsEntry = {
-					id,
-					title,
-					url: `${baseUrl}/?path=/docs/${id}`,
-				};
-			}
+			const docsEntry = {
+				id,
+				title,
+				url: `${baseUrl}/?path=/docs/${id}`,
+			};
+			group.docsEntries.push(docsEntry);
+			group.docsEntry ??= docsEntry;
 		} else if (type === 'story') {
 			const { framework, confident } = classifyFramework(importPath, parts);
 			group.stories.push({
@@ -124,10 +125,7 @@ function groupStoriesByComponent(entries: any[], baseUrl: string): Map<string, S
  * the SCSS block. Such a story is returned as `confident: false` so that `resolveStoryFrameworks()`
  * (story-source.ts) can settle it from the file contents.
  */
-export function classifyFramework(
-	importPath: string | undefined,
-	titleParts: string[],
-): { framework: 'angular' | 'html-css'; confident: boolean } {
+export function classifyFramework(importPath: string | undefined, titleParts: string[]): { framework: 'angular' | 'html-css'; confident: boolean } {
 	// Tier 1 — story folder layout. Authoritative whenever the split is in place.
 	if (importPath) {
 		if (importPath.includes('/angular/')) return { framework: 'angular', confident: true };
@@ -158,6 +156,52 @@ function normalizeName(name: string): string {
 		.replace(/^-|-$/g, '');
 }
 
+export function storyFamilyRoot(storybookFamily: string): string | null {
+	const parts = storybookFamily.split('/').map((p) => p.trim());
+	if (parts.length < 2) {
+		return null;
+	}
+	return parts.slice(0, componentSegmentIndex(parts) + 1).join('/') || null;
+}
+
+export function belongsToStoryFamily(title: string, familyRoot: string): boolean {
+	return title === familyRoot || title.startsWith(`${familyRoot}/`);
+}
+
+/**
+ * Gathers, from the whole index, the stories of the families a component declares in `storybookFamilies`.
+ *
+ * A group is keyed on one segment of the title, so a component documented under several names is split into
+ * several groups, and discovery skips those named after no component: `Structure/Card2` never reached the
+ * `card` page, nor `Loaders/Skeleton/Skeleton Text` the `skeleton` one.
+ *
+ * Families are read in the declared order, and the first one with a docs page gives the Storybook link. A
+ * family absent from this version is skipped. When none matches, the group of the component is returned
+ * untouched, with a warning.
+ */
+export function collectStoryFamilies(storybookMap: Map<string, StorybookGroup>, group: StorybookGroup | null, storybookFamilies: string[], slug: string): StorybookGroup | null {
+	const roots = storybookFamilies.map(storyFamilyRoot).filter((root) => root !== null);
+	// The component's own group first: its docs page wins over the one of a sub-component of the same family.
+	const groups = [group, ...[...storybookMap.values()].filter((other) => other !== group)].filter((candidate) => candidate !== null);
+
+	const stories = new Set<StorybookStory>();
+	let docsEntry: StorybookDocsEntry | null = null;
+	for (const root of roots) {
+		for (const candidate of groups) {
+			candidate.stories.filter(({ title }) => belongsToStoryFamily(title, root)).forEach((story) => stories.add(story));
+			if (!docsEntry && candidate.docsEntry && belongsToStoryFamily(candidate.docsEntry.title, root)) {
+				docsEntry = candidate.docsEntry;
+			}
+		}
+	}
+
+	if (stories.size === 0) {
+		console.warn(`   ⚠️  ${slug} : aucune story dans les familles "${storybookFamilies.join('", "')}" — réglage ignoré`);
+		return group;
+	}
+	return { storybookName: slug, slug, category: roots[0].split('/')[1], ...group, stories: [...stories], docsEntry };
+}
+
 /**
  * Narrows a Storybook group to the story family the component map declares.
  *
@@ -181,12 +225,10 @@ function normalizeName(name: string): string {
 export function restrictToStoryFamily(group: StorybookGroup | null, storybookFamily: string | undefined, slug: string): StorybookGroup | null {
 	if (!group || !storybookFamily) return group;
 
-	const parts = storybookFamily.split('/').map((p) => p.trim());
-	if (parts.length < 2) return group;
-	const root = parts.slice(0, componentSegmentIndex(parts) + 1).join('/');
+	const root = storyFamilyRoot(storybookFamily);
 	if (!root) return group;
 
-	const belongs = (title: string) => title === root || title.startsWith(`${root}/`);
+	const belongs = (title: string) => belongsToStoryFamily(title, root);
 	const stories = group.stories.filter((s) => belongs(s.title));
 	if (stories.length === 0) {
 		if (group.stories.length > 0) {
@@ -194,13 +236,20 @@ export function restrictToStoryFamily(group: StorybookGroup | null, storybookFam
 		}
 		return group;
 	}
-	if (stories.length === group.stories.length) return group;
+	// The group keeps its first docs entry, which can be the other family's: the page links to the docs of its own,
+	// the family root first (`Date2/Calendar` rather than `Date2/Calendar/HTML`).
+	const docsEntries = group.docsEntries.filter((d) => belongs(d.title));
+	const docsEntry = docsEntries.find((d) => d.title === root) ?? docsEntries[0] ?? null;
+	if (stories.length === group.stories.length && docsEntry === group.docsEntry) return group;
 
 	const dropped = group.stories.length - stories.length;
-	console.log(`   ↳ ${slug} : ${dropped} story(ies) hors famille "${root}" écartée(s)`);
+	if (dropped > 0) {
+		console.log(`   ↳ ${slug} : ${dropped} story(ies) hors famille "${root}" écartée(s)`);
+	}
 	return {
 		...group,
 		stories,
-		docsEntry: group.docsEntry && belongs(group.docsEntry.title) ? group.docsEntry : null,
+		docsEntry,
+		docsEntries,
 	};
 }

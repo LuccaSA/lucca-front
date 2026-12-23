@@ -48,7 +48,7 @@ export const KBD_ARG_TYPES: ArgTypes = {
 			labels: { Control: 'Control (Ctrl)', Alt: 'Alt (Mac: ⌥ icon, Windows: Alt)', Meta: 'Meta (Mac: ⌘ icon, Windows: Win)', Shift: 'Shift (icon)' },
 		},
 		options: MODIFIERS,
-		description: 'Modificateurs de la combinaison. Quel que soit leur ordre en code, ils s’affichent en premier, dans l’ordre conventionnel du système.',
+		description: 'Modificateurs de la combinaison, toujours affichés en premier, dans l’ordre conventionnel du système.',
 		table: { category: 'inputs', type: { summary: 'KbdKey[]' } },
 	},
 	key: {
@@ -71,8 +71,7 @@ export const KBD_ARG_TYPES: ArgTypes = {
 			},
 		},
 		options: KEYS,
-		description:
-			'Touche, nommée comme `KeyboardEvent.key` : n’importe quelle valeur est acceptée en code. Les touches nommées sont traduites, et certaines s’affichent en icônes avec une alternative traduite (Maj, Tab, Entrée, Retour arrière, Suppr, Page préc / suiv, flèches, et Option / Cmd sur Mac).',
+		description: 'Touche, nommée comme `KeyboardEvent.key`. Les touches nommées sont traduites, certaines affichées en icône.',
 		table: { category: 'inputs', type: { summary: 'KbdKey' } },
 	},
 	otherKey: {
@@ -91,8 +90,8 @@ export const KBD_ARG_TYPES: ArgTypes = {
 	},
 };
 
-export const renderKbd = ({ modifiers, key, otherKey, inDropdown, ...inputs }: KbdStory, { argTypes }) => {
-	const kbdInputs = generateInputs(inputs, argTypes);
+export const renderKbd = ({ modifiers, key, otherKey, inDropdown, ...inputs }: KbdStory) => {
+	const kbdInputs = generateInputs(inputs, KBD_ARG_TYPES);
 	const keys = keysInput(modifiers, key === OTHER ? otherKey || 'S' : key);
 	const kbd = keys ? `<lu-kbd ${keys}${kbdInputs} />` : '';
 	if (!inDropdown) {

@@ -189,8 +189,7 @@
 
 		// .disabled is deprecated
 		&.disabled,
-		&.is-disabled,
-		&[aria-disabled='true'] {
+		&.is-disabled {
 			@include disabled;
 		}
 	}

@@ -1,3 +1,17 @@
+### 22.2.0
+
+#### Added
+
+- `collapsable` input on `lu-listbox` and `lu-listbox-option`, with an `expanded` model and a decorative chevron on the option.
+- `checkbox` input on `lu-listbox-option` to show its checkbox outside a multiple listbox.
+
+### 22.1.3
+
+#### Fixed
+
+- A group with the same `groupId` and `elementId` no longer names itself after its whole content.
+- The group action is left out of the group label.
+
 ### 22.1.2
 
 #### Changed

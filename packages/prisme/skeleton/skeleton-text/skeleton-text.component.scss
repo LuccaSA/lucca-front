@@ -1,0 +1,12 @@
+@use '@lucca-front/scss/src/components/skeleton';
+
+// The host is an inline element by default: block and full width, so its lines keep their width in any layout, as .skeleton-item does in HTML.
+// Not a default of .skeleton, which is also the root of tables, lists, inline text and flex containers.
+// :not([hidden]) keeps the hidden attribute working, as the reset has no rule for it
+@layer components {
+	lu-skeleton-text:not([hidden]),
+	pr-skeleton-text:not([hidden]) {
+		display: block;
+		inline-size: 100%;
+	}
+}

@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Callout whose detail expands on click.
+
 ## Import
 
 ```typescript
@@ -49,7 +51,7 @@ import { CalloutDisclosureComponent } from '@lucca-front/ng/callout';
 
 ## Type definitions
 
-- [`LuccaIcon`](../../types/LuccaIcon.md) — 600 available values
+- [`LuccaIcon`](../../types/LuccaIcon.md) — 601 available values
 
 ## Related files
 
@@ -59,13 +61,19 @@ import { CalloutDisclosureComponent } from '@lucca-front/ng/callout';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
 ~ `open` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Fixed
+
+- `lu-callout-popover`: the button label uses the text color instead of the browser default, which showed it in blue on iOS.
 
 #### 22.0.0
 

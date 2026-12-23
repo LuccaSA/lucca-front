@@ -92,10 +92,12 @@
 	--components-button-color: var(--palettes-700, var(--palettes-neutral-700));
 	--components-button-boxShadow: var(--pr-t-elevation-shadow-button), 0 0 0 var(--commons-divider-width) var(--palettes-neutral-200);
 
-	&:hover {
-		--components-button-boxShadow: var(--pr-t-elevation-shadow-button), 0 0 0 var(--commons-divider-width) var(--palettes-300, var(--palettes-neutral-300));
-		--components-button-color: var(--palettes-700, var(--palettes-neutral-700));
-		--components-button-backgroundColor: var(--palettes-50, var(--palettes-neutral-50));
+	@media (hover: hover) {
+		&:hover {
+			--components-button-boxShadow: var(--pr-t-elevation-shadow-button), 0 0 0 var(--commons-divider-width) var(--palettes-300, var(--palettes-neutral-300));
+			--components-button-color: var(--palettes-700, var(--palettes-neutral-700));
+			--components-button-backgroundColor: var(--palettes-50, var(--palettes-neutral-50));
+		}
 	}
 
 	&:active {
@@ -106,7 +108,7 @@
 		@include a11y.focusVisible($offset: 3px);
 	}
 
-	&:disabled {
+	&:is(:disabled, [aria-disabled='true']) {
 		--components-button-backgroundColor: var(--palettes-neutral-0);
 		--components-button-boxShadow: 0 0 0 1px var(--palettes-neutral-100);
 		--components-button-color: var(--pr-t-color-text-disabled);
@@ -118,7 +120,13 @@
 	--components-button-color: var(--palettes-700, var(--pr-t-color-text-subtle));
 	--components-button-boxShadow: none;
 
-	&:hover,
+	@media (hover: hover) {
+		&:hover {
+			--components-button-color: var(--palettes-700, var(--pr-t-color-text-subtle));
+			--components-button-backgroundColor: var(--palettes-50, var(--palettes-neutral-50));
+		}
+	}
+
 	&:focus-visible {
 		--components-button-color: var(--palettes-700, var(--pr-t-color-text-subtle));
 		--components-button-backgroundColor: var(--palettes-50, var(--palettes-neutral-50));
@@ -128,7 +136,7 @@
 		--components-button-backgroundColor: var(--palettes-100, var(--palettes-neutral-100));
 	}
 
-	&:disabled {
+	&:is(:disabled, [aria-disabled='true']) {
 		--components-button-backgroundColor: transparent;
 		--components-button-color: var(--pr-t-color-text-disabled);
 	}
@@ -137,13 +145,19 @@
 @mixin inverted {
 	--components-button-color: var(--palettes-neutral-0);
 
-	&:hover,
-	&:focus-visible {
+	@media (hover: hover) {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
+			--components-button-color: var(--palettes-neutral-0);
+			--components-button-backgroundColor: var(--palettes-neutral-900);
+		}
+	}
+
+	&:where(:not(:disabled, [aria-disabled='true'])):focus-visible {
 		--components-button-color: var(--palettes-neutral-0);
 		--components-button-backgroundColor: var(--palettes-neutral-900);
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-backgroundColor: var(--palettes-neutral-700);
 	}
 }
@@ -187,43 +201,53 @@
 }
 
 @mixin critical {
-	&:hover {
-		--components-button-color: var(--palettes-error-700);
-		--components-button-backgroundColor: var(--palettes-error-100);
+	@media (hover: hover) {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
+			--components-button-color: var(--palettes-error-700);
+			--components-button-backgroundColor: var(--palettes-error-100);
+		}
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-color: var(--palettes-error-700);
 		--components-button-backgroundColor: var(--palettes-error-200);
 	}
 }
 
 @mixin criticalGhost {
-	&:hover,
-	&:focus-visible {
+	@media (hover: hover) {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
+			--components-button-color: var(--palettes-error-700);
+			--components-button-backgroundColor: var(--palettes-error-100);
+		}
+	}
+
+	&:where(:not(:disabled, [aria-disabled='true'])):focus-visible {
 		--components-button-color: var(--palettes-error-700);
 		--components-button-backgroundColor: var(--palettes-error-100);
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-color: var(--palettes-error-700);
 		--components-button-backgroundColor: var(--palettes-error-200);
 	}
 }
 
 @mixin criticalOutlined {
-	&:hover {
-		--components-button-boxShadow: var(--pr-t-elevation-shadow-button), 0 0 0 var(--commons-divider-width) var(--palettes-error-400);
-		--components-button-color: var(--palettes-error-700);
-		--components-button-backgroundColor: var(--palettes-error-100);
+	@media (hover: hover) {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
+			--components-button-boxShadow: var(--pr-t-elevation-shadow-button), 0 0 0 var(--commons-divider-width) var(--palettes-error-400);
+			--components-button-color: var(--palettes-error-700);
+			--components-button-backgroundColor: var(--palettes-error-100);
+		}
 	}
 
-	&:focus-visible {
+	&:where(:not(:disabled, [aria-disabled='true'])):focus-visible {
 		--components-button-boxShadow: 0 0 0 var(--commons-divider-width) var(--palettes-error-400);
 		--components-button-color: var(--palettes-error-700);
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-color: var(--palettes-error-700);
 		--components-button-backgroundColor: var(--palettes-error-200);
 	}
@@ -282,7 +306,7 @@
 @mixin AI {
 	@include outlined;
 
-	&:not(:disabled) {
+	&:not(:disabled, [aria-disabled='true']) {
 		@include color.borderGradient($gradient: var(--pr-t-color-border-ai));
 
 		&:where(:not(.mod-invert)) {
@@ -300,17 +324,23 @@
 	background-image:
 		linear-gradient(
 			var(--palettes-ai-angle),
-			color-mix(in srgb, var(--palettes-orchid-300) var(--components-button-AI-background-opacity), transparent),
+			color-mix(in srgb, var(--palettes-grape-300) var(--components-button-AI-background-opacity), transparent),
 			color-mix(in srgb, var(--palettes-brand-200) var(--components-button-AI-background-opacity), transparent)
 		);
 
-	&:hover,
-	&:focus-visible {
+	@media (hover: hover) {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
+			--components-button-AI-background-opacity: 15%;
+			--components-button-color: var(--palettes-neutral-0);
+		}
+	}
+
+	&:where(:not(:disabled, [aria-disabled='true'])):focus-visible {
 		--components-button-AI-background-opacity: 15%;
 		--components-button-color: var(--palettes-neutral-0);
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-AI-background-opacity: 5%;
 	}
 }

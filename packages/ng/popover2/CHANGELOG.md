@@ -1,3 +1,16 @@
+### 22.1.4
+
+#### Fixed
+
+- A `hover+focus` popover no longer opens or closes on click, nor on Enter and Space on its trigger.
+- Closing a popover no longer gives the focus back to its trigger when something outside took it first, such as a dialog opened from it.
+
+### 22.1.3
+
+#### Fixed
+
+- The close button is shown on touch screens.
+
 ### 22.1.0
 
 #### Added

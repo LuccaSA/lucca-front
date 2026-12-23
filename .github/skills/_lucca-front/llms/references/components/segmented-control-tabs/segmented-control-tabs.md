@@ -1,5 +1,7 @@
 # segmented-control-tabs
 
+> Segmented control that switches between tab panels.
+
 ## Import
 
 ```typescript
@@ -17,6 +19,7 @@ import { SegmentedControlTabsPanelComponent, SegmentedControlTabsComponent } fro
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `label` | `label` | `PortalContent` | — | — | — | — |
+| `numericBadge` | `numericBadge` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
 | `icon` | `icon` | `LuccaIcon` | — | — | — | — |
 | `hiddenLabel` | `hiddenLabel` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `value` | `value` | `T` | — | ✅ | — | — |
@@ -41,13 +44,13 @@ import { SegmentedControlTabsPanelComponent, SegmentedControlTabsComponent } fro
 
 ## Type definitions
 
-- [`LuccaIcon`](../../types/LuccaIcon.md) — 600 available values
+- [`LuccaIcon`](../../types/LuccaIcon.md) — 601 available values
 
 ## Related files
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

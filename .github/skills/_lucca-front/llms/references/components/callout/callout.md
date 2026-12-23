@@ -17,6 +17,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Status message in the page (success, warning or error state, or any palette), with an optional list of feedback items.
+
 ## Import
 
 ```typescript
@@ -71,7 +73,8 @@ import { CalloutActionsComponent, CalloutFeedbackItemDescriptionDirective, Callo
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `heading` | `heading` | `PortalContent` | — | — | — | Ajoute un titre au callout. [PortalContent] |
-| `hx` | `hx` | `unknown` | `null` | — | `luNumberAttribute` | — |
+| `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
+| `hx` | `hx` | `unknown` | `null` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead  |
 | `palette` | `palette` | `Palette` | `'none'` | — | — | Applique une palette de couleurs au callout. |
 | `size` | `size` | `'M' \| 'S'` | — | — | — | Modifie la taille du callout. |
 | `state` | `state` | `'success' \| 'warning' \| 'error'` | — | — | — | État du callout. |
@@ -95,7 +98,7 @@ import { CalloutActionsComponent, CalloutFeedbackItemDescriptionDirective, Callo
 
 ## Type definitions
 
-- [`LuccaIcon`](../../types/LuccaIcon.md) — 600 available values
+- [`LuccaIcon`](../../types/LuccaIcon.md) — 601 available values
 
 ## Related files
 
@@ -105,7 +108,7 @@ import { CalloutActionsComponent, CalloutFeedbackItemDescriptionDirective, Callo
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
@@ -118,6 +121,12 @@ import { CalloutActionsComponent, CalloutFeedbackItemDescriptionDirective, Callo
   ~ `AI` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.2
+
+##### Fixed
+
+- `lu-callout-popover`: the button label uses the text color instead of the browser default, which showed it in blue on iOS.
 
 #### 22.0.0
 

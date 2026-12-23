@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- `divider` input to display a divider below the content, aligned with the text.
+
 ### 21.3.0
 
 #### Changed

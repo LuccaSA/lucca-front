@@ -14,6 +14,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Vertical navigation menu with groups of links.
+
 ## Import
 
 ```typescript
@@ -30,7 +32,7 @@ import { VerticalNavigationLinkComponent, VerticalNavigationComponent, VerticalN
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `icon` | `icon` | `LuccaIcon \| null` | `null` | — | — | Ajoute une icône au groupe. |
+| `icon` | `icon` | `LuccaIcon \| null` | `null` | — | — | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive les liens (`luVerticalNavigationLink`) et le groupe (`lu-vertical-navigation-group`). |
 
 ### VerticalNavigationComponent (component)
@@ -42,7 +44,8 @@ import { VerticalNavigationLinkComponent, VerticalNavigationComponent, VerticalN
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `heading` | `heading` | `PortalContent \| null` | `null` | — | — | Titre de la section. [PortalContent] |
-| `level` | `level` | `number` | `3` | — | `luNumberAttribute` | Niveau sémantique (`aria-level`) du titre de la section. |
+| `headingLevel` | `headingLevel` | `unknown` | `null` | — | `luNullableNumberAttribute` | Niveau sémantique (`aria-level`) du titre de la section. |
+| `level` | `level` | `number` | `3` | — | `luNumberAttribute` | ⚠️ **Déprécié** : use `headingLevel` instead [Deprecated] Remplacé par headingLevel. |
 
 ### VerticalNavigationGroupComponent (component)
 
@@ -70,8 +73,8 @@ import { VerticalNavigationLinkComponent, VerticalNavigationComponent, VerticalN
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `label` | `label` | `string \| null` | `null` | — | — | Modifie le texte du groupe. [PortalContent] |
-| `icon` | `icon` | `LuccaIcon \| null` | `null` | — | — | Ajoute une icône au groupe. |
+| `label` | `label` | `string \| null` | `null` | — | — | — |
+| `icon` | `icon` | `LuccaIcon \| null` | `null` | — | — | — |
 | `disabled` | `disabled` | `boolean` | `false` | — | `luBooleanAttribute` | Désactive les liens (`luVerticalNavigationLink`) et le groupe (`lu-vertical-navigation-group`). |
 
 #### Models (two-way binding)
@@ -82,7 +85,7 @@ import { VerticalNavigationLinkComponent, VerticalNavigationComponent, VerticalN
 
 ## Type definitions
 
-- [`LuccaIcon`](../../types/LuccaIcon.md) — 600 available values
+- [`LuccaIcon`](../../types/LuccaIcon.md) — 601 available values
 
 ## Related files
 
@@ -92,7 +95,7 @@ import { VerticalNavigationLinkComponent, VerticalNavigationComponent, VerticalN
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

@@ -40,6 +40,15 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 		await expect(screen.getByRole('combobox')).toBeVisible();
 	});
 
+	await step('A select nobody searches hides its read-only field, but keeps its combobox focused', async () => {
+		const combobox = screen.getByRole('combobox');
+		await expect(combobox).toHaveAttribute('readonly');
+		// Masked rather than removed: the combobox drives the keyboard navigation of the options.
+		const field = combobox.closest('.simpleSelect-field') as HTMLElement;
+		await expect(field.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+		await waitFor(() => expect(combobox).toHaveFocus());
+	});
+
 	let selectedOptionText = '';
 	await step('Selecting an option', async () => {
 		const combobox = screen.getByRole('combobox');
@@ -125,8 +134,8 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 		const pill = canvas.getByRole('button', { name: /Période/ });
 		await userEvent.click(pill);
 		await waitForAngular();
-		const startInput = screen.getByLabelText('Start');
-		const endInput = screen.getByLabelText('End');
+		const startInput = screen.getByLabelText('Date de début', { selector: 'input' });
+		const endInput = screen.getByLabelText('Date de fin', { selector: 'input' });
 		// `multipleGrid`: the date range displays two calendars side by side.
 		await pickDay(startInput, 10, true);
 		await pickDay(endInput, 20, true);

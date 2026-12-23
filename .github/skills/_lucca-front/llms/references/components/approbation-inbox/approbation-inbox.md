@@ -20,6 +20,8 @@
   - 22.0.5
   - 22.0.0
 
+> Inbox for approving requests: list with infinite scroll, detail header and main block.
+
 ## Import
 
 ```typescript
@@ -36,7 +38,7 @@ import { ApprobationInboxDetailMainBlockComponent, ApprobationInboxHeaderCompone
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `label` | `label` | `string` | — | ✅ | — | Titre affiché dans l’en-tête du composant. Requis. |
+| `label` | `label` | `string` | — | ✅ | — | Titre de la liste. Par défaut, le libellé traduit « Demandes à approuver ». [PortalContent] |
 
 ### ApprobationInboxHeaderComponent (component)
 
@@ -48,7 +50,7 @@ import { ApprobationInboxDetailMainBlockComponent, ApprobationInboxHeaderCompone
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `label` | `label` | `string` | — | ✅ | — | Titre affiché dans l’en-tête du composant. Requis. |
 | `delegatedBy` | `delegatedBy` | `string \| null` | `null` | — | — | Nom de la personne à l’origine de la délégation si elle a lieu. |
-| `overdue` | `overdue` | `boolean` | `false` | — | `booleanAttribute` | Affiche un badge de statut « En retard » à droite du titre. Ignoré si du contenu est projeté via `approbationInboxDetail… |
+| `overdue` | `overdue` | `boolean` | `false` | — | `booleanAttribute` | Affiche un badge « En retard » à droite du titre, sauf si du contenu y est projeté. |
 | `intl` | `intl` | `unknown` | — | — | — | — |
 
 ### ApprobationInboxDetailComponent (component)
@@ -80,7 +82,7 @@ import { ApprobationInboxDetailMainBlockComponent, ApprobationInboxHeaderCompone
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `label` | `label` | `string` | — | ✅ | — | Titre affiché dans l’en-tête du composant. Requis. |
+| `label` | `label` | `string` | — | ✅ | — | — |
 
 #### Models (two-way binding)
 
@@ -128,9 +130,9 @@ import { ApprobationInboxDetailMainBlockComponent, ApprobationInboxHeaderCompone
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `label` | `label` | `PortalContent` | `getIntl(LU_APPROBATION_INBOX_LIST_TRANSLATIONS).label` | — | — | Titre affiché dans l’en-tête du composant. Requis. |
+| `label` | `label` | `PortalContent` | `getIntl(LU_APPROBATION_INBOX_LIST_TRANSLATIONS).label` | — | — | Titre de la liste. Par défaut, le libellé traduit « Demandes à approuver ». [PortalContent] |
 | `selectable` | `selectable` | `boolean` | `false` | — | `booleanAttribute` | Active la sélection multiple |
-| `detailsComponent` | `detailsComponent` | `ApprobationInboxDetailComponent` | — | ✅ | — | Référence du composant lu-approbation-inbox-detail associé, affiché dans une modale lorsqu’un élément est ouvert sous le… |
+| `detailsComponent` | `detailsComponent` | `ApprobationInboxDetailComponent` | — | ✅ | — | Composant lu-approbation-inbox-detail associé, ouvert dans une modale sous le breakpoint M. Requis. |
 | `emptyIllustration` | `emptyIllustration` | `BubbleIllustration \| string` | `'magnifyingGlass'` | — | — | Illustration affichée lorsque la liste est vide. |
 | `emptyResetButton` | `emptyResetButton` | `boolean` | `false` | — | `booleanAttribute` | Affiche un bouton de réinitialisation lorsque la liste est vide. |
 
@@ -158,7 +160,7 @@ import { ApprobationInboxDetailMainBlockComponent, ApprobationInboxHeaderCompone
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.1
 

@@ -1,4 +1,5 @@
 @use '@lucca-front/scss/src/commons/utils/namespace';
+@use '@lucca-front/scss/src/commons/utils/color';
 
 @mixin component($atRoot: namespace.$defaultAtRoot) {
 	display: flex;
@@ -96,6 +97,8 @@
 		}
 
 		.fancyBox-content {
+			@include color.palette;
+
 			position: relative;
 			min-block-size: var(--components-fancyBox-contentMinBlockSize);
 			min-inline-size: var(--components-fancyBox-contentMinInlineSize);

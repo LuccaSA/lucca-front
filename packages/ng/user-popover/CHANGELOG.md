@@ -1,3 +1,19 @@
+### 22.2.0
+
+#### Added
+
+- `luUserPopoverCustomContent` input: a template displayed at the bottom of the popover, which receives the user as its implicit context.
+
+#### Fixed
+
+- Work location and absence details no longer have a double space before the dash, and the work location line has more space above it.
+
+### 22.1.3
+
+#### Fixed
+
+- Users without a name display an avatar placeholder.
+
 ### 22.1.0
 
 #### Added

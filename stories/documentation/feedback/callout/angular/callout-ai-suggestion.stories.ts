@@ -7,7 +7,7 @@ import { IconComponent } from '@lucca-front/ng/icon';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, intlArgType } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Feedback/Callout/Angular/AI',
 	decorators: [
 		moduleMetadata({
@@ -34,7 +34,7 @@ export default {
 	<lu-form-field label="Intitulé" class="suggestion-form-field">
 		<lu-text-input required type="text" [(ngModel)]="example" />
 	</lu-form-field>
-	<lu-callout AI${generateInputs(inputs, context.argTypes)} class="suggestion-callout">
+	<lu-callout AI${generateInputs(inputs, meta.argTypes)} class="suggestion-callout">
 		<div class="suggestion-callout-text">
 			<p>${description}</p>
 		</div>
@@ -66,6 +66,8 @@ export default {
 		intl: intlArgType(luCalloutTranslations, 'LuCalloutLabel'),
 	},
 } as Meta;
+
+export default meta;
 
 export const Suggestion: StoryObj<CalloutComponent & { description: string }> = {
 	args: {

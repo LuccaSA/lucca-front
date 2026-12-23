@@ -1,3 +1,9 @@
+### 22.2.0
+
+#### Added
+
+- In a `luReorder` list, items display a `lu-reorder-handle`, which also moves them with the keyboard or a menu.
+
 ### 21.3.1
 
 #### Changed

@@ -1,5 +1,7 @@
 # mobileheader
 
+> Header of a mobile view (HTML/CSS only).
+
 ## Related files
 
 - 📝 [Code & implementation](./mobileheader.component.md)

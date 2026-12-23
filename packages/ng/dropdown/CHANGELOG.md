@@ -1,3 +1,17 @@
+### 22.2.0
+
+#### Changed
+
+- On devices that can hover, the keyboard shortcuts of the options are revealed on hover and focus.
+
+### 22.1.4
+
+#### Fixed
+
+- `customPositions` are no longer overwritten by the default positions.
+- `luDropdownAlignment` can be bound again (still deprecated, use `customPositions` instead): `left` and `top` now apply the alignment they ask for.
+- A dialog opened from a dropdown item keeps the focus instead of losing it to the dropdown trigger.
+
 ### 22.1.0
 
 #### Added

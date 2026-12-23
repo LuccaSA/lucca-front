@@ -1,16 +1,25 @@
 import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { FORM_FIELD_LAYOUT, FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent, InputDirective, luFormFieldTranslations } from '@lucca-front/ng/form-field';
+import {
+	FORM_FIELD_LAYOUT,
+	FORM_FIELD_SIZE,
+	FORM_FIELD_WIDTH,
+	FormFieldComponent,
+	FormFieldErrorInlineMessageDirective,
+	FormFieldInlineMessageDirective,
+	InputDirective,
+	luFormFieldTranslations,
+} from '@lucca-front/ng/form-field';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { useStoryModel, generateInputs, setStoryOptions, intlArgType } from '../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fields/Form Field',
 	component: FormFieldComponent,
 	decorators: [
 		moduleMetadata({
-			imports: [FormFieldComponent, InputDirective, BrowserAnimationsModule, FormsModule],
+			imports: [FormFieldComponent, FormFieldInlineMessageDirective, FormFieldErrorInlineMessageDirective, InputDirective, BrowserAnimationsModule, FormsModule],
 		}),
 	],
 	argTypes: {
@@ -33,10 +42,11 @@ export default {
 			table: { category: 'inputs' },
 		},
 		inlineMessage: {
+			if: { arg: 'richContent', truthy: false },
 			control: {
 				type: 'text',
 			},
-			description: 'Ajoute un texte indicatif sous le champ de formulaire. [PortalContent]',
+			description: 'Texte indicatif sous le champ. Contenu riche : directive <code>luFormFieldInlineMessage</code> (l’input prévaut).',
 			table: { category: 'inputs' },
 		},
 		inlineMessageState: {
@@ -48,8 +58,13 @@ export default {
 			table: { category: 'inputs', defaultValue: { summary: 'null' } },
 		},
 		errorInlineMessage: {
-			description: 'Ajoute un texte d’erreur sous le champ de formulaire lorsque celui-ci est en erreur. [PortalContent]',
+			if: { arg: 'richContent', truthy: false },
+			description: 'Texte d’erreur sous le champ invalide. Contenu riche : directive <code>luFormFieldErrorInlineMessage</code> (l’input prévaut).',
 			table: { category: 'inputs' },
+		},
+		richContent: {
+			description: 'Remplace les deux messages par des contenus riches, projetés avec leurs directives.',
+			table: { category: 'story' },
 		},
 		tooltip: {
 			if: { arg: 'hiddenLabel', truthy: false },
@@ -67,8 +82,7 @@ export default {
 			control: {
 				type: 'number',
 			},
-			description:
-				'Nombre de caractères maximum autorisés pour un champ de type texte. A seulement un impact sur l’interface et doit être complété à un réglage au niveau de <code>FormControl</code>.',
+			description: 'Nombre maximum de caractères affiché sous le champ. Indicatif : la limite se règle aussi sur le <code>FormControl</code>.',
 			table: { category: 'inputs', defaultValue: { summary: '0' } },
 		},
 		width: {
@@ -135,44 +149,54 @@ export default {
 			control: {
 				type: 'select',
 			},
-			description: 'Disposition du champ. Généralement positionnée automatiquement par le composant projeté (ex. <code>fieldset</code> pour un groupe de radios). Two-way.',
+			description: 'Disposition du champ, généralement posée par le composant projeté (ex. <code>fieldset</code> pour des radios).',
 			table: { category: 'models', type: { summary: 'FormFieldLayout' }, defaultValue: { summary: 'default' } },
 		},
-		rolePresentationLabel: {
-			description: "Applique role='presentation' au label du champ dans le cas où celui-ci ne doit pas être lu par le lecteur d’écran.",
-			table: { category: 'models' },
-		},
 		intl: intlArgType(luFormFieldTranslations, 'LuFormFieldTranslations'),
+		rolePresentationLabel: {
+			type: 'boolean',
+			description: '[Deprecated] Sans remplacement : n’a plus d’effet, un élément <code>label</code> n’accepte aucun rôle.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
+		},
 	},
-	render: (args, { argTypes }) => {
-		const { required, ...fieldArgs } = args;
+	render: (args) => {
+		const { required, richContent, ...allFieldArgs } = args as typeof args & { richContent: boolean };
+		const { inlineMessage, errorInlineMessage, ...otherFieldArgs } = allFieldArgs;
+		const fieldArgs = richContent ? otherFieldArgs : allFieldArgs;
+		const projectedMessages = richContent
+			? `
+	<span luFormFieldInlineMessage>Describe your request in <strong>a few lines</strong>.</span>
+	<span luFormFieldErrorInlineMessage>This field is <strong>required</strong>.</span>`
+			: ``;
+		const requiredAttr = required ? `\n\t\t\t\trequired` : ``;
 		const model = useStoryModel('');
 		return {
 			props: { model },
-			template: `<lu-form-field ${generateInputs(fieldArgs, argTypes)}>
+			template: `<lu-form-field${generateInputs(fieldArgs, meta.argTypes)}>
 	<div class="textField">
 		<div class="textField-input">
 			<textarea
 				type="text"
 				luInput
-				class="textField-input-value"
-				${required ? 'required' : ''}
+				class="textField-input-value"${requiredAttr}
 				[(ngModel)]="model.example"
 				placeholder="Placeholder">
 			</textarea>
 		</div>
-	</div>
+	</div>${projectedMessages}
 </lu-form-field>`,
 		};
 	},
 } as Meta;
 
-export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
+export default meta;
+
+export const Template: StoryObj<FormFieldComponent & { required: boolean; richContent: boolean }> = {
 	args: {
+		inlineMessage: 'Helper text',
 		label: 'Label',
 		required: true,
 		hiddenLabel: false,
-		inlineMessage: 'Helper text',
 		errorInlineMessage: 'Error helper text',
 		inlineMessageState: null,
 		tooltip: 'You expected me to be helpful but this is a story!',
@@ -188,5 +212,6 @@ export const Template: StoryObj<FormFieldComponent & { required: boolean }> = {
 		presentation: false,
 		extraDescribedBy: '',
 		layout: 'default',
+		richContent: false,
 	},
 };

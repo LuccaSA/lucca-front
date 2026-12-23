@@ -1,3 +1,18 @@
+### 22.2.0
+
+#### Added
+
+- `theme` input (`white`, `neutral`, `sunken`, `fancyWhite`, `fancyLight`, `fancyDark`) and `size` input (`M`, `S`).
+- `heading`, `subheading`, `bubbleIcon` and `headingLevel` inputs to display a title area.
+- `bubble` and `illustration` inputs to display ornaments on the `fancy*` themes.
+- `lu-box-disclosure`: new component that folds the box content under a clickable title area.
+
+#### Deprecated
+
+- `neutral` input — use `theme="neutral"` instead.
+- `toggle`, `killable` and `withArrow` inputs and `killed` output, without replacement: the box is no longer interactive.
+- `--components-box-background` CSS variable — use `--components-box-backgroundColor` instead.
+
 ### 22.0.0
 
 #### Removed

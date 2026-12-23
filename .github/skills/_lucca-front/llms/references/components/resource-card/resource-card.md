@@ -13,6 +13,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Card that represents a resource, with actions, draggable in a list; deprecated from 22.2 in favor of `card`.
+
 ## Import
 
 ```typescript
@@ -25,6 +27,8 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 
 **Selector:** `button[luResourceCardAction]`
 
+> ⚠️ **Déprécié** : since 22.2.0; use CardActionDirective on a `button`: `<button type="button" luCardAction>`. To disable it, set the native `disabled` attribute.
+
 #### Inputs
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
@@ -34,6 +38,8 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 ### ResourceCardLinkComponent (component)
 
 **Selector:** `a[luResourceCardAction]`
+
+> ⚠️ **Déprécié** : since 22.2.0; use CardActionDirective on an `a`: `<a href="…" luCardAction>`. To disable it, remove its `href` instead of setting `disabled`.
 
 #### Inputs
 
@@ -45,26 +51,30 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 
 **Selector:** `lu-resource-card`
 
+> ⚠️ **Déprécié** : since 22.2.0; use CardComponent. Drag and drop (`draggable`) has no equivalent yet: it will come to Card with the Reorder component.
+
 #### Inputs
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `draggable` | `draggable` | `boolean` | `false` | — | `luBooleanAttribute` | Rend la carte déplaçable. |
 | `grid` | `grid` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `headingLevel` | `headingLevel` | `'1' \| '2' \| '3' \| '4' \| '5' \| '6'` | `'3'` | — | — | Niveau sémantique du titre de la carte. |
+| `headingLevel` | `headingLevel` | `number` | `3` | — | `luNumberAttribute` | Niveau sémantique du titre de la carte. |
 | `size` | `size` | `ResourceCardSize \| null` | `null` | — | — | Modifie la taille de la carte. |
 
 ### ResourceCardWrapperComponent (component)
 
 **Selector:** `lu-resource-card-wrapper`
 
+> ⚠️ **Déprécié** : since 22.2.0; use CardWrapperComponent. Drag and drop (`draggable`) has no equivalent yet: it will come to Card with the Reorder component.
+
 #### Inputs
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `grid` | `grid` | `boolean` | `false` | — | `luBooleanAttribute` | — |
-| `draggable` | `draggable` | `boolean` | `false` | — | `luBooleanAttribute` | Rend la carte déplaçable. |
-| `size` | `size` | `ResourceCardSize \| null` | `null` | — | — | Modifie la taille de la carte. |
+| `draggable` | `draggable` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `size` | `size` | `ResourceCardSize \| null` | `null` | — | — | — |
 
 ## Related files
 
@@ -74,7 +84,7 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

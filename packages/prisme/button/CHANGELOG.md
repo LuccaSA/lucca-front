@@ -1,3 +1,16 @@
+### 22.2.0
+
+#### Changed
+
+- Boolean inputs accept `undefined`, read as `false`.
+- The `AI` gradient uses the `grape` palette instead of `orchid`.
+
+### 22.1.3
+
+#### Fixed
+
+- Hover styles only apply on devices that support hover, so a tapped button no longer stays in its hover state.
+
 ### 22.0.6
 
 #### Fixed

@@ -17,6 +17,7 @@ import {
 import { updateContent } from './file-update';
 import { HtmlAst, HtmlAstVisitor } from './html-ast';
 import { currentSchematicContext } from './lf-schematic-context';
+import { isIgnoredPath } from './schematics';
 import { replaceStringLiterals } from './typescript-ast';
 
 export interface AngularTemplate {
@@ -54,8 +55,10 @@ export function extractNgTemplatesIncludingHtml(sourceFile: SourceFile, tree: Tr
 					.filter((prop) => isIdentifier(prop.name) && prop.name.text === 'templateUrl')
 					.map((prop) => prop.initializer)
 					.filter(orGuard(isStringLiteral, isNoSubstitutionTemplateLiteral))
-					.map((initializer) => {
-						const filePath = join(dirname(sourceFile.fileName), initializer.text);
+					.map((initializer) => join(dirname(sourceFile.fileName), initializer.text))
+					// A template the project ignores (generated, built…) is neither read nor migrated, like any other ignored file.
+					.filter((filePath) => !isIgnoredPath(filePath, tree))
+					.map((filePath) => {
 						const content = tree.readText(filePath);
 						return {
 							offsetStart: 0,
@@ -103,7 +106,8 @@ export function extractNgTemplates(fileNameOrSourceFile: string | SourceFile, co
 					.map((prop) => prop.initializer)
 					.filter(orGuard(isStringLiteral, isNoSubstitutionTemplateLiteral))
 					.map((initializer) => ({
-						offsetStart: initializer.getStart(sourcefile) + initializer.getLeadingTriviaWidth(sourcefile),
+						// getStart() already skips the leading trivia: + 1 skips the opening quote or backtick.
+						offsetStart: initializer.getStart(sourcefile) + 1,
 						offsetEnd: initializer.getEnd(),
 						content: 'rawText' in initializer && initializer.rawText ? initializer.rawText : initializer.text,
 						filePath: sourcefile.fileName,

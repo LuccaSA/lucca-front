@@ -1,3 +1,29 @@
+### 22.2.0
+
+#### Added
+
+- `lu-duration-picker`: new `unit` input. In `days` unit, the picker renders a single decimal field suffixed with the day unit, emits its value as a number of days (`P0.5D`), steps by `step` (`P1D`, `P0.5D`, `P0.25D`, `P0.125D` or `P0.1D`) and clamps the value between 0 and `max`.
+- `endTimeBeforeStartTime`: new signal forms validator, the counterpart of `endTimeBeforeStartTimeValidator`. It reports an `endTimeBeforeStartTime` error when the end time of a `lu-time-range-picker` value is before its start time.
+
+#### Changed
+
+- `lu-duration-picker`: `max` now defaults to `P99D` in `days` unit, `PT99H` in `hoursMinutes` unit as before.
+- `lu-duration-picker`: the `part` of a `durationChange` event whose source is `control` can now be `days`.
+
+### 22.1.4
+
+#### Fixed
+
+- `lu-time-picker` and `lu-duration-picker` compile when bound with signal forms (`[formField]`) to a field without a `min()` or `max()` rule.
+- `lu-time-range-picker`: the label and the arrow between start and end no longer get `role="presentation"`.
+
+### 22.1.3
+
+#### Fixed
+
+- `lu-time-picker` with AM/PM no longer logs the NG01354 warning inside a reactive form.
+- AM/PM labels no longer disappear in browsers without alternative text support for generated content.
+
 ### 22.1.2
 
 #### Fixed

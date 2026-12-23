@@ -340,7 +340,7 @@ de la story :
 | Littéral emballé dans un helper | ``template: cleanupTemplate(`<lu-box>…</lu-box>`)`` — forme dominante du repo |
 | Chaîne quotée contenant du markup | `return '<span class="tag">Text</span>';` |
 | Fichier `.html` frère | `templateUrl: './dropdown-basic.stories.html'` — lu depuis le même tag git |
-| Template calculé | `template: getTemplate()` → résolu par `story-eval` (`vm`) |
+| Template calculé | `template: getTemplate()` → résolu par `story-eval` (`vm`), avec les fichiers `.ts` voisins de la story (`./card-template`) |
 
 L'évaluation (`renderStoryTemplates`) est tentée **aussi bien quand l'extraction statique a laissé
 des `${…}` que quand elle n'a rien trouvé** : un template calculé n'existe qu'à l'exécution, et ce
@@ -406,7 +406,7 @@ y déclencherait 211 faux positifs — seul un `import … from` n'est jamais du
 `changelog/` est exclu de la relecture : ces fichiers citent du markdown généré dans des blocs
 ````diff, donc toute violation y est l'écho d'une autre déjà signalée à sa source.
 
-**Périmètre** : seule la doc générée (`_lucca-front/llms/`) est bloquante. Les violations trouvées dans les skills écrites à la main à côté (le pointeur `lucca-front/`, `lucca-front-scss/`…) sont signalées comme « hors périmètre » : un run du générateur ne doit pas échouer sur du contenu qu'il n'a pas produit.
+**Périmètre** : seule la doc générée (`_lucca-front/llms/`) est bloquante. Les violations trouvées dans les skills écrites à la main à côté (le pointeur `lucca-front/`, les skills de migration…) sont signalées comme « hors périmètre » : un run du générateur ne doit pas échouer sur du contenu qu'il n'a pas produit.
 
 ## Changelog structurel
 
@@ -439,13 +439,15 @@ La liste des composants est **découverte dynamiquement** (`collectors/component
 
 | Champ | Description |
 |-------|-------------|
-| `zeroheightPagePath` | Segment de page ZeroHeight (stable entre versions) |
+| `zeroheightPagePath` | Segment de page ZeroHeight (stable entre versions). `sync-metadata.ts` le déduit du slug ; une entrée `null` de `SLUG_TO_ZH_NAME` déclare qu'un composant n'a pas de page, et la sync retire alors celle qui serait écrite (`calendar`, dont la page `Calendar` documente `calendar2`) |
 | `ngPackageOverride` | Force le mapping vers un package Angular si l'heuristique échoue |
 | `ngSelectors` | Restreint l'API extraite à ces sélecteurs (isole un composant d'un package multi-composants) |
 | `scssComponent` | Dossier SCSS sous `packages/scss/src/components`. À renseigner seulement quand ni `ngPackage` ni le slug ne s'y résolvent (`date2` → `dateField`). `""` déclare l'absence de contrepartie SCSS et éteint l'avertissement |
-| `storybookFamily` | Titre Storybook de la famille de stories. **Opt-in** : ne le renseigner que si deux composants réellement différents se retrouvent dans le même groupe — `Documentation/Forms/FiltersPills/Checkbox` documentait un filter pill sur la page `checkbox`. Regrouper plusieurs familles d'un **même** composant est le comportement utile par défaut |
+| `storybookFamily` | Titre Storybook de la famille de stories. **Opt-in** : ne le renseigner que si deux composants réellement différents se retrouvent dans le même groupe — `Documentation/Forms/FiltersPills/Checkbox` documentait un filter pill sur la page `checkbox`. Regrouper plusieurs familles d'un **même** composant est le comportement utile par défaut. Second usage : un composant sans groupe Storybook à son nom, mais avec un entrypoint Angular, reprend le premier groupe qui contient une story de sa famille : `calendar2` prend ainsi les stories `Documentation/Forms/Date2/Calendar` du groupe `calendar` |
+| `storybookFamilies` | Titres Storybook de toutes les familles de stories que la page montre, quand un composant est documenté sous plusieurs noms : `card` prend ainsi `Documentation/Structure/Card2`, dont le groupe ne correspond à aucun composant et serait ignoré. Une famille comprend ses sous-titres (`Documentation/Loaders/Skeleton` couvre `Skeleton/Skeleton Text`). La première donne le lien Storybook. La liste remplace le groupe du composant : y mettre aussi sa propre famille. Une famille absente d'une version est ignorée |
+| `description` | Une ligne, en anglais, sur ce à quoi sert le composant. Écrite en tête de `<slug>.md`, puis reprise à côté du lien dans `llms.txt`, où l'agent choisit ses composants avant d'ouvrir une page. Entre backticks, un nom nu est le slug d'une page (`calendar2`), un sélecteur garde son préfixe (`lu-calendar2`) et un package s'écrit avec son chemin d'import (`@lucca-front/ng/date2`). Elle est publiée telle quelle dans les patchs de toutes les versions qui partagent ce fichier : un changement propre à une mineure se date (« from 22.2 »). **Obligatoire** : `publish-skill.spec.mjs` échoue sur une page de composant qui n'en a pas |
 
-> La résolution slug → clé tolère les écarts de tirets : `findMetadata` compare en forme compacte (sans tirets), donc `userpopover` retrouve une clé `user-popover` et inversement.
+> La résolution slug → clé tolère les écarts de tirets : `findMetadata` compare en forme compacte (sans tirets), donc `userpopover` retrouve une clé `user-popover` et inversement. Une seule clé par composant, donc : deux clés qui ne diffèrent que par leurs tirets se partageraient le slug, et `sync-metadata.ts` recopierait la première sur la seconde à chaque génération. `component-metadata.spec.ts` échoue sur un tel doublon.
 
 ### component-map.json (legacy)
 

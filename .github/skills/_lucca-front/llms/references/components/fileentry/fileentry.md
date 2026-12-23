@@ -17,6 +17,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Uploaded file entry (name, state, progress), with the drop zone and entry wrapper of `@lucca-front/ng/file-upload`.
+
 ## Import
 
 ```typescript
@@ -76,7 +78,7 @@ import { FileDropzoneComponent, FileEntryComponent, FileEntryWrapperComponent, M
 | `size` | `size` | `FileEntrySize \| null` | `null` | — | — | Modifie la taille du composant. |
 | `iconOverride` | `iconOverride` | `string` | `''` | — | — | Remplace l’icône de format de fichier. |
 | `downloadURL` | `downloadURL` | `string` | `''` | — | — | URL de téléchargement du fichier. |
-| `openInNewTab` | `openInNewTab` | `boolean` | `false` | — | `luBooleanAttribute` | Ouvre le fichier dans un nouvel onglet au lieu de le télécharger. Peut varier selon les navigateurs ou les réglages util… |
+| `openInNewTab` | `openInNewTab` | `boolean` | `false` | — | `luBooleanAttribute` | Ouvre le fichier dans un nouvel onglet au lieu de le télécharger, selon le navigateur et ses réglages. |
 | `password` | `password` | `string` | `''` | — | — | — |
 | `media` | `media` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche le fichier avec une mise en forme adaptée aux visuels. |
 | `previewUrl` | `previewUrl` | `string` | `''` | — | — | URL de prévisualisation de l’image uploadée. |
@@ -168,7 +170,7 @@ import { FileDropzoneComponent, FileEntryComponent, FileEntryWrapperComponent, M
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 

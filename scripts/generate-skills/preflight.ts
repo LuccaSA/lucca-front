@@ -64,10 +64,7 @@ export function isNewMinor(requested: string, committed: string | null): boolean
  */
 export function refusePartialRunOnNewMinor(requested: string, committed: string | null, partialFlags: string[]): string | null {
 	if (committed === null || partialFlags.length === 0 || !isNewMinor(requested, committed)) return null;
-	return (
-		`${partialFlags.join(', ')} : la skill passe de ${committed} à ${requested}, toutes ses pages doivent être régénérées et ces options en sautent une partie. ` +
-		`Relance sans elles.`
-	);
+	return `${partialFlags.join(', ')} : la skill passe de ${committed} à ${requested}, toutes ses pages doivent être régénérées et ces options en sautent une partie. ` + `Relance sans elles.`;
 }
 
 /**
@@ -98,7 +95,12 @@ function line(status: string, label: string, detail: string): string {
 
 /** Keeps a multi-line stderr readable inside a one-line recap. */
 function firstLine(text: string): string {
-	return String(text).split('\n').map((l) => l.trim()).filter(Boolean)[0] ?? 'raison inconnue';
+	return (
+		String(text)
+			.split('\n')
+			.map((l) => l.trim())
+			.filter(Boolean)[0] ?? 'raison inconnue'
+	);
 }
 
 // ─── Phase 1 — the release exists ────────────────────────────────────────────
@@ -136,7 +138,10 @@ function parseLsRemoteTags(out: string): string[] {
 
 function localTags(pattern: string): string[] {
 	const out = execFileSync('git', ['tag', '-l', pattern], { encoding: 'utf-8', maxBuffer: 10 * 1024 * 1024 });
-	return out.split('\n').map((t) => t.trim()).filter((t) => /^v\d+\.\d+\.\d+$/.test(t));
+	return out
+		.split('\n')
+		.map((t) => t.trim())
+		.filter((t) => /^v\d+\.\d+\.\d+$/.test(t));
 }
 
 /**
@@ -160,18 +165,14 @@ function checkCloneUpToDate(minorKey: string): void {
 		remote = parseLsRemoteTags(out);
 	} catch (err: any) {
 		console.log(line('❌', 'Remote', `origin injoignable (${firstLine(err.stderr ?? err.message)})`));
-		throw new PreflightAbort(
-			`les tags de origin n'ont pas pu être vérifiés : impossible de garantir que le clone est à jour sur ${minorKey}.`,
-		);
+		throw new PreflightAbort(`les tags de origin n'ont pas pu être vérifiés : impossible de garantir que le clone est à jour sur ${minorKey}.`);
 	}
 
 	const local = new Set(localTags(pattern));
 	const missing = remote.filter((t) => !local.has(t)).sort(compareTags);
 	if (missing.length > 0) {
 		console.log(line('❌', 'Remote', `${missing.join(', ')} sur origin, absent(s) en local`));
-		throw new PreflightAbort(
-			`git fetch --tags, puis relance. Générer maintenant produirait une skill ${minorKey} figée sur un patch dépassé, sans le moindre message.`,
-		);
+		throw new PreflightAbort(`git fetch --tags, puis relance. Générer maintenant produirait une skill ${minorKey} figée sur un patch dépassé, sans le moindre message.`);
 	}
 
 	// A local tag absent from origin is suspicious (a release tag that was never pushed) but it does
@@ -248,9 +249,7 @@ async function checkStorybookDeployed(version: VersionConfig): Promise<void> {
 	}
 	if (status !== 200) {
 		console.log(line('❌', 'Storybook', `HTTP ${status} sur ${indexUrl}`));
-		throw new PreflightAbort(
-			`le Storybook de ${version.tag} n'est pas déployé — génération refusée : sans lui, la skill perd tous ses exemples de code et ses composants CSS-only.`,
-		);
+		throw new PreflightAbort(`le Storybook de ${version.tag} n'est pas déployé — génération refusée : sans lui, la skill perd tous ses exemples de code et ses composants CSS-only.`);
 	}
 	console.log(line('✅', 'Storybook', version.storybookBaseUrl));
 }

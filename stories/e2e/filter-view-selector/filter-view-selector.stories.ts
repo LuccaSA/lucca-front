@@ -2,11 +2,57 @@ import { expect, screen, userEvent, within } from 'storybook/test';
 import { createTestStory } from '@/helpers/stories';
 import { waitForAngular } from '@/helpers/test';
 import meta, { Basic } from '@/stories/forms/filter-pills/angular/filter-view-selector.stories';
+import { FilterViewSelectorComponent } from '@lucca-front/ng/filter-pills';
+import { StoryObj } from '@storybook/angular-vite';
+import { SavedView } from '@/stories/forms/filter-pills/angular/filter-view-selector-advanced-example.component';
 
 export default {
 	...meta,
 	title: 'E2E/FilterViewSelector',
 	tags: ['!autodocs'],
+};
+
+// Variant kept for the tests only: the documentation describes `isViewEditable` in its argTypes
+type PredefinedView = 'all' | 'mine';
+type View = PredefinedView | SavedView;
+
+const predefinedViewLabels: Record<PredefinedView, string> = { all: 'Tous les collaborateurs', mine: 'Mon équipe' };
+
+const isSavedView = (view: View): view is SavedView => typeof view !== 'string';
+
+/**
+ * Des vues prédéfinies peuvent côtoyer les vues enregistrées. `isViewEditable` indique lesquelles peuvent être
+ * renommées ou supprimées : les autres sont listées sans menu d’options. Avec un type guard, `renameView` et
+ * `deleteView` émettent directement le type des vues enregistrées.
+ */
+const PredefinedViews: StoryObj<FilterViewSelectorComponent<View, SavedView>> = {
+	render: (args) => {
+		const views: View[] = ['all', 'mine', { id: 1, name: 'Product manager' }, { id: 2, name: 'Product designer' }, { id: 3, name: 'Développeur' }];
+		return {
+			props: {
+				views,
+				selectedView: views[0],
+				isSavedView,
+				viewLabel: (view: View) => (isSavedView(view) ? view.name : predefinedViewLabels[view]),
+				renameView: (view: SavedView) => args['renameView']?.(view),
+				deleteView: (view: SavedView) => args['deleteView']?.(view),
+			},
+			template: `<lu-filter-bar>
+	<lu-filter-view-selector
+		*luFilterPillAddonBefore
+		[views]="views"
+		[viewLabel]="viewLabel"
+		[isViewEditable]="isSavedView"
+		[(selectedView)]="selectedView"
+		(renameView)="renameView($event)"
+		(deleteView)="deleteView($event)"
+	/>
+	<lu-filter-pill label="Inclure les collaborateurs partis" optional name="includeFormerEmployees">
+		<lu-checkbox-input [ngModel]="false" />
+	</lu-filter-pill>
+</lu-filter-bar>`,
+		};
+	},
 };
 
 const SELECT_VIEW = 'Sélectionner une vue';
@@ -109,5 +155,30 @@ export const BasicTEST = createTestStory(Basic, async ({ canvasElement, step }) 
 		await expect(getRadios()).toHaveLength(0);
 		// The selector only emits: dropping a view is the consumer's job, so the selection stands.
 		await expect(getTrigger()).toHaveTextContent(`${SELECT_VIEW} - ${VIEW_NAMES[3]}`);
+	});
+});
+
+/**
+ * Predefined views sit next to saved ones: only the views accepted by `isViewEditable` get an options menu.
+ */
+export const PredefinedViewsTEST = createTestStory(PredefinedViews, async ({ canvasElement, step }) => {
+	await waitForAngular();
+	const canvas = within(canvasElement);
+
+	await step('Predefined views are listed without an options menu', async () => {
+		await userEvent.click(canvas.getByRole('button', { name: new RegExp(SELECT_VIEW) }));
+		await waitForAngular();
+
+		await expect(screen.queryAllByRole('radio')).toHaveLength(5);
+		await expect(screen.queryByRole('button', { name: optionsButtonName('Tous les collaborateurs') })).toBeNull();
+		await expect(screen.queryByRole('button', { name: optionsButtonName('Mon équipe') })).toBeNull();
+	});
+
+	await step('Saved views keep their options menu', async () => {
+		await userEvent.click(screen.getByRole('button', { name: optionsButtonName('Product designer') }));
+		await waitForAngular();
+
+		await expect(screen.getByRole('button', { name: 'Modifier le nom' })).toBeVisible();
+		await expect(screen.getByRole('button', { name: 'Supprimer' })).toBeVisible();
 	});
 });

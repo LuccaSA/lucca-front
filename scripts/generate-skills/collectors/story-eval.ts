@@ -19,6 +19,8 @@
 
 import vm from 'vm';
 import * as ts from 'typescript';
+// ts-node runs this script without the workspace path aliases, so @lucca-front/ng/core does not resolve here.
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports
 import { CDN_URL } from '../../../packages/ng/core/cdn';
 
 /** Strip a single layer of matching surrounding quotes from an AST default literal. */
@@ -61,6 +63,19 @@ function makeGenerateInputs(defaults: Map<string, string>) {
 			return `${acc} ${name}="${String(value)}"`;
 		}, '');
 	};
+}
+
+/** Faithful re-implementation of the repo's `mergeArgTypes` helper (@/helpers/stories.ts): a per-arg-type deep merge, like Storybook's. */
+function mergeArgTypes(...sources: Array<Record<string, any> | undefined>): Record<string, any> {
+	const isPlainObject = (value: unknown): value is Record<string, any> => typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype;
+	const deepMerge = (target: Record<string, any>, source: Record<string, any>): Record<string, any> => {
+		const result = { ...target };
+		for (const [key, value] of Object.entries(source)) {
+			result[key] = isPlainObject(result[key]) && isPlainObject(value) ? deepMerge(result[key], value) : value;
+		}
+		return result;
+	};
+	return sources.reduce<Record<string, any>>((merged, source) => (source ? deepMerge(merged, source) : merged), {});
 }
 
 /** Exposes the re-implemented helpers, and an inert stub for any helper this file does not know. */
@@ -116,8 +131,11 @@ interface EvaluatedModule {
 	exports: Record<string, any>;
 }
 
+/** Source of a file next to the story, from its import path (`./card-template`), or null when there is none. */
+export type SiblingLoader = (id: string) => string | null;
+
 /** Transpile + run a story module in an isolated context. Returns its exports, or null on failure. */
-function evaluateModule(source: string, defaults: Map<string, string>): EvaluatedModule | null {
+function evaluateModule(source: string, defaults: Map<string, string>, loadSibling?: SiblingLoader): EvaluatedModule | null {
 	let js: string;
 	try {
 		js = ts.transpileModule(source, {
@@ -143,6 +161,7 @@ function evaluateModule(source: string, defaults: Map<string, string>): Evaluate
 			// "is not a function" and cost 11 component pages their markup — every form field.
 			return withStubFallback({
 				generateInputs,
+				mergeArgTypes,
 				setStoryOptions: <T>(list: readonly T[]) => ['', ...(Array.isArray(list) ? list : [])],
 				cleanupTemplate: (t: string) => t,
 				generateMarkdownCodeBlock: () => '',
@@ -157,6 +176,13 @@ function evaluateModule(source: string, defaults: Map<string, string>): Evaluate
 		// published code keeps full URLs; every other export of the entrypoint stays an inert stub.
 		if (id === '@lucca-front/ng/core') {
 			return withStubFallback({ CDN_URL });
+		}
+		// Markup built by a file next to the story (`getCardTemplate` in `./card-template`): as a stub it
+		// coerced to '' and published an empty `<lu-card-wrapper>`. Siblings of a sibling stay stubs.
+		if (loadSibling && /^\.\/[^/]+$/.test(id)) {
+			const sibling = loadSibling(id);
+			const evaluated = sibling ? evaluateModule(sibling, defaults) : null;
+			if (evaluated) return withStubFallback(evaluated.exports);
 		}
 		return makeStub();
 	};
@@ -203,10 +229,11 @@ function renderTemplate(meta: any, story: any): string | null {
  * @param source — full story file source (read from a git tag)
  * @param defaults — component input defaults (name → value), used by generateInputs
  * @param max — cap on number of templates returned
+ * @param loadSibling — reads the files next to the story, so that the helpers they export are evaluated too
  * @returns deduped rendered templates, or null if evaluation produced nothing usable
  */
-export function renderStoryTemplates(source: string, defaults: Map<string, string>, max = 5): string[] | null {
-	const mod = evaluateModule(source, defaults);
+export function renderStoryTemplates(source: string, defaults: Map<string, string>, max = 5, loadSibling?: SiblingLoader): string[] | null {
+	const mod = evaluateModule(source, defaults, loadSibling);
 	if (!mod) return null;
 
 	const storyExports = Object.entries(mod.exports).filter(([name, val]) => name !== 'default' && !/TEST$/.test(name) && val && typeof val === 'object');
@@ -234,8 +261,8 @@ export function renderStoryTemplates(source: string, defaults: Map<string, strin
  * Renders a single "basic" story template (used for the component's Basic Usage snippet).
  * Returns the first usable rendered template, or null.
  */
-export function renderBasicStoryTemplate(source: string, defaults: Map<string, string>): string | null {
-	const templates = renderStoryTemplates(source, defaults, 1);
+export function renderBasicStoryTemplate(source: string, defaults: Map<string, string>, loadSibling?: SiblingLoader): string | null {
+	const templates = renderStoryTemplates(source, defaults, 1, loadSibling);
 	return templates?.[0] ?? null;
 }
 

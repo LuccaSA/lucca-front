@@ -2,11 +2,13 @@ import { BUTTON_SIZE, BUTTON_STATE, BUTTON_TYPE, ButtonComponent } from '@lucca/
 import { PALETTE } from '@lucca/prisme/core';
 import { Meta, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
+import { HiddenArgType } from '@/helpers/common-arg-types';
 
 export default {
 	title: 'Documentation/Actions/Button/Angular/Basic',
 	component: ButtonComponent,
-	render: ({ luButton, ...inputs }, { argTypes }) => {
+	render: ({ luButton, ...inputs }) => {
+		const argTypes = Basic.argTypes;
 		const disclosureIcon = '<lu-icon icon="arrowChevronBottom" />';
 		return {
 			template: `<button type="button" luButton${luButton !== '' ? `="${luButton}"` : ''}${generateInputs(inputs, argTypes)}
@@ -48,23 +50,15 @@ export const Basic: StoryObj<ButtonComponent> = {
 			table: { category: 'inputs', defaultValue: { summary: 'default' } },
 		},
 		critical: {
-			description:
-				"[v20.2] Marque une action aux conséquences importantes ou irréversibles au survol et focus. Seulement compatible avec <code>outlined</code> et <code>ghost</code>. Dans le cas d’un bouton toujours affiché en rouge, préférez l’usage de <code>palette='critical'</code>.",
+			description: '[v20.2] Colore en rouge au survol et au focus une action irréversible. Avec <code>outlined</code> et <code>ghost</code> seulement.',
 			table: { category: 'inputs' },
 		},
 		disclosure: {
 			description: 'Indique la présence d’un menu.',
 			table: { category: 'inputs' },
 		},
-		delete: {
-			description: '[Deprecated] Remplacé par <code>critical</code>.',
-			table: { disable: true },
-		},
-		prButton: {
-			description: 'Alias de <code>luButton</code>, pour une utilisation avec le sélecteur <code>prButton</code>.',
-			control: false,
-			table: { category: 'inputs', type: { summary: 'ButtonType' } },
-		},
+		// Selector alias of luButton, hidden for now
+		prButton: HiddenArgType,
 		size: {
 			description: 'Modifie la taille du composant.',
 			options: setStoryOptions(BUTTON_SIZE),
@@ -72,6 +66,11 @@ export const Basic: StoryObj<ButtonComponent> = {
 				type: 'select',
 			},
 			table: { category: 'inputs' },
+		},
+		delete: {
+			type: 'boolean',
+			description: '[Deprecated] Remplacé par <code>critical</code>.',
+			table: { category: 'deprecated 💀', jsDocTags: null },
 		},
 	},
 	args: {
@@ -81,5 +80,6 @@ export const Basic: StoryObj<ButtonComponent> = {
 		critical: false,
 		disclosure: false,
 		block: false,
+		disabled: false,
 	},
 };

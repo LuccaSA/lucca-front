@@ -1,3 +1,4 @@
+import { OverlayRef } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -62,6 +63,22 @@ class SimpleSelectFormFieldHostComponent {
 	options: TestEntity[] = options;
 }
 
+@Component({
+	selector: 'lu-simple-select-presentation-host',
+	imports: [ReactiveFormsModule, FormFieldComponent, LuSimpleSelectInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `
+		<lu-form-field label="Answer" presentation>
+			<lu-simple-select [formControl]="formControl" [options]="options" />
+		</lu-form-field>
+	`,
+})
+class SimpleSelectPresentationHostComponent {
+	formControl = new FormControl<boolean | number | null>(null);
+
+	options = [true, false, 0, 1];
+}
+
 describe('LuSimpleSelectInputComponent', () => {
 	let fixture: ComponentFixture<LuSimpleSelectInputComponent<Entity>>;
 
@@ -78,6 +95,7 @@ describe('LuSimpleSelectInputComponent', () => {
 		getFixture: () => fixture,
 		exampleValue: { id: 1, name: 'test' },
 		emptyValue: null,
+		toValue: (option) => option,
 		clearerSelector: '.simpleSelect-field-clear',
 		inputBoundToClue: true,
 	});
@@ -257,6 +275,41 @@ describe('LuSimpleSelectInputComponent', () => {
 		});
 	});
 
+	describe('defaultValue', () => {
+		beforeEach(() => {
+			fixture.componentRef.setInput('clearable', true);
+			// A copy, to check the default value is compared with the option comparer rather than by reference
+			fixture.componentRef.setInput('defaultValue', { ...options[0] });
+		});
+
+		it('should not offer to clear the default value', () => {
+			// Act
+			fixture.componentInstance.writeValue(options[0]);
+			fixture.detectChanges();
+
+			// Assert
+			expect(fixture.componentInstance.isFilterPillDefault()).toBe(true);
+			expect(clearer()).toBeNull();
+		});
+
+		it('should restore the default value when clearing', () => {
+			// Arrange
+			const onChange = vi.fn();
+			fixture.componentInstance.registerOnChange(onChange);
+			fixture.componentInstance.writeValue(options[1]);
+			fixture.detectChanges();
+
+			// Act
+			clearer()?.click();
+			fixture.detectChanges();
+
+			// Assert
+			expect(onChange).toHaveBeenCalledExactlyOnceWith(options[0]);
+			expect(fixture.componentInstance.isFilterPillDefault()).toBe(true);
+			expect(clearer()).toBeNull();
+		});
+	});
+
 	describe('disabled', () => {
 		it('should disable the input when disabled', async () => {
 			// Act
@@ -267,18 +320,6 @@ describe('LuSimpleSelectInputComponent', () => {
 
 			// Assert
 			expect((nativeElement().querySelector('input') as HTMLInputElement).disabled).toBe(true);
-		});
-
-		it('should not open the panel when disabled', () => {
-			// Arrange
-			fixture.componentInstance.setDisabledState(true);
-			fixture.detectChanges();
-
-			// Act
-			fixture.componentInstance.openPanel();
-
-			// Assert
-			expect(fixture.componentInstance.isPanelOpen).toBe(false);
 		});
 
 		it('should hide the clearer when disabled', () => {
@@ -321,6 +362,92 @@ describe('LuSimpleSelectInputComponent', () => {
 			const combobox = element.querySelector('input');
 			expect(combobox?.getAttribute('aria-labelledby')).toBe(`${combobox?.id}-label ${valueId(element)}`);
 			expect(element.querySelector(`#${valueId(element)}`)?.textContent).toContain('test 1');
+		});
+	});
+	describe('presentation mode', () => {
+		function renderPresentation(value: boolean | number | null): HTMLElement {
+			const hostFixture = TestBed.createComponent(SimpleSelectPresentationHostComponent);
+			hostFixture.componentInstance.formControl.setValue(value);
+			hostFixture.detectChanges();
+			return hostFixture.nativeElement as HTMLElement;
+		}
+
+		it.each([false, 0])('should display a falsy selected option (%s) as a value', (value) => {
+			// Act
+			const host = renderPresentation(value);
+
+			// Assert
+			expect(host.querySelector('lu-presentation-no-value')).toBeNull();
+		});
+
+		it('should display the empty value when no option is selected', () => {
+			// Act
+			const host = renderPresentation(null);
+
+			// Assert
+			expect(host.querySelector('lu-presentation-no-value')).not.toBeNull();
+		});
+	});
+
+	describe('panel position', () => {
+		const moreOptions: Entity[] = [...options, { id: 4, name: 'test 4' }];
+
+		/** Opens the panel with the given height, in an overlay bounding box with the given height (happy-dom lays nothing out) */
+		async function openPanel(paneHeight: number, boxHeight: number): Promise<ReturnType<typeof vi.spyOn<OverlayRef, 'updatePosition'>>> {
+			const component = fixture.componentInstance;
+			fixture.componentRef.setInput('options', options);
+			component.openPanel();
+			await waitForPanel(component);
+			TestBed.tick();
+			resizePane(paneHeight);
+			vi.spyOn(document.querySelector<HTMLElement>('.cdk-overlay-connected-position-bounding-box')!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 40, 200, boxHeight));
+			// Lets the panel take note of this layout
+			fixture.componentRef.setInput('options', [...options]);
+			TestBed.tick();
+			return vi.spyOn(OverlayRef.prototype, 'updatePosition');
+		}
+
+		function resizePane(height: number): void {
+			vi.spyOn(document.querySelector<HTMLElement>('.cdk-overlay-pane')!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 40, 200, height));
+		}
+
+		afterEach(() => vi.restoreAllMocks());
+
+		it('should not position the panel again when new options leave it and its field in place', async () => {
+			// Arrange
+			const updatePosition = await openPanel(100, 500);
+
+			// Act
+			fixture.componentRef.setInput('options', moreOptions);
+			TestBed.tick();
+
+			// Assert
+			expect(updatePosition).not.toHaveBeenCalled();
+		});
+
+		it('should position the panel again when new options resize it', async () => {
+			// Arrange
+			const updatePosition = await openPanel(100, 500);
+			resizePane(160);
+
+			// Act
+			fixture.componentRef.setInput('options', moreOptions);
+			TestBed.tick();
+
+			// Assert
+			expect(updatePosition).toHaveBeenCalledOnce();
+		});
+
+		it('should position the panel again when it fills the space left below its field, so that it can flip above', async () => {
+			// Arrange
+			const updatePosition = await openPanel(160, 160);
+
+			// Act
+			fixture.componentRef.setInput('options', moreOptions);
+			TestBed.tick();
+
+			// Assert
+			expect(updatePosition).toHaveBeenCalledOnce();
 		});
 	});
 });

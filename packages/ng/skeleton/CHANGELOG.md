@@ -1,3 +1,19 @@
+### 22.2.0
+
+#### Added
+
+- `lu-skeleton-text` and `lu-skeleton-shape`: new components for skeleton text lines and shapes.
+
+#### Changed
+
+- Boolean inputs no longer accept an uncalled signal or `null`, and number inputs no longer accept `null` or `undefined`.
+
+### 22.1.4
+
+#### Fixed
+
+- `lu-skeleton-table`, `lu-skeleton-index-table` and `lu-skeleton-data-table` are inert in body-only mode, so screen readers no longer list their empty rows.
+
 ### 22.1.0
 
 #### Added

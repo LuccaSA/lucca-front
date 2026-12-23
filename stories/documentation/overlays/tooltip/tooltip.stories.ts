@@ -7,11 +7,11 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/an
 
 import { generateInputs } from '../../../helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Overlays/Tooltip/Basic',
 	argTypes: {
 		luTooltipEnterDelay: {
-			description: 'Délai d’apparition du tooltip (en ms). La valeur `0` (valeur par défaut de l’input) applique le délai par défaut de 300 ms : il n’est pas possible de supprimer ce délai.',
+			description: 'Délai d’apparition du tooltip, en ms. `0` applique le délai par défaut de 300 ms, qui ne peut pas être supprimé.',
 			control: { type: 'number' },
 			table: {
 				category: 'inputs',
@@ -19,8 +19,7 @@ export default {
 			},
 		},
 		luTooltipLeaveDelay: {
-			description:
-				'Délai de disparition du tooltip après la fin du survol (en ms). La valeur `0` (valeur par défaut de l’input) applique le délai par défaut de 100 ms : il n’est pas possible de supprimer ce délai.',
+			description: 'Délai de disparition du tooltip après le survol, en ms. `0` applique le délai par défaut de 100 ms.',
 			control: { type: 'number' },
 			table: {
 				category: 'inputs',
@@ -53,7 +52,7 @@ export default {
 			},
 		},
 		luTooltipOnlyForDisplay: {
-			description: 'Affiche un tooltip non restituée par les lecteurs d’écran. À utiliser si la réstitution est déjà portée par l’élément déclencheur (ex. une icône avec attribut `alt`)',
+			description: 'Tooltip non restitué par les lecteurs d’écran, quand l’élément déclencheur porte déjà l’information (ex. `alt`).',
 			control: { type: 'boolean' },
 			table: {
 				category: 'inputs',
@@ -61,7 +60,7 @@ export default {
 			},
 		},
 		luTooltipAnchor: {
-			description: 'Élément par rapport auquel le tooltip est positionné, à la place de l’élément déclencheur (voir l’exemple « Tooltip affiché avec un host séparé »).',
+			description: 'Élément sur lequel le tooltip se positionne, à la place de l’élément déclencheur.',
 			control: false,
 			table: {
 				category: 'inputs',
@@ -77,7 +76,7 @@ export default {
 			},
 		},
 		id: {
-			description: 'Identifiant de l’élément déclencheur, utilisé pour construire l’identifiant du tooltip référencé par `aria-describedby`. Généré automatiquement par défaut.',
+			description: 'Identifiant du déclencheur, qui sert à construire celui du tooltip référencé par `aria-describedby`. Généré par défaut.',
 			control: false,
 			table: {
 				category: 'inputs',
@@ -91,7 +90,7 @@ export default {
 			imports: [LuTooltipTriggerDirective, OverlayModule, LuTooltipPanelComponent, IconComponent, ButtonComponent],
 		}),
 	],
-	render: (args, { argTypes }) => {
+	render: (args) => {
 		const filteredArgs = { ...args };
 		if (filteredArgs['luTooltipEnterDelay'] === 300) {
 			delete filteredArgs['luTooltipEnterDelay'];
@@ -99,7 +98,7 @@ export default {
 		if (filteredArgs['luTooltipLeaveDelay'] === 100) {
 			delete filteredArgs['luTooltipLeaveDelay'];
 		}
-		const inputs = generateInputs(filteredArgs, argTypes);
+		const inputs = generateInputs(filteredArgs, meta.argTypes);
 		return {
 			styles: [
 				`
@@ -133,14 +132,14 @@ export default {
 	style="inline-size: 10rem;"
 	tabindex="0"
 	luTooltip="Ce texte est trop long pour être affiché entièrement. Le tooltip apparait au survol ou au focus."
-	${generateInputs(filteredArgs, argTypes)}
+	${generateInputs(filteredArgs, meta.argTypes)}
 	[luTooltipWhenEllipsis]="true"
 >Ce texte est trop long pour être affiché entièrement. Le tooltip apparait au survol ou au focus.</div>
 <div
 	data-testid="ellipsis-not-truncated"
 	class="pr-u-ellipsis pr-u-focusVisible pr-u-borderRadiusSmall"
 	luTooltip="Ce texte est affiché entièrement. Le tooltip n'apparait ni au survol ni au focus."
-	${generateInputs(filteredArgs, argTypes)}
+	${generateInputs(filteredArgs, meta.argTypes)}
 	[luTooltipWhenEllipsis]="true"
 >Ce texte est affiché entièrement. Le tooltip n'apparait ni au survol, ni au focus.</div>
 <h3>Tooltip et icône (avec alternative)</h3>
@@ -153,6 +152,8 @@ export default {
 	},
 } as Meta;
 
+export default meta;
+
 export const Basic: StoryObj<LuTooltipTriggerDirective> = {
 	args: {
 		luTooltipEnterDelay: 300,
@@ -160,5 +161,6 @@ export const Basic: StoryObj<LuTooltipTriggerDirective> = {
 		luTooltipDisabled: false,
 		luTooltipPosition: 'above',
 		luTooltipOnlyForDisplay: false,
+		luTooltipWhenEllipsis: false,
 	},
 };

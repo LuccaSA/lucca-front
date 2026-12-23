@@ -1,5 +1,7 @@
 # divider
 
+> Horizontal or vertical separator line.
+
 ## Import
 
 ```typescript
@@ -22,7 +24,7 @@ import { DividerComponent } from '@lucca-front/ng/divider';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `separatorRole` | `separatorRole` | `boolean` | `false` | — | `luBooleanAttribute` | Ajoute `role="separator"` au composant pour qu’il soit restitué comme un séparateur par les technologies d’assistance. S… |
+| `separatorRole` | `separatorRole` | `boolean` | `false` | — | `luBooleanAttribute` | Ajoute `role="separator"` pour les technologies d’assistance. Le texte éventuel du divider n’est alors plus restitué. |
 | `vertical` | `vertical` | `boolean` | `false` | — | `luBooleanAttribute` | Affiche le séparateur verticalement. |
 | `size` | `size` | `DividerSize \| null` | `null` | — | — | Modifie la taille du séparateur. |
 | `withRole` | `withRole` | `boolean` | `false` | — | `luBooleanAttribute` | ⚠️ **Déprécié** : Déprécié.  |
@@ -35,7 +37,7 @@ import { DividerComponent } from '@lucca-front/ng/divider';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

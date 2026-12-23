@@ -11,6 +11,7 @@ Optional context for reviewers: which file to start reading, why this approach, 
 
 ### Contribution
 
+- [ ] `/recette-pr-feature` run before marking as ready
 - [ ] Designs are respected and all relevant options are handled
 - [ ] Responsive behavior addressed when needed
 - [ ] Feature is accessible (keyboard navigation, screen reader support, ARIA tags, etc.)

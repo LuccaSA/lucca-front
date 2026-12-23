@@ -18,6 +18,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Filter bar of a listing page: filter pills and view selector.
+
 ## Import
 
 ```typescript
@@ -35,8 +37,8 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `name` | `name` | `string` | — | — | — | Dans le cas d’un filtre optionnel, permet de faire le lien entre la liste de filtres disponibles et l’affichage du filtr… |
-| `optional` | `optional` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `name` | `name` | `string` | — | — | — | Relie un filtre optionnel à son entrée dans la liste des filtres disponibles. |
+| `optional` | `optional` | `boolean` | `false` | — | `luBooleanAttribute` | Rend le filtre disponible via le bouton d’ajout de filtre, masqué par défaut. Le filtre doit alors avoir un name. |
 | `grouping` | `grouping` | `string` | `''` | — | — | — |
 | `iconOnly` | `iconOnly` | `boolean` | `false` | — | `luBooleanAttribute` | — |
 | `backdrop` | `backdrop` | `boolean` | `false` | — | `luBooleanAttribute` | — |
@@ -59,9 +61,9 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `manualApply` | `manualApply` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `manualApply` | `manualApply` | `boolean` | `false` | — | `luBooleanAttribute` | À activer quand les résultats ne changent qu’après une action explicite : les lecteurs d’écran ne l’annoncent plus. |
 | `segmentedControlTabs` | `segmentedControlTabs` | `FilterBarSegmentedControlTabs \| null` | `null` | — | — | — |
-| `resultsCount` | `resultsCount` | `unknown` | `null` | — | `luNullableNumberAttribute` | — |
+| `resultsCount` | `resultsCount` | `unknown` | `null` | — | `luNullableNumberAttribute` | Nombre de résultats affiché en fin de FilterBar, annoncé aux technologies d’assistance s’il change. `null` le masque. |
 
 ### FilterViewSelectorComponent (component)
 
@@ -72,17 +74,18 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
-| `views` | `views` | `T[]` | — | ✅ | — | [Story] Affiche les vues via SegmentedControl. |
+| `views` | `views` | `T[]` | — | ✅ | — | — |
 | `viewLabel` | `viewLabel` | `(view: T) => string` | `(view) => (view as { name: string }).name` | — | — | — |
 | `optionComparer` | `optionComparer` | `(a: T, b: T) => boolean` | `filterViewDefaultOptionComparer` | — | — | — |
 | `optionKey` | `optionKey` | `(view: T) => unknown` | `filterViewDefaultOptionKey` | — | — | — |
+| `isViewEditable` | `isViewEditable` | `((view: T) => view is TEditable) \| ((view: T) => boolean)` | `filterViewDefaultIsViewEditable` | — | — | — |
 
 #### Outputs
 
 | Property | Binding name | Type | Notes |
 |----------|-------------|------|-------|
-| `renameView` | `renameView` | `T` | — |
-| `deleteView` | `deleteView` | `T` | — |
+| `renameView` | `renameView` | `TEditable` | — |
+| `deleteView` | `deleteView` | `TEditable` | — |
 
 #### Models (two-way binding)
 
@@ -107,7 +110,7 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 
 ## Type definitions
 
-- [`LuccaIcon`](../../types/LuccaIcon.md) — 600 available values
+- [`LuccaIcon`](../../types/LuccaIcon.md) — 601 available values
 
 ## Related files
 
@@ -117,7 +120,7 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 

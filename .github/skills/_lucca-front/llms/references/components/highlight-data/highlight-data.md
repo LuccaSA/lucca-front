@@ -12,6 +12,8 @@
   - 22.0.0
   - Notes de release (ZeroHeight)
 
+> Key figure with its label, on a colored background with an optional illustration.
+
 ## Import
 
 ```typescript
@@ -34,7 +36,7 @@ import { HighlightDataComponent } from '@lucca-front/ng/highlight-data';
 
 | Property | Binding name | Type | Default | Required | Transform | Description |
 |----------|-------------|------|---------|----------|-----------|-------------|
-| `heading` | `heading` | `PortalContent` | — | ✅ | — | Titre du composant. [PortalContent] |
+| `heading` | `heading` | `PortalContent` | — | — | — | Titre du composant. [PortalContent] |
 | `value` | `value` | `PortalContent` | — | ✅ | — | Valeur affichée. [PortalContent] |
 | `subText` | `subText` | `PortalContent` | — | — | — | Texte secondaire. [PortalContent] |
 | `bubble` | `bubble` | `HighlightDataBubble \| number` | `undefined` | — | `luOptionalNumberAttribute` | Ajoute une "bulle" de décoration (derrière l’illustration s’il y en a une). |
@@ -57,7 +59,7 @@ import { HighlightDataComponent } from '@lucca-front/ng/highlight-data';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.2`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

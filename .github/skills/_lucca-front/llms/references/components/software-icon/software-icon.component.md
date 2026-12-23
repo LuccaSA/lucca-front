@@ -16,6 +16,16 @@ import { SOFTWARE_ICON, SOFTWARE_ICON_SIZE, SoftwareIconComponent } from '@lucca
 <lu-software-icon icon="absences" iconAlt="Absences" />
 ```
 
+### Id
+
+```js
+import { SOFTWARE_ICON_BY_MODULE_ID, SoftwareIconComponent, SoftwareIconModuleId } from '@lucca-front/ng/software-icon';
+```
+
+```html
+<lu-software-icon [icon]="moduleId" [iconAlt]="moduleId" />
+```
+
 ### Wrapper
 
 ```js
@@ -26,18 +36,18 @@ import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 
 ```html
 <lu-software-icon-wrapper max="8">
-	<lu-software-icon *SoftwareIconWrapperItem icon="faces" iconAlt="Faces" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="ask-lucca" iconAlt="Ask Lucca" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="office" iconAlt="Office" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="sandbox" iconAlt="Sandbox" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="absences" iconAlt="Absences" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="business-expenses" iconAlt="Expenses" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="mood" iconAlt="Mood" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="invoices" iconAlt="Invoices" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="engagement" iconAlt="Engagement" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="timesheet" iconAlt="Timesheet" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="compensation" iconAlt="Compensation" />
-	<lu-software-icon *SoftwareIconWrapperItem icon="store" iconAlt="Store" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="faces" iconAlt="Faces" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="ask-lucca" iconAlt="Ask Lucca" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="office" iconAlt="Office" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="sandbox" iconAlt="Sandbox" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="absences" iconAlt="Absences" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="business-expenses" iconAlt="Expenses" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="mood" iconAlt="Mood" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="invoices" iconAlt="Invoices" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="engagement" iconAlt="Engagement" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="timesheet" iconAlt="Timesheet" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="compensation" iconAlt="Compensation" />
+	<lu-software-icon *luSoftwareIconWrapperItem icon="store" iconAlt="Store" />
 </lu-software-icon-wrapper>
 ```
 

@@ -32,6 +32,26 @@ describe('renderStoryTemplates', () => {
 		expect(renderStoryTemplates(source, new Map())).toEqual(['<lu-thing />']);
 	});
 
+	it('merges the argTypes of the meta and the story with mergeArgTypes', () => {
+		// Storybook 11 no longer hands `argTypes` to render functions, so stories merge them themselves.
+		// Left as a stub, mergeArgTypes made generateInputs drop every arg: `mask`, `placeholder`, `hasClearer`…
+		const source = `
+			import { generateInputs, mergeArgTypes } from '@/helpers/stories';
+			const meta = { title: 'X', argTypes: { mask: { table: { category: 'inputs' } }, size: { table: { category: 'inputs' } } } };
+			export default meta;
+			export const Basic = {
+				argTypes: { size: { description: 'Overridden' } },
+				args: { mask: 'AA', size: 'S' },
+				render: (args) => {
+					const argTypes = mergeArgTypes(meta.argTypes, Basic.argTypes);
+					return { template: \`<lu-thing\${generateInputs(args, argTypes)} />\` };
+				},
+			};
+		`;
+
+		expect(renderStoryTemplates(source, new Map())).toEqual(['<lu-thing mask="AA" size="S" />']);
+	});
+
 	it('survives a helper this file does not re-implement', () => {
 		// `useStoryModel` was added to the repo in 22.0. The helper list was closed, so it came back
 		// undefined and every story calling it threw "is not a function".
@@ -73,5 +93,17 @@ describe('renderStoryTemplates', () => {
 		`;
 
 		expect(renderStoryTemplates(source, new Map())).toEqual(['<img src="https://cdn.lucca.fr/avatars/finn.png" />']);
+	});
+
+	it('evaluates the helpers exported by a file next to the story', () => {
+		// As a stub, `getCardTemplate` coerced to '' and published an empty `<lu-card-wrapper>`.
+		const source = `
+			import { getCardTemplate } from './card-template';
+			export default { title: 'X' };
+			export const Basic = { render: () => ({ template: \`<lu-card-wrapper>\${getCardTemplate('Title')}</lu-card-wrapper>\` }) };
+		`;
+		const sibling = 'export const getCardTemplate = (title: string) => `<lu-card>${title}</lu-card>`;';
+
+		expect(renderStoryTemplates(source, new Map(), 5, (id) => (id === './card-template' ? sibling : null))).toEqual(['<lu-card-wrapper><lu-card>Title</lu-card></lu-card-wrapper>']);
 	});
 });

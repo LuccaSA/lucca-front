@@ -1,3 +1,35 @@
+### 22.2.0
+
+#### Added
+
+- `multiSelectionRequired`: new signal forms validator, the counterpart of `LuMultiSelectionValidators.required`. It reports a `required` error when the multi-selection is empty, and marks the field as required.
+- `defaultValue` input: in a filter pill, the select keeps a neutral look and has no clear button while it holds this value, and clearing it restores this value.
+- `labelFn` input on `lu-multi-select-counter-displayer`, so the counter label follows the plural rules of any locale. It takes `(count: number) => string | LuPluralForms`.
+
+#### Changed
+
+- Below the XS breakpoint, the bottom sheet slides in like a dialog, and joins the stack when it opens over a `stacked` dialog.
+- A panel rendering a tree (departments) is announced as a `tree`, with `aria-level`, `aria-posinset`, `aria-setsize` and the tree keyboard pattern.
+- `mod-multiple` is removed from the panel, and its `withAddOption` class becomes `mod-withAddOption`.
+
+#### Deprecated
+
+- `label` input of `lu-multi-select-counter-displayer`, no longer required — use `labelFn` instead.
+- `lu-option-picker-panel` class on the panel — use `.selectPanel` instead.
+
+#### Fixed
+
+- An open panel no longer crashes when `null` is written into the select, for instance by `FormControl.reset()`.
+
+### 22.1.3
+
+#### Fixed
+
+- Option groups are named after their title again, instead of their whole content.
+- The "select all" group action is left out of the group label and announced as an option of its own.
+- Screen readers announce the "select all" header when it is the active option.
+- The value id no longer shares its prefix with `lu-simple-select`.
+
 ### 22.1.2
 
 #### Fixed

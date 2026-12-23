@@ -19,6 +19,7 @@ import {
 } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, NgControl, NgModel, Validator } from '@angular/forms';
 import { LuccaIcon } from '@lucca-front/icons';
+import { ButtonComponent } from '@lucca-front/ng/button';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { isNil, isNotNil, luBooleanAttribute, LuClass, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillDisplayerDirective, FilterPillInputComponent } from '@lucca-front/ng/filter-pills/core';
@@ -41,7 +42,7 @@ export type DateInputValidatorErrorType = {
 
 @Component({
 	selector: 'lu-date-input',
-	imports: [PopoverDirective, Calendar2Component, IconComponent, InputDirective, NgTemplateOutlet, FilterPillDisplayerDirective, ClearComponent, PresentationDisplayDirective],
+	imports: [PopoverDirective, ButtonComponent, Calendar2Component, IconComponent, InputDirective, NgTemplateOutlet, FilterPillDisplayerDirective, ClearComponent, PresentationDisplayDirective],
 	templateUrl: './date-input.component.html',
 	styleUrl: './date-input.component.scss',
 	host: {
@@ -90,6 +91,13 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	readonly widthAuto = input(false, { transform: luBooleanAttribute });
 
 	readonly humanized = input(false, { transform: luBooleanAttribute });
+
+	/**
+	 * Value restored by the clear button, which only shows once the value differs from it.
+	 * It isn't applied on init: the form control is expected to be initialized with it.
+	 * It isn't validated either: it must be a valid date between `min` and `max`, a warning being logged in dev mode otherwise.
+	 */
+	readonly defaultValue = input(null, { transform: transformDateInputToDate });
 
 	readonly filterPillDisabled = signal(false);
 
@@ -177,9 +185,9 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		};
 	};
 
-	readonly previousButton = viewChild<ElementRef<Element>>('previousButtonRef');
+	readonly previousButton = viewChild<unknown, ElementRef<Element>>('previousButtonRef', { read: ElementRef });
 
-	readonly nextButton = viewChild<ElementRef<Element>>('nextButtonRef');
+	readonly nextButton = viewChild<unknown, ElementRef<Element>>('nextButtonRef', { read: ElementRef });
 
 	readonly calendarDialog = viewChild<ElementRef<HTMLElement>>('calendarDialog');
 
@@ -191,6 +199,15 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 
 	readonly isFilterPillEmpty = computed(() => !this.selectedDate());
 	readonly isFilterPillClearable = computed(() => this.clearable() ?? this.#defaultFilterPillClearable() ?? this.#defaultClearable);
+	readonly isFilterPillDefault = computed(() => {
+		const defaultValue = this.#normalizedDefaultValue();
+		const selectedDate = this.selectedDate();
+		return isNotNil(defaultValue) && isNotNil(selectedDate) && defaultValue.getTime() === selectedDate.getTime();
+	});
+	readonly #normalizedDefaultValue = computed(() => {
+		const defaultValue = this.defaultValue();
+		return isNotNil(defaultValue) ? this.#normalizeDate(defaultValue) : null;
+	});
 	#defaultClearable = false;
 	readonly #defaultFilterPillClearable = signal<boolean | null>(null);
 
@@ -202,6 +219,8 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 
 	constructor() {
 		super();
+
+		effect(() => this.warnOnUnselectableDefaultDate('Date Input', this.defaultValue()));
 
 		effect(() => {
 			const nativeElement = this.inputRef()?.nativeElement;
@@ -406,6 +425,7 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 			this.dateFromWriteValue.set(normalized);
 			this.selectedDate.set(normalized);
 			this.currentDate.set(normalized);
+			this.tabbableDate.set(normalized);
 		} else {
 			this.reset();
 		}
@@ -423,20 +443,26 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	}
 
 	reset(): Date | null {
-		const newValue = this.clearBehavior() === 'reset' ? (this.initialValue() ?? null) : null;
-		this.dateFromWriteValue.set(newValue);
-		this.selectedDate.set(newValue);
-		return newValue;
+		return this.#setSelectedDate(this.clearBehavior() === 'reset' ? (this.initialValue() ?? null) : null);
 	}
 
 	clear() {
-		const newValue = this.reset();
+		const defaultValue = this.#normalizedDefaultValue();
+		const newValue = isNotNil(defaultValue) ? this.#setSelectedDate(defaultValue) : this.reset();
 		this.#onChange?.(newValue);
 		this.onTouched?.();
 	}
 
+	#setSelectedDate(date: Date | null): Date | null {
+		this.dateFromWriteValue.set(date);
+		this.selectedDate.set(date);
+		return date;
+	}
+
 	currentDateChangeFromCalendar(date: Date): void {
-		this.tabbableDate.set(date);
+		// Zooming in shows a period from its start, which can be before min: cells before min are disabled and take no focus
+		const min = this.min();
+		this.tabbableDate.set(min && date < min ? min : date);
 		this.currentDate.set(date);
 	}
 

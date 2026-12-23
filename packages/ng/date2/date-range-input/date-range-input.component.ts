@@ -22,10 +22,11 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, ControlValueAccessor, FormsModule, NG_VALIDATORS, NG_VALUE_ACCESSOR, NgControl, NgModel, ValidationErrors, Validator } from '@angular/forms';
 import { LuccaIcon } from '@lucca-front/icons';
+import { ButtonComponent } from '@lucca-front/ng/button';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { isNil, isNotNil, luBooleanAttribute, LuClass, PortalContent, PortalDirective, ɵeffectWithDeps } from '@lucca-front/ng/core';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillDisplayerDirective, FilterPillInputComponent } from '@lucca-front/ng/filter-pills/core';
-import { FORM_FIELD_INSTANCE, InputDirective, ɵPresentationDisplayDefaultDirective } from '@lucca-front/ng/form-field';
+import { FORM_FIELD_INSTANCE, InputDirective, ɵPresentationDisplayDefaultDirective, ɵPresentationNoValueComponent } from '@lucca-front/ng/form-field';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
 import { addMonths, addYears, endOfDecade, endOfMonth, endOfYear, isAfter, isBefore, isSameDay, parse, startOfDay, startOfDecade, startOfMonth, startOfYear, subMonths, subYears } from 'date-fns';
@@ -45,6 +46,7 @@ let nextId = 0;
 	selector: 'lu-date-range-input',
 	imports: [
 		PopoverDirective,
+		ButtonComponent,
 		Calendar2Component,
 		IconComponent,
 		InputDirective,
@@ -53,6 +55,7 @@ let nextId = 0;
 		NgTemplateOutlet,
 		FilterPillDisplayerDirective,
 		ClearComponent,
+		ɵPresentationNoValueComponent,
 		ɵPresentationDisplayDefaultDirective,
 		FormsModule,
 	],
@@ -115,6 +118,13 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 	readonly placeholder = input<string>();
 
 	readonly widthAuto = input(false, { transform: luBooleanAttribute });
+
+	/**
+	 * Range restored by the clear button, which only shows once the range differs from it.
+	 * It isn't applied on init: the form control is expected to be initialized with it.
+	 * It isn't validated either: its dates must be valid and between `min` and `max`, a warning being logged in dev mode otherwise.
+	 */
+	readonly defaultValue = input(null, { transform: (value: DateRange | DateRangeInput | null) => transformDateRangeInputToDateRange(value) });
 
 	readonly label: Signal<PortalContent | undefined> = signal('');
 
@@ -216,9 +226,9 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 		return '';
 	});
 
-	readonly previousButton = viewChild<ElementRef<Element>>('previousButtonRef');
+	readonly previousButton = viewChild<unknown, ElementRef<Element>>('previousButtonRef', { read: ElementRef });
 
-	readonly nextButton = viewChild<ElementRef<Element>>('nextButtonRef');
+	readonly nextButton = viewChild<unknown, ElementRef<Element>>('nextButtonRef', { read: ElementRef });
 
 	readonly calendarDialog = viewChild<ElementRef<HTMLElement>>('calendarDialog');
 
@@ -234,6 +244,11 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 	}
 
 	readonly isFilterPillEmpty = computed(() => this.selectedRange() === null);
+	readonly isFilterPillDefault = computed(() => {
+		const defaultValue = this.defaultValue();
+		const selectedRange = this.selectedRange();
+		return isNotNil(defaultValue) && isNotNil(selectedRange) && defaultValue.start?.getTime() === selectedRange.start?.getTime() && defaultValue.end?.getTime() === selectedRange.end?.getTime();
+	});
 
 	/**
 	 * The field of the missing bound when a single date is selected, null otherwise.
@@ -264,8 +279,13 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 	constructor() {
 		super();
 
+		effect(() => {
+			const defaultValue = this.defaultValue();
+			this.warnOnUnselectableDefaultDate('Date Range Input', defaultValue?.start);
+			this.warnOnUnselectableDefaultDate('Date Range Input', defaultValue?.end);
+		});
+
 		if (this.#formFieldRef) {
-			this.#formFieldRef.rolePresentationLabel.set(true);
 			this.label = computed(() => this.#formFieldRef?.label());
 		}
 
@@ -513,7 +533,7 @@ export class DateRangeInputComponent extends AbstractDateComponent implements On
 	}
 
 	clear() {
-		const newValue = this.clearBehavior() === 'reset' ? (this.initialValue() ?? null) : null;
+		const newValue = this.defaultValue() ?? (this.clearBehavior() === 'reset' ? (this.initialValue() ?? null) : null);
 		this.selectedRange.set(newValue);
 		this.#onChange?.(this.selectedRange());
 		this.onTouched?.();

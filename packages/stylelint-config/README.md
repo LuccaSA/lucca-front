@@ -42,16 +42,6 @@ Add the relevant script to lint the code in Jenkins.
 
 You can be more specific and restrict the path of scss files being linted: `"stylelint": "stylelint \"./SOME_PATH/**/*.scss\""`,
 
-### `showCachePath` parameter
-
-To avoid hitting Github’s rate limit, the script caches Milestones versions in a local file. Knowing which file has been created can be useful, but also hard to find.
-
-Webstorm has an [issue with outputting the information during the linting](https://youtrack.jetbrains.com/issue/WEB-71871/stylelint-console.log-written-in-the-linted-file-instead-of-console), so outputting the path is optional with a parameter:
-
-```sh
-npx stylelint "./**/*.scss" showCachePath
-```
-
 ### Breaking the rules
 
 #### Overrides
@@ -81,17 +71,11 @@ If needed, each rule can be ignored with [stylelint-(dis|en)able](https://stylel
 
 Please explain why with a comment if you’re doing so. Use `stylelint-disable[-*] -- Comment` and enable stylelint back as soon as possible: `stylelint-enable`.
 
-## LF versions and Github rate limit
+## LF versions
 
-Dates or versions from LF might not show in Stylelint messages.
+The dates shown in the messages of deprecated and deleted features come from the Lucca Front milestones. They ship with the package in _LFVersions.json_, refreshed before each release: linting makes no network request.
 
-The cause can be the request to the Github API is blocked because of rate limits on your current IP, resulting in an empty file.
-
-### Workaround
-
-1. Delete the cache file ([showCachePath](#user-content-showcachepath-parameter) tells you where).
-2. Change the IP used to connect to Github (enable or disable your VPN, for example).
-3. Launch linting again: `npx stylelint "./**/*.scss"`.
+To refresh them in this repository, run `node packages/stylelint-config/generateLFVersions.mjs` (set `GITHUB_TOKEN` to avoid Github’s rate limit).
 
 ## Testing locally
 

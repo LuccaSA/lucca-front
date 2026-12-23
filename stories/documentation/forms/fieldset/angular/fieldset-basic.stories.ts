@@ -2,12 +2,12 @@ import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { FormComponent } from '@lucca-front/ng/form';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
-import { FIELDSET_SIZE, FieldsetComponent, TextInputComponent } from '@lucca-front/ng/forms';
+import { FIELDSET_SIZE, FieldsetActionDirective, FieldsetComponent, TextInputComponent } from '@lucca-front/ng/forms';
 import { GridColumnComponent, GridComponent } from '@lucca-front/ng/grid';
 import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { generateInputs, setStoryOptions } from '@/helpers/stories';
 
-export default {
+const meta = {
 	title: 'Documentation/Forms/Fieldset/Angular/Basic',
 	argTypes: {
 		horizontal: {
@@ -28,7 +28,7 @@ export default {
 		},
 		withAction: {
 			if: { arg: 'expandable', eq: false },
-			description: 'Renseigne l’input <code>action</code> [PortalContent] avec un bouton d’exemple, affiché à droite du titre. Ignoré lorsque <code>expandable</code> est actif.',
+			description: 'Ajoute une action à droite du titre, via la directive <code>luFieldsetAction</code> (ignorée si <code>expandable</code>).',
 			table: { category: 'story' },
 		},
 		expanded: {
@@ -84,28 +84,24 @@ export default {
 			control: {
 				type: 'boolean',
 			},
-			description: "Applique la largeur maximale d'un formulaire au fieldset (cette largeur maximale est généralement appliquée par le formulaire lui-même).",
+			description: 'Applique au fieldset la largeur maximale d’un formulaire, d’habitude appliquée par le formulaire lui-même.',
 			table: { category: 'inputs (form)' },
 		},
 	},
 	decorators: [
 		moduleMetadata({
-			imports: [FieldsetComponent, GridComponent, GridColumnComponent, FormFieldComponent, TextInputComponent, FormsModule, ButtonComponent, FormComponent],
+			imports: [FieldsetComponent, FieldsetActionDirective, GridComponent, GridColumnComponent, FormFieldComponent, TextInputComponent, FormsModule, ButtonComponent, FormComponent],
 		}),
 	],
-	render: ({ expanded, expandedChange, size, helper, action, withAction, presentation, horizontal, maxWidth, ...args }, { argTypes }) => {
+	render: ({ expanded, expandedChange, size, helper, action, withAction, presentation, horizontal, maxWidth, ...args }) => {
 		const expandedParam = args['expandable'] ? ` [(expanded)]="expanded" (expandedChange)="onExpandedChange($event)"` : ``;
 		const helperParam = helper ? ` helper="${helper}"` : ``;
 		const sizeParam = size ? ` size="S"` : ``;
-		const actionParam = withAction ? ` [action]="portalSample"` : ``;
 		const maxWidthParam = maxWidth ? ` maxWidth` : ``;
 		const horizontalParam = horizontal ? ` horizontal` : ``;
-		const portalSample = withAction
+		const actionSample = withAction
 			? `
-
-	<ng-template #portalSample>
-		<button luButton>button</button>
-	</ng-template>`
+		<button type="button" luButton luFieldsetAction>button</button>`
 			: ``;
 		return {
 			props: {
@@ -113,24 +109,26 @@ export default {
 				onExpandedChange: (value: boolean) => expandedChange?.(value),
 			},
 			template: `<form luForm${maxWidthParam}>
-	<lu-fieldset${horizontalParam}${helperParam}${expandedParam}${sizeParam}${actionParam}${generateInputs(args, argTypes)}>
+	<lu-fieldset${horizontalParam}${helperParam}${expandedParam}${sizeParam}${generateInputs(args, meta.argTypes)}>${actionSample}
 		<lu-grid mode="form">
 			<lu-grid-column colspan="2">
-				<lu-form-field label="Label"${generateInputs({ presentation }, argTypes)}>
+				<lu-form-field label="Label"${generateInputs({ presentation }, meta.argTypes)}>
 					<lu-text-input type="text" ngModel [ngModelOptions]="{ standalone: true }" />
 				</lu-form-field>
 			</lu-grid-column>
 			<lu-grid-column colspan="2">
-				<lu-form-field label="Label"${generateInputs({ presentation }, argTypes)}>
+				<lu-form-field label="Label"${generateInputs({ presentation }, meta.argTypes)}>
 					<lu-text-input type="text" ngModel [ngModelOptions]="{ standalone: true }" />
 				</lu-form-field>
 			</lu-grid-column>
 		</lu-grid>
-	</lu-fieldset>${portalSample}
+	</lu-fieldset>
 </form>`,
 		};
 	},
 } as Meta;
+
+export default meta;
 
 export const Basic: StoryObj<FieldsetComponent & { content: string; withAction: boolean; presentation: boolean; maxWidth: boolean }> = {
 	args: {

@@ -1,3 +1,15 @@
+### 22.2.0
+
+#### Changed
+
+- Max width is now 50rem (800px), aligned with forms, instead of 66ch. Short comments still fit their content.
+
+### 22.1.3
+
+#### Fixed
+
+- The info separator no longer disappears in browsers without alternative text support for generated content.
+
 ### 22.0.0
 
 #### Added

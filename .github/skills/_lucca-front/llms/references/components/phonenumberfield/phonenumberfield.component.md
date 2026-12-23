@@ -18,7 +18,7 @@ import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 ```
 
 ```html
-<lu-form-field [rolePresentationLabel]="true">
+<lu-form-field>
 	<lu-phone-number-input
 		label="Phone"
 		[(ngModel)]="model.example"
