@@ -14,8 +14,6 @@ import { FormsModule } from '@angular/forms';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { ALuDateAdapter, ELuDateGranularity, LuDateGranularity, LuNativeDateAdapter } from '@lucca-front/ng/core';
 import { LuCalendarInputComponent, luCalendarInputTranslations, LuDateAdapterPipe } from '@lucca-front/ng/date';
-import { ALuDateAdapter, LuNativeDateAdapter } from '@lucca-front/ng/core';
-import { LuCalendarInputComponent } from '@lucca-front/ng/date';
 ```
 
 ```html
