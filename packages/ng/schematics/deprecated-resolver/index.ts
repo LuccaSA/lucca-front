@@ -7,6 +7,15 @@ require('@angular-devkit/schematics');
 
 export const REPORT_PATH = 'deprecated-resolver-migration-report.md';
 
+const api = {
+	LuApiFeederComponent: 'lu-api-feeder',
+	LuApiPagedSearcherComponent: 'lu-api-paged-searcher',
+	LuApiSearcherComponent: 'lu-api-searcher',
+	LuApiPagerComponent: 'lu-api-pager',
+	LuApiSelectInputComponent: 'lu-api-select',
+};
+const department = { LuDepartmentFeederComponent: 'lu-department-feeder', LuDepartmentSelectInputComponent: 'lu-department-select' };
+
 const simpleSelect = 'use lu-simple-select or lu-multi-select';
 
 export default (options: SchematicContextOpts): Rule => {
@@ -60,42 +69,54 @@ export default (options: SchematicContextOpts): Rule => {
 				LuNumberModule: 'LuNumberPipe',
 				LuScrollModule: 'LuScrollDirective',
 				LuSafeContentModule: 'LuSafeHtmlPipe',
-				// NgModules replaced by several standalone symbols
-				LuApiModule: ['LuApiFeederComponent', 'LuApiPagedSearcherComponent', 'LuApiSearcherComponent', 'LuApiPagerComponent', 'LuApiSelectInputComponent'],
-				LuApiSelectModule: ['LuApiFeederComponent', 'LuApiPagedSearcherComponent', 'LuApiSearcherComponent', 'LuApiPagerComponent', 'LuApiSelectInputComponent'],
-				LuApiSearcherModule: ['LuApiPagedSearcherComponent', 'LuApiSearcherComponent'],
-				LuDateModule: ['LuCalendarInputComponent', 'LuDatePickerComponent', 'LuDateInputDirective', 'LuDateAdapterPipe', 'LuDateSelectInputComponent'],
-				LuDepartmentModule: ['LuDepartmentFeederComponent', 'LuDepartmentSelectInputComponent'],
-				LuDepartmentSelectModule: ['LuDepartmentFeederComponent', 'LuDepartmentSelectInputComponent'],
-				LuDropdownModule: ['LuDropdownTriggerDirective', 'LuDropdownPanelComponent', 'LuDropdownItemDirective'],
-				LuInputModule: ['LuInputDirective', 'LuInputDisplayerDirective', 'LuInputClearerComponent'],
-				LuOptionModule: [
-					'LuOptionItemComponent',
-					'LuOptionPickerComponent',
-					'LuOptionPickerAdvancedComponent',
-					'LuOptionPagerComponent',
-					'LuOptionFeederComponent',
-					'LuOptionSearcherComponent',
-					'LuForOptionsDirective',
-					'LuForGroupsDirective',
-					'LuOptionSelectAllComponent',
-					'LuOptionPlaceholderComponent',
-				],
-				LuOptionPickerModule: ['LuOptionPickerComponent', 'LuOptionPickerAdvancedComponent', 'LuOptionItemComponent'],
-				LuTreeOptionModule: [
-					'LuTreeOptionItemComponent',
-					'LuTreeOptionPickerComponent',
-					'LuTreeOptionPickerAdvancedComponent',
-					'LuTreeOptionFeederComponent',
-					'LuForTreeOptionsDirective',
-					'LuTreeOptionPagerComponent',
-					'LuTreeOptionSearcherComponent',
-					'LuTreeOptionSelectAllComponent',
-				],
-				LuTreeOptionOperatorModule: ['LuTreeOptionFeederComponent', 'LuForTreeOptionsDirective', 'LuTreeOptionPagerComponent', 'LuTreeOptionSearcherComponent'],
-				LuTreeOptionPickerModule: ['LuTreeOptionPickerComponent', 'LuTreeOptionPickerAdvancedComponent'],
-				LuPopoverModule: ['LuPopoverPanelComponent', 'LuPopoverTargetDirective', 'LuPopoverTriggerDirective'],
-				LuTooltipModule: ['LuTooltipTriggerDirective', 'LuTooltipPanelComponent'],
+				// NgModules replaced by several standalone symbols, each with its selector (`| name` for a pipe)
+				LuApiModule: api,
+				LuApiSelectModule: api,
+				LuApiSearcherModule: { LuApiPagedSearcherComponent: 'lu-api-paged-searcher', LuApiSearcherComponent: 'lu-api-searcher' },
+				LuDateModule: {
+					LuCalendarInputComponent: 'lu-calendar',
+					LuDatePickerComponent: 'lu-date-picker',
+					LuDateInputDirective: 'input[luDateInput]',
+					LuDateAdapterPipe: '| luDate',
+					LuDateSelectInputComponent: 'lu-date-select',
+				},
+				LuDepartmentModule: department,
+				LuDepartmentSelectModule: department,
+				LuDropdownModule: { LuDropdownTriggerDirective: '[luDropdown]', LuDropdownPanelComponent: 'lu-dropdown', LuDropdownItemDirective: '[luDropdownItem]' },
+				LuInputModule: { LuInputDirective: '[luInput]', LuInputDisplayerDirective: '[luDisplayer]', LuInputClearerComponent: 'lu-input-clearer' },
+				LuOptionModule: {
+					LuOptionItemComponent: 'lu-option',
+					LuOptionPickerComponent: 'lu-option-picker',
+					LuOptionPickerAdvancedComponent: 'lu-option-picker-advanced',
+					LuOptionPagerComponent: 'lu-option-pager',
+					LuOptionFeederComponent: 'lu-option-feeder',
+					LuOptionSearcherComponent: 'lu-option-searcher',
+					LuForOptionsDirective: '[luForOptions]',
+					LuForGroupsDirective: '[luForGroups]',
+					LuOptionSelectAllComponent: 'lu-option-select-all',
+					LuOptionPlaceholderComponent: 'lu-option-placeholder',
+				},
+				LuOptionPickerModule: { LuOptionPickerComponent: 'lu-option-picker', LuOptionPickerAdvancedComponent: 'lu-option-picker-advanced', LuOptionItemComponent: 'lu-option' },
+				LuTreeOptionModule: {
+					LuTreeOptionItemComponent: 'lu-tree-option',
+					LuTreeOptionPickerComponent: 'lu-tree-option-picker',
+					LuTreeOptionPickerAdvancedComponent: 'lu-tree-option-picker-advanced',
+					LuTreeOptionFeederComponent: 'lu-tree-option-feeder',
+					LuForTreeOptionsDirective: '[luForTreeOptions]',
+					LuTreeOptionPagerComponent: 'lu-tree-option-pager',
+					LuTreeOptionSearcherComponent: 'lu-tree-option-searcher',
+					LuTreeOptionSelectAllComponent: 'lu-tree-option-select-all',
+				},
+				LuTreeOptionOperatorModule: {
+					LuTreeOptionFeederComponent: 'lu-tree-option-feeder',
+					LuForTreeOptionsDirective: '[luForTreeOptions]',
+					LuTreeOptionPagerComponent: 'lu-tree-option-pager',
+					LuTreeOptionSearcherComponent: 'lu-tree-option-searcher',
+				},
+				LuTreeOptionPickerModule: { LuTreeOptionPickerComponent: 'lu-tree-option-picker', LuTreeOptionPickerAdvancedComponent: 'lu-tree-option-picker-advanced' },
+				LuPopoverModule: { LuPopoverPanelComponent: 'lu-popover', LuPopoverTargetDirective: '[luPopoverTarget]', LuPopoverTriggerDirective: '[luPopover]' },
+				// The panel is created by the trigger: a template never uses it.
+				LuTooltipModule: { LuTooltipTriggerDirective: '[luTooltip],[prTooltip]', LuTooltipPanelComponent: 'lu-tooltip-panel,pr-tooltip-panel' },
 			},
 			reportedModules: {
 				LuModalModule: 'provides LuModal: replace it with providers: [provideLuModal(), LuDialogService] where the modal is opened',

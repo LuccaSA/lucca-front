@@ -8,9 +8,10 @@ Line numbers refer to the files before the migration.
 | File:line | API | How to migrate |
 |---|---|---|
 | reported.ts:3 | LuModalModule | provides LuModal: replace it with providers: [provideLuModal(), LuDialogService] where the modal is opened |
-| reported.ts:4 | LuPopoverModule | imported as Popover, replace it with LuPopoverPanelComponent, LuPopoverTargetDirective, LuPopoverTriggerDirective by hand |
+| reported.ts:4 | LuPopoverModule | imported as Popover, replace it with the ones you use among LuPopoverPanelComponent, LuPopoverTargetDirective, LuPopoverTriggerDirective by hand |
 | reported.ts:5 | LuUserModule | also brings LuUserSelectModule and provides LuUserDisplayPipe: import LuUserDisplayPipe, LuUserPictureComponent and LuUserTileComponent, and provide LuUserDisplayPipe, by hand |
-| reported.ts:8 | LuDropdownModule | used outside an imports or exports array, replace it with LuDropdownTriggerDirective, LuDropdownPanelComponent, LuDropdownItemDirective by hand |
+| reported.ts:8 | LuDropdownModule | used outside an imports or exports array, replace it with the ones you use among LuDropdownTriggerDirective, LuDropdownPanelComponent, LuDropdownItemDirective by hand |
+| template.html:22 | lu-empty-state-page hx | headingLevel is also set: keep one of them by hand |
 
 ## Migrated
 
@@ -34,9 +35,12 @@ Line numbers refer to the files before the migration.
 - lu-loading type fullpage → fullPage: 1 file
 - lu-single-file-upload illustration paper → invoice: 1 file
 - lu-vertical-navigation level → headingLevel: 1 file
-- LuApiModule → LuApiFeederComponent, LuApiPagedSearcherComponent, LuApiSearcherComponent, LuApiPagerComponent, LuApiSelectInputComponent: 1 file
-- LuApiSelectModule → LuApiFeederComponent, LuApiPagedSearcherComponent, LuApiSearcherComponent, LuApiPagerComponent, LuApiSelectInputComponent: 1 file
+- LuApiModule → its standalone symbols: 1 file
+- LuApiSelectModule → its standalone symbols: 1 file
+- LuDateModule → its standalone symbols: 1 file
 - LuDateSelectInputModule → LuDateSelectInputComponent: 1 file
-- LuDropdownModule → LuDropdownTriggerDirective, LuDropdownPanelComponent, LuDropdownItemDirective: 1 file
-- LuTooltipModule → LuTooltipTriggerDirective, LuTooltipPanelComponent: 1 file
+- LuDropdownModule → its standalone symbols: 1 file
+- LuDropdownTriggerModule → LuDropdownTriggerDirective: 1 file
+- LuOptionModule → its standalone symbols: 1 file
+- LuTooltipModule → its standalone symbols: 1 file
 - LuUserSelectInputModule → LuUserSelectInputComponent: 1 file

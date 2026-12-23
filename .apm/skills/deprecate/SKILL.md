@@ -170,7 +170,7 @@ Un élément Angular dont la dépréciation n'est qu'une correspondance mécaniq
 | Dépréciation | Correspondance |
 | --- | --- |
 | NgModule remplacé par un symbole | `modules: { LuXModule: 'LuXComponent' }` |
-| NgModule remplacé par plusieurs symboles du même entrypoint | `modules: { LuXModule: ['LuXComponent', 'LuXDirective'] }` : le schematic ne les pose que dans l'import et les tableaux `imports` / `exports`, et rapporte les autres usages |
+| NgModule remplacé par plusieurs symboles du même entrypoint | `modules: { LuXModule: { LuXComponent: 'lu-x', LuXDirective: '[luX]', LuXPipe: '| luX' } }`, chaque symbole avec le sélecteur de son décorateur (`| nom` pour un pipe) : le schematic ne les pose que dans l'import et les tableaux `imports` / `exports`, n'ajoute aux `imports` d'un composant que ceux que son template utilise, et rapporte les autres usages |
 | NgModule qui fournit des services, ou sans équivalent | `reportedModules: { LuXModule: '<action>' }` : chaque usage est listé dans le rapport du schematic, sans être modifié |
 | Type, constante ou token renommé | `types: { OldName: 'NewName' }` ; un nom trop courant (`Hx`) va dans `importedTypes`, renommé seulement dans les fichiers qui l'importent de Lucca Front |
 | Input, output ou model renommé | `inputsOutputs: { 'lu-x': { oldInput: 'newInput' } }` |
