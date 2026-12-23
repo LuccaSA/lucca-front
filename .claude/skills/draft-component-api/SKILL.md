@@ -16,7 +16,8 @@ Ce skill produit, **dans la conversation**, une proposition de contrat d’inter
 Ce skill est lancé automatiquement par `create-feature-issue` dès qu’un lien Figma est fourni. Dans ce cas :
 
 - ne pas redemander les sources ni relire la guideline : utiliser celles déjà collectées (sauter l’étape 1 et la lecture de l’étape 3) ;
-- produire la proposition complète (étape 8) comme d’habitude : `create-feature-issue` en reprend le tableau et les questions ouvertes dans l’issue, et garde les renommages Figma dans la conversation ;
+- produire la proposition complète (étape 8) comme d’habitude, **puis faire la revue des questions ouvertes** (voir « Revue des questions ouvertes ») avant de rendre la main : l’appel depuis un autre skill ne la dispense pas ;
+- rendre le **contrat consolidé** et les seules questions restées ouvertes : `create-feature-issue` reprend le tableau et ces questions dans l’issue, et garde les renommages Figma dans la conversation ;
 - ne pas proposer d’ouvrir une issue dans les suites possibles.
 
 ## 1. Collecter les sources
@@ -172,7 +173,7 @@ Dans la conversation, en français, dans cet ordre :
 
 ### Revue des questions ouvertes
 
-Les traiter **une par une**, dans l’ordre : options avec trade-offs et recommandation, puis choix via `AskUserQuestion`. Après chaque réponse :
+Les traiter **une par une**, dans l’ordre : options avec trade-offs et recommandation, puis choix via `AskUserQuestion`. Chaque question propose au plus 3 choix, plus une dernière option **« À trancher avec le design »** (l’outil en accepte 4 ; une autre piste passe par « Other ») : la question reste alors ouverte, et figure dans le contrat consolidé comme question ouverte. Après chaque réponse :
 
 - montrer la **mise à jour du contrat** qu’elle entraîne (lignes du tableau modifiées, nouveaux types), et ses conséquences (dépréciation sans remplacement, input devenu inutile, renommage Figma ou point de guideline à reprendre) ;
 - signaler tout choix dérivé tranché au passage, pour que l’utilisateur puisse le contester ;
