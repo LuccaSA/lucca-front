@@ -2,6 +2,12 @@
 
 > Animations: CSS utility classes, and Angular animations (fade, scale, slide) in `@lucca-front/ng/animations`.
 
+## Basic Usage
+
+```html
+<div class="demo"></div>
+```
+
 ## Related files
 
 - 📝 [Code & implementation](./animations.component.md)

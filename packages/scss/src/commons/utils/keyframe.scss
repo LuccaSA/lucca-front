@@ -22,6 +22,21 @@
 	}
 }
 
+// Scale and fade together: the entrance of the popover panels
+@mixin zoomIn {
+	@keyframes zoomIn {
+		0% {
+			opacity: 0;
+			transform: scale(0);
+		}
+
+		100% {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+}
+
 @mixin scaleInTop {
 	@keyframes scaleInTop {
 		0% {

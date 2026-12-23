@@ -84,17 +84,6 @@ const template = (args: Record<string, unknown>) => ({
 });
 
 const code = `
-/*
-	1. Appeler provideAnimations
-*/
-import { provideAnimations } from '@angular/platform-browser/animations';
-
-@NgModule({
-	providers: [provideAnimations()],
-})
-class AppModule {}
-
-/* 2. Utiliser lu-calendar */
 import { FormsModule } from '@angular/forms';
 import { ALuDateAdapter, LuNativeDateAdapter } from '@lucca-front/ng/core';
 import { LuCalendarInputComponent } from '@lucca-front/ng/date';

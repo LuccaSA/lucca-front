@@ -58,16 +58,14 @@ function hideUnboundArgTypes(...boundArgs: (typeof dateSelectArgs)[number][]) {
 }
 
 const description = `Avant d'utiliser ce composant, il faut fournir un \`ALuDateAdapter\` parmis ceux fournis (\`LuNativeDateAdapter\`, \`LuStringDateAdapter\`).
-De plus, \`provideAnimations\` est également requis.
 
 ${generateMarkdownCodeBlock(
 	'ts',
 	`
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ALuDateAdapter, LuStringDateAdapter } from '@lucca-front/ng/core';
 
 @NgModule({
-	providers: [provideAnimations(), { provide: ALuDateAdapter, useClass: LuStringDateAdapter }]
+	providers: [{ provide: ALuDateAdapter, useClass: LuStringDateAdapter }]
 })
 class MyModule {}
 `,
