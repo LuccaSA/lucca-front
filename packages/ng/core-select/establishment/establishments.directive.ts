@@ -57,6 +57,7 @@ export class LuCoreSelectEstablishmentsDirective<T extends LuCoreSelectEstablish
 	constructor() {
 		super();
 		this.select.optionTpl.set(LuEstablishmentOptionComponent);
+		this.select.keepSearchByDefault.set(true);
 	}
 
 	public override ngOnInit(): void {
