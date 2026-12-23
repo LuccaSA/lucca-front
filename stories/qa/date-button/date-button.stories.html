@@ -1,0 +1,71 @@
+<table class="demo-QAtable">
+	<thead>
+		<tr>
+			<th></th>
+			<th>HTML</th>
+			<th>Angular</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<th>Default</th>
+			<td>
+				<div class="button-group">
+					<button type="button" class="button mod-outlined">Today</button>
+					<button type="button" class="button mod-outlined mod-onlyIcon">
+						<span aria-hidden="true" class="lucca-icon icon-calendarDate"></span><span class="pr-u-mask">Select from the calendar</span>
+					</button>
+				</div>
+			</td>
+			<td><lu-date-button [ngModel]="date" /></td>
+		</tr>
+		<tr>
+			<th>Size S</th>
+			<td>
+				<div class="button-group">
+					<button type="button" class="button mod-outlined mod-S">Today</button>
+					<button type="button" class="button mod-outlined mod-S mod-onlyIcon">
+						<span aria-hidden="true" class="lucca-icon icon-calendarDate"></span><span class="pr-u-mask">Select from the calendar</span>
+					</button>
+				</div>
+			</td>
+			<td><lu-date-button [ngModel]="date" size="S" /></td>
+		</tr>
+		<tr>
+			<th>Size XS</th>
+			<td>
+				<div class="button-group">
+					<button type="button" class="button mod-outlined mod-XS">Today</button>
+					<button type="button" class="button mod-outlined mod-XS mod-onlyIcon">
+						<span aria-hidden="true" class="lucca-icon icon-calendarDate"></span><span class="pr-u-mask">Select from the calendar</span>
+					</button>
+				</div>
+			</td>
+			<td><lu-date-button [ngModel]="date" size="XS" /></td>
+		</tr>
+		<tr>
+			<th>Disabled</th>
+			<td>
+				<div class="button-group">
+					<button type="button" class="button mod-outlined" disabled>Today</button>
+					<button type="button" class="button mod-outlined mod-onlyIcon" disabled>
+						<span aria-hidden="true" class="lucca-icon icon-calendarDate"></span><span class="pr-u-mask">Select from the calendar</span>
+					</button>
+				</div>
+			</td>
+			<td><lu-date-button [ngModel]="date" disabled /></td>
+		</tr>
+		<tr>
+			<th>Today after <code>max</code></th>
+			<td>
+				<div class="button-group">
+					<button type="button" class="button mod-outlined" disabled>Today</button>
+					<button type="button" class="button mod-outlined mod-onlyIcon">
+						<span aria-hidden="true" class="lucca-icon icon-calendarDate"></span><span class="pr-u-mask">Select from the calendar</span>
+					</button>
+				</div>
+			</td>
+			<td><lu-date-button [ngModel]="date" [max]="pastDate" /></td>
+		</tr>
+	</tbody>
+</table>
