@@ -1,6 +1,6 @@
-import { $createLinkNode, $isLinkNode, $toggleLink, AutoLinkNode, LinkNode } from '@lexical/link';
+import { $createLinkNode, $toggleLink, AutoLinkNode, LinkNode } from '@lexical/link';
 import { $getNearestNodeOfType } from '@lexical/utils';
-import { $getSelection, $isRangeSelection, COMMAND_PRIORITY_NORMAL, createCommand, LexicalEditor, SELECTION_CHANGE_COMMAND } from 'lexical';
+import { $getSelection, $isRangeSelection, COMMAND_PRIORITY_NORMAL, createCommand, LexicalEditor } from 'lexical';
 import { getSelectedNode } from '../../utils';
 
 export const FORMAT_LINK = createCommand<string | undefined>('FORMAT_LINK');
@@ -31,22 +31,6 @@ export function registerLink(editor: LexicalEditor) {
 				}
 			});
 			return true;
-		},
-		COMMAND_PRIORITY_NORMAL,
-	);
-}
-
-export function registerLinkSelectionChange(editor: LexicalEditor, onselectionchange: (isLink: boolean) => void) {
-	return editor.registerCommand(
-		SELECTION_CHANGE_COMMAND,
-		() => {
-			const selection = $getSelection();
-			if ($isRangeSelection(selection)) {
-				const node = getSelectedNode(selection);
-				const parent = node.getParent();
-				onselectionchange($isLinkNode(node) || $isLinkNode(parent));
-			}
-			return false;
 		},
 		COMMAND_PRIORITY_NORMAL,
 	);

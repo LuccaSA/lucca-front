@@ -1,6 +1,5 @@
-import { $createParagraphNode, $createTextNode, $getSelection, $isRangeSelection, $isTextNode, COMMAND_PRIORITY_NORMAL, createCommand, LexicalEditor } from 'lexical';
+import { $createParagraphNode, $getSelection, $isRangeSelection, $isTextNode, COMMAND_PRIORITY_NORMAL, createCommand, LexicalEditor } from 'lexical';
 import { $setBlocksType } from '@lexical/selection';
-import { replaceTextNodeContentPartWith } from '../../utils';
 
 export const CLEAR_FORMAT = createCommand<void>('CLEAR_FORMAT');
 
@@ -23,7 +22,8 @@ export function registerClearFormat(editor: LexicalEditor) {
 								node.setFormat(0);
 								node.setStyle('');
 							} else {
-								replaceTextNodeContentPartWith(node, start, end, (text) => $createTextNode(text));
+								const parts = node.splitText(start, end);
+								parts[Math.min(start, end) > 0 ? 1 : 0].setFormat(0).setStyle('');
 							}
 						}
 					});

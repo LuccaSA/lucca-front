@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, forwardRef, inject, input, OnDestroy, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { mergeRegister } from '@lexical/utils';
+import { $getNearestNodeOfType, mergeRegister } from '@lexical/utils';
 import { LuOptionDirective } from '@lucca-front/ng/core-select';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { LuSimpleSelectInputComponent } from '@lucca-front/ng/simple-select';
@@ -12,7 +12,8 @@ import { RICH_TEXT_PLUGIN_COMPONENT, RichTextPluginComponent } from '../../rich-
 import { HeadingNode } from '@lexical/rich-text';
 import { intlInputOptions, luNumberAttribute } from '@lucca-front/ng/core';
 import { LU_RICH_TEXT_INPUT_TRANSLATIONS } from '../../rich-text-input.translate';
-import { FORMAT_HEADINGS, registerHeadings, registerHeadingsSelectionChange } from './headings.command';
+import { getSelectedNode, registerSelectionStateListener } from '../../utils';
+import { FORMAT_HEADINGS, registerHeadings } from './headings.command';
 
 @Component({
 	selector: 'lu-rich-text-plugin-headings',
@@ -57,7 +58,11 @@ export class HeadingsComponent implements OnDestroy, RichTextPluginComponent {
 	setEditorInstance(editor: LexicalEditor): void {
 		this.#registeredCommands = mergeRegister(
 			registerHeadings(editor),
-			registerHeadingsSelectionChange(editor, (value) => this.formControl.setValue(value, { emitEvent: false })),
+			registerSelectionStateListener(
+				editor,
+				(selection) => $getNearestNodeOfType(getSelectedNode(selection), HeadingNode)?.getTag() ?? 'paragraph',
+				(value) => this.formControl.setValue(value, { emitEvent: false }),
+			),
 		);
 		this.formControl.valueChanges.pipe(takeUntilDestroyed(this.#destroyRef), filter(Boolean)).subscribe((heading) => editor.dispatchCommand(FORMAT_HEADINGS, heading));
 	}
