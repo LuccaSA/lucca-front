@@ -58,6 +58,7 @@ Schematics help automate migrations and updates when upgrading Lucca Front. They
 
 | Description | Version | Command |
 | ----------- | ------- | ------- |
+| Replace HTML callouts (`.callout`) with `<lu-callout>`, and write a migration report | Next release | `ng g @lucca-front/ng:lu-callout` |
 | Replace the deprecated `lu-resource-card` with `lu-card`, and write a migration report | Next release | `ng g @lucca-front/ng:lu-card` |
 | Replace HTML links (`.link`) with `luLink`, and write a migration report | Next release | `ng g @lucca-front/ng:lu-link` |
 | Replace HTML checkboxes and switches (`.checkbox`, `.switch`) with `<lu-checkbox-input>` and `<lu-switch-input>`, and write a migration report | Next release | `ng g @lucca-front/ng:lu-checkbox-switch` |

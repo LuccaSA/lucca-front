@@ -1,5 +1,6 @@
 | Description | Versions | Commande |
 | --- | --- | --- |
+| Remplacement des callouts HTML (`.callout`) par le composant `lu-callout`, avec un rapport de migration. | Prochaine version | `ng g @lucca-front/ng:lu-callout` |
 | Remplacement de `lu-resource-card` (déprécié) par `lu-card`, avec un rapport de migration. | Prochaine version | `ng g @lucca-front/ng:lu-card` |
 | Remplacement des `.checkbox` et `.switch` dépréciés par `<lu-checkbox-input>` et `<lu-switch-input>` dans un `<lu-form-field>`, avec un rapport de migration. | Prochaine version | `ng g @lucca-front/ng:lu-checkbox-switch` |
 | Remplacement des liens HTML (`.link`) par le composant `luLink`, avec un rapport de migration. | Prochaine version | `ng g @lucca-front/ng:lu-link` |

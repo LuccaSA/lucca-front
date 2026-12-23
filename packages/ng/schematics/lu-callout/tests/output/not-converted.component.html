@@ -1,0 +1,36 @@
+<div class="callout palette-error">
+	<div class="callout-content">
+		<p class="callout-content-description">{{ error }}</p>
+	</div>
+	<button type="button" class="callout-kill" (click)="error = null"></button>
+</div>
+<div class="callout">
+	<div class="callout-content">
+		<strong class="callout-content-title">Read the <a href="/help">help</a></strong>
+		<p class="callout-content-description">Description</p>
+	</div>
+</div>
+<div class="callout" [ngClass]="{ 'palette-error': hasError }">{{ message }}</div>
+<div class="callout" [class.palette-error]="hasError">{{ message }}</div>
+<div class="callout" [hidden]="!message">{{ message }}</div>
+<div class="callout myCallout">{{ message }}</div>
+<div class="callout palette-info">{{ message }}</div>
+<div class="callout" #callout>{{ message }}</div>
+<span class="callout">{{ message }}</span>
+<div class="callout">
+	<div class="callout-content">
+		<strong class="callout-content-title" translate="TITLE"></strong>
+	</div>
+</div>
+<div class="callout">
+	<div class="callout-content">
+		<div class="callout-content-description" [innerHTML]="html"></div>
+	</div>
+</div>
+<div class="callout" id="filled-elsewhere"></div>
+<div class="callout">
+	<div class="callout-icon"><lu-icon icon="signInfo" (click)="open()" /></div>
+	<div class="callout-content">
+		<p class="callout-content-description">Description</p>
+	</div>
+</div>
