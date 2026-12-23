@@ -1,9 +1,8 @@
 import { OverlayModule } from '@angular/cdk/overlay';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { LuTooltipPanelComponent, LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { ButtonComponent } from '@lucca/prisme/button';
-import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { generateInputs } from '../../../helpers/stories';
 
@@ -85,7 +84,6 @@ const meta = {
 		},
 	},
 	decorators: [
-		applicationConfig({ providers: [provideAnimations()] }),
 		moduleMetadata({
 			imports: [LuTooltipTriggerDirective, OverlayModule, LuTooltipPanelComponent, IconComponent, ButtonComponent],
 		}),

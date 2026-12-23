@@ -1,7 +1,6 @@
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 import { colorDecoratives500 } from '@/stories/forms/select/select.utils';
 import { FormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { LuOptionDirective } from '@lucca-front/ng/core-select';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { ColorInputComponent, luColorTranslations } from '@lucca-front/ng/forms';
@@ -13,7 +12,7 @@ const meta = {
 	title: 'Documentation/Forms/Fields/Color Picker/Angular',
 	decorators: [
 		moduleMetadata({
-			imports: [ColorInputComponent, FormsModule, BrowserAnimationsModule, LuOptionDirective, StoryModelDisplayComponent],
+			imports: [ColorInputComponent, FormsModule, LuOptionDirective, StoryModelDisplayComponent],
 		}),
 	],
 	argTypes: {
@@ -104,7 +103,7 @@ export const Basic: StoryObj<ColorInputComponent & FormFieldComponent & { requir
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`),
 			moduleMetadata: {
-				imports: [ColorInputComponent, FormFieldComponent, FormsModule, BrowserAnimationsModule],
+				imports: [ColorInputComponent, FormFieldComponent, FormsModule],
 			},
 		};
 	},

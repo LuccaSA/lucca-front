@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, RouterLink } from '@angular/router';
 import { ProgressStepperComponent, ProgressStepperStepComponent } from '@lucca-front/ng/progress-stepper';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
@@ -20,7 +19,7 @@ export default {
 	component: ProgressStepperStory,
 	decorators: [
 		applicationConfig({
-			providers: [provideRouter([{ path: 'iframe.html', redirectTo: '', pathMatch: 'full' }]), provideAnimations()],
+			providers: [provideRouter([{ path: 'iframe.html', redirectTo: '', pathMatch: 'full' }])],
 		}),
 	],
 } as Meta;

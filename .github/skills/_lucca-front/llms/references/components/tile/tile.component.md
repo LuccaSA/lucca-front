@@ -10,7 +10,6 @@ Component selector : `lu-user-tile`
 
 ```js
 import { HttpInterceptorFn, HttpResponse, provideHttpClient, withInterceptors } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ILuUser, LuUserTileComponent } from '@lucca-front/ng/user';
 import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
 import { of } from 'rxjs';

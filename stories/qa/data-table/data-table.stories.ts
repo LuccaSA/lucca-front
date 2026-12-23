@@ -1,6 +1,5 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import {
@@ -85,11 +84,7 @@ class DataTableStory {
 export default {
 	title: 'QA/DataTable',
 	component: DataTableStory,
-	decorators: [
-		applicationConfig({
-			providers: [provideAnimations()],
-		}),
-	],
+	decorators: [applicationConfig({})],
 } as Meta;
 
 const template = () => ({});

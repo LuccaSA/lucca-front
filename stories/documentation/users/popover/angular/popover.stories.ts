@@ -1,6 +1,5 @@
 import { finn } from '@/stories/users/user.mocks';
 import { provideHttpClient } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { ILuUser, LuUserDisplayModule } from '@lucca-front/ng/user';
 import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
@@ -16,7 +15,7 @@ interface UserPopoverStory {
 export default {
 	title: 'Documentation/Users/UserPopover/Angular',
 	component: LuUserPopoverDirective,
-	decorators: [moduleMetadata({ imports: [LuUserPopoverDirective, LuUserDisplayModule] }), applicationConfig({ providers: [provideAnimations(), provideHttpClient(), provideRouter([])] })],
+	decorators: [moduleMetadata({ imports: [LuUserPopoverDirective, LuUserDisplayModule] }), applicationConfig({ providers: [provideHttpClient(), provideRouter([])] })],
 	argTypes: {
 		luUserPopover: {
 			control: { type: 'object' },

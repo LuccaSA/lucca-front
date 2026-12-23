@@ -1,12 +1,11 @@
 import { NgPlural, NgPluralCase } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { LuInputDirective, LuInputDisplayerDirective } from '@lucca-front/ng/input';
 import { LuOptionModule, luOptionSelectAllTranslations } from '@lucca-front/ng/option';
 import { LuSelectInputComponent } from '@lucca-front/ng/select';
-import { Meta, applicationConfig, StoryObj } from '@storybook/angular-vite';
+import { Meta, StoryObj } from '@storybook/angular-vite';
 import { intlArgType } from '@/helpers/stories';
 
 @Component({
@@ -68,7 +67,6 @@ export default {
 	argTypes: {
 		intl: intlArgType(luOptionSelectAllTranslations, 'ILuOptionSelectAllLabel', 'lu-option-select-all'),
 	},
-	decorators: [applicationConfig({ providers: [provideAnimations()] })],
 } as Meta;
 
 const template = (args: SelectAdvancedStory) => ({

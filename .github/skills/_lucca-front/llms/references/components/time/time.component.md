@@ -18,7 +18,6 @@
 
 ```js
 import { FormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { BASE_PICKER_SIZE, luTimePickerTranslations, TimePickerComponent } from '@lucca-front/ng/time';
@@ -46,7 +45,6 @@ import { BASE_PICKER_SIZE, luTimePickerTranslations, TimePickerComponent } from 
 
 ```js
 import { FormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
 import { BASE_PICKER_SIZE, DURATION_PICKER_UNIT, DurationPickerComponent, luDurationPickerTranslations } from '@lucca-front/ng/time';
@@ -88,7 +86,6 @@ import { BASE_PICKER_SIZE, DURATION_PICKER_UNIT, DurationPickerComponent, luDura
 ```js
 import { JsonPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { luTimeRangePickerTranslations, TimePickerComponent, TimeRangePickerComponent } from '@lucca-front/ng/time';
 ```
