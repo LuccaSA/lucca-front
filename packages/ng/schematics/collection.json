@@ -164,6 +164,14 @@
         "description": "Remplacement du `.label` déprécié par Numeric badge, Status badge ou Tag, avec un rapport de migration."
       }
     },
+    "lu-callout": {
+      "description": "Replace HTML callouts (.callout) with lu-callout, and write a migration report",
+      "factory": "./lu-callout/index",
+      "schema": "./lu-callout/schema.json",
+      "documentation": {
+        "description": "Remplacement des callouts HTML (`.callout`) par le composant `lu-callout`, avec un rapport de migration."
+      }
+    },
     "lu-card": {
       "description": "Replace the deprecated lu-resource-card with lu-card, and write a migration report",
       "factory": "./lu-card/index",
