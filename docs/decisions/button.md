@@ -1,5 +1,15 @@
 # button
 
+## 2026-12-22 — A button in success is disabled like a loading button
+
+Status: proposed
+
+**Context** — While the success check mark shows, `pointer-events: none` stops the mouse but not the keyboard: Enter or Space on the button, or Enter in a field, submits the form a second time.
+
+**Decision** — A button in success is disabled exactly as a loading button is, with `aria-disabled` and its clicks blocked, as described in the entry below. With the native `disabled`, the button would lose the focus when `loading` turns into `success`.
+
+**Consequences** — The success rendering stays the same. When focused, a critical or inverted ghost button no longer shows its label over the check mark. An application that keeps a button in success has to reset its `state` before the button can be used again.
+
 ## 2026-12-15 — A disabled button with a tooltip, a loading button and a disabled link stay focusable
 
 Status: proposed
