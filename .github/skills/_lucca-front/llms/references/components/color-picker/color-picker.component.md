@@ -14,7 +14,6 @@ Les couleurs disponibles dans le color picker sont à renseigner dans `colors` v
 
 ```js
 import { FormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { LuOptionDirective } from '@lucca-front/ng/core-select';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { ColorInputComponent, luColorTranslations } from '@lucca-front/ng/forms';

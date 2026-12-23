@@ -1,5 +1,4 @@
 import { FormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {
 	FORM_FIELD_LAYOUT,
 	FORM_FIELD_SIZE,
@@ -19,7 +18,7 @@ const meta = {
 	component: FormFieldComponent,
 	decorators: [
 		moduleMetadata({
-			imports: [FormFieldComponent, FormFieldInlineMessageDirective, FormFieldErrorInlineMessageDirective, InputDirective, BrowserAnimationsModule, FormsModule],
+			imports: [FormFieldComponent, FormFieldInlineMessageDirective, FormFieldErrorInlineMessageDirective, InputDirective, FormsModule],
 		}),
 	],
 	argTypes: {

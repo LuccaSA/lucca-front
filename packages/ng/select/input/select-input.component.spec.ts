@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { ClearComponent } from '@lucca-front/ng/clear';
 import { LuInputDisplayerDirective } from '@lucca-front/ng/input';
 import { LuOptionComparer, LuOptionItemComponent, LuOptionPickerComponent } from '@lucca-front/ng/option';
@@ -69,7 +68,6 @@ describe(LuSelectInputComponent.name, () => {
 	beforeEach(() => {
 		TestBed.configureTestingModule({
 			imports: [SelectHostComponent, SelectCustomComparerHostComponent],
-			providers: [provideNoopAnimations()],
 		});
 
 		fixture = TestBed.createComponent(SelectHostComponent);

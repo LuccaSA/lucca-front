@@ -46,7 +46,6 @@ Il est possible de fournir un autre service qui implémente l'interface `ILuUser
 
 ```js
 import { provideHttpClient } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { ILuUser, LuUserDisplayModule } from '@lucca-front/ng/user';
 import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';

@@ -1,9 +1,8 @@
 import { AsyncPipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { LuTooltipModule } from '@lucca-front/ng/tooltip';
-import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
+import { Meta, StoryObj } from '@storybook/angular-vite';
 import { BehaviorSubject, combineLatest, map, shareReplay, switchMap, timer } from 'rxjs';
 
 @Component({
@@ -66,7 +65,6 @@ class TooltipStory {
 export default {
 	title: 'QA/Tooltip/Ellipsis tests',
 	component: TooltipStory,
-	decorators: [applicationConfig({ providers: [provideAnimations()] })],
 } as Meta;
 
 const template = (args: TooltipStory) => ({

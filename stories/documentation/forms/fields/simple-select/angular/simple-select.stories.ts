@@ -1,7 +1,6 @@
 import { StoryModelDisplayComponent } from '@/helpers/story-model-display.component';
 import { allLegumes, FilterLegumesPipe, ILegume } from '@/stories/forms/select/select.utils';
 import { FormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { luCoreSelectTranslations, LuOptionDirective } from '@lucca-front/ng/core-select';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
@@ -15,7 +14,7 @@ const meta = {
 	title: 'Documentation/Forms/Fields/Simple Select/Angular',
 	decorators: [
 		moduleMetadata({
-			imports: [LuSimpleSelectInputComponent, FormFieldComponent, FormsModule, BrowserAnimationsModule, LuOptionDirective, FilterLegumesPipe, StoryModelDisplayComponent],
+			imports: [LuSimpleSelectInputComponent, FormFieldComponent, FormsModule, LuOptionDirective, FilterLegumesPipe, StoryModelDisplayComponent],
 		}),
 	],
 	argTypes: {
@@ -202,7 +201,7 @@ export const Basic: StoryObj<
 </lu-form-field>
 <pr-story-model-display>{{ model.example | json }}</pr-story-model-display>`,
 			moduleMetadata: {
-				imports: [LuSimpleSelectInputComponent, FormFieldComponent, FormsModule, BrowserAnimationsModule],
+				imports: [LuSimpleSelectInputComponent, FormFieldComponent, FormsModule],
 			},
 		};
 	},

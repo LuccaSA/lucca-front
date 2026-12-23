@@ -40,7 +40,6 @@ component.html:
 ### Popover
 
 ```js
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuPopoverAlignment, LuPopoverPanelComponent, LuPopoverPosition, LuPopoverScrollStrategy, LuPopoverTriggerDirective, LuPopoverTriggerEvent } from '@lucca-front/ng/popover';
 ```
 

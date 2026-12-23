@@ -11,7 +11,6 @@ Les toasts servent à afficher une information ou un callback dans un coin de l'
 ```js
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, TemplateRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { defaultToastDuration, LuToastInput, LuToastsComponent, LuToastsService, luToastTranslations, LuToastType } from '@lucca-front/ng/toast';
 import { Observable, ReplaySubject, Subject } from 'rxjs';
 import { map } from 'rxjs/operators';

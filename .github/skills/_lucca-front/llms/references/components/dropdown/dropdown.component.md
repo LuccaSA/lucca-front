@@ -26,7 +26,6 @@ Depuis la version [20.3](https://github.com/LuccaSA/lucca-front/releases/tag/v20
 
 ```js
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuDropdownModule } from '@lucca-front/ng/dropdown';
 ```
 
@@ -61,7 +60,6 @@ import { LuDropdownModule } from '@lucca-front/ng/dropdown';
 
 ```js
 import { Component as AngularComponent } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuDropdownModule } from '@lucca-front/ng/dropdown';
 ```
 

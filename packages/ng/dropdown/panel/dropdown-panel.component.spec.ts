@@ -1,7 +1,6 @@
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component, inject, TemplateRef, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { configureLuDialog, LuDialogService, provideLuDialog } from '@lucca-front/ng/dialog';
 import { LuDropdownItemDirective } from '../item/index';
 import { LuDropdownTriggerDirective } from '../trigger/index';
@@ -49,7 +48,7 @@ describe(LuDropdownPanelComponent.name, () => {
 	beforeEach(() => {
 		TestBed.configureTestingModule({
 			imports: [DropdownPanelTestComponent],
-			providers: [provideNoopAnimations(), configureLuDialog(), provideLuDialog()],
+			providers: [configureLuDialog(), provideLuDialog()],
 		});
 
 		fixture = TestBed.createComponent(DropdownPanelTestComponent);
