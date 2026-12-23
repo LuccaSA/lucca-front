@@ -1246,8 +1246,8 @@ export default [
 		actions: `
 			* \`@lucca-front/ng/animations\` => \`animate.enter\` / \`animate.leave\` d’Angular avec les utilitaires CSS \`pr-u-animated*\` :
 				* \`luFadeAnimationFactory\` => \`animate.enter="pr-u-animatedFadeIn"\` et \`animate.leave="pr-u-animatedFadeOut"\`
-				* \`luScaleAnimationFactory\` => \`pr-u-animatedScaleIn<Direction>\` et \`pr-u-animatedScaleOut<Direction>\` (\`Top\`, \`Right\`, \`Bottom\`, \`Left\`)
-				* \`luSlideAnimationFactory\` => \`pr-u-animatedSlideIn<Direction>\` et \`pr-u-animatedSlideOut<Direction>\` (\`Top\`, \`Right\`, \`Bottom\`, \`Left\`)
+				* \`luScaleAnimationFactory\` => \`pr-u-animatedScaleIn<Direction>\` et \`pr-u-animatedScaleOut<Direction>\` (\`Top\`, \`Right\`, \`Bottom\`, \`Left\`), sans fondu ; sans direction, \`pr-u-animatedZoomIn\` et \`pr-u-animatedZoomOut\`, avec fondu
+				* \`luSlideAnimationFactory\` => \`pr-u-animatedSlideIn<Direction>\` et \`pr-u-animatedSlideOut<Direction>\` (\`Top\`, \`Right\`, \`Bottom\`, \`Left\`) ; sans direction, \`Left\` ; distance => \`--commons-animations-translate\`
 				* durées => \`--commons-animations-duration\` ou \`.mod-animation-duration-fast\` / \`.mod-animation-duration-slow\`
 			* \`luTransformPopover\` : à retirer des \`animations\`, les panels de Lucca Front n’en ont plus besoin ; un panel maison utilise \`animate.enter="pr-u-animatedZoomIn"\` et \`animate.leave="pr-u-animatedFadeOut"\`
 			* \`luTransformTooltip\` : à retirer, sans remplacement

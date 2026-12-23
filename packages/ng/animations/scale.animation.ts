@@ -1,7 +1,7 @@
 import { animate, AnimationMetadata, style, transition } from '@angular/animations';
 
 /**
- * @deprecated since 22.3.0: `@angular/animations` is deprecated by Angular; this export will be removed in 23.0.0. Use `animate.enter="pr-u-animatedScaleIn<Direction>"` and `animate.leave="pr-u-animatedScaleOut<Direction>"`, with `Top`, `Right`, `Bottom` or `Left` as direction.
+ * @deprecated since 22.3.0: `@angular/animations` is deprecated by Angular; this export will be removed in 23.0.0. Use `animate.enter="pr-u-animatedScaleIn<Direction>"` and `animate.leave="pr-u-animatedScaleOut<Direction>"`, with `Top`, `Right`, `Bottom` or `Left` as direction: they scale without fading. Without direction, use `pr-u-animatedZoomIn` and `pr-u-animatedZoomOut`, which scale and fade.
  */
 export function luScalingAnimation(inTiming: string, outTiming: string): AnimationMetadata[] {
 	return [

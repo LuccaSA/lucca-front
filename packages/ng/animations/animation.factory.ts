@@ -23,7 +23,7 @@ export function luFadeAnimationFactory(
 	return trigger(triggerName, [...luFadingAnimation(animationInTiming, animationOutTiming)]);
 }
 /**
- * @deprecated since 22.3.0: `@angular/animations` is deprecated by Angular; this export will be removed in 23.0.0. Use `animate.enter="pr-u-animatedScaleIn<Direction>"` and `animate.leave="pr-u-animatedScaleOut<Direction>"`, with `Top`, `Right`, `Bottom` or `Left` as direction.
+ * @deprecated since 22.3.0: `@angular/animations` is deprecated by Angular; this export will be removed in 23.0.0. Use `animate.enter="pr-u-animatedScaleIn<Direction>"` and `animate.leave="pr-u-animatedScaleOut<Direction>"`, with `Top`, `Right`, `Bottom` or `Left` as direction: they scale without fading. Without direction, use `pr-u-animatedZoomIn` and `pr-u-animatedZoomOut`, which scale and fade.
  */
 export function luScaleAnimationFactory(
 	animationInTiming: string = LU_DEFAULT_ANIMATION_TIMING,
@@ -33,7 +33,7 @@ export function luScaleAnimationFactory(
 	return trigger(triggerName, [...luScalingAnimation(animationInTiming, animationOutTiming)]);
 }
 /**
- * @deprecated since 22.3.0: `@angular/animations` is deprecated by Angular; this export will be removed in 23.0.0. Use `animate.enter="pr-u-animatedSlideIn<Direction>"` and `animate.leave="pr-u-animatedSlideOut<Direction>"`, with `Top`, `Right`, `Bottom` or `Left` as direction.
+ * @deprecated since 22.3.0: `@angular/animations` is deprecated by Angular; this export will be removed in 23.0.0. Use `animate.enter="pr-u-animatedSlideIn<Direction>"` and `animate.leave="pr-u-animatedSlideOut<Direction>"`, with `Top`, `Right`, `Bottom` or `Left` as direction (`Left` if you set none). `--commons-animations-translate` sets the distance.
  */
 export function luSlideAnimationFactory(
 	animationInTiming: string = LU_DEFAULT_ANIMATION_TIMING,
