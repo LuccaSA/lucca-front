@@ -32,6 +32,7 @@ class ReducedMarkdownFormatterDirective {}
 })
 class RichTextInputStory {
 	value = 'Lorem **ipsum** [dolor](https://example.com) *sit amet*, with a wrogn word, {{tag1}} and {{tag2}}:\n- First item\n- Second item\n- Third item';
+	valueWithBlankLines = 'First line\nSecond line, after Enter\n\n- First item\n- Second item\n    - Nested item\n\n\nAfter two blank lines';
 	tags = [
 		{ key: 'tag1', description: 'Tag 1' },
 		{ key: 'tag2', description: 'Tag 2' },
