@@ -25,7 +25,7 @@ import {
 } from 'typescript';
 import { createVisitor, extractNgTemplates } from './angular-template';
 import { applyUpdates, FileUpdate } from './file-update';
-import { HtmlAst, removeAttributeUpdate } from './html-ast';
+import { HtmlAst, HtmlAstVisitor, removeAttributeUpdate, TemplateNode } from './html-ast';
 import { currentSchematicContext } from './lf-schematic-context';
 import { isIgnoredPath, migrateFile } from './schematics';
 import { replaceStringLiterals } from './typescript-ast';
@@ -291,7 +291,7 @@ export class DeprecatedMapper {
 			}
 		}
 
-		new HtmlAst(template).visitNodes((node) => {
+		visitTemplateNodes(new HtmlAst(template).nodes, (node) => {
 			if (node instanceof compiler.TmplAstElement || node instanceof compiler.TmplAstTemplate) {
 				matcher.match(compiler.createCssSelectorFromNode(node), (_, symbol) => used.add(symbol));
 			}
@@ -353,10 +353,14 @@ export class DeprecatedMapper {
 	 */
 	private migrateTemplate(fileName: string, template: string, firstLine = 0): string {
 		const updates: FileUpdate[] = [];
-		const htmlAst = new HtmlAst(template);
+		const nodes = new HtmlAst(template).nodes;
+		const compiler = currentSchematicContext.angularCompiler;
 
 		for (const [selector, inputs] of Object.entries(this.mappings.inputsOutputs)) {
-			htmlAst.visitElements(selector, (element: TmplAstElement) => {
+			visitTemplateNodes(nodes, (element) => {
+				if (!(element instanceof compiler.TmplAstElement) || element.name !== selector) {
+					return;
+				}
 				for (const [inputName, migration] of Object.entries(inputs)) {
 					const attributes: TmplAstTextAttribute[] = element.attributes.filter((attribute: TmplAstTextAttribute) => attribute.name === inputName);
 					const bindings: TmplAstBoundAttribute[] = element.inputs.filter((input: TmplAstBoundAttribute) => input.name === inputName);
@@ -408,6 +412,16 @@ function migrateAttribute(template: string, migration: AttributeMigration, attri
 			return replaceStringLiterals(createSourceFile('', value.source || '', ScriptTarget.ESNext), migration).map((update) => ({ ...update, position: start + update.position }));
 		}),
 	];
+}
+
+/** Visits all the nodes of a template, those of the @placeholder, @loading and @error blocks of a @defer included. */
+function visitTemplateNodes(nodes: TemplateNode[], cb: (node: TemplateNode) => void): void {
+	new HtmlAstVisitor(nodes).visitNodes((node) => {
+		cb(node);
+		if (node instanceof currentSchematicContext.angularCompiler.TmplAstDeferredBlock) {
+			[node.placeholder, node.loading, node.error].forEach((block) => block && visitTemplateNodes(block.children, cb));
+		}
+	});
 }
 
 function hasInput(element: TmplAstElement, name: string): boolean {

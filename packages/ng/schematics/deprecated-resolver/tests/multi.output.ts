@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { LuApiFeederComponent, LuApiPagedSearcherComponent, LuApiSearcherComponent, LuApiPagerComponent, LuApiSelectInputComponent } from '@lucca-front/ng/api';
 import { LuDateAdapterPipe } from '@lucca-front/ng/date';
 import { LuDropdownPanelComponent, LuDropdownItemDirective, LuDropdownTriggerDirective } from '@lucca-front/ng/dropdown';
-import { LuOptionItemComponent, LuOptionPickerComponent, LuForOptionsDirective } from '@lucca-front/ng/option';
+import { LuOptionItemComponent, LuOptionPickerComponent, LuForOptionsDirective, LuOptionPlaceholderComponent } from '@lucca-front/ng/option';
 import { LuTooltipTriggerDirective, LuTooltipPanelComponent } from '@lucca-front/ng/tooltip';
 
 const shared = [RouterModule];
@@ -19,7 +19,7 @@ export class InlineComponent {}
 
 @Component({
 	selector: 'my-template-url',
-	imports: [LuOptionItemComponent, LuOptionPickerComponent, LuForOptionsDirective],
+	imports: [LuOptionItemComponent, LuOptionPickerComponent, LuForOptionsDirective, LuOptionPlaceholderComponent],
 	templateUrl: './multi.html',
 })
 export class TemplateUrlComponent {}
