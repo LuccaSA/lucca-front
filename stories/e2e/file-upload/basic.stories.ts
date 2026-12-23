@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { createTestStory } from '@/helpers/stories';
 import { waitForAngular } from '@/helpers/test';
 import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
@@ -30,6 +31,39 @@ const dragAndDropPlay = async (canvasElement: HTMLElement) => {
 	await fireEvent.dragLeave(input);
 	await waitForAngular();
 	await expect(fileUpload).not.toHaveClass('is-droppable');
+};
+
+// The vitest browser environment does not load the design tokens: the ones read by the tested states are declared around the story
+const COLORS = {
+	'--pr-t-elevation-surface-raised': 'rgb(255, 255, 255)',
+	'--palettes-neutral-300': 'rgb(190, 203, 228)',
+	'--palettes-critical-50': 'rgb(255, 235, 236)',
+	'--palettes-critical-400': 'rgb(250, 137, 137)',
+	'--palettes-product-50': 'rgb(255, 241, 235)',
+	'--palettes-product-600': 'rgb(255, 123, 61)',
+};
+
+const invalid = signal(true);
+
+// The Single story does not expose the invalid state of its form field
+const Invalid = {
+	...Single,
+	render: (args) => {
+		invalid.set(true);
+		const { props, template } = Single.render(args);
+		const style = Object.entries(COLORS)
+			.map(([token, color]) => `${token}: ${color}`)
+			.join('; ');
+		return {
+			props: { ...props, invalid },
+			template: `<div style="${style}">${template.replace('<lu-form-field ', '<lu-form-field [invalid]="invalid()" ')}</div>`,
+		};
+	},
+};
+
+const expectColors = async (canvasElement: HTMLElement, background: keyof typeof COLORS, border: keyof typeof COLORS) => {
+	const fileUpload = canvasElement.querySelector('.fileUpload');
+	await expect(fileUpload).toHaveStyle({ backgroundColor: COLORS[background], borderTopColor: COLORS[border] });
 };
 
 export const MultiTEST = createTestStory(Multi, async ({ canvasElement, step }) => {
@@ -127,5 +161,32 @@ export const SingleTEST = createTestStory(Single, async ({ canvasElement, step }
 		await waitForAngular();
 		await expect(getEntries(canvasElement)).toHaveLength(0);
 		await expect(getFileInput(canvasElement)).toBeInTheDocument();
+	});
+});
+
+export const InvalidTEST = createTestStory(Invalid, async ({ canvasElement, step }) => {
+	await waitForAngular();
+
+	await step('An invalid form field applies the error style to the upload area', async () => {
+		await expect(getFileInput(canvasElement)).toHaveAttribute('aria-invalid', 'true');
+		await expectColors(canvasElement, '--palettes-critical-50', '--palettes-critical-400');
+	});
+
+	await step('The droppable style wins over the error style while dragging a file', async () => {
+		await fireEvent.dragEnter(getFileInput(canvasElement));
+		await waitForAngular();
+		await expectColors(canvasElement, '--palettes-product-50', '--palettes-product-600');
+	});
+
+	await step('The error style is back once the file leaves the field', async () => {
+		await fireEvent.dragLeave(getFileInput(canvasElement));
+		await waitForAngular();
+		await expectColors(canvasElement, '--palettes-critical-50', '--palettes-critical-400');
+	});
+
+	await step('The neutral style is back once the form field is valid', async () => {
+		invalid.set(false);
+		await waitFor(() => expect(getFileInput(canvasElement)).toHaveAttribute('aria-invalid', 'false'));
+		await expectColors(canvasElement, '--pr-t-elevation-surface-raised', '--palettes-neutral-300');
 	});
 });
