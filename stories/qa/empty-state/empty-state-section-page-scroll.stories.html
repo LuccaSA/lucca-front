@@ -1,0 +1,164 @@
+<lu-app-layout>
+	<ng-container appLayoutNavSide>
+		<div style="background-color: var(--palettes-navigation-800); block-size: 100%; inline-size: 15rem"></div>
+	</ng-container>
+	@switch (table()) {
+		@case ("indexTable") {
+			<lu-main-layout>
+				<lu-main-layout-block>
+					<lu-container>
+						<div class="divider">HTML</div>
+					</lu-container>
+				</lu-main-layout-block>
+				<lu-main-layout-block overflow>
+					<lu-container>
+						<table class="indexTable" role="presentation" style="inline-size: 200vw">
+							<thead class="indexTable-head" inert="inert">
+								<tr class="indexTable-head-row">
+									<th class="indexTable-head-row-cell" scope="col">Label</th>
+									<th class="indexTable-head-row-cell" scope="col">Label</th>
+									<th class="indexTable-head-row-cell" scope="col">Label</th>
+								</tr>
+							</thead>
+							<tbody class="indexTable-body">
+								<tr class="indexTable-body-row">
+									<td class="indexTable-body-row-cell" colspan="3">
+										<section class="emptyState">
+											<div class="emptyState-container">
+												<div class="emptyState-content">
+													<span
+														class="emptyState-content-icon bubbleIllustration mod-action mod-L"
+														aria-hidden="true"
+														[innerHtml]="cdnUrl + '/transverse/prisme/visuals/bubble-illustration/calendar.svg' | luSafeExternalSvg"
+													></span>
+													<div class="emptyState-content-text">
+														<h3 class="emptyState-content-heading">Empty State</h3>
+														<p class="emptyState-content-description">
+															Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile
+															diversitate flatus.
+														</p>
+													</div>
+												</div>
+											</div>
+										</section>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</lu-container>
+				</lu-main-layout-block>
+				<lu-main-layout-block>
+					<lu-container>
+						<div class="divider">Angular</div>
+					</lu-container>
+				</lu-main-layout-block>
+				<lu-main-layout-block overflow>
+					<lu-container>
+						<table class="indexTable" role="presentation" style="inline-size: 200vw">
+							<thead class="indexTable-head" inert="inert">
+								<tr class="indexTable-head-row">
+									<th class="indexTable-head-row-cell" scope="col">Label</th>
+									<th class="indexTable-head-row-cell" scope="col">Label</th>
+									<th class="indexTable-head-row-cell" scope="col">Label</th>
+								</tr>
+							</thead>
+							<tbody class="indexTable-body">
+								<tr class="indexTable-body-row">
+									<td class="indexTable-body-row-cell" colspan="3">
+										<lu-empty-state-section
+											illustration="calendar"
+											heading="Empty State"
+											description="Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus."
+										/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</lu-container>
+				</lu-main-layout-block>
+			</lu-main-layout>
+		}
+		@case ("dataTableNoOverflow") {
+			<lu-main-layout>
+				<lu-main-layout-block>
+					<lu-container>
+						<div class="divider">HTML</div>
+					</lu-container>
+				</lu-main-layout-block>
+				<lu-main-layout-block overflow>
+					<lu-container>
+						<div class="dataTableWrapper mod-noOverflow">
+							<table class="dataTable" role="presentation" style="inline-size: 200vw">
+								<thead class="dataTable-head" inert="inert">
+									<tr class="dataTable-head-row">
+										<th class="dataTable-head-row-cell">Label</th>
+										<th class="dataTable-head-row-cell">Label</th>
+										<th class="dataTable-head-row-cell">Label</th>
+									</tr>
+								</thead>
+								<tbody class="dataTable-body">
+									<tr class="dataTable-body-row">
+										<td class="dataTable-body-row-cell" colspan="3">
+											<section class="emptyState">
+												<div class="emptyState-container">
+													<div class="emptyState-content">
+														<span
+															class="emptyState-content-icon bubbleIllustration mod-action mod-L"
+															aria-hidden="true"
+															[innerHtml]="cdnUrl + '/transverse/prisme/visuals/bubble-illustration/calendar.svg' | luSafeExternalSvg"
+														></span>
+														<div class="emptyState-content-text">
+															<h3 class="emptyState-content-heading">Empty State</h3>
+															<p class="emptyState-content-description">
+																Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile
+																diversitate flatus.
+															</p>
+														</div>
+													</div>
+												</div>
+											</section>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</lu-container>
+				</lu-main-layout-block>
+				<lu-main-layout-block>
+					<lu-container>
+						<div class="divider">Angular</div>
+					</lu-container>
+				</lu-main-layout-block>
+				<lu-main-layout-block overflow>
+					<lu-container>
+						<div class="dataTableWrapper mod-noOverflow">
+							<table class="dataTable" role="presentation" style="inline-size: 200vw">
+								<thead class="dataTable-head" inert="inert">
+									<tr class="dataTable-head-row">
+										<th class="dataTable-head-row-cell">Label</th>
+										<th class="dataTable-head-row-cell">Label</th>
+										<th class="dataTable-head-row-cell">Label</th>
+									</tr>
+								</thead>
+								<tbody class="dataTable-body">
+									<tr class="dataTable-body-row">
+										<td class="dataTable-body-row-cell" colspan="3">
+											<lu-empty-state-section
+												illustration="calendar"
+												heading="Empty State"
+												description="Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus."
+											/>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</lu-container>
+				</lu-main-layout-block>
+			</lu-main-layout>
+		}
+	}
+</lu-app-layout>
+
+<!-- To tell the ui-diff tool that the page has finished rendering -->
+<span id="ready"></span>

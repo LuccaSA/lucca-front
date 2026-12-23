@@ -206,5 +206,6 @@
 }
 
 @mixin noOverflow {
+	--components-dataTable-wrapper-overflow: visible; // The page or the main layout scrolls instead
 	--components-dataTable-minInlineSize: fit-content;
 }
