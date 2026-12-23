@@ -5,7 +5,7 @@ import { ButtonComponent, ButtonSize } from '@lucca-front/ng/button';
 import { intlInputOptions, luBooleanAttribute } from '@lucca-front/ng/core';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
-import { WeekOptions } from 'date-fns';
+import { isSameDay, startOfDay, WeekOptions } from 'date-fns';
 import { WEEK_INFO } from '../calendar.token';
 import { CalendarMode } from '../calendar2/calendar-mode';
 import { CellStatus } from '../calendar2/cell-status';
@@ -13,7 +13,7 @@ import { humanizeDate } from '../date-format';
 import { DateInputComponent } from '../date-input/date-input.component';
 import { LU_DATE2_TRANSLATIONS } from '../date2.translate';
 import { DATE_FORMAT, DateFormat } from '../date2.type';
-import { getJSFirstDayOfWeek, isAfterMin, isBeforeMax, normalizeDate, transformDateInputToDate, transformDateToDateISO } from '../utils';
+import { getCellDate, getJSFirstDayOfWeek, isAfterMin, isBeforeMax, normalizeDate, transformDateInputToDate, transformDateToDateISO } from '../utils';
 import { DateButtonInputDirective } from './date-button-input.directive';
 
 @Component({
@@ -23,6 +23,8 @@ import { DateButtonInputDirective } from './date-button-input.directive';
 	styleUrl: './date-button.component.scss',
 	host: {
 		class: 'button-group',
+		'(pointerenter)': 'refreshToday()',
+		'(focusin)': 'refreshToday()',
 	},
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,7 +66,7 @@ export class DateButtonComponent implements ControlValueAccessor {
 	/** Removes the gray style of the weekend days. */
 	readonly hideWeekend = input(false, { transform: luBooleanAttribute });
 
-	protected readonly popoverRef = viewChild.required(PopoverDirective);
+	protected readonly popoverRef = viewChild(PopoverDirective);
 
 	protected readonly popoverPositions: ConnectionPositionPair[] = [
 		new ConnectionPositionPair({ originX: 'start', originY: 'bottom' }, { overlayX: 'start', overlayY: 'top' }),
@@ -78,10 +80,12 @@ export class DateButtonComponent implements ControlValueAccessor {
 	protected readonly value = signal<Date | null>(null);
 	protected readonly disabled = signal(false);
 
+	readonly #today = signal(startOfDay(new Date()), { equal: isSameDay });
+
 	protected readonly todayDisabled = computed(() => {
-		const today = new Date();
+		const today = this.#today();
 		const mode = this.mode();
-		return this.disabled() || !isAfterMin(today, this.min(), mode, this.#weekOptions) || !isBeforeMax(today, this.max(), mode, this.#weekOptions) || !!this.getCellInfo()?.(today, mode)?.disabled;
+		return this.disabled() || !isAfterMin(today, this.min(), mode, this.#weekOptions) || !isBeforeMax(today, this.max(), mode, this.#weekOptions) || this.#isCellDisabled(today);
 	});
 
 	#onChange?: (value: Date | string | null) => void;
@@ -94,24 +98,40 @@ export class DateButtonComponent implements ControlValueAccessor {
 			const dateInput = this.dateInput();
 			dateInput?.registerFilterPillClosePopover(() => {
 				// Called when a date is picked in the calendar. Closing destroys the field before it emits its value: read it now
-				this.dateChanged(dateInput.selectedDate(), true);
-				this.popoverRef().close();
+				const date = dateInput.selectedDate();
+				if (date) {
+					this.#select(date);
+				}
+				this.popoverRef()?.close();
 			});
 		});
 	}
 
+	/** The page may have been open since yesterday. */
+	protected refreshToday(): void {
+		this.#today.set(startOfDay(new Date()));
+	}
+
 	protected selectToday(): void {
-		// Read on click: the page may have been open since yesterday
-		this.#select(normalizeDate(this.mode(), new Date(), this.#weekOptions));
-		this.popoverRef().close();
+		this.refreshToday();
+		if (this.todayDisabled()) {
+			return;
+		}
+		this.#select(normalizeDate(this.mode(), this.#today(), this.#weekOptions));
+		this.popoverRef()?.close();
 		this.onTouched?.();
 	}
 
 	protected dateChanged(date: Date | null, valid: boolean): void {
 		// The screen always shows a date: an erased or unselectable text is not a new value
-		if (date && valid) {
+		if (date && valid && !this.#isCellDisabled(date)) {
 			this.#select(date);
 		}
+	}
+
+	#isCellDisabled(date: Date): boolean {
+		const mode = this.mode();
+		return !!this.getCellInfo()?.(getCellDate(mode, date, this.#weekOptions), mode)?.disabled;
 	}
 
 	#select(date: Date): void {
@@ -133,5 +153,8 @@ export class DateButtonComponent implements ControlValueAccessor {
 
 	setDisabledState(isDisabled: boolean): void {
 		this.disabled.set(isDisabled);
+		if (isDisabled) {
+			this.popoverRef()?.close();
+		}
 	}
 }

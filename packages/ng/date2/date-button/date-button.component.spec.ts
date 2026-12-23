@@ -104,6 +104,53 @@ describe(DateButtonComponent.name, () => {
 		expect(disabled()).toEqual([true, false]);
 	});
 
+	it.each<[CalendarMode, Date]>([
+		['day', new Date(2024, 8, 18)],
+		['week', new Date(2024, 8, 16)],
+		['month', new Date(2024, 8, 1)],
+		['year', new Date(2024, 0, 1)],
+	])('gives getCellInfo the date of the calendar cell in %s mode', (mode, cell) => {
+		host.mode.set(mode);
+		host.getCellInfo.set((date) => ({ classes: [], disabled: date.getTime() === cell.getTime() }));
+		fixture.detectChanges();
+
+		expect(buttons()[0].disabled).toBe(true);
+	});
+
+	it('does not select today when the day changed and it went past max', () => {
+		host.max.set(new Date(2024, 8, 18));
+		fixture.detectChanges();
+		vi.setSystemTime(new Date(2024, 8, 19, 9));
+
+		buttons()[0].click();
+		fixture.detectChanges();
+
+		expect(host.formControl.value).toEqual(new Date(2024, 8, 16));
+		expect(buttons()[0].disabled).toBe(true);
+	});
+
+	it('enables today again when the day changed and it reached min', () => {
+		host.min.set(new Date(2024, 8, 19));
+		fixture.detectChanges();
+		expect(buttons()[0].disabled).toBe(true);
+		vi.setSystemTime(new Date(2024, 8, 19, 9));
+
+		(fixture.nativeElement as HTMLElement).querySelector('lu-date-button')!.dispatchEvent(new Event('pointerenter'));
+		fixture.detectChanges();
+
+		expect(buttons()[0].disabled).toBe(false);
+	});
+
+	it('closes the calendar when the control gets disabled', async () => {
+		await openPanel();
+		expect(field()).not.toBeNull();
+
+		host.formControl.disable();
+		await fixture.whenStable();
+
+		expect(field()).toBeNull();
+	});
+
 	it('disables both buttons with the control', () => {
 		host.formControl.disable();
 		fixture.detectChanges();
@@ -145,5 +192,17 @@ describe(DateButtonComponent.name, () => {
 
 		await type('02/10/2025');
 		expect(host.formControl.value).toEqual(new Date(2024, 9, 2));
+	});
+
+	it('ignores a typed date disabled by getCellInfo', async () => {
+		host.getCellInfo.set((date) => ({ classes: [], disabled: date.getTime() === new Date(2024, 9, 2).getTime() }));
+		fixture.detectChanges();
+		await openPanel();
+
+		await type('02/10/2024');
+		expect(host.formControl.value).toEqual(new Date(2024, 8, 16));
+
+		await type('03/10/2024');
+		expect(host.formControl.value).toEqual(new Date(2024, 9, 3));
 	});
 });

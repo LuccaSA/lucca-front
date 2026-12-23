@@ -10,6 +10,7 @@ import {
 	isSameWeek,
 	isSameYear,
 	lightFormat,
+	max as latest,
 	parse,
 	startOfDay,
 	startOfDecade,
@@ -76,6 +77,21 @@ export function startOfPeriod(mode: CalendarMode | null, date: Date): Date {
 // The emitted value is always the start of the day, or the middle of the week in week mode.
 export function normalizeDate(mode: CalendarMode, date: Date, weekOptions: WeekOptions): Date {
 	return mode === 'week' ? addDays(startOfWeek(date, weekOptions), 3) : startOfDay(date);
+}
+
+// Date of the calendar cell a date is picked from, the one given to getCellInfo.
+export function getCellDate(mode: CalendarMode, date: Date, weekOptions: WeekOptions): Date {
+	switch (mode) {
+		case 'week':
+			// A week is picked from its first day in the displayed month
+			return latest([startOfWeek(date, weekOptions), startOfMonth(date)]);
+		case 'month':
+			return startOfMonth(date);
+		case 'year':
+			return startOfYear(date);
+		default:
+			return startOfDay(date);
+	}
 }
 
 export function isAfterMin(date: Date, min: Date | null, mode: CalendarMode, weekOptions: WeekOptions): boolean {

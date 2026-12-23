@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { BUTTON_SIZE } from '@lucca-front/ng/button';
 import { CALENDAR_MODE, DATE_FORMAT_CONST, DateButtonComponent, luDate2Translations } from '@lucca-front/ng/date2';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
+import { lightFormat } from 'date-fns';
 
 import { cleanupTemplate, generateInputs, intlArgType, setStoryOptions } from '../../../helpers/stories';
 import { StoryModelDisplayComponent } from '../../../helpers/story-model-display.component';
@@ -70,7 +71,7 @@ const meta = {
 			props: {
 				min: toValue(min),
 				max: toValue(max),
-				selected: flags['format'] === 'date-iso' ? (selectedDate?.toISOString().substring(0, 10) ?? null) : selectedDate,
+				selected: flags['format'] === 'date-iso' ? selectedDate && lightFormat(selectedDate, 'yyyy-MM-dd') : selectedDate,
 			},
 			template: cleanupTemplate(`<lu-date-button [(ngModel)]="selected" [min]="min" [max]="max"${generateInputs(flags, meta.argTypes)} />
 
