@@ -28,6 +28,14 @@ export default {
 	title: 'Documentation/Toolbox/Animations/Fade',
 	component: FadeAnimationStory,
 	decorators: [applicationConfig({ providers: [provideAnimations()] })],
+	parameters: {
+		docs: {
+			description: {
+				component:
+					'⚠️ Déprécié : `@lucca-front/ng/animations` repose sur `@angular/animations`, déprécié par Angular, et sera supprimé en 23.0. Utiliser `animate.enter="pr-u-animatedFadeIn"` et `animate.leave="pr-u-animatedFadeOut"`.',
+			},
+		},
+	},
 } as Meta;
 
 const template = (args: FadeAnimationStory) => ({
