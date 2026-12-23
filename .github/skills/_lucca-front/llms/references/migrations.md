@@ -27,7 +27,7 @@
 | cdn-urls | `ng generate @lucca-front/ng:cdn-urls` | Replace cdn urls with their new location | 19.2 |
 | class-prefix | `ng generate @lucca-front/ng:class-prefix` | Add pr- prefix to all utility classes | 20.2 |
 | color-text | `ng generate @lucca-front/ng:color-text` | Replace color text tokens. | 21.0 |
-| deprecated-resolver | `ng generate @lucca-front/ng:deprecated-resolver` | Migrate deprecated NgModules, types and input output. | 21.3 |
+| deprecated-resolver | `ng generate @lucca-front/ng:deprecated-resolver` | Migrate deprecated NgModules, types and input output, and write a report of what is left to migrate by hand. | 21.3 |
 | file-upload | `ng generate @lucca-front/ng:file-upload` | Migrate file upload usages: size default, FileEntry rendering and fileEntryDisplayWrapper | 22.0.3 |
 | lu-button | `ng generate @lucca-front/ng:lu-button` | Migrate CSS-only buttons to the new luButton component | 20.1 |
 | lu-card | `ng generate @lucca-front/ng:lu-card` | Replace the deprecated lu-resource-card with lu-card, and write a migration report | — |

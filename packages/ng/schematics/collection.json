@@ -45,11 +45,11 @@
       }
     },
     "deprecated-resolver": {
-      "description": "Migrate deprecated NgModules, types and input output.",
+      "description": "Migrate deprecated NgModules, types and input output, and write a report of what is left to migrate by hand.",
       "factory": "./deprecated-resolver/index",
       "schema": "./deprecated-resolver/schema.json",
       "documentation": {
-        "description": "Migration des NgModules, types et inputs/outputs dépréciés vers leurs équivalents standalone."
+        "description": "Migration des NgModules, types et inputs/outputs dépréciés vers leurs équivalents standalone, avec un rapport de ce qui reste à migrer à la main."
       }
     },
     "tokens-typo": {
