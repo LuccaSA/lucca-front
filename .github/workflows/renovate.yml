@@ -1,0 +1,26 @@
+name: Renovate
+
+# Crons are in UTC (GitHub Actions has no time zone support): 3:00 and 6:00 UTC
+# is 4:00/7:00 in winter and 5:00/8:00 in summer, Paris time. Two runs are needed
+# for an automerge to complete: the first opens the PR, the second merges it once
+# CI is green (platformAutomerge is false in renovate-config).
+# Presets also filter with `schedule` in `timezone: Europe/Paris`: if a cron falls
+# outside a repository's window, the run happens but opens no PR.
+# Check that overlap before moving these crons.
+on:
+  schedule:
+    - cron: "0 3 * * 1-5"
+    - cron: "0 6 * * 1-5"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  renovate:
+    # Pinned to a SHA rather than @main: a change to the reusable workflow does
+    # not reach every repository at once without a review.
+    # Renovate updates this pin itself (github-actions manager).
+    uses: LuccaSA/PublicWorkflows/.github/workflows/renovate-run-public.yaml@442fdfb9010ec5c34425ad1b8ea633ddded3101e # main
+    with:
+      dry_run: false
+    secrets: inherit
