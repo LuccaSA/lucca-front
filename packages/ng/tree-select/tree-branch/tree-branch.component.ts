@@ -7,6 +7,7 @@ import {
 	LuIsOptionSelectedPipe,
 	LuOptionComparer,
 	LuOptionContext,
+	TreeChildrenInclusion,
 	TreeNode,
 	ɵCoreSelectPanelElement,
 	ɵIsSelectedStrategy,
@@ -116,8 +117,28 @@ export class TreeBranchComponent<T> {
 
 	readonly #isSelectedInOwnRight = computed(() => this.#selectionStrategy.isSelected(this.branch().node, this.selectedOptions(), this.optionComparer()));
 
+	/** Set when a parent can be selected without its children. Read once, like the generator itself. */
+	readonly #childrenInclusion = this.selectInputComponent.treeGenerator?.childrenInclusion as TreeChildrenInclusion<T> | undefined;
+
+	/** Whether this branch is selected as a rule, covering what it holds, rather than alone. */
+	readonly #isRule = computed(() => {
+		if (!this.#isSelectedInOwnRight()) {
+			return false;
+		}
+		if (!this.#childrenInclusion) {
+			return true;
+		}
+		const selected = this.selectedOptions().find((option) => this.optionComparer()(option, this.branch().node));
+		return !!selected && this.#childrenInclusion.includesChildren(selected);
+	});
+
 	/** Passed to the children: a rule covers them as soon as it is selected, or already covered. */
-	readonly childrenCoveredByRule = computed(() => this.parentStandsForChildren() && (this.coveredByRule() || this.#isSelectedInOwnRight()));
+	readonly childrenCoveredByRule = computed(() => this.parentStandsForChildren() && (this.coveredByRule() || this.#isRule()));
+
+	/** The "only parent" and "only children" actions, meaningless when a parent always covers its children or is covered itself. */
+	protected readonly hasChildrenActions = computed(
+		() => !this.simpleMode() && (!this.parentStandsForChildren() || (!!this.#childrenInclusion && !this.coveredByRule())) && (this.branch().children?.length ?? 0) > 0,
+	);
 
 	readonly childrenHiddenByCollapse = computed(() => this.hiddenByCollapse() || (this.collapsable() && !this.isExpanded()));
 
@@ -175,7 +196,7 @@ export class TreeBranchComponent<T> {
 			});
 			this.selectInputComponent.selectParent$?.pipe(takeUntilDestroyed()).subscribe(() => {
 				if (this.rootOptionRef()?.isHighlighted()) {
-					this.toggleOne.emit(this.branch().node);
+					this.selectOnlyParent();
 				}
 			});
 		}
@@ -256,7 +277,7 @@ export class TreeBranchComponent<T> {
 			return;
 		}
 		if (this.simpleMode() || this.parentStandsForChildren() || !branchData.children?.length) {
-			this.toggleOne.emit(branchData.node);
+			this.toggleOne.emit(this.#withInclusion(branchData.node, true));
 		} else {
 			const flatOptions = this.flattenTree(branchData);
 			const options = flatOptions.filter((option) => !this.selectedOptions().some((so) => this.optionComparer()(so, option)));
@@ -283,7 +304,7 @@ export class TreeBranchComponent<T> {
 		if (!covered.length) {
 			return false;
 		}
-		this.parentSelectionSwapped.emit({ select: [branchData.node], unselect: covered });
+		this.parentSelectionSwapped.emit({ select: [this.#withInclusion(branchData.node, true)], unselect: covered });
 		return true;
 	}
 
@@ -292,12 +313,12 @@ export class TreeBranchComponent<T> {
 	 * break it, since it alone knows what the rule stood for; a branch in between just passes it on.
 	 */
 	protected onCoveredUnselect(node: T): void {
-		if (!this.#isSelectedInOwnRight()) {
+		if (!this.#isRule()) {
 			this.coveredUnselect.emit(node);
 			return;
 		}
 		this.parentSelectionSwapped.emit({
-			select: this.#replacementsExcluding(this.branch(), node),
+			select: this.#childrenInclusion ? this.#fixedListExcluding(this.branch(), node) : this.#replacementsExcluding(this.branch(), node),
 			unselect: [this.branch().node],
 		});
 	}
@@ -324,7 +345,57 @@ export class TreeBranchComponent<T> {
 		return replacements;
 	}
 
+	/**
+	 * The fixed list taking the place of the broken rule when a parent can be selected alone: every
+	 * row the rule covered, this branch included, without the unchecked row nor what it holds.
+	 */
+	#fixedListExcluding(branch: TreeNode<T>, node: T): T[] {
+		if (this.optionComparer()(branch.node, node)) {
+			return [];
+		}
+		return [this.#withInclusion(branch.node, false), ...(branch.children ?? []).flatMap((child) => this.#fixedListExcluding(child, node))];
+	}
+
+	#withInclusion(node: T, includeChildren: boolean): T {
+		return this.#childrenInclusion?.withInclusion(node, includeChildren) ?? node;
+	}
+
+	#isSelected(option: T): boolean {
+		return this.#selectionStrategy.isSelected(option, this.selectedOptions(), this.optionComparer());
+	}
+
+	protected selectOnlyParent(): void {
+		const node = this.branch().node;
+		if (!this.#childrenInclusion) {
+			this.toggleOne.emit(node);
+			return;
+		}
+		if (this.coveredByRule()) {
+			return;
+		}
+		const descendants = this.flattenTree(this.branch(), true);
+		const isAlone = this.#isSelectedInOwnRight() && !this.#isRule() && !descendants.some((option) => this.#isSelected(option));
+		this.parentSelectionSwapped.emit({ select: isAlone ? [] : [this.#withInclusion(node, false)], unselect: [node, ...descendants] });
+	}
+
+	/** Unlike the default behavior, the parent leaves the selection: it would cover its children otherwise. */
+	#swapForChildrenAlone(branchData: TreeNode<T>): void {
+		const descendants = this.flattenTree(branchData, true);
+		if (this.coveredByRule() || !descendants.length) {
+			return;
+		}
+		const areAlone = !this.#isSelectedInOwnRight() && descendants.every((option) => this.#isSelected(option));
+		this.parentSelectionSwapped.emit({
+			select: areAlone ? [] : descendants.map((option) => this.#withInclusion(option, false)),
+			unselect: [branchData.node, ...descendants],
+		});
+	}
+
 	selectOnlyChildren(branchData: TreeNode<T>): void {
+		if (this.#childrenInclusion) {
+			this.#swapForChildrenAlone(branchData);
+			return;
+		}
 		const flatOptions = this.flattenTree(branchData, true);
 		const options = flatOptions.filter((option) => !this.selectedOptions().some((so) => this.optionComparer()(so, option)));
 		if (options.length > 0) {

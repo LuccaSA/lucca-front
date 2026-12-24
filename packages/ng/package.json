@@ -34,6 +34,7 @@
     "./core-select": "./core-select/public-api.ts",
     "./core-select/api": "./core-select/api/public-api.ts",
     "./core-select/department": "./core-select/department/public-api.ts",
+    "./core-select/dynamic-department": "./core-select/dynamic-department/public-api.ts",
     "./core-select/establishment": "./core-select/establishment/public-api.ts",
     "./core-select/job-qualification": "./core-select/job-qualification/public-api.ts",
     "./core-select/legal-entity-establishment": "./core-select/legal-entity-establishment/public-api.ts",
