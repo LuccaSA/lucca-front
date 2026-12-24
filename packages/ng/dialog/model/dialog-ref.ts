@@ -50,15 +50,30 @@ export class LuDialogRef<C = unknown, TData = LuDialogData<C>> {
 		public readonly config: LuDialogConfig<C, TData>,
 		private readonly errorHandler: ErrorHandler = new ErrorHandler(),
 	) {
-		this.detachSubscription = cdkRef.overlayRef
-			.detachments()
-			.pipe(takeUntil(this.closed$))
-			.subscribe(() => {
-				cdkRef.close(DISMISSED_VALUE);
-			});
+		this.#listenToDetachments();
 	}
 
 	dismiss(): void {
+		this.#dismiss({ animated: true });
+	}
+
+	/**
+	 * @internal
+	 * Dismisses the dialog without its closing animation, for a teardown that cannot wait (e.g. a routed dialog whose route is left).
+	 */
+	dismissWithoutAnimation(): void {
+		this.#dismiss({ animated: false });
+	}
+
+	#dismiss(options: { animated: boolean }): void {
+		// A closing animation is under way: a teardown that cannot wait finishes that close at once
+		if (this.#pendingClose) {
+			if (!options.animated) {
+				this.#close(this.#pendingClose);
+			}
+			return;
+		}
+
 		// If we can't dismiss this dialog box, just ignore the dismiss call.
 		if (this.config.alert) {
 			return;
@@ -68,8 +83,7 @@ export class LuDialogRef<C = unknown, TData = LuDialogData<C>> {
 			.pipe(take(1))
 			.subscribe((close) => {
 				if (close) {
-					this.detachSubscription?.unsubscribe();
-					this.cdkRef.close(DISMISSED_VALUE);
+					this.leave(DISMISSED_VALUE, options);
 				}
 			});
 	}
@@ -82,6 +96,11 @@ export class LuDialogRef<C = unknown, TData = LuDialogData<C>> {
 	 */
 	canDismiss$(): Observable<boolean> {
 		return defer(() => {
+			// Closing is already accepted and under way: running the guards again could repeat their side effects.
+			if (this.#pendingClose) {
+				return of(false);
+			}
+
 			let canClose: boolean | Observable<boolean> = true;
 
 			if (isNotNil(this.instance)) {
@@ -100,8 +119,69 @@ export class LuDialogRef<C = unknown, TData = LuDialogData<C>> {
 	}
 
 	close(res: LuDialogResult<C>): void {
+		this.leave(res);
+	}
+
+	/**
+	 * @internal
+	 * Closes the dialog once the closing animations of its pane and backdrop (`.is-leaving`) are over: CDK removes the overlay at once on close, too early for any leave animation.
+	 * Without an animation to wait for (none in the styles, or no Web Animations API), or with `animated: false`, it closes at once.
+	 */
+	leave(res: LuDialogResult<C> | typeof DISMISSED_VALUE, { animated = true }: { animated?: boolean } = {}): void {
+		// Already closing, or already closed by CDK (`closeAll()`, history navigation…): nothing left to close
+		if (this.#pendingClose || !this.cdkRef.containerInstance) {
+			return;
+		}
+		// CDK would refuse to close: keep the dialog as it is, so a later close can still play the animation
+		if (!this.#closePredicateAllows(res)) {
+			return;
+		}
+
+		const elements = [this.cdkRef.overlayRef.overlayElement, this.cdkRef.overlayRef.backdropElement].filter(isNotNil);
+		const pendingClose = { res, elements };
+		this.#pendingClose = pendingClose;
+		elements.forEach((element) => element.classList.add('is-leaving'));
+
+		// Read after the class is set, so the closing animations are already in the list
+		const animations = animated ? elements.flatMap((element) => (typeof element.getAnimations === 'function' ? element.getAnimations() : [])) : [];
+		if (animations.length === 0) {
+			this.#close(pendingClose);
+			return;
+		}
+		void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => this.#close(pendingClose));
+	}
+
+	/** The close waiting for the end of the closing animations */
+	#pendingClose: { res: LuDialogResult<C> | typeof DISMISSED_VALUE; elements: HTMLElement[] } | null = null;
+
+	#close({ res, elements }: { res: LuDialogResult<C> | typeof DISMISSED_VALUE; elements: HTMLElement[] }): void {
+		// Already closed (by a teardown that could not wait, or by CDK)
+		if (!this.cdkRef.containerInstance) {
+			return;
+		}
 		this.detachSubscription?.unsubscribe();
 		this.cdkRef.close(res);
+
+		// Refused by CDK after all (`closePredicate` changed its mind during the animation): the dialog stays, as it was
+		if (this.cdkRef.containerInstance) {
+			elements.forEach((element) => element.classList.remove('is-leaving'));
+			this.#pendingClose = null;
+			this.#listenToDetachments();
+		}
+	}
+
+	#closePredicateAllows(res: LuDialogResult<C> | typeof DISMISSED_VALUE): boolean {
+		const { closePredicate } = this.cdkRef.config;
+		return !closePredicate || closePredicate(res, this.cdkRef.config, this.cdkRef.componentInstance);
+	}
+
+	#listenToDetachments(): void {
+		this.detachSubscription = this.cdkRef.overlayRef
+			.detachments()
+			.pipe(takeUntil(this.closed$))
+			.subscribe(() => {
+				this.cdkRef.close(DISMISSED_VALUE);
+			});
 	}
 
 	resize(size: LuDialogSize): void {

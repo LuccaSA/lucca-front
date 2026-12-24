@@ -222,3 +222,39 @@
 		}
 	}
 }
+
+@mixin scaleOut {
+	@keyframes scaleOut {
+		0% {
+			transform: scale(1);
+		}
+
+		100% {
+			transform: scale(0);
+		}
+	}
+}
+
+@mixin slideToRight {
+	@keyframes slideToRight {
+		0% {
+			transform: translateX(0);
+		}
+
+		100% {
+			transform: translateX(100%);
+		}
+	}
+}
+
+@mixin slideToBottom {
+	@keyframes slideToBottom {
+		0% {
+			transform: translateY(0);
+		}
+
+		100% {
+			transform: translateY(100%);
+		}
+	}
+}

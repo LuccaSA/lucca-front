@@ -31,6 +31,7 @@
 
 @mixin drawer {
 	--components-dialog-animationOpening: slideFromRight;
+	--components-dialog-animationClosing: slideToRight;
 	--components-dialog-maxHeight: none;
 	--components-dialog-maxHeightFallback: var(--components-dialog-maxHeight);
 	--components-dialog-height: calc(100% - var(--pr-t-spacings-100) * 2);
@@ -42,10 +43,12 @@
 	--components-dialog-translate-spacing: calc(var(--pr-t-spacings-500) * 2);
 
 	@include keyframe.slideFromRight;
+	@include keyframe.slideToRight;
 }
 
 @mixin fromBottom {
 	--components-dialog-animationOpening: slideFromBottom;
+	--components-dialog-animationClosing: slideToBottom;
 	--components-dialog-maxHeight: calc(100dvb - var(--pr-t-spacings-200));
 	// stylelint-disable-next-line unit-layout-mappings -- Physical fallback: browsers without `dvb` do not support `vb` either.
 	--components-dialog-maxHeightFallback: calc(100vh - var(--pr-t-spacings-200));
@@ -59,6 +62,7 @@
 	--components-dialog-translate-spacing: var(--pr-t-spacings-500);
 
 	@include keyframe.slideFromBottom;
+	@include keyframe.slideToBottom;
 }
 
 @mixin maxContent {
