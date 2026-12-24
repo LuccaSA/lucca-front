@@ -23,4 +23,18 @@ describe('Deprecated Resolver Migration', () => {
 		// Assert
 		expectTree(tree).toMatchTree(expectedTree);
 	});
+
+	it('should change nothing on a second run, and keep only the APIs left to migrate in the report', async () => {
+		const tree = createTreeFromFiles(testsRoot, files, '.input.');
+		await runSchematic('collection', collectionPath, 'deprecated-resolver', { skipInstall: true }, tree);
+		const sources = files.filter((file) => file.includes('.input.')).map((file) => file.replace('.input.', '.'));
+		const before = sources.map((file) => tree.readText(file));
+
+		await runSchematic('collection', collectionPath, 'deprecated-resolver', { skipInstall: true }, tree);
+
+		expect(sources.map((file) => tree.readText(file))).toEqual(before);
+		const report = tree.readText('deprecated-resolver-migration-report.md');
+		expect(report).toContain('| reported.ts:3 | LuModalModule |');
+		expect(report).not.toContain('## Migrated');
+	});
 });

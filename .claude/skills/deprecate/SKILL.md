@@ -163,6 +163,24 @@ La doc garde l'élément déprécié : il doit se voir, pas disparaître. Cherch
 - Une ligne `<Variante> (Deprecated)` en dernière position du tableau concerné, avec l'usage déprécié dans la colonne HTML et dans la colonne Angular.
 - Les autres lignes du tableau passent à la forme recommandée.
 
+### Migration automatique : `deprecated-resolver`
+
+Un élément Angular dont la dépréciation n'est qu'une correspondance mécanique se migre par le schematic `deprecated-resolver` : ajouter sa correspondance dans `packages/ng/schematics/deprecated-resolver/index.ts`, dans la même PR que la dépréciation.
+
+| Dépréciation | Correspondance |
+| --- | --- |
+| NgModule remplacé par un symbole | `modules: { LuXModule: 'LuXComponent' }` |
+| NgModule remplacé par plusieurs symboles du même entrypoint | `modules: { LuXModule: { LuXComponent: 'lu-x', LuXDirective: '[luX]', LuXPipe: '| luX' } }`, chaque symbole avec le sélecteur de son décorateur (`| nom` pour un pipe) : le schematic ne les pose que dans l'import et les tableaux `imports` / `exports`, n'ajoute aux `imports` d'un composant que ceux que son template utilise, et rapporte les autres usages |
+| NgModule qui fournit des services, ou sans équivalent | `reportedModules: { LuXModule: '<action>' }` : chaque usage est listé dans le rapport du schematic, sans être modifié |
+| Type, constante ou token renommé | `types: { OldName: 'NewName' }` ; un nom trop courant (`Hx`) va dans `importedTypes`, renommé seulement dans les fichiers qui l'importent de Lucca Front |
+| Input, output ou model renommé | `inputsOutputs: { 'lu-x': { oldInput: 'newInput' } }` |
+| Valeur d'input renommée | `inputsOutputs: { 'lu-x': { input: { old: 'new' } } }` |
+| Input sans effet, à retirer | `inputsOutputs: { 'lu-x': { input: '' } }` |
+
+Pas de correspondance quand la migration demande de connaître l'intention : type qui change (`label` → `labelFn`), sémantique différente (`operationIds` → `uniqueOperationIds`), input qui a encore un effet, choix selon la valeur. Le dire dans le rapport.
+
+Pour chaque correspondance, ajouter un cas aux fixtures `packages/ng/schematics/deprecated-resolver/tests/` (`*.input.*` / `*.output.*`) et la ligne attendue dans `deprecated-resolver-migration-report.output.md`.
+
 ## 4. Documentation
 
 Lancer le skill `update-deprecated-doc` : il régénère `docs/life-cycle.md` depuis les sources mises à jour. Relire le diff de la doc ; une cellule fausse se corrige dans sa source, jamais dans le `.md`.
@@ -189,6 +207,12 @@ for (const s of process.argv.slice(1)) console.log(s, '→', hit(s) < 0 ? 'autor
 " '.highlightSection' '.highlightSection-title' '.highlightSectionX' '.box'
 ```
 
+Une correspondance ajoutée à `deprecated-resolver` : lancer son spec.
+
+```bash
+npx vitest run --project schematics packages/ng/schematics/deprecated-resolver
+```
+
 Même test avec `LFDeprecatedProperties.mjs` pour une variable CSS. Un sélecteur sur une mauvaise entrée, ou un voisin attrapé : corriger le pattern ou la position de l'entrée avant d'aller plus loin.
 
 ## 6. Rapport
@@ -198,12 +222,13 @@ Court, en français :
 - l'élément, sa version de dépréciation et d'où elle vient ;
 - les options sans équivalent dans le remplacement, avec leur usage mesuré (fichiers, dépôts) ;
 - les fichiers touchés, groupés par étape ;
+- la correspondance ajoutée à `deprecated-resolver`, ou pourquoi l'élément n'en a pas ;
 - ce qui n'a pas été fait et pourquoi (pas de story de doc, élément sans face CSS…) ;
 - label `:skull: Deprecate` : si la branche a une PR (`gh pr view --json number,labels`) qui ne le porte pas, proposer de le poser (`gh pr edit <n> --add-label ":skull: Deprecate"`) et ne le faire qu'après accord ; sans PR, le rappeler pour son ouverture ;
 - ne pas mettre à jour les `CHANGELOG.md` de composants (faits à la release) ;
 - **à faire hors skill** :
   - passer la page Prisme de l'élément en « déprécié » sur zeroheight (toute écriture zeroheight se fait avec l'accord explicite de l'utilisateur) ;
   - ajouter l'élément au skill de migration de la prochaine version (`.github/skills/lucca-front-migrate-*`) ;
-  - évaluer si un schematic (`packages/ng/schematics/`) peut automatiser la migration ; s'il existe, renseigner `urls.schematics` dans l'entrée `.mjs`.
+  - pour une dépréciation sans correspondance dans `deprecated-resolver`, évaluer si un schematic dédié (`packages/ng/schematics/`) peut automatiser la migration ; s'il existe, renseigner `urls.schematics` dans l'entrée `.mjs`.
 
 Ne rien commiter.
