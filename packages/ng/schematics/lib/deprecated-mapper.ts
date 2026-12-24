@@ -414,12 +414,19 @@ function migrateAttribute(template: string, migration: AttributeMigration, attri
 	];
 }
 
-/** Visits all the nodes of a template, those of the @placeholder, @loading and @error blocks of a @defer included. */
+/**
+ * Visits all the nodes of a template, the ones `HtmlAstVisitor` skips included: the @placeholder, @loading and @error
+ * blocks of a @defer, and the fallback content of an `<ng-content>`.
+ */
 function visitTemplateNodes(nodes: TemplateNode[], cb: (node: TemplateNode) => void): void {
+	const compiler = currentSchematicContext.angularCompiler;
+
 	new HtmlAstVisitor(nodes).visitNodes((node) => {
 		cb(node);
-		if (node instanceof currentSchematicContext.angularCompiler.TmplAstDeferredBlock) {
+		if (node instanceof compiler.TmplAstDeferredBlock) {
 			[node.placeholder, node.loading, node.error].forEach((block) => block && visitTemplateNodes(block.children, cb));
+		} else if (node instanceof compiler.TmplAstContent) {
+			visitTemplateNodes(node.children, cb);
 		}
 	});
 }
