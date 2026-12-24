@@ -90,7 +90,7 @@ import { LuMultiSelectContentDisplayerComponent, LuMultiSelectCounterDisplayerCo
 |----------|-------------|------|---------|----------|-----------|-------------|
 | `intl` | `intl` | `unknown` | — | — | — | — |
 | `maxValuesShown` | `maxValuesShown` | `number` | `50` | — | `luNumberAttribute` | — |
-| `keepSearchAfterSelection` | `keepSearchAfterSelection` | `boolean` | `false` | — | `luBooleanAttribute` | — |
+| `keepSearchAfterSelection` | `keepSearchAfterSelection` | `boolean \| null, boolean \| `${boolean}` \| '' \| null \| undefined` | `null` | — | — | — |
 | `filterPillLabelPlural` | `filterPillLabelPlural` | `string` | — | — | — | ⚠️ **Déprécié** : use filterPillLabelPluralFn  |
 | `filterPillLabelPluralFn` | `filterPillLabelPluralFn` | `(count: number) => string \| LuPluralForms` | — | — | — | — |
 

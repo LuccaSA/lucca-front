@@ -236,6 +236,12 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 
 	readonly displayerTpl = computed(() => this.valueTpl() || this.optionTpl());
 
+	/**
+	 * Whether the search is kept after a selection when the select doesn't say otherwise. Set by the directives whose
+	 * users often pick several options from the same search; only `lu-multi-select` reads it.
+	 */
+	readonly keepSearchByDefault = signal(false);
+
 	readonly groupingSignal = signal<LuOptionGrouping<TOption, unknown> | undefined>(undefined);
 
 	/**

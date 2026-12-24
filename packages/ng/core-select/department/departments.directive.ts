@@ -58,6 +58,7 @@ export class LuCoreSelectDepartmentsDirective<T extends ILuDepartment = ILuDepar
 	constructor() {
 		super();
 		this.select.optionTpl.set(LuDepartmentOptionComponent);
+		this.select.keepSearchByDefault.set(true);
 	}
 
 	public override ngOnInit(): void {
