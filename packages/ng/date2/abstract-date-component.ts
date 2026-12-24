@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, isDevMode, linkedSignal, LOCALE_ID, output, signal } from '@angular/core';
 import { intlInputOptions, isNotNil, luBooleanAttribute, luNullableBooleanAttribute } from '@lucca-front/ng/core';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
-import { addMonths, addYears, FirstWeekContainsDateOptions, isAfter, isBefore, isSameMonth, startOfDay, startOfMonth, startOfWeek, WeekOptions } from 'date-fns';
+import { addMonths, addYears, FirstWeekContainsDateOptions, startOfDay, WeekOptions } from 'date-fns';
 import { WEEK_INFO } from './calendar.token';
 import { CalendarMode } from './calendar2/calendar-mode';
 import { CellStatus } from './calendar2/cell-status';
@@ -9,7 +9,7 @@ import { DateRange, DateRangeInput } from './calendar2/date-range';
 import { getDateFormat, getLocalizedDateFormat, getSeparator } from './date-format';
 import { LU_DATE2_TRANSLATIONS } from './date2.translate';
 import { Date2ClearBehavior, DATE_FORMAT, DateFormat } from './date2.type';
-import { getJSFirstDayOfWeek, transformDateInputToDate, transformDateRangeInputToDateRange } from './utils';
+import { getJSFirstDayOfWeek, isAfterMin, isBeforeMax, transformDateInputToDate, transformDateRangeInputToDateRange } from './utils';
 
 @Component({
 	selector: '',
@@ -97,44 +97,11 @@ export abstract class AbstractDateComponent {
 	}
 
 	isAfterMin(date: Date, mode: CalendarMode): boolean {
-		const min = this.min();
-		if (!min) {
-			return true;
-		}
-
-		switch (mode) {
-			case 'day':
-				return startOfDay(min).getTime() <= startOfDay(date).getTime();
-			case 'week':
-				// In week mode the emitted value is the start of the week, so min applies to it
-				return startOfWeek(date, this.weekOptions).getTime() >= min.getTime();
-			case 'month':
-				return isBefore(startOfMonth(min), startOfMonth(date)) || isSameMonth(min, date);
-			case 'year':
-				return min.getFullYear() <= date.getFullYear();
-			default:
-				return true;
-		}
+		return isAfterMin(date, this.min(), mode, this.weekOptions);
 	}
 
 	isBeforeMax(date: Date, mode: CalendarMode): boolean {
-		const max = this.max();
-		if (max) {
-			switch (mode) {
-				case 'day':
-					return startOfDay(max).getTime() >= startOfDay(date).getTime();
-				case 'week':
-					// In week mode the emitted value is the start of the week, so max applies to it
-					return startOfWeek(date, this.weekOptions).getTime() <= max.getTime();
-				case 'month':
-					return isAfter(startOfMonth(max), startOfMonth(date)) || isSameMonth(max, date);
-				case 'year':
-					return max.getFullYear() >= date.getFullYear();
-				default:
-					return true;
-			}
-		}
-		return true;
+		return isBeforeMax(date, this.max(), mode, this.weekOptions);
 	}
 
 	isValidDate(date: Date | null | undefined): date is Date {

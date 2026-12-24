@@ -26,13 +26,13 @@ import { FILTER_PILL_INPUT_COMPONENT, FilterPillDisplayerDirective, FilterPillIn
 import { InputDirective, PresentationDisplayDirective } from '@lucca-front/ng/form-field';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
-import { addDays, getWeek, parse, setDay, setWeek, startOfDay, startOfWeek } from 'date-fns';
+import { getWeek, parse, setDay, setWeek, startOfDay } from 'date-fns';
 import { AbstractDateComponent } from '../abstract-date-component';
 import { CalendarMode } from '../calendar2/calendar-mode';
 import { Calendar2Component } from '../calendar2/calendar2.component';
 import { CellStatus } from '../calendar2/cell-status';
 import { humanizeDate } from '../date-format';
-import { comparePeriods, isFocusWithinField, startOfPeriod, transformDateInputToDate, transformDateToDateISO } from '../utils';
+import { comparePeriods, isFocusWithinField, normalizeDate, startOfPeriod, transformDateInputToDate, transformDateToDateISO } from '../utils';
 
 export type DateInputValidatorErrorType = {
 	min: true;
@@ -324,10 +324,8 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		return a === b || (!!a && !!b && comparePeriods(this.mode(), a, b, this.weekOptions));
 	}
 
-	// The emitted value is always the start of the period matching the current mode:
-	// start of day, or start of week in week mode.
 	#normalizeDate(date: Date): Date {
-		return this.mode() === 'week' ? addDays(startOfWeek(date, this.weekOptions), 3) : startOfDay(date);
+		return normalizeDate(this.mode(), date, this.weekOptions);
 	}
 
 	registerFilterPillClosePopover(closeFn: () => void): void {
