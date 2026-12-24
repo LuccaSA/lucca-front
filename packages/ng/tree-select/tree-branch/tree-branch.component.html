@@ -17,9 +17,9 @@
 	[treeitemSetSize]="treeitemSetSize()"
 	(selected)="toggle(branch())"
 	(click)="toggle(branch(), $event)"
-	(onlyParent)="toggleOne.emit(branch().node)"
+	(onlyParent)="selectOnlyParent()"
 	(onlyChildren)="selectOnlyChildren(branch())"
-	[hasChildren]="!simpleMode() && !parentStandsForChildren() && (branch().children?.length ?? 0) > 0"
+	[hasChildren]="hasChildrenActions()"
 >
 	@if (displayChildren() || showsLoadingRow()) {
 		<ng-container treeitem>

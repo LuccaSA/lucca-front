@@ -161,6 +161,13 @@
 		],
 		"description": "Department options for `simple-select` and `multi-select`, loaded from the Lucca API."
 	},
+	"core-select-dynamic-department": {
+		"ngPackageOverride": "core-select/dynamic-department",
+		"ngSelectors": [
+			"lu-multi-select[dynamicDepartments]"
+		],
+		"description": "Department options for the `multi-select`, where a department is selected with its current and future sub-departments, or alone."
+	},
 	"core-select-establishment": {
 		"ngPackageOverride": "core-select/establishment",
 		"ngSelectors": [
