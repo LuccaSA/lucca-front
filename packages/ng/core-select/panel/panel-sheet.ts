@@ -49,14 +49,11 @@ export function openSelectPanelSheet<TPanel>(dialogService: LuDialogService, pan
 	trackVisibleViewport(dialogRef);
 
 	// Over a `stacked` dialog, the sheet joins the stack so the dialogs below recede (see `cdk/_global.scss`).
-	// Backdrops are skipped: without the popover top layer, CDK inserts each one right before its wrapper.
-	const wrapper = dialogRef.cdkRef.overlayRef.hostElement;
-	let previousWrapper = wrapper.previousElementSibling;
-	while (previousWrapper && !previousWrapper.classList.contains('cdk-global-overlay-wrapper')) {
-		previousWrapper = previousWrapper.previousElementSibling;
-	}
-	if (previousWrapper?.classList.contains('mod-stacked')) {
-		wrapper.classList.add('mod-stacked');
+	// The dialog comes from the injector rather than from the DOM: a popup, or a sheet still in its closing animation,
+	// can come between the two overlays, and a popover opened from the dialog renders the select outside of it.
+	const parentDialogRef = injector.get(LuDialogRef, null);
+	if (parentDialogRef?.cdkRef.overlayRef.hostElement.classList.contains('mod-stacked')) {
+		dialogRef.cdkRef.overlayRef.hostElement.classList.add('mod-stacked');
 	}
 
 	return dialogRef;
