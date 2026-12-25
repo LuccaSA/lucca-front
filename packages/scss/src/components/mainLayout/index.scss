@@ -1,5 +1,6 @@
 @use 'exports' as *;
 @use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
 
 .mainLayout {
 	@layer components {
@@ -7,7 +8,7 @@
 		@include component;
 
 		&:not(.mod-wideM) {
-			@include media.min('S') {
+			@include media.min(responsive.$wideMinDefault) {
 				@include wide;
 			}
 		}
@@ -18,12 +19,20 @@
 			}
 		}
 
-		@include media.max('S') {
+		@include media.max(responsive.$narrowMaxDefault) {
 			@include narrow;
 		}
 	}
 
 	@layer mods {
+		&.mod-contentZone {
+			@include contentZone;
+		}
+
+		&.mod-sidebarZone {
+			@include sidebarZone;
+		}
+
 		&:has(.mainLayout-content-inside-header.mod-sticky) {
 			@include stickyHeaderVertical;
 		}

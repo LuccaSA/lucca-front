@@ -38,6 +38,8 @@
 		.appLayout-main {
 			grid-area: main;
 			overflow: auto;
+			container-name: var(--components-appLayout-main-containerName);
+			container-type: var(--components-appLayout-main-containerType);
 
 			&:focus-visible {
 				@include a11y.focusVisible($offset: -4px);

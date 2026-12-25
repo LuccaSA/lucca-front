@@ -6,6 +6,7 @@
 	inline-size: 100vi;
 	line-height: 1.2;
 	overflow: hidden;
+	overflow-y: var(--components-errorPage-overflowY);
 	display: block;
 
 	@at-root ($atRoot) {
@@ -18,15 +19,17 @@
 			margin-block: 0;
 			margin-inline: auto;
 			display: flex;
-			justify-content: space-between;
+			flex-direction: var(--components-errorPage-section-flexDirection);
+			justify-content: var(--components-errorPage-section-justifyContent);
 			align-items: center;
 		}
 
 		.errorPage-section-info {
-			margin-block-start: 10vb;
+			margin-block: var(--components-errorPage-section-info-marginBlock);
 			max-inline-size: 90vi;
 			inline-size: 450px;
-			padding-inline-end: var(--pr-t-spacings-400);
+			order: var(--components-errorPage-section-info-order);
+			padding-inline-end: var(--components-errorPage-section-info-paddingInlineEnd);
 		}
 
 		.errorPage-section-info-title {
@@ -41,10 +44,10 @@
 		}
 
 		.errorPage-section-image {
-			margin-block-start: 10vb;
-			inline-size: 50%;
-			max-inline-size: 580px;
-			min-inline-size: 350px;
+			margin-block-start: var(--components-errorPage-section-image-marginBlockStart);
+			inline-size: var(--components-errorPage-section-image-inlineSize);
+			max-inline-size: var(--components-errorPage-section-image-maxInlineSize);
+			min-inline-size: var(--components-errorPage-section-image-minInlineSize);
 			block-size: auto;
 		}
 	}

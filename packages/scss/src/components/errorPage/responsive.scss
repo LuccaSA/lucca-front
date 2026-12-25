@@ -1,0 +1,71 @@
+@use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods';
+
+$compactMaxDefault: 'S';
+$narrowMaxDefault: 'XXS';
+
+@mixin responsive(
+	$at: 'container',
+	$containerName: 'zone',
+	$compactMin: null,
+	$compactMax: null,
+	$compactInverted: false,
+	$narrowMin: null,
+	$narrowMax: null,
+	$narrowInverted: false,
+	$scope: null
+) {
+	@if not $compactMin and not $compactMax {
+		$compactMax: $compactMaxDefault;
+	}
+
+	@if not $narrowMin and not $narrowMax {
+		$narrowMax: $narrowMaxDefault;
+	}
+
+	$selector: '.errorPage';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .errorPage';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .errorPage';
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	// Out of any layer the call is written in: the output belongs to the layers of Lucca Front
+	@at-root (without: layer) {
+		// stylelint-disable-next-line layer-name-pattern
+		@layer #{config.$layers};
+
+		@layer responsive {
+			#{$selector} {
+				@if $at == none {
+					@include mods.notCompact;
+					@include mods.notNarrow;
+				} @else {
+					@include media.query(($compactMin, $compactMax), $inverted: $compactInverted, $at: $at, $name: $name) {
+						@include mods.compact;
+					}
+
+					@include media.query(($compactMin, $compactMax), $inverted: not $compactInverted, $at: $at, $name: $name) {
+						@include mods.notCompact;
+					}
+
+					@include media.query(($narrowMin, $narrowMax), $inverted: $narrowInverted, $at: $at, $name: $name) {
+						@include mods.narrow;
+					}
+
+					@include media.query(($narrowMin, $narrowMax), $inverted: not $narrowInverted, $at: $at, $name: $name) {
+						@include mods.notNarrow;
+					}
+				}
+			}
+		}
+	}
+}

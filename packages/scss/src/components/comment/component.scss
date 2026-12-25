@@ -12,7 +12,8 @@
 	margin-inline-start: var(--components-comment-margin);
 
 	&:has(.comment-infos) {
-		container: comment / inline-size;
+		container-name: comment;
+		container-type: inline-size;
 	}
 
 	.avatar {

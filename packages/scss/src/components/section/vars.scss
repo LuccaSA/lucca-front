@@ -1,2 +1,5 @@
+@use 'mods' as defaults;
+
 @mixin vars {
+	@include defaults.notS;
 }

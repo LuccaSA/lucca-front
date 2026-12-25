@@ -5,7 +5,8 @@
 @use '@lucca-front/scss/src/commons/utils/namespace';
 
 @mixin component($atRoot: namespace.$defaultAtRoot) {
-	container: mobilePush / inline-size;
+	container-name: mobilePush;
+	container-type: inline-size;
 
 	@at-root ($atRoot) {
 		.mobilePush {

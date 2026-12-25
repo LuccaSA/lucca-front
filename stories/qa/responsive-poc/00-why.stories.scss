@@ -1,0 +1,20 @@
+@use './poc-shell.component';
+@use '@lucca-front/scss/src/components/pageHeader/exports' as pageHeader;
+@use '@lucca-front/scss/src/components/filterBar/exports' as filterBar;
+@use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
+@use '@lucca-front/scss/src/components/footer/exports' as footer;
+@use '@lucca-front/scss/src/components/container/exports' as container;
+
+// What an application writes, scoped to this story when the switch is on
+@include pageHeader.responsive('container', $scope: '.pocWhyStory-zone');
+@include filterBar.responsive('container', $scope: '.pocWhyStory-zone');
+@include segmentedControl.responsive('container', $scope: '.pocWhyStory-zone');
+@include footer.responsive('container', $scope: '.pocWhyStory-zone');
+@include container.responsive('container', $scope: '.pocWhyStory-zone');
+
+// The lines follow the control: the breakpoints of the screen with @media, the ones of the zone with @container.
+// Hidden rather than removed, so that the measures keep their boxes.
+.pocWhyStory:not(.pocWhyStory-zone) .pocMeasures-zoneLines,
+.pocWhyStory-zone .pocMeasures-viewportLines {
+	visibility: hidden;
+}

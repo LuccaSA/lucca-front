@@ -1,0 +1,35 @@
+@use '@lucca-front/scss/src/components/filterBar/exports' as filterBar;
+@use '@lucca-front/scss/src/components/segmentedControl/exports' as segmentedControl;
+@use '@lucca-front/scss/src/components/approbationInbox/exports' as approbationInbox;
+@use '@lucca-front/scss/src/components/mainLayout/exports' as mainLayout;
+
+// What an application writes, scoped to this story
+@include filterBar.responsive('container', $scope: '.pocApprobationInboxStory');
+@include segmentedControl.responsive('container', $scope: '.pocApprobationInboxStory');
+
+// The layout follows the main zone; this page, whose sidebar is large, sets its own breakpoint, the one of the inbox
+@include mainLayout.responsive('container', $wideMin: 44rem, $scope: '.pocApprobationInboxStory');
+
+// The inbox follows the main zone too: by default, it switches at 44rem, the same width as the layout. Under the switch, the list keeps its narrow margins.
+@include approbationInbox.responsive('container', $scope: '.pocApprobationInboxStory');
+
+// The drawer and its backdrop are fixed to the screen: in this story, they take the height of the simulated application only
+body:has(.pocApprobationInboxStory) .dialog_backdrop {
+	block-size: 40rem;
+}
+
+body:has(.pocApprobationInboxStory) .dialog.mod-drawer:not(.mod-fromBottom) {
+	--components-dialog-height: calc(40rem - var(--pr-t-spacings-100) * 2);
+	--components-dialog-inset: var(--pr-t-spacings-100) var(--pr-t-spacings-100) auto auto;
+}
+
+body:has(.pocApprobationInboxStory) .dialog.mod-sheet {
+	--components-dialog-insetBlockEnd: calc(100dvb - 40rem);
+	--components-dialog-maxHeight: calc(40rem - var(--pr-t-spacings-150));
+}
+
+// The sheet slides in from under the simulated application: cut at its bottom, so that it does not pass over the explanations.
+// The sheet is fixed: overflow does not cut it, clip-path does.
+body:has(.pocApprobationInboxStory) .cdk-global-overlay-wrapper:has(> .dialog.mod-sheet) {
+	clip-path: inset(0 0 calc(100dvb - 40rem) 0);
+}

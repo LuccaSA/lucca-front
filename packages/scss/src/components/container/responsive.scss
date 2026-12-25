@@ -1,0 +1,87 @@
+@use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods';
+@use '@lucca-front/scss/src/components/mainLayout/mods' as mainLayout;
+
+$wideMinDefault: 'S';
+$spacedBlocksMinDefault: 'XS';
+
+// The margins of the page.
+// wide, the horizontal ones: the containers, and the components that take the same margins (footer, page header, horizontal navigation).
+// A variable inherited from the root is set again on each of them, inside the zone.
+// spacedBlocks, the vertical ones: the blocks of the main layout.
+$_selector: ':is(.container, .footer, .pageHeader, .horizontalNavigation)';
+$_blockSelector: '.mainLayout-content-inside-block';
+
+@mixin responsive(
+	$at: 'container',
+	$containerName: 'zone',
+	$wideMin: null,
+	$wideMax: null,
+	$wideInverted: false,
+	$spacedBlocksMin: null,
+	$spacedBlocksMax: null,
+	$spacedBlocksInverted: false,
+	$scope: null
+) {
+	@if not $wideMin and not $wideMax {
+		$wideMin: $wideMinDefault;
+	}
+
+	@if not $spacedBlocksMin and not $spacedBlocksMax {
+		$spacedBlocksMin: $spacedBlocksMinDefault;
+	}
+
+	$selector: $_selector;
+	$blockSelector: $_blockSelector;
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep #{$_selector}';
+		$blockSelector: ':where(:host) ::ng-deep #{$_blockSelector}';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) #{$_selector}';
+		$blockSelector: ':where(#{$scope}) #{$_blockSelector}';
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	// Out of any layer the call is written in: the output belongs to the layers of Lucca Front
+	@at-root (without: layer) {
+		// stylelint-disable-next-line layer-name-pattern
+		@layer #{config.$layers};
+
+		@layer responsive {
+			#{$selector} {
+				@if $at == none {
+					@include mods.notWide;
+				} @else {
+					@include media.query(($wideMin, $wideMax), $inverted: $wideInverted, $at: $at, $name: $name) {
+						@include mods.wide;
+					}
+
+					@include media.query(($wideMin, $wideMax), $inverted: not $wideInverted, $at: $at, $name: $name) {
+						@include mods.notWide;
+					}
+				}
+			}
+
+			#{$blockSelector} {
+				@if $at == none {
+					@include mainLayout.notSpacedBlocks;
+				} @else {
+					@include media.query(($spacedBlocksMin, $spacedBlocksMax), $inverted: $spacedBlocksInverted, $at: $at, $name: $name) {
+						@include mainLayout.spacedBlocks;
+					}
+
+					@include media.query(($spacedBlocksMin, $spacedBlocksMax), $inverted: not $spacedBlocksInverted, $at: $at, $name: $name) {
+						@include mainLayout.notSpacedBlocks;
+					}
+				}
+			}
+		}
+	}
+}

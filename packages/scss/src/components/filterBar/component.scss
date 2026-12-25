@@ -34,6 +34,10 @@
 			}
 		}
 
+		.filterBar-divider.divider {
+			inline-size: var(--components-filterBar-divider-inlineSize);
+		}
+
 		.filterBar-scrollBox {
 			flex-grow: var(--components-filterBar-scrollBox-flexGrow);
 		}

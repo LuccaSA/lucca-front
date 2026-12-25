@@ -1,10 +1,13 @@
+@use 'mods' as defaults;
+
 @mixin vars {
+	@include defaults.notNarrow;
+
 	--components-footer-position: static;
-	--components-footer-direction: row;
-	--components-footer-alignItems: center;
-	--components-footer-actions-margin: auto;
-	--components-footer-paddingInline: var(--pr-t-spacings-200);
 	--components-footer-paddingBlock: var(--pr-t-spacings-150);
+
+	// Page spacing, like the containers: follows the zone when the application calls the responsive mixin of the container
+	--components-footer-paddingInline: var(--commons-container-paddingInline);
 	--components-footer-boxShadow: var(--pr-t-elevation-shadow-overflow);
 	--components-footer-overflow: visible;
 	--components-footer-backgroundColor: var(--pr-t-elevation-surface-raised);

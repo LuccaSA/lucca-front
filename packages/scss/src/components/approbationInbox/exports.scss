@@ -2,3 +2,5 @@
 @forward 'mods';
 @forward 'states';
 @forward 'component';
+@forward 'responsive' hide $listAloneMaxDefault, $wideMarginsMinDefault, $wideListMinDefault, $wrappedHeaderMaxDefault,
+	$wrappedHeaderZoneMaxDefault, $listAloneZoneMaxDefault, $wideMarginsZoneMinDefault;

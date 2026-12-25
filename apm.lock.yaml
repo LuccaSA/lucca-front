@@ -9,7 +9,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:1009bc6e904f6cb7cad693afc467b9836b9aaf4166de73948707e4a319b69825
+  content_hash: sha256:52bf6c8322af2d1decfbf1cf1f82a54a42c7f6fe5665a83a4ed572207d866b8d
 - kind: project-relative
   target: claude
   value: .claude/skills/analyze-bug-report
@@ -1314,7 +1314,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f34df9b086c1cf16dd66ad6ef83ce47998d61de495c64c40037e0d63ff2c499d
+  content_hash: sha256:588025cea00736703040e1e40bd997b68c6d5b5e39ad44e54173c8a5ef136e6c
 local_deployed_files:
 - .agents/skills/analyze-bug-report
 - .agents/skills/analyze-bug-report/SKILL.md
@@ -1516,7 +1516,7 @@ local_deployed_file_hashes:
   .agents/skills/update-deprecated-doc/scripts/generate.mjs: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
   .agents/skills/update-deprecated-doc/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
   .agents/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
-  .claude/rules/scss.md: sha256:1009bc6e904f6cb7cad693afc467b9836b9aaf4166de73948707e4a319b69825
+  .claude/rules/scss.md: sha256:52bf6c8322af2d1decfbf1cf1f82a54a42c7f6fe5665a83a4ed572207d866b8d
   .claude/skills/analyze-bug-report/SKILL.md: sha256:cc95dbfc95990508926214c8427a4c7e3a2f00a5f00292b2ca6ecae56a8f8e3e
   .claude/skills/analyze-bug-report/scripts/bug-report.sh: sha256:ca5e4707a3a222a59bbb60641721347c42e17dbc21553bd771da6a50d8bc00c4
   .claude/skills/audit-pr/SKILL.md: sha256:5371c5c01a5627ecacea9f4d91ec6aec54a0fe89de34a836eccedcf4486274ee
@@ -1570,4 +1570,4 @@ local_deployed_file_hashes:
   .claude/skills/update-deprecated-doc/scripts/generate.mjs: sha256:14bb1fe32c053946dcd48700d7d41c5166fda1584375281f2f94bea720329126
   .claude/skills/update-deprecated-doc/scripts/links.mjs: sha256:83731d537d9ec7959551a5b032ae2f8192f4fdba5ecced07ebd32e77d6d4cc3b
   .claude/skills/update-deprecated-doc/scripts/nom.mjs: sha256:c717cb123176824db64d932d609ab96c81e9c1e6011bb6c3e22ddaa0b3ff9a04
-  .github/instructions/scss.instructions.md: sha256:f34df9b086c1cf16dd66ad6ef83ce47998d61de495c64c40037e0d63ff2c499d
+  .github/instructions/scss.instructions.md: sha256:588025cea00736703040e1e40bd997b68c6d5b5e39ad44e54173c8a5ef136e6c

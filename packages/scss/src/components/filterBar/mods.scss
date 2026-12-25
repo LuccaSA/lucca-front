@@ -3,28 +3,23 @@
 
 @mixin narrow {
 	--components-filterBar-flexWrap: wrap;
+	--components-filterBar-segmentedControl-width: 100%;
+	--components-filterBar-divider-inlineSize: 100%;
+}
 
-	.filterBar-segmentedControl.segmentedControl {
-		--components-segmentedControl-direction: row;
-		--components-segmentedControl-width: 100%;
-	}
-
-	.filterBar-scrollBox-tabs .segmentedControl {
-		--components-segmentedControl-direction: row;
-	}
-
-	.filterBar-divider.divider {
-		inline-size: 100%;
-	}
+@mixin notNarrow {
+	--components-filterBar-flexWrap: nowrap;
+	--components-filterBar-segmentedControl-width: fit-content;
+	--components-filterBar-divider-inlineSize: auto;
 }
 
 @mixin touch {
 	--components-filterBar-scrollBox-flexGrow: 1;
 	--components-filterBar-scrollBox-group-flexWrap: nowrap;
+	--components-filterBar-segmentedControl-width: auto;
 
 	.filterBar-segmentedControl.segmentedControl {
 		--components-segmentedControl-whiteSpace: nowrap;
-		--components-segmentedControl-width: auto;
 		--components-segmentedControl-wrap: nowrap;
 	}
 

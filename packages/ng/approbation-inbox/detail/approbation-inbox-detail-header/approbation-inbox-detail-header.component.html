@@ -22,12 +22,12 @@
 			</div>
 		}
 	</div>
-	@if (!dialogRef) {
+	@if (!dialogRef && !openedInDialog()) {
 		<div class="approbationInbox-detail-header-main-actions">
 			<ng-container *ngTemplateOutlet="actionsTpl" />
-			<ng-template #actionsTpl>
-				<ng-content select="[approbationInboxDetailActions]" />
-			</ng-template>
 		</div>
 	}
+	<ng-template #actionsTpl>
+		<ng-content select="[approbationInboxDetailActions]" />
+	</ng-template>
 </div>

@@ -25,7 +25,16 @@ export class FooterComponent {
 
 	readonly dialog = input(false, { transform: luBooleanAttribute });
 
-	readonly narrowAtMediaMax = input<FooterNarrowAtMediaMax>('XXS');
+	/**
+	 * Switches to the narrow layout below this viewport breakpoint. Without value, the default responsive behaviour applies (narrow below XXS).
+	 */
+	readonly narrowAtMediaMax = input<FooterNarrowAtMediaMax | null>(null);
 
-	readonly breakpointClass = computed(() => (this.forceNarrow() ? 'mod-narrow' : { [`mod-narrowAtMediaMax${this.narrowAtMediaMax()}`]: !!this.narrowAtMediaMax() }));
+	readonly breakpointClass = computed(() => {
+		if (this.forceNarrow()) {
+			return 'mod-narrow';
+		}
+		const breakpoint = this.narrowAtMediaMax();
+		return breakpoint ? `mod-narrowAtMediaMax${breakpoint}` : '';
+	});
 }

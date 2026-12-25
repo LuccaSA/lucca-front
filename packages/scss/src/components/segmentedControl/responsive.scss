@@ -1,0 +1,54 @@
+@use '@lucca-front/scss/src/commons/config';
+@use '@lucca-front/scss/src/commons/utils/media';
+@use 'mods';
+
+$verticalMaxDefault: 'XXS';
+
+@mixin responsive(
+	$at: 'container',
+	$containerName: 'zone',
+	$verticalMin: null,
+	$verticalMax: null,
+	$verticalInverted: false,
+	$scope: null
+) {
+	@if not $verticalMin and not $verticalMax {
+		$verticalMax: $verticalMaxDefault;
+	}
+
+	$selector: '.segmentedControl';
+
+	@if $scope == ':host' {
+		$selector: ':where(:host) ::ng-deep .segmentedControl';
+	} @else if $scope {
+		$selector: ':where(#{$scope}) .segmentedControl';
+	}
+
+	$name: '';
+
+	@if $at == 'container' {
+		$name: $containerName;
+	}
+
+	// Out of any layer the call is written in: the output belongs to the layers of Lucca Front
+	@at-root (without: layer) {
+		// stylelint-disable-next-line layer-name-pattern
+		@layer #{config.$layers};
+
+		@layer responsive {
+			#{$selector} {
+				@if $at == none {
+					@include mods.notVertical;
+				} @else {
+					@include media.query(($verticalMin, $verticalMax), $inverted: $verticalInverted, $at: $at, $name: $name) {
+						@include mods.vertical;
+					}
+
+					@include media.query(($verticalMin, $verticalMax), $inverted: not $verticalInverted, $at: $at, $name: $name) {
+						@include mods.notVertical;
+					}
+				}
+			}
+		}
+	}
+}

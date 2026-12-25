@@ -1,10 +1,15 @@
 @use 'exports' as *;
 @use '@lucca-front/scss/src/commons/utils/media';
+@use 'responsive';
 
 .pageHeader {
 	@layer components {
 		@include vars;
 		@include component;
+
+		@include media.max(responsive.$narrowMaxDefault) {
+			@include narrow;
+		}
 	}
 
 	@layer mods {
@@ -26,10 +31,6 @@
 			@include media.min('S') {
 				@include stickyWide;
 			}
-		}
-
-		@include media.min('S') {
-			@include wide;
 		}
 
 		&:has(.pageHeader-containerOptional) {

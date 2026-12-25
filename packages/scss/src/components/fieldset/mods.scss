@@ -36,6 +36,10 @@
 	--components-fieldset-title-content-flexWrap: wrap;
 }
 
+@mixin notNarrow {
+	--components-fieldset-title-content-flexWrap: nowrap;
+}
+
 @mixin hiddenLegend {
 	--components-fieldset-gap: 0;
 
