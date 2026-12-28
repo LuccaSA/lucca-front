@@ -14,6 +14,8 @@ import { LuApiSelectInputComponent } from '@lucca-front/ng/api';
 
 **Selector:** `lu-api-select`
 
+> ⚠️ **Déprécié** : since 17.3.0; use LuSimpleSelectInputComponent or LuMultiSelectInputComponent. Use the apiV3 or apiV4 directive.
+
 #### Inputs
 
 | Property | Binding name | Type | Default | Required | Transform | Description |

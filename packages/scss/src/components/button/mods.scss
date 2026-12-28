@@ -309,7 +309,7 @@
 	&:not(:disabled, [aria-disabled='true']) {
 		@include color.borderGradient($gradient: var(--pr-t-color-border-ai));
 
-		&:where(:not(.mod-invert)) {
+		&:where(:not(.mod-invert, .mod-inverted)) {
 			.lucca-icon {
 				@include icons.AI;
 			}

@@ -11,7 +11,9 @@
 			&:not(.invert) {
 				@include AI;
 
-				&.mod-invert {
+				// .mod-invert is deprecated
+				&.mod-invert,
+				&.mod-inverted {
 					@include invertIA;
 				}
 

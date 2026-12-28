@@ -8,6 +8,9 @@ import { debounceTime } from 'rxjs/operators';
 import { ALuApiService, LuApiHybridService } from '../../service/index';
 import { ALuApiOptionPagedSearcher, ALuApiOptionSearcher } from './api-searcher.model';
 
+/**
+ * @deprecated since 17.3.0; part of the deprecated API select. Use LuSimpleSelectInputComponent or LuMultiSelectInputComponent with the apiV3 or apiV4 directive.
+ */
 @Component({
 	selector: 'lu-api-searcher',
 	templateUrl: './api-searcher.component.html',
@@ -80,6 +83,9 @@ export class LuApiSearcherComponent<T extends import('../../api.model').ILuApiIt
 	}
 }
 
+/**
+ * @deprecated since 17.3.0; part of the deprecated API select. Use LuSimpleSelectInputComponent or LuMultiSelectInputComponent with the apiV3 or apiV4 directive.
+ */
 @Component({
 	selector: 'lu-api-paged-searcher',
 	templateUrl: './api-searcher.component.html',
