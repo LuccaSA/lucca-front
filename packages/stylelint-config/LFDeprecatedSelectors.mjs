@@ -239,13 +239,14 @@ export default [
 		`,
 	},
 	{
-		// The `.lu-select-*` classes stay out: the API and date selects, not deprecated, still emit them.
+		// Matches lu-select and its API, establishment, department and user variants.
+		// The `.lu-select-*` classes stay out: the date select, not deprecated, still emits them.
 		// SEE https://regex101.com/r/dwPyNk.
 		// SEE https://github.com/LuccaSA/lucca-front/releases/tag/v17.3.0.
 		// SEE https://github.com/LuccaSA/lucca-front/commit/9b71a76ca515ad8ae2d675bcba5ae39882beeaf7.
 		// SEE https://github.com/LuccaSA/lucca-front/blob/9b71a76ca515ad8ae2d675bcba5ae39882beeaf7/packages/ng/select/input/select-input.component.ts#L191.
 		name: 'Select',
-		objectPattern: /(?<![\w.#="'-])lu-select(?![\w-])/,
+		objectPattern: /(?<![\w.#="'-])lu-(?:api-|establishment-|department-|user-)?select(?![\w-])/,
 		versionDeprecated: '17.3.0',
 		versionDeleted: '23.0.0',
 		actions: `
