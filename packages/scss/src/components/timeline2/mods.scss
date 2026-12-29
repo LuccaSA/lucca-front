@@ -1,3 +1,5 @@
+@use '@lucca-front/scss/src/commons/utils/media';
+
 @mixin last {
 	&::after {
 		content: none;
@@ -8,6 +10,13 @@
 	align-items: center;
 	display: flex;
 	gap: var(--pr-t-spacings-300);
+
+	// On small screens, the detail of the current step goes below the dots
+	@include media.max('S') {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: var(--pr-t-spacings-150);
+	}
 
 	.timeline2-list {
 		align-items: center;
