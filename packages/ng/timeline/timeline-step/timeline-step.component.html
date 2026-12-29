@@ -11,7 +11,12 @@
 	</ng-template>
 
 	@if (progress === "current") {
-		<span class="timeline2-step-label"><ng-container *luPortal="label()" /></span>
+		<span class="timeline2-step-label">
+			<ng-container *luPortal="label()" />
+			@if (state(); as state) {
+				<lu-status-badge [label]="intl[state]" [palette]="statePalette[state]" />
+			}
+		</span>
 		<ng-container *ngTemplateOutlet="detailAndDescription" />
 		<ng-content />
 	} @else {

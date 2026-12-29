@@ -10,6 +10,7 @@ interface Step {
 	date?: Date;
 	automatic?: boolean;
 	description?: string;
+	state?: 'warning' | 'critical';
 }
 
 @Component({
@@ -19,7 +20,7 @@ interface Step {
 	template: `
 		<lu-timeline [current]="current()" [intl]="{ past: 'done', future: 'next' }">
 			@for (step of steps(); track step.label) {
-				<lu-timeline-step [label]="step.label" [assignee]="step.assignee" [date]="step.date" [automatic]="step.automatic" [description]="step.description">
+				<lu-timeline-step [label]="step.label" [assignee]="step.assignee" [date]="step.date" [automatic]="step.automatic" [description]="step.description" [state]="step.state">
 					<button type="button" class="action">{{ step.label }} action</button>
 				</lu-timeline-step>
 			}
@@ -108,6 +109,24 @@ describe(TimelineComponent.name, () => {
 		update((host) => host.steps.update(([first, second, third]) => [first, { label: second.label, automatic: true }, third]));
 
 		expect(items()[1].querySelector('.timeline2-step-detail')?.textContent).toBe('Automatic step');
+	});
+
+	it('should show the date of the failure in place of the detail of a failed current step', () => {
+		const { items, update } = setup();
+
+		update((host) => host.steps.update(([first, second, third]) => [first, { ...second, state: 'critical' }, third]));
+
+		expect(items()[1].querySelector('.timeline2-step-detail')?.textContent).toBe('Failed on 3/18/26');
+	});
+
+	it('should show the state of the current step in a status badge', () => {
+		const { items, update } = setup();
+
+		update((host) => host.steps.update(([first, second, third]) => [first, { ...second, state: 'warning' }, third]));
+
+		const badge = items()[1].querySelector('.timeline2-step-label .statusBadge');
+		expect(badge?.textContent?.trim()).toBe('Late');
+		expect(badge?.classList.contains('palette-warning')).toBe(true);
 	});
 
 	it('should move the action with the current step', () => {

@@ -22,7 +22,22 @@
 	--components-timeline2-step-label-color: var(--pr-t-color-text-heading);
 	--components-timeline2-step-label-fontWeight: var(--pr-t-font-fontWeight-semibold);
 
-	.timeline2-step-label::after {
-		content: none;
+	.timeline2-step-label {
+		align-items: center;
+		display: flex;
+		gap: var(--pr-t-spacings-100);
+
+		&::after {
+			content: none;
+		}
+	}
+}
+
+@mixin critical {
+	--components-timeline2-step-dot-background: var(--palettes-critical-700);
+	--components-timeline2-step-dot-borderColor: var(--palettes-critical-700);
+
+	&::before {
+		@include icon.generate('sign_close');
 	}
 }

@@ -11,6 +11,12 @@ export default {
 			control: { type: 'number', min: 1, max: 5 },
 			table: { category: 'inputs' },
 		},
+		state: {
+			control: 'select',
+			options: [null, 'warning', 'critical'],
+			description: 'Applied to the Confirmation step, shown when it is the current step.',
+			table: { category: 'inputs (TimelineStep)' },
+		},
 	},
 	decorators: [
 		moduleMetadata({
@@ -31,7 +37,7 @@ export default {
 			template: cleanupTemplate(`<lu-timeline [current]="current">
 	<lu-timeline-step label="Réception" automatic [date]="receivedOn" />
 	<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="pastDate" description="Le dossier a été validé sans réserve." />
-	<lu-timeline-step label="Confirmation" assignee="Marie Bragoulet" [date]="date" description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants.">
+	<lu-timeline-step label="Confirmation" assignee="Marie Bragoulet" [state]="state" [date]="date" description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants.">
 		<button type="button" luButton size="S">Relancer le prélèvement</button>
 	</lu-timeline-step>
 	<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
@@ -41,4 +47,4 @@ export default {
 	},
 } as Meta;
 
-export const Basic = { args: { current: 3 } };
+export const Basic = { args: { current: 3, state: null } };

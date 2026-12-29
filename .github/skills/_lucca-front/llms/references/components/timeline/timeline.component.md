@@ -24,6 +24,7 @@ import { LOCALE_ID } from '@angular/core';
 	<lu-timeline-step
 		label="Confirmation"
 		assignee="Marie Bragoulet"
+		[state]="state"
 		[date]="date"
 		description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
 	>

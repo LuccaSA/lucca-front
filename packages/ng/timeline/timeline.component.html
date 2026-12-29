@@ -6,6 +6,7 @@
 			[class.is-past]="progress === 'past'"
 			[class.is-current]="progress === 'current'"
 			[class.is-future]="progress === 'future'"
+			[class.is-critical]="progress === 'current' && step.state() === 'critical'"
 			[attr.aria-current]="progress === 'current' ? 'step' : null"
 			#stepElement
 		>

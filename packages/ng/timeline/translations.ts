@@ -11,6 +11,9 @@ export const Translations = {
 		doneAssigneeAndDate: 'Fait par {{assignee}} le {{date}}',
 		doneAssignee: 'Fait par {{assignee}}',
 		doneDate: 'Fait le {{date}}',
+		warning: 'En retard',
+		critical: 'En erreur',
+		criticalDate: 'Échec le {{date}}',
 	},
 	en: {
 		past: 'completed',
@@ -24,5 +27,8 @@ export const Translations = {
 		doneAssigneeAndDate: 'Done by {{assignee}} on {{date}}',
 		doneAssignee: 'Done by {{assignee}}',
 		doneDate: 'Done on {{date}}',
+		warning: 'Late',
+		critical: 'Failed',
+		criticalDate: 'Failed on {{date}}',
 	},
 };

@@ -20,5 +20,9 @@
 		&.is-current {
 			@include current;
 		}
+
+		&.is-critical {
+			@include critical;
+		}
 	}
 }

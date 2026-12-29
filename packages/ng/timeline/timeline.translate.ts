@@ -18,6 +18,9 @@ export interface LuTimelineLabel {
 	doneAssigneeAndDate: string;
 	doneAssignee: string;
 	doneDate: string;
+	warning: string;
+	critical: string;
+	criticalDate: string;
 }
 
 export const luTimelineTranslations: LuTranslation<LuTimelineLabel> = Translations;
