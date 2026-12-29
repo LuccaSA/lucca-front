@@ -4,7 +4,6 @@ name: Performance
 # Informative only: no threshold fails the workflow.
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
     paths:
       - 'packages/**'
       - 'package-lock.json'
@@ -12,9 +11,8 @@ on:
       - 'scripts/perf-runtime/**'
       - '.github/workflows/performance.yml'
 
-# Adding any other label must neither run the workflow nor cancel the run in progress
 concurrency:
-  group: performance-${{ github.ref }}-${{ (github.event.action != 'labeled' || github.event.label.name == 'perf') && 'run' || github.run_id }}
+  group: performance-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -23,7 +21,6 @@ permissions:
 jobs:
   build:
     name: Build ${{ matrix.version }}
-    if: github.event.action != 'labeled' || github.event.label.name == 'perf'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -74,8 +71,6 @@ jobs:
 
   runtime:
     name: Runtime
-    # Longer than the size, and only useful on some changes: asked for with the `perf` label
-    if: contains(github.event.pull_request.labels.*.name, 'perf')
     needs: build
     runs-on: ubuntu-latest
     container:
@@ -105,7 +100,7 @@ jobs:
   comment:
     name: Comment the pull request
     needs: [size, runtime]
-    # Even when a measure was skipped or failed. The token is read-only on forks: the reports stay in the job summaries.
+    # Even when one of the measures failed. The token is read-only on forks: the reports stay in the job summaries.
     if: ${{ !cancelled() && (needs.size.result == 'success' || needs.runtime.result == 'success') && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     # The only job that can write runs no code of the pull request
