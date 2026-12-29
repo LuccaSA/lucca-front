@@ -1,0 +1,134 @@
+name: Performance
+
+# Compares the packages built from a pull request with those of its target branch, and reports the differences in a comment.
+# Informative only: no threshold fails the workflow.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - 'packages/**'
+      - 'package-lock.json'
+      - 'scripts/bundle-size/**'
+      - 'scripts/perf-runtime/**'
+      - '.github/workflows/performance.yml'
+
+# Adding any other label must neither run the workflow nor cancel the run in progress
+concurrency:
+  group: performance-${{ github.ref }}-${{ (github.event.action != 'labeled' || github.event.label.name == 'perf') && 'run' || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.version }}
+    if: github.event.action != 'labeled' || github.event.label.name == 'perf'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version: [base, head]
+    steps:
+      # The merge commit of the pull request: its first parent is the target branch it was merged with
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+        with:
+          fetch-depth: 2
+      - if: matrix.version == 'base'
+        run: git checkout HEAD^1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        with:
+          node-version: 24.22.2
+          cache: npm
+      - run: npm ci
+      - run: npm run build:ng
+      - run: npm run build:remaining
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0
+        with:
+          name: dist-${{ matrix.version }}
+          path: dist
+          retention-days: 7
+
+  size:
+    name: Bundle size
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        with:
+          node-version: 24.22.2
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          path: versions
+      - run: node scripts/bundle-size/measure.mjs --dist versions/dist-base --out reports/size-base.json
+      - run: node scripts/bundle-size/measure.mjs --dist versions/dist-head --out reports/size-head.json
+      - run: |
+          node scripts/bundle-size/compare.mjs reports/size-base.json reports/size-head.json > reports/size.md
+          cat reports/size.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0
+        with:
+          name: report-size
+          path: reports
+
+  runtime:
+    name: Runtime
+    # Longer than the size, and only useful on some changes: asked for with the `perf` label
+    if: contains(github.event.pull_request.labels.*.name, 'perf')
+    needs: build
+    runs-on: ubuntu-latest
+    container:
+      # Same image as e2e-test.yml: its version must match the one of @playwright/test
+      image: mcr.microsoft.com/playwright@sha256:5b8f294aff9041b7191c34a4bab3ac270157a28774d4b0660e9743297b697e48 # v1.61.1-noble
+      options: --ipc=host --shm-size=2gb
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd  # v5.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        with:
+          node-version: 24.22.2
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          path: versions
+      - run: mkdir -p reports
+      # Without pipefail, a failed measure would post an empty report
+      - shell: bash
+        run: node scripts/perf-runtime/measure.mjs --base versions/dist-base --head versions/dist-head --out reports/runtime.json | tee reports/runtime.md
+      - run: cat reports/runtime.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0
+        with:
+          name: report-runtime
+          path: reports
+
+  comment:
+    name: Comment the pull request
+    needs: [size, runtime]
+    # Even when a measure was skipped or failed. The token is read-only on forks: the reports stay in the job summaries.
+    if: ${{ !cancelled() && (needs.size.result == 'success' || needs.runtime.result == 'success') && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    # The only job that can write runs no code of the pull request
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          pattern: report-*
+          path: reports
+          merge-multiple: true
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea  # v7.0.1
+        with:
+          script: |
+            const { existsSync, readFileSync } = require('node:fs');
+            const marker = '<!-- performance-report -->';
+            const reports = ['reports/size.md', 'reports/runtime.md'].filter((file) => existsSync(file)).map((file) => readFileSync(file, 'utf8').trim());
+            const body = [marker, ...reports].join('\n\n');
+            const issue = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
+            const comments = await github.paginate(github.rest.issues.listComments, issue);
+            const existing = comments.find((comment) => comment.user.type === 'Bot' && comment.body.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner: issue.owner, repo: issue.repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...issue, body });
+            }

@@ -1,0 +1,5 @@
+@use '@lucca-front/scss/src/commons/config' with (
+	$product: 'poplee'
+);
+@forward '@lucca-front/icons/src/main';
+@forward '@lucca-front/scss/src/main';
