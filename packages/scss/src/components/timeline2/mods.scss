@@ -3,3 +3,48 @@
 		content: none;
 	}
 }
+
+@mixin horizontal {
+	align-items: center;
+	display: flex;
+	gap: var(--pr-t-spacings-300);
+
+	.timeline2-list {
+		align-items: center;
+		flex-direction: row;
+		gap: var(--pr-t-spacings-100);
+	}
+
+	.timeline2-step {
+		align-items: center;
+		flex-direction: row;
+		gap: var(--pr-t-spacings-100);
+		padding: var(--pr-t-spacings-25) 0;
+
+		// Dot
+		&::before {
+			flex-shrink: 0;
+			position: static;
+		}
+
+		// Line to the next step
+		&::after {
+			block-size: 2px;
+			inline-size: var(--pr-t-spacings-400);
+			position: static;
+		}
+	}
+
+	// The label stays read by screen readers, and covers the dot to open the popover on hover and show the focus
+	.timeline2-step .timeline2-step-label {
+		block-size: var(--pr-t-spacings-250);
+		border-radius: var(--pr-t-border-radius-full);
+		color: transparent;
+		inline-size: var(--pr-t-spacings-250);
+		inset-block-start: var(--pr-t-spacings-25);
+		inset-inline-start: 0;
+		overflow: hidden;
+		position: absolute;
+		white-space: nowrap;
+	}
+}

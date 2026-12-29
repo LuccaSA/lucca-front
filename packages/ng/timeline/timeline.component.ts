@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, contentChildren, input, ViewEncapsulation } from '@angular/core';
-import { intlInputOptions, luBooleanAttribute, luNumberAttribute } from '@lucca-front/ng/core';
+import { ChangeDetectionStrategy, Component, computed, contentChildren, input, ViewEncapsulation } from '@angular/core';
+import { intlInputOptions, luBooleanAttribute, luNumberAttribute, PortalDirective } from '@lucca-front/ng/core';
 import { TimelineStepProgress } from './timeline-step.type';
 import { TimelineStepComponent } from './timeline-step/timeline-step.component';
 import { LU_TIMELINE_TRANSLATIONS } from './timeline.translate';
@@ -11,9 +11,10 @@ import { LU_TIMELINE_TRANSLATIONS } from './timeline.translate';
 	styleUrl: './timeline.component.scss',
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [NgTemplateOutlet],
+	imports: [NgTemplateOutlet, PortalDirective],
 	host: {
 		class: 'timeline2',
+		'[class.mod-horizontal]': 'horizontal()',
 	},
 })
 export class TimelineComponent {
@@ -35,6 +36,9 @@ export class TimelineComponent {
 	 * Lets the past steps fold behind a toggle. The first step and the current step always stay visible.
 	 */
 	readonly collapsable = input(false, { transform: luBooleanAttribute });
+
+	// In horizontal, the current step is detailed next to the dots, out of the list
+	protected readonly currentStep = computed(() => this.steps()[this.current() - 1] ?? null);
 
 	protected progressOf(index: number): TimelineStepProgress {
 		const position = index + 1;

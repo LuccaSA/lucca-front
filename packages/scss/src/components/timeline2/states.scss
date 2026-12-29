@@ -19,6 +19,12 @@
 			var(--palettes-neutral-0) 0
 		);
 	--components-timeline2-step-dot-borderColor: var(--palettes-700, var(--palettes-product-700));
+
+	@include currentLabel;
+}
+
+// Label of the current step, in its list item or next to the dots in horizontal
+@mixin currentLabel {
 	--components-timeline2-step-label-color: var(--pr-t-color-text-heading);
 	--components-timeline2-step-label-fontWeight: var(--pr-t-font-fontWeight-semibold);
 

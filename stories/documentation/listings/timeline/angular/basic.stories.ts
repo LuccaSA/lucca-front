@@ -2,11 +2,15 @@ import { ButtonComponent } from '@lucca-front/ng/button';
 import { TimelineComponent, TimelineStepComponent } from '@lucca-front/ng/timeline';
 import { LOCALE_ID } from '@angular/core';
 import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
-import { cleanupTemplate } from '@/helpers/stories';
+import { cleanupTemplate, generateInputs } from '@/helpers/stories';
 
-export default {
+const meta: Meta = {
 	title: 'Documentation/Listings/Timeline/Angular/Basic',
 	argTypes: {
+		horizontal: {
+			control: 'boolean',
+			table: { category: 'inputs' },
+		},
 		current: {
 			control: { type: 'number', min: 1, max: 5 },
 			table: { category: 'inputs' },
@@ -26,18 +30,17 @@ export default {
 			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
 		}),
 	],
-	render: (args) => {
+	render: ({ state, ...args }) => {
 		return {
 			props: {
-				...args,
 				date: new Date(2026, 2, 18),
 				pastDate: new Date(2026, 2, 12),
 				receivedOn: new Date(2026, 2, 2),
 			},
-			template: cleanupTemplate(`<lu-timeline [current]="current">
+			template: cleanupTemplate(`<lu-timeline${generateInputs(args, meta.argTypes)}>
 	<lu-timeline-step label="Réception" automatic [date]="receivedOn" />
 	<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="pastDate" description="Le dossier a été validé sans réserve." />
-	<lu-timeline-step label="Confirmation" assignee="Marie Bragoulet" [state]="state" [date]="date" description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants.">
+	<lu-timeline-step label="Confirmation" assignee="Marie Bragoulet"${generateInputs({ state }, meta.argTypes)} [date]="date" description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants.">
 		<button type="button" luButton size="S">Relancer le prélèvement</button>
 	</lu-timeline-step>
 	<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
@@ -45,6 +48,8 @@ export default {
 </lu-timeline>`),
 		};
 	},
-} as Meta;
+};
 
-export const Basic = { args: { current: 3, state: null } };
+export default meta;
+
+export const Basic = { args: { horizontal: false, current: 3, state: null } };

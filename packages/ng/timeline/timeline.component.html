@@ -10,7 +10,16 @@
 			[attr.aria-current]="progress === 'current' ? 'step' : null"
 			#stepElement
 		>
-			<ng-container *ngTemplateOutlet="step.content(); context: { $implicit: progress, intl: intl(), anchor: stepElement }" />
+			@if (horizontal() && progress === "current") {
+				<span class="timeline2-step-label"><ng-container *luPortal="step.label()" /></span>
+			} @else {
+				<ng-container *ngTemplateOutlet="step.content(); context: { $implicit: progress, intl: intl(), anchor: stepElement }" />
+			}
 		</li>
 	}
 </ol>
+@if (horizontal() && currentStep(); as step) {
+	<div class="timeline2-current">
+		<ng-container *ngTemplateOutlet="step.content(); context: { $implicit: 'current', intl: intl() }" />
+	</div>
+}

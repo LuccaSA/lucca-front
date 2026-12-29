@@ -5,6 +5,12 @@
 		@include vars;
 		@include component;
 	}
+
+	@layer mods {
+		&.mod-horizontal {
+			@include horizontal;
+		}
+	}
 }
 
 .timeline2-step {

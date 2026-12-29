@@ -13,7 +13,7 @@ import { LOCALE_ID } from '@angular/core';
 ```
 
 ```html
-<lu-timeline [current]="current">
+<lu-timeline current="3">
 	<lu-timeline-step label="Réception" automatic [date]="receivedOn" />
 	<lu-timeline-step
 		label="Validation"
@@ -24,7 +24,6 @@ import { LOCALE_ID } from '@angular/core';
 	<lu-timeline-step
 		label="Confirmation"
 		assignee="Marie Bragoulet"
-		[state]="state"
 		[date]="date"
 		description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
 	>

@@ -1,6 +1,7 @@
 @use '@lucca-front/scss/src/commons/utils/namespace';
 @use '@lucca-front/scss/src/commons/utils/reset';
 @use '@lucca-front/scss/src/commons/utils/a11y';
+@use 'states';
 
 @mixin component($atRoot: namespace.$defaultAtRoot) {
 	display: block;
@@ -85,6 +86,16 @@
 		.timeline2-step-description {
 			color: var(--pr-t-color-text-subtle);
 			font: var(--pr-t-font-body-S);
+		}
+
+		// Detail of the current step, next to the dots in horizontal
+		.timeline2-current {
+			@include states.currentLabel;
+
+			align-items: flex-start;
+			display: flex;
+			flex-direction: column;
+			gap: var(--pr-t-spacings-50);
 		}
 
 		// Detail of a past or future step, rendered in a popover

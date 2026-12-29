@@ -18,7 +18,7 @@ interface Step {
 	imports: [TimelineComponent, TimelineStepComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	template: `
-		<lu-timeline [current]="current()" [intl]="{ past: 'done', future: 'next' }">
+		<lu-timeline [current]="current()" [horizontal]="horizontal()" [intl]="{ past: 'done', future: 'next' }">
 			@for (step of steps(); track step.label) {
 				<lu-timeline-step [label]="step.label" [assignee]="step.assignee" [date]="step.date" [automatic]="step.automatic" [description]="step.description" [state]="step.state">
 					<button type="button" class="action">{{ step.label }} action</button>
@@ -29,6 +29,7 @@ interface Step {
 })
 class TimelineHostComponent {
 	readonly current = signal(2);
+	readonly horizontal = signal(false);
 	readonly steps = signal<Step[]>([
 		{ label: 'Step 1', assignee: 'Paul', date: new Date(2026, 2, 12) },
 		{ label: 'Step 2', assignee: 'Marie', date: new Date(2026, 2, 18), description: 'Some description' },
@@ -145,6 +146,20 @@ describe(TimelineComponent.name, () => {
 
 		expect(items()[0].querySelector('button')).toBeNull();
 		expect(items()[0].querySelector('span.timeline2-step-label')?.textContent?.trim()).toBe('Step 1, done');
+	});
+
+	it('should detail the current step next to the list in horizontal, with only its label in the list', () => {
+		const { fixture, items, update } = setup();
+
+		update((host) => host.horizontal.set(true));
+
+		const detail = fixture.nativeElement.querySelector('.timeline2.mod-horizontal > ol.timeline2-list + .timeline2-current');
+		expect(items()[1].children.length).toBe(1);
+		expect(items()[1].querySelector('span.timeline2-step-label')?.textContent).toBe('Step 2');
+		expect(detail.querySelector('.timeline2-step-label')?.textContent).toBe('Step 2');
+		expect(detail.querySelector('.timeline2-step-detail')?.textContent).toBe('To be done by Marie before 3/18/26');
+		expect(fixture.nativeElement.querySelectorAll('button.action').length).toBe(1);
+		expect(detail.querySelector('button.action')?.textContent).toBe('Step 2 action');
 	});
 
 	it('should show the detail of a past step in a popover opened on focus, worded in the past', fakeAsync(() => {
