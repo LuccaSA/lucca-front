@@ -1,18 +1,31 @@
-import { formatDate } from '@angular/common';
+import { ConnectionPositionPair } from '@angular/cdk/overlay';
+import { formatDate, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, LOCALE_ID, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { IntlParamsPipe, luBooleanAttribute, PortalContent, PortalDirective } from '@lucca-front/ng/core';
-import { TimelineStepState } from '../timeline-step.type';
+import { PopoverDirective } from '@lucca-front/ng/popover2';
+import { TimelineStepProgress, TimelineStepState } from '../timeline-step.type';
 import { LuTimelineLabel } from '../timeline.translate';
+
+// Bottom of the step dot from the top of the step: its offset (2px) and its size (20px), as in the timeline2 styles
+const DOT_BLOCK_END = 22;
+// Gap between the step dot and the popover
+const POPOVER_GAP = 4;
 
 @Component({
 	selector: 'lu-timeline-step',
 	templateUrl: './timeline-step.component.html',
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [PortalDirective, IntlParamsPipe],
+	imports: [PortalDirective, IntlParamsPipe, NgTemplateOutlet, PopoverDirective],
 })
 export class TimelineStepComponent {
 	readonly #locale = inject(LOCALE_ID);
+
+	// The popover opens below the step dot, aligned with its start, or above the step when there is no room below
+	protected readonly popoverPositions = [
+		new ConnectionPositionPair({ originX: 'start', originY: 'top' }, { overlayX: 'start', overlayY: 'top' }, 0, DOT_BLOCK_END + POPOVER_GAP),
+		new ConnectionPositionPair({ originX: 'start', originY: 'top' }, { overlayX: 'start', overlayY: 'bottom' }, 0, -POPOVER_GAP),
+	];
 
 	/**
 	 * @internal Content of the step, rendered by the parent timeline in its own list item.
@@ -49,15 +62,16 @@ export class TimelineStepComponent {
 	 */
 	readonly date = input<Date | null>(null);
 
-	protected readonly todoKey = computed<keyof LuTimelineLabel | null>(() => {
+	protected detailKey(progress: TimelineStepProgress): keyof LuTimelineLabel | null {
 		if (this.automatic()) {
 			return 'automatic';
 		}
+		const tense = progress === 'past' ? 'done' : 'todo';
 		if (this.assignee()) {
-			return this.date() ? 'todoAssigneeAndDate' : 'todoAssignee';
+			return this.date() ? `${tense}AssigneeAndDate` : `${tense}Assignee`;
 		}
-		return this.date() ? 'todoDate' : null;
-	});
+		return this.date() ? `${tense}Date` : null;
+	}
 
 	protected readonly detailParams = computed(() => {
 		const date = this.date();

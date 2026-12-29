@@ -1,17 +1,45 @@
-<ng-template #content let-progress let-intl="intl">
-	@if (progress === "current") {
-		<span class="timeline2-step-label"><ng-container *luPortal="label()" /></span>
-		@let detailKey = todoKey();
-		@if (detailKey) {
-			<p class="timeline2-step-detail">{{ intl[detailKey] | intlParams: detailParams() }}</p>
+<ng-template #content let-progress let-intl="intl" let-anchor="anchor">
+	@let key = detailKey(progress);
+
+	<ng-template #detailAndDescription>
+		@if (key) {
+			<p class="timeline2-step-detail">{{ intl[key] | intlParams: detailParams() }}</p>
 		}
 		@if (description()) {
 			<div class="timeline2-step-description"><ng-container *luPortal="description()" /></div>
 		}
+	</ng-template>
+
+	@if (progress === "current") {
+		<span class="timeline2-step-label"><ng-container *luPortal="label()" /></span>
+		<ng-container *ngTemplateOutlet="detailAndDescription" />
 		<ng-content />
 	} @else {
-		<button type="button" class="timeline2-step-label">
-			<ng-container *luPortal="label()" /><span class="pr-u-mask">, {{ progress === "past" ? intl.past : intl.future }}</span>
-		</button>
+		@let progressLabel = progress === "past" ? intl.past : intl.future;
+		@if (key || description()) {
+			<button
+				type="button"
+				class="timeline2-step-label"
+				[luPopover2]="popover"
+				luPopoverTrigger="hover+focus"
+				luPopoverNoCloseButton
+				[luPopoverAnchor]="anchor"
+				[customPositions]="popoverPositions"
+			>
+				<ng-container *luPortal="label()" /><span class="pr-u-mask">, {{ progressLabel }}</span>
+			</button>
+			<ng-template #popover>
+				<div class="popover-contentOptional">
+					<div class="timeline2_popover">
+						<p class="timeline2_popover-heading"><ng-container *luPortal="label()" /></p>
+						<ng-container *ngTemplateOutlet="detailAndDescription" />
+					</div>
+				</div>
+			</ng-template>
+		} @else {
+			<span class="timeline2-step-label">
+				<ng-container *luPortal="label()" /><span class="pr-u-mask">, {{ progressLabel }}</span>
+			</span>
+		}
 	}
 </ng-template>

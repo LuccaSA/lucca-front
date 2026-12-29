@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import { OverlayContainer } from '@angular/cdk/overlay';
+import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { TimelineStepComponent } from './timeline-step/timeline-step.component';
 import { TimelineComponent } from './timeline.component';
 
@@ -27,7 +28,11 @@ interface Step {
 })
 class TimelineHostComponent {
 	readonly current = signal(2);
-	readonly steps = signal<Step[]>([{ label: 'Step 1' }, { label: 'Step 2', assignee: 'Marie', date: new Date(2026, 2, 18), description: 'Some description' }, { label: 'Step 3' }]);
+	readonly steps = signal<Step[]>([
+		{ label: 'Step 1', assignee: 'Paul', date: new Date(2026, 2, 12) },
+		{ label: 'Step 2', assignee: 'Marie', date: new Date(2026, 2, 18), description: 'Some description' },
+		{ label: 'Step 3', automatic: true },
+	]);
 }
 
 describe(TimelineComponent.name, () => {
@@ -80,7 +85,10 @@ describe(TimelineComponent.name, () => {
 	it('should leave out the detail and the description of the current step when they are empty', () => {
 		const { items, update } = setup();
 
-		update((host) => host.current.set(1));
+		update((host) => {
+			host.current.set(1);
+			host.steps.update(([first, ...others]) => [{ label: first.label }, ...others]);
+		});
 
 		expect(items()[0].querySelector('.timeline2-step-detail')).toBeNull();
 		expect(items()[0].querySelector('.timeline2-step-description')).toBeNull();
@@ -102,4 +110,27 @@ describe(TimelineComponent.name, () => {
 		expect(items()[1].querySelector('.action')).toBeNull();
 		expect(items()[2].querySelector('button.action')?.textContent).toBe('Step 3 action');
 	});
+
+	it('should render a past or future step without detail nor description as plain text', () => {
+		const { items, update } = setup();
+
+		update((host) => host.steps.update(([first, second, third]) => [{ label: first.label }, second, third]));
+
+		expect(items()[0].querySelector('button')).toBeNull();
+		expect(items()[0].querySelector('span.timeline2-step-label')?.textContent?.trim()).toBe('Step 1, done');
+	});
+
+	it('should show the detail of a past step in a popover opened on focus, worded in the past', fakeAsync(() => {
+		const { fixture, items } = setup();
+		const trigger = items()[0].querySelector<HTMLButtonElement>('button.timeline2-step-label');
+
+		trigger?.dispatchEvent(new FocusEvent('focus'));
+		tick(300);
+		fixture.detectChanges();
+
+		const popover = TestBed.inject(OverlayContainer).getContainerElement().querySelector('.timeline2_popover');
+		expect(trigger?.getAttribute('aria-expanded')).toBe('true');
+		expect(popover?.querySelector('.timeline2_popover-heading')?.textContent).toBe('Step 1');
+		expect(popover?.querySelector('.timeline2-step-detail')?.textContent).toBe('Done by Paul on 3/12/26');
+	}));
 });

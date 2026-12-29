@@ -9,12 +9,18 @@
 ```js
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { TimelineComponent, TimelineStepComponent } from '@lucca-front/ng/timeline';
+import { LOCALE_ID } from '@angular/core';
 ```
 
 ```html
 <lu-timeline [current]="current">
-	<lu-timeline-step label="Réception" />
-	<lu-timeline-step label="Validation" />
+	<lu-timeline-step label="Réception" automatic />
+	<lu-timeline-step
+		label="Validation"
+		assignee="Paul Martin"
+		[date]="pastDate"
+		description="Le dossier a été validé sans réserve."
+	/>
 	<lu-timeline-step
 		label="Confirmation"
 		assignee="Marie Bragoulet"
@@ -23,7 +29,7 @@ import { TimelineComponent, TimelineStepComponent } from '@lucca-front/ng/timeli
 	>
 		<button type="button" luButton="outlined" size="S">Relancer le prélèvement</button>
 	</lu-timeline-step>
-	<lu-timeline-step label="Paiement" />
+	<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
 	<lu-timeline-step label="Virement" />
 </lu-timeline>
 ```

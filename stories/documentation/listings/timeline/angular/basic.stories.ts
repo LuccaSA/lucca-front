@@ -1,6 +1,7 @@
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { TimelineComponent, TimelineStepComponent } from '@lucca-front/ng/timeline';
-import { Meta, moduleMetadata } from '@storybook/angular-vite';
+import { LOCALE_ID } from '@angular/core';
+import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
 import { cleanupTemplate } from '@/helpers/stories';
 
 export default {
@@ -15,20 +16,24 @@ export default {
 		moduleMetadata({
 			imports: [TimelineComponent, TimelineStepComponent, ButtonComponent],
 		}),
+		applicationConfig({
+			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+		}),
 	],
 	render: (args) => {
 		return {
 			props: {
 				...args,
 				date: new Date(2026, 2, 18),
+				pastDate: new Date(2026, 2, 12),
 			},
 			template: cleanupTemplate(`<lu-timeline [current]="current">
-	<lu-timeline-step label="Réception" />
-	<lu-timeline-step label="Validation" />
+	<lu-timeline-step label="Réception" automatic />
+	<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="pastDate" description="Le dossier a été validé sans réserve." />
 	<lu-timeline-step label="Confirmation" assignee="Marie Bragoulet" [date]="date" description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants.">
 		<button type="button" luButton="outlined" size="S">Relancer le prélèvement</button>
 	</lu-timeline-step>
-	<lu-timeline-step label="Paiement" />
+	<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
 	<lu-timeline-step label="Virement" />
 </lu-timeline>`),
 		};

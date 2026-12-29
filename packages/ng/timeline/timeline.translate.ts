@@ -13,6 +13,9 @@ export interface LuTimelineLabel {
 	todoAssigneeAndDate: string;
 	todoAssignee: string;
 	todoDate: string;
+	doneAssigneeAndDate: string;
+	doneAssignee: string;
+	doneDate: string;
 }
 
 export const luTimelineTranslations: LuTranslation<LuTimelineLabel> = Translations;

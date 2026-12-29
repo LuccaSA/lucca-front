@@ -7,8 +7,9 @@
 			[class.is-current]="progress === 'current'"
 			[class.is-future]="progress === 'future'"
 			[attr.aria-current]="progress === 'current' ? 'step' : null"
+			#stepElement
 		>
-			<ng-container *ngTemplateOutlet="step.content(); context: { $implicit: progress, intl: intl() }" />
+			<ng-container *ngTemplateOutlet="step.content(); context: { $implicit: progress, intl: intl(), anchor: stepElement }" />
 		</li>
 	}
 </ol>

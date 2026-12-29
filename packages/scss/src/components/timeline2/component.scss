@@ -8,6 +8,11 @@
 	@at-root ($atRoot) {
 		.timeline2-list {
 			@include reset.list($list: 'ol');
+
+			// Steps only take the width of their content, so that the hover area of a step stops at its label
+			align-items: flex-start;
+			display: flex;
+			flex-direction: column;
 		}
 
 		.timeline2-step {
@@ -80,6 +85,20 @@
 		.timeline2-step-description {
 			color: var(--pr-t-color-text-subtle);
 			font: var(--pr-t-font-body-S);
+		}
+
+		// Detail of a past or future step, rendered in a popover
+		.timeline2_popover {
+			display: flex;
+			flex-direction: column;
+			gap: var(--pr-t-spacings-50);
+		}
+
+		.timeline2_popover-heading {
+			color: var(--pr-t-color-text-heading);
+			font: var(--pr-t-font-body-M);
+			font-weight: var(--pr-t-font-fontWeight-semibold);
+			margin: 0;
 		}
 	}
 }
