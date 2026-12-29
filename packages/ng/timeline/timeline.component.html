@@ -1,1 +1,14 @@
-<ng-content />
+<ol class="timeline2-list">
+	@for (step of steps(); track step; let index = $index) {
+		@let progress = progressOf(index);
+		<li
+			class="timeline2-step"
+			[class.is-past]="progress === 'past'"
+			[class.is-current]="progress === 'current'"
+			[class.is-future]="progress === 'future'"
+			[attr.aria-current]="progress === 'current' ? 'step' : null"
+		>
+			<ng-container *ngTemplateOutlet="step.content(); context: { $implicit: progress, intl: intl() }" />
+		</li>
+	}
+</ol>

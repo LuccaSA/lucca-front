@@ -1,8 +1,85 @@
 @use '@lucca-front/scss/src/commons/utils/namespace';
+@use '@lucca-front/scss/src/commons/utils/reset';
+@use '@lucca-front/scss/src/commons/utils/a11y';
 
 @mixin component($atRoot: namespace.$defaultAtRoot) {
+	display: block;
+
 	@at-root ($atRoot) {
+		.timeline2-list {
+			@include reset.list($list: 'ol');
+		}
+
 		.timeline2-step {
+			align-items: flex-start;
+			display: flex;
+			flex-direction: column;
+			gap: var(--pr-t-spacings-50);
+			padding-block-end: var(--pr-t-spacings-300);
+			padding-inline-start: calc(var(--pr-t-spacings-250) + var(--pr-t-spacings-150));
+			position: relative;
+
+			// Dot
+			&::before {
+				background: var(--components-timeline2-step-dot-background);
+				block-size: var(--pr-t-spacings-250);
+				border: 2px solid var(--components-timeline2-step-dot-borderColor);
+				border-radius: var(--pr-t-border-radius-full);
+				color: var(--palettes-neutral-0);
+				content: '';
+				font-size: var(--pr-t-font-fontSize-200);
+				inline-size: var(--pr-t-spacings-250);
+				inset-block-start: var(--pr-t-spacings-25);
+				inset-inline-start: 0;
+				line-height: var(--pr-t-spacings-200);
+				position: absolute;
+				text-align: center;
+			}
+
+			// Line to the next step
+			&::after {
+				background-color: var(--components-timeline2-step-line-backgroundColor);
+				border-radius: var(--pr-t-border-radius-full);
+				content: '';
+				inline-size: 2px;
+				inset-block-end: var(--pr-t-spacings-75);
+				inset-block-start: calc(var(--pr-t-spacings-25) + var(--pr-t-spacings-250) + var(--pr-t-spacings-75));
+				inset-inline-start: calc(var(--pr-t-spacings-250) / 2 - 1px);
+				position: absolute;
+			}
+		}
+
+		.timeline2-step-label {
+			@include reset.button;
+
+			border-radius: var(--pr-t-border-radius-small);
+			color: var(--components-timeline2-step-label-color);
+			cursor: default;
+			font: var(--pr-t-font-body-M);
+			font-weight: var(--components-timeline2-step-label-fontWeight);
+			inline-size: auto;
+
+			// Extends the hover area of the label to the whole step (removed on the current step)
+			&::after {
+				content: '';
+				inset: 0;
+				position: absolute;
+			}
+
+			&:focus-visible {
+				@include a11y.focusVisible;
+			}
+		}
+
+		.timeline2-step-detail {
+			color: var(--pr-t-color-text);
+			font: var(--pr-t-font-body-S);
+			margin: calc(var(--pr-t-spacings-50) * -1) 0 0;
+		}
+
+		.timeline2-step-description {
+			color: var(--pr-t-color-text-subtle);
+			font: var(--pr-t-font-body-S);
 		}
 	}
 }

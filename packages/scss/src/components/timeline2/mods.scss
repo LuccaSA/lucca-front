@@ -1,0 +1,5 @@
+@mixin last {
+	&::after {
+		content: none;
+	}
+}

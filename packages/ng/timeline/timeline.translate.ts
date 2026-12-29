@@ -1,0 +1,18 @@
+import { InjectionToken } from '@angular/core';
+import { LuTranslation } from '@lucca-front/ng/core';
+import { Translations } from './translations';
+
+export const LU_TIMELINE_TRANSLATIONS = new InjectionToken('LuTimelineTranslations', {
+	factory: () => luTimelineTranslations,
+});
+
+export interface LuTimelineLabel {
+	past: string;
+	future: string;
+	automatic: string;
+	todoAssigneeAndDate: string;
+	todoAssignee: string;
+	todoDate: string;
+}
+
+export const luTimelineTranslations: LuTranslation<LuTimelineLabel> = Translations;

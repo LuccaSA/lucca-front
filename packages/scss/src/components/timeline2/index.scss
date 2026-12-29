@@ -6,3 +6,19 @@
 		@include component;
 	}
 }
+
+.timeline2-step {
+	@layer mods {
+		&:last-child {
+			@include last;
+		}
+
+		&.is-past {
+			@include past;
+		}
+
+		&.is-current {
+			@include current;
+		}
+	}
+}

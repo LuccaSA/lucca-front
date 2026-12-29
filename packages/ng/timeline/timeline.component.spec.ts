@@ -1,0 +1,105 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { TimelineStepComponent } from './timeline-step/timeline-step.component';
+import { TimelineComponent } from './timeline.component';
+
+interface Step {
+	label: string;
+	assignee?: string;
+	date?: Date;
+	automatic?: boolean;
+	description?: string;
+}
+
+@Component({
+	selector: 'lu-timeline-host',
+	imports: [TimelineComponent, TimelineStepComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `
+		<lu-timeline [current]="current()" [intl]="{ past: 'done', future: 'next' }">
+			@for (step of steps(); track step.label) {
+				<lu-timeline-step [label]="step.label" [assignee]="step.assignee" [date]="step.date" [automatic]="step.automatic" [description]="step.description">
+					<button type="button" class="action">{{ step.label }} action</button>
+				</lu-timeline-step>
+			}
+		</lu-timeline>
+	`,
+})
+class TimelineHostComponent {
+	readonly current = signal(2);
+	readonly steps = signal<Step[]>([{ label: 'Step 1' }, { label: 'Step 2', assignee: 'Marie', date: new Date(2026, 2, 18), description: 'Some description' }, { label: 'Step 3' }]);
+}
+
+describe(TimelineComponent.name, () => {
+	function setup() {
+		const fixture = TestBed.createComponent(TimelineHostComponent);
+		fixture.detectChanges();
+		const items = () => Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('ol.timeline2-list > li.timeline2-step'));
+		const update = (fn: (host: TimelineHostComponent) => void) => {
+			fn(fixture.componentInstance);
+			fixture.detectChanges();
+		};
+		return { fixture, items, update };
+	}
+
+	it('should render one list item per step, without the step host elements', () => {
+		const { fixture, items } = setup();
+
+		expect(items().length).toBe(3);
+		expect(fixture.nativeElement.querySelector('lu-timeline-step')).toBeNull();
+	});
+
+	it('should mark each step as past, current or future', () => {
+		const { items } = setup();
+
+		expect(items().map((item) => item.className)).toEqual(['timeline2-step is-past', 'timeline2-step is-current', 'timeline2-step is-future']);
+		expect(items().map((item) => item.getAttribute('aria-current'))).toEqual([null, 'step', null]);
+	});
+
+	it('should render past and future steps as a button with their hidden progress', () => {
+		const { items } = setup();
+		const [past, , future] = items();
+
+		expect(past.children.length).toBe(1);
+		expect(past.querySelector('button.timeline2-step-label')?.textContent?.trim()).toBe('Step 1, done');
+		expect(future.querySelector('button.timeline2-step-label .pr-u-mask')?.textContent).toBe(', next');
+		expect(past.querySelector('.action')).toBeNull();
+	});
+
+	it('should render the label, detail, description and action of the current step', () => {
+		const { items } = setup();
+		const current = items()[1];
+
+		expect(current.querySelector('button')?.classList.contains('action')).toBe(true);
+		expect(current.querySelector('span.timeline2-step-label')?.textContent).toBe('Step 2');
+		expect(current.querySelector('p.timeline2-step-detail')?.textContent).toBe('To be done by Marie before 3/18/26');
+		expect(current.querySelector('div.timeline2-step-description')?.textContent).toBe('Some description');
+		expect(current.querySelector('button.action')?.textContent).toBe('Step 2 action');
+	});
+
+	it('should leave out the detail and the description of the current step when they are empty', () => {
+		const { items, update } = setup();
+
+		update((host) => host.current.set(1));
+
+		expect(items()[0].querySelector('.timeline2-step-detail')).toBeNull();
+		expect(items()[0].querySelector('.timeline2-step-description')).toBeNull();
+	});
+
+	it('should prefer the automatic label over the assignee', () => {
+		const { items, update } = setup();
+
+		update((host) => host.steps.update(([first, second, third]) => [first, { ...second, automatic: true }, third]));
+
+		expect(items()[1].querySelector('.timeline2-step-detail')?.textContent).toBe('Automatic step');
+	});
+
+	it('should move the action with the current step', () => {
+		const { items, update } = setup();
+
+		update((host) => host.current.set(3));
+
+		expect(items()[1].querySelector('.action')).toBeNull();
+		expect(items()[2].querySelector('button.action')?.textContent).toBe('Step 3 action');
+	});
+});

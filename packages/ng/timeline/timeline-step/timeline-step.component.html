@@ -1,1 +1,17 @@
-<ng-content />
+<ng-template #content let-progress let-intl="intl">
+	@if (progress === "current") {
+		<span class="timeline2-step-label"><ng-container *luPortal="label()" /></span>
+		@let detailKey = todoKey();
+		@if (detailKey) {
+			<p class="timeline2-step-detail">{{ intl[detailKey] | intlParams: detailParams() }}</p>
+		}
+		@if (description()) {
+			<div class="timeline2-step-description"><ng-container *luPortal="description()" /></div>
+		}
+		<ng-content />
+	} @else {
+		<button type="button" class="timeline2-step-label">
+			<ng-container *luPortal="label()" /><span class="pr-u-mask">, {{ progress === "past" ? intl.past : intl.future }}</span>
+		</button>
+	}
+</ng-template>
