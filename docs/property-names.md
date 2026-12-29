@@ -10,19 +10,20 @@ Directory of the names shared across components. Before naming a new input, chec
 
 ### Appearance
 
-| Input          | Type                            | Description                                                                 | Avoid                          |
-| -------------- | ------------------------------- | --------------------------------------------------------------------------- | ------------------------------ |
-| `size`         | union of `'XXS'` … `'XXXL'`     | Changes the size of the `<component>`.                                      | `small`, `large` (booleans)    |
-| `palette`      | `Palette` union or `string`     | Applies a color palette to the `<component>`.                               | `color`, `theme`               |
-| `state`        | union (`'success'`, `'error'`…) | `<component>` state.                                                        | `status`, `type`               |
-| `critical`     | `boolean`                       | Marks an action with significant or irreversible consequences.              | `danger`, `destructive`        |
-| `AI`           | `boolean`                       | Applies AI colors.                                                          | `ai`, `isAI`                   |
-| `inverted`     | `boolean`                       | Adjusts the colors of the `<component>` for use on a dark background.       | `reverse`, `dark` (see below)  |
-| `dark`         | `boolean`                       | Applies a dark style for use on a gray background.                          | `inverted` (different meaning) |
-| `vertical`     | `boolean`                       | Displays the `<component>` vertically.                                      | `orientation`, `column`        |
-| `withEllipsis` | `boolean`                       | Truncates the text with an ellipsis and adds a tooltip when it is too long. | `ellipsis`, `truncate`         |
-| `divider`      | `boolean`                       | Displays a divider in the `<component>`.                                    | `separator`, `withDivider`     |
-| `shape`        | union (`'square'`, `'circle'`…) | Changes the shape of the `<component>`.                                     | `circle`, `rounded` (booleans) |
+| Input          | Type                            | Description                                                                                                                                                 | Avoid                          |
+| -------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `size`         | union of `'XXS'` … `'XXXL'`     | Changes the size of the `<component>`.                                                                                                                      | `small`, `large` (booleans)    |
+| `palette`      | `Palette` union or `string`     | Applies a color palette to the `<component>`.                                                                                                               | `color`, `theme`               |
+| `state`        | union (`'success'`, `'error'`…) | `<component>` state.                                                                                                                                        | `status`, `type`               |
+| `critical`     | `boolean`                       | Marks an action with significant or irreversible consequences.                                                                                              | `danger`, `destructive`        |
+| `AI`           | `boolean`                       | Applies AI colors.                                                                                                                                          | `ai`, `isAI`                   |
+| `inverted`     | `boolean`                       | Adjusts the colors of the `<component>` for use on a dark background.                                                                                       | `reverse`, `dark` (see below)  |
+| `dark`         | `boolean`                       | Applies a dark style for use on a gray background.                                                                                                          | `inverted` (different meaning) |
+| `vertical`     | `boolean`                       | Displays the `<component>` vertically.                                                                                                                      | `orientation`, `column`        |
+| `horizontal`   | `boolean`                       | Displays the `<component>` horizontally, when it is vertical by default (the name follows the default layout: `vertical` when it is horizontal by default). | `orientation`, `row`           |
+| `withEllipsis` | `boolean`                       | Truncates the text with an ellipsis and adds a tooltip when it is too long.                                                                                 | `ellipsis`, `truncate`         |
+| `divider`      | `boolean`                       | Displays a divider in the `<component>`.                                                                                                                    | `separator`, `withDivider`     |
+| `shape`        | union (`'square'`, `'circle'`…) | Changes the shape of the `<component>`.                                                                                                                     | `circle`, `rounded` (booleans) |
 
 ### Content
 
@@ -34,8 +35,12 @@ Directory of the names shared across components. Before naming a new input, chec
 | `headingStyle` | number union (`1`, `2`…)    | Applies the visual style of an `h<n>` to the title, regardless of its `headingLevel`.                                         | `hxStyle`, `titleStyle`                        |
 | `textStyle`    | union (`'bodyM'`, `'h2'`…)  | Applies the typography of a body size or a heading to the `<component>`, like the `pr-u-body*` and `pr-u-h*` utilities.       | `size` + `headingStyle` together, `typography` |
 | `subheading`   | `string` or `PortalContent` | Changes the subtitle displayed below the title of the `<component>`.                                                          | `subtitle`, `description`                      |
+| `description`  | `string` or `PortalContent` | Adds an explanatory text to the `<component>`, longer than a subtitle (use `subheading` for a subtitle below the title).      | `text`, `details`, `body`                      |
 | `bubbleIcon`   | `LuccaIcon`                 | Displays a decorative bubble icon before the title of the `<component>`.                                                      | `icon` (inline icon)                           |
 | `lines`        | `number`                    | Defines the number of lines displayed by the `<component>`.                                                                   | `count`                                        |
+| `assignee`     | `string`                    | Name of the person in charge of the `<component>`.                                                                            | `owner`, `user`, `responsible`                 |
+| `automatic`    | `boolean`                   | Marks the `<component>` as carried out by the system, in place of an `assignee`.                                              | `auto`, `isAutomatic`, `system`                |
+| `date`         | `Date`                      | Date of the `<component>`, formatted according to the locale.                                                                 | `dateLabel`, `when`                            |
 | `hiddenLabel`  | `boolean`                   | Hides the label while keeping it in the DOM for screen readers.                                                               | `showLabel`, `hideLabel`, `labelHidden`        |
 | `icon`         | `LuccaIcon`                 | Adds an icon to the `<component>`.                                                                                            | `iconName`, `glyph`                            |
 | `numericBadge` | `number`                    | Displays a numeric badge after the label of the `<component>`, typically a counter.                                           | `count`, `counter` (field length), `badge`     |

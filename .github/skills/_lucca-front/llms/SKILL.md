@@ -215,6 +215,7 @@ Bouton → API : `./references/components/button/button.md`, Design : `./referen
 - time
 - time-picker
 - time-range-picker
+- timeline
 - timelines
 - title-and-text
 - toasts

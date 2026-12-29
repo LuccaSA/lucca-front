@@ -1,0 +1,8 @@
+@use 'exports' as *;
+
+.timeline2 {
+	@layer components {
+		@include vars;
+		@include component;
+	}
+}

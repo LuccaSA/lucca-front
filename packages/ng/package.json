@@ -126,6 +126,7 @@
     "./tag": "./tag/public-api.ts",
     "./text-flow": "./text-flow/public-api.ts",
     "./time": "./time/public-api.ts",
+    "./timeline": "./timeline/public-api.ts",
     "./title": "./title/public-api.ts",
     "./toast": "./toast/public-api.ts",
     "./tooltip": "./tooltip/public-api.ts",
