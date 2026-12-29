@@ -9,7 +9,7 @@ import { TimelineStepComponent, TimelineComponent } from '@lucca-front/ng/timeli
 ## Basic Usage
 
 ```html
-<lu-timeline [current]="current"> <lu-timeline-step label="Réception" automatic /> <lu-timeline-step label="Validation" assignee="Paul Martin" [date]="pastDate" description="Le dossier a été validé sans réserve." /> <lu-timeline-step label="Confirmation" assignee="Marie Bragoulet" [date]="date" description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."> <button type="button" luButton="outlined" size="S">Relancer le prélèvement</button> </lu-timeline-step> <lu-timeline-step label="Paiement" assignee="Marie Bragoulet" /> <lu-timeline-step label="Virement" />
+<lu-timeline [current]="current"> <lu-timeline-step label="Réception" automatic [date]="receivedOn" /> <lu-timeline-step label="Validation" assignee="Paul Martin" [date]="pastDate" description="Le dossier a été validé sans réserve." /> <lu-timeline-step label="Confirmation" assignee="Marie Bragoulet" [date]="date" description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."> <button type="button" luButton size="S">Relancer le prélèvement</button> </lu-timeline-step> <lu-timeline-step label="Paiement" assignee="Marie Bragoulet" /> <lu-timeline-step label="Virement" />
 </lu-timeline>
 ```
 

@@ -10,6 +10,8 @@ export interface LuTimelineLabel {
 	past: string;
 	future: string;
 	automatic: string;
+	automaticTodoDate: string;
+	automaticDoneDate: string;
 	todoAssigneeAndDate: string;
 	todoAssignee: string;
 	todoDate: string;

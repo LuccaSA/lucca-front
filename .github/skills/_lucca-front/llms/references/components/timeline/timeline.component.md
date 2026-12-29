@@ -14,7 +14,7 @@ import { LOCALE_ID } from '@angular/core';
 
 ```html
 <lu-timeline [current]="current">
-	<lu-timeline-step label="Réception" automatic />
+	<lu-timeline-step label="Réception" automatic [date]="receivedOn" />
 	<lu-timeline-step
 		label="Validation"
 		assignee="Paul Martin"
@@ -27,7 +27,7 @@ import { LOCALE_ID } from '@angular/core';
 		[date]="date"
 		description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
 	>
-		<button type="button" luButton="outlined" size="S">Relancer le prélèvement</button>
+		<button type="button" luButton size="S">Relancer le prélèvement</button>
 	</lu-timeline-step>
 	<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
 	<lu-timeline-step label="Virement" />
@@ -65,7 +65,7 @@ import { LOCALE_ID } from '@angular/core';
 			<div class="timeline2-step-description">
 				La banque a refusé le prélèvement : les fonds du compte sont insuffisants.
 			</div>
-			<button type="button" class="button mod-outlined mod-S">Relancer le prélèvement</button>
+			<button type="button" class="button mod-S">Relancer le prélèvement</button>
 		</li>
 		<li class="timeline2-step is-future">
 			<button type="button" class="timeline2-step-label">

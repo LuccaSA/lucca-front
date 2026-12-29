@@ -63,10 +63,14 @@ export class TimelineStepComponent {
 	readonly date = input<Date | null>(null);
 
 	protected detailKey(progress: TimelineStepProgress): keyof LuTimelineLabel | null {
-		if (this.automatic()) {
-			return 'automatic';
-		}
 		const tense = progress === 'past' ? 'done' : 'todo';
+		// "Automatic step" replaces the assignee, not the date
+		if (this.automatic()) {
+			if (!this.date()) {
+				return 'automatic';
+			}
+			return tense === 'done' ? 'automaticDoneDate' : 'automaticTodoDate';
+		}
 		if (this.assignee()) {
 			return this.date() ? `${tense}AssigneeAndDate` : `${tense}Assignee`;
 		}

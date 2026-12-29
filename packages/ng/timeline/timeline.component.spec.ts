@@ -94,10 +94,18 @@ describe(TimelineComponent.name, () => {
 		expect(items()[0].querySelector('.timeline2-step-description')).toBeNull();
 	});
 
-	it('should prefer the automatic label over the assignee', () => {
+	it('should replace the assignee with the automatic label, and keep the date', () => {
 		const { items, update } = setup();
 
 		update((host) => host.steps.update(([first, second, third]) => [first, { ...second, automatic: true }, third]));
+
+		expect(items()[1].querySelector('.timeline2-step-detail')?.textContent).toBe('Automatic step, to be done before 3/18/26');
+	});
+
+	it('should show the automatic label alone when the step has no date', () => {
+		const { items, update } = setup();
+
+		update((host) => host.steps.update(([first, second, third]) => [first, { label: second.label, automatic: true }, third]));
 
 		expect(items()[1].querySelector('.timeline2-step-detail')?.textContent).toBe('Automatic step');
 	});

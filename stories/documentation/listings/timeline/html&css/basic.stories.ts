@@ -17,7 +17,7 @@ export default {
 			<span class="timeline2-step-label">Confirmation</span>
 			<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
 			<div class="timeline2-step-description">La banque a refusé le prélèvement : les fonds du compte sont insuffisants.</div>
-			<button type="button" class="button mod-outlined mod-S">Relancer le prélèvement</button>
+			<button type="button" class="button mod-S">Relancer le prélèvement</button>
 		</li>
 		<li class="timeline2-step is-future">
 			<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
