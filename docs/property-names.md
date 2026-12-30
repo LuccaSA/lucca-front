@@ -50,12 +50,13 @@ Directory of the names shared across components. Before naming a new input, chec
 
 ### Behavior
 
-| Input         | Type             | Description                                          | Avoid                         |
-| ------------- | ---------------- | ---------------------------------------------------- | ----------------------------- |
-| `disabled`    | `boolean`        | Disables the `<component>`.                          | `isDisabled`, `disable`       |
-| `loading`     | `boolean`        | Applies the loading state.                           | `isLoading`, `pending`        |
-| `expanded`    | `model<boolean>` | Expands the `<component>` content.                   | `open`, `opened`, `collapsed` |
-| `collapsable` | `boolean`        | Lets the `<component>` content fold behind a toggle. | `collapsible`, `foldable`     |
+| Input         | Type             | Description                                                 | Avoid                               |
+| ------------- | ---------------- | ----------------------------------------------------------- | ----------------------------------- |
+| `disabled`    | `boolean`        | Disables the `<component>`.                                 | `isDisabled`, `disable`             |
+| `loading`     | `boolean`        | Applies the loading state.                                  | `isLoading`, `pending`              |
+| `expanded`    | `model<boolean>` | Expands the `<component>` content.                          | `open`, `opened`, `collapsed`       |
+| `collapsable` | `boolean`        | Lets the `<component>` content fold behind a toggle.        | `collapsible`, `foldable`           |
+| `current`     | `number`         | Position (from 1) of the current step of the `<component>`. | `step`, `activeStep`, `currentStep` |
 
 ### Filter views
 

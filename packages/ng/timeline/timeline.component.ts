@@ -20,6 +20,9 @@ import { LU_TIMELINE_TRANSLATIONS } from './timeline.translate';
 export class TimelineComponent {
 	protected readonly steps = contentChildren(TimelineStepComponent);
 
+	/**
+	 * Overrides the default translations.
+	 */
 	readonly intl = input(...intlInputOptions(LU_TIMELINE_TRANSLATIONS));
 
 	/**
