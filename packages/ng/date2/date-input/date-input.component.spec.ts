@@ -586,6 +586,23 @@ describe('DateInputComponent', () => {
 
 			expect(formControl.value).toBeInstanceOf(Date);
 		});
+
+		it('should leave the focus where the user moved it when a date typed with the calendar open is left right away', async () => {
+			const outsideField = document.createElement('input');
+			document.body.appendChild(outsideField);
+			const input = createHost(new FormControl<Date | null>(null));
+			input.focus();
+			input.click();
+			fixture.detectChanges();
+
+			typeWithoutChangeDetection('15/03/2024', input);
+			outsideField.focus();
+			fixture.detectChanges();
+			await fixture.whenStable();
+
+			expect(document.activeElement).toBe(outsideField);
+			outsideField.remove();
+		});
 	});
 
 	describe('Escape', () => {

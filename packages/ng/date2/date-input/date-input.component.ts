@@ -233,7 +233,7 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 			if (tabbableDate && !comparePeriods(calendarMode, tabbableDate, this.currentDate(), this.weekOptions)) {
 				this.currentDate.set(startOfPeriod(calendarMode, tabbableDate));
 			}
-			if (!this.isNavigationButtonFocused && !this.inputFocused()) {
+			if (!this.isNavigationButtonFocused && !this.inputFocused() && !this.#isFocusOutsideField()) {
 				this.calendar()?.blurTabbableDate();
 				afterNextRender(
 					() => {
@@ -299,6 +299,13 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 			this.#onChange?.(selectedDate);
 			this.dateFromWriteValue.set(selectedDate);
 		}
+	}
+
+	// The calendar never takes the focus back from an element outside the field, which the user may have tabbed to
+	// before this effect ran: without zone.js, it only runs at the next tick
+	#isFocusOutsideField(): boolean {
+		const focusedElement = document.activeElement;
+		return !!focusedElement && focusedElement !== document.body && !isFocusWithinField(focusedElement, this.#elementRef.nativeElement, this.calendarDialog()?.nativeElement);
 	}
 
 	// The value is a Date in every mode, but two dates are "the same value" only if they belong
