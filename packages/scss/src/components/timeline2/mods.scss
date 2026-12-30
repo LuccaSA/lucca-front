@@ -1,8 +1,45 @@
+@use '@lucca-front/icons/src/commons/utils/icon';
 @use '@lucca-front/scss/src/commons/utils/media';
 
 @mixin last {
 	&::after {
 		content: none;
+	}
+}
+
+// Toggle of the past steps folded between the first step and the current one
+@mixin fold {
+	--components-timeline2-step-line-backgroundColor: var(--palettes-600, var(--palettes-product-600));
+	--components-timeline2-step-label-color: var(--palettes-700, var(--palettes-product-700));
+
+	// Chevron in place of the dot
+	&::before {
+		@include icon.generate('arrow_chevron_bottom');
+
+		background: none;
+		border: 0;
+		color: var(--components-timeline2-step-label-color);
+		font-size: var(--pr-t-font-fontSize-250);
+		inset-block-start: 0;
+		line-height: var(--pr-t-spacings-250);
+	}
+
+	&::after {
+		inset-block-start: calc(var(--pr-t-spacings-250) + var(--pr-t-spacings-75));
+	}
+
+	&.is-expanded::before {
+		@include icon.generate('arrow_chevron_top');
+	}
+
+	.timeline2-step-label {
+		cursor: pointer;
+		font: var(--pr-t-font-body-S);
+
+		// Only the label changes color, the chevron keeps its own
+		&:hover {
+			color: var(--palettes-800, var(--palettes-product-800));
+		}
 	}
 }
 

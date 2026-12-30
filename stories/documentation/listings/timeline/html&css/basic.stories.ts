@@ -59,3 +59,39 @@ export default {
 } as Meta;
 
 export const Basic = { args: { horizontal: false, state: null } };
+
+const step = (label: string, progress: 'past' | 'future') =>
+	`<li class="timeline2-step is-${progress}">
+			<button type="button" class="timeline2-step-label">${label}<span class="pr-u-mask">, ${progress === 'past' ? 'terminée' : 'à venir'}</span></button>
+		</li>`;
+
+export const Collapsable = {
+	argTypes: {
+		horizontal: { table: { disable: true } },
+		state: { table: { disable: true } },
+		expanded: {
+			control: 'boolean',
+			description: 'Adds <code>is-expanded</code> to the fold and shows the folded steps.',
+			table: { category: 'story' },
+		},
+	},
+	render: ({ expanded }: { expanded: boolean }) => {
+		const folded = expanded ? `\n\t\t${['Contrôle', 'Rapprochement', 'Validation'].map((label) => step(label, 'past')).join('\n\t\t')}` : '';
+		return {
+			template: `<div class="timeline2">
+	<ol class="timeline2-list">
+		${step('Réception', 'past')}
+		<li class="timeline2-step mod-fold${expanded ? ' is-expanded' : ''}">
+			<button type="button" class="timeline2-step-label" aria-expanded="${expanded}">3 étapes terminées</button>
+		</li>${folded}
+		<li class="timeline2-step is-current" aria-current="step">
+			<span class="timeline2-step-label">Confirmation</span>
+			<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
+		</li>
+		${['Paiement', 'Compensation', 'Réception des fonds'].map((label) => step(label, 'future')).join('\n\t\t')}
+	</ol>
+</div>`,
+		};
+	},
+	args: { expanded: false },
+};

@@ -18,7 +18,7 @@ interface Step {
 	imports: [TimelineComponent, TimelineStepComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	template: `
-		<lu-timeline [current]="current()" [horizontal]="horizontal()" [intl]="{ past: 'done', future: 'next' }">
+		<lu-timeline [current]="current()" [horizontal]="horizontal()" [collapsable]="collapsable()" [intl]="{ past: 'done', future: 'next' }">
 			@for (step of steps(); track step.label) {
 				<lu-timeline-step [label]="step.label" [assignee]="step.assignee" [date]="step.date" [automatic]="step.automatic" [description]="step.description" [state]="step.state">
 					<button type="button" class="action">{{ step.label }} action</button>
@@ -30,6 +30,7 @@ interface Step {
 class TimelineHostComponent {
 	readonly current = signal(2);
 	readonly horizontal = signal(false);
+	readonly collapsable = signal(false);
 	readonly steps = signal<Step[]>([
 		{ label: 'Step 1', assignee: 'Paul', date: new Date(2026, 2, 12) },
 		{ label: 'Step 2', assignee: 'Marie', date: new Date(2026, 2, 18), description: 'Some description' },
@@ -160,6 +161,59 @@ describe(TimelineComponent.name, () => {
 		expect(detail.querySelector('.timeline2-step-detail')?.textContent).toBe('To be done by Marie before 3/18/26');
 		expect(fixture.nativeElement.querySelectorAll('button.action').length).toBe(1);
 		expect(detail.querySelector('button.action')?.textContent).toBe('Step 2 action');
+	});
+
+	describe('collapsable', () => {
+		const sixSteps = Array.from({ length: 6 }, (_, index) => ({ label: `Step ${index + 1}` }));
+		const labels = (items: HTMLElement[]) => items.map((item) => item.querySelector('.timeline2-step-label')?.textContent?.trim());
+
+		it('should fold the past steps between the first step and the current one behind a toggle', () => {
+			const { items, update } = setup();
+
+			update((host) => {
+				host.collapsable.set(true);
+				host.steps.set(sixSteps);
+				host.current.set(5);
+			});
+
+			expect(labels(items())).toEqual(['Step 1, done', '3 completed steps', 'Step 5', 'Step 6, next']);
+			expect(items()[1].className).toBe('timeline2-step mod-fold');
+			expect(items()[1].querySelector('button')?.getAttribute('aria-expanded')).toBe('false');
+		});
+
+		it('should unfold the past steps when the toggle is clicked', () => {
+			const { items, update, fixture } = setup();
+
+			update((host) => {
+				host.collapsable.set(true);
+				host.steps.set(sixSteps);
+				host.current.set(5);
+			});
+			items()[1].querySelector('button')?.click();
+			fixture.detectChanges();
+
+			expect(labels(items())).toEqual(['Step 1, done', '3 completed steps', 'Step 2, done', 'Step 3, done', 'Step 4, done', 'Step 5', 'Step 6, next']);
+			expect(items()[1].classList.contains('is-expanded')).toBe(true);
+			expect(items()[1].querySelector('button')?.getAttribute('aria-expanded')).toBe('true');
+		});
+
+		it.each([
+			['5 steps at most', { steps: 5, current: 5, horizontal: false }],
+			['less than 2 past steps to fold', { steps: 6, current: 3, horizontal: false }],
+			['horizontal', { steps: 6, current: 5, horizontal: true }],
+		])('should not fold with %s', (_, { steps, current, horizontal }) => {
+			const { fixture, items, update } = setup();
+
+			update((host) => {
+				host.collapsable.set(true);
+				host.steps.set(sixSteps.slice(0, steps));
+				host.current.set(current);
+				host.horizontal.set(horizontal);
+			});
+
+			expect(fixture.nativeElement.querySelector('.mod-fold')).toBeNull();
+			expect(items().length).toBe(steps);
+		});
 	});
 
 	it('should show the detail of a past step in a popover opened on focus, worded in the past', fakeAsync(() => {

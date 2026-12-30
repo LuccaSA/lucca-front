@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, contentChildren, input, ViewEncapsulation } from '@angular/core';
-import { intlInputOptions, luBooleanAttribute, luNumberAttribute, PortalDirective } from '@lucca-front/ng/core';
+import { ChangeDetectionStrategy, Component, computed, contentChildren, input, signal, ViewEncapsulation } from '@angular/core';
+import { intlInputOptions, IntlParamsPipe, luBooleanAttribute, luNumberAttribute, PortalDirective } from '@lucca-front/ng/core';
 import { TimelineStepProgress } from './timeline-step.type';
 import { TimelineStepComponent } from './timeline-step/timeline-step.component';
 import { LU_TIMELINE_TRANSLATIONS } from './timeline.translate';
@@ -11,7 +11,7 @@ import { LU_TIMELINE_TRANSLATIONS } from './timeline.translate';
 	styleUrl: './timeline.component.scss',
 	encapsulation: ViewEncapsulation.None,
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [NgTemplateOutlet, PortalDirective],
+	imports: [NgTemplateOutlet, PortalDirective, IntlParamsPipe],
 	host: {
 		class: 'timeline2',
 		'[class.mod-horizontal]': 'horizontal()',
@@ -33,12 +33,24 @@ export class TimelineComponent {
 	readonly current = input(1, { transform: luNumberAttribute });
 
 	/**
-	 * Lets the past steps fold behind a toggle. The first step and the current step always stay visible.
+	 * Folds the past steps behind a toggle, in vertical with more than 5 steps. The first and current steps stay visible.
 	 */
 	readonly collapsable = input(false, { transform: luBooleanAttribute });
 
+	// Past steps between the first step and the current one, folded behind the toggle (0 when there is no fold)
+	protected readonly foldCount = computed(() => {
+		const count = this.current() - 2;
+		return this.collapsable() && !this.horizontal() && this.steps().length > 5 && count >= 2 ? count : 0;
+	});
+
+	protected readonly expanded = signal(false);
+
 	// In horizontal, the current step is detailed next to the dots, out of the list
 	protected readonly currentStep = computed(() => this.steps()[this.current() - 1] ?? null);
+
+	protected isFolded(index: number): boolean {
+		return !this.expanded() && index >= 1 && index <= this.foldCount();
+	}
 
 	protected progressOf(index: number): TimelineStepProgress {
 		const position = index + 1;

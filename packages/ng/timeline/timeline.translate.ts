@@ -21,6 +21,7 @@ export interface LuTimelineLabel {
 	warning: string;
 	critical: string;
 	criticalDate: string;
+	foldedSteps: string;
 }
 
 export const luTimelineTranslations: LuTranslation<LuTimelineLabel> = Translations;

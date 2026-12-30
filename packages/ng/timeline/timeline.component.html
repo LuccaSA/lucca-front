@@ -1,21 +1,30 @@
 <ol class="timeline2-list">
 	@for (step of steps(); track step; let index = $index) {
 		@let progress = progressOf(index);
-		<li
-			class="timeline2-step"
-			[class.is-past]="progress === 'past'"
-			[class.is-current]="progress === 'current'"
-			[class.is-future]="progress === 'future'"
-			[class.is-critical]="progress === 'current' && step.state() === 'critical'"
-			[attr.aria-current]="progress === 'current' ? 'step' : null"
-			#stepElement
-		>
-			@if (horizontal() && progress === "current") {
-				<span class="timeline2-step-label"><ng-container *luPortal="step.label()" /></span>
-			} @else {
-				<ng-container *ngTemplateOutlet="step.content(); context: { $implicit: progress, intl: intl(), anchor: stepElement }" />
-			}
-		</li>
+		@if (index === 1 && foldCount()) {
+			<li class="timeline2-step mod-fold" [class.is-expanded]="expanded()">
+				<button type="button" class="timeline2-step-label" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">
+					{{ intl().foldedSteps | intlParams: { count: foldCount() } }}
+				</button>
+			</li>
+		}
+		@if (!isFolded(index)) {
+			<li
+				class="timeline2-step"
+				[class.is-past]="progress === 'past'"
+				[class.is-current]="progress === 'current'"
+				[class.is-future]="progress === 'future'"
+				[class.is-critical]="progress === 'current' && step.state() === 'critical'"
+				[attr.aria-current]="progress === 'current' ? 'step' : null"
+				#stepElement
+			>
+				@if (horizontal() && progress === "current") {
+					<span class="timeline2-step-label"><ng-container *luPortal="step.label()" /></span>
+				} @else {
+					<ng-container *ngTemplateOutlet="step.content(); context: { $implicit: progress, intl: intl(), anchor: stepElement }" />
+				}
+			</li>
+		}
 	}
 </ol>
 @if (horizontal() && currentStep(); as step) {

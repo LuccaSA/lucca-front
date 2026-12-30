@@ -14,6 +14,7 @@ export const Translations = {
 		warning: 'En retard',
 		critical: 'En erreur',
 		criticalDate: 'Échec le {{date}}',
+		foldedSteps: '{{count}} étapes terminées',
 	},
 	en: {
 		past: 'completed',
@@ -30,5 +31,6 @@ export const Translations = {
 		warning: 'Late',
 		critical: 'Failed',
 		criticalDate: 'Failed on {{date}}',
+		foldedSteps: '{{count}} completed steps',
 	},
 };
