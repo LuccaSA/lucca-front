@@ -174,6 +174,9 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	// We need to use a "magic key" here to avoid sending a null value change on initialization
 	readonly userTextInput = signal<string>('ɵ');
 
+	// Last text parsed into selectedDate, to tell on blur whether the effect has seen the last keystroke
+	#appliedTextInput = 'ɵ';
+
 	combinedGetCellInfo = (date: Date, mode: CalendarMode): CellStatus => {
 		const infoFromInput = this.getCellInfo()?.(date, mode);
 		const selectedDate = this.selectedDate();
@@ -242,27 +245,10 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 			if (inputValue === 'ɵ') {
 				return;
 			}
-			if (inputValue.length > 0) {
-				const parsed: Date | null = this.parseValue(inputValue);
-				if (parsed instanceof Date && parsed.getFullYear() > 999) {
-					const normalized = this.#normalizeDate(parsed);
-					this.selectedDate.set(normalized);
-					this.currentDate.set(normalized);
-					this.tabbableDate.set(normalized);
-				} else if (!this.isFilterPill) {
-					this.selectedDate.set(parsed);
-				}
-			} else {
-				this.selectedDate.set(null);
-			}
+			this.#applyTextInput(inputValue);
 		});
 
-		effect(() => {
-			if (!this.#safeCompareDate(untracked(this.dateFromWriteValue), this.selectedDate())) {
-				this.#onChange?.(this.selectedDate());
-				this.dateFromWriteValue.set(this.selectedDate());
-			}
-		});
+		effect(() => this.#emitSelectedDate());
 
 		effect(() => {
 			this.#luClass.setState({
@@ -311,6 +297,30 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 				/* not a correct date */
 				return null;
 			}
+		}
+	}
+
+	#applyTextInput(inputValue: string): void {
+		this.#appliedTextInput = inputValue;
+		if (inputValue.length > 0) {
+			const parsed: Date | null = this.parseValue(inputValue);
+			if (parsed instanceof Date && parsed.getFullYear() > 999) {
+				const normalized = this.#normalizeDate(parsed);
+				this.selectedDate.set(normalized);
+				this.currentDate.set(normalized);
+				this.tabbableDate.set(normalized);
+			} else if (!this.isFilterPill) {
+				this.selectedDate.set(parsed);
+			}
+		} else {
+			this.selectedDate.set(null);
+		}
+	}
+
+	#emitSelectedDate(): void {
+		if (!this.#safeCompareDate(untracked(this.dateFromWriteValue), this.selectedDate())) {
+			this.#onChange?.(this.selectedDate());
+			this.dateFromWriteValue.set(this.selectedDate());
 		}
 	}
 
@@ -414,6 +424,9 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 			return;
 		}
 
+		// A written value supersedes the text typed before it, even if not parsed yet
+		this.#appliedTextInput = untracked(this.userTextInput);
+
 		const _date = transformDateInputToDate(date);
 		const normalized = isNotNil(_date) ? this.#normalizeDate(_date) : null;
 
@@ -479,6 +492,14 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	}
 
 	inputBlurred(event: FocusEvent): void {
+		// Without zone.js, effects only run at the next tick: the focus can leave before they parse the last keystroke,
+		// which the reset below would then discard. Parse and emit it now, before the control is marked as touched.
+		const textInput = this.userTextInput();
+		if (textInput !== 'ɵ' && textInput !== this.#appliedTextInput) {
+			this.#applyTextInput(textInput);
+			this.#emitSelectedDate();
+		}
+		this.#appliedTextInput = 'ɵ';
 		this.inputFocused.set(false);
 		this.userTextInput.set('ɵ');
 		this.markAsTouchedIfFocusLeft(event);

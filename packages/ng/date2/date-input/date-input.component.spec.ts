@@ -1,6 +1,6 @@
 import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
-import { ChangeDetectionStrategy, Component, LOCALE_ID, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, LOCALE_ID, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -76,11 +76,11 @@ describe('DateInputComponent', () => {
 		formControl: FormControl<Date | null> | FormControl<Date | string | null>,
 		min: Date | null = null,
 		max: Date | null = null,
-		options: { mode?: CalendarMode; format?: DateFormat; humanized?: boolean } = {},
+		options: { mode?: CalendarMode; format?: DateFormat; humanized?: boolean; zoneless?: boolean } = {},
 	): HTMLInputElement {
 		TestBed.configureTestingModule({
 			imports: [HostComponent],
-			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
+			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }, ...(options.zoneless ? [provideZonelessChangeDetection()] : [])],
 		});
 
 		fixture = TestBed.createComponent(HostComponent);
@@ -535,6 +535,43 @@ describe('DateInputComponent', () => {
 
 				expect(formControl.value).toEqual(new Date(2024, 0, 15));
 			});
+		});
+	});
+
+	// Without zone.js, effects run at the next tick: these cases leave the input before it, as a fast Tab does
+	describe('without zone.js', () => {
+		function typeAndBlurBeforeTick(value: string, input: HTMLInputElement): void {
+			input.focus();
+			input.value = value;
+			input.dispatchEvent(new Event('input'));
+			input.blur();
+		}
+
+		it('should emit the typed date when the focus leaves the input before the next change detection', () => {
+			const formControl = new FormControl<Date | string | null>(null);
+			const input = createHost(formControl, null, null, { mode: 'month', format: DATE_FORMAT.DATE_ISO, zoneless: true });
+
+			typeAndBlurBeforeTick('07/2026', input);
+
+			expect(formControl.value).toBe('2026-07-01');
+		});
+
+		it('should emit null when the field is cleared and left before the next change detection', () => {
+			const formControl = new FormControl<Date | null>(new Date(2024, 0, 1));
+			const input = createHost(formControl, null, null, { zoneless: true });
+
+			typeAndBlurBeforeTick('', input);
+
+			expect(formControl.value).toBeNull();
+		});
+
+		it('should update a blur-updated control when the focus leaves the input before the next change detection', () => {
+			const formControl = new FormControl<Date | null>(null, { updateOn: 'blur' });
+			const input = createHost(formControl, null, null, { zoneless: true });
+
+			typeAndBlurBeforeTick('15/03/2024', input);
+
+			expect(formControl.value).toEqual(new Date(2024, 2, 15));
 		});
 	});
 
