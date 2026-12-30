@@ -10,7 +10,7 @@ export default {
 	argTypes: {
 		horizontal: {
 			control: 'boolean',
-			description: 'Adds <code>mod-horizontal</code>: the current step is detailed next to the dots.',
+			description: 'Adds <code>mod-horizontal</code>. Add it below the S breakpoint too: <code>lu-timeline</code> does it on its own.',
 			table: { category: 'story' },
 		},
 		state: {

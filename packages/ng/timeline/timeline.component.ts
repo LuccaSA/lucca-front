@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, contentChildren, input, signal, ViewEncapsulation } from '@angular/core';
-import { intlInputOptions, IntlParamsPipe, luBooleanAttribute, luNumberAttribute, PortalDirective } from '@lucca-front/ng/core';
+import { injectMediaMinBreakpoint, intlInputOptions, IntlParamsPipe, luBooleanAttribute, luNumberAttribute, PortalDirective } from '@lucca-front/ng/core';
 import { TimelineStepProgress } from './timeline-step.type';
 import { TimelineStepComponent } from './timeline-step/timeline-step.component';
 import { LU_TIMELINE_TRANSLATIONS } from './timeline.translate';
@@ -14,7 +14,7 @@ import { LU_TIMELINE_TRANSLATIONS } from './timeline.translate';
 	imports: [NgTemplateOutlet, PortalDirective, IntlParamsPipe],
 	host: {
 		class: 'timeline2',
-		'[class.mod-horizontal]': 'horizontal()',
+		'[class.mod-horizontal]': 'isHorizontal()',
 	},
 })
 export class TimelineComponent {
@@ -23,7 +23,7 @@ export class TimelineComponent {
 	readonly intl = input(...intlInputOptions(LU_TIMELINE_TRANSLATIONS));
 
 	/**
-	 * Displays the timeline horizontally: steps shrink to their dots and only the current step is detailed.
+	 * Displays the timeline horizontally on every screen: steps shrink to their dots. Below the S breakpoint, it is always horizontal.
 	 */
 	readonly horizontal = input(false, { transform: luBooleanAttribute });
 
@@ -37,10 +37,15 @@ export class TimelineComponent {
 	 */
 	readonly collapsable = input(false, { transform: luBooleanAttribute });
 
+	// The timeline is always horizontal on small screens, as the guideline asks
+	readonly #smallScreen = injectMediaMinBreakpoint('S', true);
+
+	protected readonly isHorizontal = computed(() => this.horizontal() || !!this.#smallScreen());
+
 	// Past steps between the first step and the current one, folded behind the toggle (0 when there is no fold)
 	protected readonly foldCount = computed(() => {
 		const count = this.current() - 2;
-		return this.collapsable() && !this.horizontal() && this.steps().length > 5 && count >= 2 ? count : 0;
+		return this.collapsable() && !this.isHorizontal() && this.steps().length > 5 && count >= 2 ? count : 0;
 	});
 
 	protected readonly expanded = signal(false);

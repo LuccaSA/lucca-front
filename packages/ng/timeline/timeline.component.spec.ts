@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { of } from 'rxjs';
 import { TimelineStepComponent } from './timeline-step/timeline-step.component';
 import { TimelineComponent } from './timeline.component';
 import { LuTimelineLabel } from './timeline.translate';
@@ -182,6 +184,13 @@ describe(TimelineComponent.name, () => {
 		expect(detail.querySelector('.timeline2-step-detail')?.textContent).toBe('To be done by Marie before 3/18/2026');
 		expect(fixture.nativeElement.querySelectorAll('button.action').length).toBe(1);
 		expect(detail.querySelector('button.action')?.textContent).toBe('Step 2 action');
+	});
+
+	it('should be horizontal below the S breakpoint, without the input', () => {
+		TestBed.overrideProvider(BreakpointObserver, { useValue: { observe: () => of({ matches: true, breakpoints: {} }) } });
+		const { fixture } = setup();
+
+		expect(fixture.nativeElement.querySelector('.timeline2.mod-horizontal > ol.timeline2-list + .timeline2-current')).not.toBeNull();
 	});
 
 	describe('collapsable', () => {
