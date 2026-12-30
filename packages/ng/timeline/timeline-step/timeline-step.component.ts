@@ -1,5 +1,5 @@
 import { ConnectionPositionPair } from '@angular/cdk/overlay';
-import { formatDate, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, LOCALE_ID, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
 import { IntlParamsPipe, luBooleanAttribute, PortalContent, PortalDirective } from '@lucca-front/ng/core';
 import { PopoverDirective } from '@lucca-front/ng/popover2';
@@ -20,7 +20,8 @@ const POPOVER_GAP = 4;
 	imports: [PortalDirective, IntlParamsPipe, NgTemplateOutlet, PopoverDirective, StatusBadgeComponent],
 })
 export class TimelineStepComponent {
-	readonly #locale = inject(LOCALE_ID);
+	// Short date of the locale, with the year in full, as in the date pickers (date2)
+	readonly #dateFormat = new Intl.DateTimeFormat(inject(LOCALE_ID));
 
 	// The popover opens below the step dot, aligned with its start, or above the step when there is no room below
 	protected readonly popoverPositions = [
@@ -89,7 +90,7 @@ export class TimelineStepComponent {
 		const date = this.date();
 		return {
 			assignee: this.assignee() ?? '',
-			date: date ? formatDate(date, 'shortDate', this.#locale) : '',
+			date: date ? this.#dateFormat.format(date) : '',
 		};
 	});
 }

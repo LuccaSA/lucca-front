@@ -101,7 +101,7 @@ describe(TimelineComponent.name, () => {
 
 		expect(current.querySelector('button')?.classList.contains('action')).toBe(true);
 		expect(current.querySelector('span.timeline2-step-label')?.textContent).toBe('Step 2');
-		expect(current.querySelector('p.timeline2-step-detail')?.textContent).toBe('To be done by Marie before 3/18/26');
+		expect(current.querySelector('p.timeline2-step-detail')?.textContent).toBe('To be done by Marie before 3/18/2026');
 		expect(current.querySelector('div.timeline2-step-description')?.textContent).toBe('Some description');
 		expect(current.querySelector('button.action')?.textContent).toBe('Step 2 action');
 	});
@@ -123,7 +123,7 @@ describe(TimelineComponent.name, () => {
 
 		update((host) => host.steps.update(([first, second, third]) => [first, { ...second, automatic: true }, third]));
 
-		expect(items()[1].querySelector('.timeline2-step-detail')?.textContent).toBe('Automatic step, to be done before 3/18/26');
+		expect(items()[1].querySelector('.timeline2-step-detail')?.textContent).toBe('Automatic step, to be done before 3/18/2026');
 	});
 
 	it('should show the automatic label alone when the step has no date', () => {
@@ -139,7 +139,7 @@ describe(TimelineComponent.name, () => {
 
 		update((host) => host.steps.update(([first, second, third]) => [first, { ...second, state: 'critical' }, third]));
 
-		expect(items()[1].querySelector('.timeline2-step-detail')?.textContent).toBe('Failed on 3/18/26');
+		expect(items()[1].querySelector('.timeline2-step-detail')?.textContent).toBe('Failed on 3/18/2026');
 	});
 
 	it('should show the state of the current step in a status badge', () => {
@@ -179,7 +179,7 @@ describe(TimelineComponent.name, () => {
 		expect(items()[1].children.length).toBe(1);
 		expect(items()[1].querySelector('span.timeline2-step-label')?.textContent).toBe('Step 2');
 		expect(detail.querySelector('.timeline2-step-label')?.textContent).toBe('Step 2');
-		expect(detail.querySelector('.timeline2-step-detail')?.textContent).toBe('To be done by Marie before 3/18/26');
+		expect(detail.querySelector('.timeline2-step-detail')?.textContent).toBe('To be done by Marie before 3/18/2026');
 		expect(fixture.nativeElement.querySelectorAll('button.action').length).toBe(1);
 		expect(detail.querySelector('button.action')?.textContent).toBe('Step 2 action');
 	});
@@ -248,6 +248,6 @@ describe(TimelineComponent.name, () => {
 		const popover = TestBed.inject(OverlayContainer).getContainerElement().querySelector('.timeline2_popover');
 		expect(trigger?.getAttribute('aria-expanded')).toBe('true');
 		expect(popover?.querySelector('.timeline2_popover-heading')?.textContent).toBe('Step 1');
-		expect(popover?.querySelector('.timeline2-step-detail')?.textContent).toBe('Done by Paul on 3/12/26');
+		expect(popover?.querySelector('.timeline2-step-detail')?.textContent).toBe('Done by Paul on 3/12/2026');
 	}));
 });
