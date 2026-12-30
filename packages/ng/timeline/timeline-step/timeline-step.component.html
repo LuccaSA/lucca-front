@@ -37,7 +37,12 @@
 				<div class="popover-contentOptional">
 					<div class="timeline2_popover">
 						<p class="timeline2_popover-heading"><ng-container *luPortal="label()" /></p>
-						<ng-container *ngTemplateOutlet="detailAndDescription" />
+						@if (key) {
+							<p class="timeline2_popover-detail">{{ intl[key] | intlParams: detailParams() }}</p>
+						}
+						@if (description()) {
+							<div class="timeline2_popover-description"><ng-container *luPortal="description()" /></div>
+						}
 					</div>
 				</div>
 			</ng-template>

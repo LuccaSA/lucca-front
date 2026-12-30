@@ -248,6 +248,6 @@ describe(TimelineComponent.name, () => {
 		const popover = TestBed.inject(OverlayContainer).getContainerElement().querySelector('.timeline2_popover');
 		expect(trigger?.getAttribute('aria-expanded')).toBe('true');
 		expect(popover?.querySelector('.timeline2_popover-heading')?.textContent).toBe('Step 1');
-		expect(popover?.querySelector('.timeline2-step-detail')?.textContent).toBe('Done by Paul on 3/12/2026');
+		expect(popover?.querySelector('.timeline2_popover-detail')?.textContent).toBe('Done by Paul on 3/12/2026');
 	}));
 });
