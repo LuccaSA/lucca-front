@@ -5,8 +5,8 @@
 		@if (key) {
 			<p class="timeline2-step-detail">{{ intl[key] | intlParams: detailParams() }}</p>
 		}
-		@if (description()) {
-			<div class="timeline2-step-description"><ng-container *luPortal="description()" /></div>
+		@if (description(); as description) {
+			<div class="timeline2-step-description"><ng-container *luPortal="description" /></div>
 		}
 	</ng-template>
 
@@ -40,8 +40,8 @@
 						@if (key) {
 							<p class="timeline2_popover-detail">{{ intl[key] | intlParams: detailParams() }}</p>
 						}
-						@if (description()) {
-							<div class="timeline2_popover-description"><ng-container *luPortal="description()" /></div>
+						@if (description(); as description) {
+							<div class="timeline2_popover-description"><ng-container *luPortal="description" /></div>
 						}
 					</div>
 				</div>
