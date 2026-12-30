@@ -17,7 +17,12 @@ export class PopoverFocusTrap extends FocusTrap {
 		element: HTMLElement,
 		private triggerElement: HTMLElement,
 		private injector: Injector,
+		private checker = inject(InteractivityChecker),
 	) {
-		super(element, inject(InteractivityChecker), inject(NgZone), inject(DOCUMENT), true, injector);
+		super(element, checker, inject(NgZone), inject(DOCUMENT), true, injector);
+	}
+
+	hasTabbableElement(): boolean {
+		return Array.from(this._element.querySelectorAll<HTMLElement>('*')).some((element) => this.checker.isFocusable(element) && this.checker.isTabbable(element));
 	}
 }

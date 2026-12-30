@@ -1,3 +1,4 @@
+import { InteractivityChecker } from '@angular/cdk/a11y';
 import { ConnectionPositionPair, FlexibleConnectedPositionStrategy, Overlay, OverlayContainer, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { ChangeDetectionStrategy, Component, ElementRef, input, TemplateRef, Type, viewChild, ViewEncapsulation } from '@angular/core';
@@ -110,10 +111,13 @@ describe(PopoverDirective.name, () => {
 		fixture = TestBed.createComponent(PopoverTestComponent);
 		host = fixture.componentInstance;
 		overlayContainer = TestBed.inject(OverlayContainer).getContainerElement();
+		// happy-dom has no layout: without this, the CDK considers every element as hidden, thus non-focusable
+		vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
 	});
 
 	afterEach(() => {
 		overlayContainer.remove();
+		vi.restoreAllMocks();
 	});
 
 	describe('accessibility attributes', () => {
@@ -621,6 +625,32 @@ describe(PopoverDirective.name, () => {
 			expect(triggerElement.querySelector('.pr-u-mask')).toBeNull();
 		}));
 
+		it('should describe the trigger with the panel content when it has nothing focusable', fakeAsync(() => {
+			// Arrange
+			setup({ trigger: 'hover+focus', noCloseButton: true });
+			triggerElement.setAttribute('aria-describedby', 'app-description');
+			// Act
+			triggerElement.dispatchEvent(new FocusEvent('focus'));
+			tick(300);
+			// Assert
+			expect(triggerElement.getAttribute('aria-describedby')).toBe(`app-description ${getPopover()?.id}`);
+			expect(triggerElement.querySelector('.pr-u-mask')).toBeNull();
+			// Act
+			directive.close();
+			// Assert
+			expect(triggerElement.getAttribute('aria-describedby')).toBe('app-description');
+		}));
+
+		it('should not describe the trigger with the panel content when it can be entered', fakeAsync(() => {
+			// Arrange
+			setup({ trigger: 'hover+focus' });
+			// Act
+			triggerElement.dispatchEvent(new FocusEvent('focus'));
+			tick(300);
+			// Assert
+			expect(triggerElement.hasAttribute('aria-describedby')).toBe(false);
+		}));
+
 		it('should close on Shift+Tab from the trigger', fakeAsync(() => {
 			// Arrange
 			setup({ trigger: 'hover+focus' });
@@ -666,8 +696,36 @@ describe(PopoverDirective.name, () => {
 	});
 
 	describe('keyboard navigation', () => {
-		// happy-dom has no layout, so the CDK focus trap considers every element as non-focusable:
-		// where the focus lands can only be checked in a real browser.
+		const pressTab = () => {
+			const event = new KeyboardEvent('keydown', { key: 'Tab', cancelable: true });
+			triggerElement.dispatchEvent(event);
+			return event;
+		};
+
+		it('should leave the Tab key alone and close when the panel has nothing focusable', fakeAsync(() => {
+			// Arrange
+			setup({ trigger: 'hover+focus', noCloseButton: true });
+			triggerElement.dispatchEvent(new FocusEvent('focus'));
+			tick(300);
+			// Act
+			const event = pressTab();
+			// Assert
+			expect(event.defaultPrevented).toBe(false);
+			expect(directive.opened()).toBe(false);
+		}));
+
+		it('should leave the Tab key alone and stay open with the click trigger when the panel has nothing focusable', () => {
+			// Arrange
+			setup({ noCloseButton: true });
+			triggerElement.click();
+			fixture.detectChanges();
+			// Act
+			const event = pressTab();
+			// Assert
+			expect(event.defaultPrevented).toBe(false);
+			expect(directive.opened()).toBe(true);
+		});
+
 		it('should take over the Tab key when opened', () => {
 			// Arrange
 			setup();

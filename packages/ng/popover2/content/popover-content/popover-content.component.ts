@@ -1,10 +1,10 @@
 import { CdkObserveContent } from '@angular/cdk/observers';
-import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, Injector, input, OnDestroy, ViewEncapsulation } from '@angular/core';
+import { afterNextRender, AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, Injector, input, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { intlInputOptions, PortalDirective } from '@lucca-front/ng/core';
 import { IconComponent } from '@lucca-front/ng/icon';
-import { filter, Subject } from 'rxjs';
+import { filter, ReplaySubject, Subject } from 'rxjs';
 import { PopoverFocusTrap } from '../../popover-focus-trap';
 import { POPOVER_CONFIG } from '../../popover-tokens';
 import { LU_POPOVER2_TRANSLATIONS } from '../../popover.translate';
@@ -39,6 +39,9 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 
 	readonly closed$ = new Subject<void>();
 
+	/** Whether the focus can enter the panel, emitted once rendered then each time the content changes. */
+	readonly hasTabbableElement$ = new ReplaySubject<boolean>(1);
+
 	contentChangedDebounceTime = 100;
 
 	readonly mouseEnter$ = new Subject<void>();
@@ -54,6 +57,8 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 	}
 
 	constructor() {
+		afterNextRender(() => this.hasTabbableElement$.next(this.#focusManager.hasTabbableElement()));
+
 		// Escape is routed by CDK's keyboard dispatcher rather than listened to on `window`, so only the
 		// topmost overlay reacts to it: a select panel, a dialog or a bottom sheet opened from inside the
 		// popover consumes its own Escape, and the popover no longer closes underneath it.
@@ -68,6 +73,7 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 
 	contentChanged() {
 		this.config.ref.updatePosition();
+		this.hasTabbableElement$.next(this.#focusManager.hasTabbableElement());
 	}
 
 	ngOnDestroy(): void {
@@ -82,8 +88,9 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 		}
 	}
 
-	grabFocus(): void {
-		this.#focusManager.focusInitialElement();
+	/** Moves the focus into the panel. Returns `false` when nothing in it can receive the focus. */
+	grabFocus(): boolean {
+		return this.#focusManager.focusInitialElement();
 	}
 
 	close(): void {
@@ -107,5 +114,6 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 		this.closed$.complete();
 		this.mouseEnter$.complete();
 		this.mouseLeave$.complete();
+		this.hasTabbableElement$.complete();
 	}
 }

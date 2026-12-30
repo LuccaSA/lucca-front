@@ -1,6 +1,6 @@
 import { StoryObj } from '@storybook/angular-vite';
 import { waitForAngular } from '@/helpers/test';
-import { expect, screen, userEvent, within } from 'storybook/test';
+import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { createTestStory, generateInputs } from '@/helpers/stories';
 import meta, { type PopoverStoryArgs, Basic } from '@/stories/overlays/popover2/popover2.stories';
 
@@ -95,5 +95,38 @@ export const SvgTriggerTEST = createTestStory(SvgTrigger, async ({ canvasElement
 		await expect(screen.queryByText('Opened from an SVG element')).toBeNull();
 		await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 		await expect(trigger).toHaveFocus();
+	});
+});
+
+// Regression guard for #5998: with nothing focusable in the panel, Tab was caught and the focus stayed on the trigger.
+const TextOnly: StoryObj<PopoverStoryArgs> = {
+	name: 'Text only',
+	render: () => ({
+		template: `<button type="button" [luPopover2]="contentRef" luPopoverTrigger="hover+focus" luPopoverNoCloseButton>Trigger</button>
+<button type="button">Next</button>
+<ng-template #contentRef>
+	<div class="popover-contentOptional">Text only content</div>
+</ng-template>
+`,
+	}),
+};
+
+export const TextOnlyTEST = createTestStory(TextOnly, async ({ canvasElement, step }) => {
+	await waitForAngular();
+
+	const canvas = within(canvasElement);
+	const trigger = await canvas.findByRole('button', { name: 'Trigger' });
+
+	await step('The panel opened on focus describes its trigger', async () => {
+		trigger.focus();
+		await expect(await screen.findByText('Text only content')).toBeVisible();
+		await waitFor(() => expect(trigger).toHaveAccessibleDescription('Text only content'));
+		await expect(trigger).toHaveAccessibleName('Trigger');
+	});
+
+	await step('Tab moves on to the next element and closes the panel', async () => {
+		await userEvent.tab();
+		await expect(canvas.getByRole('button', { name: 'Next' })).toHaveFocus();
+		await waitFor(() => expect(screen.queryByText('Text only content')).toBeNull());
 	});
 });
