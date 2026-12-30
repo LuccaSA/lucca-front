@@ -1,22 +1,6 @@
 import { ConnectionPositionPair } from '@angular/cdk/overlay';
 import { NgTemplateOutlet } from '@angular/common';
-import {
-	afterNextRender,
-	ChangeDetectionStrategy,
-	Component,
-	computed,
-	effect,
-	ElementRef,
-	forwardRef,
-	inject,
-	Injector,
-	input,
-	OnInit,
-	signal,
-	untracked,
-	viewChild,
-	ViewEncapsulation,
-} from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, forwardRef, inject, Injector, input, OnInit, signal, viewChild, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, NgControl, NgModel, Validator } from '@angular/forms';
 import { LuccaIcon } from '@lucca-front/icons';
 import { ButtonComponent } from '@lucca-front/ng/button';
@@ -171,11 +155,8 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		return this.formattedValue();
 	});
 
-	// We need to use a "magic key" here to avoid sending a null value change on initialization
+	// "Magic key" for no text typed since the component was initialized or the input blurred: the display then follows selectedDate
 	readonly userTextInput = signal<string>('ɵ');
-
-	// Last text parsed into selectedDate, to tell on blur whether the effect has seen the last keystroke
-	#appliedTextInput = 'ɵ';
 
 	combinedGetCellInfo = (date: Date, mode: CalendarMode): CellStatus => {
 		const infoFromInput = this.getCellInfo()?.(date, mode);
@@ -240,17 +221,6 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		});
 
 		effect(() => {
-			const inputValue = this.userTextInput();
-			// If we are initializing the component, we don't want to parse the value
-			if (inputValue === 'ɵ') {
-				return;
-			}
-			this.#applyTextInput(inputValue);
-		});
-
-		effect(() => this.#emitSelectedDate());
-
-		effect(() => {
 			this.#luClass.setState({
 				'mod-day': this.mode() === 'day',
 				'mod-week': this.mode() === 'week',
@@ -300,8 +270,13 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		}
 	}
 
-	#applyTextInput(inputValue: string): void {
-		this.#appliedTextInput = inputValue;
+	ngOnInit() {
+		this.ngControl = this.#injector.get(NgControl);
+	}
+
+	// Parsed and emitted in the event handler, as a native input does, so the control holds the value as soon as it is typed
+	textInputChanged(inputValue: string): void {
+		this.userTextInput.set(inputValue);
 		if (inputValue.length > 0) {
 			const parsed: Date | null = this.parseValue(inputValue);
 			if (parsed instanceof Date && parsed.getFullYear() > 999) {
@@ -315,17 +290,15 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		} else {
 			this.selectedDate.set(null);
 		}
+		this.#emitSelectedDate();
 	}
 
 	#emitSelectedDate(): void {
-		if (!this.#safeCompareDate(untracked(this.dateFromWriteValue), this.selectedDate())) {
-			this.#onChange?.(this.selectedDate());
-			this.dateFromWriteValue.set(this.selectedDate());
+		const selectedDate = this.selectedDate();
+		if (!this.#safeCompareDate(this.dateFromWriteValue(), selectedDate)) {
+			this.#onChange?.(selectedDate);
+			this.dateFromWriteValue.set(selectedDate);
 		}
-	}
-
-	ngOnInit() {
-		this.ngControl = this.#injector.get(NgControl);
 	}
 
 	// The value is a Date in every mode, but two dates are "the same value" only if they belong
@@ -424,9 +397,6 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 			return;
 		}
 
-		// A written value supersedes the text typed before it, even if not parsed yet
-		this.#appliedTextInput = untracked(this.userTextInput);
-
 		const _date = transformDateInputToDate(date);
 		const normalized = isNotNil(_date) ? this.#normalizeDate(_date) : null;
 
@@ -484,6 +454,7 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		this.selectedDate.set(normalized);
 		this.currentDate.set(normalized);
 		this.tabbableDate.set(normalized);
+		this.#emitSelectedDate();
 		if (!this.isFilterPill) {
 			popoverRef.close();
 			this.inputRef()?.nativeElement.focus();
@@ -492,14 +463,6 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 	}
 
 	inputBlurred(event: FocusEvent): void {
-		// Without zone.js, effects only run at the next tick: the focus can leave before they parse the last keystroke,
-		// which the reset below would then discard. Parse and emit it now, before the control is marked as touched.
-		const textInput = this.userTextInput();
-		if (textInput !== 'ɵ' && textInput !== this.#appliedTextInput) {
-			this.#applyTextInput(textInput);
-			this.#emitSelectedDate();
-		}
-		this.#appliedTextInput = 'ɵ';
 		this.inputFocused.set(false);
 		this.userTextInput.set('ɵ');
 		this.markAsTouchedIfFocusLeft(event);
