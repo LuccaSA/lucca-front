@@ -16,7 +16,6 @@
 ```js
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { TimelineComponent, TimelineStepComponent } from '@lucca-front/ng/timeline';
-import { LOCALE_ID } from '@angular/core';
 ```
 
 ```html

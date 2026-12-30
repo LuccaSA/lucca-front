@@ -3,6 +3,26 @@ import { OverlayContainer } from '@angular/cdk/overlay';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { TimelineStepComponent } from './timeline-step/timeline-step.component';
 import { TimelineComponent } from './timeline.component';
+import { LuTimelineLabel } from './timeline.translate';
+
+// Fixed labels, so that the tests check which label is picked and filled, whatever the wording synced from Lokalise
+const intl: LuTimelineLabel = {
+	past: 'done',
+	future: 'next',
+	automatic: 'Automatic step',
+	automaticTodoDate: 'Automatic step, to be done before {{date}}',
+	automaticDoneDate: 'Automatic step, done on {{date}}',
+	todoAssigneeAndDate: 'To be done by {{assignee}} before {{date}}',
+	todoAssignee: 'To be done by {{assignee}}',
+	todoDate: 'To be done before {{date}}',
+	doneAssigneeAndDate: 'Done by {{assignee}} on {{date}}',
+	doneAssignee: 'Done by {{assignee}}',
+	doneDate: 'Done on {{date}}',
+	warning: 'Late',
+	critical: 'Failed',
+	criticalDate: 'Failed on {{date}}',
+	foldedSteps: '{{count}} completed steps',
+};
 
 interface Step {
 	label: string;
@@ -18,7 +38,7 @@ interface Step {
 	imports: [TimelineComponent, TimelineStepComponent],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	template: `
-		<lu-timeline [current]="current()" [horizontal]="horizontal()" [collapsable]="collapsable()" [intl]="{ past: 'done', future: 'next' }">
+		<lu-timeline [current]="current()" [horizontal]="horizontal()" [collapsable]="collapsable()" [intl]="intl">
 			@for (step of steps(); track step.label) {
 				<lu-timeline-step [label]="step.label" [assignee]="step.assignee" [date]="step.date" [automatic]="step.automatic" [description]="step.description" [state]="step.state">
 					<button type="button" class="action">{{ step.label }} action</button>
@@ -28,6 +48,7 @@ interface Step {
 	`,
 })
 class TimelineHostComponent {
+	readonly intl = intl;
 	readonly current = signal(2);
 	readonly horizontal = signal(false);
 	readonly collapsable = signal(false);

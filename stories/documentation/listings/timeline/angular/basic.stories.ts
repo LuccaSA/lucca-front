@@ -1,7 +1,6 @@
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { TimelineComponent, TimelineStepComponent } from '@lucca-front/ng/timeline';
-import { LOCALE_ID } from '@angular/core';
-import { applicationConfig, Meta, moduleMetadata } from '@storybook/angular-vite';
+import { Meta, moduleMetadata } from '@storybook/angular-vite';
 import { cleanupTemplate, generateInputs } from '@/helpers/stories';
 
 const meta: Meta = {
@@ -29,9 +28,6 @@ const meta: Meta = {
 	decorators: [
 		moduleMetadata({
 			imports: [TimelineComponent, TimelineStepComponent, ButtonComponent],
-		}),
-		applicationConfig({
-			providers: [{ provide: LOCALE_ID, useValue: 'fr-FR' }],
 		}),
 	],
 	render: ({ state, ...args }) => {
