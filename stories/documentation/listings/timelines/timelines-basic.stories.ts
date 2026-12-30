@@ -7,6 +7,13 @@ interface TimelinesBasicStory {
 
 export default {
 	title: 'Documentation/Listings/Timelines/Basic',
+	parameters: {
+		docs: {
+			description: {
+				component: '⚠️ Déprécié : remplacer par le composant Timeline (`lu-timeline`).',
+			},
+		},
+	},
 	argTypes: {
 		number: {
 			control: {

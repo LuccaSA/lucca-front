@@ -1465,6 +1465,16 @@ export default [
 		versionDeprecated: '22.2.0',
 		actions: `Remplacé par un futur composant Section.`,
 	},
+	{
+		name: 'Timeline',
+		objectPattern:
+			/\.timeline(-(step-title-action|step-title-icon|step-title|step-description|stepAddBetweenStep-title|stepAddBetweenStep|step))?(?![\w-])/,
+		versionDeprecated: '22.3.0',
+		actions: `Remplacer par le composant [Timeline](https://prisme.lucca.io/94310e217/p/288e66-timeline) (\`lu-timeline\`).`,
+		urls: {
+			prisme: 'https://prisme.lucca.io/94310e217/p/288e66-timeline',
+		},
+	},
 
 	// Catch-all, keep last
 	// ==============================================================================================

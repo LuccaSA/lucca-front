@@ -6,6 +6,13 @@ interface TimelinesProgressStory {
 
 export default {
 	title: 'Documentation/Listings/Timelines/Progress',
+	parameters: {
+		docs: {
+			description: {
+				component: '⚠️ Déprécié : remplacer par le composant Timeline (`lu-timeline`).',
+			},
+		},
+	},
 	argTypes: {
 		progress: {
 			control: {

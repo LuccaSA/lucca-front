@@ -2,6 +2,8 @@
 @use '@lucca-front/scss/src/commons/utils/a11y';
 @use '@lucca-front/icons/src/commons/utils/icon';
 
+// stylelint-disable selector-disallowed-list -- Selectors are all deprecated.
+
 @mixin S {
 	.timeline-step-title {
 		--components-timeline-title-fontSize: var(--pr-t-font-body-S-fontSize);

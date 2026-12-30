@@ -4,6 +4,13 @@ interface TimelinesCheckedStory {}
 
 export default {
 	title: 'Documentation/Listings/Timelines/Checked',
+	parameters: {
+		docs: {
+			description: {
+				component: '⚠️ Déprécié : remplacer par le composant Timeline (`lu-timeline`).',
+			},
+		},
+	},
 } as Meta;
 
 function getTemplate(args: TimelinesCheckedStory): string {
