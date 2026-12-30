@@ -1,6 +1,6 @@
 // Compares the runtime performance of two versions of the built packages, in Chromium.
 //
-//   node scripts/perf-runtime/measure.mjs --base <dist> [--head <dist>] [--rounds 8] [--workers 2] [--scene <text>] [--out <json>]
+//   node scripts/perf-runtime/measure.mjs --base <dist> [--head <dist>] [--rounds 32] [--workers 2] [--scene <text>] [--out <json>]
 //
 // A <dist> is the output of `npm run build`. The same application is compiled against both versions, then each scene is
 // measured in turn on one and the other: a slow moment of the machine weighs on both, so only their difference is reliable.
@@ -24,7 +24,7 @@ const { values: args } = parseArgs({
 	options: {
 		base: { type: 'string' },
 		head: { type: 'string', default: join(root, 'dist') },
-		rounds: { type: 'string', default: '8' },
+		rounds: { type: 'string', default: '32' },
 		workers: { type: 'string', default: '2' },
 		scene: { type: 'string', default: '' },
 		out: { type: 'string' },
