@@ -1,22 +1,6 @@
 import { ConnectionPositionPair } from '@angular/cdk/overlay';
 import { NgTemplateOutlet } from '@angular/common';
-import {
-	afterNextRender,
-	ChangeDetectionStrategy,
-	Component,
-	computed,
-	effect,
-	ElementRef,
-	forwardRef,
-	inject,
-	Injector,
-	input,
-	OnInit,
-	signal,
-	untracked,
-	viewChild,
-	ViewEncapsulation,
-} from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, forwardRef, inject, Injector, input, OnInit, signal, viewChild, ViewEncapsulation } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, NgControl, NgModel, Validator } from '@angular/forms';
 import { LuccaIcon } from '@lucca-front/icons';
 import { ButtonComponent } from '@lucca-front/ng/button';
@@ -171,7 +155,7 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		return this.formattedValue();
 	});
 
-	// We need to use a "magic key" here to avoid sending a null value change on initialization
+	// "Magic key" for no text typed since the component was initialized or the input blurred: the display then follows selectedDate
 	readonly userTextInput = signal<string>('ɵ');
 
 	combinedGetCellInfo = (date: Date, mode: CalendarMode): CellStatus => {
@@ -237,34 +221,6 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		});
 
 		effect(() => {
-			const inputValue = this.userTextInput();
-			// If we are initializing the component, we don't want to parse the value
-			if (inputValue === 'ɵ') {
-				return;
-			}
-			if (inputValue.length > 0) {
-				const parsed: Date | null = this.parseValue(inputValue);
-				if (parsed instanceof Date && parsed.getFullYear() > 999) {
-					const normalized = this.#normalizeDate(parsed);
-					this.selectedDate.set(normalized);
-					this.currentDate.set(normalized);
-					this.tabbableDate.set(normalized);
-				} else if (!this.isFilterPill) {
-					this.selectedDate.set(parsed);
-				}
-			} else {
-				this.selectedDate.set(null);
-			}
-		});
-
-		effect(() => {
-			if (!this.#safeCompareDate(untracked(this.dateFromWriteValue), this.selectedDate())) {
-				this.#onChange?.(this.selectedDate());
-				this.dateFromWriteValue.set(this.selectedDate());
-			}
-		});
-
-		effect(() => {
 			this.#luClass.setState({
 				'mod-day': this.mode() === 'day',
 				'mod-week': this.mode() === 'week',
@@ -277,7 +233,7 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 			if (tabbableDate && !comparePeriods(calendarMode, tabbableDate, this.currentDate(), this.weekOptions)) {
 				this.currentDate.set(startOfPeriod(calendarMode, tabbableDate));
 			}
-			if (!this.isNavigationButtonFocused && !this.inputFocused()) {
+			if (!this.isNavigationButtonFocused && !this.inputFocused() && !this.#isFocusOutsideField()) {
 				this.calendar()?.blurTabbableDate();
 				afterNextRender(
 					() => {
@@ -316,6 +272,40 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 
 	ngOnInit() {
 		this.ngControl = this.#injector.get(NgControl);
+	}
+
+	// Parsed and emitted in the event handler, as a native input does, so the control holds the value as soon as it is typed
+	textInputChanged(inputValue: string): void {
+		this.userTextInput.set(inputValue);
+		if (inputValue.length > 0) {
+			const parsed: Date | null = this.parseValue(inputValue);
+			if (parsed instanceof Date && parsed.getFullYear() > 999) {
+				const normalized = this.#normalizeDate(parsed);
+				this.selectedDate.set(normalized);
+				this.currentDate.set(normalized);
+				this.tabbableDate.set(normalized);
+			} else if (!this.isFilterPill) {
+				this.selectedDate.set(parsed);
+			}
+		} else {
+			this.selectedDate.set(null);
+		}
+		this.#emitSelectedDate();
+	}
+
+	#emitSelectedDate(): void {
+		const selectedDate = this.selectedDate();
+		if (!this.#safeCompareDate(this.dateFromWriteValue(), selectedDate)) {
+			this.#onChange?.(selectedDate);
+			this.dateFromWriteValue.set(selectedDate);
+		}
+	}
+
+	// The calendar never takes the focus back from an element outside the field, which the user may have tabbed to
+	// before this effect ran: without zone.js, it only runs at the next tick
+	#isFocusOutsideField(): boolean {
+		const focusedElement = document.activeElement;
+		return !!focusedElement && focusedElement !== document.body && !isFocusWithinField(focusedElement, this.#elementRef.nativeElement, this.calendarDialog()?.nativeElement);
 	}
 
 	// The value is a Date in every mode, but two dates are "the same value" only if they belong
@@ -471,6 +461,7 @@ export class DateInputComponent extends AbstractDateComponent implements OnInit,
 		this.selectedDate.set(normalized);
 		this.currentDate.set(normalized);
 		this.tabbableDate.set(normalized);
+		this.#emitSelectedDate();
 		if (!this.isFilterPill) {
 			popoverRef.close();
 			this.inputRef()?.nativeElement.focus();
