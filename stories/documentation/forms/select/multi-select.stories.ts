@@ -493,6 +493,7 @@ export const Establishment = generateStory({
 	},
 	storyPartial: {
 		args: {
+			keepSearchAfterSelection: true,
 			selectedEstablishment: { mode: 'none' },
 		},
 	},
@@ -554,6 +555,7 @@ export const Department = generateStory({
 	},
 	storyPartial: {
 		args: {
+			keepSearchAfterSelection: true,
 			selectedDepartments: { mode: 'none' },
 		},
 	},
@@ -682,7 +684,7 @@ export const JobQualification = generateStory({
 />`,
 	storyPartial: {
 		args: {
-			keepSearchAfterSelection: false,
+			keepSearchAfterSelection: true,
 		},
 	},
 	neededImports: {

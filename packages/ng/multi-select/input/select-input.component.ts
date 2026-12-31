@@ -20,7 +20,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ClearComponent } from '@lucca-front/ng/clear';
-import { getIntlPluralLabel, intlInputOptions, LOCALE_PLURAL_RULES, luBooleanAttribute, luNumberAttribute, LuPluralForms } from '@lucca-front/ng/core';
+import { getIntlPluralLabel, intlInputOptions, isNotNil, LOCALE_PLURAL_RULES, luBooleanAttribute, luNumberAttribute, LuPluralForms } from '@lucca-front/ng/core';
 import { ALuSelectInputComponent, LU_CORE_SELECT_TRANSLATIONS, LuOptionContext, provideLuSelectLabelsAndIds, ɵLuOptionOutletDirective } from '@lucca-front/ng/core-select';
 import { provideLuDialog } from '@lucca-front/ng/dialog';
 import { FILTER_PILL_INPUT_COMPONENT, FilterPillDisplayerDirective, FilterPillLabelDirective } from '@lucca-front/ng/filter-pills/core';
@@ -87,7 +87,13 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 
 	readonly maxValuesShown = input(50, { transform: luNumberAttribute });
 
-	readonly keepSearchAfterSelection = input(false, { transform: luBooleanAttribute });
+	/**
+	 * Keeps the search after a selection instead of clearing it.
+	 * Defaults to `true` with the `establishments`, `departments` and `jobQualifications` directives, `false` otherwise.
+	 */
+	readonly keepSearchAfterSelection = input<boolean | null, boolean | `${boolean}` | '' | null | undefined>(null, {
+		transform: (value) => (isNotNil(value) ? luBooleanAttribute(value) : null),
+	});
 
 	private readonly pluralRules = inject(LOCALE_PLURAL_RULES);
 
@@ -201,7 +207,7 @@ export class LuMultiSelectInputComponent<T> extends ALuSelectInputComponent<T, T
 	}
 
 	public override updateValue(value: T[], skipFocus = false): void {
-		super.updateValue(value, skipFocus, this.keepSearchAfterSelection());
+		super.updateValue(value, skipFocus, this.keepSearchAfterSelection() ?? this.keepSearchByDefault());
 		if (!skipFocus) {
 			this.focusInput();
 		}

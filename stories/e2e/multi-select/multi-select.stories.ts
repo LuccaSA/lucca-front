@@ -1,7 +1,7 @@
 import { createTestStory } from '@/helpers/stories';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { ensurePickerPanelStyles, findPanelOptions, getPanelScrollContainer, isFullyVisibleInPanel, isSelectAllOption, pressArrowKey, waitForAngular } from '@/helpers/test';
-import meta, { SelectAll, Basic, WithClue, ScrollOnOpen, Establishment } from '@/stories/forms/select/multi-select.stories';
+import meta, { SelectAll, Basic, WithClue, ScrollOnOpen, Establishment, MyEstablishment } from '@/stories/forms/select/multi-select.stories';
 
 export default {
 	...meta,
@@ -346,7 +346,8 @@ export const ScrollOnOpenTEST = createTestStory(ScrollOnOpen, async ({ canvasEle
 	});
 });
 
-export const EstablishmentTEST = createTestStory(Establishment, async ({ canvasElement, step }) => {
+// `establishments` keeps the search by default: clearing it is opted into here
+export const EstablishmentTEST = createTestStory({ ...Establishment, args: { ...Establishment.args, keepSearchAfterSelection: false } }, async ({ canvasElement, step }) => {
 	await waitForAngular();
 	const canvas = within(canvasElement);
 	const input = canvas.getByRole('combobox');
@@ -405,5 +406,36 @@ export const EstablishmentTEST = createTestStory(Establishment, async ({ canvasE
 		await waitFor(() => {
 			expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
 		});
+	});
+});
+
+// This story doesn't bind `keepSearchAfterSelection`, so it covers the default of the directive
+export const EstablishmentKeepSearchTEST = createTestStory(MyEstablishment, async ({ canvasElement, step }) => {
+	await waitForAngular();
+	const input = within(canvasElement).getByRole('combobox');
+
+	await step('Selecting an option keeps the search and the filtered options', async () => {
+		await userEvent.click(input);
+		await waitForAngular();
+		const initialCount = (await findPanelOptions()).length;
+		await userEvent.type(input, 'Marseille');
+		await waitFor(async () => {
+			expect((await findPanelOptions()).length).toBeLessThan(initialCount);
+		});
+		const filteredCount = (await findPanelOptions()).length;
+
+		await userEvent.click((await findPanelOptions())[0]);
+		await waitForAngular();
+
+		await expect(input).toHaveValue('Marseille');
+		await expect((await findPanelOptions()).length).toBe(filteredCount);
+	});
+
+	await step('Closing the panel clears the search', async () => {
+		await userEvent.keyboard('{Escape}');
+		await waitFor(() => {
+			expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+		});
+		await expect(input).toHaveValue('');
 	});
 });

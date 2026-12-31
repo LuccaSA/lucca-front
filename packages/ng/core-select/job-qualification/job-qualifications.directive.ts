@@ -38,6 +38,7 @@ export class LuCoreSelectJobQualificationsDirective<T extends LuCoreSelectJobQua
 			selector: (option) => option.job.id,
 			content: LuJobQualificationGroupingComponent,
 		});
+		this.select.keepSearchByDefault.set(true);
 	}
 
 	protected override buildParamsFromClue(clue: string): Observable<Record<string, string | number | boolean>> {
