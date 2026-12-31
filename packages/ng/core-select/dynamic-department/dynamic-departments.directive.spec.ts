@@ -23,11 +23,12 @@ const alone = (department: ILuDepartment): LuDynamicDepartment => ({ ...departme
 @Component({
 	selector: 'lu-dynamic-departments-host',
 	imports: [LuMultiSelectInputComponent, LuCoreSelectDynamicDepartmentsDirective, FormsModule],
-	template: `<lu-multi-select dynamicDepartments [(ngModel)]="value" />`,
+	template: `<lu-multi-select dynamicDepartments clearable [defaultValue]="defaultValue()" [(ngModel)]="value" />`,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class HostComponent {
 	readonly value = signal<LuDynamicDepartment[]>([]);
+	readonly defaultValue = signal<LuDynamicDepartment[] | null>(null);
 	readonly select = viewChild.required<LuMultiSelectInputComponent<ILuDepartment>>(LuMultiSelectInputComponent);
 }
 
@@ -172,6 +173,21 @@ describe(LuCoreSelectDynamicDepartmentsDirective.name, () => {
 
 		const actions = [...rowOf(engineering).querySelectorAll('.listboxOption-content-treeActions .pr-u-mask')].map((action) => action.textContent);
 		expect(actions).toEqual(['Only this department (Ctrl + Enter)', 'Only sub-departments (Shift + Enter)']);
+	}));
+
+	it('should tell a rule from its department alone when comparing with the default value', fakeAsync(() => {
+		host.defaultValue.set([rule(engineering)]);
+		openWith([rule(engineering)]);
+		expect(host.select().isFilterPillDefault()).toBe(true);
+
+		only('parent', engineering);
+		expect(host.value()).toEqual([alone(engineering)]);
+		expect(host.select().isFilterPillDefault()).toBe(false);
+
+		host.select().clearValue(new MouseEvent('click'));
+		settle();
+		expect(host.value()).toEqual([rule(engineering)]);
+		expect(host.select().isFilterPillDefault()).toBe(true);
 	}));
 
 	it('should name a written rule before the tree is loaded', fakeAsync(() => {

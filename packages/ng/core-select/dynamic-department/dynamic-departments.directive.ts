@@ -1,4 +1,4 @@
-import { computed, Directive, forwardRef, inject } from '@angular/core';
+import { computed, Directive, forwardRef, inject, Signal } from '@angular/core';
 import { ALuSelectInputComponent, TreeChildrenInclusion, TreeGenerator, TreeNode, ɵLU_OPTION_TRANSLATIONS, ɵluOptionTranslations } from '@lucca-front/ng/core-select';
 import { LuCoreSelectDepartmentsDirective } from '@lucca-front/ng/core-select/department';
 import { ILuDepartment } from '@lucca-front/ng/department';
@@ -64,6 +64,12 @@ export class LuCoreSelectDynamicDepartmentsDirective<T extends ILuDepartment = I
 		select.treeGenerator = this;
 		select.valueTpl.set(LuDynamicDepartmentDisplayerComponent);
 
+		// Options are matched by id, but a rule and its department selected alone are two different values
+		const hasDefaultDepartments = select.isFilterPillDefault;
+		(select as { isFilterPillDefault: Signal<boolean> }).isFilterPillDefault = computed(
+			() => hasDefaultDepartments() && this.#hasSameInclusions(select.valueSignal() ?? [], select.defaultValue() ?? []),
+		);
+
 		// The panel only absorbs the rows it displays: during a search, a rule can be selected while
 		// some of the departments it covers are filtered out.
 		const updateValue = select.updateValue.bind(select) as typeof select.updateValue;
@@ -90,6 +96,10 @@ export class LuCoreSelectDynamicDepartmentsDirective<T extends ILuDepartment = I
 			return hasSubDepartments || !isKnown ? 'withSubDepartments' : 'name';
 		}
 		return hasSubDepartments ? 'withoutSubDepartments' : 'name';
+	}
+
+	#hasSameInclusions(departments: LuDynamicDepartment<T>[], others: LuDynamicDepartment<T>[]): boolean {
+		return departments.every((department) => others.some((other) => other.id === department.id && other.includeChildren === department.includeChildren));
 	}
 
 	#withoutCovered(departments: LuDynamicDepartment<T>[]): LuDynamicDepartment<T>[] {
