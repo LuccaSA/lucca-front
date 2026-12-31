@@ -175,7 +175,7 @@ export class PopoverDirective implements OnDestroy {
 	#openedOnFocus = false;
 
 	// `undefined` until the panel is rendered
-	#hasTabbableElement?: boolean;
+	#canReceiveFocus?: boolean;
 
 	// For when we need to extend this popover and add some extra providers to the panel
 	protected additionalProviders: Provider[] = [];
@@ -346,8 +346,8 @@ export class PopoverDirective implements OnDestroy {
 			this.#componentRef.mouseLeave$.pipe(takeUntilDestroyed(this.#componentRef.destroyRef), takeUntilDestroyed(this.#destroyRef)).subscribe(() => this.close$.next());
 			// On tooltip enter => trigger open to keep it opened
 			this.#componentRef.mouseEnter$.pipe(takeUntilDestroyed(this.#componentRef.destroyRef), takeUntilDestroyed(this.#destroyRef)).subscribe(() => this.open$.next('hover'));
-			this.#componentRef.hasTabbableElement$.pipe(takeUntilDestroyed(this.#componentRef.destroyRef), takeUntilDestroyed(this.#destroyRef)).subscribe((hasTabbableElement) => {
-				this.#hasTabbableElement = hasTabbableElement;
+			this.#componentRef.canReceiveFocus$.pipe(takeUntilDestroyed(this.#componentRef.destroyRef), takeUntilDestroyed(this.#destroyRef)).subscribe((canReceiveFocus) => {
+				this.#canReceiveFocus = canReceiveFocus;
 				this.#updateDescription();
 			});
 			this.#componentRef.closed$.pipe(take(1), takeUntilDestroyed(this.#componentRef.destroyRef), takeUntilDestroyed(this.#destroyRef)).subscribe(() => {
@@ -358,7 +358,7 @@ export class PopoverDirective implements OnDestroy {
 				this.luPopoverClosed.emit();
 				this.#listenToMouseLeave = false;
 				this.#openedOnFocus = false;
-				this.#hasTabbableElement = undefined;
+				this.#canReceiveFocus = undefined;
 				this.#updateDescription();
 			});
 		}
@@ -389,7 +389,7 @@ export class PopoverDirective implements OnDestroy {
 	#updateDescription(): void {
 		const trigger = this.elementRef.nativeElement;
 
-		if (this.#openedOnFocus && this.#hasTabbableElement) {
+		if (this.#openedOnFocus && this.#canReceiveFocus) {
 			if (!this.#screenReaderDescription) {
 				this.#screenReaderDescription = this.#renderer.createElement('span') as HTMLSpanElement;
 				this.#screenReaderDescription.innerText = this.intl().screenReaderDescription;
@@ -402,7 +402,7 @@ export class PopoverDirective implements OnDestroy {
 		}
 
 		// Keeps the ids already set by the application
-		if (this.#hasTabbableElement === false && this.luPopoverTrigger().includes('focus')) {
+		if (this.#canReceiveFocus === false && this.luPopoverTrigger().includes('focus')) {
 			addAriaReferencedId(trigger, 'aria-describedby', this.ariaControls);
 		} else {
 			removeAriaReferencedId(trigger, 'aria-describedby', this.ariaControls);

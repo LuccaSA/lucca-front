@@ -15,6 +15,13 @@ import { PopoverDirective, PopoverPosition } from './popover.directive';
 class PopoverTestContentComponent {}
 
 @Component({
+	selector: 'lu-popover-test-initial-target',
+	template: '<h2 tabindex="-1" cdkFocusInitial>Title</h2>',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class PopoverTestInitialTargetComponent {}
+
+@Component({
 	selector: 'lu-popover-test',
 	imports: [PopoverDirective],
 	template: `
@@ -649,6 +656,18 @@ describe(PopoverDirective.name, () => {
 			tick(300);
 			// Assert
 			expect(triggerElement.hasAttribute('aria-describedby')).toBe(false);
+		}));
+
+		it('should not describe the trigger with the panel content when its initial target is only focusable', fakeAsync(() => {
+			// Arrange
+			setup({ trigger: 'hover+focus', noCloseButton: true });
+			directive.content.set(PopoverTestInitialTargetComponent);
+			// Act
+			triggerElement.dispatchEvent(new FocusEvent('focus'));
+			tick(300);
+			// Assert
+			expect(triggerElement.hasAttribute('aria-describedby')).toBe(false);
+			expect(triggerElement.querySelector('.pr-u-mask')).not.toBeNull();
 		}));
 
 		it('should close on Shift+Tab from the trigger', fakeAsync(() => {

@@ -9,6 +9,9 @@ import { PopoverFocusTrap } from '../../popover-focus-trap';
 import { POPOVER_CONFIG } from '../../popover-tokens';
 import { LU_POPOVER2_TRANSLATIONS } from '../../popover.translate';
 
+/** Attributes that can make an element of the panel focusable or not. */
+const FOCUSABILITY_ATTRIBUTES = ['disabled', 'tabindex', 'inert', 'hidden', 'href', 'contenteditable'];
+
 @Component({
 	selector: 'lu-popover-content',
 	imports: [ButtonComponent, IconComponent, CdkObserveContent, PortalDirective],
@@ -39,8 +42,8 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 
 	readonly closed$ = new Subject<void>();
 
-	/** Whether the focus can enter the panel, emitted once rendered then each time the content changes. */
-	readonly hasTabbableElement$ = new ReplaySubject<boolean>(1);
+	/** Whether the focus can enter the panel, emitted once rendered then each time the content or its focusability changes. */
+	readonly canReceiveFocus$ = new ReplaySubject<boolean>(1);
 
 	contentChangedDebounceTime = 100;
 
@@ -57,7 +60,13 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 	}
 
 	constructor() {
-		afterNextRender(() => this.hasTabbableElement$.next(this.#focusManager.hasTabbableElement()));
+		afterNextRender(() => {
+			this.#updateCanReceiveFocus();
+			// `cdkObserveContent` ignores attributes: a button that gets disabled would go unnoticed
+			const observer = new MutationObserver(() => this.#updateCanReceiveFocus());
+			observer.observe(this.#elementRef.nativeElement, { attributeFilter: FOCUSABILITY_ATTRIBUTES, subtree: true });
+			this.destroyRef.onDestroy(() => observer.disconnect());
+		});
 
 		// Escape is routed by CDK's keyboard dispatcher rather than listened to on `window`, so only the
 		// topmost overlay reacts to it: a select panel, a dialog or a bottom sheet opened from inside the
@@ -73,7 +82,11 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 
 	contentChanged() {
 		this.config.ref.updatePosition();
-		this.hasTabbableElement$.next(this.#focusManager.hasTabbableElement());
+		this.#updateCanReceiveFocus();
+	}
+
+	#updateCanReceiveFocus(): void {
+		this.canReceiveFocus$.next(this.#focusManager.canReceiveFocus());
 	}
 
 	ngOnDestroy(): void {
@@ -114,6 +127,6 @@ export class PopoverContentComponent implements AfterViewInit, OnDestroy {
 		this.closed$.complete();
 		this.mouseEnter$.complete();
 		this.mouseLeave$.complete();
-		this.hasTabbableElement$.complete();
+		this.canReceiveFocus$.complete();
 	}
 }

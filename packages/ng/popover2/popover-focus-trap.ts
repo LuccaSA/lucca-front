@@ -22,7 +22,17 @@ export class PopoverFocusTrap extends FocusTrap {
 		super(element, checker, inject(NgZone), inject(DOCUMENT), true, injector);
 	}
 
-	hasTabbableElement(): boolean {
-		return Array.from(this._element.querySelectorAll<HTMLElement>('*')).some((element) => this.checker.isFocusable(element) && this.checker.isTabbable(element));
+	/** Whether `focusInitialElement` would find something to focus, without moving the focus. */
+	canReceiveFocus(): boolean {
+		// Like the CDK, an initial target only has to be focusable, and takes over the rest of the panel
+		const initialElement = this._element.querySelector<HTMLElement>('[cdk-focus-initial], [cdkFocusInitial]');
+		if (initialElement) {
+			return this.checker.isFocusable(initialElement) || this.#hasTabbableDescendant(initialElement);
+		}
+		return this.#hasTabbableDescendant(this._element);
+	}
+
+	#hasTabbableDescendant(root: HTMLElement): boolean {
+		return Array.from(root.querySelectorAll<HTMLElement>('*')).some((element) => this.checker.isFocusable(element) && this.checker.isTabbable(element));
 	}
 }

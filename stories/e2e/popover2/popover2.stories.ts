@@ -130,3 +130,42 @@ export const TextOnlyTEST = createTestStory(TextOnly, async ({ canvasElement, st
 		await waitFor(() => expect(screen.queryByText('Text only content')).toBeNull());
 	});
 });
+
+const SingleAction: StoryObj<PopoverStoryArgs> = {
+	name: 'Single action',
+	render: () => ({
+		template: `<button type="button" [luPopover2]="contentRef" luPopoverTrigger="hover+focus" luPopoverNoCloseButton>Trigger</button>
+<ng-template #contentRef>
+	<div class="popover-contentOptional">Panel content <button type="button">Action</button></div>
+</ng-template>
+`,
+	}),
+};
+
+export const SingleActionTEST = createTestStory(SingleAction, async ({ canvasElement, step }) => {
+	await waitForAngular();
+
+	const trigger = await within(canvasElement).findByRole('button', { name: 'Trigger' });
+
+	trigger.focus();
+	const action = await screen.findByRole('button', { name: 'Action' });
+
+	await step('The trigger tells how to enter the panel', async () => {
+		await waitFor(() => expect(trigger).toHaveTextContent('Touche de tabulation pour entrer dans le panneau'));
+		await expect(trigger).not.toHaveAttribute('aria-describedby');
+	});
+
+	await step('Once its only action is disabled, the panel describes the trigger', async () => {
+		action.setAttribute('disabled', '');
+		await waitFor(() => expect(trigger).toHaveAccessibleDescription(/Panel content/));
+		await expect(trigger).not.toHaveTextContent('Touche de tabulation pour entrer dans le panneau');
+	});
+
+	await step('Once enabled again, the panel can be entered', async () => {
+		action.removeAttribute('disabled');
+		await waitFor(() => expect(trigger).toHaveTextContent('Touche de tabulation pour entrer dans le panneau'));
+		await expect(trigger).not.toHaveAttribute('aria-describedby');
+		await userEvent.tab();
+		await expect(action).toHaveFocus();
+	});
+});
