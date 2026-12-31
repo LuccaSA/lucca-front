@@ -39,9 +39,9 @@ export default mergeConfig(createBaseConfig(__dirname), {
 			{
 				// Plain Node ESM scripts: deliberately not extending the Angular base config.
 				test: {
-					name: 'llms-skill',
+					name: 'node-scripts',
 					environment: 'node',
-					include: ['scripts/llms-skill/**/*.spec.mjs', 'scripts/release/**/*.spec.mjs'],
+					include: ['scripts/{bundle-size,llms-skill,perf-runtime,release}/**/*.spec.mjs'],
 				},
 			},
 			// Skills generator project: pure Node specs for scripts/generate-skills
