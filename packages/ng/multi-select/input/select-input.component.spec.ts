@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, LOCALE_ID, Type } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, LOCALE_ID, provideZonelessChangeDetection, signal, Type } from '@angular/core';
 import { ComponentFixture, MetadataOverride, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, NgControl, ReactiveFormsModule } from '@angular/forms';
 import { isNotNil } from '@lucca-front/ng/core';
@@ -691,6 +691,83 @@ describe('LuMultiSelectInputComponent', () => {
 			expect(combobox?.getAttribute('aria-labelledby')).toBe(`${combobox?.id}-label ${value?.id}`);
 			expect(value?.textContent).toContain('test 1');
 		});
+	});
+});
+
+const people: TestEntity[] = ['Alice', 'Bruno', 'Camille', 'Charlotte', 'Denis', 'Eva'].map((name, id) => ({ id, name }));
+
+@Component({
+	selector: 'lu-multi-select-filtered-host',
+	imports: [ReactiveFormsModule, LuMultiSelectInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: ` <lu-multi-select [formControl]="people" [options]="filteredPeople()" (clueChange)="clue.set($event)" /> `,
+})
+class MultiSelectFilteredHostComponent {
+	readonly clue = signal('');
+	readonly filteredPeople = computed(() => people.filter((p) => p.name.toLowerCase().includes(this.clue().toLowerCase())));
+	readonly people = new FormControl<TestEntity[]>([], { nonNullable: true });
+}
+
+// Without zone.js, the options filtered from `clueChange` reach the panel at the next change detection,
+// which a quick Enter can beat
+describe('LuMultiSelectInputComponent zoneless', () => {
+	let fixture: ComponentFixture<MultiSelectFilteredHostComponent>;
+
+	beforeEach(async () => {
+		TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+		fixture = TestBed.createComponent(MultiSelectFilteredHostComponent);
+		await fixture.whenStable();
+	});
+
+	afterEach(() => fixture.destroy());
+
+	function combobox(): HTMLInputElement {
+		return (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('input[role="combobox"]')!;
+	}
+
+	function type(clue: string): void {
+		combobox().value = clue;
+		combobox().dispatchEvent(new Event('input'));
+	}
+
+	function pressEnter(): void {
+		combobox().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true, cancelable: true }));
+	}
+
+	it('should pick the first match of the search when Enter follows the typing at once', async () => {
+		// Arrange
+		combobox().click();
+		await fixture.whenStable();
+
+		// Act
+		type('cha');
+		pressEnter();
+
+		// Assert
+		expect(fixture.componentInstance.people.value).toEqual([people[3]]);
+	});
+
+	it('should pick the first match of the search when the panel was opened just before', () => {
+		// Act
+		combobox().click();
+		type('cha');
+		pressEnter();
+
+		// Assert
+		expect(fixture.componentInstance.people.value).toEqual([people[3]]);
+	});
+
+	it('should pick nothing when the search matches nothing', async () => {
+		// Arrange
+		combobox().click();
+		await fixture.whenStable();
+
+		// Act
+		type('zzz');
+		pressEnter();
+
+		// Assert
+		expect(fixture.componentInstance.people.value).toEqual([]);
 	});
 });
 

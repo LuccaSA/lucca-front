@@ -1,6 +1,7 @@
 import { OverlayConfig, OverlayContainer } from '@angular/cdk/overlay';
 import {
 	afterNextRender,
+	ApplicationRef,
 	ChangeDetectorRef,
 	computed,
 	Directive,
@@ -363,6 +364,7 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 	protected readonly destroyed$ = new Subject<void>();
 
 	private readonly injector = inject(Injector);
+	private readonly appRef = inject(ApplicationRef);
 	private readonly hostElementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
 	constructor() {
@@ -434,6 +436,10 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 				if (this.isPanelOpen) {
 					// Prevent form submission when selecting a value with Enter
 					$event.preventDefault();
+					// Without zone.js, or with coalesced events, the options a consumer filters from the clue just typed
+					// only reach the panel at the next change detection, which Enter can beat: it would then act on the
+					// previous list. Running it first lets the highlight move to the first match as it always does.
+					this.appRef.tick();
 					this.panelRef?.selectCurrentlyHighlightedValue();
 				} else {
 					this.panelRef?.handleKeyManagerEvent($event);
