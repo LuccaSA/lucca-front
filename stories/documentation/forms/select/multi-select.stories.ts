@@ -20,6 +20,7 @@ import {
 } from '@lucca-front/ng/core-select';
 import { LuCoreSelectApiV3Directive, LuCoreSelectApiV4Directive } from '@lucca-front/ng/core-select/api';
 import { LuCoreSelectDepartmentsDirective, provideCoreSelectCurrentDepartmentId } from '@lucca-front/ng/core-select/department';
+import { LuCoreSelectDynamicDepartmentsDirective, LuDynamicDepartment } from '@lucca-front/ng/core-select/dynamic-department';
 import { LuCoreSelectEstablishmentsDirective, provideCoreSelectCurrentEstablishmentId } from '@lucca-front/ng/core-select/establishment';
 import { LuCoreSelectJobQualificationsDirective } from '@lucca-front/ng/core-select/job-qualification';
 import { LuCoreSelectLegalEntitiesEstablishmentsDirective, LuLegalEntityEstablishmentSelection } from '@lucca-front/ng/core-select/legal-entity-establishment';
@@ -55,6 +56,7 @@ type LuMultiSelectInputStoryComponent = LuCoreSelectInputStoryComponent & {
 	selectedAxisSection: LuMultiSelection<{ id: number; name: string }>;
 	selectedEstablishment: LuMultiSelection<{ id: number; name: string }>;
 	selectedDepartments: LuMultiSelection<{ id: number; name: string }>;
+	selectedDynamicDepartments: LuDynamicDepartment[];
 	selectedLegalEntitiesEstablishments: LuLegalEntityEstablishmentSelection;
 	selectedLegalEntities: { id: number; name: string }[];
 	selectLegume(legume: ILegume, legumes: ILegume[]): ILegume[];
@@ -77,6 +79,7 @@ const generateStory = getStoryGenerator<LuMultiSelectInputStoryComponent>({
 		selectedLegumes: HiddenArgType,
 		selectedEstablishment: HiddenArgType,
 		selectedDepartments: HiddenArgType,
+		selectedDynamicDepartments: HiddenArgType,
 		selectedLegalEntities: HiddenArgType,
 		selectedLegalEntitiesEstablishments: HiddenArgType,
 		keepSearchAfterSelection: {
@@ -583,6 +586,30 @@ L’application doit le fournir avec \`provideCoreSelectCurrentDepartmentId(() =
 	},
 });
 
+export const DynamicDepartment = generateStory({
+	name: 'Dynamic Department Select',
+	description: `Avec \`dynamicDepartments\`, sélectionner un département enregistre une règle : elle couvre ses sous-départements actuels et futurs. La valeur est une liste de départements portant \`includeChildren\`.
+
+Les actions d’un département permettent de ne sélectionner que lui, ou que ses sous-départements. Décocher un sous-département remplace la règle par une liste figée.
+
+Cette directive remplace \`departments\` et n’est pas compatible avec \`withSelectAll\`.`,
+	template: `<lu-multi-select
+	dynamicDepartments
+	clearable
+	[(ngModel)]="selectedDynamicDepartments"
+/>
+<pr-story-model-display>{{ selectedDynamicDepartments | json }}</pr-story-model-display>`,
+	neededImports: {
+		'@lucca-front/ng/multi-select': ['LuMultiSelectInputComponent'],
+		'@lucca-front/ng/core-select/dynamic-department': ['LuCoreSelectDynamicDepartmentsDirective'],
+	},
+	storyPartial: {
+		args: {
+			selectedDynamicDepartments: [{ id: 18, name: 'Lucca UK', includeChildren: true }],
+		},
+	},
+});
+
 export const Tree = generateStory({
 	name: 'Tree Select',
 	description: '',
@@ -990,6 +1017,7 @@ const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasI
 				LuCoreSelectTotalCountDirective,
 				LuCoreSelectEstablishmentsDirective,
 				LuCoreSelectDepartmentsDirective,
+				LuCoreSelectDynamicDepartmentsDirective,
 				LuCoreSelectUsersDirective,
 				LuCoreSelectJobQualificationsDirective,
 				LuCoreSelectLegalEntitiesEstablishmentsDirective,

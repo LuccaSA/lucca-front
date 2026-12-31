@@ -1,5 +1,17 @@
 import { TreeNode } from './model';
 
+/**
+ * Lets each selected option say whether it stands for its children, for a tree where a parent can
+ * be selected with what it holds, or alone.
+ */
+export interface TreeChildrenInclusion<T> {
+	/** Whether a selected option covers its children, the ones added later included. */
+	includesChildren(option: T): boolean;
+
+	/** The option to publish for a node, with or without its children. */
+	withInclusion(node: T, includeChildren: boolean): T;
+}
+
 export interface TreeGenerator<T, R extends TreeNode<unknown>> {
 	generateTrees(items: T[]): R[];
 
@@ -17,6 +29,13 @@ export interface TreeGenerator<T, R extends TreeNode<unknown>> {
 	 * to the children known at that moment.
 	 */
 	readonly parentStandsForChildren?: boolean;
+
+	/**
+	 * Read along with `parentStandsForChildren`. Set, a parent can also be selected without its
+	 * children: the "only parent" and "only children" actions are offered, and unchecking a covered
+	 * child leaves a fixed list, parent included. Left out, every selected parent covers its children.
+	 */
+	readonly childrenInclusion?: TreeChildrenInclusion<T>;
 
 	/**
 	 * Whether an option sits somewhere under a branch. A folded branch shows how many of its

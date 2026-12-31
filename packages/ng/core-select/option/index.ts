@@ -6,3 +6,4 @@ export { LuOptionOutletDirective as ɵLuOptionOutletDirective } from './option-o
 export { LuOptionComponent as ɵLuOptionComponent } from './option.component';
 export * from './option.directive';
 export * from './option.token';
+export { LU_OPTION_TRANSLATIONS as ɵLU_OPTION_TRANSLATIONS, luOptionTranslations as ɵluOptionTranslations } from './option.translate';

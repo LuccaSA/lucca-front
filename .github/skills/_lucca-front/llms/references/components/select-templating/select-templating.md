@@ -96,6 +96,7 @@ import { LuCoreSelectTotalCountDirective, LuCoreSelectNoClueDirective, LuDisable
 | Token | Type | Description |
 |-------|------|-------------|
 | `LU_OPTION_CONTEXT` | `ILuOptionContext<unknown>` | — |
+| `LU_OPTION_TRANSLATIONS` | `unknown` | — |
 | `SELECT_PANEL_INSTANCE` | `CoreSelectPanelInstance` | — |
 | `SELECT_RESPONSIVE_DIALOG` | `boolean` | Feature flag gating the responsive dialog system as a whole: below the `XS` breakpoint the select trigger becomes a button and its panel opens as a bottom sheet instead of a popover anchored to the field. It defaults to `false`, so a consumer that provides nothing keeps the anchored popover at every viewport size. Turn it on application-wide with `{ provide: SELECT_RESPONSIVE_DIALOG, useValue: true }`. |
 | `SELECT_ID` | `number` | — |

@@ -55,6 +55,9 @@ export class LuCoreSelectDepartmentsDirective<T extends ILuDepartment = ILuDepar
 	 */
 	readonly #myDepartmentOption = signal<T | null>(null);
 
+	/** The whole tree, as last fetched: the options only hold the branches matching the search. */
+	protected readonly departmentsTree = signal<readonly TreeNode<T>[]>([]);
+
 	constructor() {
 		super();
 		this.select.optionTpl.set(LuDepartmentOptionComponent);
@@ -82,6 +85,7 @@ export class LuCoreSelectDepartmentsDirective<T extends ILuDepartment = ILuDepar
 				params: params ?? {},
 			})
 			.pipe(
+				tap((data) => this.departmentsTree.set(data.children ?? [])),
 				map((data) => ({ myDepartment: this.#getMyDepartmentOption(data.children ?? [], clue), options: this.trim(data.children ?? [], clue) })),
 				tap(({ myDepartment }) => this.#myDepartmentOption.set(myDepartment?.node ?? null)),
 				map(({ myDepartment, options }) => (myDepartment ? [myDepartment, ...options] : options)),

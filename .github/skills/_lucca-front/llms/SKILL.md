@@ -114,6 +114,7 @@ Bouton → API : `./references/components/button/button.md`, Design : `./referen
 - comment
 - container
 - core-select-department
+- core-select-dynamic-department
 - core-select-establishment
 - core-select-job-qualification
 - core-select-legal-entities
