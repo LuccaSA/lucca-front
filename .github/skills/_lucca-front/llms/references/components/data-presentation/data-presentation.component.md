@@ -8,6 +8,10 @@ Mots-clés : donnée, lecture seule, readonly
 
 Component selector : `lu-data-presentation`
 
+### Valeur manquante
+
+Sans contenu projeté, l'input `noValue` affiche un tiret à la place de la valeur. Il s'appuie sur le composant `lu-no-value`, qui ajoute « Non renseigné » pour les lecteurs d'écran.
+
 ### Basic
 
 ```js

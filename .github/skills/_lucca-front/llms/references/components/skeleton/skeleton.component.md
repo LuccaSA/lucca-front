@@ -80,8 +80,10 @@ import { IndexTableComponent, IndexTableHeadComponent, IndexTableRowCellHeaderCo
 
 ### Shape
 
+Component selector : `lu-skeleton-shape`
+
 ```js
-import { SKELETON_SHAPE, SKELETON_SHAPE_SIZE, SkeletonShapeComponent } from '@lucca-front/ng/skeleton';
+import { SkeletonShapeComponent } from '@lucca-front/ng/skeleton';
 ```
 
 ```html
@@ -109,8 +111,10 @@ import { SkeletonTableComponent } from '@lucca-front/ng/skeleton';
 
 ### Text
 
+Component selector : `lu-skeleton-text`
+
 ```js
-import { SKELETON_TEXT_ALIGN, SKELETON_TEXT_STYLE, SkeletonTextComponent } from '@lucca-front/ng/skeleton';
+import { SkeletonTextComponent } from '@lucca-front/ng/skeleton';
 ```
 
 ```html

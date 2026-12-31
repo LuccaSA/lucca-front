@@ -4,7 +4,7 @@
 > Source : `packages/ng/schematics/collection.json`. Liste cumulative.
 > Guidance prose (étapes manuelles, contexte) : `./documentation/deprecated/deprecated.md`.
 
-## 🆕 Nouveaux codemods depuis v22.1.4
+## 🆕 Nouveaux codemods depuis v22.2.0
 
 À envisager en montant **vers** cette version :
 
@@ -13,13 +13,8 @@
 | lu-callout | `ng generate @lucca-front/ng:lu-callout` | Replace HTML callouts (.callout) with lu-callout, and write a migration report |
 | lu-card | `ng generate @lucca-front/ng:lu-card` | Replace the deprecated lu-resource-card with lu-card, and write a migration report |
 | lu-checkbox-switch | `ng generate @lucca-front/ng:lu-checkbox-switch` | Replace the deprecated .checkbox and .switch with lu-checkbox-input and lu-switch-input in a lu-form-field, and write a migration report |
-| lu-label | `ng generate @lucca-front/ng:lu-label` | Replace the deprecated .label with lu-numeric-badge, lu-status-badge or lu-tag, and write a migration report |
 | lu-link | `ng generate @lucca-front/ng:lu-link` | Replace HTML links (.link) with the luLink component, and write a migration report |
 | lu-skeleton | `ng generate @lucca-front/ng:lu-skeleton` | Migrate HTML skeletons to lu-skeleton-text and lu-skeleton-shape, and write a migration report |
-| menu | `ng generate @lucca-front/ng:menu` | Migrate the deprecated .menu classes to .horizontalNavigation. |
-| no-value | `ng generate @lucca-front/ng:no-value` | Replace the dashes of empty Lucca Front table cells with the lu-no-value component |
-| reorder | `ng generate @lucca-front/ng:reorder` | Make cdkDropList lists accessible with luReorder: keyboard and menu moves, announcements |
-| text-size | `ng generate @lucca-front/ng:text-size` | Replace the deprecated .(pr-)u-textXS~XXXL utilities with the body and heading utilities, and write a migration report |
 
 ## Catalogue complet (cumulatif)
 

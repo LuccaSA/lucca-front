@@ -5,6 +5,7 @@
 - Angular
   - Sélection
   - Lien vers un nouvelle page
+  - Valeur manquante
   - Basic
   - Draggable
   - Inject
@@ -52,6 +53,10 @@ L'option `selected` ajoute seulement une checkbox à l'ensemble des lignes du ta
 ### Lien vers un nouvelle page
 
 Dans un tableau, privilégiez l'attribut `external` sur vos liens. L'icône associée n'est alors visible qu'au survol : le tableau la masque automatiquement pour ne pas surcharger des cellules souvent denses.
+
+### Valeur manquante
+
+Dans une cellule sans valeur, utilisons le composant `lu-no-value`. Il affiche un tiret et ne fait rien lire quand il est seul dans la cellule, puisque le lecteur d'écran annonce déjà une cellule vide. L'input `alt` remplace le texte lu.
 
 ### Basic
 
