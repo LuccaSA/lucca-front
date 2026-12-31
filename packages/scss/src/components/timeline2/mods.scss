@@ -1,0 +1,96 @@
+@use '@lucca-front/icons/src/commons/utils/icon';
+@use '@lucca-front/scss/src/commons/utils/media';
+
+@mixin last {
+	&::after {
+		content: none;
+	}
+}
+
+// Toggle of the past steps folded between the first step and the current one
+@mixin fold {
+	--components-timeline2-step-line-backgroundColor: var(--palettes-600, var(--palettes-product-600));
+	--components-timeline2-step-label-color: var(--palettes-700, var(--palettes-product-700));
+
+	// Chevron in place of the dot
+	&::before {
+		@include icon.generate('arrow_chevron_bottom');
+
+		background: none;
+		border: 0;
+		color: var(--components-timeline2-step-label-color);
+		font-size: var(--pr-t-font-fontSize-250);
+		inset-block-start: 0;
+		line-height: var(--pr-t-spacings-250);
+	}
+
+	&::after {
+		inset-block-start: calc(var(--pr-t-spacings-250) + var(--pr-t-spacings-75));
+	}
+
+	&.is-expanded::before {
+		@include icon.generate('arrow_chevron_top');
+	}
+
+	.timeline2-step-label {
+		cursor: pointer;
+		font: var(--pr-t-font-body-S);
+
+		// Only the label changes color, the chevron keeps its own
+		&:hover {
+			color: var(--palettes-800, var(--palettes-product-800));
+		}
+	}
+}
+
+@mixin horizontal {
+	align-items: center;
+	display: flex;
+	gap: var(--pr-t-spacings-300);
+
+	// On small screens, the detail of the current step goes below the dots
+	@include media.max('S') {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: var(--pr-t-spacings-150);
+	}
+
+	.timeline2-list {
+		align-items: center;
+		flex-direction: row;
+		gap: var(--pr-t-spacings-100);
+	}
+
+	.timeline2-step {
+		align-items: center;
+		flex-direction: row;
+		gap: var(--pr-t-spacings-100);
+		padding: var(--pr-t-spacings-25) 0;
+
+		// Dot
+		&::before {
+			flex-shrink: 0;
+			position: static;
+		}
+
+		// Line to the next step
+		&::after {
+			block-size: 2px;
+			inline-size: var(--pr-t-spacings-400);
+			position: static;
+		}
+	}
+
+	// The label stays read by screen readers, and covers the dot to open the popover on hover and show the focus
+	.timeline2-step .timeline2-step-label {
+		block-size: var(--pr-t-spacings-250);
+		border-radius: var(--pr-t-border-radius-full);
+		color: transparent;
+		inline-size: var(--pr-t-spacings-250);
+		inset-block-start: var(--pr-t-spacings-25);
+		inset-inline-start: 0;
+		overflow: hidden;
+		position: absolute;
+		white-space: nowrap;
+	}
+}

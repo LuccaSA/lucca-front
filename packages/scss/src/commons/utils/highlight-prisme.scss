@@ -83,7 +83,7 @@
 	.progressStepper,
 	.segmentedControl,
 	.skipLinks,
-	.timeline,
+	.timeline2,
 	.tableOfContent,
 
 	// Overlays
@@ -221,6 +221,7 @@
 	lu-mobile-navigation,
 	lu-pagination,
 	lu-progress-stepper,
+	lu-timeline,
 	lu-segmented-control,
 	lu-skip-links,
 	lu-table-of-content,
@@ -312,6 +313,7 @@
 	.section,
 	.titleSection,
 	.contentSection,
+	.timeline,
 	lu-skeleton-table {
 		outline: 2px solid red;
 		outline-offset: 3px;

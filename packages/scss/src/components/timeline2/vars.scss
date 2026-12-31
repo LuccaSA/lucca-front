@@ -1,0 +1,7 @@
+@mixin vars {
+	--components-timeline2-step-dot-background: var(--palettes-neutral-0);
+	--components-timeline2-step-dot-borderColor: var(--palettes-neutral-300);
+	--components-timeline2-step-line-backgroundColor: var(--palettes-neutral-100);
+	--components-timeline2-step-label-color: var(--pr-t-color-text-subtle);
+	--components-timeline2-step-label-fontWeight: var(--pr-t-font-fontWeight-regular);
+}

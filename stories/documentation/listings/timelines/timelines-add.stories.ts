@@ -4,6 +4,13 @@ interface TimelinesAddStepStory {}
 
 export default {
 	title: 'Documentation/Listings/Timelines/Add Step',
+	parameters: {
+		docs: {
+			description: {
+				component: '⚠️ Déprécié : remplacer par le composant Timeline (`lu-timeline`).',
+			},
+		},
+	},
 	argTypes: {},
 } as Meta;
 

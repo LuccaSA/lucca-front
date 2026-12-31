@@ -1,0 +1,722 @@
+<table class="demo-QAtable">
+	<tbody>
+		<tr>
+			<td></td>
+			<td>
+				<div class="demo-QAtable-list">HTML</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">Angular</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Default</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Confirmation</span>
+								<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
+								<div class="timeline2-step-description">La banque a refusé le prélèvement : les fonds du compte sont insuffisants.</div>
+								<button type="button" class="button mod-S">Relancer le prélèvement</button>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Virement<span class="pr-u-mask">, à venir</span></span>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline [current]="3">
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" description="Le dossier a été validé sans réserve." />
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Virement" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>First step current</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Réception</span>
+								<p class="timeline2-step-detail">Étape automatique, à réaliser avant le 02/03/2026</p>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Confirmation<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Virement<span class="pr-u-mask">, à venir</span></span>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline>
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" description="Le dossier a été validé sans réserve." />
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Virement" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Last step current</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Confirmation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Virement</span>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline [current]="5">
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" description="Le dossier a été validé sans réserve." />
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Virement" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Current step detail</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Assignee and date</span>
+								<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
+							</li>
+						</ol>
+					</div>
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Assignee only</span>
+								<p class="timeline2-step-detail">À réaliser par Marie Bragoulet</p>
+							</li>
+						</ol>
+					</div>
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Date only</span>
+								<p class="timeline2-step-detail">À réaliser avant le 18/03/2026</p>
+							</li>
+						</ol>
+					</div>
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Automatic</span>
+								<p class="timeline2-step-detail">Étape automatique</p>
+							</li>
+						</ol>
+					</div>
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Automatic with date</span>
+								<p class="timeline2-step-detail">Étape automatique, à réaliser avant le 18/03/2026</p>
+							</li>
+						</ol>
+					</div>
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">No detail</span>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline>
+						<lu-timeline-step label="Assignee and date" assignee="Marie Bragoulet" [date]="d3" />
+					</lu-timeline>
+					<lu-timeline>
+						<lu-timeline-step label="Assignee only" assignee="Marie Bragoulet" />
+					</lu-timeline>
+					<lu-timeline>
+						<lu-timeline-step label="Date only" [date]="d3" />
+					</lu-timeline>
+					<lu-timeline>
+						<lu-timeline-step label="Automatic" automatic />
+					</lu-timeline>
+					<lu-timeline>
+						<lu-timeline-step label="Automatic with date" automatic [date]="d3" />
+					</lu-timeline>
+					<lu-timeline>
+						<lu-timeline-step label="No detail" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Description and action</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Confirmation</span>
+								<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
+								<div class="timeline2-step-description">La banque a refusé le prélèvement : les fonds du compte sont insuffisants.</div>
+								<button type="button" class="button mod-S">Relancer le prélèvement</button>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline>
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Late</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Confirmation <span class="statusBadge mod-M palette-warning">En retard</span></span>
+								<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
+								<div class="timeline2-step-description">La banque a refusé le prélèvement : les fonds du compte sont insuffisants.</div>
+								<button type="button" class="button mod-S">Relancer le prélèvement</button>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Virement<span class="pr-u-mask">, à venir</span></span>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline [current]="3">
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" description="Le dossier a été validé sans réserve." />
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							state="warning"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Virement" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Failed</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current is-critical" aria-current="step">
+								<span class="timeline2-step-label">Confirmation <span class="statusBadge mod-M palette-error">En erreur</span></span>
+								<p class="timeline2-step-detail">Échec le 18/03/2026</p>
+								<div class="timeline2-step-description">La banque a refusé le prélèvement : les fonds du compte sont insuffisants.</div>
+								<button type="button" class="button mod-S">Relancer le prélèvement</button>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Virement<span class="pr-u-mask">, à venir</span></span>
+							</li>
+						</ol>
+					</div>
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current is-critical" aria-current="step">
+								<span class="timeline2-step-label">Failed without date <span class="statusBadge mod-M palette-error">En erreur</span></span>
+								<p class="timeline2-step-detail">À réaliser par Marie Bragoulet</p>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline [current]="3">
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" description="Le dossier a été validé sans réserve." />
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							state="critical"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Virement" />
+					</lu-timeline>
+					<lu-timeline>
+						<lu-timeline-step label="Failed without date" assignee="Marie Bragoulet" state="critical" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Long content</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div style="max-inline-size: 20rem" class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label"
+									>Vérification des pièces justificatives et rapprochement avec le relevé bancaire du mois précédent</span
+								>
+								<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
+								<div class="timeline2-step-description">
+									La banque a refusé le prélèvement : les fonds du compte sont insuffisants. Le salarié a été prévenu par courriel et
+									dispose de dix jours pour régulariser sa situation auprès du service paie.
+								</div>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label"
+									>Vérification des pièces justificatives et rapprochement avec le relevé bancaire du mois précédent<span class="pr-u-mask"
+										>, à venir</span
+									></span
+								>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline style="max-inline-size: 20rem" [current]="2">
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step
+							label="Vérification des pièces justificatives et rapprochement avec le relevé bancaire du mois précédent"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants. Le salarié a été prévenu par courriel et dispose de dix jours pour régulariser sa situation auprès du service paie."
+						/>
+						<lu-timeline-step label="Vérification des pièces justificatives et rapprochement avec le relevé bancaire du mois précédent" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Horizontal</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2 mod-horizontal">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Confirmation</span>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Virement<span class="pr-u-mask">, à venir</span></span>
+							</li>
+						</ol>
+						<div class="timeline2-current">
+							<span class="timeline2-step-label">Confirmation</span>
+							<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
+							<div class="timeline2-step-description">La banque a refusé le prélèvement : les fonds du compte sont insuffisants.</div>
+							<button type="button" class="button mod-S">Relancer le prélèvement</button>
+						</div>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline [current]="3" horizontal>
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" description="Le dossier a été validé sans réserve." />
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Virement" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Horizontal, first and last step current</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2 mod-horizontal">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Réception</span>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Confirmation<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Virement<span class="pr-u-mask">, à venir</span></span>
+							</li>
+						</ol>
+						<div class="timeline2-current">
+							<span class="timeline2-step-label">Réception</span>
+							<p class="timeline2-step-detail">Étape automatique, à réaliser avant le 02/03/2026</p>
+						</div>
+					</div>
+					<div class="timeline2 mod-horizontal">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Confirmation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Virement</span>
+							</li>
+						</ol>
+						<div class="timeline2-current">
+							<span class="timeline2-step-label">Virement</span>
+						</div>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline horizontal>
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" description="Le dossier a été validé sans réserve." />
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Virement" />
+					</lu-timeline>
+					<lu-timeline [current]="5" horizontal>
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" description="Le dossier a été validé sans réserve." />
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Virement" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Horizontal, failed</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2 mod-horizontal">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current is-critical" aria-current="step">
+								<span class="timeline2-step-label">Confirmation</span>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Virement<span class="pr-u-mask">, à venir</span></span>
+							</li>
+						</ol>
+						<div class="timeline2-current">
+							<span class="timeline2-step-label">Confirmation <span class="statusBadge mod-M palette-error">En erreur</span></span>
+							<p class="timeline2-step-detail">Échec le 18/03/2026</p>
+							<div class="timeline2-step-description">La banque a refusé le prélèvement : les fonds du compte sont insuffisants.</div>
+							<button type="button" class="button mod-S">Relancer le prélèvement</button>
+						</div>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline [current]="3" horizontal>
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" description="Le dossier a été validé sans réserve." />
+						<lu-timeline-step
+							label="Confirmation"
+							assignee="Marie Bragoulet"
+							[date]="d3"
+							state="critical"
+							description="La banque a refusé le prélèvement : les fonds du compte sont insuffisants."
+						>
+							<button type="button" luButton size="S">Relancer le prélèvement</button>
+						</lu-timeline-step>
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Virement" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Collapsable, folded</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step mod-fold">
+								<button type="button" class="timeline2-step-label" aria-expanded="false">3 étapes terminées</button>
+							</li>
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Confirmation</span>
+								<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Compensation<span class="pr-u-mask">, à venir</span></span>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Réception des fonds<span class="pr-u-mask">, à venir</span></span>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline [current]="5" collapsable>
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Contrôle" automatic [date]="d1" />
+						<lu-timeline-step label="Rapprochement" assignee="Paul Martin" [date]="d2" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" />
+						<lu-timeline-step label="Confirmation" assignee="Marie Bragoulet" [date]="d3" />
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+						<lu-timeline-step label="Compensation" />
+						<lu-timeline-step label="Réception des fonds" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+		<tr>
+			<td>Collapsable, expanded</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step mod-fold is-expanded">
+								<button type="button" class="timeline2-step-label" aria-expanded="true">3 étapes terminées</button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Contrôle<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Rapprochement<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Confirmation</span>
+								<p class="timeline2-step-detail">À réaliser par Marie Bragoulet avant le 18/03/2026</p>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Compensation<span class="pr-u-mask">, à venir</span></span>
+							</li>
+							<li class="timeline2-step is-future">
+								<span class="timeline2-step-label">Réception des fonds<span class="pr-u-mask">, à venir</span></span>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td></td>
+		</tr>
+		<tr>
+			<td>Collapsable, not folded (less than 2 past steps to fold)</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<div class="timeline2">
+						<ol class="timeline2-list">
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Réception<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-past">
+								<button type="button" class="timeline2-step-label">Contrôle<span class="pr-u-mask">, terminée</span></button>
+							</li>
+							<li class="timeline2-step is-current" aria-current="step">
+								<span class="timeline2-step-label">Rapprochement</span>
+								<p class="timeline2-step-detail">À réaliser par Paul Martin avant le 12/03/2026</p>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Validation<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Confirmation<span class="pr-u-mask">, à venir</span></button>
+							</li>
+							<li class="timeline2-step is-future">
+								<button type="button" class="timeline2-step-label">Paiement<span class="pr-u-mask">, à venir</span></button>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</td>
+			<td>
+				<div class="demo-QAtable-list">
+					<lu-timeline [current]="3" collapsable>
+						<lu-timeline-step label="Réception" automatic [date]="d1" />
+						<lu-timeline-step label="Contrôle" automatic [date]="d1" />
+						<lu-timeline-step label="Rapprochement" assignee="Paul Martin" [date]="d2" />
+						<lu-timeline-step label="Validation" assignee="Paul Martin" [date]="d2" />
+						<lu-timeline-step label="Confirmation" assignee="Marie Bragoulet" [date]="d3" />
+						<lu-timeline-step label="Paiement" assignee="Marie Bragoulet" />
+					</lu-timeline>
+				</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<!-- To tell the ui-diff tool that the page has finished rendering -->
+<span id="ready"></span>

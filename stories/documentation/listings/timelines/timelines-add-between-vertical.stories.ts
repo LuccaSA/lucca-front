@@ -4,6 +4,13 @@ interface TimelinesAddBetweenVerticalStory {}
 
 export default {
 	title: 'Documentation/Listings/Timelines/Add Between Vertical',
+	parameters: {
+		docs: {
+			description: {
+				component: '⚠️ Déprécié : remplacer par le composant Timeline (`lu-timeline`).',
+			},
+		},
+	},
 	argTypes: {},
 } as Meta;
 

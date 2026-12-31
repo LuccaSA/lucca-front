@@ -7,6 +7,13 @@ interface TimelinesDashedStory {
 
 export default {
 	title: 'Documentation/Listings/Timelines/Dashed',
+	parameters: {
+		docs: {
+			description: {
+				component: '⚠️ Déprécié : remplacer par le composant Timeline (`lu-timeline`).',
+			},
+		},
+	},
 	argTypes: {},
 } as Meta;
 

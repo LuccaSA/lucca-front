@@ -1,5 +1,7 @@
 @use 'exports' as *;
 
+// stylelint-disable selector-disallowed-list -- Selectors are all deprecated.
+
 .timeline-step {
 	@layer mods {
 		&:is([aria-current='step']) {

@@ -1,0 +1,38 @@
+@use 'exports' as *;
+
+.timeline2 {
+	@layer components {
+		@include vars;
+		@include component;
+	}
+
+	@layer mods {
+		&.mod-horizontal {
+			@include horizontal;
+		}
+	}
+}
+
+.timeline2-step {
+	@layer mods {
+		&:last-child {
+			@include last;
+		}
+
+		&.mod-fold {
+			@include fold;
+		}
+
+		&.is-past {
+			@include past;
+		}
+
+		&.is-current {
+			@include current;
+		}
+
+		&.is-critical {
+			@include critical;
+		}
+	}
+}

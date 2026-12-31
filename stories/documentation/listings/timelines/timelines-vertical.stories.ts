@@ -7,6 +7,13 @@ interface TimelinesVerticalStory {
 
 export default {
 	title: 'Documentation/Listings/Timelines/Vertical',
+	parameters: {
+		docs: {
+			description: {
+				component: '⚠️ Déprécié : remplacer par le composant Timeline (`lu-timeline`).',
+			},
+		},
+	},
 	argTypes: {
 		number: {
 			control: {

@@ -1,6 +1,8 @@
 @use '@lucca-front/scss/src/commons/utils/reset';
 @use '@lucca-front/scss/src/commons/utils/namespace';
 
+// stylelint-disable selector-disallowed-list -- Selectors are all deprecated.
+
 @mixin component($atRoot: namespace.$defaultAtRoot) {
 	list-style-type: none;
 	padding: 0;

@@ -146,6 +146,8 @@ const ZH_PAGES: Record<string, string> = {
 const SLUG_TO_ZH_NAME: Record<string, string | null> = {
 	// The ZeroHeight Calendar page documents lu-calendar2: the older lu-calendar (@lucca-front/ng/date) has none.
 	calendar: null,
+	// The ZeroHeight Timeline page documents the existing .timeline CSS: the new lu-timeline (.timeline2) has none yet.
+	timeline: null,
 	calendar2: 'Calendar',
 	'activity-feed': 'Activity feed',
 	'app-layout': 'App layout',
