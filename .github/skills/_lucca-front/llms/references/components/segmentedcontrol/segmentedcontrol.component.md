@@ -45,8 +45,7 @@ import { SegmentedControlTabsPanelLabelDirective } from '@lucca-front/ng/segment
 ### Control
 
 ```js
-import { SegmentedControlComponent, SegmentedControlFilterComponent } from '@lucca-front/ng/segmented-control';
-import { SegmentedControlFilterLabelDirective } from '@lucca-front/ng/segmented-control';
+import { SegmentedControlComponent, SegmentedControlFilterComponent, SegmentedControlFilterLabelDirective } from '@lucca-front/ng/segmented-control';
 ```
 
 ```html

@@ -19,7 +19,7 @@
 Component selector : `lu-callout-disclosure`
 
 ```js
-import { CalloutDisclosureComponent, CalloutFeedbackListComponent, CalloutFeedbackItemComponent, CalloutFeedbackItemDescriptionDirective } from "@lucca-front/ng/callout";
+import { CalloutDisclosureComponent, CalloutFeedbackListComponent, CalloutFeedbackItemComponent, CalloutFeedbackItemDescriptionDirective } from '@lucca-front/ng/callout';
 import { ButtonComponent } from '@lucca-front/ng/button';
 ```
 

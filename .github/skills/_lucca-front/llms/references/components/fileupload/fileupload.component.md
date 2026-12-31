@@ -65,10 +65,8 @@ Component selector : `lu-single-file-upload`
 Component selector : `lu-multi-file-upload`
 
 ```js
-import { SingleFileUploadComponent } from '@lucca-front/ng/file-upload';
-import { MultiFileUploadComponent } from '@lucca-front/ng/file-upload';
+import { SingleFileUploadComponent, MultiFileUploadComponent, FileEntryComponent, FileEntryWrapperComponent } from '@lucca-front/ng/file-upload';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { FileEntryComponent, FileEntryWrapperComponent } from '@lucca-front/ng/file-upload';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TextInputComponent } from '@lucca-front/ng/forms';
 import { LuInputDirective } from '@lucca-front/ng/input';
