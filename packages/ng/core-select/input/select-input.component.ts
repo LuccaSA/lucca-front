@@ -436,10 +436,7 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 				if (this.isPanelOpen) {
 					// Prevent form submission when selecting a value with Enter
 					$event.preventDefault();
-					// Without zone.js, or with coalesced events, the options a consumer filters from the clue just typed
-					// only reach the panel at the next change detection, which Enter can beat: it would then act on the
-					// previous list. Running it first lets the highlight move to the first match as it always does.
-					this.appRef.tick();
+					this.renderPendingOptions();
 					this.panelRef?.selectCurrentlyHighlightedValue();
 				} else {
 					this.panelRef?.handleKeyManagerEvent($event);
@@ -464,6 +461,7 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 					$event.preventDefault();
 				}
 				if (this.isPanelOpen) {
+					this.renderPendingOptions();
 					this.panelRef?.handleKeyManagerEvent($event);
 				} else {
 					this.openPanel();
@@ -487,6 +485,16 @@ export abstract class ALuSelectInputComponent<TOption, TValue> implements OnDest
 				}
 				break;
 		}
+	}
+
+	/**
+	 * Without zone.js, or with coalesced events, the panel just opened and the options a consumer filters from
+	 * the clue just typed only render at the next change detection, which a key pressed right after can beat:
+	 * it would then move through, or pick from, the previous list. Running it first lets the highlight move to
+	 * the first match as it always does before the key acts.
+	 */
+	private renderPendingOptions(): void {
+		this.appRef.tick();
 	}
 
 	registerOnChange(onChange: (value: TValue | null) => void): void {

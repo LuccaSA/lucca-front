@@ -757,6 +757,20 @@ describe('LuMultiSelectInputComponent zoneless', () => {
 		expect(fixture.componentInstance.people.value).toEqual([people[3]]);
 	});
 
+	it('should move from the first match when an arrow key follows the typing at once', async () => {
+		// Arrange
+		combobox().click();
+		await fixture.whenStable();
+
+		// Act
+		type('a');
+		combobox().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode: 40, bubbles: true, cancelable: true }));
+		pressEnter();
+
+		// Assert: Alice, Camille, Charlotte, Eva match
+		expect(fixture.componentInstance.people.value).toEqual([people[2]]);
+	});
+
 	it('should pick nothing when the search matches nothing', async () => {
 		// Arrange
 		combobox().click();
