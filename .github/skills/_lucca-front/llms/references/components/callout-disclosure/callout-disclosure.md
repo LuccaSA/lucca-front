@@ -61,13 +61,24 @@ import { CalloutDisclosureComponent } from '@lucca-front/ng/callout';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
 ~ `open` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `headingLevel` input, typed with the new `CALLOUT_HEADING_LEVEL` constant and `CalloutHeadingLevel` type.
+
+##### Deprecated
+
+- `hx` input — use `headingLevel` instead.
+- `CALLOUT_HX` constant and `CalloutHx` type — use `CALLOUT_HEADING_LEVEL` and `CalloutHeadingLevel` instead.
 
 #### 22.1.2
 

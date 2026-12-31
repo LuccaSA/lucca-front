@@ -167,6 +167,15 @@ Si la ressource ne propose aucune action spécifique en dehors de la consultatio
 
 Le clic sur la ligne demeure l'unique point d'entrée.
 
+#### Affichage des actions
+
+Nous affichons les actions d'une ligne seulement au survol de cette ligne. Le bouton d'action rapide et le menu contextuel (icône dots) restent masqués tant que l'utilisateur ne pointe pas la ligne.
+
+Le tableau reste ainsi léger : l'utilisateur lit d'abord les données, pas une rangée d'icônes répétée sur chaque ligne. Pour la même raison, une ligne n'affiche jamais plusieurs icônes d'action côte à côte. Nous gardons une action rapide au plus, suivie du menu contextuel pour les autres actions.
+
+- **Do** : Affichons les actions seulement au survol de la ligne.
+- **Don't** : N'affichons pas les actions en permanence sur chaque ligne.
+
 #### Action rapide
 
 Si une ressource ne possède qu'une seule action métier spécifique et fréquente (ex : « Marquer comme traitée », « Valider »), celle-ci doit être affichée via un bouton en bout de ligne.
@@ -175,19 +184,20 @@ Dans ce cas, on n'affiche pas de menu contextuel. L'action est disponible en un 
 
 Si l'action dépend d'une propriété spécifique à la ressource, il est possible de ne l'afficher que sur les lignes concernées.
 
+Nous n'ajoutons pas de bouton « Modifier » en bout de ligne comme action rapide. Le clic sur la ligne ouvre la ressource et mène à son édition : un crayon à droite répéterait ce clic et ajouterait une icône à chaque ligne.
+
+Les utilisateurs cherchent pourtant souvent le menu contextuel pour modifier. Nous gardons donc l'action « Modifier » dans ce menu, comme second accès. Le clic sur la ligne reste l'entrée principale.
+
+- **Do** : Ouvrons la ressource au clic sur la ligne et plaçons « Modifier » dans le menu contextuel.
+- **Don't** : N'ajoutons pas de bouton « Modifier » en bout de ligne.
+
 #### Le menu contextuel
 
-On utilise un menu contextuel uniquement si la ressource propose une action en plus de l’action de consultation de la ressource.
+On utilise un menu contextuel uniquement si la ressource propose une action en plus de l’action de consultation de la ressource. Le menu contextuel s'affiche uniquement au survol d'une ligne
 
 Si le menu contextuel est présent, il doit obligatoirement inclure l'action de consultation en première position. L’intitulé de cette action doit être “Consulter” accompagné de l’icône `icon-eye`
 
 Si une **action est critique, comme la suppression**, elle doit toujours être placée en dernière position dans un menu contextuel, même si elle est seule, afin d'éviter les clics accidentels.
-
-#### Cas hybride : action rapide et menu contextuel
-
-Lorsque le contexte nécessite d’afficher une action rapide pour optimiser l’expérience utilisateur, on affiche une action métier prioritaire en bouton direct, suivie d'un menu contextuel pour le reste des actions.
-
-Si l'action dépend d'une propriété spécifique à la ressource, il est possible de ne l'afficher que sur les lignes concernées.
 
 #### Action critique
 

@@ -36,3 +36,11 @@ import { OrnamentComponent } from '@lucca-front/ng/ornament';
 - 📝 [Code & implementation](./ornament.component.md)
 
 - 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-ornament-angular-basic--docs)
+
+## Changelog
+
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+Composant introduit (`OrnamentComponent`).

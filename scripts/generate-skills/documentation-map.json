@@ -32,7 +32,6 @@
 	"patterns": [
 		{ "slug": "regles-or", "title": "Nos 10 principes Design", "zhPagePath": "21fd83" },
 		{ "slug": "identification-pages", "title": "Identification des pages", "zhPagePath": "838beb" },
-		{ "slug": "card-et-box", "title": "Card et box", "zhPagePath": "320650" },
 		{ "slug": "dialogs-confirmation", "title": "Dialogs de confirmation", "zhPagePath": "0477a2" },
 		{ "slug": "actions-suppression", "title": "Actions de suppression", "zhPagePath": "501b23" },
 		{ "slug": "emails", "title": "Emails", "zhPagePath": "33b5c2" },

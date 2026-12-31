@@ -126,7 +126,7 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.1.4
 
@@ -150,6 +150,20 @@ import { DropdownActionComponent, DropdownDividerComponent, DropdownGroupCompone
   ~ `luDropdown` : défaut ∅ → undefined
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Changed
+
+- On devices that can hover, the keyboard shortcuts of the options are revealed on hover and focus.
+
+#### 22.1.4
+
+##### Fixed
+
+- `customPositions` are no longer overwritten by the default positions.
+- `luDropdownAlignment` can be bound again (still deprecated, use `customPositions` instead): `left` and `top` now apply the alignment they ask for.
+- A dialog opened from a dropdown item keeps the focus instead of losing it to the dropdown trigger.
 
 #### 22.1.0
 

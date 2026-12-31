@@ -39,8 +39,8 @@ export class ButtonComponent {
 	readonly block = input(false, { transform: luBooleanAttribute });
 
 	/**
-	 * Disables the Button. Also applied automatically when `state` is `loading`.
-	 * When the Button has a tooltip, is loading or is a link, it stays focusable and is disabled with `aria-disabled`: its clicks are ignored
+	 * Disables the Button. Also applied automatically when `state` is `loading` or `success`.
+	 * When the Button has a tooltip, is loading, is in success or is a link, it stays focusable and is disabled with `aria-disabled`: its clicks are ignored
 	 */
 	readonly disabled = input(false, { transform: luBooleanAttribute });
 
@@ -79,14 +79,16 @@ export class ButtonComponent {
 
 	readonly buttonType = computed(() => this.luButton() || this.prButton());
 
-	readonly isDisabled = computed(() => this.disabled() || this.state() === 'loading');
+	readonly #isStateDisabling = computed(() => this.state() === 'loading' || this.state() === 'success');
+
+	readonly isDisabled = computed(() => this.disabled() || this.#isStateDisabling());
 
 	/**
 	 * A disabled button with a tooltip stays focusable so that the tooltip can explain why it is disabled,
-	 * and a loading button stays focusable so that the focus is not lost while it loads.
+	 * and a button in loading or success stays focusable so that the focus is not lost while the state shows.
 	 * A link has no native disabled state: the `disabled` attribute has no effect on it.
 	 */
-	protected readonly isFocusableWhenDisabled = computed(() => this.#isLink || this.state() === 'loading' || !!this.#hostDescription?.describesHost());
+	protected readonly isFocusableWhenDisabled = computed(() => this.#isLink || this.#isStateDisabling() || !!this.#hostDescription?.describesHost());
 
 	readonly #setsAriaDisabled = computed(() => this.isDisabled() && this.isFocusableWhenDisabled());
 

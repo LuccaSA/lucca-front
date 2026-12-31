@@ -1,9 +1,10 @@
 import { OverlayRef } from '@angular/cdk/overlay';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { isNotNil } from '@lucca-front/ng/core';
+import { CoreSelectAddOptionStrategy } from '@lucca-front/ng/core-select';
 import { FormFieldComponent } from '@lucca-front/ng/form-field';
 import { firstValueFrom } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -456,3 +457,130 @@ describe('LuSimpleSelectInputComponent', () => {
 function waitForPanel(componentInstance: LuSimpleSelectInputComponent<Entity>) {
 	return vi.waitUntil(() => isNotNil(componentInstance.panelRef));
 }
+
+const people: TestEntity[] = ['Alice', 'Bruno', 'Camille', 'Charlotte', 'Denis', 'Eva'].map((name, id) => ({ id, name }));
+
+@Component({
+	selector: 'lu-simple-select-filtered-host',
+	imports: [ReactiveFormsModule, LuSimpleSelectInputComponent],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `
+		<lu-simple-select [formControl]="person" [options]="filteredPeople()" (clueChange)="clue.set($event)" [addOptionStrategy]="addOptionStrategy()" (addOption)="addedOption.set($event)" />
+	`,
+})
+class SimpleSelectFilteredHostComponent {
+	readonly addOptionStrategy = signal<CoreSelectAddOptionStrategy>('never');
+	readonly addedOption = signal<string | null>(null);
+	readonly clue = signal('');
+	readonly filteredPeople = computed(() => people.filter((p) => p.name.toLowerCase().includes(this.clue().toLowerCase())));
+	readonly person = new FormControl<TestEntity | null>(null);
+}
+
+// Without zone.js, the options filtered from `clueChange` reach the panel at the next change detection,
+// which a quick Enter can beat
+describe('LuSimpleSelectInputComponent zoneless', () => {
+	let fixture: ComponentFixture<SimpleSelectFilteredHostComponent>;
+
+	beforeEach(async () => {
+		TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+		fixture = TestBed.createComponent(SimpleSelectFilteredHostComponent);
+		await fixture.whenStable();
+	});
+
+	afterEach(() => fixture.destroy());
+
+	function combobox(): HTMLInputElement {
+		return (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('input[role="combobox"]')!;
+	}
+
+	function type(clue: string): void {
+		combobox().value = clue;
+		combobox().dispatchEvent(new Event('input'));
+	}
+
+	function pressEnter(): KeyboardEvent {
+		const event = new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true, cancelable: true });
+		combobox().dispatchEvent(event);
+		return event;
+	}
+
+	it('should pick the first match of the search when Enter follows the typing at once', async () => {
+		// Arrange
+		combobox().click();
+		await fixture.whenStable();
+
+		// Act
+		type('cha');
+		pressEnter();
+
+		// Assert
+		expect(fixture.componentInstance.person.value).toEqual(people[3]);
+	});
+
+	it('should pick the first match of the search when the panel was opened just before', () => {
+		// Act
+		combobox().click();
+		type('cha');
+		pressEnter();
+
+		// Assert
+		expect(fixture.componentInstance.person.value).toEqual(people[3]);
+	});
+
+	it('should pick the option the arrow keys highlighted in the filtered list', async () => {
+		// Arrange
+		combobox().click();
+		type('a');
+		await fixture.whenStable();
+
+		// Act
+		combobox().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode: 40, bubbles: true, cancelable: true }));
+		pressEnter();
+
+		// Assert: Alice, Camille, Charlotte, Eva match
+		expect(fixture.componentInstance.person.value).toEqual(people[2]);
+	});
+
+	it('should move from the first match when an arrow key follows the typing at once', async () => {
+		// Arrange
+		combobox().click();
+		await fixture.whenStable();
+
+		// Act
+		type('a');
+		combobox().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode: 40, bubbles: true, cancelable: true }));
+		pressEnter();
+
+		// Assert: Alice, Camille, Charlotte, Eva match
+		expect(fixture.componentInstance.person.value).toEqual(people[2]);
+	});
+
+	it('should pick nothing when the search matches nothing', async () => {
+		// Arrange
+		combobox().click();
+		await fixture.whenStable();
+
+		// Act
+		type('zzz');
+		const event = pressEnter();
+
+		// Assert
+		expect(event.defaultPrevented).toBe(true);
+		expect(fixture.componentInstance.person.value).toBeNull();
+	});
+
+	it('should add the search when it matches nothing and the add option shows', async () => {
+		// Arrange
+		fixture.componentInstance.addOptionStrategy.set('if-not-empty-clue');
+		combobox().click();
+		await fixture.whenStable();
+
+		// Act
+		type('Zoé');
+		pressEnter();
+
+		// Assert
+		expect(fixture.componentInstance.addedOption()).toBe('Zoé');
+		expect(fixture.componentInstance.person.value).toBeNull();
+	});
+});

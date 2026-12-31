@@ -9,7 +9,7 @@
 			#date
 			luInput
 			class="textField-input-value"
-			(input)="userTextInput.set(date.value)"
+			(input)="textInputChanged(date.value)"
 			(blur)="inputBlurred($event)"
 			(focus)="inputFocused.set(true)"
 			aria-haspopup="dialog"

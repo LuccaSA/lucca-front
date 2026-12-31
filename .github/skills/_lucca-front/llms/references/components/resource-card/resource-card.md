@@ -10,6 +10,7 @@
   - ResourceCardWrapperComponent (component)
 - Related files
 - Changelog
+  - 22.2.0
   - 22.0.0
   - Notes de release (ZeroHeight)
 
@@ -84,7 +85,19 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+`ResourceCardButtonComponent` :
+  ~ `ResourceCardButtonComponent` devient déprécié (since 22.2.0; use CardActionDirective on a `button`: `<button type="button" luCardAction>`. To disable it, set the native `disabled` attribute.)
+`ResourceCardLinkComponent` :
+  ~ `ResourceCardLinkComponent` devient déprécié (since 22.2.0; use CardActionDirective on an `a`: `<a href="…" luCardAction>`. To disable it, remove its `href` instead of setting `disabled`.)
+`ResourceCardComponent` :
+  ~ `ResourceCardComponent` devient déprécié (since 22.2.0; use CardComponent. Drag and drop (`draggable`) has no equivalent yet: it will come to Card with the Reorder component.)
+  ~ `headingLevel` : '1' | '2' | '3' | '4' | '5' | '6' → number, défaut '3' → 3, transform ∅ → luNumberAttribute
+`ResourceCardWrapperComponent` :
+  ~ `ResourceCardWrapperComponent` devient déprécié (since 22.2.0; use CardWrapperComponent. Drag and drop (`draggable`) has no equivalent yet: it will come to Card with the Reorder component.)
 
 ### 22.0.0
 
@@ -100,6 +113,21 @@ import { ResourceCardButtonComponent, ResourceCardLinkComponent, ResourceCardCom
   ~ `draggable` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Changed
+
+- `headingLevel` is typed as a number from 1 to 6.
+- In a `luReorder` list, draggable cards display a `lu-reorder-handle`, which also moves them with the keyboard or a menu.
+
+##### Deprecated
+
+- `lu-resource-card` and `.resourceCard` — use `lu-card` (`.card2`) in a `lu-card-wrapper` (`.card2Wrapper`) instead, and `luCardAction` instead of `luResourceCardAction`.
+
+##### Fixed
+
+- The drag handle renders in apps that don't load the global button CSS.
 
 #### 21.3.0
 

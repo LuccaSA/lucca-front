@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Fixed
+
+- The hidden labels of the start and end inputs are translated, and can be overridden through `intl` (`startDate`, `endDate`).
+
 ### 22.2.0
 
 #### Added

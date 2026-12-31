@@ -100,7 +100,7 @@
 		"description": "Compact callout that shows its detail in a popover."
 	},
 	"card": {
-		"zeroheightPagePath": "878482",
+		"zeroheightPagePath": "22dd79",
 		"storybookFamilies": [
 			"Documentation/Structure/Card2",
 			"Documentation/Listings/Table/Card"
@@ -449,14 +449,6 @@
 	"mobile-push": {
 		"zeroheightPagePath": "268432",
 		"description": "Banner that promotes the Lucca mobile app with store links."
-	},
-	"mobileheader": {
-		"zeroheightPagePath": "6771ab",
-		"description": "Header of a mobile view (HTML/CSS only)."
-	},
-	"mobilenavigation": {
-		"zeroheightPagePath": "337b80",
-		"description": "Bottom navigation of a mobile view (HTML/CSS only)."
 	},
 	"modal": {
 		"zeroheightPagePath": "4068ed",

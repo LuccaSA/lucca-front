@@ -8,6 +8,7 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.2.0
   - 22.1.0
   - 22.0.5
   - 22.0.0
@@ -73,7 +74,11 @@ import { DateRangeInputComponent } from '@lucca-front/ng/date2';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
++ `defaultValue` : unknown
 
 ### 22.1.0
 
@@ -96,6 +101,26 @@ import { DateRangeInputComponent } from '@lucca-front/ng/date2';
 ~ (model) `calendarMode` : CalendarMode → CalendarMode | null
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `defaultValue` input: in a filter pill, the field keeps a neutral look and has no clear button while it holds this value, and clearing it restores this value.
+
+#### 22.1.4
+
+##### Fixed
+
+- Escape on an open calendar closes the calendar only, no longer the dialog around it.
+- The form field label no longer gets `role="presentation"`, which a `label` element does not allow.
+- The component compiles when bound with signal forms (`[formField]`) to a field without a `min()` or `max()` rule.
+
+#### 22.1.3
+
+##### Fixed
+
+- Inner inputs no longer log the NG01354 warning inside a reactive form.
 
 #### 22.1.1
 

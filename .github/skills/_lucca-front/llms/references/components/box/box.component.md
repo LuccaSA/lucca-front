@@ -22,12 +22,15 @@
 
 Mots-clés : boîte, conteneur, encadré
 
+### Box basic
+
 Component selector : `lu-box`
 
-### Box basic
+Component selector : `lu-box-disclosure`
 
 ```js
 import { BoxComponent } from '@lucca-front/ng/box';
+import { BoxDisclosureComponent } from '@lucca-front/ng/box';
 ```
 
 ```html
@@ -62,8 +65,6 @@ import { StatusBadgeComponent } from '@lucca-front/ng/status-badge';
 ```
 
 ## HTML/CSS
-
-Classe CSS : `.box`
 
 ### Arrow
 
@@ -104,6 +105,8 @@ Classe CSS : `.box`
 ```
 
 ### Basic
+
+Classe CSS : `.box`
 
 ```css
 @forward '@lucca-front/scss/src/components/box';
@@ -322,10 +325,11 @@ Classe CSS : `.box`
 
 ### Disclosure basic
 
+Classe CSS : `.boxDisclosure`
+
 ```css
 @forward '@lucca-front/scss/src/components/box';
 @forward '@lucca-front/scss/src/components/boxDisclosure';
-@forward '@lucca-front/scss/src/components/listing';
 ```
 
 ```html
@@ -349,10 +353,11 @@ Classe CSS : `.box`
 
 ### Disclosure themes
 
+Classe CSS : `.boxDisclosure`
+
 ```css
 @forward '@lucca-front/scss/src/components/box';
 @forward '@lucca-front/scss/src/components/boxDisclosure';
-@forward '@lucca-front/scss/src/components/listing';
 ```
 
 ```html

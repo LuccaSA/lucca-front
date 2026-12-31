@@ -9,6 +9,7 @@
   - SegmentedControlComponent (component)
 - Related files
 - Changelog
+  - 22.2.0
   - 22.0.5
   - 22.0.0
   - Notes de release (ZeroHeight)
@@ -60,7 +61,13 @@ import { SegmentedControlFilterLabelDirective, SegmentedControlFilterComponent, 
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
++ directive `SegmentedControlFilterLabelDirective` ([luSegmentedControlFilterLabel])
+`SegmentedControlFilterComponent` :
+  + `numericBadge` : unknown
 
 ### 22.0.5
 
@@ -76,6 +83,22 @@ import { SegmentedControlFilterLabelDirective, SegmentedControlFilterComponent, 
   ~ `vertical` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `luSegmentedControlFilterLabel` directive to project the label of `lu-segmented-control-filter`, and `numericBadge` input for a counter.
+
+##### Removed
+
+- `.viewTabs`, `.viewTabs-item`, `.viewTabs-item-tab` and `.viewTabs_panel` classes, deprecated since 18.2.1 — use `.segmentedControl` instead.
+
+#### 22.1.4
+
+##### Fixed
+
+- A trailing disclosure button no longer touches the edge of its tab.
 
 #### 22.1.1
 

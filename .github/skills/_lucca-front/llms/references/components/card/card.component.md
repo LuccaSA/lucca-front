@@ -25,10 +25,11 @@
 
 ### Basic
 
+Component selector : `lu-card`
+
 ```js
-import { LOCALE_ID } from '@angular/core';
+import { CardActionDirective, CardComponent } from '@lucca-front/ng/card';
 import { BubbleIconComponent } from '@lucca-front/ng/bubble-icon';
-import { CARD_HEADING_LEVEL, CARD_SIZE, CardActionDirective, CardComponent } from '@lucca-front/ng/card';
 ```
 
 ```html
@@ -40,12 +41,12 @@ import { CARD_HEADING_LEVEL, CARD_SIZE, CardActionDirective, CardComponent } fro
 
 ### Wrapper
 
+Component selector : `lu-card-wrapper`
+
 ```js
-import { CdkDrag, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
-import { LOCALE_ID } from '@angular/core';
+import { CardWrapperComponent, CardActionDirective, CardComponent } from '@lucca-front/ng/card';
 import { ButtonComponent } from '@lucca-front/ng/button';
-import { CARD_HEADING_LEVEL, CARD_SIZE, CardActionDirective, CardComponent, CardWrapperComponent } from '@lucca-front/ng/card';
-import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucca-front/ng/reorder';
+import { ReorderDirective, ReorderItemLabelDirective } from '@lucca-front/ng/reorder';
 ```
 
 ```html
@@ -69,6 +70,8 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 
 ### Basic
 
+Classe CSS : `.card2`
+
 ```css
 @forward '@lucca-front/scss/src/components/card';
 @forward '@lucca-front/scss/src/components/card2';
@@ -82,6 +85,8 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 ```
 
 ### Button disabled
+
+Classe CSS : `.card2`
 
 ```css
 @forward '@lucca-front/scss/src/components/card';
@@ -97,6 +102,8 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 
 ### Button
 
+Classe CSS : `.card2`
+
 ```css
 @forward '@lucca-front/scss/src/components/card';
 @forward '@lucca-front/scss/src/components/card2';
@@ -111,9 +118,10 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 
 ### Drag and drop
 
+Classe CSS : `.card2`
+
 ```css
 @forward '@lucca-front/scss/src/components/card';
-@forward '@lucca-front/scss/src/components/button';
 @forward '@lucca-front/scss/src/components/card2';
 ```
 
@@ -185,9 +193,10 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 
 ### Illustration
 
+Classe CSS : `.card2`
+
 ```css
 @forward '@lucca-front/scss/src/components/card';
-@forward '@lucca-front/scss/src/components/bubbleIcon';
 @forward '@lucca-front/scss/src/components/card2';
 ```
 
@@ -224,6 +233,8 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 
 ### Size
 
+Classe CSS : `.card2`
+
 ```css
 @forward '@lucca-front/scss/src/components/card';
 @forward '@lucca-front/scss/src/components/card2';
@@ -238,9 +249,10 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 
 ### Action
 
+Classe CSS : `.card2Wrapper`
+
 ```css
 @forward '@lucca-front/scss/src/components/card';
-@forward '@lucca-front/scss/src/components/button';
 @forward '@lucca-front/scss/src/components/card2';
 ```
 
@@ -266,9 +278,10 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 
 ### Grid
 
+Classe CSS : `.card2Wrapper`
+
 ```css
 @forward '@lucca-front/scss/src/components/card';
-@forward '@lucca-front/scss/src/components/bubbleIcon';
 @forward '@lucca-front/scss/src/components/card2';
 ```
 
@@ -365,6 +378,8 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 
 ### Plain
 
+Classe CSS : `.card2Wrapper`
+
 ```css
 @forward '@lucca-front/scss/src/components/card';
 @forward '@lucca-front/scss/src/components/card2';
@@ -390,6 +405,8 @@ import { ReorderDirective, ReorderEvent, ReorderItemLabelDirective } from '@lucc
 ```
 
 ### Wrapper
+
+Classe CSS : `.card2Wrapper`
 
 ```css
 @forward '@lucca-front/scss/src/components/card';

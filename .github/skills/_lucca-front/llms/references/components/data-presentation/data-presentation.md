@@ -38,12 +38,12 @@ import { DataPresentationComponent } from '@lucca-front/ng/form-field';
 ## Related files
 
 - 📝 [Code & implementation](./data-presentation.component.md)
-
+- 🎨 [Design guidelines](./data-presentation.design.md)
 - 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-forms-data-presentation-angular-basic--docs)
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 

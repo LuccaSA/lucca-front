@@ -49,7 +49,14 @@ import { LuCoreSelectEstablishmentsDirective } from '@lucca-front/ng/core-select
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
++ `displayMyEstablishmentOption` : boolean
++ provider `provideCoreSelectCurrentEstablishmentId` : (factory: () => number): Provider
++ token `LU_CORE_SELECT_ESTABLISHMENT_TRANSLATIONS` : unknown
++ token `LU_CORE_SELECT_CURRENT_ESTABLISHMENT_ID` : number
 
 ### 22.1.1
 

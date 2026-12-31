@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Fixed
+
+- `lu-skeleton-text` no longer disappears in a horizontal flex container.
+
 ### 22.2.0
 
 #### Added

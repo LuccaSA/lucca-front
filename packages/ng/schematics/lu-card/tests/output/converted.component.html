@@ -1,0 +1,22 @@
+<lu-card-wrapper grid size="S">
+	@for (item of items; track item.id) {
+		<lu-card headingLevel="2">
+			<div cardHeaderStartSlot><lu-icon icon="officeBuilding" /></div>
+			<a [routerLink]="item.url" luCardAction>{{ item.name }}</a>
+			<p>{{ item.description }}</p>
+		</lu-card>
+	}
+</lu-card-wrapper>
+
+<lu-card size="S" class="app-card">
+	<button type="button" luCardAction [disabled]="locked" (click)="open()">Open</button>
+</lu-card>
+
+<lu-card>
+	<a href="/settings" luCardAction>Settings</a>
+	 {{ description }}
+</lu-card>
+
+<lu-card>
+	<button type="button" luCardAction>Enabled</button>
+</lu-card>
