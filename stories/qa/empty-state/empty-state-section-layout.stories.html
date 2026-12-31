@@ -1,0 +1,175 @@
+@switch (layout()) {
+	@case ("box") {
+		<div class="divider">HTML</div>
+		<div class="box">
+			<section class="emptyState">
+				<div class="emptyState-container">
+					<div class="emptyState-content">
+						<span
+							class="emptyState-content-icon bubbleIllustration mod-action mod-L"
+							aria-hidden="true"
+							[innerHtml]="cdnUrl + '/transverse/prisme/visuals/bubble-illustration/calendar.svg' | luSafeExternalSvg"
+						></span>
+						<div class="emptyState-content-text">
+							<h3 class="emptyState-content-heading">Empty State</h3>
+							<p class="emptyState-content-description">
+								Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+		<div class="divider">Angular</div>
+		<div class="box">
+			<lu-empty-state-section
+				illustration="calendar"
+				heading="Empty State"
+				description="Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus."
+			/>
+		</div>
+	}
+	@case ("container") {
+		<div class="divider">HTML</div>
+		<div class="container">
+			<section class="emptyState">
+				<div class="emptyState-container">
+					<div class="emptyState-content">
+						<span
+							class="emptyState-content-icon bubbleIllustration mod-action mod-L"
+							aria-hidden="true"
+							[innerHtml]="cdnUrl + '/transverse/prisme/visuals/bubble-illustration/calendar.svg' | luSafeExternalSvg"
+						></span>
+						<div class="emptyState-content-text">
+							<h3 class="emptyState-content-heading">Empty State</h3>
+							<p class="emptyState-content-description">
+								Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+		<div class="divider">Angular</div>
+		<div class="container">
+			<lu-empty-state-section
+				illustration="calendar"
+				heading="Empty State"
+				description="Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus."
+			/>
+		</div>
+	}
+	@case ("dataTable") {
+		<lu-app-layout>
+			<ng-container appLayoutNavSide>
+				<div style="background-color: var(--palettes-navigation-800); block-size: 100%; inline-size: 15rem"></div>
+			</ng-container>
+			<lu-main-layout>
+				<lu-main-layout-block>
+					<lu-container>
+						<div class="divider">HTML</div>
+						<div class="dataTableWrapper">
+							<table class="dataTable" role="presentation" style="min-inline-size: 80rem">
+								<thead class="dataTable-head" inert="inert">
+									<tr class="dataTable-head-row">
+										<th class="dataTable-head-row-cell">Label</th>
+										<th class="dataTable-head-row-cell">Label</th>
+										<th class="dataTable-head-row-cell">Label</th>
+									</tr>
+								</thead>
+								<tbody class="dataTable-body">
+									<tr class="dataTable-body-row">
+										<td class="dataTable-body-row-cell" colspan="3">
+											<section class="emptyState">
+												<div class="emptyState-container">
+													<div class="emptyState-content">
+														<span
+															class="emptyState-content-icon bubbleIllustration mod-action mod-L"
+															aria-hidden="true"
+															[innerHtml]="cdnUrl + '/transverse/prisme/visuals/bubble-illustration/calendar.svg' | luSafeExternalSvg"
+														></span>
+														<div class="emptyState-content-text">
+															<h3 class="emptyState-content-heading">Empty State</h3>
+															<p class="emptyState-content-description">
+																Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile
+																diversitate flatus.
+															</p>
+														</div>
+													</div>
+												</div>
+											</section>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</lu-container>
+				</lu-main-layout-block>
+				<lu-main-layout-block>
+					<lu-container>
+						<div class="divider">Angular</div>
+						<div class="dataTableWrapper">
+							<table class="dataTable" role="presentation" style="min-inline-size: 80rem">
+								<thead class="dataTable-head" inert="inert">
+									<tr class="dataTable-head-row">
+										<th class="dataTable-head-row-cell">Label</th>
+										<th class="dataTable-head-row-cell">Label</th>
+										<th class="dataTable-head-row-cell">Label</th>
+									</tr>
+								</thead>
+								<tbody class="dataTable-body">
+									<tr class="dataTable-body-row">
+										<td class="dataTable-body-row-cell" colspan="3">
+											<lu-empty-state-section
+												illustration="calendar"
+												heading="Empty State"
+												description="Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus."
+											/>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</lu-container>
+				</lu-main-layout-block>
+			</lu-main-layout>
+		</lu-app-layout>
+	}
+	@case ("pageInContainer") {
+		<div class="divider">HTML</div>
+		<div class="container">
+			<section class="emptyState mod-page">
+				<div class="emptyState-container">
+					<div class="emptyState-content">
+						<div
+							class="emptyState-content-icon"
+							aria-hidden="true"
+							[innerHtml]="cdnUrl + '/lucca-front/assets/empty-states/message/medal-01.svg' | luSafeExternalSvg"
+						></div>
+						<div class="emptyState-content-text">
+							<h3 class="emptyState-content-heading">Empty State</h3>
+							<p class="emptyState-content-description">
+								Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+		<div class="divider">Angular</div>
+		<div class="container">
+			<lu-empty-state-page
+				heading="Empty State"
+				description="Flatus obsequiorum potest inanes pomerium obsequiorum credi homines vero caelibes orbos potest vile diversitate flatus."
+				icon="{{ cdnUrl }}/lucca-front/assets/empty-states/message/medal-01.svg"
+				topRightBackground="{{ cdnUrl }}/lucca-front/assets/empty-states/poplee/bubbles-top-right-01.svg"
+				topRightForeground="{{ cdnUrl }}/lucca-front/assets/empty-states/generic/coffee-01.svg"
+				bottomLeftBackground="{{ cdnUrl }}/lucca-front/assets/empty-states/poplee/bubbles-bottom-left-01.svg"
+				bottomLeftForeground="{{ cdnUrl }}/lucca-front/assets/empty-states/poplee/core-hr-01.svg"
+			/>
+		</div>
+	}
+}
+
+<!-- To tell the ui-diff tool that the page has finished rendering -->
+<span id="ready"></span>

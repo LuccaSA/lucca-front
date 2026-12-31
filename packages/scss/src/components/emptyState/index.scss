@@ -24,15 +24,26 @@
 			@include center;
 		}
 
-		// stylelint-disable-next-line selector-disallowed-list -- Deprecated: .table &. Kept for consumer overrides.
-		.table &,
-		.indexTable &,
-		.dataTable & {
-			@include insideTable;
+		.container &:not(.mod-page) {
+			@include insideContainer;
 		}
 
-		.container & {
-			@include insideContainer;
+		// After .container, with the same specificity: a table keeps its sticky geometry inside a container.
+		// stylelint-disable-next-line selector-disallowed-list -- Deprecated: .table &. Kept for consumer overrides.
+		.table &:not(.mod-page) {
+			@include insideTable('var(--pr-t-spacings-150)'); // Inline part of --components-table-padding
+		}
+
+		.indexTable &:not(.mod-page) {
+			@include insideTable('var(--components-indexTable-padding) + var(--components-indexTable-cell-paddingInline)');
+		}
+
+		.dataTableWrapper .dataTable & {
+			@include insideDataTable;
+		}
+
+		.dataTableWrapper.mod-noOverflow .dataTable & {
+			@include insideTable('var(--components-dataTable-cell-padding-inline)');
 		}
 
 		&:has(.emptyState-illustration:not(:empty)) {

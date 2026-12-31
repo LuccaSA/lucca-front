@@ -55,11 +55,26 @@
 	}
 }
 
-@mixin insideTable {
+// The page or the main layout scrolls (index table, deprecated table, data table without overflow): the container sticks from where it naturally sits (container gutter, table and cell paddings, empty state padding),
+// so it never moves while scrolling, and keeps the same gutter on both sides. 100cqi is the scrolling main layout, or the viewport without one.
+@mixin insideTable($tablePaddingInline) {
+	$gutter: 'var(--commons-container-paddingInline) + #{$tablePaddingInline} + var(--pr-t-spacings-200)';
+
+	--components-emptyState-container-maxWidth: calc(100cqi - var(--commons-navSide-width) - (#{$gutter}) * 2);
+	--components-emptyState-container-left: calc(var(--commons-navSide-width) + #{$gutter});
+	--components-emptyState-container-position: sticky;
+}
+
+// The table wrapper scrolls: the container sticks from the wrapper edge. The wrapper width is not known in CSS:
+// it is taken as a full-width table in a container, inside the scrolling main layout (100cqi) or the viewport.
+@mixin insideDataTable {
+	--components-emptyState-container-maxWidth: calc(100cqi - var(--commons-navSide-width) - var(--commons-container-paddingInline) * 2 - var(--pr-t-spacings-400) * 2 - 1px * 2); // 1px: wrapper borders
+	--components-emptyState-container-left: var(--pr-t-spacings-400);
 	--components-emptyState-container-position: sticky;
 }
 
 @mixin insideContainer {
+	--components-emptyState-container-maxWidth: none;
 	--components-emptyState-container-left: auto;
 }
 
