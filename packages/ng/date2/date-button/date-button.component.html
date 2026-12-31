@@ -1,0 +1,33 @@
+<button type="button" luButton="outlined" [size]="size()" [disabled]="todayDisabled()" (click)="selectToday()">{{ todayLabel }}</button>
+<button
+	type="button"
+	luButton="outlined"
+	aria-haspopup="dialog"
+	[size]="size()"
+	[disabled]="disabled()"
+	[luPopover2]="panel"
+	[luPopoverAnchor]="elementRef"
+	luPopoverNoCloseButton
+	[customPositions]="popoverPositions"
+	(luPopoverClosed)="onTouched?.()"
+	#popoverRef="luPopover2"
+>
+	<lu-icon class="pr-u-displayFlex" icon="calendarDate" [alt]="intl().pickDate" />
+</button>
+
+<ng-template #panel>
+	<div class="popover-contentOptional">
+		<lu-date-input
+			luDateButtonInput
+			[intl]="intl()"
+			[mode]="mode()"
+			[min]="min()"
+			[max]="max()"
+			[getCellInfo]="getCellInfo()"
+			[hideWeekend]="hideWeekend()"
+			[ngModel]="value()"
+			(ngModelChange)="dateChanged($event, !!dateModel.valid)"
+			#dateModel="ngModel"
+		/>
+	</div>
+</ng-template>

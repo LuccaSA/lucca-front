@@ -1,5 +1,24 @@
 import { isNil } from '@lucca-front/ng/core';
-import { Day, FirstWeekContainsDate, isSameDay, isSameMonth, isSameWeek, isSameYear, lightFormat, parse, startOfDecade, startOfMonth, startOfYear, WeekOptions } from 'date-fns';
+import {
+	addDays,
+	Day,
+	FirstWeekContainsDate,
+	isAfter,
+	isBefore,
+	isSameDay,
+	isSameMonth,
+	isSameWeek,
+	isSameYear,
+	lightFormat,
+	max as latest,
+	parse,
+	startOfDay,
+	startOfDecade,
+	startOfMonth,
+	startOfWeek,
+	startOfYear,
+	WeekOptions,
+} from 'date-fns';
 import { CalendarWeekDay, CalendarWeekInfo } from './calendar.token';
 import { CalendarMode } from './calendar2/calendar-mode';
 import { OpenDateRange, OpenDateRangeInput } from './calendar2/open-date-range';
@@ -53,6 +72,66 @@ export function compareCalendarPeriods(mode: CalendarMode, a: Date, b: Date): bo
 
 export function startOfPeriod(mode: CalendarMode | null, date: Date): Date {
 	return mode ? modeToPeriodStart[mode](date) : date;
+}
+
+// The emitted value is always the start of the day, or the middle of the week in week mode.
+export function normalizeDate(mode: CalendarMode, date: Date, weekOptions: WeekOptions): Date {
+	return mode === 'week' ? addDays(startOfWeek(date, weekOptions), 3) : startOfDay(date);
+}
+
+// Date of the calendar cell a date is picked from, the one given to getCellInfo.
+export function getCellDate(mode: CalendarMode, date: Date, weekOptions: WeekOptions): Date {
+	switch (mode) {
+		case 'week':
+			// A week is picked from its first day in the displayed month
+			return latest([startOfWeek(date, weekOptions), startOfMonth(date)]);
+		case 'month':
+			return startOfMonth(date);
+		case 'year':
+			return startOfYear(date);
+		default:
+			return startOfDay(date);
+	}
+}
+
+export function isAfterMin(date: Date, min: Date | null, mode: CalendarMode, weekOptions: WeekOptions): boolean {
+	if (!min) {
+		return true;
+	}
+
+	switch (mode) {
+		case 'day':
+			return startOfDay(min).getTime() <= startOfDay(date).getTime();
+		case 'week':
+			// In week mode the emitted value is the start of the week, so min applies to it
+			return startOfWeek(date, weekOptions).getTime() >= min.getTime();
+		case 'month':
+			return isBefore(startOfMonth(min), startOfMonth(date)) || isSameMonth(min, date);
+		case 'year':
+			return min.getFullYear() <= date.getFullYear();
+		default:
+			return true;
+	}
+}
+
+export function isBeforeMax(date: Date, max: Date | null, mode: CalendarMode, weekOptions: WeekOptions): boolean {
+	if (!max) {
+		return true;
+	}
+
+	switch (mode) {
+		case 'day':
+			return startOfDay(max).getTime() >= startOfDay(date).getTime();
+		case 'week':
+			// In week mode the emitted value is the start of the week, so max applies to it
+			return startOfWeek(date, weekOptions).getTime() <= max.getTime();
+		case 'month':
+			return isAfter(startOfMonth(max), startOfMonth(date)) || isSameMonth(max, date);
+		case 'year':
+			return max.getFullYear() >= date.getFullYear();
+		default:
+			return true;
+	}
 }
 
 function stringToDateISO(value: string): Date {
