@@ -1,6 +1,6 @@
 ---
 name: release
-description: 'Prépare la sortie d’une version Lucca Front (`/release 22.1`, `/release 22.0.6`) : changelog GitHub, CHANGELOG.md des composants, contenu ZeroHeight de la skill lucca-front, PR de sync vers les releases en cours (patch, puis mineure ou majeure une fois sortie), pour une mineure ou une majeure PR release → master, utilitaire highlight-prisme, glossaire des inputs et propositions de migrations.'
+description: 'Prépare la sortie d’une version Lucca Front (`/release 22.1`, `/release 22.0.6`) : changelog GitHub, CHANGELOG.md des composants, contenu ZeroHeight de la skill lucca-front, PR de sync vers les releases en cours (patch, puis mineure ou majeure une fois sortie), pour une mineure ou une majeure PR release → master, utilitaire highlight-prisme, glossaire des inputs, liste UI diff et propositions de migrations.'
 argument-hint: '<version> (ex. 22.1, 23.0, 22.0.6)'
 disable-model-invocation: true
 ---
@@ -275,7 +275,44 @@ Les modifications du glossaire suivent le même déroulé que l'étape 2, sur un
 - titre `docs: update the input names directory for X.Y`
 - base `release/X.Y`, milestone `X.Y`, label `:book: Documentation changes`.
 
-S'il n'y a rien à changer, le dire et passer à l'étape 5.
+S'il n'y a rien à changer, le dire et passer à l'étape 4 ter.
+
+---
+
+## Étape 4 ter — Liste UI diff (mineure / majeure)
+
+L'outil d'UI diff capture les stories QA listées dans un Google Sheet interne, une ligne par story : `Path`, `Login`, `Description`, `DelayBeforeCaptureInMs`, `FullPage`, `DisableAnimations`. Cette étape y ajoute les stories QA créées pendant le cycle et retire celles qui n'existent plus.
+
+### Prérequis
+
+- Le serveur MCP `mcp-gateway-sheets` connecté (outils `get_spreadsheet`, `get_sheet_values`, `update_values`, `update_spreadsheet`). Sinon, sauter l'étape et le dire dans le rapport.
+- L'id du Sheet dans la variable d'environnement `LF_UIDIFF_SHEET_ID` (`echo "$LF_UIDIFF_SHEET_ID"`). Absente : demander le lien du Sheet ; l'id est entre `/d/` et `/edit`. Ne jamais l'écrire dans le repo, qui est public.
+
+### Détecter
+
+```bash
+# Stories QA créées ou disparues pendant le cycle
+node .claude/skills/release/scripts/qa-stories.mjs origin/release/X.Y --since <PREV_TAG>
+# Toutes les stories QA de la branche
+node .claude/skills/release/scripts/qa-stories.mjs origin/release/X.Y
+```
+
+Chaque story est `{ id, description, file }`. Lire le Sheet (`get_spreadsheet` pour le nom et le `sheetId` de la feuille, puis `get_sheet_values` sur ses colonnes `A:H`) : l'id d'une ligne est entre `?path=/story/` et le `&` suivant.
+
+- **À ajouter** : les `added` du premier appel absents du Sheet. Seulement eux : une story plus ancienne que `PREV_TAG` absente du Sheet en a été écartée volontairement, ne pas la reproposer.
+- **À supprimer** : toute ligne du Sheet dont l'id ne figure pas dans le second appel, quel que soit son âge.
+
+### Présenter
+
+Un tableau, une ligne par proposition : action (ajouter / supprimer), id, description, ligne du Sheet pour une suppression. Demander lesquelles appliquer ; l'utilisateur peut en écarter, ou donner des réglages propres à une story (`FullPage`, délai, `DisableAnimations`). S'il n'y a rien à proposer, le dire et passer à l'étape 5.
+
+### Appliquer
+
+- **Ajout** : sous la dernière ligne remplie, avec `update_values` sur une plage explicite (`'<feuille>'!A<n>:F<m>`) : `?path=/story/<id>&panel=false&nav=false`, `Login` vide, la `description` du script, `1500`, `false`, `false` (booléens, pas de texte), sauf réglage donné.
+- **Suppression** : relire chaque ligne visée pour vérifier son contenu, puis `update_spreadsheet` avec un `deleteDimension` par ligne, de la plus basse à la plus haute (les numéros ne bougent pas en cours de route).
+- **Tri** : `update_spreadsheet` avec un `sortRange` sur les lignes de données (de la 2e à la dernière) et toutes les colonnes (`A:Z`), par `Description` croissante : chaque ligne garde ses réglages et ses colonnes annexes.
+
+Relire le Sheet pour vérifier, puis passer à l'étape 5.
 
 ---
 
@@ -314,8 +351,9 @@ Une fois le choix fait, lancer le skill `generate-migration-skill` pour la versi
 Court, dans cet ordre :
 
 1. Le changelog GitHub en bloc markdown à copier-coller (étape 1), avec le compte de PRs et les PRs encore ouvertes.
-2. Les liens des PR ouvertes ou existantes : changelog des composants et contenu ZeroHeight, sync vers les releases en cours (étape 2 bis ou 3 bis), release → master, highlight-prisme, glossaire des inputs.
+2. Les liens des PR ouvertes ou existantes : changelog des composants et contenu ZeroHeight, sync vers les releases en cours (étape 2 bis ou 3 bis), release → master, highlight-prisme, glossaire des inputs, liste UI diff (étape 4 ter).
 3. Les écarts relevés : composants sans CHANGELOG.md, divergences changelog GitHub / CHANGELOG des composants, étapes sautées et pourquoi.
-4. Mineure / majeure : le tableau des migrations proposées et les renommages d'inputs proposés avant le tag (étape 4 bis), en attente de décision, puis les nouveaux schematics de la version (`docs/schematics.md`), ou l'échec de `schematics:doc -- --check`.
-5. Le rafraîchissement ZeroHeight de la skill : l'option utilisée (`--zh-latest` ou `--zh-id`), les pages modifiées, ou pourquoi il a été sauté. Le tag coupé après le merge de la PR est celui dont le package npm livre ce contenu.
-6. Mineure / majeure : la mineure déclarée pour la documentation LLM (`--minor X.Y`, étape 2), ou pourquoi elle ne l'a pas été. Sans elle, le package `.0` livre une documentation nommée d'après la mineure précédente (cf. `scripts/generate-skills/README.md`, « Une documentation qui suit le code »).
+4. Mineure / majeure : la liste UI diff (étape 4 ter), avec le nombre de stories ajoutées et supprimées, ou pourquoi l'étape a été sautée.
+5. Mineure / majeure : le tableau des migrations proposées et les renommages d'inputs proposés avant le tag (étape 4 bis), en attente de décision, puis les nouveaux schematics de la version (`docs/schematics.md`), ou l'échec de `schematics:doc -- --check`.
+6. Le rafraîchissement ZeroHeight de la skill : l'option utilisée (`--zh-latest` ou `--zh-id`), les pages modifiées, ou pourquoi il a été sauté. Le tag coupé après le merge de la PR est celui dont le package npm livre ce contenu.
+7. Mineure / majeure : la mineure déclarée pour la documentation LLM (`--minor X.Y`, étape 2), ou pourquoi elle ne l'a pas été. Sans elle, le package `.0` livre une documentation nommée d'après la mineure précédente (cf. `scripts/generate-skills/README.md`, « Une documentation qui suit le code »).
