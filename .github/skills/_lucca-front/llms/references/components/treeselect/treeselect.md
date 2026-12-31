@@ -61,7 +61,22 @@ import { TreeSelectDirective, TreeBranchComponent } from '@lucca-front/ng/tree-s
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+`TreeSelectDirective` :
+  + `collapsable` : boolean
+  + `parentStandsForChildren` : boolean
+`TreeBranchComponent` :
+  + `treeitemPosition` : number | null
+  + `treeitemSetSize` : number | null
+  + `parentStandsForChildren` : boolean
+  + `collapsable` : boolean
+  + `hiddenByCollapse` : boolean
+  + `coveredByRule` : boolean
+  + (output) `coveredUnselect` : T
+  + (output) `parentSelectionSwapped` : { select: T[]; unselect: T[] }
 
 ### 22.0.0
 

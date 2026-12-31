@@ -18,6 +18,10 @@
 
 Component selector : `lu-page-header`
 
+Le padding sous PageHeader sera supprimé en v23.0.
+
+D'ici là, vous pouvez ajouter `.pageHeader { padding-block-end: 0; }` dans les styles globaux de l'application pour anticiper.
+
 ### Header basic
 
 ```js
@@ -50,6 +54,8 @@ import { LuTooltipModule } from '@lucca-front/ng/tooltip';
 Classe CSS : `.pageHeader`
 
 Les exemples ci-dessous sont affichés dans leur vue compact par défaut compte tenu de l'espace disponible :
+
+Le padding sous PageHeader sera supprimé en v23.0. D'ici là, vous pouvez appliquer l'utilitaire `pr-u-paddingBlockEnd0` sur `.pageHeader` pour anticiper.
 
 ### Header back
 

@@ -70,3 +70,11 @@ import { ReorderHandleComponent, ReorderItemLabelDirective, ReorderDirective } f
 - 📝 [Code & implementation](./reorder.component.md)
 
 - 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-listings-reorder-angular-basic--docs)
+
+## Changelog
+
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+Composant introduit (`ReorderHandleComponent`, `ReorderItemLabelDirective`, `ReorderDirective`).

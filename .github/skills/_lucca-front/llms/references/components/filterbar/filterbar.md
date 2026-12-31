@@ -13,6 +13,7 @@
 - Type definitions
 - Related files
 - Changelog
+  - 22.2.0
   - 22.1.0
   - 22.0.5
   - 22.0.0
@@ -120,7 +121,14 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+`FilterViewSelectorComponent` :
+  + `isViewEditable` : ((view: T) => view is TEditable) | ((view: T) => boolean)
+  ~ (output) `renameView` : T → TEditable
+  ~ (output) `deleteView` : T → TEditable
 
 ### 22.1.0
 
@@ -150,6 +158,12 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 + token `LU_FILTER_BAR_INSTANCE` : FilterBarComponent
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.3
+
+##### Fixed
+
+- `luFilterPillAddonBefore` and `luFilterPillAddonAfter` addons are removed when their directive is destroyed (under an `@if`, for instance).
 
 #### 22.1.0
 

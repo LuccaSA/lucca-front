@@ -8,6 +8,7 @@
 - Type definitions
 - Related files
 - Changelog
+  - 22.2.0
   - 22.1.0
   - 22.0.0
   - Notes de release (ZeroHeight)
@@ -53,7 +54,15 @@ import { TagComponent } from '@lucca-front/ng/tag';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+~ `label` : string | null → PortalContent | null
+~ `outlined` : transform booleanAttribute → luBooleanAttribute
+~ `hiddenLabel` : transform booleanAttribute → luBooleanAttribute
+~ `withEllipsis` : transform booleanAttribute → luBooleanAttribute
+~ `AI` : transform booleanAttribute → luBooleanAttribute
 
 ### 22.1.0
 
@@ -65,6 +74,16 @@ import { TagComponent } from '@lucca-front/ng/tag';
 + selector `pr-tag`
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `label` accepts a template or a component, in addition to a string.
+
+##### Changed
+
+- Boolean inputs no longer accept an uncalled signal or `null`, and number inputs no longer accept `null` or `undefined`.
 
 #### 22.1.0
 

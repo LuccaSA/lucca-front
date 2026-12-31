@@ -1,3 +1,12 @@
+### 22.2.1
+
+#### Fixed
+
+- A disabled button with a tooltip keeps the focus and shows its tooltip, with `aria-disabled` instead of `disabled`, and still blocks clicks and form submission.
+- A loading button keeps the focus.
+- A disabled link button is rendered and announced as disabled.
+- A button in success can no longer be activated with the keyboard, so pressing Enter in a field during the success no longer submits the form twice.
+
 ### 22.2.0
 
 #### Changed

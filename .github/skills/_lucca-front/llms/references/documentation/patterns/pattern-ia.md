@@ -16,6 +16,7 @@
     - Iconographie
     - Utilisation du dégradé
 - Content
+    - Pré-remplissage de champs
 
 # Cas d'usage
 
@@ -71,13 +72,13 @@ Ce bloc doit s’intégrer au maximum dans l’interface, un **Tag reprenant les
 
 Le bloc comprend 2 lignes minimum. Nous gagnons ainsi en espace. L’utilisateur accède à la totalité du contenu avec le bouton “Lire plus”.”
 
-#### Remplissage automatique de champs
+#### Pré-remplissage de champs
 
-Après analyse d’un fichier, des champs pré-remplis peuvent être proposés par IA. Cette complétion automatique vise à accélérer la saisie et à réduire les erreurs.
+Après analyse d’un fichier, des champs pré-remplis peuvent être proposés par IA. Ce pré-remplissage automatique vise à accélérer la saisie et à réduire les erreurs.
 
-Il est possible d’afficher un **indicateur global** au formulaire s’il n’est pas souhaitable de mettre en avant les champs complétés.
+Il est possible d’afficher un **indicateur global** au formulaire s’il n’est pas souhaitable de mettre en avant les champs pré-remplis.
 
-Nous utiliserons plutôt un **indicateur local** pour mettre en avant les champs complétés. L’icône disparaît automatiquement si l’utilisateur modifie la valeur renseignée dans le champ.
+Nous utiliserons plutôt un **indicateur local** pour mettre en avant les champs pré-remplis. L’icône disparaît automatiquement si l’utilisateur modifie la valeur renseignée dans le champ.
 
 #### **Rapprochement de contenus**
 
@@ -109,7 +110,7 @@ Concernant l’assistant conversationnel, il possède sa propre icône, semblabl
 
 ### Utilisation du dégradé
 
-Le dégradé se compose de deux couleurs, une couleur décorative `orchid` ainsi que la couleur `brand`. À partir de des deux couleurs, nous avons définit une palette `--palettes-ia` composé de 10 dégradés du plus sombre au plus clair (`--palettes-ia-50` à `--palettes-ia-900`).
+Le dégradé se compose de deux couleurs, une couleur décorative `grape` ainsi que la couleur `brand`. À partir de ces deux couleurs, nous avons défini une palette `--palettes-ai` composée de 10 dégradés du plus sombre au plus clair (`--palettes-ai-50` à `--palettes-ai-900`).
 
 Depuis ce nuancier de dégradé nous avons défini des tokens spécifiques :
 
@@ -123,6 +124,18 @@ Depuis ce nuancier de dégradé nous avons défini des tokens spécifiques :
 
 # Content
 
-#### **Nous n'avons rien à vous dire ici… pour le moment.**
+### Pré-remplissage de champs
+
+Écrivons « pré-remplir », jamais « remplir automatiquement » : l’utilisateur comprend qu’il lit une proposition à vérifier, pas une valeur validée.
+
+N’écrivons pas « par l’IA » : les codes graphiques le signalent déjà.
+
+| Élément | Contenu |
+| --- | --- |
+| Callout | « **Des champs ont été pré-remplis après analyse. Vérifiez les informations.** » |
+| Callout, si la source est connue | « **Des champs ont été pré-remplis à partir de {source}. Vérifiez les informations.** » |
+| Tooltip de l’indicateur local | « **Donnée pré-remplie** » |
+
+Cf. *Pré-remplir* sur le glossaire produit sur Notion.
 
 Luccasien·ne, des questions, des remarques ?Partagez-les sur Slack sur *#ux-writing* ou *#design-system-public*.

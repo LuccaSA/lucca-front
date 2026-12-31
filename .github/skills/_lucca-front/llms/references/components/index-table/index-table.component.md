@@ -4,6 +4,7 @@
 
 - Angular
   - Lien vers un nouvelle page
+  - Valeur manquante
   - Actions
   - Basic
   - Scrollbox
@@ -47,6 +48,10 @@ Le comportement *responsive* du composant n’est pas encore pris en charge dans
 ### Lien vers un nouvelle page
 
 Dans un tableau, privilégiez l'attribut `external` sur vos liens. L'icône associée n'est alors visible qu'au survol : le tableau la masque automatiquement pour ne pas surcharger des cellules souvent denses.
+
+### Valeur manquante
+
+Dans une cellule sans valeur, utilisons le composant `lu-no-value`. Il affiche un tiret et ne fait rien lire quand il est seul dans la cellule, puisque le lecteur d'écran annonce déjà une cellule vide. L'input `alt` remplace le texte lu.
 
 ### Actions
 

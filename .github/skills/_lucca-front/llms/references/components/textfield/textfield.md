@@ -70,7 +70,7 @@ import { TextInputComponent } from '@lucca-front/ng/forms';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.1.0
 
@@ -85,6 +85,13 @@ import { TextInputComponent } from '@lucca-front/ng/forms';
 ~ `valueAlignRight` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.3
+
+##### Fixed
+
+- The password toggle no longer looks like a native button in apps without global button CSS.
+- With ngx-mask 22.2.5, now accepted as a peer dependency, a masked input stays pristine and emits `valueChanges` once when its value is set from code.
 
 #### 22.1.0
 

@@ -18,6 +18,7 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.2.0
   - 22.1.0
   - 22.0.5
   - 22.0.0
@@ -157,7 +158,11 @@ import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBod
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
++ directive `IndexTableBodyGroupDirective` ([luIndexTableBodyGroup])
 
 ### 22.1.0
 
@@ -191,6 +196,16 @@ import { IndexTableActionFileComponent, IndexTableActionComponent, IndexTableBod
   ~ `empty` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `luIndexTableBodyGroup` directive to project the group content of `tbody[luIndexTableBody]`, as an alternative to its template input.
+
+##### Deprecated
+
+- Mass selection row (`.indexTable-head-row.mod-massSelection`, `.indexTable-head-row-cell-massSelection` and the `massSelection` mixin), without replacement.
 
 #### 22.1.0
 

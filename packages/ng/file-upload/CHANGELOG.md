@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Fixed
+
+- `lu-single-file-upload` and `lu-multi-file-upload` display their error style when their `lu-form-field` is invalid.
+
 ### 22.1.4
 
 #### Fixed

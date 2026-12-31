@@ -16,6 +16,7 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.2.0
   - 22.1.0
   - 22.0.6
   - 22.0.5
@@ -163,7 +164,11 @@ import { DataTableBodyGroupDirective, DataTableBodyComponent, DataTableRowCellHe
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
++ directive `DataTableBodyGroupDirective` ([luDataTableBodyGroup])
 
 ### 22.1.0
 
@@ -212,6 +217,13 @@ import { DataTableBodyGroupDirective, DataTableBodyComponent, DataTableRowCellHe
   ~ `stickyColsEnd` : transform numberAttribute → luNumberAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `luDataTableBodyGroup` directive to project the group content of `tbody[luDataTableBody]`, as an alternative to its template input.
+- Rows of a `luReorder` list display a `lu-reorder-handle`, which also moves them with the keyboard or a menu.
 
 #### 22.1.0
 

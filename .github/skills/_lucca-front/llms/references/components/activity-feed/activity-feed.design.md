@@ -16,6 +16,8 @@
   - Comportement
     - Ordre d'affichage
     - Chargement
+    - Accès
+    - Filtres
   - Règles d'utilisation
     - Horizontal
     - Numérotation
@@ -53,14 +55,14 @@ Cette option permet d'afficher les fichiers importés par un utilisateur lors d'
 
 #### Modification unique
 
-Cette option est utilisée lorsqu'une action entraîne la modification d'une seule propriété de la ressource. Elle permet d'afficher côte à côte l'ancienne valeur et la nouvelle valeur pour une compréhension immédiate de l'évolution. Le titre de l’étape doit préciser ce qui à été modifié par l’utilisateur.
+Cette option est utilisée lorsqu'une action entraîne la modification d'une seule propriété de la ressource. Elle permet d'afficher côte à côte l'ancienne valeur et la nouvelle valeur pour une compréhension immédiate de l'évolution. Le titre de l’étape doit préciser ce qui a été modifié par l’utilisateur.
 
 #### Modifications multiples
 
 Lorsque plusieurs modifications sont effectuées simultanément, elles sont regroupées au sein d'une **entrée globale** afin d'alléger le fil d'activité.
 
 * **Titre principal :** il doit être global et synthétiser l'action.
-* **Sous-entrées :** un label spécifique est **obligatoire** pour chaque modification afin d'identifier clairemen<t les changements individuels.
+* **Sous-entrées :** un label spécifique est **obligatoire** pour chaque modification afin d'identifier clairement les changements individuels.
 
 ## États
 
@@ -91,6 +93,32 @@ Par défaut, l'ordre est antéchronologique. Les événements les plus récents 
 ### Chargement
 
 Le bouton de chargement est utilisé lorsque le fil d'activité dépasse un certains nombre d'entrées. Il permet de ne pas surcharger la page au chargement initial et d'optimiser les performances techniques.
+
+### **Accès**
+
+#### **Par défaut**
+
+L'utilisateur consulte le fil d'activité de façon ponctuelle, pour comprendre l'évolution d'une ressource ou retrouver qui a modifié quoi. Par défaut, nous l'affichons dans un `drawer`.
+
+Dans l'en-tête d'une page ou d'une Dialog, l'utilisateur ouvre l'historique depuis l'entrée « Historique des modifications » du menu contextuel. Nous n'ajoutons pas de bouton dédié dans l'en-tête.
+
+Dans un IndexTable, l'utilisateur ouvre l'historique d'une ligne depuis l'entrée « Historique des modifications » du menu de la ligne.
+
+Le fil s'ouvre dans une Dialog en mode `drawer`. N'ajoutons pas d'onglet « Historique » dans le détail d'une ressource.
+
+- **Don't** : N'ajoutons pas d'onglet « Historique » dans la Horizontal navigation du détail : l'utilisateur chercherait l'historique à un endroit différent selon le logiciel.
+
+#### **Intégrer le fil au détail de la ressource**
+
+Nous intégrons le fil d'activité au détail de la ressource seulement quand l'utilisateur en a besoin pour faire sa tâche. Pour approuver ou refuser une demande, par exemple, il doit voir qui l'a déjà validée et quels commentaires l'accompagnent : le détail d'un élément de l'Approbation inbox intègre donc toujours le fil.
+
+### **Filtres**
+
+Par défaut, le fil d'activité n'a pas de filtre. Nous en ajoutons quand le fil est long et que l'utilisateur y cherche un événement précis.
+
+Les filtres se placent dans une FilterBar, au-dessus du fil d'activité, dans le contenu du drawer.
+
+Quand aucun événement ne correspond aux filtres, un Empty state l'indique et propose de les effacer.
 
 ## Règles d'utilisation
 
@@ -128,8 +156,8 @@ L'en-tête se lit comme une phrase simple, à la voix active : **[Auteur] + [Ver
     * Être spécifique mais concis.
     * Dans le cas d'un changement, ne pas mentionner la valeur finale (ex. : le nom du statut) dans l'en-tête si elle est déjà explicitée par un composant dédié (Badge, Tag, Comparaison) situé juste en dessous.
 
-- **Do** : Gardons une en-tête simple et consice.
-- **Don't** : Ne mentionnons pas la valeur finale du changement dans l’en-ête.
+- **Do** : Gardons une en-tête simple et concise.
+- **Don't** : Ne mentionnons pas la valeur finale du changement dans l’en-tête.
 
 ### Description d'une action automatique
 

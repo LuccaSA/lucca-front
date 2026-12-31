@@ -1,5 +1,16 @@
 # numericbadge
 
+**Sommaire**
+
+- Import
+- API Reference
+  - NumericBadgeComponent (component)
+- Related files
+- Changelog
+  - 22.2.0
+  - 22.0.0
+  - Notes de release (ZeroHeight)
+
 > Badge showing a count.
 
 ## Import
@@ -28,12 +39,18 @@ import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 ## Related files
 
 - 📝 [Code & implementation](./numericbadge.component.md)
-
+- 🎨 [Design guidelines](./numericbadge.design.md)
 - 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-texts-numericbadge-angular-basic--docs)
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+~ `loading` : transform booleanAttribute → luBooleanAttribute
+~ `maxValue` : transform numberAttribute → luNumberAttribute
+~ `disableTooltip` : transform booleanAttribute → luBooleanAttribute
 
 ### 22.0.0
 
@@ -42,6 +59,12 @@ import { NumericBadgeComponent } from '@lucca-front/ng/numeric-badge';
 ~ `maxValue` : transform ∅ → numberAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Changed
+
+- `loading` and `disableTooltip` no longer accept an uncalled signal or `null`, and `maxValue` no longer accepts `null` or `undefined`.
 
 #### 22.0.0
 

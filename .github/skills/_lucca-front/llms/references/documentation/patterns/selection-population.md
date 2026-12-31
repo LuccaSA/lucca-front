@@ -126,7 +126,9 @@ Nous partons de l'ensemble des collaborateurs pour trois raisons :
 * **L'utilisateur voit l'effet de chaque critère** : le nombre de collaborateurs baisse à chaque critère renseigné.
 * **L'utilisateur filtre une liste**, comme dans la sélection avancée.
 
-- **Don't** : Ne rendons pas un champ de critère obligatoire et n’utilisons pas de placeholders.
+Un champ de critère vide est une valeur à part entière : il ne restreint pas la population. Ne le rendons donc jamais obligatoire. L'utilisateur ne pourrait plus retenir l'ensemble des collaborateurs sur ce critère.
+
+Pour la même raison, un champ de critère vide n'affiche pas le Placeholder « Sélectionner… », qui inviterait l'utilisateur à le remplir. Il affiche un faux indicateur de sélection, qui dit ce que le critère retient : « Tous les établissements », « Tous les types de contrat ». L'utilisateur lit ainsi la valeur réelle du champ. Pour le fonctionnement du faux indicateur, référez-vous à la guideline SelectMultiple.
 
 Lorsqu’aucun collaborateur ne correspond aux critères, **le résumé de sélection affiche « 0 collaborateur », sans empty state**. Le nombre porte l'information, 0 est une valeur comme une autre.
 

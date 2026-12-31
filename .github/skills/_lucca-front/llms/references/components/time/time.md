@@ -11,6 +11,7 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.2.0
   - 22.1.4
   - 22.0.0
 
@@ -126,7 +127,13 @@ import { DurationPickerComponent, TimePickerComponent, TimeRangePickerComponent 
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+`DurationPickerComponent` :
+  + `unit` : 'hoursMinutes' | 'days'
+  ~ `max` : ISO8601Duration, ISO8601Duration | undefined → `${string}P${string}`, défaut 'PT99H' → ∅
 
 ### 22.1.4
 

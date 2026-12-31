@@ -56,7 +56,7 @@ import { SortableListItemComponent, SortableListComponent } from '@lucca-front/n
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
@@ -69,6 +69,12 @@ import { SortableListItemComponent, SortableListComponent } from '@lucca-front/n
   ~ `small` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- In a `luReorder` list, items display a `lu-reorder-handle`, which also moves them with the keyboard or a menu.
 
 #### 21.3.1
 

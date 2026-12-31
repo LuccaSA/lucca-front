@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Fixed
+
+- A typed date is no longer lost when the focus leaves the field right after the last keystroke, in an app without zone.js change detection.
+
 ### 22.2.0
 
 #### Added

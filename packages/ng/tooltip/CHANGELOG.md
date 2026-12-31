@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Fixed
+
+- The tooltip opens on focus only when the browser shows that focus, so it no longer opens when a menu opened with the mouse gives the focus back to its trigger.
+
 ### 22.2.0
 
 #### Changed

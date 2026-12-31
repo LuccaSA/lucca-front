@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Fixed
+
+- A dialog holding a plain horizontal navigation (`.horizontalNavigation`, without `.horizontalNavigationWrapper`) scrolls its content again.
+
 ### 22.2.0
 
 #### Changed

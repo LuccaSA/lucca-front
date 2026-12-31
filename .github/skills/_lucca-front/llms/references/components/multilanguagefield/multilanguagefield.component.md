@@ -43,6 +43,10 @@ Ce valideur vérifie que la traduction `invariant` est renseignée.
 
 À utiliser quand seule la valeur principale (invariante) est obligatoire.
 
+#### Exemple (Signal Forms)
+
+Les mêmes validateurs existent pour les signal forms, sous forme de fonctions à appeler dans le schéma : `allLanguagesRequired` et `invariantRequired`, exportées depuis `@lucca-front/ng/forms`. Elles remontent les mêmes erreurs, `missingLang` et `missingInvariant`, dans le `kind` de l’erreur.
+
 #### Erreurs inline dans le popover
 
 Indépendamment des validateurs ci-dessus, le composant affiche une erreur inline sur chaque langue du panneau quand :

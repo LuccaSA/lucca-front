@@ -58,7 +58,7 @@ import { FieldsetComponent } from '@lucca-front/ng/forms';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.0.0
 
@@ -67,6 +67,12 @@ import { FieldsetComponent } from '@lucca-front/ng/forms';
 ~ `hiddenLegend` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `luFieldsetAction` directive to project the action, as an alternative to the `action` input.
 
 #### 21.3.0
 
