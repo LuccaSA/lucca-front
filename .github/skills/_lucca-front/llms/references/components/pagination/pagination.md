@@ -59,7 +59,7 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 
@@ -74,6 +74,19 @@ import { PaginationComponent } from '@lucca-front/ng/pagination';
 ~ `itemsCount` : number | null → unknown, défaut ∅ → undefined, transform ∅ → luOptionalNullableNumberAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.4
+
+##### Fixed
+
+- No navigation landmark is exposed when there is a single page.
+- The navigation landmark is no longer named with the technical value `pagination-count`.
+
+#### 22.1.3
+
+##### Fixed
+
+- The ellipsis no longer disappears in browsers without alternative text support for generated content.
 
 #### 21.3.0
 

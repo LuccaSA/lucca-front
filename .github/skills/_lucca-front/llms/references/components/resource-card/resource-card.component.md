@@ -13,6 +13,8 @@
 
 ## Angular
 
+⚠️ `lu-resource-card` est déprécié depuis la `v22.2` : utilisez [Card](https://lucca.zeroheight.com/styleguide/s/77645/p/22dd79) (`lu-card`) à la place.
+
 Mots-clés : carte, fiche, tuile, ressource
 
 Component selector : `lu-resource-card`

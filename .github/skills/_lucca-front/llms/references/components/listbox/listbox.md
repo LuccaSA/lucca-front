@@ -10,6 +10,7 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.2.0
   - 22.0.0
   - Notes de release (ZeroHeight)
 
@@ -82,7 +83,16 @@ import { ListboxComponent, Treeitem, OptionComponent } from '@lucca-front/ng/lis
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+`ListboxComponent` :
+  + `collapsable` : boolean
+`OptionComponent` :
+  + `collapsable` : boolean
+  + `checkbox` : boolean
+  + (model) `expanded` : unknown
 
 ### 22.0.0
 
@@ -104,6 +114,20 @@ import { ListboxComponent, Treeitem, OptionComponent } from '@lucca-front/ng/lis
 + token `OPTION_INSTANCE` : OptionComponent
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `collapsable` input on `lu-listbox` and `lu-listbox-option`, with an `expanded` model and a decorative chevron on the option.
+- `checkbox` input on `lu-listbox-option` to show its checkbox outside a multiple listbox.
+
+#### 22.1.3
+
+##### Fixed
+
+- A group with the same `groupId` and `elementId` no longer names itself after its whole content.
+- The group action is left out of the group label.
 
 #### 22.1.2
 

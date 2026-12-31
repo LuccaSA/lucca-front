@@ -92,7 +92,7 @@ import { FormFieldComponent, InputDirective, PresentationDisplayDirective } from
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.1.4
 
@@ -119,6 +119,34 @@ import { FormFieldComponent, InputDirective, PresentationDisplayDirective } from
   ~ `luInputStandalone` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `luFormFieldInlineMessage` and `luFormFieldErrorInlineMessage` directives to project the inline messages, as an alternative to their template inputs.
+
+##### Removed
+
+- `--component-textField-fontSize` and `--component-textField-lineHeight` CSS variables, deprecated since 20.1.0 — use `--component-textField-font` instead.
+
+#### 22.1.4
+
+##### Deprecated
+
+- `rolePresentationLabel` input, without replacement: it no longer has any effect, a `label` element allows no role.
+
+##### Fixed
+
+- The label no longer gets `role="presentation"`, which a `label` element does not allow.
+
+#### 22.1.3
+
+##### Fixed
+
+- Empty values are announced to screen readers.
+- Missing values are displayed with an em dash (`—`) instead of an en dash.
+- The required asterisk no longer disappears in browsers without alternative text support for generated content.
 
 #### 22.1.1
 

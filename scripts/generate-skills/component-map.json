@@ -41,13 +41,6 @@
 		"ngPackage": "vertical-navigation",
 		"category": "Navigation"
 	},
-	"mobilenavigation": {
-		"storybookSlug": "mobilenavigation",
-		"storybookPath": "Documentation/Navigation/MobileNavigation",
-		"zeroheightPagePath": "337b80",
-		"ngPackage": "mobile-push",
-		"category": "Navigation"
-	},
 	"segmentedcontrol": {
 		"storybookSlug": "segmentedcontrol",
 		"storybookPath": "Documentation/Navigation/segmentedControl/Angular",
@@ -573,7 +566,7 @@
 	"card": {
 		"storybookSlug": "cards",
 		"storybookPath": "Documentation/Structure/Cards",
-		"zeroheightPagePath": "878482",
+		"zeroheightPagePath": "22dd79",
 		"category": "Structure"
 	},
 	"section": {
@@ -594,12 +587,6 @@
 		"storybookPath": "Documentation/Structure/Grids/Angular",
 		"zeroheightPagePath": "955d69",
 		"ngPackage": "grid",
-		"category": "Structure"
-	},
-	"mobile-header": {
-		"storybookSlug": "mobileheader",
-		"storybookPath": "Documentation/Structure/MobileHeader",
-		"zeroheightPagePath": "6771ab",
 		"category": "Structure"
 	},
 	"modal": {

@@ -35,6 +35,20 @@ const Loading = {
 	}),
 };
 
+const Success = {
+	...Basic,
+	render: () => ({
+		props: { state: 'default', submitted: 0 },
+		template: `
+			<form (submit)="submitted = submitted + 1; state = 'success'; $event.preventDefault()">
+				<input aria-label="Name" />
+				<button luButton type="submit" [state]="state">Save</button>
+			</form>
+			<p data-testid="submitted">{{ submitted }}</p>
+		`,
+	}),
+};
+
 export const DisabledWithTooltipTEST = createTestStory(DisabledWithTooltip, async ({ canvasElement, step }) => {
 	await waitForAngular();
 	const canvas = within(canvasElement);
@@ -87,5 +101,36 @@ export const LoadingTEST = createTestStory(Loading, async ({ canvasElement, step
 		await expect(button).toHaveFocus();
 		await expect(button).toHaveAttribute('aria-disabled', 'true');
 		await expect(button).not.toHaveAttribute('disabled');
+	});
+});
+
+export const SuccessTEST = createTestStory(Success, async ({ canvasElement, step }) => {
+	await waitForAngular();
+	const canvas = within(canvasElement);
+	const button = canvas.getByRole('button', { name: 'Save' });
+	const submitted = canvas.getByTestId('submitted');
+
+	await step('Keeps the focus when it shows the success', async () => {
+		button.focus();
+		await userEvent.keyboard('{Enter}');
+		await waitFor(() => expect(button).toHaveClass('is-success'));
+		await expect(submitted).toHaveTextContent('1');
+		await expect(button).toHaveFocus();
+		await expect(button).toHaveAttribute('aria-disabled', 'true');
+		await expect(button).not.toHaveAttribute('disabled');
+	});
+
+	await step('Does not submit the form again with Enter or Space', async () => {
+		await userEvent.keyboard('{Enter}');
+		await userEvent.keyboard(' ');
+		await waitForAngular();
+		await expect(submitted).toHaveTextContent('1');
+	});
+
+	await step('Does not submit the form again with Enter in a field', async () => {
+		await userEvent.click(canvas.getByRole('textbox'));
+		await userEvent.keyboard('{Enter}');
+		await waitForAngular();
+		await expect(submitted).toHaveTextContent('1');
 	});
 });

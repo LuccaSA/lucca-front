@@ -215,13 +215,12 @@ async function validateZhCoverage(componentMap: ComponentMap): Promise<void> {
 		'Page header': '6598e9',
 		'Fancy box': '19c95b',
 		Divider: '22632c',
-		'Mobile header': '6771ab',
 		'App layout': '2615fa',
 		'Resource card': '44a682',
 		Grid: '955d69',
 		Container: '453b4f',
 		'Highlight data': '1827fe',
-		Card: '878482',
+		Card: '22dd79',
 		// Iconographie
 		Icon: '9826b3',
 		'Bubble illustration': '30a66f',
@@ -299,7 +298,6 @@ async function validateZhCoverage(componentMap: ComponentMap): Promise<void> {
 		// Navigation
 		'Table of content': '05ca4d',
 		Pagination: '093a9c',
-		'Mobile navigation': '337b80',
 		'Skip links': '48aefc',
 		'Segmented control': '88f854',
 		'Vertical navigation': '205934',

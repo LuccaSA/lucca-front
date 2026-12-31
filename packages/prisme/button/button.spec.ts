@@ -137,6 +137,36 @@ describe(ButtonComponent.name, () => {
 			expect(host.submitted).toBe(0);
 		});
 
+		it('should stay focusable with aria-disabled in success, even without a tooltip', () => {
+			const { button } = setup({ state: 'success' });
+
+			expect(button.hasAttribute('disabled')).toBe(false);
+			expect(button.getAttribute('aria-disabled')).toBe('true');
+		});
+
+		// Enter or Space on the button, and Enter in a field of its form, reach the button as a click that `pointer-events: none` does not stop.
+		it('should block the clicks and the form submission of a button in success', () => {
+			const { host, button } = setup({ state: 'success' });
+
+			button.click();
+
+			expect(host.clicks).toBe(0);
+			expect(host.formClicks).toBe(0);
+			expect(host.submitted).toBe(0);
+		});
+
+		it('should let the clicks through again once the success is over', () => {
+			const { fixture, host, button } = setup({ state: 'success' });
+
+			host.state.set('default');
+			fixture.detectChanges();
+			button.click();
+
+			expect(host.clicks).toBe(1);
+			expect(host.submitted).toBe(1);
+			expect(button.hasAttribute('aria-disabled')).toBe(false);
+		});
+
 		it('should let the clicks of an enabled button through', () => {
 			const { host, button } = setup({ tooltip: 'Save the form' });
 

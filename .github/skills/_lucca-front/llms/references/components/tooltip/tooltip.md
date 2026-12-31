@@ -9,6 +9,7 @@
   - Modules dépréciés
 - Related files
 - Changelog
+  - 22.2.0
   - 22.0.5
   - 22.0.1
   - 22.0.0
@@ -71,7 +72,21 @@ import { LuTooltipPanelComponent, LuTooltipTriggerDirective } from '@lucca-front
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+`LuTooltipTriggerDirective` :
+  ~ `luTooltipEnterDelay` : transform numberAttribute → luNumberAttribute
+  ~ `prTooltipEnterDelay` : transform numberAttribute → luNumberAttribute
+  ~ `luTooltipLeaveDelay` : transform numberAttribute → luNumberAttribute
+  ~ `prTooltipLeaveDelay` : transform numberAttribute → luNumberAttribute
+  ~ `luTooltipDisabled` : transform booleanAttribute → luBooleanAttribute
+  ~ `prTooltipDisabled` : transform booleanAttribute → luBooleanAttribute
+  ~ `luTooltipOnlyForDisplay` : transform booleanAttribute → luBooleanAttribute
+  ~ `prTooltipOnlyForDisplay` : transform booleanAttribute → luBooleanAttribute
+  ~ `luTooltipWhenEllipsis` : transform booleanAttribute → luBooleanAttribute
+  ~ `prTooltipWhenEllipsis` : transform booleanAttribute → luBooleanAttribute
 
 ### 22.0.5
 
@@ -104,6 +119,24 @@ import { LuTooltipPanelComponent, LuTooltipTriggerDirective } from '@lucca-front
   ~ `luTooltipPosition` : LuPopoverPosition → 'above' | 'below' | 'before' | 'after'
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Changed
+
+- Boolean inputs (`luTooltipDisabled`…) no longer accept an uncalled signal or `null`.
+
+#### 22.1.4
+
+##### Fixed
+
+- Escape closes the dialog, popover or dropdown around a trigger once its tooltip is closed: the first Escape closes the tooltip, the next one the overlay.
+
+#### 22.1.3
+
+##### Fixed
+
+- No longer throws in browsers that do not support `checkVisibility`.
 
 #### 22.1.1
 

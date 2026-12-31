@@ -8,6 +8,7 @@
   - ButtonComponent (component)
 - Related files
 - Changelog
+  - 22.2.0
   - 22.0.0
   - Notes de release (ZeroHeight)
 
@@ -55,7 +56,15 @@ import { ButtonComponent } from '@lucca-front/ng/button';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+~ `block` : boolean, boolean | `${boolean}` | '' → boolean, transform booleanAttribute → luBooleanAttribute
+~ `disabled` : boolean, boolean | `${boolean}` | '' → boolean, transform booleanAttribute → luBooleanAttribute
+~ `critical` : boolean, boolean | `${boolean}` | '' → boolean, transform booleanAttribute → luBooleanAttribute
+~ `delete` : boolean, boolean | `${boolean}` | '' → boolean, transform booleanAttribute → luBooleanAttribute
+~ `disclosure` : boolean, boolean | `${boolean}` | '' → boolean, transform booleanAttribute → luBooleanAttribute
 
 ### 22.0.0
 
@@ -67,6 +76,19 @@ import { ButtonComponent } from '@lucca-front/ng/button';
 ~ `palette` : 'success' | 'warning' | 'error' | 'product' | 'neutral' | 'none' | 'primary' | 'grey' | 'brand' → 'success' | 'warning' | 'error' | 'product' | 'neutral' | 'none' | 'brand'
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Changed
+
+- Boolean inputs accept `undefined`, read as `false`.
+- The `AI` gradient uses the `grape` palette instead of `orchid`.
+
+#### 22.1.3
+
+##### Fixed
+
+- Hover styles only apply on devices that support hover, so a tapped button no longer stays in its hover state.
 
 #### 22.0.6
 

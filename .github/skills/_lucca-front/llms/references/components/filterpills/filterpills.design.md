@@ -28,13 +28,23 @@ La sélection de date simple permet de choisir une date unique, comme une journ�
 
 De la même manière que pour une sélection simple, la FilterPill indique “Label : Valeur” lorsqu’une date est sélectionnée.
 
-Pour une sélection de période, il est possible de ne pas afficher le bouton Clear, notamment lorsque la sélection d’une période est obligatoire pour afficher un contenu.
-
 Dans le cas d'une sélection de période, il est possible de ne sélectionner qu'une date de début ou une date de fin. Dans ce cas, la FilterPill affiche soit « À partir du {JJ/MM/AAA} » ou « Jusqu'au {JJ/MM/AAAA} ».
 
 ### Choix booléen
 
 Les FilterPills peuvent également représenter un choix booléen, équivalent à une case à cocher, pour activer ou désactiver un filtre spécifique. Ce type d’interaction est utile pour des options binaires, telles que “Afficher uniquement les éléments actifs” ou “Inclure les données archivées”.
+
+### Valeur par défaut
+
+Une FilterPill peut porter une valeur par défaut (option `defaultValue`) : celle que le filtre retrouve tant que l'utilisateur n'a rien choisi. L'option s'applique aux sélections simples et multiples, de date et de période.
+
+Tant que la valeur par défaut est sélectionnée, la FilterPill l'affiche, sous la forme « Label : Valeur » ou « X valeurs » si elle regroupe plusieurs options. Elle garde en revanche l'apparence neutre d'un filtre vide et n'affiche pas de bouton Effacer. L'utilisateur voit ainsi que la page reste dans son état habituel et qu'il n'a appliqué aucun filtre.
+
+Dès que l'utilisateur choisit une autre valeur, la FilterPill passe à l'état actif et le bouton Clear apparaît. Ce bouton **rétablit la valeur par défaut** : il ne vide jamais le filtre. Si l'utilisateur sélectionne lui-même à nouveau la valeur par défaut, la FilterPill redevient neutre.
+
+Réservons cette option aux filtres qui ont une valeur de référence et ne doivent jamais rester vides. Quand l'utilisateur doit pouvoir vider le filtre, n'utilisons pas `defaultValue` et définissons plutôt une valeur initiale : la FilterPill s'affiche alors comme un filtre actif, et le bouton Clear la vide.
+
+La valeur par défaut ne se combine pas avec « Tout sélectionner ». Quand une FilterPill propose cette option, elle passe à l'état actif dès qu'une option est sélectionnée, et le bouton Clear vide toujours la sélection.
 
 ### Tri et regroupement
 

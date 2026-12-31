@@ -538,6 +538,73 @@ describe('DateInputComponent', () => {
 		});
 	});
 
+	// The value must not wait for a change detection: without zone.js, the next one can come after the blur
+	describe('before any change detection', () => {
+		function typeWithoutChangeDetection(value: string, input: HTMLInputElement): void {
+			input.focus();
+			input.value = value;
+			input.dispatchEvent(new Event('input'));
+		}
+
+		it('should emit the typed date when the focus leaves the input right away', () => {
+			const formControl = new FormControl<Date | string | null>(null);
+			const input = createHost(formControl, null, null, { mode: 'month', format: DATE_FORMAT.DATE_ISO });
+
+			typeWithoutChangeDetection('07/2026', input);
+			input.blur();
+
+			expect(formControl.value).toBe('2026-07-01');
+		});
+
+		it('should emit null when the field is cleared', () => {
+			const formControl = new FormControl<Date | null>(new Date(2024, 0, 1));
+			const input = createHost(formControl);
+
+			typeWithoutChangeDetection('', input);
+
+			expect(formControl.value).toBeNull();
+		});
+
+		it('should update a blur-updated control when the focus leaves the input right away', () => {
+			const formControl = new FormControl<Date | null>(null, { updateOn: 'blur' });
+			const input = createHost(formControl);
+
+			typeWithoutChangeDetection('15/03/2024', input);
+			input.blur();
+
+			expect(formControl.value).toEqual(new Date(2024, 2, 15));
+		});
+
+		it('should emit the date picked in the calendar', () => {
+			const formControl = new FormControl<Date | null>(null);
+			const input = createHost(formControl);
+			input.click();
+			fixture.detectChanges();
+			const dayButton = document.querySelector('.calendar-table-body-row-cell-action:not([aria-disabled])') as HTMLButtonElement;
+
+			dayButton.click();
+
+			expect(formControl.value).toBeInstanceOf(Date);
+		});
+
+		it('should leave the focus where the user moved it when a date typed with the calendar open is left right away', async () => {
+			const outsideField = document.createElement('input');
+			document.body.appendChild(outsideField);
+			const input = createHost(new FormControl<Date | null>(null));
+			input.focus();
+			input.click();
+			fixture.detectChanges();
+
+			typeWithoutChangeDetection('15/03/2024', input);
+			outsideField.focus();
+			fixture.detectChanges();
+			await fixture.whenStable();
+
+			expect(document.activeElement).toBe(outsideField);
+			outsideField.remove();
+		});
+	});
+
 	describe('Escape', () => {
 		let pageListener: Mock<(event: Event) => void>;
 

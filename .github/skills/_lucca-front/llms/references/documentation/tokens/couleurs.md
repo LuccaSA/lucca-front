@@ -7,14 +7,6 @@
     - Actions
     - Arrière-plans
     - Configuration CSS
-  - Palettes
-    - Lucca
-    - Spend Management
-    - Cloud Control
-    - Compensation and Benefits
-    - Talent Management
-    - Time and Activities
-    - Employee Administration
 - Neutral
   - Utilisation
     - Arrière-plans
@@ -25,25 +17,10 @@
   - Utilisation
     - Accessibilité
   - Palettes
-    - Success
-    - Warning
-    - Critical
 - Decoratives
   - Utilisation
     - Configuration CSS
   - Palettes
-    - Kiwi
-    - Lime
-    - Cucumber
-    - Mint
-    - Glacier
-    - Lagoon
-    - Blueberry
-    - Lavender
-    - Grape
-    - Watermelon
-    - Pumpkin
-    - Pineapple
 - Accessibilité
   - Accessibilité
   - Grilles
@@ -100,113 +77,6 @@ Il est possible de charger une ou plusieurs palettes produits supplémentaires :
 
 Ces palettes seront accessibles via un lot de variables CSS (`--palettes-pagga-700`), une classe palette (`.palette-pagga`) applicable sur certains composants et via un jeu d'utilitaires.
 
-## **Palettes**
-
-### Lucca
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Product.50 | #FFF1EB |   |
-| Product.100 | #FFE0D1 |   |
-| Product.200 | #FFCCB3 |   |
-| Product.300 | #FFBE9E |   |
-| Product.400 | #FFAA80 |   |
-| Product.500 | #FF9361 |   |
-| Product.600 | #FF7B3D |   |
-| Product.700 | #E06029 |   |
-| Product.800 | #AE2E03 |   |
-| Product.900 | #611405 |   |
-
-### Spend Management
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Product.50 | #ECF9F7 |   |
-| Product.100 | #CEEEE9 |   |
-| Product.200 | #A4E0DA |   |
-| Product.300 | #7ACDC6 |   |
-| Product.400 | #54BBB2 |   |
-| Product.500 | #00A39C |   |
-| Product.600 | #009491 |   |
-| Product.700 | #007A78 |   |
-| Product.800 | #00545C |   |
-| Product.900 | #00333D |   |
-
-### Cloud Control
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Product.50 | #FEECF4 |   |
-| Product.100 | #FCD9E9 |   |
-| Product.200 | #F9B9D7 |   |
-| Product.300 | #F49FC7 |   |
-| Product.400 | #F084B7 |   |
-| Product.500 | #E864A1 |   |
-| Product.600 | #D63882 |   |
-| Product.700 | #BC2069 |   |
-| Product.800 | #930747 |   |
-| Product.900 | #580B2F |   |
-
-### Compensation and Benefits
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Product.50 | #FBEFFA |   |
-| Product.100 | #F5DBF4 |   |
-| Product.200 | #EBC1E9 |   |
-| Product.300 | #E1A8DF |   |
-| Product.400 | #DA8BD6 |   |
-| Product.500 | #D16BCC |   |
-| Product.600 | #C94CC5 |   |
-| Product.700 | #B413AC |   |
-| Product.800 | #86147E |   |
-| Product.900 | #61005C |   |
-
-### Talent Management
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Product.50 | #E6F6FE |   |
-| Product.100 | #CBEAFB |   |
-| Product.200 | #B1DEF6 |   |
-| Product.300 | #98D2F1 |   |
-| Product.400 | #7BC3EA |   |
-| Product.500 | #48ABE0 |   |
-| Product.600 | #2B8FC5 |   |
-| Product.700 | #0B77B1 |   |
-| Product.800 | #005685 |   |
-| Product.900 | #24075A |   |
-
-### Time and Activities
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Product.50 | #F0F1FE |   |
-| Product.100 | #E0E1FF |   |
-| Product.200 | #CAC9FD |   |
-| Product.300 | #B9B2FA |   |
-| Product.400 | #A69DF0 |   |
-| Product.500 | #9989EC |   |
-| Product.600 | #866CE4 |   |
-| Product.700 | #6F52D1 |   |
-| Product.800 | #5027A5 |   |
-| Product.900 | #24075A |   |
-
-### Employee Administration
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Product.50 | #E6F2FE |   |
-| Product.100 | #CBE3FB |   |
-| Product.200 | #B0D3F7 |   |
-| Product.300 | #96C4F3 |   |
-| Product.400 | #78B2ED |   |
-| Product.500 | #5EA3E8 |   |
-| Product.600 | #3387DB |   |
-| Product.700 | #0C63BB |   |
-| Product.800 | #004285 |   |
-| Product.900 | #002E5C |   |
-
 # Neutral
 
 ## **Utilisation**
@@ -229,20 +99,20 @@ Pour en savoir plus sur l'application du nuancier Neutral sur les textes, vous p
 
 ## **Palette**
 
-| Token | Value | Description |
-| --- | --- | --- |
-| Color.Neutral.0 | #FFFFFF |   |
-| Color.Neutral.25 | #F3F6FC |   |
-| Color.Neutral.50 | #E7EDF9 |   |
-| Color.Neutral.100 | #DBE3F5 |   |
-| Color.Neutral.200 | #CED9EE |   |
-| Color.Neutral.300 | #BECBE4 |   |
-| Color.Neutral.400 | #ACBBD7 |   |
-| Color.Neutral.500 | #8396B9 |   |
-| Color.Neutral.600 | #586A8D |   |
-| Color.Neutral.700 | #445473 |   |
-| Color.Neutral.800 | #2A3551 |   |
-| Color.Neutral.900 | #0B1732 |   |
+| Token | Value |
+| --- | --- |
+| color.neutral.0 | #FFFFFF |
+| color.neutral.25 | #F3F6FC |
+| color.neutral.50 | #E7EDF9 |
+| color.neutral.100 | #DBE3F5 |
+| color.neutral.200 | #CED9EE |
+| color.neutral.300 | #BECBE4 |
+| color.neutral.400 | #ACBBD7 |
+| color.neutral.500 | #8396B9 |
+| color.neutral.600 | #586A8D |
+| color.neutral.700 | #445473 |
+| color.neutral.800 | #2A3551 |
+| color.neutral.900 | #0B1732 |
 
 # Semantics
 
@@ -260,50 +130,38 @@ Il est essentiel d’associer ces couleurs sémantiques avec un texte explicatif
 
 ## **Palettes**
 
-### Success
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Color.Success.50 | #DBFAE0 |   |
-| Color.Success.100 | #BEF3C7 |   |
-| Color.Success.200 | #A2EBAF |   |
-| Color.Success.300 | #84E695 |   |
-| Color.Success.400 | #68D97B |   |
-| Color.Success.500 | #57C769 |   |
-| Color.Success.600 | #39B155 |   |
-| Color.Success.700 | #279B42 |   |
-| Color.Success.800 | #0A762E |   |
-| Color.Success.900 | #004D20 |   |
-
-### Warning
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Color.Warning.50 | #FFF2DB |   |
-| Color.Warning.100 | #FFE9C2 |   |
-| Color.Warning.200 | #FFDB9E |   |
-| Color.Warning.300 | #FFD080 |   |
-| Color.Warning.400 | #FFC35C |   |
-| Color.Warning.500 | #FFB13D |   |
-| Color.Warning.600 | #FF9D00 |   |
-| Color.Warning.700 | #F08800 |   |
-| Color.Warning.800 | #C25100 |   |
-| Color.Warning.900 | #802A00 |   |
-
-### Critical
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Color.Critical.50 | #FFEBEC |   |
-| Color.Critical.100 | #FFD2D4 |   |
-| Color.Critical.200 | #FDBEBE |   |
-| Color.Critical.300 | #FAA3A3 |   |
-| Color.Critical.400 | #FA8989 |   |
-| Color.Critical.500 | #F76E6E |   |
-| Color.Critical.600 | #F15050 |   |
-| Color.Critical.700 | #DA2F2F |   |
-| Color.Critical.800 | #AA0E0E |   |
-| Color.Critical.900 | #630303 |   |
+| Token | Value |
+| --- | --- |
+| color.critical.50 | #FFEBEC |
+| color.critical.100 | #FFD2D4 |
+| color.critical.200 | #FDBEBE |
+| color.critical.300 | #FAA3A3 |
+| color.critical.400 | #FA8989 |
+| color.critical.500 | #F76E6E |
+| color.critical.600 | #F15050 |
+| color.critical.700 | #D22629 |
+| color.critical.800 | #AA0E0E |
+| color.critical.900 | #630303 |
+| color.warning.50 | #FFF2DB |
+| color.warning.100 | #FFE9C2 |
+| color.warning.200 | #FFDB9E |
+| color.warning.300 | #FFD080 |
+| color.warning.400 | #FFC35C |
+| color.warning.500 | #FFB13D |
+| color.warning.600 | #FF9D00 |
+| color.warning.700 | #F08800 |
+| color.warning.800 | #C25100 |
+| color.warning.900 | #802A00 |
+| color.success.50 | #DBFAE0 |
+| color.success.100 | #BEF3C7 |
+| color.success.200 | #A2EBAF |
+| color.success.300 | #84E695 |
+| color.success.400 | #68D97B |
+| color.success.500 | #57C769 |
+| color.success.600 | #39B155 |
+| color.success.700 | #279B42 |
+| color.success.800 | #0A762E |
+| color.success.900 | #004D20 |
 
 # Decoratives
 
@@ -329,185 +187,218 @@ Ces palettes seront accessibles via un lot de variables CSS (`--palettes-mint-70
 
 ## **Palettes**
 
-### **Kiwi**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Kiwi.50 | #ECF7DE |   |
-| Kiwi.100 | #D7EEB9 |   |
-| Kiwi.200 | #C7E79C |   |
-| Kiwi.300 | #AED57C |   |
-| Kiwi.400 | #96C856 |   |
-| Kiwi.500 | #7CBB2A |   |
-| Kiwi.600 | #68A716 |   |
-| Kiwi.700 | #4F840B |   |
-| Kiwi.800 | #3E6808 |   |
-| Kiwi.900 | #2D4B06 |   |
-
-### **Lime**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Lime.50 | #E2F7DF |   |
-| Lime.100 | #C5EEBE |   |
-| Lime.200 | #A7E69E |   |
-| Lime.300 | #88D57C |   |
-| Lime.400 | #74CB67 |   |
-| Lime.500 | #54BA45 |   |
-| Lime.600 | #45A437 |   |
-| Lime.700 | #1C7C0E |   |
-| Lime.800 | #16600B |   |
-| Lime.900 | #104508 |   |
-
-### **Cucumber**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Cucumber.50 | #DDF9EB |   |
-| Cucumber.100 | #C0F2D9 |   |
-| Cucumber.200 | #98ECC2 |   |
-| Cucumber.300 | #71DAA6 |   |
-| Cucumber.400 | #54C98F |   |
-| Cucumber.500 | #2DB973 |   |
-| Cucumber.600 | #12A55C |   |
-| Cucumber.700 | #008A45 |   |
-| Cucumber.800 | #006B36 |   |
-| Cucumber.900 | #005229 |   |
-
-### **Mint**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Mint.50 | #D9F7F1 |   |
-| Mint.100 | #BBF2E7 |   |
-| Mint.200 | #99EBDA |   |
-| Mint.300 | #68D9C3 |   |
-| Mint.400 | #31C4A6 |   |
-| Mint.500 | #0FB392 |   |
-| Mint.600 | #089B7E |   |
-| Mint.700 | #008A6E |   |
-| Mint.800 | #006B56 |   |
-| Mint.900 | #004D3D |   |
-
-### **Glacier**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Glacier.50 | #E0F6F6 |   |
-| Glacier.100 | #C4EDED |   |
-| Glacier.200 | #A1E3E3 |   |
-| Glacier.300 | #73D3D3 |   |
-| Glacier.400 | #4DC7C7 |   |
-| Glacier.500 | #20B6B6 |   |
-| Glacier.600 | #08A0A0 |   |
-| Glacier.700 | #008A8A |   |
-| Glacier.800 | #006B6B |   |
-| Glacier.900 | #005252 |   |
-
-### **Lagoon**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Lagoon.50 | #DFF3FB |   |
-| Lagoon.100 | #BFE7F8 |   |
-| Lagoon.200 | #9FDAF4 |   |
-| Lagoon.300 | #75C7EA |   |
-| Lagoon.400 | #49B5E4 |   |
-| Lagoon.500 | #28A3D7 |   |
-| Lagoon.600 | #148EC2 |   |
-| Lagoon.700 | #086C96 |   |
-| Lagoon.800 | #065374 |   |
-| Lagoon.900 | #05425C |   |
-
-### **Blueberry**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Blueberry.50 | #DFE8FB |   |
-| Blueberry.100 | #C8D8F9 |   |
-| Blueberry.200 | #B1C8F6 |   |
-| Blueberry.300 | #98B4EB |   |
-| Blueberry.400 | #769BE5 |   |
-| Blueberry.500 | #628CDF |   |
-| Blueberry.600 | #4777D7 |   |
-| Blueberry.700 | #295CC2 |   |
-| Blueberry.800 | #1B4498 |   |
-| Blueberry.900 | #153575 |   |
-
-### **Lavender**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Lavender.50 | #EADFFB |   |
-| Lavender.100 | #DFCDF9 |   |
-| Lavender.200 | #D3BBF7 |   |
-| Lavender.300 | #C3A8EB |   |
-| Lavender.400 | #B493E6 |   |
-| Lavender.500 | #A17CDA |   |
-| Lavender.600 | #9165D2 |   |
-| Lavender.700 | #7647BD |   |
-| Lavender.800 | #5F369B |   |
-| Lavender.900 | #470B60 |   |
-
-### **Grape**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Grape.50 | #F5E3FC |   |
-| Grape.100 | #EED0FB |   |
-| Grape.200 | #E9C2F9 |   |
-| Grape.300 | #D4A6E8 |   |
-| Grape.400 | #BA84D2 |   |
-| Grape.500 | #AD71C6 |   |
-| Grape.600 | #9A57B7 |   |
-| Grape.700 | #8133A3 |   |
-| Grape.800 | #620F85 |   |
-| Grape.900 | #470B60 |   |
-
-### **Watermelon**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Watermelon.50 | #F7DEE4 |   |
-| Watermelon.100 | #F1C1CD |   |
-| Watermelon.200 | #EAA4B5 |   |
-| Watermelon.300 | #E48BA1 |   |
-| Watermelon.400 | #DB6683 |   |
-| Watermelon.500 | #D4496C |   |
-| Watermelon.600 | #BE2D51 |   |
-| Watermelon.700 | #A7163A |   |
-| Watermelon.800 | #8D0729 |   |
-| Watermelon.900 | #6F0620 |   |
-
-### **Pumpkin**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Pumpkin.50 | #FDECD8 |   |
-| Pumpkin.100 | #FBDDBC |   |
-| Pumpkin.200 | #F9CF9F |   |
-| Pumpkin.300 | #F4B771 |   |
-| Pumpkin.400 | #EF9C3E |   |
-| Pumpkin.500 | #EB8E24 |   |
-| Pumpkin.600 | #DB7500 |   |
-| Pumpkin.700 | #C26700 |   |
-| Pumpkin.800 | #8F4C00 |   |
-| Pumpkin.900 | #5C3100 |   |
-
-### **Pineapple**
-
-| Token | Value | Description |
-| --- | --- | --- |
-| Pineapple.50 | #FEF7D7 |   |
-| Pineapple.100 | #FBF1B6 |   |
-| Pineapple.200 | #FAE999 |   |
-| Pineapple.300 | #F9E16C |   |
-| Pineapple.400 | #F8DC4F |   |
-| Pineapple.500 | #E7C623 |   |
-| Pineapple.600 | #D6B300 |   |
-| Pineapple.700 | #B89600 |   |
-| Pineapple.800 | #8A7000 |   |
-| Pineapple.900 | #665400 |   |
+| Token | Value |
+| --- | --- |
+| color.blueberry.50 | #E1EBFF |
+| color.blueberry.100 | #C5D8FF |
+| color.blueberry.200 | #ADC8FF |
+| color.blueberry.300 | #8EB3FF |
+| color.blueberry.400 | #6B9CFF |
+| color.blueberry.500 | #5489F8 |
+| color.blueberry.600 | #3573F2 |
+| color.blueberry.700 | #295CC2 |
+| color.blueberry.800 | #1A4193 |
+| color.blueberry.900 | #143270 |
+| color.cacao.50 | #FCEEE5 |
+| color.cacao.100 | #F7DECD |
+| color.cacao.200 | #F4CFB6 |
+| color.cacao.300 | #ECB895 |
+| color.cacao.400 | #E4A072 |
+| color.cacao.500 | #D98D56 |
+| color.cacao.600 | #C4763D |
+| color.cacao.700 | #9E5A24 |
+| color.cacao.800 | #7A4214 |
+| color.cacao.900 | #5D3212 |
+| color.coral.50 | #FFEDE8 |
+| color.coral.100 | #FFDCD1 |
+| color.coral.200 | #FFCBBA |
+| color.coral.300 | #FFB197 |
+| color.coral.400 | #FF9471 |
+| color.coral.500 | #FD7A4D |
+| color.coral.600 | #EB5D26 |
+| color.coral.700 | #C33E00 |
+| color.coral.800 | #932F02 |
+| color.coral.900 | #732301 |
+| color.cucumber.50 | #DBF9EA |
+| color.cucumber.100 | #C0F2D9 |
+| color.cucumber.200 | #A0EAC4 |
+| color.cucumber.300 | #6DDBA5 |
+| color.cucumber.400 | #3BCC89 |
+| color.cucumber.500 | #00BB6E |
+| color.cucumber.600 | #00A155 |
+| color.cucumber.700 | #008A45 |
+| color.cucumber.800 | #006B36 |
+| color.cucumber.900 | #005229 |
+| color.cucumberContrasted.50 | #DBF9EA |
+| color.cucumberContrasted.100 | #C0F2D9 |
+| color.cucumberContrasted.200 | #A0EAC4 |
+| color.cucumberContrasted.300 | #6DDBA5 |
+| color.cucumberContrasted.400 | #3BCC89 |
+| color.cucumberContrasted.500 | #00BB6E |
+| color.cucumberContrasted.600 | #00A155 |
+| color.cucumberContrasted.700 | #037F40 |
+| color.cucumberContrasted.800 | #016031 |
+| color.cucumberContrasted.900 | #004823 |
+| color.dragonfruit.50 | #FFE5F7 |
+| color.dragonfruit.100 | #FFD8F3 |
+| color.dragonfruit.200 | #FFC5EE |
+| color.dragonfruit.300 | #FDA7E6 |
+| color.dragonfruit.400 | #F38CD9 |
+| color.dragonfruit.500 | #E976CD |
+| color.dragonfruit.600 | #D458BA |
+| color.dragonfruit.700 | #AC4195 |
+| color.dragonfruit.800 | #832F72 |
+| color.dragonfruit.900 | #652457 |
+| color.glacier.50 | #D1F5F5 |
+| color.glacier.100 | #B3F0F1 |
+| color.glacier.200 | #87E7E7 |
+| color.glacier.300 | #32D8D9 |
+| color.glacier.400 | #00CACA |
+| color.glacier.500 | #00B7B7 |
+| color.glacier.600 | #009999 |
+| color.glacier.700 | #008586 |
+| color.glacier.800 | #006B6B |
+| color.glacier.900 | #005252 |
+| color.glacierContrasted.50 | #D1F5F5 |
+| color.glacierContrasted.100 | #B3F0F1 |
+| color.glacierContrasted.200 | #87E7E7 |
+| color.glacierContrasted.300 | #32D8D9 |
+| color.glacierContrasted.400 | #00CACA |
+| color.glacierContrasted.500 | #00B7B7 |
+| color.glacierContrasted.600 | #009999 |
+| color.glacierContrasted.700 | #047878 |
+| color.glacierContrasted.800 | #015A5B |
+| color.glacierContrasted.900 | #014242 |
+| color.grape.50 | #F9EBFF |
+| color.grape.100 | #F3D6FF |
+| color.grape.200 | #EDC2FF |
+| color.grape.300 | #DE9FF9 |
+| color.grape.400 | #CD7EEE |
+| color.grape.500 | #B95AE2 |
+| color.grape.600 | #A440CF |
+| color.grape.700 | #891EB8 |
+| color.grape.800 | #680094 |
+| color.grape.900 | #4C006B |
+| color.kiwi.50 | #ECF7DD |
+| color.kiwi.100 | #DAEDC1 |
+| color.kiwi.200 | #C9E6A5 |
+| color.kiwi.300 | #AFD87A |
+| color.kiwi.400 | #96C855 |
+| color.kiwi.500 | #7EBB33 |
+| color.kiwi.600 | #5E9D00 |
+| color.kiwi.700 | #4A7C01 |
+| color.kiwi.800 | #386002 |
+| color.kiwi.900 | #2C4B00 |
+| color.lagoon.50 | #D5F3FF |
+| color.lagoon.100 | #B4E9FF |
+| color.lagoon.200 | #8DDDFE |
+| color.lagoon.300 | #4DCAFA |
+| color.lagoon.400 | #00B7F1 |
+| color.lagoon.500 | #00A4DC |
+| color.lagoon.600 | #008EC4 |
+| color.lagoon.700 | #006C97 |
+| color.lagoon.800 | #015274 |
+| color.lagoon.900 | #00425D |
+| color.lavender.50 | #F0E6FF |
+| color.lavender.100 | #DFCDF9 |
+| color.lavender.200 | #D6BDFC |
+| color.lavender.300 | #C8A3FC |
+| color.lavender.400 | #B98DF8 |
+| color.lavender.500 | #A775EC |
+| color.lavender.600 | #975CE7 |
+| color.lavender.700 | #7549B9 |
+| color.lavender.800 | #56328C |
+| color.lavender.900 | #452A6F |
+| color.lime.50 | #E3F7E0 |
+| color.lime.100 | #CBECC6 |
+| color.lime.200 | #B2E3AB |
+| color.lime.300 | #8FD384 |
+| color.lime.400 | #77CA6A |
+| color.lime.500 | #59B94A |
+| color.lime.600 | #24A105 |
+| color.lime.700 | #147C00 |
+| color.lime.800 | #0D5D01 |
+| color.lime.900 | #084600 |
+| color.mint.50 | #D3F5EE |
+| color.mint.100 | #B7F3E7 |
+| color.mint.200 | #92ECDA |
+| color.mint.300 | #4BDCC2 |
+| color.mint.400 | #00C6A5 |
+| color.mint.500 | #00B492 |
+| color.mint.600 | #009B7E |
+| color.mint.700 | #008A6E |
+| color.mint.800 | #006B56 |
+| color.mint.900 | #004D3D |
+| color.mintContrasted.50 | #D3F5EE |
+| color.mintContrasted.100 | #B7F3E7 |
+| color.mintContrasted.200 | #92ECDA |
+| color.mintContrasted.300 | #4BDCC2 |
+| color.mintContrasted.400 | #00C6A5 |
+| color.mintContrasted.500 | #00B492 |
+| color.mintContrasted.600 | #009B7E |
+| color.mintContrasted.700 | #057A62 |
+| color.mintContrasted.800 | #025E4C |
+| color.mintContrasted.900 | #004D3D |
+| color.pineapple.50 | #FEF7D7 |
+| color.pineapple.100 | #FBF1B6 |
+| color.pineapple.200 | #FAE999 |
+| color.pineapple.300 | #F9E16C |
+| color.pineapple.400 | #F8DC4F |
+| color.pineapple.500 | #E7C623 |
+| color.pineapple.600 | #D6B300 |
+| color.pineapple.700 | #B89600 |
+| color.pineapple.800 | #806700 |
+| color.pineapple.900 | #665400 |
+| color.pineappleContrasted.50 | #FEF7D7 |
+| color.pineappleContrasted.100 | #FBF1B6 |
+| color.pineappleContrasted.200 | #FAE999 |
+| color.pineappleContrasted.300 | #F9E16C |
+| color.pineappleContrasted.400 | #F8DC4F |
+| color.pineappleContrasted.500 | #E7C623 |
+| color.pineappleContrasted.600 | #A98C00 |
+| color.pineappleContrasted.700 | #896E01 |
+| color.pineappleContrasted.800 | #685301 |
+| color.pineappleContrasted.900 | #504001 |
+| color.pumpkin.50 | #FFEEDF |
+| color.pumpkin.100 | #FFDDBE |
+| color.pumpkin.200 | #FFCD9E |
+| color.pumpkin.300 | #FFB267 |
+| color.pumpkin.400 | #F59A33 |
+| color.pumpkin.500 | #E68800 |
+| color.pumpkin.600 | #CB7600 |
+| color.pumpkin.700 | #BD6F00 |
+| color.pumpkin.800 | #935500 |
+| color.pumpkin.900 | #784400 |
+| color.pumpkinContrasted.50 | #FFEEDF |
+| color.pumpkinContrasted.100 | #FFDDBE |
+| color.pumpkinContrasted.200 | #FFCD9E |
+| color.pumpkinContrasted.300 | #FFB267 |
+| color.pumpkinContrasted.400 | #F59A33 |
+| color.pumpkinContrasted.500 | #E68800 |
+| color.pumpkinContrasted.600 | #CB7600 |
+| color.pumpkinContrasted.700 | #A15D02 |
+| color.pumpkinContrasted.800 | #774401 |
+| color.pumpkinContrasted.900 | #643800 |
+| color.raspberry.50 | #FFE5EC |
+| color.raspberry.100 | #FFD6E2 |
+| color.raspberry.200 | #FFC2D4 |
+| color.raspberry.300 | #FFABC5 |
+| color.raspberry.400 | #FF8BB3 |
+| color.raspberry.500 | #FA70A3 |
+| color.raspberry.600 | #E54F8D |
+| color.raspberry.700 | #BA3A6F |
+| color.raspberry.800 | #8F2954 |
+| color.raspberry.900 | #6E2040 |
+| color.watermelon.50 | #FFEDEC |
+| color.watermelon.100 | #FFDBD9 |
+| color.watermelon.200 | #FFC9C7 |
+| color.watermelon.300 | #FFADAB |
+| color.watermelon.400 | #FF8F8E |
+| color.watermelon.500 | #FF7275 |
+| color.watermelon.600 | #EF515C |
+| color.watermelon.700 | #C03A43 |
+| color.watermelon.800 | #942831 |
+| color.watermelon.900 | #712025 |
 
 # Accessibilité
 

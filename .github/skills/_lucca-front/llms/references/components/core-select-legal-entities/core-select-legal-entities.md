@@ -33,3 +33,11 @@ import { LuCoreSelectLegalEntitiesDirective } from '@lucca-front/ng/core-select/
 | `ARCHIVED_LEGAL_ENTITIES_CONTEXT` | `ArchivedLegalEntitiesContext` | — |
 
 ## Related files
+
+## Changelog
+
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+Composant introduit (`LuCoreSelectLegalEntitiesDirective`).
