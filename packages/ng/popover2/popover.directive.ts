@@ -1,3 +1,4 @@
+import { addAriaReferencedId, removeAriaReferencedId } from '@angular/cdk/a11y';
 import { ConnectedPosition, ConnectionPositionPair, FlexibleConnectedPositionStrategyOrigin, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import {
@@ -171,6 +172,11 @@ export class PopoverDirective implements OnDestroy {
 
 	#screenReaderDescription?: HTMLSpanElement;
 
+	#openedOnFocus = false;
+
+	// `undefined` until the panel is rendered
+	#canReceiveFocus?: boolean;
+
 	// For when we need to extend this popover and add some extra providers to the panel
 	protected additionalProviders: Provider[] = [];
 
@@ -193,11 +199,9 @@ export class PopoverDirective implements OnDestroy {
 				if (event === 'open') {
 					this.openPopover({ disableCloseButtonFocus: true, disableInitialTriggerFocus: type === 'hover' });
 					this.#listenToMouseLeave = type !== 'click';
-					if (type === 'focus' && !this.#screenReaderDescription) {
-						this.#screenReaderDescription = this.#renderer.createElement('span') as HTMLSpanElement;
-						this.#screenReaderDescription.innerText = this.intl().screenReaderDescription;
-						this.#renderer.addClass(this.#screenReaderDescription, 'pr-u-mask');
-						this.#renderer.appendChild(this.elementRef.nativeElement, this.#screenReaderDescription);
+					if (type === 'focus') {
+						this.#openedOnFocus = true;
+						this.#updateDescription();
 					}
 				} else if (this.opened()) {
 					this.#componentRef?.close();
@@ -342,6 +346,10 @@ export class PopoverDirective implements OnDestroy {
 			this.#componentRef.mouseLeave$.pipe(takeUntilDestroyed(this.#componentRef.destroyRef), takeUntilDestroyed(this.#destroyRef)).subscribe(() => this.close$.next());
 			// On tooltip enter => trigger open to keep it opened
 			this.#componentRef.mouseEnter$.pipe(takeUntilDestroyed(this.#componentRef.destroyRef), takeUntilDestroyed(this.#destroyRef)).subscribe(() => this.open$.next('hover'));
+			this.#componentRef.canReceiveFocus$.pipe(takeUntilDestroyed(this.#componentRef.destroyRef), takeUntilDestroyed(this.#destroyRef)).subscribe((canReceiveFocus) => {
+				this.#canReceiveFocus = canReceiveFocus;
+				this.#updateDescription();
+			});
 			this.#componentRef.closed$.pipe(take(1), takeUntilDestroyed(this.#componentRef.destroyRef), takeUntilDestroyed(this.#destroyRef)).subscribe(() => {
 				this.opened.set(false);
 				// Replaces any open still pending in the debounce, e.g. from the mouseenter a tap fires on the panel
@@ -349,24 +357,55 @@ export class PopoverDirective implements OnDestroy {
 				this.#skipNextFocus = false;
 				this.luPopoverClosed.emit();
 				this.#listenToMouseLeave = false;
-				if (this.#screenReaderDescription) {
-					this.#screenReaderDescription.remove();
-					this.#screenReaderDescription = undefined;
-				}
+				this.#openedOnFocus = false;
+				this.#canReceiveFocus = undefined;
+				this.#updateDescription();
 			});
 		}
 	}
 
 	focusBackToContent(event: Event): void {
-		if (this.opened()) {
+		if (!this.opened()) {
+			return;
+		}
+		if (this.#componentRef?.grabFocus()) {
 			event.preventDefault();
-			this.#componentRef?.grabFocus();
+		} else if (this.luPopoverTrigger().includes('focus')) {
+			// Nothing to focus in the panel: Tab moves on to the next element of the page, and leaves the popover
+			this.#componentRef?.close();
 		}
 	}
 
 	focusOutBefore(): void {
 		if (this.opened() && this.luPopoverTrigger().includes('focus')) {
 			this.#componentRef?.close();
+		}
+	}
+
+	/**
+	 * With the focus trigger, tells screen readers how to enter the panel,
+	 * or describes the trigger with the panel content when there is nothing to enter for.
+	 */
+	#updateDescription(): void {
+		const trigger = this.elementRef.nativeElement;
+
+		if (this.#openedOnFocus && this.#canReceiveFocus) {
+			if (!this.#screenReaderDescription) {
+				this.#screenReaderDescription = this.#renderer.createElement('span') as HTMLSpanElement;
+				this.#screenReaderDescription.innerText = this.intl().screenReaderDescription;
+				this.#renderer.addClass(this.#screenReaderDescription, 'pr-u-mask');
+				this.#renderer.appendChild(trigger, this.#screenReaderDescription);
+			}
+		} else {
+			this.#screenReaderDescription?.remove();
+			this.#screenReaderDescription = undefined;
+		}
+
+		// Keeps the ids already set by the application
+		if (this.#canReceiveFocus === false && this.luPopoverTrigger().includes('focus')) {
+			addAriaReferencedId(trigger, 'aria-describedby', this.ariaControls);
+		} else {
+			removeAriaReferencedId(trigger, 'aria-describedby', this.ariaControls);
 		}
 	}
 

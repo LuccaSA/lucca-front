@@ -1,8 +1,8 @@
 {
   "minor": "22.2",
   "followsCode": true,
-  "lastTag": "v22.1.4",
+  "lastTag": "v22.2.0",
   "sinceTag": "v21.4.4",
   "zhReleaseId": null,
-  "componentCount": 138
+  "componentCount": 136
 }

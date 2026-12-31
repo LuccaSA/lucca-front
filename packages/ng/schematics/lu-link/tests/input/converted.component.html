@@ -1,0 +1,38 @@
+<a class="link" href="/home">Home</a>
+
+<a class="link mod-decorationHover pr-u-colorTextSubtle" [href]="url">{{ label }}</a>
+
+<a class="link" [routerLink]="['/users', id]" [queryParams]="{ tab: 'info' }">Profile</a>
+
+<a class="link" routerLink="/">Back to the list</a>
+
+<button type="button" class="link" (click)="open()">Open</button>
+
+<a class="link mod-icon" href="https://www.example.com" target="_blank" rel="noopener noreferrer">Documentation<span aria-hidden="true" class="lucca-icon icon-arrowExternal"></span><span class="pr-u-mask">Open in a new window</span></a>
+
+<a [href]="url" target="_blank" rel="noopener noreferrer" class="link mod-icon"><span class="link-text">{{ name }}</span> <lu-icon icon="arrowExternal" [alt]="openInNewTab" /></a>
+
+<a [attr.href]="fileUrl" class="link mod-icon">Download <lu-icon icon="arrowDownload" /></a>
+
+<a *ngIf="show" class="link mod-neutral" href="#" (click)="go()" [luTooltip]="tip">Go</a>
+
+<a
+	class="link mod-hiddenIcon"
+	data-testid="help"
+	href="/help"
+>
+	Help
+</a>
+
+<a class="link is-disabled" href="/locked">Locked</a>
+
+<a luLink class="link" href="/already">Already migrated</a>
+
+<a
+	class="link mod-icon"
+	href="https://www.example.com/help"
+	target="_blank"
+	>Read the article<lu-icon icon="arrowExternal" /><span class="pr-u-mask"
+		>Open in a new window</span
+	></a
+>

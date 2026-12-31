@@ -1,6 +1,6 @@
 ---
 name: release
-description: 'Prépare la sortie d’une version Lucca Front (`/release 22.1`, `/release 22.0.6`) : changelog GitHub, CHANGELOG.md des composants, contenu ZeroHeight de la skill lucca-front, PR de sync vers les releases en cours pour un patch et, pour une mineure ou une majeure, PR release → master, utilitaire highlight-prisme, glossaire des inputs et propositions de migrations.'
+description: 'Prépare la sortie d’une version Lucca Front (`/release 22.1`, `/release 22.0.6`) : changelog GitHub, CHANGELOG.md des composants, contenu ZeroHeight de la skill lucca-front, PR de sync vers les releases en cours (patch, puis mineure ou majeure une fois sortie), pour une mineure ou une majeure PR release → master, utilitaire highlight-prisme, glossaire des inputs et propositions de migrations.'
 argument-hint: '<version> (ex. 22.1, 23.0, 22.0.6)'
 disable-model-invocation: true
 ---
@@ -15,7 +15,11 @@ Suivre les étapes avec `TodoWrite` (une tâche par étape applicable), et s'arr
 
 ## Étape 0 — Cadrer la version
 
-Sans argument, demander la version et s'arrêter. Sinon, lire le contexte de la release :
+Sans argument, demander la version et s'arrêter.
+
+Mineure ou majeure déjà sortie (`git fetch --quiet origin --tags`, puis `git tag -l vX.Y.0` non vide) : ne pas lancer le contexte complet, qui échouerait (version taguée, milestone sans doute fermé). Lancer `node scripts/release/context.mjs X.Y --sync-only`, l'annoncer en une ligne, puis passer directement à l'étape 3 bis et au rapport final.
+
+Sinon, lire le contexte de la release :
 
 ```bash
 node scripts/release/context.mjs $ARGUMENTS
@@ -189,6 +193,18 @@ Rappeler dans le rapport que cette PR se merge en **merge commit, jamais en squa
 
 ---
 
+## Étape 3 bis — PR de sync vers les releases suivantes (mineure / majeure, après la sortie)
+
+Une fois `release/X.Y` mergée dans `master` et la version taguée, chaque branche `release/A.B` d'une version supérieure doit recevoir `master` : sinon elle ne contient ni les features de X.Y ni les fix mergés sur `master` depuis, et ses PR divergent jusqu'au merge de la prochaine release. Sans PR mergée ni tag, le dire, rappeler de relancer `/release X.Y` après la sortie pour faire cette étape, et passer à la suivante.
+
+Après la sortie, lancer `node scripts/release/context.mjs X.Y --sync-only` et lire `syncTargets` (celui de l'étape 0 est périmé). Pour chaque entrée, même déroulé qu'à l'étape 2 bis (`existingPr`, branche `chore/sync-X.Y.0-to-A.B`, merge `--no-ff` de `origin/master`, conflits montrés sans être résolus, merge commit), avec `Sync X.Y.0 to A.B` dans le premier bloc du corps.
+
+Avant de pousser, compiler la branche de sync (`node node_modules/typescript/bin/tsc -p packages/ng/tsconfig.src.json --noEmit`, erreurs `TS6059` et `schematics/` mises à part) : un merge sans conflit peut ne plus compiler quand `release/A.B` a changé une signature que du code de `master` utilise. Montrer la correction proposée avant de l'appliquer.
+
+Puis lancer `npm run skills:update` et commiter ce qu'il modifie (`chore(skills): regenerate the LLM docs after the sync`)  : le commit de merge peut laisser la documentation LLM périmée, en particulier la colonne de version des schematics (`references/migrations.md`), qui change avec le tag de X.Y (vu sur #5972). Sinon le check « Skill in sync with the code » échoue.
+
+---
+
 ## Étape 4 — Utilitaire highlight-prisme (mineure / majeure)
 
 Fichier : `packages/scss/src/commons/utils/highlight-prisme.scss`. Il liste chaque composant en quatre blocs (`HTML COMPONENTS OUTSIDE` / `INSIDE`, `ANGULAR COMPONENTS OUTSIDE` / `INSIDE`), rangés par catégorie (`// Actions`, `// Forms`, `// Structure`…), plus un bloc `DEPRECATED COMPONENTS` en rouge.
@@ -298,7 +314,7 @@ Une fois le choix fait, lancer le skill `generate-migration-skill` pour la versi
 Court, dans cet ordre :
 
 1. Le changelog GitHub en bloc markdown à copier-coller (étape 1), avec le compte de PRs et les PRs encore ouvertes.
-2. Les liens des PR ouvertes ou existantes : changelog des composants et contenu ZeroHeight, sync vers les releases en cours, release → master, highlight-prisme, glossaire des inputs.
+2. Les liens des PR ouvertes ou existantes : changelog des composants et contenu ZeroHeight, sync vers les releases en cours (étape 2 bis ou 3 bis), release → master, highlight-prisme, glossaire des inputs.
 3. Les écarts relevés : composants sans CHANGELOG.md, divergences changelog GitHub / CHANGELOG des composants, étapes sautées et pourquoi.
 4. Mineure / majeure : le tableau des migrations proposées et les renommages d'inputs proposés avant le tag (étape 4 bis), en attente de décision, puis les nouveaux schematics de la version (`docs/schematics.md`), ou l'échec de `schematics:doc -- --check`.
 5. Le rafraîchissement ZeroHeight de la skill : l'option utilisée (`--zh-latest` ou `--zh-id`), les pages modifiées, ou pourquoi il a été sauté. Le tag coupé après le merge de la PR est celui dont le package npm livre ce contenu.

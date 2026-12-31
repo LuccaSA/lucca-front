@@ -144,4 +144,12 @@ describe('syncCandidates', () => {
 
 		expect(lines).toEqual(['22.2', '23.0']);
 	});
+
+	it('should keep the unreleased release branches above a released minor', () => {
+		const release = parseRelease('22.2');
+
+		const lines = syncCandidates(['22.1', '22.2', '23.0'], release, [...TAGS, 'v22.2.0']);
+
+		expect(lines).toEqual(['23.0']);
+	});
 });

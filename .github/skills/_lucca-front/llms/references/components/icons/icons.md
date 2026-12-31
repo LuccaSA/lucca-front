@@ -8,6 +8,7 @@
 - Type definitions
 - Related files
 - Changelog
+  - 22.2.0
   - 22.0.0
   - Notes de release (ZeroHeight)
 
@@ -47,7 +48,11 @@ import { IconComponent } from '@lucca-front/ng/icon';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+~ `AI` : boolean, boolean | `${boolean}` | '' → boolean, transform booleanAttribute → luBooleanAttribute
 
 ### 22.0.0
 
@@ -55,6 +60,22 @@ import { IconComponent } from '@lucca-front/ng/icon';
 ~ `AI` : boolean → boolean, boolean | `${boolean}` | ''
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Changed
+
+- `AI` input accepts `undefined`, read as `false`.
+
+#### 22.1.3
+
+##### Added
+
+- `listTree` icon.
+
+##### Fixed
+
+- Icons no longer disappear in browsers without alternative text support for generated content.
 
 #### 22.0.6
 

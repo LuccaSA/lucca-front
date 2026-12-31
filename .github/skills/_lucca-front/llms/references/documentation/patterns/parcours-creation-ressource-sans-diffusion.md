@@ -145,13 +145,25 @@ L'usage de la Dialog se justifie même si la création a nécessité un parcours
 
 #### Modification des données
 
-L'utilisateur clique sur la ressource et accède directement à une **Dialog en mode édition ou présentation**, similaire au parcours de création. Dans le cas d’un formulaire en mode `presentation` un bouton est disponible pour rendre le formulaire éditable.
+Quand l’utilisateur clique sur une ressource, la Dialog s’ouvre en mode édition ou en mode présentation. Nous choisissons le mode selon ce que l’utilisateur vient faire le plus souvent dans cette ressource : la modifier, ou la consulter.
+
+**En mode édition**, l’utilisateur arrive directement dans un formulaire éditable, semblable à celui du parcours de création. Il modifie les champs puis enregistre, sans étape intermédiaire.
+
+**En mode présentation**, l’utilisateur arrive sur un formulaire en lecture et chaque champ s’affiche sous la forme d’un libellé suivi de sa valeur. Le Footer propose alors un bouton de modification et un bouton de fermeture.
+
+Au clic sur le bouton de modification, la même Dialog bascule tout le formulaire en mode édition. Les champs restent à leur place, et l’utilisateur modifie ce qu’il vient de lire sans perdre ses repères. Une fois les modifications enregistrées, la Dialog se ferme.
+
+Si l’utilisateur n’a pas les droits de modification, n’affichons pas le bouton de modification : le Footer ne contient qu'un bouton de fermeture.
+
+Dans ce mode, utilisons les champs du formulaire en mode `presentation`, et non via le composant DataPresentation : c’est le même formulaire qui redevient éditable sur place.
 
 **Contenu et rédaction**
 
 | Élément | Contenu |
 | --- | --- |
 | Titre de la Dialog | « **Modifier un/une {ressource}** » |
+| Bouton de modification | « **Modifier le/la {ressource}** » en `outlined` |
+| Bouton de fermeture | « **Fermer** » |
 | Bouton de validation | « **Enregistrer le/la {ressource}** » en `filled` |
 | Bouton d’annulation | « **Annuler** » |
 
@@ -181,6 +193,8 @@ Ce mode d’affichage doit être privilégié pour les ressources issues d’un 
 L'utilisateur clique sur la ressource et accède à une **pleine page dédiée**, organisée en plusieurs sections reflétant la structure du parcours de création. Les informations renseignées lors de la création y apparaissent en mode `presentation`.
 
 Certaines données, non demandées lors du parcours de création, peuvent être ajoutées à posteriori dans la vue détaillée. L'interface affiche un EmptyStateSection tant que l'utilisateur n'y a rien renseigné.
+
+Quand l'utilisateur clique sur l'action d'ajout ou de création d'un SectionEmptyState, la Dialog qui s'ouvre ne doit jamais afficher un nouvel état vide. Elle présente directement ce qu'il vient ajouter, prêt à être renseigné : les champs d'un formulaire, ou une première ligne d'édition dans un DataTable, par exemple.
 
 #### Modification des données
 

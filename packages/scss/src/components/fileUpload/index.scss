@@ -31,7 +31,8 @@
 			@include success;
 		}
 
-		&.is-error {
+		&.is-error,
+		&:where(:has(.fileUpload-input[aria-invalid='true'])) {
 			@include error;
 
 			&:hover {
