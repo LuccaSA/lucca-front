@@ -6,6 +6,9 @@ import { ILuApiItem } from '../../api.model';
 import { ALuApiService, LuApiHybridService } from '../../service/index';
 import { ALuApiOptionFeeder } from './api-feeder.model';
 
+/**
+ * @deprecated since 17.3.0; part of the deprecated API select. Use LuSimpleSelectInputComponent or LuMultiSelectInputComponent with the apiV3 or apiV4 directive.
+ */
 @Component({
 	selector: 'lu-api-feeder',
 	template: '',

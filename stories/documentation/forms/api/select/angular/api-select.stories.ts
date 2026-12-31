@@ -33,6 +33,13 @@ class ApiSelectStory {
 export default {
 	title: 'Documentation/Forms/Api/Select/Angular/Basic',
 	component: ApiSelectStory,
+	parameters: {
+		docs: {
+			description: {
+				component: '⚠️ Déprécié : remplacer par Simple ou Multiple Select avec la directive `apiV3` ou `apiV4`, automatiquement avec `ng g @lucca-front/ng:lu-select`.',
+			},
+		},
+	},
 	// Documentation only: the inputs are set in the template of the wrapper component, they can't be changed from the Controls panel.
 	argTypes: {
 		standard: {

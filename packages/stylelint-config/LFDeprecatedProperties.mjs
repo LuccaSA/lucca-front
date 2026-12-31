@@ -259,6 +259,7 @@ export default [
 			/--sizes-((XS|S|M|L|XL|XXL|XXXL)-)?verticalPadding(?![\w-])/,
 		],
 		versionDeprecated: '20.1.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			[Tokens typographie](https://prisme.lucca.io/94310e217/p/73bd2f-typographie/b/23f311) :
 
@@ -303,6 +304,7 @@ export default [
 			/--components-(callout|calloutFeedbackList|chip|comment-text|divider|formLabel|sortableList-description|tag)-(fontSize|lineHeight)(?![\w-])/,
 		],
 		versionDeprecated: '20.1.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			* \`*-fontSize\` => \`*-font\`
 			* \`*-lineHeight\` => \`*-font\`
@@ -358,6 +360,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/bb80e0bf0e1f3ffaaff8b4ef573f653dc1d3472e/packages/scss/src/commons/config.scss#L750.
 		objectPattern: /--commons-borderRadius-(M|L|XL|full)(?![\w-])/,
 		versionDeprecated: '20.2.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			Avec \`*\` = \`--commons-borderRadius\` :
 

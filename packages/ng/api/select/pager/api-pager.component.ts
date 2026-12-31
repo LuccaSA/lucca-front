@@ -5,6 +5,9 @@ import { ILuApiItem } from '../../api.model';
 import { ALuApiService, LuApiHybridService } from '../../service/index';
 import { ALuApiOptionPager } from './api-pager.model';
 
+/**
+ * @deprecated since 17.3.0; part of the deprecated API select. Use LuSimpleSelectInputComponent or LuMultiSelectInputComponent with the apiV3 or apiV4 directive.
+ */
 @Component({
 	selector: 'lu-api-pager',
 	template: '',

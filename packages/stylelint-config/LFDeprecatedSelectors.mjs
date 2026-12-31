@@ -134,6 +134,7 @@ export default [
 			/\.(menu|horizontalNavigation)(-[\w-]+)?\s(.*\s)?\.label(?![\w-])/,
 		],
 		versionDeprecated: '16.3.0',
+		versionDeleted: '23.0.0',
 		actions: `Remplacer par [Numeric badge](https://prisme.lucca.io/94310e217/p/0548ef-numeric-badge), automatiquement avec \`ng g @lucca-front/ng:lu-label\`.`,
 	},
 	{
@@ -206,7 +207,7 @@ export default [
 		actions: `Remplacer par le nouveau composant [Empty state](https://prisme.lucca.io/94310e217/p/77bb47-empty-state).`,
 	},
 	{
-		// Any combination of .button and .disabled, .error, .loading, .mod-link, .mod-outline or .success, within one compound selector
+		// Any combination of .button and .disabled, .error, .loading, .mod-invert, .mod-link, .mod-outline or .success, within one compound selector
 		// SEE https://regex101.com/r/OTnSEg.
 		// SEE https://github.com/LuccaSA/lucca-front/pull/2548.
 		// SEE https://github.com/LuccaSA/lucca-front/blob/0bb0a5c0bbf2ec141c1cb3d11578161545ef4bc9/packages/scss/src/components/button/index.scss#L116.
@@ -215,8 +216,10 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/0bb0a5c0bbf2ec141c1cb3d11578161545ef4bc9/packages/scss/src/components/button/index.scss#L31.
 		// SEE https://github.com/LuccaSA/lucca-front/blob/0bb0a5c0bbf2ec141c1cb3d11578161545ef4bc9/packages/scss/src/components/button/index.scss#L19.
 		// SEE https://github.com/LuccaSA/lucca-front/blob/0bb0a5c0bbf2ec141c1cb3d11578161545ef4bc9/packages/scss/src/components/button/index.scss#L132.
-		objectPattern: /(?=[^\s>+~]*\.button(?![\w-]))(?=[^\s>+~]*\.(disabled|error|loading|mod-link|mod-outline|success)(?![\w-]))[^\s>+~]*/,
+		objectPattern:
+			/(?=[^\s>+~]*\.button(?![\w-]))(?=[^\s>+~]*\.(disabled|error|loading|mod-invert|mod-link|mod-outline|success)(?![\w-]))[^\s>+~]*/,
 		versionDeprecated: '17.3.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			* \`.disabled\` =>
 				* sélecteur : \`.is-disabled\`
@@ -224,6 +227,9 @@ export default [
 			* \`.(error|loading|success)\` =>
 				* sélecteur : \`.is-*\`
 				* input Angular : \`state="*"\`
+			* \`.mod-invert\` =>
+				* sélecteur : \`.mod-inverted\`
+				* input Angular : \`luButton="ghost-invert"\` ou \`luButton="AI-invert"\`
 			* \`.mod-link\` =>
 				* sélecteur : \`.mod-ghost\`
 				* input Angular : \`luButton="ghost"\`
@@ -233,14 +239,16 @@ export default [
 		`,
 	},
 	{
-		// The `.lu-select-*` classes stay out: the API and date selects, not deprecated, still emit them.
+		// Matches lu-select and its API, establishment, department and user variants.
+		// The `.lu-select-*` classes stay out: the date select, not deprecated, still emits them.
 		// SEE https://regex101.com/r/dwPyNk.
 		// SEE https://github.com/LuccaSA/lucca-front/releases/tag/v17.3.0.
 		// SEE https://github.com/LuccaSA/lucca-front/commit/9b71a76ca515ad8ae2d675bcba5ae39882beeaf7.
 		// SEE https://github.com/LuccaSA/lucca-front/blob/9b71a76ca515ad8ae2d675bcba5ae39882beeaf7/packages/ng/select/input/select-input.component.ts#L191.
 		name: 'Select',
-		objectPattern: /(?<![\w.#="'-])lu-select(?![\w-])/,
+		objectPattern: /(?<![\w.#="'-])lu-(?:api-|establishment-|department-|user-)?select(?![\w-])/,
 		versionDeprecated: '17.3.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			Remplacer par [Simple](https://prisme.lucca.io/94310e217/p/587833-select-simple) & [Multiple Select](https://prisme.lucca.io/94310e217/p/927519-select-multiple-new) et leurs directives.
 
@@ -350,6 +358,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/38b47f6750491ded25c0d835f703d5d9da3d32df/packages/scss/src/commons/utils/index.scss#L204.
 		objectPattern: [/\.u-textLeft(?![\w-])/, /\.u-textCenter(?![\w-])/, /\.u-textRight(?![\w-])/],
 		versionDeprecated: '17.4.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			* \`.u-text*\` => \`.pr-u-textAlign*\`
 			* \`*Left\` => \`*Start\`
@@ -581,6 +590,7 @@ export default [
 		objectPattern:
 			/\.filterBarDeprecated(-(footer-toggleButton-labelAlternative|footer-toggleButton-label|footer-toggleButton|footer-actions|toggledFilters|footer))?(?![\w-])/,
 		versionDeprecated: '19.2.0',
+		versionDeleted: '23.0.0',
 		actions: `Remplacer par [Filter Pills](https://prisme.lucca.io/94310e217/p/053be4-filter-pill) & [Filter Bar](https://prisme.lucca.io/94310e217/p/13044b-filter-bar-).`,
 		urls: {
 			prisme: 'https://prisme.lucca.io/94310e217/p/334d4a-filter-bar',
@@ -613,6 +623,7 @@ export default [
 		name: 'Menu',
 		objectPattern: /\.menu(-(containerOptional|link-placeholder|list-item-action|link|list))?(?![\w-])/,
 		versionDeprecated: '19.3.0',
+		versionDeleted: '23.0.0',
 		actions: `Remplacer par [Horizontal navigation](https://prisme.lucca.io/94310e217/p/29aaef-horizontal-navigation), automatiquement avec \`ng g @lucca-front/ng:menu\`.`,
 	},
 	{
@@ -631,6 +642,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/63324c9df3d6955360f0d0e2843ea441d9f8f92f/packages/scss/src/components/pageHeader/index.scss#L7.
 		objectPattern: /(?=[^\s>+~]*\.pageHeader(?![\w-]))(?=[^\s>+~]*\.mod-withMenu(?![\w-]))[^\s>+~]*/,
 		versionDeprecated: '19.3.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			* remplacement : \`*withHorizontalNavigation\`, automatiquement avec \`ng g @lucca-front/ng:menu\`
 			* suppression : \`.pageHeader\` détecte automatiquement \`.horizontalNavigation\`
@@ -653,6 +665,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/3e49b45abf16b48b54ecf6000a66aaf7a107bc7f/packages/scss/src/commons/core.scss#L148.
 		objectPattern: /\.u-text(XS|S|M|L|XL|XXL|XXXL)(?![\w-])/,
 		versionDeprecated: '20.1.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			* XS, S & M : \`.u-text*\` => \`.pr-u-body*\`
 			* L ~ XXXL =>
@@ -693,6 +706,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/bf00a13340eaea7a433a3e64100204381d193676/packages/scss/src/commons/utils/index.scss#L381.
 		objectPattern: /\.pr-u-text(Left|Center|Right)(?![\w-])/,
 		versionDeprecated: '20.2.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			* \`*text*\` => \`*textAlign*\`
 			* \`*Left\` => \`*Start\`
@@ -746,6 +760,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/bf00a13340eaea7a433a3e64100204381d193676/packages/scss/src/commons/core.scss#L173.
 		objectPattern: /\.pr-u-text(XS|S|M|L|XL|XXL|XXXL)(?![\w-])/,
 		versionDeprecated: '20.2.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			* XS, S & M : \`*text*\` => \`*body*\`
 			* L ~ XXXL =>
@@ -781,6 +796,7 @@ export default [
 			/(?=[^\s>+~]*\.(dropdown-list-option-action|lu-dropdown-options-item-action)(?![\w-]))(?=[^\s>+~]*\.mod-delete(?![\w-]))[^\s>+~]*/,
 		],
 		versionDeprecated: '20.2.0',
+		versionDeleted: '23.0.0',
 		actions: `
 			* \`.mod-text\` =>
 				* sélecteur : \`.mod-ghost\`
@@ -961,6 +977,13 @@ export default [
 		urls: {
 			schematics: 'https://github.com/LuccaSA/lucca-front/tree/master/packages/ng/schematics/palettes',
 		},
+	},
+	{
+		// Angular input only: `delete` on luButton, see packages/prisme/button/button.component.ts.
+		name: 'Button',
+		versionDeprecated: '21.0.3',
+		versionDeleted: '23.0.0',
+		actions: `Remplacer l’input \`delete\` par \`critical\`.`,
 	},
 	{
 		// Any combination of .container and .mod-S, within one compound selector
@@ -1237,6 +1260,14 @@ export default [
 		versionDeprecated: '22.2.0',
 		actions: `Remplacer l’input \`level\` par \`headingLevel\`.`,
 	},
+	{
+		// Side panel has no CSS face: its row comes from the `@deprecated` JSDoc of LuSidepanel, merged on the Prisme URL.
+		name: 'Side panel',
+		versionDeleted: '23.0.0',
+		urls: {
+			prisme: 'https://prisme.lucca.io/94310e217/p/863d99-side-panel',
+		},
+	},
 
 	// Deprecated components, including their children (`.textfield-input`…)
 	// Keep them after the entries targeting their children, so those messages win.
@@ -1366,6 +1397,7 @@ export default [
 		name: 'Label',
 		objectPattern: /\.label(-(icon))?(?![\w-])/,
 		versionDeprecated: '21.1.2',
+		versionDeleted: '23.0.0',
 		actions: `
 			Remplacer, automatiquement avec \`ng g @lucca-front/ng:lu-label\`, par :
 
@@ -1409,6 +1441,7 @@ export default [
 		name: 'Filters',
 		objectPattern: /\.filters(-(sectionRight|sectionLeft))?(?![\w-])/,
 		versionDeprecated: '21.1.2',
+		versionDeleted: '23.0.0',
 	},
 	{
 		// Listed in the deprecated components of highlight-prisme.scss, with no documented replacement
@@ -1462,6 +1495,7 @@ export default [
 		// SEE https://github.com/LuccaSA/lucca-front/blob/bf00a13340eaea7a433a3e64100204381d193676/packages/scss/src/commons/config.scss#L9.
 		objectPattern: /\.u-[a-zA-Z]/,
 		versionDeprecated: '20.2.0',
+		versionDeleted: '23.0.0',
 		actions: `\`.u-*\` => \`.pr-u-*\``,
 		urls: {
 			schematics: 'https://github.com/LuccaSA/lucca-front/tree/master/packages/ng/schematics/class-prefix',

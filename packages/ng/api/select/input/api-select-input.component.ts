@@ -7,6 +7,11 @@ import { ILuOptionItem, LuForOptionsDirective, LuOptionComparer, LuOptionItemCom
 import { ALuSelectInputComponent } from '@lucca-front/ng/select';
 import { LuApiPagedSearcherComponent } from '../searcher';
 
+/**
+ * @deprecated since 17.3.0; use LuSimpleSelectInputComponent or LuMultiSelectInputComponent.
+ * Use the apiV3 or apiV4 directive.
+ * @see https://prisme.lucca.io/94310e217/p/717b6d-select-deprecated
+ */
 @Component({
 	selector: 'lu-api-select',
 	templateUrl: './api-select-input.component.html',

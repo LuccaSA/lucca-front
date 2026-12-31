@@ -111,10 +111,10 @@ export class ButtonComponent {
 		if (this.buttonType() !== '') {
 			if (this.buttonType() === 'ghost-invert') {
 				config['mod-ghost'] = true;
-				config['mod-invert'] = true;
+				config['mod-inverted'] = true;
 			} else if (this.luButton() === 'AI-invert') {
 				config['mod-AI'] = true;
-				config['mod-invert'] = true;
+				config['mod-inverted'] = true;
 			} else {
 				config[`mod-${this.buttonType()}`] = true;
 			}
