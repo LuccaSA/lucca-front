@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 
 import { renderComparison } from './report.mjs';
@@ -32,6 +33,12 @@ describe('sizeOfEntrypoints', () => {
 		);
 		expect(sizes.A.raw).toBe(1 + 4 + 8);
 		expect(sizes.B.raw).toBe(2);
+	});
+
+	it('should compress each chunk on its own', () => {
+		const gzip = (output) => gzipSync(read(output), { level: 9 }).length;
+		const sizes = sizeOfEntrypoints(metafile, new Map([['src/a.ts', 'A']]), read);
+		expect(sizes.A.gzip).toBe(gzip('a.js') + gzip('shared.js') + gzip('deep.js'));
 	});
 
 	it('should fail when an entrypoint has no output', () => {

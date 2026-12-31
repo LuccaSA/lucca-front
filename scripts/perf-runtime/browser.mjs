@@ -47,7 +47,13 @@ export async function openScene(browser, origin, scene) {
 	const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', locale: 'fr-FR' });
 	const page = await context.newPage();
 	const errors = [];
-	page.on('pageerror', (error) => errors.push(error));
+	page.on('pageerror', (error) => errors.push(error.message));
+	// Angular reports the errors of templates and change detection through the console
+	page.on('console', (message) => {
+		if (message.type() === 'error') {
+			errors.push(message.text());
+		}
+	});
 	await page.goto(origin + scene.url);
 	await page.locator('#toggle').waitFor();
 	const cdp = await context.newCDPSession(page);
@@ -64,7 +70,7 @@ export async function openScene(browser, origin, scene) {
 				await page.evaluate(act, scene.reset);
 			}
 			if (errors.length) {
-				throw new Error(`${scene.name}: ${errors[0].message}`);
+				throw new Error(`${scene.name}: ${errors[0]}`);
 			}
 			const delta = (name) => after[name] - before[name];
 			const script = delta('ScriptDuration') * 1000;

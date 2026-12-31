@@ -9,20 +9,23 @@ import { gzipSync } from 'node:zlib';
  * @param readOutput returns the content of an output, as a Buffer
  */
 export function sizeOfEntrypoints(metafile, files, readOutput) {
-	const contents = new Map();
-	const read = (output) => {
-		if (!contents.has(output)) {
-			contents.set(output, readOutput(output));
+	const chunkSizes = new Map();
+	const sizeOfChunk = (output) => {
+		if (!chunkSizes.has(output)) {
+			const code = readOutput(output);
+			chunkSizes.set(output, { raw: code.length, gzip: gzipSync(code, { level: 9 }).length });
 		}
-		return contents.get(output);
+		return chunkSizes.get(output);
 	};
 
 	const sizes = {};
 	for (const [output, { entryPoint }] of Object.entries(metafile.outputs)) {
 		const entrypoint = files.get(entryPoint);
 		if (entrypoint) {
-			const code = Buffer.concat(staticChunks(metafile, output).map(read));
-			sizes[entrypoint] = { raw: code.length, gzip: gzipSync(code, { level: 9 }).length };
+			// Each chunk is a separate file, compressed on its own
+			const chunks = staticChunks(metafile, output).map(sizeOfChunk);
+			const sum = (key) => chunks.reduce((total, chunk) => total + chunk[key], 0);
+			sizes[entrypoint] = { raw: sum('raw'), gzip: sum('gzip') };
 		}
 	}
 
@@ -42,7 +45,5 @@ function staticChunks(metafile, entry) {
 			}
 		}
 	}
-	// Chunk names carry a content hash: the order must not depend on it, gzip is sensitive to it
-	const firstInput = (chunk) => Object.keys(metafile.outputs[chunk].inputs).sort()[0] ?? '';
-	return [...chunks].sort((a, b) => (firstInput(a) < firstInput(b) ? -1 : 1));
+	return [...chunks];
 }
