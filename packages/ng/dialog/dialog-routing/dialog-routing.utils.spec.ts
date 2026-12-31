@@ -37,6 +37,7 @@ function spyOnDialogOpen(): void {
 		_dialogRef = ref as LuDialogRef<unknown, unknown>;
 		vi.spyOn(ref, 'close');
 		vi.spyOn(ref, 'dismiss');
+		vi.spyOn(ref, 'dismissWithoutAnimation');
 		return ref;
 	});
 }
@@ -107,6 +108,34 @@ class DialogRoutingWithRouterOutletTestComponent {}
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class AppTestComponent {}
+
+/**
+ * Stands in for the Web Animations API, missing from happy-dom: every element matching `selector` plays one closing animation, finished on demand.
+ */
+function mockClosingAnimations(selector = '.is-leaving'): { finish: () => Promise<void>; restore: () => void } {
+	const original = Object.getOwnPropertyDescriptor(Element.prototype, 'getAnimations');
+	let finishAnimation!: () => void;
+	const finished = new Promise<void>((resolve) => (finishAnimation = resolve));
+	Object.defineProperty(Element.prototype, 'getAnimations', {
+		configurable: true,
+		value: function (this: Element) {
+			return this.matches(selector) ? [{ finished } as unknown as Animation] : [];
+		},
+	});
+	return {
+		finish: async () => {
+			finishAnimation();
+			await new Promise((resolve) => setTimeout(resolve));
+		},
+		restore: () => {
+			if (original) {
+				Object.defineProperty(Element.prototype, 'getAnimations', original);
+			} else {
+				delete (Element.prototype as Partial<Element>).getAnimations;
+			}
+		},
+	};
+}
 
 describe('dialog-routing.utils', () => {
 	describe('dialogRouteFactory', () => {
@@ -252,7 +281,7 @@ describe('dialog-routing.utils', () => {
 			// Assert
 			expect(canDeactivateGuard1).toHaveBeenCalledTimes(1);
 			expect(canDeactivateGuard2).toHaveBeenCalledTimes(1);
-			expect($dialogRef().dismiss).toHaveBeenCalledTimes(1);
+			expect($dialogRef().dismissWithoutAnimation).toHaveBeenCalledTimes(1);
 		});
 
 		it('should call canDeactivate once when dialog is dismissed', async () => {
@@ -341,7 +370,7 @@ describe('dialog-routing.utils', () => {
 
 			// Assert
 			expect(canDeactivateGuard).toHaveBeenCalledTimes(1);
-			expect($dialogRef().dismiss).not.toHaveBeenCalled();
+			expect($dialogRef().dismissWithoutAnimation).not.toHaveBeenCalled();
 		});
 
 		it('should cancel the navigation when canDeactivate completes without a value', async () => {
@@ -369,7 +398,7 @@ describe('dialog-routing.utils', () => {
 			// Assert
 			await expect(navigated).resolves.toBe(false);
 			expect(emptyGuard).toHaveBeenCalledTimes(1);
-			expect($dialogRef().dismiss).not.toHaveBeenCalled();
+			expect($dialogRef().dismissWithoutAnimation).not.toHaveBeenCalled();
 		});
 
 		async function openDialogWithDialogConfig(dialogConfig: DialogRouteDialogConfig<DialogRoutingTestComponent>, ...canDeactivate: (() => boolean)[]) {
@@ -838,6 +867,23 @@ describe('dialog-routing.utils', () => {
 				await vi.waitFor(() => expect(onDismissed).toHaveBeenCalledOnce());
 				expect(trigger).toBe('navigation');
 				expect(router.url).toBe('/');
+			});
+
+			it('should tell onDismissed that a navigation closed the dialog, without waiting for a closing animation', async () => {
+				// Arrange
+				const animations = mockClosingAnimations();
+				const onDismissed = vi.fn();
+				const { router } = await openHarvestDialog('/harvests/12', { onDismissed });
+
+				try {
+					// Act
+					await router.navigateByUrl('/');
+
+					// Assert
+					await vi.waitFor(() => expect(onDismissed).toHaveBeenCalledOnce());
+				} finally {
+					animations.restore();
+				}
 			});
 		});
 

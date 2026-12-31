@@ -11,6 +11,7 @@
 	--components-dialog-insetBlockEnd: 0px;
 	--components-dialog-visibleViewportBlockSize: 100%;
 	--components-dialog-animationOpening: scaleIn;
+	--components-dialog-animationClosing: scaleOut;
 	--components-dialog-animationDuration: var(--commons-animations-durations-standard);
 	--components-dialog-insideHeaderAreas:
 		'container close'

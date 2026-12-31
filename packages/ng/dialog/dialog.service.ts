@@ -107,8 +107,7 @@ export class LuDialogService {
 				)
 				.subscribe((canClose) => {
 					if (canClose) {
-						luDialogRef.detachSubscription?.unsubscribe();
-						cdkRef.close(DISMISSED_VALUE);
+						luDialogRef.leave(DISMISSED_VALUE);
 					}
 				});
 		}

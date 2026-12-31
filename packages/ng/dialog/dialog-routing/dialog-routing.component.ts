@@ -113,7 +113,8 @@ export class DialogRoutingContainerComponent<C> implements OnDestroy, OnInit {
 	 */
 	ngOnDestroy(): void {
 		this.#closeTrigger ??= 'navigation';
-		this.#ref?.dismiss();
+		// The dialog template lives in this destroyed view, and the dismiss callbacks are unsubscribed with it: no closing animation to wait for
+		this.#ref?.dismissWithoutAnimation();
 	}
 
 	async #openDialog(): Promise<void> {
