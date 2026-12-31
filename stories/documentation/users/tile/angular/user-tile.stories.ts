@@ -1,6 +1,5 @@
 import { finn, jake, marceline } from '@/stories/users/user.mocks';
 import { HttpInterceptorFn, HttpResponse, provideHttpClient, withInterceptors } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ILuUser, LuUserTileComponent } from '@lucca-front/ng/user';
 import { LuUserPopoverDirective } from '@lucca-front/ng/user-popover';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
@@ -59,7 +58,7 @@ const meta: Meta<UserTileStoryArgs> = {
 			imports: [LuUserTileComponent, LuUserPopoverDirective],
 		}),
 		applicationConfig({
-			providers: [provideAnimations(), provideHttpClient(withInterceptors([employeeProfileCardInterceptor]))],
+			providers: [provideHttpClient(withInterceptors([employeeProfileCardInterceptor]))],
 		}),
 	],
 	render: (args) => {

@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { IconComponent } from '@lucca-front/ng/icon';
 import {
@@ -56,11 +55,7 @@ class IndexTableStory {
 export default {
 	title: 'QA/IndexTable',
 	component: IndexTableStory,
-	decorators: [
-		applicationConfig({
-			providers: [provideAnimations()],
-		}),
-	],
+	decorators: [applicationConfig({})],
 } as Meta;
 
 const template = () => ({});

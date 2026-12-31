@@ -1,7 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { LOCALE_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { DateInputComponent, DateRangeInputComponent } from '@lucca-front/ng/date2';
 import { configureLuDialog } from '@lucca-front/ng/dialog';
@@ -84,7 +83,7 @@ export default {
 				AdvancedFilterViewStoryComponent,
 			],
 		}),
-		applicationConfig({ providers: [provideHttpClient(), provideAnimations(), configureLuDialog(), { provide: LOCALE_ID, useValue: 'fr-FR' }] }),
+		applicationConfig({ providers: [provideHttpClient(), configureLuDialog(), { provide: LOCALE_ID, useValue: 'fr-FR' }] }),
 	],
 	render: (args) => {
 		const views: SavedView[] = [

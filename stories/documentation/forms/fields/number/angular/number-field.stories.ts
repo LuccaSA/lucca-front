@@ -1,5 +1,4 @@
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FORM_FIELD_SIZE, FORM_FIELD_WIDTH, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { luNumberFieldTranslations, NumberInputComponent } from '@lucca-front/ng/forms';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
@@ -12,7 +11,7 @@ const meta = {
 	title: 'Documentation/Forms/Fields/NumberField/Angular',
 	decorators: [
 		moduleMetadata({
-			imports: [NumberInputComponent, FormFieldComponent, FormsModule, ReactiveFormsModule, BrowserAnimationsModule, StoryModelDisplayComponent],
+			imports: [NumberInputComponent, FormFieldComponent, FormsModule, ReactiveFormsModule, StoryModelDisplayComponent],
 		}),
 	],
 	argTypes: {
@@ -146,7 +145,7 @@ export const Basic: StoryObj<NumberInputComponent & { disabled: boolean; require
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {
-				imports: [NumberInputComponent, FormFieldComponent, FormsModule, BrowserAnimationsModule],
+				imports: [NumberInputComponent, FormFieldComponent, FormsModule],
 			},
 		};
 	},
@@ -200,7 +199,7 @@ export const WithPrefixAndSuffix: StoryObj<
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {
-				imports: [NumberInputComponent, FormFieldComponent, FormsModule, BrowserAnimationsModule],
+				imports: [NumberInputComponent, FormFieldComponent, FormsModule],
 			},
 		};
 	},

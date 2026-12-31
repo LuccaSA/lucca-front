@@ -1,6 +1,5 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuDepartmentSelectInputComponent, luDepartmentSelectInputTranslations } from '@lucca-front/ng/department';
 import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
 import { intlArgType } from '@/helpers/stories';
@@ -51,7 +50,7 @@ export default {
 		intl: intlArgType(luDepartmentSelectInputTranslations, 'ILuDepartmentSelectInputLabel'),
 	},
 	component: DepartmentStory,
-	decorators: [applicationConfig({ providers: [provideAnimations(), provideHttpClient()] })],
+	decorators: [applicationConfig({ providers: [provideHttpClient()] })],
 } as Meta;
 
 export const Select: StoryObj<DepartmentStory> = {

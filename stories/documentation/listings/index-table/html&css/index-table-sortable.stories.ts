@@ -1,4 +1,3 @@
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
 import { applicationConfig, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
@@ -20,9 +19,7 @@ export default {
 		moduleMetadata({
 			imports: [LuTooltipTriggerDirective],
 		}),
-		applicationConfig({
-			providers: [provideAnimations()],
-		}),
+		applicationConfig({}),
 	],
 } as Meta;
 

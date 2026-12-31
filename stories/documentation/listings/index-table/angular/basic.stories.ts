@@ -1,7 +1,6 @@
 import { HiddenArgType } from '@/helpers/common-arg-types';
 import { setStoryOptions } from '@/helpers/stories';
 import { provideHttpClient } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ButtonComponent } from '@lucca-front/ng/button';
 import { EmptyStateSectionComponent } from '@lucca-front/ng/empty-state';
 import {
@@ -191,7 +190,7 @@ const meta = {
 			],
 		}),
 		applicationConfig({
-			providers: [provideAnimations(), provideHttpClient()],
+			providers: [provideHttpClient()],
 		}),
 	],
 	render: (args) => {

@@ -1,6 +1,5 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuEstablishmentSelectInputComponent, luEstablishmentSelectInputTranslations } from '@lucca-front/ng/establishment';
 import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
 import { intlArgType } from '@/helpers/stories';
@@ -29,7 +28,7 @@ export default {
 		intl: intlArgType(luEstablishmentSelectInputTranslations, 'ILuEstablishmentSelectInputLabel'),
 	},
 	component: EstablishmentSelectStory,
-	decorators: [applicationConfig({ providers: [provideAnimations(), provideHttpClient()] })],
+	decorators: [applicationConfig({ providers: [provideHttpClient()] })],
 } as Meta;
 
 export const Basic: StoryObj<EstablishmentSelectStory> = {

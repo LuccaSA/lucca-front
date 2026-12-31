@@ -1,9 +1,8 @@
 import { FormsModule } from '@angular/forms';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ALuDateAdapter, ELuDateGranularity, LuStringDateAdapter } from '@lucca-front/ng/core';
 import { LuDateSelectInputComponent } from '@lucca-front/ng/date';
 import { LuInputDisplayerDirective } from '@lucca-front/ng/input';
-import { Meta, applicationConfig, moduleMetadata } from '@storybook/angular-vite';
+import { Meta, moduleMetadata } from '@storybook/angular-vite';
 import { generateMarkdownCodeBlock, getStoryGenerator, useDocumentationStory } from '@/helpers/stories';
 
 type StoryComponent = LuDateSelectInputComponent<string> & { selectedDate: string; secondSelectedDate: string };
@@ -199,7 +198,6 @@ const meta: Meta<StoryComponent> = {
 			imports: [LuDateSelectInputComponent, FormsModule, LuInputDisplayerDirective],
 			providers: [{ provide: ALuDateAdapter, useClass: LuStringDateAdapter }],
 		}),
-		applicationConfig({ providers: [provideAnimations()] }),
 	],
 	args: {
 		granularity: ELuDateGranularity.day,

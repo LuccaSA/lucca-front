@@ -1,7 +1,6 @@
 import { Component as AngularComponent } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuDropdownModule } from '@lucca-front/ng/dropdown';
-import { applicationConfig, Meta, StoryObj } from '@storybook/angular-vite';
+import { Meta, StoryObj } from '@storybook/angular-vite';
 
 @AngularComponent({
 	selector: 'dropdown-component-stories',
@@ -15,7 +14,6 @@ class DropdownComponentStories {
 export default {
 	title: 'Documentation/Overlays/Dropdown/Angular/Component',
 	component: DropdownComponentStories,
-	decorators: [applicationConfig({ providers: [provideAnimations()] })],
 } as Meta;
 
 const Template = (args: DropdownComponentStories) => ({

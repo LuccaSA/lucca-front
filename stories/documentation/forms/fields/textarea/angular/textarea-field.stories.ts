@@ -1,5 +1,4 @@
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FORM_FIELD_SIZE, FormFieldComponent } from '@lucca-front/ng/form-field';
 import { TextareaInputComponent } from '@lucca-front/ng/forms';
 import { INLINE_MESSAGE_STATE } from '@lucca-front/ng/inline-message';
@@ -11,7 +10,7 @@ const meta = {
 	title: 'Documentation/Forms/Fields/TextAreaField/Angular',
 	decorators: [
 		moduleMetadata({
-			imports: [TextareaInputComponent, FormFieldComponent, FormsModule, ReactiveFormsModule, BrowserAnimationsModule, StoryModelDisplayComponent],
+			imports: [TextareaInputComponent, FormFieldComponent, FormsModule, ReactiveFormsModule, StoryModelDisplayComponent],
 		}),
 	],
 	argTypes: {
@@ -130,7 +129,7 @@ export const Basic: StoryObj<TextareaInputComponent & { disabled: boolean; requi
 </lu-form-field>
 <pr-story-model-display>{{ model.example }}</pr-story-model-display>`),
 			moduleMetadata: {
-				imports: [TextareaInputComponent, FormFieldComponent, FormsModule, BrowserAnimationsModule],
+				imports: [TextareaInputComponent, FormFieldComponent, FormsModule],
 			},
 		};
 	},

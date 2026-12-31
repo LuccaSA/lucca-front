@@ -6,7 +6,6 @@ import { provideHttpClient } from '@angular/common/http';
 import { LOCALE_ID } from '@angular/core';
 import { LuPluralForms } from '@lucca-front/ng/core';
 import { FormsModule } from '@angular/forms';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import {
 	LuCoreSelectPanelHeaderDirective,
 	LuCoreSelectTotalCountDirective,
@@ -1008,13 +1007,7 @@ const meta: Meta<InputAlias<LuMultiSelectInputStoryComponent, SelectCommonAliasI
 			],
 		}),
 		applicationConfig({
-			providers: [
-				provideAnimations(),
-				provideHttpClient(),
-				provideCoreSelectCurrentUserId(() => 66),
-				provideCoreSelectCurrentEstablishmentId(() => 13),
-				provideCoreSelectCurrentDepartmentId(() => 11),
-			],
+			providers: [provideHttpClient(), provideCoreSelectCurrentUserId(() => 66), provideCoreSelectCurrentEstablishmentId(() => 13), provideCoreSelectCurrentDepartmentId(() => 11)],
 		}),
 	],
 	args: {

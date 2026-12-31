@@ -1,6 +1,5 @@
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuPopoverAlignment, LuPopoverPanelComponent, LuPopoverPosition, LuPopoverScrollStrategy, LuPopoverTriggerDirective, LuPopoverTriggerEvent } from '@lucca-front/ng/popover';
-import { applicationConfig, ArgTypes, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
+import { ArgTypes, Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { cleanupTemplate } from '@/helpers/stories';
 
 interface PopoverBasicStory {
@@ -42,7 +41,6 @@ function bindInputs(args: Partial<PopoverBasicStory>, argTypes: ArgTypes): strin
 const meta = {
 	title: 'Documentation/Overlays/Popover/Angular',
 	decorators: [
-		applicationConfig({ providers: [provideAnimations()] }),
 		moduleMetadata({
 			imports: [LuPopoverTriggerDirective, LuPopoverPanelComponent],
 		}),

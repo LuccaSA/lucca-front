@@ -9,7 +9,6 @@
 ```js
 import { provideHttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { LuDepartmentSelectInputComponent, luDepartmentSelectInputTranslations } from '@lucca-front/ng/department';
 import { LuDepartmentSelectInputComponent } from '@lucca-front/ng/department';
 ```

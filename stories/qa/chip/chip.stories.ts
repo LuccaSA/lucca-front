@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { ChipComponent } from '@lucca-front/ng/chip';
 import { IconComponent } from '@lucca-front/ng/icon';
 import { LuTooltipTriggerDirective } from '@lucca-front/ng/tooltip';
@@ -16,11 +15,7 @@ class ChipStory {}
 export default {
 	title: 'QA/Chip',
 	component: ChipStory,
-	decorators: [
-		applicationConfig({
-			providers: [provideAnimations()],
-		}),
-	],
+	decorators: [applicationConfig({})],
 } as Meta;
 
 const template = () => ({});
