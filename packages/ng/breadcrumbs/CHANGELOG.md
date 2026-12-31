@@ -1,3 +1,15 @@
+### 22.2.1
+
+#### Fixed
+
+- The breadcrumbs are exposed as a navigation landmark named "Breadcrumb navigation", instead of a plain group.
+
+### 21.3.1
+
+#### Added
+
+- `pl` translations for the Polish locale.
+
 ### 21.1.0
 
 #### Added
