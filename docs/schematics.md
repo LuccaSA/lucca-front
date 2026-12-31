@@ -11,7 +11,7 @@
 | Accessibilité des listes `cdkDropList` avec `luReorder` : déplacement au clavier et par menu, annonces aux lecteurs d’écran. | 22.2+ | `ng g @lucca-front/ng:reorder` |
 | Remplacement des utilitaires dépréciés `.(pr-)u-textXS` à `XXXL` par les utilitaires body et heading, avec un rapport de migration. | 22.2+ | `ng g @lucca-front/ng:text-size` |
 | Migration du file upload : taille par défaut, affichage du `FileEntry` et `.fileEntryDisplayWrapper`. | 22.0.3+ | `ng g @lucca-front/ng:file-upload` |
-| Migration des NgModules, types et inputs/outputs dépréciés vers leurs équivalents standalone. | 21.3+ | `ng g @lucca-front/ng:deprecated-resolver` |
+| Migration des NgModules, types et inputs/outputs dépréciés vers leurs équivalents standalone, avec un rapport de ce qui reste à migrer à la main. | 21.3+ | `ng g @lucca-front/ng:deprecated-resolver` |
 | Remplacement des Grid HTML par `<lu-grid>` | 21.3+ | `ng g @lucca-front/ng:lu-grid` |
 | Remplacement des containers HTML par `<lu-container>` | 21.1+ | `ng g @lucca-front/ng:lu-container` |
 | Remplacement des loading HTML par `<lu-loading>` | 21.1+ | `ng g @lucca-front/ng:lu-loading` |
