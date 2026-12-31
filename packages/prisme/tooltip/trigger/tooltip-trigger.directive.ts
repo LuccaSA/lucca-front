@@ -13,7 +13,7 @@ import { DOCUMENT } from '@angular/common';
 import { afterRenderEffect, computed, DestroyRef, Directive, effect, EffectRef, ElementRef, inject, Injector, input, linkedSignal, OnDestroy, Renderer2, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { SafeHtml } from '@angular/platform-browser';
-import { getPushPanelViewportMargin, isNil, isNotNil, luBooleanAttribute, luNumberAttribute, ɵeffectWithDeps } from '@lucca/prisme/core';
+import { getPushPanelViewportMargin, isNil, isNotNil, luBooleanAttribute, luNumberAttribute, ɵeffectWithDeps, ɵHOST_DESCRIPTION, ɵHostDescription } from '@lucca/prisme/core';
 import { startWith, timer } from 'rxjs';
 import { debounce, filter, map, tap } from 'rxjs/operators';
 import { LuTooltipPanelComponent } from '../panel';
@@ -32,6 +32,7 @@ let nextId = 0;
 @Directive({
 	selector: '[luTooltip],[prTooltip]',
 	exportAs: 'luTooltip',
+	providers: [{ provide: ɵHOST_DESCRIPTION, useExisting: LuTooltipTriggerDirective }],
 	host: {
 		'[attr.aria-describedby]': 'ariaDescribedBy()',
 		'[attr.id]': 'id()',
@@ -39,7 +40,7 @@ let nextId = 0;
 		'[class.is-whenEllipsis]': 'luTooltipWhenEllipsis()',
 	},
 })
-export class LuTooltipTriggerDirective implements OnDestroy {
+export class LuTooltipTriggerDirective implements OnDestroy, ɵHostDescription {
 	readonly #overlay = inject(Overlay);
 	readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
 	readonly #renderer = inject(Renderer2);
@@ -97,6 +98,8 @@ export class LuTooltipTriggerDirective implements OnDestroy {
 		}
 		return `${this.id()}-panel`;
 	});
+
+	readonly describesHost = computed(() => this.ariaDescribedBy() !== null && !!this.tooltipContent());
 
 	overlayRef?: OverlayRef;
 

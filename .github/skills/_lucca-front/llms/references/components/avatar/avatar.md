@@ -1,5 +1,18 @@
 # avatar
 
+**Sommaire**
+
+- Import
+- Basic Usage
+- API Reference
+  - LuUserPictureComponent (component)
+  - Modules dépréciés
+- Related files
+- Changelog
+  - 22.1.1
+  - 22.0.0
+  - Notes de release (ZeroHeight)
+
 > User picture or initials (`lu-user-picture`), alone or in a group.
 
 ## Import
@@ -47,7 +60,7 @@ import { LuUserPictureComponent } from '@lucca-front/ng/user';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.1.1
 
@@ -60,6 +73,26 @@ import { LuUserPictureComponent } from '@lucca-front/ng/user';
 ~ `softRounded` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Changed
+
+- Initials are neutral 800 on shade 200 of a decorative palette picked from the user's name, to meet the 4.5:1 contrast ratio.
+
+##### Deprecated
+
+- Inline background color on `.avatar-picture` — use a `palette-*` class instead.
+
+##### Removed
+
+- `.lu-user-picture` class, deprecated since 18.2.0 — use `.avatar` instead.
+
+#### 22.1.1
+
+##### Fixed
+
+- Decorative initials are hidden from assistive technologies.
 
 #### 21.3.0
 

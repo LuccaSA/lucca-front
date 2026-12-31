@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Fixed
+
+- A list no longer flashes for one frame after an item is dropped with the pointer: it shows its new order right away.
+
 ### 22.2.0
 
 #### Added

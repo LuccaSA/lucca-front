@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Fixed
+
+- Tab no longer gets stuck on the trigger of a `hover+focus` popover whose panel has nothing focusable, and screen readers can read its content.
+
 ### 22.1.4
 
 #### Fixed

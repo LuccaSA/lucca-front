@@ -45,11 +45,11 @@
       }
     },
     "deprecated-resolver": {
-      "description": "Migrate deprecated NgModules, types and input output.",
+      "description": "Migrate deprecated NgModules, types and input output, and write a report of what is left to migrate by hand.",
       "factory": "./deprecated-resolver/index",
       "schema": "./deprecated-resolver/schema.json",
       "documentation": {
-        "description": "Migration des NgModules, types et inputs/outputs dépréciés vers leurs équivalents standalone."
+        "description": "Migration des NgModules, types et inputs/outputs dépréciés vers leurs équivalents standalone, avec un rapport de ce qui reste à migrer à la main."
       }
     },
     "tokens-typo": {
@@ -108,6 +108,14 @@
         "description": "Remplacement des loading HTML par `<lu-loading>`"
       }
     },
+    "lu-skeleton": {
+      "description": "Migrate HTML skeletons to lu-skeleton-text and lu-skeleton-shape, and write a migration report",
+      "factory": "./lu-skeleton/index",
+      "schema": "./lu-skeleton/schema.json",
+      "documentation": {
+        "description": "Remplacement des skeletons HTML (`.skeleton`) par `<lu-skeleton-text>` et `<lu-skeleton-shape>`, avec un rapport de migration."
+      }
+    },
     "lu-container": {
       "description": "Migrate HTML container to the new lu-container component",
       "factory": "./lu-container/index",
@@ -162,6 +170,30 @@
       "schema": "./lu-label/schema.json",
       "documentation": {
         "description": "Remplacement du `.label` déprécié par Numeric badge, Status badge ou Tag, avec un rapport de migration."
+      }
+    },
+    "lu-callout": {
+      "description": "Replace HTML callouts (.callout) with lu-callout, and write a migration report",
+      "factory": "./lu-callout/index",
+      "schema": "./lu-callout/schema.json",
+      "documentation": {
+        "description": "Remplacement des callouts HTML (`.callout`) par le composant `lu-callout`, avec un rapport de migration."
+      }
+    },
+    "lu-card": {
+      "description": "Replace the deprecated lu-resource-card with lu-card, and write a migration report",
+      "factory": "./lu-card/index",
+      "schema": "./lu-card/schema.json",
+      "documentation": {
+        "description": "Remplacement de `lu-resource-card` (déprécié) par `lu-card`, avec un rapport de migration."
+      }
+    },
+    "lu-link": {
+      "description": "Replace HTML links (.link) with the luLink component, and write a migration report",
+      "factory": "./lu-link/index",
+      "schema": "./lu-link/schema.json",
+      "documentation": {
+        "description": "Remplacement des liens HTML (`.link`) par le composant `luLink`, avec un rapport de migration."
       }
     },
     "lu-checkbox-switch": {

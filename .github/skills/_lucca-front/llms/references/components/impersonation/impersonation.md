@@ -1,5 +1,20 @@
 # impersonation
 
+**Sommaire**
+
+- Import
+- Basic Usage
+- API Reference
+  - ImpersonationComponent (component)
+  - Injection tokens
+- Related files
+- Changelog
+  - 22.1.1
+  - 22.1.0
+  - 22.0.5
+  - 22.0.0
+  - Notes de release (ZeroHeight)
+
 > Picker to view a page as another user (impersonation).
 
 ## Import
@@ -56,7 +71,7 @@ import { ImpersonationComponent } from '@lucca-front/ng/impersonation';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.1.1
 
@@ -78,6 +93,12 @@ import { ImpersonationComponent } from '@lucca-front/ng/impersonation';
 ~ `enableFormerEmployees` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Fixed
+
+- The loading placeholder renders in apps that don't load the global skeleton CSS.
 
 #### 22.1.1
 

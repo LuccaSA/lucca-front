@@ -108,7 +108,7 @@
 		@include a11y.focusVisible($offset: 3px);
 	}
 
-	&:disabled {
+	&:is(:disabled, [aria-disabled='true']) {
 		--components-button-backgroundColor: var(--palettes-neutral-0);
 		--components-button-boxShadow: 0 0 0 1px var(--palettes-neutral-100);
 		--components-button-color: var(--pr-t-color-text-disabled);
@@ -136,7 +136,7 @@
 		--components-button-backgroundColor: var(--palettes-100, var(--palettes-neutral-100));
 	}
 
-	&:disabled {
+	&:is(:disabled, [aria-disabled='true']) {
 		--components-button-backgroundColor: transparent;
 		--components-button-color: var(--pr-t-color-text-disabled);
 	}
@@ -146,18 +146,18 @@
 	--components-button-color: var(--palettes-neutral-0);
 
 	@media (hover: hover) {
-		&:hover {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
 			--components-button-color: var(--palettes-neutral-0);
 			--components-button-backgroundColor: var(--palettes-neutral-900);
 		}
 	}
 
-	&:focus-visible {
+	&:where(:not(:disabled, [aria-disabled='true'])):focus-visible {
 		--components-button-color: var(--palettes-neutral-0);
 		--components-button-backgroundColor: var(--palettes-neutral-900);
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-backgroundColor: var(--palettes-neutral-700);
 	}
 }
@@ -202,13 +202,13 @@
 
 @mixin critical {
 	@media (hover: hover) {
-		&:hover {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
 			--components-button-color: var(--palettes-error-700);
 			--components-button-backgroundColor: var(--palettes-error-100);
 		}
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-color: var(--palettes-error-700);
 		--components-button-backgroundColor: var(--palettes-error-200);
 	}
@@ -216,18 +216,18 @@
 
 @mixin criticalGhost {
 	@media (hover: hover) {
-		&:hover {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
 			--components-button-color: var(--palettes-error-700);
 			--components-button-backgroundColor: var(--palettes-error-100);
 		}
 	}
 
-	&:focus-visible {
+	&:where(:not(:disabled, [aria-disabled='true'])):focus-visible {
 		--components-button-color: var(--palettes-error-700);
 		--components-button-backgroundColor: var(--palettes-error-100);
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-color: var(--palettes-error-700);
 		--components-button-backgroundColor: var(--palettes-error-200);
 	}
@@ -235,19 +235,19 @@
 
 @mixin criticalOutlined {
 	@media (hover: hover) {
-		&:hover {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
 			--components-button-boxShadow: var(--pr-t-elevation-shadow-button), 0 0 0 var(--commons-divider-width) var(--palettes-error-400);
 			--components-button-color: var(--palettes-error-700);
 			--components-button-backgroundColor: var(--palettes-error-100);
 		}
 	}
 
-	&:focus-visible {
+	&:where(:not(:disabled, [aria-disabled='true'])):focus-visible {
 		--components-button-boxShadow: 0 0 0 var(--commons-divider-width) var(--palettes-error-400);
 		--components-button-color: var(--palettes-error-700);
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-color: var(--palettes-error-700);
 		--components-button-backgroundColor: var(--palettes-error-200);
 	}
@@ -306,7 +306,7 @@
 @mixin AI {
 	@include outlined;
 
-	&:not(:disabled) {
+	&:not(:disabled, [aria-disabled='true']) {
 		@include color.borderGradient($gradient: var(--pr-t-color-border-ai));
 
 		&:where(:not(.mod-invert)) {
@@ -329,18 +329,18 @@
 		);
 
 	@media (hover: hover) {
-		&:hover {
+		&:where(:not(:disabled, [aria-disabled='true'])):hover {
 			--components-button-AI-background-opacity: 15%;
 			--components-button-color: var(--palettes-neutral-0);
 		}
 	}
 
-	&:focus-visible {
+	&:where(:not(:disabled, [aria-disabled='true'])):focus-visible {
 		--components-button-AI-background-opacity: 15%;
 		--components-button-color: var(--palettes-neutral-0);
 	}
 
-	&:active {
+	&:where(:not(:disabled, [aria-disabled='true'])):active {
 		--components-button-AI-background-opacity: 5%;
 	}
 }

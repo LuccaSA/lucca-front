@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Fixed
+
+- A numeric `label` is displayed again instead of throwing an error.
+
 ### 22.2.0
 
 #### Added

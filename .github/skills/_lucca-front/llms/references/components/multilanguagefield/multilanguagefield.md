@@ -58,7 +58,7 @@ import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 
@@ -71,6 +71,16 @@ import { MultilanguageInputComponent } from '@lucca-front/ng/forms';
 ~ `hasAIButtons` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `allLanguagesRequired` and `invariantRequired`: new signal forms validators, the counterparts of `MultiLanguageInputValidators.allLanguagesRequired` and `MultiLanguageInputValidators.invariantRequired`. They report the same `missingLang` and `missingInvariant` errors.
+
+##### Changed
+
+- Edited translations are now emitted as a new array with new rows, the rows of the given value are no longer mutated. Signal forms validation now updates while typing.
 
 #### 22.0.0
 

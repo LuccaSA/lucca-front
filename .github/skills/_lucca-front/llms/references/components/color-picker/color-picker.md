@@ -12,6 +12,12 @@
 
 ### Notes de release (ZeroHeight)
 
+#### 22.1.3
+
+##### Fixed
+
+- Empty values are announced to screen readers in presentation mode.
+
 #### 22.0.6
 
 ##### Fixed

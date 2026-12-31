@@ -74,7 +74,7 @@ import { ListingItemComponent, ListingComponent } from '@lucca-front/ng/listing'
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.1.1
 
@@ -96,6 +96,12 @@ import { ListingItemComponent, ListingComponent } from '@lucca-front/ng/listing'
   ~ `reversed` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.3
+
+##### Fixed
+
+- Ordered list numbers no longer disappear in browsers without alternative text support for generated content.
 
 #### 22.1.1
 

@@ -55,3 +55,25 @@ import { CardComponent, CardActionDirective, CardWrapperComponent } from '@lucca
 - 📝 [Code & implementation](./card.component.md)
 - 🎨 [Design guidelines](./card.design.md)
 - 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-card2-angular-basic--docs)
+
+## Changelog
+
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+Composant introduit (`CardComponent`, `CardActionDirective`, `CardWrapperComponent`).
+
+### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `lu-card` component (`.card2`): a navigation card, entirely clickable through its `luCardAction` link or button, with `headingLevel`, `size` and `bubbleIcon` inputs.
+- `lu-card-wrapper` component (`.card2Wrapper`) to lay out several cards in a list or a grid.
+- In a `luReorder` list, draggable cards display a `lu-reorder-handle`, which also moves them with the keyboard or a menu.
+
+##### Deprecated
+
+- `.card` CSS component — use `lu-card` (`.card2`) instead, in a `lu-card-wrapper` (`.card2Wrapper`) for several cards.

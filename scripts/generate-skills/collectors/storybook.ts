@@ -84,19 +84,20 @@ function groupStoriesByComponent(entries: any[], baseUrl: string): Map<string, S
 				category,
 				stories: [],
 				docsEntry: null,
+				docsEntries: [],
 			});
 		}
 
 		const group = groups.get(key);
 
 		if (type === 'docs') {
-			if (!group.docsEntry) {
-				group.docsEntry = {
-					id,
-					title,
-					url: `${baseUrl}/?path=/docs/${id}`,
-				};
-			}
+			const docsEntry = {
+				id,
+				title,
+				url: `${baseUrl}/?path=/docs/${id}`,
+			};
+			group.docsEntries.push(docsEntry);
+			group.docsEntry ??= docsEntry;
 		} else if (type === 'story') {
 			const { framework, confident } = classifyFramework(importPath, parts);
 			group.stories.push({
@@ -235,13 +236,20 @@ export function restrictToStoryFamily(group: StorybookGroup | null, storybookFam
 		}
 		return group;
 	}
-	if (stories.length === group.stories.length) return group;
+	// The group keeps its first docs entry, which can be the other family's: the page links to the docs of its own,
+	// the family root first (`Date2/Calendar` rather than `Date2/Calendar/HTML`).
+	const docsEntries = group.docsEntries.filter((d) => belongs(d.title));
+	const docsEntry = docsEntries.find((d) => d.title === root) ?? docsEntries[0] ?? null;
+	if (stories.length === group.stories.length && docsEntry === group.docsEntry) return group;
 
 	const dropped = group.stories.length - stories.length;
-	console.log(`   ↳ ${slug} : ${dropped} story(ies) hors famille "${root}" écartée(s)`);
+	if (dropped > 0) {
+		console.log(`   ↳ ${slug} : ${dropped} story(ies) hors famille "${root}" écartée(s)`);
+	}
 	return {
 		...group,
 		stories,
-		docsEntry: group.docsEntry && belongs(group.docsEntry.title) ? group.docsEntry : null,
+		docsEntry,
+		docsEntries,
 	};
 }

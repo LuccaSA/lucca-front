@@ -14,9 +14,9 @@ let nextId = 0;
 	imports: [NgTemplateOutlet],
 	host: {
 		class: 'breadcrumbs',
-		'[attr.role]': 'isCompact() ? "presentation" : "nav"',
+		'[attr.role]': 'isCompact() ? "presentation" : "navigation"',
 		'[class.mod-compact]': 'isCompact()',
-		'[attr.aria-describedby]': 'id',
+		'[attr.aria-labelledby]': 'isCompact() ? null : id',
 	},
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })

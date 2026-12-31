@@ -1,3 +1,9 @@
+### 22.2.1
+
+#### Changed
+
+- `heading` is optional: without it, the component renders no description list and exposes no empty title to screen readers.
+
 ### 22.1.0
 
 #### Changed

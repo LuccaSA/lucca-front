@@ -29,7 +29,7 @@
 	@include loading.spinner(var(--pr-t-font-body-M-lineHeight));
 
 	&,
-	&:disabled {
+	&:is(:disabled, [aria-disabled='true']) {
 		--components-button-color: transparent;
 
 		.lucca-icon {

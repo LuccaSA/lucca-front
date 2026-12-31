@@ -11,6 +11,7 @@
 - Type definitions
 - Related files
 - Changelog
+  - 22.2.0
   - 22.0.5
   - 22.0.0
   - Notes de release (ZeroHeight)
@@ -91,12 +92,30 @@ import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 ## Related files
 
 - 📝 [Code & implementation](./box.component.md)
-
+- 🎨 [Design guidelines](./box.design.md)
 - 📖 [Storybook documentation](https://lucca-front.lucca.io/v{version}/storybook/?path=/docs/documentation-structure-box-angular-basic--docs)
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
++ component `BoxDisclosureComponent` (lu-box-disclosure)
+`BoxComponent` :
+  + `theme` : 'white' | 'neutral' | 'sunken' | 'fancyWhite' | 'fancyLight' | 'fancyDark'
+  + `size` : 'M' | 'S'
+  + `heading` : PortalContent
+  + `subheading` : PortalContent
+  + `bubbleIcon` : LuccaIcon
+  + `headingLevel` : number
+  + `bubble` : OrnamentBubble | number
+  + `illustration` : OrnamentIllustration | string
+  ~ `neutral` : devient déprécié (use `theme="neutral"` instead)
+  ~ `toggle` : devient déprécié (the box is not interactive anymore)
+  ~ `killable` : devient déprécié (the box is not interactive anymore)
+  ~ `withArrow` : devient déprécié (the box doesn't point to another element anymore)
+  ~ (output) `killed` : devient déprécié (the box is not interactive anymore)
 
 ### 22.0.5
 
@@ -110,6 +129,21 @@ import { BoxDisclosureComponent, BoxComponent } from '@lucca-front/ng/box';
 ~ `withArrow` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `theme` input (`white`, `neutral`, `sunken`, `fancyWhite`, `fancyLight`, `fancyDark`) and `size` input (`M`, `S`).
+- `heading`, `subheading`, `bubbleIcon` and `headingLevel` inputs to display a title area.
+- `bubble` and `illustration` inputs to display ornaments on the `fancy*` themes.
+- `lu-box-disclosure`: new component that folds the box content under a clickable title area.
+
+##### Deprecated
+
+- `neutral` input — use `theme="neutral"` instead.
+- `toggle`, `killable` and `withArrow` inputs and `killed` output, without replacement: the box is no longer interactive.
+- `--components-box-background` CSS variable — use `--components-box-backgroundColor` instead.
 
 #### 22.0.0
 

@@ -58,7 +58,7 @@ import { SoftwareIconComponent } from '@lucca-front/ng/software-icon';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.1.3
 
@@ -92,6 +92,13 @@ import { SoftwareIconComponent } from '@lucca-front/ng/software-icon';
 ~ `withTooltip` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.3
+
+##### Added
+
+- `icon` input accepts the module id of a Lucca application (`timmi-absences` displays the `absences` icon).
+- `getSoftwareIconFromModuleId()` function, to convert a module id into an icon in TypeScript.
 
 #### 22.1.2
 

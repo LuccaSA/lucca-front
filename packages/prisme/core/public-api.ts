@@ -1,4 +1,5 @@
 export * from './class';
+export * from './host-description';
 export * from './style';
 export * from './signal';
 export * from './misc';

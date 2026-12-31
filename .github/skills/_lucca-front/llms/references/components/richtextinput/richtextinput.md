@@ -142,7 +142,7 @@ import { ClearFormatComponent, HeadingsComponent, LinkComponent, ListStyleToolba
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 
@@ -158,6 +158,18 @@ import { ClearFormatComponent, HeadingsComponent, LinkComponent, ListStyleToolba
   ~ `hideToolbar` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Fixed
+
+- Paragraphs, lists and headings of the editor and its read-only view keep their spacing in apps that don't load the global textFlow CSS.
+
+#### 22.1.3
+
+##### Fixed
+
+- The toolbar no longer shows up or moves while the field is removed with a leave animation.
 
 #### 22.1.2
 

@@ -10,6 +10,7 @@
   - Injection tokens
 - Related files
 - Changelog
+  - 22.2.0
   - 22.1.0
   - 22.0.0
   - Notes de release (ZeroHeight)
@@ -97,7 +98,13 @@ import { LuUserPopoverComponent, LuUserPopoverDirective } from '@lucca-front/ng/
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+`LuUserPopoverDirective` :
+  + `luUserPopoverCustomContent` : TemplateRef<LuUserPopoverCustomContentContext> | null
++ token `LU_USER_POPOVER_CUSTOM_CONTENT` : Signal<TemplateRef<LuUserPopoverCustomContentContext> | null>
 
 ### 22.1.0
 
@@ -117,6 +124,22 @@ import { LuUserPopoverComponent, LuUserPopoverDirective } from '@lucca-front/ng/
   ~ `luUserPopoverDisabled` : défaut ∅ → false
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `luUserPopoverCustomContent` input: a template displayed at the bottom of the popover, which receives the user as its implicit context.
+
+##### Fixed
+
+- Work location and absence details no longer have a double space before the dash, and the work location line has more space above it.
+
+#### 22.1.3
+
+##### Fixed
+
+- Users without a name display an avatar placeholder.
 
 #### 22.1.0
 

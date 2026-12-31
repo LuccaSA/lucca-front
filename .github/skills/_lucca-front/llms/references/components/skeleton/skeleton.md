@@ -18,6 +18,7 @@
   - SkeletonUserPopoverComponent (component)
 - Related files
 - Changelog
+  - 22.2.0
   - 22.0.0
   - Notes de release (ZeroHeight)
 
@@ -166,7 +167,36 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
++ component `SkeletonShapeComponent` (lu-skeleton-shape, pr-skeleton-shape)
++ component `SkeletonTextComponent` (lu-skeleton-text, pr-skeleton-text)
+`SkeletonButtonComponent` :
+  ~ `dark` : transform booleanAttribute → luBooleanAttribute
+`SkeletonCardComponent` :
+  ~ `descriptionLines` : transform numberAttribute → luNumberAttribute
+`SkeletonDataTableComponent` :
+  ~ `dataTableBodyOnly` : transform booleanAttribute → luBooleanAttribute
+  ~ `cols` : transform numberAttribute → luNumberAttribute
+  ~ `rows` : transform numberAttribute → luNumberAttribute
+`SkeletonFieldComponent` :
+  ~ `dark` : transform booleanAttribute → luBooleanAttribute
+  ~ `hiddenLabel` : transform booleanAttribute → luBooleanAttribute
+  ~ `rows` : transform numberAttribute → luNumberAttribute
+`SkeletonHeaderComponent` :
+  ~ `dark` : transform booleanAttribute → luBooleanAttribute
+`SkeletonHighlightDataComponent` :
+  ~ `dark` : transform booleanAttribute → luBooleanAttribute
+`SkeletonIndexTableComponent` :
+  ~ `tableBodyOnly` : transform booleanAttribute → luBooleanAttribute
+  ~ `cols` : transform numberAttribute → luNumberAttribute
+  ~ `rows` : transform numberAttribute → luNumberAttribute
+`SkeletonTableComponent` :
+  ~ `tableBodyOnly` : transform booleanAttribute → luBooleanAttribute
+  ~ `cols` : transform numberAttribute → luNumberAttribute
+  ~ `rows` : transform numberAttribute → luNumberAttribute
 
 ### 22.0.0
 
@@ -197,6 +227,22 @@ import { SkeletonButtonComponent, SkeletonCardComponent, SkeletonDataTableCompon
   ~ `rows` : transform ∅ → numberAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- `lu-skeleton-text` and `lu-skeleton-shape`: new components for skeleton text lines and shapes.
+
+##### Changed
+
+- Boolean inputs no longer accept an uncalled signal or `null`, and number inputs no longer accept `null` or `undefined`.
+
+#### 22.1.4
+
+##### Fixed
+
+- `lu-skeleton-table`, `lu-skeleton-index-table` and `lu-skeleton-data-table` are inert in body-only mode, so screen readers no longer list their empty rows.
 
 #### 22.1.0
 

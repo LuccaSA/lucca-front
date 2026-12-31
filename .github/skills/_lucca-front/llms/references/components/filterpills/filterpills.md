@@ -13,6 +13,7 @@
 - Type definitions
 - Related files
 - Changelog
+  - 22.2.0
   - 22.1.0
   - 22.0.5
   - 22.0.0
@@ -120,7 +121,14 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
+
+### 22.2.0
+
+`FilterViewSelectorComponent` :
+  + `isViewEditable` : ((view: T) => view is TEditable) | ((view: T) => boolean)
+  ~ (output) `renameView` : T → TEditable
+  ~ (output) `deleteView` : T → TEditable
 
 ### 22.1.0
 
@@ -150,6 +158,18 @@ import { FilterPillComponent, FilterBarComponent, FilterViewSelectorComponent, F
 + token `LU_FILTER_BAR_INSTANCE` : FilterBarComponent
 
 ### Notes de release (ZeroHeight)
+
+#### 22.2.0
+
+##### Added
+
+- A field holding its `defaultValue` (date inputs, simple and multi-selects) keeps the pill neutral and has no clear button.
+
+#### 22.1.3
+
+##### Fixed
+
+- Icons, checkmarks and other generated content no longer disappear in browsers without alternative text support for generated content (Safari before 17.4, Firefox before 128).
 
 #### 22.1.0
 

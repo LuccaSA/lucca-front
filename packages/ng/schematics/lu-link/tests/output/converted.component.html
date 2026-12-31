@@ -1,0 +1,28 @@
+<a luLink href="/home">Home</a>
+
+<a luLink decorationHover class="pr-u-colorTextSubtle" [href]="url">{{ label }}</a>
+
+<a [luLink]="['/users', id]" [queryParams]="{ tab: 'info' }">Profile</a>
+
+<a luLink="/">Back to the list</a>
+
+<button luLink type="button" (click)="open()">Open</button>
+
+<a luLink external href="https://www.example.com">Documentation</a>
+
+<a luLink external [href]="url">{{ name }}</a>
+
+<a luLink [href]="fileUrl">Download <lu-icon icon="arrowDownload" /></a>
+
+<a luLink neutral *ngIf="show" href="#" (click)="go()" [luTooltip]="tip">Go</a>
+
+<a luLink hiddenIcon data-testid="help" href="/help">
+	Help
+</a>
+
+<a luLink disabled href="/locked">Locked</a>
+
+<a luLink class="link" href="/already">Already migrated</a>
+
+<a luLink external href="https://www.example.com/help">Read the article</a
+>

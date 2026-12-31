@@ -1,6 +1,6 @@
 ---
 name: checkbox-switch
-description: 'Migre les composants dépréciés Checkbox (`.checkbox`) et Switch (`.switch`) de Lucca Front vers `lu-checkbox-input` et `lu-switch-input` dans un `lu-form-field`, sans changer le rendu ni le comportement. Lance le schematic `lu-checkbox-switch`, relit son rapport et traite les cas qu’il n’a pas convertis. Use when migrating deprecated `.checkbox` or `.switch` usages, or when someone says « migrer les checkbox », « migrer les switch », « checkbox dépréciée ».'
+description: 'Migre les composants dépréciés Checkbox (`.checkbox`), Switch (`.switch`) et Radio (`.radio`, `.radiosfield`) de Lucca Front vers `lu-checkbox-input`, `lu-switch-input` et `lu-radio-group-input`, sans changer le rendu ni le comportement. Pour Checkbox et Switch, lance le schematic `lu-checkbox-switch`, relit son rapport et traite les cas qu’il n’a pas convertis. Use when migrating deprecated `.checkbox`, `.switch` or `.radio` usages, or when someone says « migrer les checkbox », « migrer les switch », « migrer les radios », « checkbox dépréciée ».'
 ---
 
 # checkbox-switch
@@ -9,6 +9,8 @@ Ce skill migre les champs dépréciés `.checkbox` et `.switch` vers `lu-checkbo
 
 Le schematic `lu-checkbox-switch` ne remplace un champ que s’il en comprend chaque partie. Les autres restent intacts, avec leur raison dans un rapport. Ce skill traite ce rapport.
 
+Les radios (`.radio`, `.radiosfield`) n’ont pas de schematic : suivre [radio.md](radio.md) à la place des étapes 1 à 6. Ne migrer que ce que le dev a demandé.
+
 ---
 
 ## Règles
@@ -16,7 +18,7 @@ Le schematic `lu-checkbox-switch` ne remplace un champ que s’il en comprend ch
 - **Ni le rendu ni le comportement ne changent.** Un champ dont une partie n’a pas d’équivalent reste en l’état, et va dans le rapport final.
 - **Ne jamais inventer un libellé.** Le proposer au dev, qui le valide.
 - **Poser la question au dev** quand le code ne permet pas de trancher.
-- Les radios (`.radio`, `.radioButtons`) sont hors périmètre.
+- Les boutons radio (`.radioButtons`) sont hors périmètre.
 - Pas de refacto d’opportunité.
 
 ## Étape 1 — Prérequis

@@ -71,7 +71,7 @@ import { ChipComponent } from '@lucca-front/ng/chip';
 
 ## Changelog
 
-> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.1.4`. Les versions sans changement d'API sont omises.
+> Diff structurel de l'API (selectors, inputs, outputs, models) entre versions stables, depuis `v21.4.4` jusqu'à `v22.2.0`. Les versions sans changement d'API sont omises.
 
 ### 22.0.5
 
@@ -84,6 +84,16 @@ import { ChipComponent } from '@lucca-front/ng/chip';
 ~ `disabled` : transform booleanAttribute → luBooleanAttribute
 
 ### Notes de release (ZeroHeight)
+
+#### 22.1.3
+
+##### Changed
+
+- Styles aligned with Figma: disabled chips keep a light neutral background whatever their palette, clickable chips get hover, active and focus states, and focus rings use the product color.
+
+##### Fixed
+
+- The kill button of a `mod-product` chip no longer turns neutral on hover.
 
 #### 21.1.1
 
